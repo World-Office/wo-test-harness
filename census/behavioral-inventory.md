@@ -23,9 +23,9 @@ F-### register rows for promoted features, declared divergences never hidden.
 | id | test type | input | asserted effect | existing harness piece | status |
 |----|-----------|-------|-----------------|------------------------|--------|
 | BEH-01 | Plain typing insertion | type text at caret | text inserted, caret advances, doc serialization updates | — | **missing** |
-| BEH-02 | Enter / paragraph break | `Enter` | new block; following text moves to it | — | **missing** |
-| BEH-03 | Soft line break | `Shift+Enter` | `<br>` inserted; text stays on page (no overflow to next page); **no gray-background artifact** on the break (BHV-001/BHV-002 regression) | `server/.../documenteditor-wysiwyg/shift-enter-behavior.test.mjs` (BHV-001, merged) | partial — static gate landed; BHV-002 fix in flight; live keypress/pixel tier still missing (see Layout/rendering bugs) |
-| BEH-04 | Deletion keys | `Backspace`, `Delete`, `Ctrl+Backspace` (word), at block boundaries | correct unit removed; no block merge corruption | — | **missing** |
+| BEH-02 | Enter / paragraph break | `Enter` | new block; following text moves to it | `ledger/beh-cohort1.test.mjs` (BEH-COHORT-1) | **done** — live keypress probe: real `Enter` at caret → 1→2 / 2→3 blocks on serialized state (`__WO_FLAT_HTML__`), tail moved to the new block, text preserved |
+| BEH-03 | Soft line break | `Shift+Enter` | `<br>` inserted; text stays on page (no overflow to next page); **no gray-background artifact** on the break (BHV-001/BHV-002 regression) | `server/.../documenteditor-wysiwyg/shift-enter-behavior.test.mjs` (BHV-001, merged) + `ledger/beh-cohort1.test.mjs` (BEH-COHORT-1) | **done** (live keypress tier) — static gate (BHV-001) + live `Shift+Enter` probe: ONE block with `<br>`, text preserved and ON a `.wo-page` sheet, no gray-void artifact; pixel/visual tier still open (BEH-19) |
+| BEH-04 | Deletion keys | `Backspace`, `Delete`, `Ctrl+Backspace` (word), at block boundaries | correct unit removed; no block merge corruption | `ledger/beh-cohort1.test.mjs` (BEH-COHORT-1) | **done** — live keypress probe: Backspace-at-start and Delete-at-end merge blocks corruption-free (one block, no stray space), mid-block Backspace removes exactly one char, `Ctrl+Backspace` removes the whole preceding word (serialized state) |
 | BEH-05 | Tab semantics | `Tab` in body vs in dialog/table | body: indent (or declared divergence); table: next cell; dialog: focus move | — | **missing** |
 | BEH-06 | Selection | mouse drag, `Shift+Arrows`, `Ctrl+A`, triple-click | selection ranges correct across inline/block/table boundaries | — | **missing** |
 | BEH-07 | Clipboard | copy/cut/paste internal, paste plain-text, paste-special | clipboard round-trips; formatting applied/stripped per mode | — | **missing** |
@@ -85,6 +85,15 @@ Status flips are deliberate PRs — never silent.
   empty-doc one-sheet guard, `flatHtml` `mergeSplits`). BHV-002 (editor
   fix) in flight; until it merges and a live keypress/pixel tier exists,
   BEH-03 stays `partial` — no silent promotion.
+  **2026-12-04 update (BEH-COHORT-1):** the live keypress tier now exists
+  (`ledger/beh-cohort1.test.mjs`): a real, trusted `Shift+Enter` at a mid-
+  paragraph caret keeps the text in ONE paragraph with its `<br>` and ON a
+  `.wo-page` sheet (zero off-sheet text nodes, zero bare text under
+  `#editor`) against the preserved editor line
+  (`legacy/wysiwyg-python-editor@660dfd5a0`) — the gray-void defect is not
+  reproduced at that ref, so BEH-03 was flipped deliberately, not silently.
+  Still open: the pixel/visual tier (BEH-19) and the round-trip marker
+  contract (`shortcut.insertlinebreak` in `ledger/ROUNDTRIP-GAPS.md`).
 
 ## Cross-cutting conventions
 
@@ -110,6 +119,7 @@ Status flips are deliberate PRs — never silent.
 | RIB-002 | BEH-16 |
 | RIB-003 | BEH-17 |
 | HARN-001 | this document |
+| BEH-COHORT-1 | BEH-02, BEH-03, BEH-04 (live keypress tier, `ledger/beh-cohort1.test.mjs`) |
 | HARN-002 | promote BEH-03 row from `partial` to its post-fix status |
 | HARN-003 | runtime of the L4 dialog build (`ledger/build.py`) feeding BEH-12 |
 | FINAL-001 | run the behavioral suite seeded by BEH-03 |

@@ -1,0 +1,375 @@
+{
+ "probe": "ledger/beh-cohort1.test.mjs",
+ "feature": "behavior.cohort-1",
+ "beh_rows": [
+  "BEH-02",
+  "BEH-03",
+  "BEH-04"
+ ],
+ "asserts_on": "window.__WO_FLAT_HTML__() serialized doc state (blocks) + .wo-page sheet placement",
+ "editor_dir": "/tmp/wo-beh1-editor-E0RSh0/apps/web/apps/documenteditor-wysiwyg",
+ "editor_source": "preserved git archive server origin/legacy/wysiwyg-python-editor@660dfd5a0",
+ "cases": [
+  {
+   "id": "BEH-02a",
+   "beh": "BEH-02",
+   "name": "Enter splits a paragraph — tail moves to the new block",
+   "seed": "<p>head mid tail</p>",
+   "caret": {
+    "p": 0,
+    "offset": 9
+   },
+   "key": "Enter",
+   "before": {
+    "flat": "<p>head mid tail</p>",
+    "hasBr": false,
+    "blocks": [
+     "head mid tail"
+    ],
+    "offSheet": [],
+    "bareRootText": [],
+    "editorAlive": true
+   },
+   "after": {
+    "flat": "<p>head mid&nbsp;</p><p>tail</p>",
+    "hasBr": false,
+    "blocks": [
+     "head mid",
+     "tail"
+    ],
+    "offSheet": [],
+    "bareRootText": [],
+    "editorAlive": true
+   },
+   "checks": [
+    {
+     "name": "block count 1 -> 2",
+     "ok": true,
+     "detail": "blocks=[\"head mid\",\"tail\"]"
+    },
+    {
+     "name": "head stays in block 1",
+     "ok": true,
+     "detail": "b0=\"head mid\""
+    },
+    {
+     "name": "tail moved to block 2",
+     "ok": true,
+     "detail": "b1=\"tail\""
+    },
+    {
+     "name": "text preserved",
+     "ok": true,
+     "detail": "preserved=\"head mid tail\""
+    }
+   ],
+   "ok": true,
+   "error": null,
+   "preserved": "head mid tail"
+  },
+  {
+   "id": "BEH-02b",
+   "beh": "BEH-02",
+   "name": "Enter mid-document adds a block, following text moves",
+   "seed": "<p>one</p><p>two.tail</p>",
+   "caret": {
+    "p": 1,
+    "offset": 4
+   },
+   "key": "Enter",
+   "before": {
+    "flat": "<p>one</p><p>two.tail</p>",
+    "hasBr": false,
+    "blocks": [
+     "one",
+     "two.tail"
+    ],
+    "offSheet": [],
+    "bareRootText": [],
+    "editorAlive": true
+   },
+   "after": {
+    "flat": "<p>one</p><p>two.</p><p>tail</p>",
+    "hasBr": false,
+    "blocks": [
+     "one",
+     "two.",
+     "tail"
+    ],
+    "offSheet": [],
+    "bareRootText": [],
+    "editorAlive": true
+   },
+   "checks": [
+    {
+     "name": "block count 2 -> 3",
+     "ok": true,
+     "detail": "blocks=[\"one\",\"two.\",\"tail\"]"
+    },
+    {
+     "name": "tail is the new last block",
+     "ok": true,
+     "detail": "b2=\"tail\""
+    },
+    {
+     "name": "leading blocks untouched",
+     "ok": true,
+     "detail": "blocks=[\"one\",\"two.\",\"tail\"]"
+    }
+   ],
+   "ok": true,
+   "error": null,
+   "preserved": "one two. tail"
+  },
+  {
+   "id": "BEH-03a",
+   "beh": "BEH-03",
+   "name": "Shift+Enter inserts a soft break — same block, text stays on sheet",
+   "seed": "<p>before after</p>",
+   "caret": {
+    "p": 0,
+    "offset": 7
+   },
+   "key": "Shift+Enter",
+   "before": {
+    "flat": "<p>before after</p>",
+    "hasBr": false,
+    "blocks": [
+     "before after"
+    ],
+    "offSheet": [],
+    "bareRootText": [],
+    "editorAlive": true
+   },
+   "after": {
+    "flat": "<p>before <br>after</p>",
+    "hasBr": true,
+    "blocks": [
+     "before after"
+    ],
+    "offSheet": [],
+    "bareRootText": [],
+    "editorAlive": true
+   },
+   "checks": [
+    {
+     "name": "still ONE block (no paragraph split)",
+     "ok": true,
+     "detail": "blocks=[\"before after\"]"
+    },
+    {
+     "name": "<br> in serialized block",
+     "ok": true,
+     "detail": "flat=<p>before <br>after</p>"
+    },
+    {
+     "name": "text preserved across the break",
+     "ok": true,
+     "detail": "preserved=\"before after\""
+    },
+    {
+     "name": "no text off-sheet (gray void)",
+     "ok": true,
+     "detail": "offSheet=[]"
+    },
+    {
+     "name": "no bare text directly under #editor",
+     "ok": true,
+     "detail": "bare=[]"
+    }
+   ],
+   "ok": true,
+   "error": null,
+   "preserved": "before after"
+  },
+  {
+   "id": "BEH-04a",
+   "beh": "BEH-04",
+   "name": "Backspace at block start merges with the previous block",
+   "seed": "<p>one</p><p>two</p>",
+   "caret": {
+    "p": 1,
+    "offset": 0
+   },
+   "key": "Backspace",
+   "before": {
+    "flat": "<p>one</p><p>two</p>",
+    "hasBr": false,
+    "blocks": [
+     "one",
+     "two"
+    ],
+    "offSheet": [],
+    "bareRootText": [],
+    "editorAlive": true
+   },
+   "after": {
+    "flat": "<p>one<span style=\"font-size: 12pt;\">two</span></p>",
+    "hasBr": false,
+    "blocks": [
+     "onetwo"
+    ],
+    "offSheet": [],
+    "bareRootText": [],
+    "editorAlive": true
+   },
+   "checks": [
+    {
+     "name": "blocks merged 2 -> 1",
+     "ok": true,
+     "detail": "blocks=[\"onetwo\"]"
+    },
+    {
+     "name": "merged text corruption-free",
+     "ok": true,
+     "detail": "preserved=\"onetwo\""
+    }
+   ],
+   "ok": true,
+   "error": null,
+   "preserved": "onetwo"
+  },
+  {
+   "id": "BEH-04b",
+   "beh": "BEH-04",
+   "name": "Delete at block end merges the following block",
+   "seed": "<p>one</p><p>two</p>",
+   "caret": {
+    "p": 0,
+    "offset": 3
+   },
+   "key": "Delete",
+   "before": {
+    "flat": "<p>one</p><p>two</p>",
+    "hasBr": false,
+    "blocks": [
+     "one",
+     "two"
+    ],
+    "offSheet": [],
+    "bareRootText": [],
+    "editorAlive": true
+   },
+   "after": {
+    "flat": "<p>one<span style=\"font-size: 12pt;\">two</span></p>",
+    "hasBr": false,
+    "blocks": [
+     "onetwo"
+    ],
+    "offSheet": [],
+    "bareRootText": [],
+    "editorAlive": true
+   },
+   "checks": [
+    {
+     "name": "blocks merged 2 -> 1",
+     "ok": true,
+     "detail": "blocks=[\"onetwo\"]"
+    },
+    {
+     "name": "merged text corruption-free",
+     "ok": true,
+     "detail": "preserved=\"onetwo\""
+    }
+   ],
+   "ok": true,
+   "error": null,
+   "preserved": "onetwo"
+  },
+  {
+   "id": "BEH-04c",
+   "beh": "BEH-04",
+   "name": "Backspace mid-block removes exactly one character",
+   "seed": "<p>abXcd</p>",
+   "caret": {
+    "p": 0,
+    "offset": 3
+   },
+   "key": "Backspace",
+   "before": {
+    "flat": "<p>abXcd</p>",
+    "hasBr": false,
+    "blocks": [
+     "abXcd"
+    ],
+    "offSheet": [],
+    "bareRootText": [],
+    "editorAlive": true
+   },
+   "after": {
+    "flat": "<p>abcd</p>",
+    "hasBr": false,
+    "blocks": [
+     "abcd"
+    ],
+    "offSheet": [],
+    "bareRootText": [],
+    "editorAlive": true
+   },
+   "checks": [
+    {
+     "name": "single block survives",
+     "ok": true,
+     "detail": "blocks=[\"abcd\"]"
+    },
+    {
+     "name": "only X removed",
+     "ok": true,
+     "detail": "preserved=\"abcd\""
+    }
+   ],
+   "ok": true,
+   "error": null,
+   "preserved": "abcd"
+  },
+  {
+   "id": "BEH-04d",
+   "beh": "BEH-04",
+   "name": "Ctrl+Backspace removes the whole preceding word",
+   "seed": "<p>alpha beta gamma</p>",
+   "caret": {
+    "p": 0,
+    "offset": 16
+   },
+   "key": "Control+Backspace",
+   "before": {
+    "flat": "<p>alpha beta gamma</p>",
+    "hasBr": false,
+    "blocks": [
+     "alpha beta gamma"
+    ],
+    "offSheet": [],
+    "bareRootText": [],
+    "editorAlive": true
+   },
+   "after": {
+    "flat": "<p>alpha beta&nbsp;</p>",
+    "hasBr": false,
+    "blocks": [
+     "alpha beta"
+    ],
+    "offSheet": [],
+    "bareRootText": [],
+    "editorAlive": true
+   },
+   "checks": [
+    {
+     "name": "single block survives",
+     "ok": true,
+     "detail": "blocks=[\"alpha beta\"]"
+    },
+    {
+     "name": "word \"gamma\" removed as a unit",
+     "ok": true,
+     "detail": "preserved=\"alpha beta\""
+    }
+   ],
+   "ok": true,
+   "error": null,
+   "preserved": "alpha beta"
+  }
+ ],
+ "ok": true,
+ "error": null,
+ "capturedAt": "2026-12-04T17:13:18.965Z"
+}
