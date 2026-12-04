@@ -8,6 +8,14 @@ the server repo (`World-Office/server`). See `README.md` for the unit map.
 `census/run-react-rig.sh`, `census/census/census-react-deep.json`.
 The wysiwyg editor is retired from deployment; its tests are legacy.
 
+## Knowledge base
+
+Parity measurement is distilled in `knowledge/` — read `knowledge/INDEX.md`
+first, then query it: `/usr/bin/python3 knowledge/kb.py "your question"`
+(indexes INDEX / OO-SOURCE / GATES: register locations, gate commands, current
+scores, OO-source access). For depth, follow INDEX's cited sources
+(features.yaml, ledger, arc42).
+
 ## Structure
 
 ```

@@ -1,0 +1,71 @@
+# WO Knowledge Base — map of the machine
+
+**What this is:** the distilled, current-state index of how World-Office parity is
+*measured*. It does not duplicate sources — it points at them and carries the
+facts that change too often to trust to memory. Agents landing in this repo
+should read this file first, then pull details from the cited sources.
+
+Search it: `cd wo-test-harness && python3 knowledge/kb.py "your question"`
+
+## The registers (single sources of truth)
+
+| Register | Path | Contents |
+|---|---|---|
+| Feature register | `harness-graph/features.yaml` (+ `graph.json` via `seed.py`) | Every parity feature F-###, `parity: full\|partial\|missing`, `fidelity: L0–L4`, COVERS edges to tests; `select-tests.py` maps a diff → affected e2e tests (CI) |
+| Ledger (census) | `census/ledger/` (+ `census/ledger/build.py`) | 542 rows, fidelity scores L0–L4 per control; the "is anything missing" oracle |
+| Behavioral inventory | `census/behavioral-inventory.md` | BEH-01..16+ behavioral test types (live-editor input → asserted state); status flips are obvious PRs |
+| Gap triage | `census/ledger-gap.py`, `census/visual-triage.py` | Advisory AI/vision-LLM escalations; flip deliberately WITH the register row |
+| Architecture | `server/docs/arc42/` (13 docs) + `docs/arc42/` (harness) | The drawn architecture, decisions (09), risks (11), glossary (12) |
+| Roadmap | `server-leptos-port/ROADMAP.md` (mirror: codeberg/World-Office/server) | Phases, honesty notes, 2026-12-04 close-out |
+
+## The gate vocabulary (say it once, say it right)
+
+- **parity = behavior, not pixels**: `full | partial | missing` vs OnlyOffice
+  behavior (OO is the reference; declared divergences must be justified).
+- **fidelity ladder (L0–L4)**: L0 spec/XSD conformance · L1 canonical IR
+  snapshot · L2 box-tree geometry · L3 perceptual raster · L4 behavior/conversion
+  matrix.
+- **gaps**: `0 of 214 (ok 157, err 19, DEAD 0)` — run
+  `cd apps/web/apps/ribbon-leptos && bash gate/gaps.sh` (full report
+  `/tmp/wo-gaps.md`); `g<=0 && k>=157` is the campaign accept.
+- **A green gate never hides the gap**: "unwired/honest" failures are 500s, not
+  silent stubs; `STALE-DEFERRED` is a hard gate failure.
+
+## Current measured state (2026-12-04, base leptos-port 4bbf7b14)
+
+- Ribbon surface parity vs OnlyOffice: **COMPLETE** (wo-oosurface 15/15).
+  10/10 tabs PASS (home/draw/layout/links/protect/view/plugins/ai = 100%,
+  ins/review = 93% w/ 1 missing each, 0 findings, height 108 vs OO 116);
+  fullframe pixel-diff ≥ 90 (827×1064 match); gaps 0/214; spec --check up to
+  date (12 tabs / 56 groups / 205 controls).
+- Ledger: **L0 = 0** (L1 319 · L2 146 · L3 37 · L4 32); roundtrip 13/13.
+- AI: `gate/ai-roundtrip.sh` ALL PASS; provider default
+  `AI_BASE_URL=http://192.168.42.20:4000/v1` (single litellm, no new gateway;
+  key via `AI_API_KEY`/`LITELLM_API_KEY`); endpoints `GET /ai/config`,
+  `POST /ai/generate`, `GET /api/ai/tools`.
+- Converter splits (wo-refactor 9/9): docserver `lib.rs` 2854→341,
+  x2t 17 per-format modules (439 tests), ooxml `parts/*` (98 tests).
+
+## Where the gates live
+
+- Parity gates: `server-leptos-port/apps/web/apps/ribbon-leptos/gate/`
+  (`gaps.sh`, `ai-roundtrip.sh`, `oosurface/{capture,diff,parity,score-tab,
+  fullframe,wo-local-capture,require-surfaces}`, `review.cjs`, `revisions.*`,
+  `display-mode.cjs`, `insert-text.cjs`, `tools.cjs`).
+- Reconcile contract: `census/reconcile.py --check --seed-check` (CI);
+  `--side-by-side` (SIDE_BY_SIDE width/locale/gate); deep: `--interactions
+  --fx --geometry --visual --ai`.
+- Button-label vs *layout*: `census/layout-diff.py --tab X --wo <cap> --oo <cap>`
+  scores rows/groups/left-to-right order — label-SET census is blind to
+  "looks different" (see GATES.md / OO-SOURCE.md).
+
+## Quick facts that kept being re-derived
+
+- OO reference: see `OO-SOURCE.md` (source ships inside the documentserver
+  container — no GitHub clone needed; oo-rig rig on :8199).
+- Harness main is the deployable base; `server-leptos-port` is the active
+  port (mirrored to codeberg/World-Office/server `leptos-port`).
+- Campaign workers = 6× glm-5.3-flash @ litellm :4000; accept gates must be
+  per-task-ID files when parallel (`WO_GAPS_OUT`/`WO_GAPS_LOG`).
+- Never `cargo fmt --all` / sweep beyond scoped files; `git checkout --`
+  out-of-scope edits; a dirty merge-target is a park, not a failure.

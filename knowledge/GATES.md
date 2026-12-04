@@ -1,0 +1,67 @@
+# GATES — the parity contract, in one page
+
+The exact commands and vocabulary a gate runs. Run these on merged HEAD, not
+on your worktree alone — merged-state scoring is the only claim that counts.
+
+## Command strings (copy-paste, from repo root server-leptos-port)
+
+```sh
+# 1. Command dispatch density (the "gaps" gate)
+cd apps/web/apps/ribbon-leptos && bash gate/gaps.sh
+#    expect: GAPS 0 of 214 controls (ok 157, err 19, DEAD 0)
+#    full report lands in /tmp/wo-gaps.md  (env WO_GAPS_OUT/WO_GAPS_LOG override)
+
+# 2. Generated ribbon spec is authoritative + up to date
+node tools/gen-ribbon-spec.mjs --check
+#    expect: "up to date (12 tabs, 56 groups, 205 controls)"
+
+# 3. Surface parity vs OO — one log per tab, all must PASS
+#    (gate/oosurface/parity.sh per tab; score-tab.sh OO vs WO)
+for tab in home ins draw layout links review protect view plugins ai; do
+  bash apps/web/apps/ribbon-leptos/gate/oosurface/score-tab.sh "$tab"
+done
+#    PASS = coverage reports, 0 findings; 8 tabs at 100%, ins/review 93%
+#    (1 missing each — declared, in-spec), height [116, 108]
+
+# 4. Fullframe pixel parity (perceptual leg, L3)
+bash apps/web/apps/ribbon-leptos/gate/oosurface/fullframe.sh --min 90
+#    expect: OO 827x1064 == WO 827x1064 · sampled pixel match ≥ 90
+
+# 5. AI round-trip
+bash apps/web/apps/ribbon-leptos/gate/ai-roundtrip.sh   # expect: ALL PASS
+#    wired leg lands markdown; unwired leg stays honest, does not mutate doc.
+
+# 6. Rust unit/integration tests
+cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
+( cd apps/web/apps/ribbon-leptos && cargo test --lib )   # workspace member — cd in!
+```
+
+## Truths a worker must not re-derive
+
+- **`-p wo-ribbon-leptos` does not resolve** — the crate is not a root
+  workspace member. Always `( cd apps/web/apps/ribbon-leptos && cargo test --lib )`.
+- **A green gate never hides a gap.** Honest failure (500, loud error) is the
+  expected shape until a surface is real; a silent stub that makes the gate
+  green is a defect, not a win.
+- **Declared divergences live in features.yaml** (`divergence:` entries with
+  justification). A claim of parity without a divergence row for a known
+  difference is false advertising.
+- **Merged-HEAD scoring** — capture and score from the merge result; a
+  worktree alone can be green while the merged tree regresses (this has happened).
+
+## When a gate is red — triage order
+
+1. `GAPS > 0` → read `/tmp/wo-gaps.md`; classify each row
+   (real-missing / err-as-ok / DEAD-as-missing) — the oracle is the ledger's
+   `err`/`DEAD` semantics, not the count.
+2. parity tab red → re-run `score-tab.sh` alone; if the DOM moved,
+   re-capture `wo-local-capture.cjs` and compare rows/groups with
+   `layout-diff.py` (structure moved = layout regression, a different fix
+   than "label missing").
+3. fullframe red → geometry drift (canvas 1327×694 vs 1440×794 — normalize).
+4. AI red → provider reachability first: `GET /ai/config`,
+   `AI_BASE_URL` default `http://192.168.42.20:4000/v1`, key via
+   `AI_API_KEY`/`LITELLM_API_KEY`. A 401/`provider unreachable` is honest —
+   fix creds/network, not the handler.
+5. L4 probe red → harness probe bug (e.g. the link-dialog-l4 browser-launch
+   failure) — fix the PROBE, not the feature row, and re-score live.
