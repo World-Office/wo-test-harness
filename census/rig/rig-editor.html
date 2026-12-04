@@ -14,7 +14,11 @@
       title: "demo.docx",
       url: "http://host.docker.internal:8735/demo.docx",
       fileType: "docx",
-      key: "rig-demo-001",
+      // key: DS caches the document DEFINITION (incl. document.url) per key
+      // for the session; if a previous session opened the same key with a
+      // broken url (e.g. port stripped), every later load inherits the
+      // "Download failed" error state. Bump the key to force a fresh fetch.
+      key: "rig-demo-002",
       permissions: { edit: true, download: true, print: true, comment: true }
     },
     editorConfig: {

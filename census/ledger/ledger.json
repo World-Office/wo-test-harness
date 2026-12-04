@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-11-21T23:42:37.867381",
+ "generated": "2026-12-04T20:26:29.161355",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -9,11 +9,11 @@
   "L4 fidelity"
  ],
  "totals": {
-  "L0": 1,
-  "L1": 318,
+  "L0": 0,
+  "L1": 321,
   "L2": 146,
   "L3": 37,
-  "L4": 32
+  "L4": 33
  },
  "features": [
   {
@@ -4565,6 +4565,135 @@
    "evidence": [
     "1 OO fields: Update automatically",
     "L3 roundtrip ok [btn-datetime]: marker \"2026-11-02\" survived html->docx->html"
+   ]
+  },
+  {
+   "feature": "formatting.dlg-list-settings",
+   "cluster": "formatting",
+   "kind": "dialog",
+   "oo": [
+    {
+     "surface": "dialog:List settings",
+     "trigger": "menu-item:List settings",
+     "label": "List settings",
+     "fields": [
+      "Size",
+      "Number format",
+      "Font",
+      "Include level number",
+      "Start at",
+      "Restart list",
+      "Text indent",
+      "Follow number with",
+      "Add tab stop at"
+     ],
+     "buttons": [
+      "OK",
+      "Cancel"
+     ]
+    }
+   ],
+   "wo": {
+    "match": "bullets-numbering-dialog",
+    "where": "dialog:bullets-numbering-dialog"
+   },
+   "level": 1,
+   "evidence": [
+    "9 OO fields: Size, Number format, Font, Include level number, Start at, Restart list, Text indent, Follow number with, Add tab stop at"
+   ]
+  },
+  {
+   "feature": "formatting.dlg-menu-item-more-colors",
+   "cluster": "formatting",
+   "kind": "dialog",
+   "oo": [
+    {
+     "surface": "dialog:menu-item:More colors",
+     "trigger": "menu-item:More colors",
+     "label": "menu-item:More colors",
+     "fields": [
+      "R",
+      "G",
+      "B",
+      "#"
+     ],
+     "buttons": [
+      "Add",
+      "Cancel"
+     ]
+    }
+   ],
+   "wo": {
+    "match": "colors-dialog",
+    "where": "dialog:colors-dialog"
+   },
+   "level": 1,
+   "evidence": [
+    "4 OO fields: R, G, B, #"
+   ]
+  },
+  {
+   "feature": "formatting.dlg-paragraph-advanced-settings",
+   "cluster": "formatting",
+   "kind": "dialog",
+   "oo": [
+    {
+     "surface": "dialog:Paragraph - advanced settings",
+     "trigger": "ctx:Paragraph advanced settings",
+     "label": "Paragraph - advanced settings",
+     "fields": [
+      "Alignment",
+      "Outline level",
+      "Left",
+      "Right",
+      "Before",
+      "After",
+      "Don't add interval between paragraphs of the same style",
+      "Page break before",
+      "Keep lines together",
+      "Orphan control",
+      "Keep with next",
+      "Suppress line numbers",
+      "Strikethrough",
+      "Subscript",
+      "Double strikethrough",
+      "Small caps",
+      "Superscript",
+      "All caps",
+      "Spacing",
+      "Position",
+      "Ligatures",
+      "Default tab",
+      "Tab position",
+      "Alignment",
+      "Leader",
+      "Top",
+      "Left",
+      "Bottom",
+      "Right"
+     ],
+     "buttons": [
+      "Indents & spacing",
+      "Line & page breaks",
+      "Borders & Fill",
+      "Font",
+      "Tabs",
+      "Paddings",
+      "Specify",
+      "Remove",
+      "Remove all",
+      "OK",
+      "Cancel"
+     ]
+    }
+   ],
+   "wo": {
+    "match": "paragraph-settings-dialog",
+    "where": "dialog:paragraph-settings-dialog"
+   },
+   "level": 1,
+   "evidence": [
+    "29 OO fields: Alignment, Outline level, Left, Right, Before, After, Don't add interval between paragraphs of the same style, Page break before, Keep lines together, Orphan control, Keep with next, Suppress line numbers"
    ]
   },
   {
@@ -10367,9 +10496,12 @@
     "match": "link-dialog",
     "where": "dialog:link-dialog"
    },
-   "level": 0,
+   "level": 4,
    "evidence": [
-    "L4 probe BROKEN (recapture link-dialog-l4.test.mjs): browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /home/weiss/.cache/ms-playwright/chromium_headless_shell-1228/chr"
+    "L4 link-dialog field parity: 2/2 OO fields covered {'Text to display': 'Text to display', 'URL': 'URL'}",
+    "L2 act: URL field + Insert produced <a href> in #editor (probe)",
+    "L4 act: Text to display drove the anchor text (probe)",
+    "opened via real route: click #btn-link (toolbar Insert link)"
    ]
   },
   {

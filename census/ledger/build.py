@@ -98,6 +98,13 @@ ALIASES = {
     # backstage: OO File-screen section -> WO backstage row
     "protection": "protect",
     # --- dialogs: OO dialog title -> WO dialog id (from census-wo-dialogs) ---
+    # --- OO Home-tab formatting-cluster dialogs (census-oo-dialogs --home):
+    # OO 9.4 keeps these OFF the ribbon — "List settings" opens from the
+    # bullets/numbering/multilevel split menus, "Paragraph - advanced
+    # settings" (with its Font/Tabs/Borders pages) from the canvas context
+    # menu. WO counterparts are real, censused dialogs (census-wo-dialogs).
+    "list settings": "bullets-numbering-dialog",
+    "paragraph advanced settings": "paragraph-settings-dialog",
     # --- dialogs: OO dialog title -> WO dialog id (from census-wo-dialogs) ---
     "bookmarks": "bookmark-dialog", "bookmark": "bookmark-dialog",
     "plugin manager": "plugins-dialog", "plugins": "plugins-dialog",
@@ -561,6 +568,13 @@ if acts_path.exists():
 # result is L2 evidence; fold it in so the ledger tracks the runner, not
 # just the coarse probe. (Runner may be ahead: menus, dialogs, view state.)
 cr_path = HERE / "../../../server/tests/parity/contract-results.json"
+if not cr_path.exists():
+    # no server sibling in this checkout (agent worktrees, CI) — fall back to
+    # the vendored runner-evidence snapshot the ledger was last built from
+    # (census/ledger/contract-results.json, server @ 6a6c203d). Refreshing the
+    # snapshot = deliberate PR copied from the server repo, never a silent
+    # re-derivation: the build stays deterministic from committed artifacts.
+    cr_path = HERE / "contract-results.json"
 _cr_promoted = 0
 if cr_path.exists():
     try:
