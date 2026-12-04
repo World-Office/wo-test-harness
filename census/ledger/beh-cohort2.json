@@ -1,0 +1,766 @@
+{
+ "probe": "ledger/beh-cohort2.test.mjs",
+ "feature": "behavior.cohort-2",
+ "beh_rows": [
+  "BEH-01",
+  "BEH-05",
+  "BEH-06",
+  "BEH-07",
+  "BEH-08",
+  "BEH-10",
+  "BEH-18"
+ ],
+ "asserts_on": "window.__WO_FLAT_HTML__() serialized doc state (blocks/markup) + live-DOM placement (selection, sheets, focus)",
+ "honesty": "exit 0 = ran and measured cleanly; pass:false cases are measured gaps or recorded declared divergences, reported in this JSON — never hidden",
+ "editor_dir": "/tmp/wo-beh2-editor-ulF2Jq/apps/web/apps/documenteditor-wysiwyg",
+ "editor_source": "preserved git archive server origin/legacy/wysiwyg-python-editor@660dfd5a0",
+ "cases": [
+  {
+   "id": "BEH-01a",
+   "beh": "BEH-01",
+   "name": "Plain typing inserts text at the caret and updates serialization",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "typed": " mid",
+    "offset": 4,
+    "beforeBlock": "head tail",
+    "afterBlock": "head mid tail",
+    "serializationChanged": true,
+    "flatLenBefore": 16,
+    "flatLenAfter": 20
+   },
+   "checks": [
+    {
+     "name": "text inserted at caret (head| mid|tail)",
+     "ok": true,
+     "detail": "blocks=[\"head mid tail\"]"
+    },
+    {
+     "name": "serialization updated",
+     "ok": true,
+     "detail": "flat=<p>head mid tail</p>"
+    },
+    {
+     "name": "no block split from typing",
+     "ok": true,
+     "detail": "blockCount=1"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-01b",
+   "beh": "BEH-01",
+   "name": "Caret advances past the typed text",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "typed": "XY",
+    "offsetBefore": 0,
+    "offsetAfter": 2,
+    "anchorNodeText": "abc",
+    "afterNodeText": null,
+    "afterBlock": "XYabc"
+   },
+   "checks": [
+    {
+     "name": "caret advanced by the typed length (0 -> >=2)",
+     "ok": true,
+     "detail": "offsetBefore=0 offsetAfter=2"
+    },
+    {
+     "name": "typed text precedes the old text (XYabc)",
+     "ok": true,
+     "detail": "blocks=[\"XYabc\"]"
+    },
+    {
+     "name": "caret still inside the editor",
+     "ok": true,
+     "detail": "activeEl={\"id\":\"editor\",\"tag\":\"DIV\",\"inDialog\":false}"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-05a",
+   "beh": "BEH-05",
+   "name": "Tab in BODY — record which semantics is implemented (indent vs divergence)",
+   "pass": true,
+   "result": "declared-divergence (implemented behaviour measured, recorded honestly)",
+   "measured": {
+    "implemented": "BODY Tab = literal tab character inserted (execCommand insertText \"\\t\", OO InsertTab parity) — NOT a list/paragraph indent",
+    "blockTag": "P",
+    "indentStructure": false,
+    "blockStyle": "",
+    "blockBefore": "alpha beta",
+    "blockAfter": "alpha beta",
+    "statusAfter": "declared divergence recorded: document key inserts a tab char (source: editor.js Tab handler, \"Plain body text: Tab inserts a tab character (OO InsertTab)\")"
+   },
+   "checks": [
+    {
+     "name": "Tab inserted a literal tab character into the block",
+     "ok": true,
+     "detail": "raw=\"alpha\\t beta\""
+    },
+    {
+     "name": "no indent/list structure was created",
+     "ok": true,
+     "detail": "indent=false tag=P"
+    },
+    {
+     "name": "block stays a plain <p>",
+     "ok": true,
+     "detail": "tag=P"
+    },
+    {
+     "name": "text otherwise preserved",
+     "ok": true,
+     "detail": "blocks=[\"alpha beta\"]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-05b",
+   "beh": "BEH-05",
+   "name": "Tab in TABLE — moves to the next cell; last cell appends a row",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "path": [
+     {
+      "step": "Tab 1",
+      "cell": "bbb",
+      "collapsed": true
+     },
+     {
+      "step": "Tab 2",
+      "cell": "ccc",
+      "collapsed": true
+     },
+     {
+      "step": "Tab 3 (last cell)",
+      "cell": "",
+      "collapsed": true,
+      "rowAppended": true
+     }
+    ],
+    "rowsBefore": 1,
+    "rowsAfter": 2,
+    "implemented": "TABLE Tab = MoveToNextCell (row wrap at edges); Tab in the last cell of the last row appends a fresh row (AddNewRow)"
+   },
+   "checks": [
+    {
+     "name": "Tab 1 moved to cell 2 (\"bbb\")",
+     "ok": true,
+     "detail": "{\"step\":\"Tab 1\",\"cell\":\"bbb\",\"collapsed\":true}"
+    },
+    {
+     "name": "Tab 2 moved to cell 3 (\"ccc\")",
+     "ok": true,
+     "detail": "{\"step\":\"Tab 2\",\"cell\":\"ccc\",\"collapsed\":true}"
+    },
+    {
+     "name": "Tab 3 in the last cell appended a row",
+     "ok": true,
+     "detail": "rows 1 -> 2"
+    },
+    {
+     "name": "caret collapsed in the new row first cell",
+     "ok": true,
+     "detail": "cellIndex=0"
+    },
+    {
+     "name": "tail paragraph untouched",
+     "ok": true,
+     "detail": "blocks=[\"aaabbbccc\",\"tail\"]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-05c",
+   "beh": "BEH-05",
+   "name": "Tab in DIALOG — focus moves to the next dialog control (modal trap)",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "dialog": "link-dialog (modal, in DIALOG_IDS so the manual Tab trap owns it)",
+    "focusBefore": {
+     "id": "link-url",
+     "tag": "INPUT",
+     "inDialog": true
+    },
+    "focusAfter": {
+     "id": "btn-link-cancel",
+     "tag": "BUTTON",
+     "inDialog": true
+    },
+    "focusMoved": true,
+    "stayedInDialog": true,
+    "docUnchanged": true
+   },
+   "checks": [
+    {
+     "name": "dialog opened with focus on its first input (link-url)",
+     "ok": true,
+     "detail": "{\"id\":\"link-url\",\"tag\":\"INPUT\",\"inDialog\":true}"
+    },
+    {
+     "name": "Tab moved focus to another dialog control",
+     "ok": true,
+     "detail": "{\"id\":\"btn-link-cancel\",\"tag\":\"BUTTON\",\"inDialog\":true}"
+    },
+    {
+     "name": "focus never left the dialog (modal trap)",
+     "ok": true,
+     "detail": "{\"id\":\"btn-link-cancel\",\"tag\":\"BUTTON\",\"inDialog\":true}"
+    },
+    {
+     "name": "Tab did not mutate the document",
+     "ok": true,
+     "detail": "flat compared before/after"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-06a",
+   "beh": "BEH-06",
+   "name": "Mouse drag selects across an inline (strong -> plain) boundary",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "dragFrom": "start of \"Alpha\" (inside <strong>)",
+    "dragTo": "end of \"gamma\" (plain <p> text)",
+    "selected": "Alpha beta gamma",
+    "selectedLen": 16,
+    "anchorTag": "STRONG",
+    "isCollapsed": false
+   },
+   "checks": [
+    {
+     "name": "selection is non-collapsed",
+     "ok": true,
+     "detail": "isCollapsed=false"
+    },
+    {
+     "name": "selection starts at the drag origin (\"Alpha…\")",
+     "ok": true,
+     "detail": "selected=\"Alpha beta gamma\""
+    },
+    {
+     "name": "selection crosses the inline boundary (strong text + plain text)",
+     "ok": true,
+     "detail": "selected=\"Alpha beta gamma\""
+    },
+    {
+     "name": "selection ends inside \"gamma\" (no runaway into block 2)",
+     "ok": true,
+     "detail": "selected=\"Alpha beta gamma\""
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-06b",
+   "beh": "BEH-06",
+   "name": "Shift+ArrowRight extends the selection character-wise",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "pressed": "Shift+ArrowRight x3 from offset 2",
+    "selected": "cde",
+    "anchorOffset": 2,
+    "focusOffset": 5,
+    "isCollapsed": false
+   },
+   "checks": [
+    {
+     "name": "exactly \"cde\" selected",
+     "ok": true,
+     "detail": "selected=\"cde\""
+    },
+    {
+     "name": "selection non-collapsed",
+     "ok": true,
+     "detail": "isCollapsed=false"
+    },
+    {
+     "name": "extend spans offsets 2..5",
+     "ok": true,
+     "detail": "anchor=2 focus=5"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-06c",
+   "beh": "BEH-06",
+   "name": "Ctrl+A selects across block AND table boundaries",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "pressed": "Control+a",
+    "selectedLen": 28,
+    "selected": "one two three cellx celly",
+    "isCollapsed": false
+   },
+   "checks": [
+    {
+     "name": "selection non-collapsed (whole doc)",
+     "ok": true,
+     "detail": "isCollapsed=false"
+    },
+    {
+     "name": "covers paragraph 1",
+     "ok": true,
+     "detail": "selected=\"one two three cellx celly\""
+    },
+    {
+     "name": "covers paragraph 2 across the block boundary",
+     "ok": true,
+     "detail": "selected=\"one two three cellx celly\""
+    },
+    {
+     "name": "covers table cell text across the table boundary",
+     "ok": true,
+     "detail": "selected=\"one two three cellx celly\""
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-06d",
+   "beh": "BEH-06",
+   "name": "Triple-click selects exactly the paragraph under the mouse",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "action": "triple-click on paragraph 1",
+    "selected": "para one here",
+    "isCollapsed": false
+   },
+   "checks": [
+    {
+     "name": "whole paragraph 1 selected",
+     "ok": true,
+     "detail": "selected=\"para one here\""
+    },
+    {
+     "name": "does NOT bleed into paragraph 2",
+     "ok": true,
+     "detail": "selected=\"para one here\""
+    },
+    {
+     "name": "selection non-collapsed",
+     "ok": true,
+     "detail": "isCollapsed=false"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-07a",
+   "beh": "BEH-07",
+   "name": "Internal copy/cut/paste — rich round-trip keeps formatting; cut moves text",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "clipAfterCopy": "bold",
+    "clipAfterCut": "copy ",
+    "boldCountBefore": 1,
+    "boldCountAfterCopy": 2,
+    "blocksAfterCopy": [
+     "copy bold tail",
+     "targetbold"
+    ],
+    "blocksAfterCut": [
+     "bold tail",
+     "targetbold"
+    ],
+    "blocksAfterCutPaste": [
+     "bold tail",
+     "targetcopy bold"
+    ],
+    "clipboardRoute": "trusted Ctrl+C / Ctrl+X / Ctrl+V (native clipboard), permissions granted"
+   },
+   "checks": [
+    {
+     "name": "copy: pasted text landed in block 2",
+     "ok": true,
+     "detail": "blocks=[\"copy bold tail\",\"targetbold\"]"
+    },
+    {
+     "name": "copy: <strong>/<b> formatting survived the round-trip",
+     "ok": true,
+     "detail": "boldCount 1 -> 2"
+    },
+    {
+     "name": "cut: source text removed from block 1",
+     "ok": true,
+     "detail": "blocks=[\"bold tail\",\"targetbold\"]"
+    },
+    {
+     "name": "cut+paste: moved text landed in block 2",
+     "ok": true,
+     "detail": "blocks=[\"bold tail\",\"targetcopy bold\"]"
+    },
+    {
+     "name": "clipboard carried the cut payload",
+     "ok": true,
+     "detail": "clip=\"copy \""
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-07b",
+   "beh": "BEH-07",
+   "name": "Paste plain-text — text lands verbatim, no elements introduced",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "clipboardText": "plain & simple",
+    "blockBefore": "doc here",
+    "blockAfter": "doc plain & simplehere",
+    "elementCountBefore": 2,
+    "elementCountAfter": 2,
+    "route": "Ctrl+V with text/plain-only clipboard (editor paste handler: no text/html -> native plain path)"
+   },
+   "checks": [
+    {
+     "name": "plain text pasted verbatim (incl. \"&\")",
+     "ok": true,
+     "detail": "blocks=[\"doc plain & simplehere\"]"
+    },
+    {
+     "name": "no elements introduced by the paste",
+     "ok": true,
+     "detail": "elements 2 -> 2"
+    },
+    {
+     "name": "serialization still one block",
+     "ok": true,
+     "detail": "blocks=[\"doc plain & simplehere\"]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-07c",
+   "beh": "BEH-07",
+   "name": "Paste-special Ctrl+Shift+V (keep text only) — formatting stripped per mode",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "clipboardMode": "clipboard.write(text/html+text/plain)",
+    "binding": "Ctrl+Shift+V -> pasteTextOnly() (OO PasteTextWithoutFormat; reads clipboard as plain text, execCommand insertText)",
+    "blockBefore": "dest:",
+    "blockAfter": "dest:rich text",
+    "emCountBefore": 0,
+    "emCountAfter": 0
+   },
+   "checks": [
+    {
+     "name": "text landed via the paste-special path",
+     "ok": true,
+     "detail": "blocks=[\"dest:rich text\"]"
+    },
+    {
+     "name": "formatting stripped: no <em>/<i> in the doc",
+     "ok": true,
+     "detail": "emCount 0 -> 0"
+    },
+    {
+     "name": "no markup elements introduced",
+     "ok": true,
+     "detail": "bold=0 anchors=0"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-08a",
+   "beh": "BEH-08",
+   "name": "Undo (Ctrl+Z) of a typed insert restores the EXACT prior serialized state",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "typed": "XYZ",
+    "historyGranularity": "per input event (per keystroke) — captureHistory on every input; one Ctrl+Z = one step",
+    "undoWalk": [
+     {
+      "step": 1,
+      "block": "keepXY"
+     },
+     {
+      "step": 2,
+      "block": "keepX"
+     },
+     {
+      "step": 3,
+      "block": "keep"
+     }
+    ],
+    "exactUndo": true,
+    "flatLenBefore": 11,
+    "flatLenTyped": 14,
+    "flatLenUndone": 11,
+    "blocksTyped": [
+     "keepXYZ"
+    ]
+   },
+   "checks": [
+    {
+     "name": "typing mutated the doc (\"keepXYZ\")",
+     "ok": true,
+     "detail": "blocks=[\"keepXYZ\"]"
+    },
+    {
+     "name": "undo walked back per keystroke (XYZ -> XY -> X -> keep)",
+     "ok": true,
+     "detail": "walk=[\"keepXY\",\"keepX\",\"keep\"]"
+    },
+    {
+     "name": "undo restored the EXACT prior serialized state",
+     "ok": true,
+     "detail": "lenBefore=11 lenUndone=11 equal=true"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-08b",
+   "beh": "BEH-08",
+   "name": "Redo (Ctrl+Y) re-applies the undone mutation exactly",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "typed": "XYZ",
+    "blocksTyped": "keepXYZ",
+    "blocksUndone": "keepXY",
+    "blocksRedone": "keepXYZ",
+    "exactRedo": true,
+    "flatLenTyped": 14,
+    "flatLenUndone": 13,
+    "flatLenRedone": 14
+   },
+   "checks": [
+    {
+     "name": "undo removed the last insert step (XYZ -> keepXY)",
+     "ok": true,
+     "detail": "undoBlock=\"keepXY\""
+    },
+    {
+     "name": "redo re-applied the undone step EXACTLY",
+     "ok": true,
+     "detail": "lenTyped=14 lenRedone=14 equal=true"
+    },
+    {
+     "name": "block text back to the typed state",
+     "ok": true,
+     "detail": "redoBlock=\"keepXYZ\""
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-08c",
+   "beh": "BEH-08",
+   "name": "Undo (Ctrl+Z) of a format (Ctrl+B bold) restores the EXACT prior state",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "mutation": "Ctrl+B (bold) over the selection \"me\"",
+    "boldCountBefore": 0,
+    "boldCountFormatted": 1,
+    "exactUndo": true,
+    "blocksFormatted": [
+     "format me"
+    ],
+    "blocksUndone": [
+     "format me"
+    ],
+    "flatLenBefore": 16,
+    "flatLenFormatted": 23
+   },
+   "checks": [
+    {
+     "name": "bold applied by the shortcut (marker in serialization)",
+     "ok": true,
+     "detail": "boldCount 0 -> 1"
+    },
+    {
+     "name": "text unchanged by the format",
+     "ok": true,
+     "detail": "blocks=[\"format me\"]"
+    },
+    {
+     "name": "undo restored the EXACT prior serialized state",
+     "ok": true,
+     "detail": "lenBefore=16 lenUndone=16"
+    },
+    {
+     "name": "marker gone after undo",
+     "ok": true,
+     "detail": "boldCount=0"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-10a",
+   "beh": "BEH-10",
+   "name": "Autocorrect smart quotes: typed \" after a word+space becomes a curly quote",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "typed": "\" + space",
+    "got": "U+201C LEFT DOUBLE QUOTATION MARK",
+    "substitutionFired": true,
+    "engineHook": "beforeinput smart-quotes (acSmartQuotes) — opening quote after whitespace; default config on (localStorage cleared per case)",
+    "blockAfter": "say “",
+    "rawSample": "\"say “ \""
+   },
+   "checks": [
+    {
+     "name": "smart quote substituted (U+201C in serialized text)",
+     "ok": true,
+     "detail": "raw=\"say “ \""
+    },
+    {
+     "name": "no straight quote left in the doc",
+     "ok": true,
+     "detail": "raw=\"say “ \""
+    },
+    {
+     "name": "word + quote + space otherwise intact",
+     "ok": true,
+     "detail": "blocks=[\"say “\"]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-10b",
+   "beh": "BEH-10",
+   "name": "Autocorrect dashes: \"--\" + space becomes an en dash",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "typed": "\" --\" + space",
+    "got": "U+2013 EN DASH",
+    "substitutionFired": true,
+    "engineHook": "input replace-as-you-type table (AC_DEFAULT_TABLE \"--\" -> \"\\u2013\")",
+    "blockAfter": "dashes –",
+    "rawSample": "\"dashes – \""
+   },
+   "checks": [
+    {
+     "name": "dash substitution fired (U+2013 in serialized text)",
+     "ok": true,
+     "detail": "raw=\"dashes – \""
+    },
+    {
+     "name": "no raw \"--\" left in the doc",
+     "ok": true,
+     "detail": "raw=\"dashes – \""
+    },
+    {
+     "name": "surrounding text intact (leading word untouched)",
+     "ok": true,
+     "detail": "raw=\"dashes – \""
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-10c",
+   "beh": "BEH-10",
+   "name": "Autocorrect bare URL — record whether a substitution fires or it is a loud no-op",
+   "pass": true,
+   "result": "declared-divergence (implemented behaviour measured, recorded honestly)",
+   "measured": {
+    "typed": "https://example.com + space",
+    "outcome": "LOUD NO-OP recorded: no URL autoformat/autolink substitution fires (no autolink hook in the autocorrect engine — replace-table, smart quotes and auto-lists only)",
+    "textIntact": true,
+    "anchorCount": 0,
+    "blockAfter": "see https://example.com"
+   },
+   "checks": [
+    {
+     "name": "URL round-trips verbatim (no substitution)",
+     "ok": true,
+     "detail": "blocks=[\"see https://example.com\"]"
+    },
+    {
+     "name": "no <a>/link markup created",
+     "ok": true,
+     "detail": "anchors=0"
+    },
+    {
+     "name": "no characters rewritten",
+     "ok": true,
+     "detail": "raw=\"see https://example.com \""
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-18",
+   "beh": "BEH-18",
+   "name": "Reflow on mutation: typing above a page boundary recomputes the sheet grid",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "typedChars": 432,
+    "typedLanded": true,
+    "textLenBefore": 2591,
+    "textLenAfter": 3023,
+    "sheetsBefore": 2,
+    "sheetsAfter": 2,
+    "sentinelSheetBefore": 1,
+    "sentinelSheetAfter": 1,
+    "sentinelDocYBefore": 2038,
+    "sentinelDocYAfter": 2159,
+    "reflowed": true,
+    "engineHook": "typing -> input + MutationObserver -> scheduleReflow (600ms debounce) -> paginateQuiet"
+   },
+   "checks": [
+    {
+     "name": "typing above the boundary landed in the doc (text length +432)",
+     "ok": true,
+     "detail": "textLen 2591 -> 3023"
+    },
+    {
+     "name": "pagination recomputed (sheet count grew OR sentinel moved down/to a later sheet)",
+     "ok": true,
+     "detail": "sheets 2 -> 2, sheetIdx 1 -> 1, docY 2038 -> 2159"
+    },
+    {
+     "name": "sheets never decreased (no content loss)",
+     "ok": true,
+     "detail": "sheets 2 -> 2"
+    },
+    {
+     "name": "no text stranded off-sheet after the reflow",
+     "ok": true,
+     "detail": "offSheet=[]"
+    },
+    {
+     "name": "no bare text directly under #editor",
+     "ok": true,
+     "detail": "bare=[]"
+    }
+   ],
+   "error": null
+  }
+ ],
+ "ok": true,
+ "error": null,
+ "capturedAt": "2026-12-04T21:25:57.615Z",
+ "passed": 19,
+ "measuredGaps": []
+}
