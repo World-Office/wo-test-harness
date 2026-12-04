@@ -9,23 +9,6 @@ census ceiling, 'deficit 3' lives here) · **L2** acts (behavior probe) ·
 registered park: a deliberately deferred capability plane, declared
 LOUD as a divergence row (never a silent stub).
 
-## references — 15 features (L0:1 L1:6 L3:1)
-- ❌ L0 **dialog.link-dialog.l4** [dialog] (2 OO fields) → WO: link-dialog
-- 🔲 L1 **references.add-text** [control] → WO: btn-addtext
-- 🔲 L1 **references.bookmark** [control] → WO: bookmark-dialog
-- 🔲 L1 **references.cross-reference** [control] → WO: crossref-dialog
-- 🔲 L1 **references.dlg-bookmarks** [dialog] (2 OO fields) → WO: bookmark-dialog
-- 🔲 L1 **references.dlg-insert-caption** [dialog] (8 OO fields) → WO: insertCaption
-- 🔲 L1 **references.dlg-cross-reference** [dialog] (5 OO fields) → WO: crossref-dialog
-- ✅ L2 **references.footnote** [control] → WO: insertFootnote
-- ✅ L2 **references.caption** [control] → WO: insertCaption
-- ✅ L3 **references.link** [control] → WO: link
-- ✅ L4 **dialog.bookmark-dialog.l4** [dialog] (1 OO fields) → WO: bookmark-l4 (bookmark-dialog-l4.test.mjs)
-- ✅ L4 **dialog.toc-dialog.l4** [dialog] (7 OO fields) → WO: toc-l4 (toc-dialog-l4.test.mjs)
-- ✅ L4 **dialog.crossref-dialog.l4** [dialog] (5 OO fields) → WO: crossref-l4 (crossref-dialog-l4.test.mjs)
-- ✅ L4 **dialog.caption-dialog.l4** [dialog] (8 OO fields) → WO: caption-l4 (caption-dialog-l4.test.mjs)
-- ✅ L4 **dialog.tableoffigures-dialog.l4** [dialog] (7 OO fields) → WO: tableoffigures-l4 (tableoffigures-dialog-l4.test.mjs)
-
 ## file — 39 features (L0:0 L1:30 L3:0)
 - 🔲 L1 **file.file** [control] → WO: btn-textfile
 - 🔲 L1 **file.home** [control] → WO: tab:home
@@ -67,13 +50,16 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L2 **shortcut.saveas** [shortcut] → WO: Ctrl+Shift+S (export backstage pane)
 - ✅ L2 **shortcut.openfilepanel** [shortcut] → WO: Ctrl+Alt+F (openBackstage("open") + focus recent-files rail)
 
-## formatting — 59 features (L0:0 L1:8 L3:22)
+## formatting — 62 features (L0:0 L1:11 L3:22)
 - 🔲 L1 **formatting.increment-font-size-ctrl** [control] → WO: font-size
 - 🔲 L1 **formatting.decrement-font-size-ctrl** [control] → WO: font-size
 - 🔲 L1 **formatting.highlight-color** [control] → WO: highlight-color
 - 🔲 L1 **formatting.font-color** [control] → WO: text-color
 - 🔲 L1 **formatting.replace-ctrl-h** [control] → WO: btn-replace
 - 🔲 L1 **formatting.select-all-ctrl-a** [control] → WO: selectAll
+- 🔲 L1 **formatting.dlg-list-settings** [dialog] (9 OO fields) → WO: bullets-numbering-dialog
+- 🔲 L1 **formatting.dlg-menu-item-more-colors** [dialog] (4 OO fields) → WO: colors-dialog
+- 🔲 L1 **formatting.dlg-paragraph-advanced-settings** [dialog] (29 OO fields) → WO: paragraph-settings-dialog
 - 🔲 L1 **shortcut.copyformat** [shortcut] → WO: Ctrl+Alt+C (format painter — captures inline + semantic char formatting)
 - 🔲 L1 **shortcut.pasteformat** [shortcut] → WO: Ctrl+Alt+V (format painter — applies to next selection as style span)
 - ✅ L2 **formatting.font** [control] → WO: font-family
@@ -316,6 +302,23 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L4 **dialog.margins-dialog.l4** [dialog] (8 OO fields) → WO: page-setup-dialog
 - ✅ L4 **dialog.page-size-dialog.l4** [dialog] (3 OO fields) → WO: page-setup-dialog
 - ✅ L4 **dialog.columns-dialog.l4** [dialog] (5 OO fields) → WO: columns-dialog
+
+## references — 15 features (L0:0 L1:6 L3:1)
+- 🔲 L1 **references.add-text** [control] → WO: btn-addtext
+- 🔲 L1 **references.bookmark** [control] → WO: bookmark-dialog
+- 🔲 L1 **references.cross-reference** [control] → WO: crossref-dialog
+- 🔲 L1 **references.dlg-bookmarks** [dialog] (2 OO fields) → WO: bookmark-dialog
+- 🔲 L1 **references.dlg-insert-caption** [dialog] (8 OO fields) → WO: insertCaption
+- 🔲 L1 **references.dlg-cross-reference** [dialog] (5 OO fields) → WO: crossref-dialog
+- ✅ L2 **references.footnote** [control] → WO: insertFootnote
+- ✅ L2 **references.caption** [control] → WO: insertCaption
+- ✅ L3 **references.link** [control] → WO: link
+- ✅ L4 **dialog.link-dialog.l4** [dialog] (2 OO fields) → WO: link-dialog
+- ✅ L4 **dialog.bookmark-dialog.l4** [dialog] (1 OO fields) → WO: bookmark-l4 (bookmark-dialog-l4.test.mjs)
+- ✅ L4 **dialog.toc-dialog.l4** [dialog] (7 OO fields) → WO: toc-l4 (toc-dialog-l4.test.mjs)
+- ✅ L4 **dialog.crossref-dialog.l4** [dialog] (5 OO fields) → WO: crossref-l4 (crossref-dialog-l4.test.mjs)
+- ✅ L4 **dialog.caption-dialog.l4** [dialog] (8 OO fields) → WO: caption-l4 (caption-dialog-l4.test.mjs)
+- ✅ L4 **dialog.tableoffigures-dialog.l4** [dialog] (7 OO fields) → WO: tableoffigures-l4 (tableoffigures-dialog-l4.test.mjs)
 
 ## protect — 2 features (L0:0 L1:0 L3:0)
 - ✅ L2 **protect.encrypt** [control] → WO: protectDialog

@@ -1,6 +1,6 @@
 {
  "engine": "oo-rig",
- "capturedAt": "2026-10-27T11:31:08.539Z",
+ "capturedAt": "2026-12-04T19:24:00.975Z",
  "dialogs": [
   {
    "tab": "ins",
@@ -802,6 +802,308 @@
      "h": 389
     }
    }
+  },
+  {
+   "tab": "home",
+   "trigger": {
+    "id": "",
+    "label": "multilevel list",
+    "tip": "",
+    "via": "menu-item:List settings"
+   },
+   "dialog": {
+    "frame": "index.html",
+    "title": "List settings",
+    "tabs": [],
+    "fields": [
+     {
+      "label": "Size",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Number format",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Font",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Include level number",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Start at",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Restart list",
+      "tag": "input",
+      "type": "checkbox"
+     },
+     {
+      "label": "Text indent",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Follow number with",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Add tab stop at",
+      "tag": "input",
+      "type": "checkbox"
+     }
+    ],
+    "buttons": [
+     "OK",
+     "Cancel"
+    ],
+    "rect": {
+     "w": 415,
+     "h": 462
+    }
+   },
+   "routes": [
+    "menu-item:List settings",
+    "menu-item:List settings",
+    "menu-item:List settings"
+   ]
+  },
+  {
+   "tab": "home",
+   "trigger": {
+    "id": "",
+    "label": "shading",
+    "tip": "",
+    "via": "menu-item:More colors"
+   },
+   "dialog": {
+    "frame": "index.html",
+    "title": "",
+    "tabs": [],
+    "fields": [
+     {
+      "label": "R",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "G",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "B",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "#",
+      "tag": "input",
+      "type": "text"
+     }
+    ],
+    "buttons": [
+     "Add",
+     "Cancel"
+    ],
+    "rect": {
+     "w": 356,
+     "h": 280
+    }
+   },
+   "routes": [
+    "menu-item:More colors"
+   ]
+  },
+  {
+   "tab": "home",
+   "trigger": {
+    "id": "",
+    "label": "context menu",
+    "tip": "",
+    "via": "ctx:Paragraph advanced settings"
+   },
+   "dialog": {
+    "frame": "index.html",
+    "title": "Paragraph - advanced settings",
+    "tabs": [],
+    "fields": [
+     {
+      "label": "Alignment",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Outline level",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Left",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Right",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Before",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "After",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Don't add interval between paragraphs of the same style",
+      "tag": "input",
+      "type": "checkbox"
+     },
+     {
+      "label": "Page break before",
+      "tag": "input",
+      "type": "checkbox"
+     },
+     {
+      "label": "Keep lines together",
+      "tag": "input",
+      "type": "checkbox"
+     },
+     {
+      "label": "Orphan control",
+      "tag": "input",
+      "type": "checkbox"
+     },
+     {
+      "label": "Keep with next",
+      "tag": "input",
+      "type": "checkbox"
+     },
+     {
+      "label": "Suppress line numbers",
+      "tag": "input",
+      "type": "checkbox"
+     },
+     {
+      "label": "Strikethrough",
+      "tag": "input",
+      "type": "checkbox"
+     },
+     {
+      "label": "Subscript",
+      "tag": "input",
+      "type": "checkbox"
+     },
+     {
+      "label": "Double strikethrough",
+      "tag": "input",
+      "type": "checkbox"
+     },
+     {
+      "label": "Small caps",
+      "tag": "input",
+      "type": "checkbox"
+     },
+     {
+      "label": "Superscript",
+      "tag": "input",
+      "type": "checkbox"
+     },
+     {
+      "label": "All caps",
+      "tag": "input",
+      "type": "checkbox"
+     },
+     {
+      "label": "Spacing",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Position",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Ligatures",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Default tab",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Tab position",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Alignment",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Leader",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Top",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Left",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Bottom",
+      "tag": "input",
+      "type": "text"
+     },
+     {
+      "label": "Right",
+      "tag": "input",
+      "type": "text"
+     }
+    ],
+    "buttons": [
+     "Indents & spacing",
+     "Line & page breaks",
+     "Borders & Fill",
+     "Font",
+     "Tabs",
+     "Paddings",
+     "Specify",
+     "Remove",
+     "Remove all",
+     "OK",
+     "Cancel"
+    ],
+    "rect": {
+     "w": 559,
+     "h": 430
+    }
+   },
+   "routes": [
+    "ctx:Paragraph advanced settings"
+   ]
   }
  ]
 }
