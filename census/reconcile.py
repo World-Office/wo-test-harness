@@ -36,7 +36,7 @@ and exits 1 until a human edits MAP/a register row.
 
 Usage:
   WO_SERVER_DIR=/path/to/World-Office/server /usr/bin/python3 census/reconcile.py \
-      [--skip-capture] [--apply-register] [--seed-check] [--check] [--self-test]
+      [--skip-capture] [--apply-register] [--seed-check] [--check] [--deep] [--self-test]
 """
 from __future__ import annotations
 
@@ -584,6 +584,39 @@ def run_chrome(server: Path, out: Path, mode: str = "rust") -> int:
     return subprocess.run(cmd, cwd=HERE).returncode
 
 
+# --- deep point-probe tier (census/probe-inventory.md, "permanent · --deep") --
+# The ad-hoc point probes that have become PERMANENT offline gates, consolidated
+# here so one reconcile invocation (--deep) shells them all instead of N ad-hoc
+# commands. Every entry is offline, deterministic and write-free, so
+# `--check --deep` stays a zero-write CI gate. argv[0] "node" resolves to the
+# PATH node at run time; everything else runs under sys.executable.
+DEEP_PROBES = [
+    # (name, argv) — what each asserts is documented in census/probe-inventory.md
+    ("ctx-contract", ["node", "reconcile-ctx.cjs", "--offline"]),
+    ("ledger-no-parked", [sys.executable, "ledger/test-no-parked.py"]),
+    ("ledger-gap-selftest", [sys.executable, "ledger-gap.py", "--self-test"]),
+    ("visual-triage-selftest", [sys.executable, "visual-triage.py", "--self-test"]),
+]
+
+
+def run_deep_probes() -> int:
+    """Shell the permanent offline point probes and fold their pass/fail into
+    the run: 0 iff every probe exits 0. Loud per-probe PASS/FAIL — a green run
+    never hides which probe was skipped or broken."""
+    node = shutil.which("node") or "node"
+    rc = 0
+    print("      deep: permanent point-probe tier (census/probe-inventory.md)")
+    for name, argv in DEEP_PROBES:
+        cmd = [node] + argv[1:] if argv[0] == "node" else argv
+        r = subprocess.run(cmd, cwd=HERE, env=os.environ)
+        if r.returncode == 0:
+            print(f"      deep: {name}: PASS")
+        else:
+            print(f"      deep: {name}: FAIL (rc={r.returncode})")
+            rc = 1
+    return rc
+
+
 # --- side-by-side (public compare page) --------------------------------------
 def run_side_by_side(out: Path) -> int:
     """Live parity on the public compare page: the SAME .docx in OnlyOffice and the WO
@@ -702,6 +735,11 @@ def main() -> int:
                          "(side-by-side.cjs + side-by-side-diff.py; needs the network; SIDEBYSIDE_WIDTH/LOCALE/GATE env)")
     ap.add_argument("--chrome", action="store_true",
                     help="ribbon-chrome pixel gate: WO #toolbar vs OO rig #toolbar (chrome-wo.cjs + chrome-oo.cjs + chrome-diff.py; needs the OO rig)")
+    ap.add_argument("--deep", action="store_true",
+                    help="deep probe tier: implies the docserver-backed census gates (--interactions --fx "
+                         "--geometry --ai) AND shells the permanent offline point probes (see "
+                         "census/probe-inventory.md: ctx-contract, ledger-no-parked, advisory self-tests), "
+                         "folding every pass/fail into this run's exit code")
     ap.add_argument("--ai", action="store_true",
                     help="also run the AI spec-contract-test pyramid gate (census/ai-contracts.py)")
     ap.add_argument("--docserver", choices=["rust", "python"], default="rust",
@@ -722,6 +760,13 @@ def main() -> int:
         return 0
 
     server = resolve_server()
+
+    if args.deep:
+        # --deep = the whole deep probe tier in one flag: the docserver-backed
+        # census gates (each already consolidated behind its own flag) plus the
+        # permanent offline point probes (run_deep_probes). Not passing --deep
+        # leaves every code path byte-identical to before.
+        args.interactions = args.fx = args.geometry = args.ai = True
 
     if args.check:
         # ── CI gate: fresh capture into a throwaway dir, zero writes ──
@@ -779,6 +824,9 @@ def main() -> int:
             if args.ai:
                 print("      ai: spec-contract-test pyramid (census/ai-contracts.py)")
                 if subprocess.call([sys.executable, str(HERE / "ai-contracts.py")]) != 0:
+                    rc = 1
+            if args.deep:
+                if run_deep_probes() != 0:
                     rc = 1
             if args.seed_check:
                 print("      seed: drift gate (graph.json vs committed)")
@@ -860,6 +908,10 @@ def main() -> int:
         print("      side-by-side: OO vs WO on the public compare page (side-by-side.cjs + side-by-side-diff.py)")
         sbs_rc = run_side_by_side(HERE / "side-by-side")
 
+    deep_rc = 0
+    if args.deep:
+        deep_rc = run_deep_probes()
+
     seed_rc = 0
     if args.seed_check:
         print("      seed: regenerate graph + drift gate")
@@ -867,7 +919,7 @@ def main() -> int:
         if seed_rc != 0:
             print("      seed --check FAILED (commit the regenerated graph.json)")
 
-    return 0 if (ok and seed_rc == 0 and interact_rc == 0 and fx_rc == 0 and geom_rc == 0 and visual_rc == 0 and chrome_rc == 0 and sbs_rc == 0) else 1
+    return 0 if (ok and seed_rc == 0 and interact_rc == 0 and fx_rc == 0 and geom_rc == 0 and visual_rc == 0 and chrome_rc == 0 and sbs_rc == 0 and deep_rc == 0) else 1
 
 
 if __name__ == "__main__":
