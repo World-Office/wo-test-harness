@@ -1,0 +1,1464 @@
+{
+ "probe": "ledger/beh-cohort3.test.mjs",
+ "feature": "behavior.cohort-3",
+ "beh_rows": [
+  "BEH-12",
+  "BEH-13",
+  "BEH-14",
+  "BEH-16",
+  "BEH-17",
+  "BEH-24",
+  "BEH-25"
+ ],
+ "asserts_on": "window.__WO_FLAT_HTML__() serialized doc state (blocks/markup/comment+track markers) + live-DOM UI state (dialogs, ctx-menu rows, ribbon focus/aria, panels)",
+ "honesty": "exit 0 = ran and measured cleanly; pass:false cases are measured gaps or recorded declared divergences, reported in this JSON — never hidden",
+ "editor_dir": "/tmp/wo-beh3-editor-017tVW/apps/web/apps/documenteditor-wysiwyg",
+ "editor_source": "preserved git archive server origin/legacy/wysiwyg-python-editor@660dfd5a0",
+ "cases": [
+  {
+   "id": "BEH-12a",
+   "beh": "BEH-12",
+   "name": "Link dialog OK: text + URL fields land in the document",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "dialog": "link-dialog (#link-url text field + #link-text text field)",
+    "urlTyped": "https://example.com/wo",
+    "textTyped": "Linked text",
+    "dialogClosedAfterOk": true,
+    "anchorCount": 1,
+    "firstHref": "https://example.com/wo",
+    "firstAnchorText": "Linked text",
+    "blockAfter": "Linked textalpha beta",
+    "serializationChanged": true
+   },
+   "checks": [
+    {
+     "name": "OK closed the dialog",
+     "ok": true,
+     "detail": "openDialogs=[]"
+    },
+    {
+     "name": "the anchor landed in the serialized doc",
+     "ok": true,
+     "detail": "anchors=1 flat=<p><a href=\"https://example.com/wo\" style=\"font-size: 12pt;\">Linked text</a>alpha beta</p>"
+    },
+    {
+     "name": "href is exactly the URL field value",
+     "ok": true,
+     "detail": "href=\"https://example.com/wo\""
+    },
+    {
+     "name": "anchor text is exactly the Text-to-display field value",
+     "ok": true,
+     "detail": "text=\"Linked text\""
+    },
+    {
+     "name": "anchor is inline in the original block",
+     "ok": true,
+     "detail": "block=\"Linked textalpha beta\""
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-12b",
+   "beh": "BEH-12",
+   "name": "Paragraph settings dialog OK: select + number fields land in the doc",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "dialog": "paragraph-settings-dialog (via ctx menu ParagraphSettings row)",
+    "selectField": "ps-align=center",
+    "numberField": "ps-first-line=24",
+    "dialogClosedAfterOk": true,
+    "firstBlock": {
+     "tag": "P",
+     "style": "text-align: center; text-indent: 24px; margin-bottom: 9px;",
+     "align": "center"
+    },
+    "blockText": "indent me please",
+    "serializationChanged": true
+   },
+   "checks": [
+    {
+     "name": "OK closed the dialog",
+     "ok": true,
+     "detail": "openDialogs=[]"
+    },
+    {
+     "name": "the SELECT field landed (first block text-align:center)",
+     "ok": true,
+     "detail": "firstBlock={\"tag\":\"P\",\"style\":\"text-align: center; text-indent: 24px; margin-bottom: 9px;\",\"align\":\"center\"}"
+    },
+    {
+     "name": "the NUMBER field landed (text-indent:24px)",
+     "ok": true,
+     "detail": "style=\"text-align: center; text-indent: 24px; margin-bottom: 9px;\""
+    },
+    {
+     "name": "the paragraph text is untouched",
+     "ok": true,
+     "detail": "blocks=[\"indent me please\"]"
+    },
+    {
+     "name": "serialization actually changed (apply, not no-op)",
+     "ok": true,
+     "detail": "changed=true"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-12c",
+   "beh": "BEH-12",
+   "name": "Dialog Cancel leaves the document byte-identical",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "dialog": "link-dialog",
+    "fieldsEdited": true,
+    "cancelClicked": true,
+    "dialogClosed": true,
+    "serializationUnchanged": true,
+    "anchors": 0,
+    "blocksBefore": [
+     "untouched body"
+    ],
+    "blocksAfter": [
+     "untouched body"
+    ]
+   },
+   "checks": [
+    {
+     "name": "Cancel closed the dialog",
+     "ok": true,
+     "detail": "openDialogs=[]"
+    },
+    {
+     "name": "serialized doc byte-identical to pre-dialog state",
+     "ok": true,
+     "detail": "flatBefore=<p>untouched body</p> flatAfter=<p>untouched body</p>"
+    },
+    {
+     "name": "no anchor was created",
+     "ok": true,
+     "detail": "anchors=0"
+    },
+    {
+     "name": "block text unchanged",
+     "ok": true,
+     "detail": "blocks=[\"untouched body\"]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-13a",
+   "beh": "BEH-13",
+   "name": "Ctrl+B bolds the selection (wo-command bus)",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "combo": "Ctrl+B",
+    "bound": "emitCommand(\"bold\")",
+    "boldCountBefore": 0,
+    "boldCountAfter": 1,
+    "selectionText": "target",
+    "blockAfter": "make target bold",
+    "flatSnippet": "<b>target</b>"
+   },
+   "checks": [
+    {
+     "name": "bold marker appeared in serialization",
+     "ok": true,
+     "detail": "bold 0 -> 1"
+    },
+    {
+     "name": "the SELECTED text is what got bolded",
+     "ok": true,
+     "detail": "flat=<p>make <b>target</b> bold</p>"
+    },
+    {
+     "name": "plain text outside the selection untouched",
+     "ok": true,
+     "detail": "blocks=[\"make target bold\"]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-13b",
+   "beh": "BEH-13",
+   "name": "Ctrl+I italicizes the selection",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "combo": "Ctrl+I",
+    "bound": "emitCommand(\"italic\")",
+    "emCountBefore": 0,
+    "emCountAfter": 1,
+    "flatSnippet": "<i>target</i>"
+   },
+   "checks": [
+    {
+     "name": "italic marker appeared in serialization",
+     "ok": true,
+     "detail": "em 0 -> 1"
+    },
+    {
+     "name": "the SELECTED text is what got italicized",
+     "ok": true,
+     "detail": "flat=<p>plain <i>target</i> line</p>"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-13c",
+   "beh": "BEH-13",
+   "name": "Ctrl+Z undoes the bold step byte-exactly",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "combo": "Ctrl+Z",
+    "bound": "runCommand(\"undo\") (explicit snapshot chain)",
+    "flatPlainLen": 22,
+    "flatBoldLen": 29,
+    "flatUndoneLen": 22,
+    "byteIdenticalToPlain": true,
+    "boldAfterUndo": 0
+   },
+   "checks": [
+    {
+     "name": "bold step applied first (marker present)",
+     "ok": true,
+     "detail": "bold=1"
+    },
+    {
+     "name": "Ctrl+Z restored the EXACT pre-format serialization",
+     "ok": true,
+     "detail": "plain=<p>undo target now</p> undone=<p>undo target now</p>"
+    },
+    {
+     "name": "bold marker gone after undo",
+     "ok": true,
+     "detail": "bold=0"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-13d",
+   "beh": "BEH-13",
+   "name": "Ctrl+Y redoes the undone step byte-exactly",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "combo": "Ctrl+Y",
+    "bound": "runCommand(\"redo\")",
+    "flatBold": 29,
+    "flatRedone": 29,
+    "byteIdenticalToBold": true,
+    "boldAfterRedo": 1
+   },
+   "checks": [
+    {
+     "name": "Ctrl+Y re-applied the step byte-exactly",
+     "ok": true,
+     "detail": "bold=<p>redo <b>target</b> now</p> redone=<p>redo <b>target</b> now</p>"
+    },
+    {
+     "name": "bold marker back after redo",
+     "ok": true,
+     "detail": "bold=1"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-13e",
+   "beh": "BEH-13",
+   "name": "Ctrl+S fires the save flow (POST payload carries the doc)",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "combo": "Ctrl+S",
+    "bound": "saveDocument() -> POST /api/documents/<id>/save",
+    "savePosts": 1,
+    "lastPayloadHasDoc": true,
+    "saveUrl": "/api/documents/demo.docx/save?session=",
+    "statusAfter": "All changes saved"
+   },
+   "checks": [
+    {
+     "name": "the save POST fired exactly (>=1)",
+     "ok": true,
+     "detail": "posts=1"
+    },
+    {
+     "name": "the POST payload is the serialized document",
+     "ok": true,
+     "detail": "payload=<p>save me ok now</p>"
+    },
+    {
+     "name": "save state reported to the user",
+     "ok": true,
+     "detail": "status=\"All changes saved\""
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-13f",
+   "beh": "BEH-13",
+   "name": "Ctrl+H opens Find and lands in the REPLACE field",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "combo": "Ctrl+H",
+    "bound": "openFindDialog(true) (document-scoped handler)",
+    "dialogOpen": true,
+    "focus": {
+     "id": "find-replace",
+     "tag": "INPUT",
+     "cls": "",
+     "dataTab": null,
+     "dataCmd": null,
+     "inDialog": true,
+     "inRibbonBand": false
+    }
+   },
+   "checks": [
+    {
+     "name": "find-dialog opened",
+     "ok": true,
+     "detail": "openDialogs=[\"find-dialog\"]"
+    },
+    {
+     "name": "focus is in the REPLACE field (Ctrl+H semantics)",
+     "ok": true,
+     "detail": "activeEl={\"id\":\"find-replace\",\"tag\":\"INPUT\",\"cls\":\"\",\"dataTab\":null,\"dataCmd\":null,\"inDialog\":true,\"inRibbonBand\":false}"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-13g",
+   "beh": "BEH-13",
+   "name": "Ctrl+K fires the hyperlink command (link dialog opens)",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "combo": "Ctrl+K",
+    "bound": "emitCommand(\"link\") -> insertLink()",
+    "dialogOpen": true,
+    "focus": {
+     "id": "link-url",
+     "tag": "INPUT",
+     "cls": "",
+     "dataTab": null,
+     "dataCmd": null,
+     "inDialog": true,
+     "inRibbonBand": false
+    },
+    "prefillText": null
+   },
+   "checks": [
+    {
+     "name": "link-dialog opened from the shortcut",
+     "ok": true,
+     "detail": "openDialogs=[\"link-dialog\"]"
+    },
+    {
+     "name": "the URL field has focus (dialog ready for input)",
+     "ok": true,
+     "detail": "activeEl={\"id\":\"link-url\",\"tag\":\"INPUT\",\"cls\":\"\",\"dataTab\":null,\"dataCmd\":null,\"inDialog\":true,\"inRibbonBand\":false}"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-13h",
+   "beh": "BEH-13",
+   "name": "Ctrl+E centers the caret paragraph",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "combo": "Ctrl+E",
+    "bound": "emitCommand(\"justifyCenter\")",
+    "before": {
+     "tag": "P",
+     "style": "",
+     "align": null
+    },
+    "after": {
+     "tag": "P",
+     "style": "text-align: center;",
+     "align": "center"
+    },
+    "blockText": "center this line"
+   },
+   "checks": [
+    {
+     "name": "first block is centered in serialization",
+     "ok": true,
+     "detail": "before={\"tag\":\"P\",\"style\":\"\",\"align\":null} after={\"tag\":\"P\",\"style\":\"text-align: center;\",\"align\":\"center\"}"
+    },
+    {
+     "name": "text content untouched",
+     "ok": true,
+     "detail": "blocks=[\"center this line\"]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-13i",
+   "beh": "BEH-13",
+   "name": "Ctrl+Shift+L turns the paragraph into a bullet list",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "combo": "Ctrl+Shift+L",
+    "bound": "emitCommand(\"insertUnorderedList\")",
+    "ulBefore": 0,
+    "ulAfter": 1,
+    "listItemsAfter": 1,
+    "blockAfter": "bullet target line"
+   },
+   "checks": [
+    {
+     "name": "a <ul> with the text appeared in serialization",
+     "ok": true,
+     "detail": "ul 0 -> 1, li=1"
+    },
+    {
+     "name": "the list wraps the original text",
+     "ok": true,
+     "detail": "blocks=[\"bullet target line\"]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-13j",
+   "beh": "BEH-13",
+   "name": "Ctrl+D (OO paragraph-dialog combo) — measured loudly, whatever it does",
+   "pass": false,
+   "result": "measured-gap",
+   "measured": {
+    "combo": "Ctrl+D",
+    "implemented": "NO-OP: Ctrl+D is NOT bound in WO (only Ctrl+Alt+D = endnote) and not preventDefault-ed — browser-native territory (OO binds the paragraph dialog there). Recorded as a loud no-op, not skipped.",
+    "openDialogs": [],
+    "serializationUnchanged": true
+   },
+   "checks": [
+    {
+     "name": "Ctrl+D opens a dialog (OO shortcut-table parity)",
+     "ok": false,
+     "detail": "openDialogs=[] (WO keydown binds no \"d\" combo; recorded as measured gap / declared divergence)"
+    },
+    {
+     "name": "doc otherwise untouched",
+     "ok": true,
+     "detail": "changed=false"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-14a",
+   "beh": "BEH-14",
+   "name": "Right-click in BODY opens the custom context menu",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "menu": {
+     "present": true,
+     "open": true,
+     "visibleActions": [
+      "Cut",
+      "Copy",
+      "Paste",
+      "PrintSelection",
+      "PageBreakBefore",
+      "KeepLines",
+      "ParagraphSettings",
+      "AddComment",
+      "Link",
+      "FormattingAsStyle",
+      "AI",
+      "DropcapSettings"
+     ],
+     "rect": {
+      "x": 380,
+      "y": 307,
+      "w": 210,
+      "h": 379
+     }
+    },
+    "nativeSuppressedContract": "document contextmenu preventDefault outside #editor (OO parity)",
+    "alwaysRows": [
+     "Cut",
+     "Copy",
+     "Paste"
+    ]
+   },
+   "checks": [
+    {
+     "name": "custom #ctx-menu opened (not hidden)",
+     "ok": true,
+     "detail": "menu={\"present\":true,\"open\":true}"
+    },
+    {
+     "name": "clipboard rows present",
+     "ok": true,
+     "detail": "visible=[\"Cut\",\"Copy\",\"Paste\",\"PrintSelection\",\"PageBreakBefore\",\"KeepLines\",\"ParagraphSettings\",\"AddComment\",\"Link\",\"FormattingAsStyle\",\"AI\",\"DropcapSettings\"]"
+    },
+    {
+     "name": "menu is positioned at the click point",
+     "ok": true,
+     "detail": "rect={\"x\":380,\"y\":307,\"w\":210,\"h\":379}"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-14b",
+   "beh": "BEH-14",
+   "name": "Body menu Bold row acts on the SELECTED target",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "formatRowsShown": true,
+    "boldCountBefore": 0,
+    "boldCountAfter": 1,
+    "boldedText": "bold me",
+    "menuClosedAfterAct": true
+   },
+   "checks": [
+    {
+     "name": "the menu opened with the format rows (non-collapsed text selection)",
+     "ok": true,
+     "detail": "visible=[\"Cut\",\"Copy\",\"Paste\",\"PrintSelection\",\"PageBreakBefore\",\"KeepLines\",\"ParagraphSettings\",\"AddComment\",\"Link\",\"FormattingAsStyle\",\"AI\",\"Undo\",\"Redo\",\"Bold\",\"Italic\",\"Underline\",\"StrikeThrough\",\"RemoveFormat\",\"Drop"
+    },
+    {
+     "name": "Bold acted on the RIGHT target (the selection, nothing else)",
+     "ok": true,
+     "detail": "flat=<p><b>bold me</b> via ctx</p>"
+    },
+    {
+     "name": "exactly one bold marker created",
+     "ok": true,
+     "detail": "bold 0 -> 1"
+    },
+    {
+     "name": "the rest of the block stayed plain",
+     "ok": true,
+     "detail": "blocks=[\"bold me via ctx\"]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-14c",
+   "beh": "BEH-14",
+   "name": "Table-cell menu shows table rows; Insert row below acts in THAT table",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "rightClickedCell": "ddd",
+    "tableRowsShown": true,
+    "characterRowsAlsoShown": false,
+    "visibleActions": [
+     "Cut",
+     "Copy",
+     "Paste",
+     "PrintSelection",
+     "PageBreakBefore",
+     "KeepLines",
+     "ParagraphSettings",
+     "AddComment",
+     "Link",
+     "FormattingAsStyle",
+     "AI",
+     "TextAlignment",
+     "TableRowAbove",
+     "TableRowBelow",
+     "TableColLeft",
+     "TableColRight",
+     "TableDeleteRow",
+     "TableDeleteCol",
+     "TableDeleteCell",
+     "TableMergeCells",
+     "TableSplitCell",
+     "DistributeColumns",
+     "DistributeRows"
+    ],
+    "rowsBefore": 2,
+    "rowsAfter": 3,
+    "cellsBefore": 4,
+    "cellsAfter": 6
+   },
+   "checks": [
+    {
+     "name": "menu opened with the TABLE rows (data-showif=\"table\")",
+     "ok": true,
+     "detail": "visible=[\"Cut\",\"Copy\",\"Paste\",\"PrintSelection\",\"PageBreakBefore\",\"KeepLines\",\"ParagraphSettings\",\"AddComment\",\"Link\",\"FormattingAsStyle\",\"AI\",\"TextAlignment\",\"TableRowAbove\",\"TableRowBelow\",\"TableColLeft\",\"TableColRight\""
+    },
+    {
+     "name": "Insert row below acted on the right table (rows 2 -> 3)",
+     "ok": true,
+     "detail": "rows 2 -> 3"
+    },
+    {
+     "name": "new row carries the same column count",
+     "ok": true,
+     "detail": "cells 4 -> 6"
+    },
+    {
+     "name": "original cell text preserved",
+     "ok": true,
+     "detail": "flat=<p>before table</p><table><tbody><tr><td>aaa</td><td>bbb</td></tr><tr><td>ccc</td><td>ddd</td></tr><tr><td><br></td><td><br></td></tr></tbody></table>"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-14d",
+   "beh": "BEH-14",
+   "name": "Image menu shows image rows; Edit alt text opens the image dialog",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "imageRowsShown": true,
+    "visibleActions": [
+     "Cut",
+     "Copy",
+     "Paste",
+     "PrintSelection",
+     "PageBreakBefore",
+     "KeepLines",
+     "ParagraphSettings",
+     "AddComment",
+     "Link",
+     "FormattingAsStyle",
+     "AI",
+     "HorizontalRule",
+     "HorizontalLineSettings",
+     "Caption",
+     "Footnote",
+     "Endnote",
+     "Symbol",
+     "Date",
+     "PageNumber",
+     "EditAltText",
+     "WrapInline",
+     "WrapSquare",
+     "WrapTight",
+     "WrapBehind",
+     "WrapFront",
+     "WrapThrough",
+     "TopAndBottom",
+     "EditWrapBoundary",
+     "ConvertToShape",
+     "EditPoints",
+     "ResizeToCell",
+     "ReplaceImage",
+     "Crop",
+     "Rotate",
+     "ActualSize",
+     "SaveAsPicture",
+     "DropcapSettings"
+    ],
+    "altDialogOpen": true,
+    "openDialogs": [
+     "image-alt-dialog"
+    ]
+   },
+   "checks": [
+    {
+     "name": "menu opened with the IMAGE rows (data-showif=\"image\")",
+     "ok": true,
+     "detail": "visible=[\"Cut\",\"Copy\",\"Paste\",\"PrintSelection\",\"PageBreakBefore\",\"KeepLines\",\"ParagraphSettings\",\"AddComment\",\"Link\",\"FormattingAsStyle\",\"AI\",\"HorizontalRule\",\"HorizontalLineSettings\",\"Caption\",\"Footnote\",\"Endnote\",\"Symb"
+    },
+    {
+     "name": "EditAltText acted on the RIGHT target (image alt-text dialog opened)",
+     "ok": true,
+     "detail": "openDialogs=[\"image-alt-dialog\"]"
+    },
+    {
+     "name": "image still in the doc",
+     "ok": true,
+     "detail": "img present"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-16a",
+   "beh": "BEH-16",
+   "name": "Shift+Tab from the document reaches the ribbon tab strip",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "route": "Shift+Tab (trusted CDP keypresses) from #editor",
+    "focusBefore": "editor",
+    "reachedTab": true,
+    "hops": 63,
+    "walk": [
+     "rib-scroll-right",
+     "btn-theme",
+     "btn-fullscreen",
+     "btn-ribbon-collapse",
+     "btn-replace",
+     "btn-find",
+     "btn-select-all",
+     "menu-trigger caret-btn wo-ovf",
+     "rb wo-ovf",
+     "shading-color",
+     "btn-home-formatmarks",
+     "rb wo-ovf",
+     "rb wo-ovf",
+     "rb wo-ovf",
+     "rb wo-ovf",
+     "rb",
+     "text-color",
+     "highlight-color",
+     "rb",
+     "menu-trigger caret-btn wo-ovf",
+     "rb ss-stack",
+     "rb",
+     "rb",
+     "rb",
+     "rb",
+     "menu-trigger caret-btn",
+     "styles-trigger",
+     "gallery-card gc-h3",
+     "gallery-card gc-h2",
+     "gallery-card gc-h1",
+     "gallery-card gc-h5",
+     "gallery-card gc-h4",
+     "gallery-card gc-p active",
+     "menu-trigger caret-btn wo-ovf",
+     "rb wo-ovf",
+     "line-spacing",
+     "rb wo-ovf",
+     "rb wo-ovf",
+     "rb rb-flat wo-ovf",
+     "menu-trigger caret-btn wo-ovf",
+     "rb wo-ovf",
+     "menu-trigger caret-btn wo-ovf",
+     "rb wo-ovf",
+     "btn-font-dialog",
+     "menu-trigger caret-btn case-btn",
+     "rb",
+     "rb",
+     "menu-trigger caret-btn wo-ovf",
+     "font-size",
+     "menu-trigger caret-btn wo-ovf",
+     "font-family",
+     "qat-format-paint",
+     "qat-print",
+     "qat-cut",
+     "qat-paste",
+     "qat-copy",
+     "qat-save",
+     "titlebar-fs",
+     "btn-undo-tb",
+     "btn-save",
+     "btn-redo-qa",
+     "btn-print-qa",
+     "home"
+    ],
+    "landedOn": {
+     "id": null,
+     "tag": "BUTTON",
+     "cls": "ribbon-tab",
+     "dataTab": "home",
+     "isRibbonTab": true,
+     "inRibbonBand": true
+    }
+   },
+   "checks": [
+    {
+     "name": "focus left the document and reached a .ribbon-tab",
+     "ok": true,
+     "detail": "hops=63 walk=[{\"id\":\"rib-scroll-right\",\"tag\":\"BUTTON\",\"cls\":\"rib-scroll-btn\",\"dataTab\":null,\"isRibbonTab\":false,\"inRibbonBand\":true},{\"id\":\"btn-theme\",\"tag\":\"BUTTON\",\"cls\":\"rb\",\"dataTab\":null,\"isRibbonTab\":false,\"inRibbo"
+    },
+    {
+     "name": "the reached element is inside the ribbon band",
+     "ok": true,
+     "detail": "landed={\"id\":null,\"tag\":\"BUTTON\",\"cls\":\"ribbon-tab\",\"dataTab\":\"home\",\"isRibbonTab\":true,\"inRibbonBand\":true}"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-16b",
+   "beh": "BEH-16",
+   "name": "ArrowLeft/ArrowRight move focus AND activate ribbon tabs (roving tabindex)",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "route": "Shift+Tab into the strip, then ArrowRight/ArrowLeft on the tablist",
+    "enteredVia": {
+     "hops": 63,
+     "tab": "home"
+    },
+    "afterRight": {
+     "focusedTab": "insert",
+     "focusedId": null,
+     "ariaSelected": "true",
+     "activePage": "insert",
+     "ownTabindex": "0",
+     "otherTabindex": [
+      "-1",
+      "-1",
+      "-1",
+      "-1",
+      "-1",
+      "-1",
+      "-1",
+      "-1",
+      "-1",
+      "-1",
+      "-1",
+      "-1"
+     ]
+    },
+    "afterLeft": {
+     "focusedTab": "home",
+     "ariaSelected": "true",
+     "activePage": "home"
+    }
+   },
+   "checks": [
+    {
+     "name": "ArrowRight moved focus to the NEXT visible tab",
+     "ok": true,
+     "detail": "start=home focused=insert"
+    },
+    {
+     "name": "ArrowRight ACTIVATED that tab (aria-selected + page switch)",
+     "ok": true,
+     "detail": "aria=true activePage=insert"
+    },
+    {
+     "name": "roving tabindex: the selected tab is the only tab stop",
+     "ok": true,
+     "detail": "own=0 others=[\"-1\",\"-1\",\"-1\",\"-1\",\"-1\",\"-1\",\"-1\",\"-1\",\"-1\",\"-1\",\"-1\",\"-1\"]"
+    },
+    {
+     "name": "ArrowLeft moved back and re-activated the start tab",
+     "ok": true,
+     "detail": "back={\"focusedTab\":\"home\",\"ariaSelected\":\"true\",\"activePage\":\"home\"}"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-16c",
+   "beh": "BEH-16",
+   "name": "Tab walks into the active page controls; Enter fires the focused control (bold)",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "route": "Shift+Tab -> Home -> Tab walk to #btn-bold -> Enter",
+    "onHome": "home",
+    "controlReached": true,
+    "hopsToBold": 38,
+    "pathSample": [
+     "btn-print-qa",
+     "btn-redo-qa",
+     "btn-save",
+     "btn-undo-tb",
+     "titlebar-fs",
+     "qat-save",
+     "qat-copy",
+     "qat-paste",
+     "qat-cut",
+     "qat-print",
+     "qat-format-paint",
+     "font-family"
+    ],
+    "boldResult": {
+     "boldCount": 1,
+     "boldedText": "target",
+     "block": "fire target via keyboard"
+    }
+   },
+   "checks": [
+    {
+     "name": "Home key landed on the first tab (WAI-ARIA tabs)",
+     "ok": true,
+     "detail": "onHome=\"home\""
+    },
+    {
+     "name": "Tab walk reached the Bold control on the active page",
+     "ok": true,
+     "detail": "hops=38 path=[\"btn-print-qa\",\"btn-redo-qa\",\"btn-save\",\"btn-undo-tb\",\"titlebar-fs\",\"qat-save\",\"qat-copy\",\"qat-paste\",\"qat-cut\",\"qat-print\"]"
+    },
+    {
+     "name": "Enter on the focused control FIRED bold on the selection",
+     "ok": true,
+     "detail": "fired={\"boldCount\":1,\"boldedText\":\"target\",\"block\":\"fire target via keyboard\"}"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-17a",
+   "beh": "BEH-17",
+   "name": "Selecting a chart object auto-reveals + activates the chart-design contextual tab",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "contextualTab": "chart-design (RIB-003)",
+    "before": {
+     "hidden": true,
+     "selected": "false",
+     "cls": "ribbon-tab contextual"
+    },
+    "after": {
+     "hidden": false,
+     "selected": "true",
+     "cls": "ribbon-tab contextual",
+     "pageActive": true,
+     "homeDeselected": "false"
+    },
+    "object": "img.vector-object[data-kind=\"chart\"]"
+   },
+   "checks": [
+    {
+     "name": "contextual tab was hidden before selection",
+     "ok": true,
+     "detail": "before={\"hidden\":true,\"selected\":\"false\",\"cls\":\"ribbon-tab contextual\"}"
+    },
+    {
+     "name": "selecting the object REVEALED the tab",
+     "ok": true,
+     "detail": "after={\"hidden\":false,\"selected\":\"true\",\"cls\":\"ribbon-tab contextual\",\"pageActive\":true,\"homeDeselected\":\"false\"}"
+    },
+    {
+     "name": "and ACTIVATED it (aria-selected + page switch)",
+     "ok": true,
+     "detail": "selected=true pageActive=true"
+    },
+    {
+     "name": "it carries the contextual accent class",
+     "ok": true,
+     "detail": "cls=\"ribbon-tab contextual\""
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-17b",
+   "beh": "BEH-17",
+   "name": "Clicking away hides the contextual tab (home falls back)",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "contextualTab": "chart-design (RIB-003)",
+    "shownAfterPick": {
+     "hidden": false,
+     "selected": "true"
+    },
+    "afterDeselect": {
+     "hidden": true,
+     "selected": "false",
+     "cls": "ribbon-tab",
+     "activePage": "home"
+    },
+    "hidePath": "click-elsewhere -> hideChartDesignTab() (aria-selected fallback to home)"
+   },
+   "checks": [
+    {
+     "name": "tab was shown after the object pick (setup)",
+     "ok": true,
+     "detail": "shown={\"hidden\":false,\"selected\":\"true\"}"
+    },
+    {
+     "name": "clicking away HID the tab",
+     "ok": true,
+     "detail": "after={\"hidden\":true,\"selected\":\"false\",\"cls\":\"ribbon-tab\",\"activePage\":\"home\"}"
+    },
+    {
+     "name": "deselected it (aria-selected cleared)",
+     "ok": true,
+     "detail": "selected=false"
+    },
+    {
+     "name": "ribbon fell back to a normal tab",
+     "ok": true,
+     "detail": "activePage=\"home\""
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-24a",
+   "beh": "BEH-24",
+   "name": "Tracking on: typed insert is MARKED (ins.track-insert + author)",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "toggle": {
+     "trackOn": true,
+     "ariaPressed": "true",
+     "dialogClosed": true
+    },
+    "typed": "XX",
+    "tracked": {
+     "insLive": 2,
+     "delLive": 0,
+     "insFlat": 2,
+     "delFlat": 0,
+     "insTexts": [
+      "X",
+      "X"
+     ],
+     "delTexts": [],
+     "firstAuthor": "You"
+    },
+    "markedContract": "per-keystroke tracking: one input event -> one ins.track-insert (adjacent same-author insertions are NOT merged)",
+    "insJoined": "XX",
+    "blockAfter": "alpha XXbeta gamma",
+    "flatSnippet": "<p>alpha <ins class=\"track-insert\" data-author=\"You\">X</ins><ins class=\"track-insert\" data-author=\"You\">X</ins>beta gamma</p>"
+   },
+   "checks": [
+    {
+     "name": "track-changes toggled on via the ribbon button",
+     "ok": true,
+     "detail": "toggle={\"trackOn\":true,\"ariaPressed\":\"true\",\"dialogClosed\":true}"
+    },
+    {
+     "name": "the typed insert is MARKED in live DOM",
+     "ok": true,
+     "detail": "insLive=2"
+    },
+    {
+     "name": "and in SERIALIZED state carrying the full typed text",
+     "ok": true,
+     "detail": "ins=[\"X\",\"X\"] flat=<p>alpha <ins class=\"track-insert\" data-author=\"You\">X</ins><ins class=\"track-insert\" data-author=\"You\">X</ins>beta gamma</p>"
+    },
+    {
+     "name": "the markers carry the author",
+     "ok": true,
+     "detail": "author=\"You\""
+    },
+    {
+     "name": "block text reflects the insert at the caret",
+     "ok": true,
+     "detail": "blocks=[\"alpha XXbeta gamma\"]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-24b",
+   "beh": "BEH-24",
+   "name": "Tracking on: deleting a selection is MARKED (del.track-delete keeps the text)",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "toggle": {
+     "trackOn": true,
+     "ariaPressed": "true",
+     "dialogClosed": true
+    },
+    "deletedSelection": "beta",
+    "tracked": {
+     "insLive": 0,
+     "delLive": 1,
+     "insFlat": 0,
+     "delFlat": 1,
+     "insTexts": [],
+     "delTexts": [
+      "beta"
+     ],
+     "firstAuthor": "You"
+    },
+    "delInFlat": true,
+    "flatSnippet": "<p>alpha <del class=\"track-delete\" data-author=\"You\">beta</del> gamma</p>"
+   },
+   "checks": [
+    {
+     "name": "the deletion is MARKED in live DOM (not applied)",
+     "ok": true,
+     "detail": "delLive=1"
+    },
+    {
+     "name": "and in SERIALIZED state with the text inside the del",
+     "ok": true,
+     "detail": "flat=<p>alpha <del class=\"track-delete\" data-author=\"You\">beta</del> gamma</p>"
+    },
+    {
+     "name": "the marker carries the author",
+     "ok": true,
+     "detail": "author=\"You\""
+    },
+    {
+     "name": "the text is NOT gone (tracked deletion, OO semantics)",
+     "ok": true,
+     "detail": "flat=<p>alpha <del class=\"track-delete\" data-author=\"You\">beta</del> gamma</p>"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-24c",
+   "beh": "BEH-24",
+   "name": "ACCEPT every tracked change yields the exact accept-final state",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "toggle": {
+     "trackOn": true,
+     "ariaPressed": "true",
+     "dialogClosed": true
+    },
+    "marked": {
+     "ins": 2,
+     "del": 1
+    },
+    "accepted": [
+     3,
+     2,
+     1
+    ],
+    "finalBlocks": [
+     "alpha XX gamma"
+    ],
+    "finalFlat": "<p>alpha XX gamma</p>",
+    "markersLeft": 0
+   },
+   "checks": [
+    {
+     "name": "setup marked tracked ins + tracked del (per-keystroke ins)",
+     "ok": true,
+     "detail": "marked={\"ins\":2,\"del\":1}"
+    },
+    {
+     "name": "ACCEPT removed every marker",
+     "ok": true,
+     "detail": "left=0"
+    },
+    {
+     "name": "final state is EXACTLY accept-final (XX kept, beta gone)",
+     "ok": true,
+     "detail": "blocks=[\"alpha XX gamma\"]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-24d",
+   "beh": "BEH-24",
+   "name": "REJECT every tracked change restores the exact pre-edit state",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "toggle": {
+     "trackOn": true,
+     "ariaPressed": "true",
+     "dialogClosed": true
+    },
+    "marked": {
+     "ins": 2,
+     "del": 1
+    },
+    "rejected": [
+     3,
+     2,
+     1
+    ],
+    "finalBlocks": [
+     "alpha beta gamma"
+    ],
+    "byteIdenticalToPristine": true,
+    "markersLeft": 0
+   },
+   "checks": [
+    {
+     "name": "setup marked tracked ins + tracked del (per-keystroke ins)",
+     "ok": true,
+     "detail": "marked={\"ins\":2,\"del\":1}"
+    },
+    {
+     "name": "REJECT removed every marker",
+     "ok": true,
+     "detail": "left=0"
+    },
+    {
+     "name": "final state is EXACTLY reject-final (XX gone, beta back)",
+     "ok": true,
+     "detail": "blocks=[\"alpha beta gamma\"]"
+    },
+    {
+     "name": "serialized doc byte-identical to the pre-edit state",
+     "ok": true,
+     "detail": "pristine=<p>alpha beta gamma</p> final=<p>alpha beta gamma</p>"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-25a",
+   "beh": "BEH-25",
+   "name": "Add a comment on a selection: dialog -> span.comment lands in store + serialization",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "route": "select \"word\" -> Collaboration tab -> #btn-comment -> dialog -> OK",
+    "dialogClosed": true,
+    "comment": {
+     "id": "a96635a6-e7ff-492e-9bc7-ffac25f70ccc",
+     "text": "First note",
+     "replies": null,
+     "resolved": null,
+     "wrapped": "word"
+    },
+    "liveComment": {
+     "id": "a96635a6-e7ff-492e-9bc7-ffac25f70ccc",
+     "author": "You",
+     "text": "First note",
+     "replies": [],
+     "resolved": false,
+     "wrapped": "word"
+    },
+    "panelVisible": true,
+    "items": [
+     {
+      "resolved": false,
+      "text": "First note",
+      "replies": [],
+      "actions": [
+       "Go to",
+       "Delete",
+       "Resolve"
+      ]
+     }
+    ],
+    "blockAfter": "anchor word tail"
+   },
+   "checks": [
+    {
+     "name": "dialog closed after Comment OK",
+     "ok": true,
+     "detail": "openDialogs=[]"
+    },
+    {
+     "name": "span.comment in SERIALIZED state with the body",
+     "ok": true,
+     "detail": "comments=[{\"id\":\"a96635a6-e7ff-492e-9bc7-ffac25f70ccc\",\"text\":\"First note\",\"replies\":null,\"resolved\":null,\"wrapped\":\"word\"}]"
+    },
+    {
+     "name": "the anchor wraps the SELECTED text (\"word\")",
+     "ok": true,
+     "detail": "wrapped=\"word\""
+    },
+    {
+     "name": "identity + authorship present (data-id/data-author)",
+     "ok": true,
+     "detail": "id=\"a96635a6-e7ff-492e-9bc7-ffac25f70ccc\" author=\"You\""
+    },
+    {
+     "name": "comments panel opened and agrees with the store",
+     "ok": true,
+     "detail": "panel=true items=[{\"resolved\":false,\"text\":\"First note\",\"replies\":[],\"actions\":[\"Go to\",\"Delete\",\"Resolve\"]}]"
+    },
+    {
+     "name": "surrounding text untouched",
+     "ok": true,
+     "detail": "blocks=[\"anchor word tail\"]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-25b",
+   "beh": "BEH-25",
+   "name": "REPLY to a comment: data-replies updated in store, serialization and UI",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "root": {
+     "id": "c369f82a-e2b6-4438-b812-93464b562dfd",
+     "text": "Root note",
+     "replies": "[{\"author\":\"You\",\"text\":\"Second note\"}]",
+     "resolved": null,
+     "wrapped": "word"
+    },
+    "replies": [
+     {
+      "author": "You",
+      "text": "Second note"
+     }
+    ],
+    "items": [
+     {
+      "resolved": false,
+      "text": "Root note",
+      "replies": [
+       "Second note"
+      ],
+      "actions": [
+       "Go to",
+       "Delete",
+       "Resolve"
+      ]
+     }
+    ],
+    "uiReplyRows": [
+     "Second note"
+    ]
+   },
+   "checks": [
+    {
+     "name": "the reply landed in data-replies (serialized store)",
+     "ok": true,
+     "detail": "replies=[{\"author\":\"You\",\"text\":\"Second note\"}]"
+    },
+    {
+     "name": "the reply carries an author",
+     "ok": true,
+     "detail": "author=\"You\""
+    },
+    {
+     "name": "the comments UI renders the reply thread",
+     "ok": true,
+     "detail": "uiReplies=[\"Second note\"]"
+    },
+    {
+     "name": "root comment body untouched",
+     "ok": true,
+     "detail": "root={\"id\":\"c369f82a-e2b6-4438-b812-93464b562dfd\",\"text\":\"Root note\",\"replies\":\"[{\\\"author\\\":\\\"You\\\",\\\"text\\\":\\\"Second note\\\"}]\",\"resolved\":null,\"wrapped\":\"word\"}"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-25c",
+   "beh": "BEH-25",
+   "name": "RESOLVE a comment: data-resolved set in store + UI marks it resolved",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "comment": {
+     "id": "25d91942-450a-4044-a1f8-2125a28233ce",
+     "text": "Resolve me",
+     "replies": null,
+     "resolved": "1",
+     "wrapped": "word"
+    },
+    "liveResolved": true,
+    "items": [
+     {
+      "resolved": true,
+      "text": "Resolve me",
+      "replies": [],
+      "actions": [
+       "Go to",
+       "Delete",
+       "Reopen"
+      ]
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "data-resolved=\"1\" in the SERIALIZED store",
+     "ok": true,
+     "detail": "comment={\"id\":\"25d91942-450a-4044-a1f8-2125a28233ce\",\"text\":\"Resolve me\",\"replies\":null,\"resolved\":\"1\",\"wrapped\":\"word\"}"
+    },
+    {
+     "name": "live DOM agrees (parseThread sees resolved)",
+     "ok": true,
+     "detail": "live={\"id\":\"25d91942-450a-4044-a1f8-2125a28233ce\",\"author\":\"You\",\"text\":\"Resolve me\",\"replies\":[],\"resolved\":true,\"wrapped\":\"word\"}"
+    },
+    {
+     "name": "the UI item is marked resolved",
+     "ok": true,
+     "detail": "items=[{\"resolved\":true,\"text\":\"Resolve me\",\"replies\":[],\"actions\":[\"Go to\",\"Delete\",\"Reopen\"]}]"
+    },
+    {
+     "name": "the anchored text survives resolve",
+     "ok": true,
+     "detail": "wrapped=\"word\""
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-25d",
+   "beh": "BEH-25",
+   "name": "DELETE a comment unwraps the anchor; and the anchor SURVIVES a later edit",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "added": {
+     "id": "7d492364-2b56-4801-b2ae-96913797b59e",
+     "text": "Doomed note",
+     "replies": null,
+     "resolved": null,
+     "wrapped": "word"
+    },
+    "afterEdit": {
+     "id": "7d492364-2b56-4801-b2ae-96913797b59e",
+     "text": "Doomed note",
+     "replies": null,
+     "resolved": null,
+     "wrapped": "word"
+    },
+    "editedBlocks": [
+     "anchor word tail more"
+    ],
+    "afterDelete": {
+     "comments": 0,
+     "blocks": [
+      "anchor word tail more"
+     ]
+    },
+    "panelClosedAfterDelete": true
+   },
+   "checks": [
+    {
+     "name": "comment present before the edit",
+     "ok": true,
+     "detail": "comments=[{\"id\":\"7d492364-2b56-4801-b2ae-96913797b59e\",\"text\":\"Doomed note\",\"replies\":null,\"resolved\":null,\"wrapped\":\"word\"}]"
+    },
+    {
+     "name": "ANCHOR SURVIVED the edit (same id, same wrap, same body)",
+     "ok": true,
+     "detail": "before={\"id\":\"7d492364-2b56-4801-b2ae-96913797b59e\",\"text\":\"Doomed note\",\"replies\":null,\"resolved\":null,\"wrapped\":\"word\"} after={\"id\":\"7d492364-2b56-4801-b2ae-96913797b59e\",\"text\":\"Doomed note\",\"replies\":null,\"resolved\":"
+    },
+    {
+     "name": "the edit landed around the anchor",
+     "ok": true,
+     "detail": "blocks=[\"anchor word tail more\"]"
+    },
+    {
+     "name": "DELETE removed the comment from store + serialization",
+     "ok": true,
+     "detail": "afterDelete=[]"
+    },
+    {
+     "name": "DELETE unwrapped the text (no content lost)",
+     "ok": true,
+     "detail": "blocks=[\"anchor word tail more\"]"
+    }
+   ],
+   "error": null
+  }
+ ],
+ "ok": true,
+ "error": null,
+ "capturedAt": "2026-12-04T21:55:09.362Z",
+ "passed": 29,
+ "measuredGaps": [
+  "BEH-13j:1 failed checks"
+ ]
+}
