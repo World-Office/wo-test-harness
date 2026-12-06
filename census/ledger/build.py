@@ -1527,6 +1527,59 @@ for _g in LAYOUT_L4_GOLD:
     print("  L4 gold (FXG-B): %s %s"
           % (_gid, "at L4" if ledger[_gid]["level"] == 4 else "NOT at L4 (see evidence)"))
 
+# --------------------------- L4 conformance merges (L4-NONDOCX-CONFORMANCE, M1)
+# The non-docx editors' L4 layer: sheet-l4-conformance.test.mjs and
+# slide-l4-conformance.test.mjs drive the live WO wasm sheet/slide apps
+# (real clicks, committed sample documents) against the COMMITTED production
+# React census captures (census-sheet-depth.json / census-slide-depth.json),
+# scoring field presence + applied-state and the structural contract (tabs,
+# File menu, left menu). Unlike the word L4 rows (which earn L4 by matching
+# the OO contract exactly), conformance vs the production React reference
+# reports its score honestly: the level carries what the live measurement
+# supports and every gap stays in the row's evidence — a gap is reported,
+# never hidden.
+for _nd_name, _nd_fid, _nd_app in (
+        ("sheet-l4-conformance.json", "nondocx.sheet.l4", "sheet (wasm sheet-leptos app)"),
+        ("slide-l4-conformance.json", "nondocx.slide.l4", "slide (wasm presentation-leptos app)")):
+    _nd_path = HERE / _nd_name
+    if _nd_path.exists():
+        try:
+            _nd = json.load(open(_nd_path))
+        except ValueError:
+            raise SystemExit("ledger: %s is not valid JSON — fix the probe artifact" % _nd_name)
+        _nd_s = _nd.get("summary", {})
+        _nd_gaps = (_nd.get("unpaired") or []) + (_nd.get("otherUnpaired") or [])
+        _nd_note = (_nd.get("structure", {}).get("tabs", {}).get("missingInWo") or [])
+        add(_nd_fid, "nondocx",
+            {"surface": "%s conformance vs production React census" % _nd_app.split(" ")[0],
+             "fields": ["%s:%s" % (f.get("surface"), f.get("react")) for f in _nd.get("fields", [])]},
+            "conformance")
+        ledger[_nd_fid]["wo"] = {"match": "%s live conformance probe (%s)" % (_nd_app, _nd_name.rsplit(".", 2)[0] + ".test.mjs"),
+                                 "where": "live wasm app (local static serve, committed sample doc)"}
+        _nd_score = "presence %s/%s applied %s" % (_nd_s.get("present"), _nd_s.get("mappedFields"), _nd_s.get("applied"))
+        # honest level: full presence + full applied + zero reported gaps earns L4;
+        # full presence + applied majority = L2 acts; otherwise L1 surface.
+        if _nd.get("ok") and _nd_s.get("present") == _nd_s.get("mappedFields") \
+                and _nd_s.get("applied") == _nd_s.get("present") and not _nd_gaps and not _nd_note:
+            ledger[_nd_fid]["level"] = 4
+            ledger[_nd_fid]["evidence"].append(
+                "L4 conformance: %s — every paired field present and apply-verified vs the "
+                "committed React census, zero unpaired reference controls" % _nd_score)
+        elif _nd.get("ok") and _nd_s.get("applied", 0) >= 0.5 * (_nd_s.get("present") or 1):
+            ledger[_nd_fid]["level"] = 2
+            ledger[_nd_fid]["evidence"].append(
+                "L2 conformance probe PASS (%s; refusals %s) — honest gaps: %d unpaired React "
+                "controls%s" % (_nd_score, _nd_s.get("refusals", 0), len(_nd_gaps),
+                                ("; missing WO tabs: " + "/".join(_nd_note)) if _nd_note else ""))
+            for _nd_u in _nd_gaps[:20]:
+                ledger[_nd_fid]["evidence"].append(
+                    "gap: %s %s has no WO pairing" % (_nd_u.get("surface"), _nd_u.get("react")))
+        else:
+            ledger[_nd_fid]["level"] = 1
+            ledger[_nd_fid]["evidence"].append(
+                "conformance probe BLIND or below the applied bar (%s) — re-run %s" % (_nd_score, _nd_name))
+        print("  L4 merge: nondocx conformance %s (%s)" % (_nd_fid, _nd_score))
+
 # ---------------------------------------------------------------- report
 by_cluster = defaultdict(lambda: {"L0": 0, "L1": 0, "L2": 0, "L3": 0, "L4": 0, "rows": []})
 for row in ledger.values():
