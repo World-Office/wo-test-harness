@@ -178,7 +178,8 @@ async function runSlideL4Probe(opts = {}) {
 
   /* 0. reference + dist must exist BEFORE anything else — a probe without its
    *    reference or its app is blind, not green. */
-  if (!check('reference committed census readable', fs.existsSync(REF_JSON), REF_JSON)) {
+  if (!check('reference committed census readable', fs.existsSync(REF_JSON),
+    'census/census-slide-depth.json (committed, path-independent detail)')) {
     return blind(checks, pageErrors);
   }
   const ref = JSON.parse(fs.readFileSync(REF_JSON, 'utf8'));
@@ -399,7 +400,10 @@ async function runSlideL4Probe(opts = {}) {
     version: 1,
     probe: PROBE_NAME, probeModule: PROBE_MODULE,
     task: 'L4-NONDOCX-CONFORMANCE (M1)',
-    generated: new Date().toISOString(),
+    /* byte-determinism contract: the probe's output JSON is committed, and a
+     * gate re-run must not dirty the tree — so NO wall-clock stamps and NO
+     * ephemeral ports in the artifact (the boot url records the shape only). */
+    generated: 'deterministic (probe output is byte-reproducible — no wall-clock stamp)',
     ok: checks.every((c) => c.pass),
     gate: { checks },
     source: {
@@ -407,7 +411,7 @@ async function runSlideL4Probe(opts = {}) {
       referenceCapturedAt: ref.capturedAt,
       underTest: 'WO wasm presentation app (presentation-leptos dist) served locally, booted on the committed sample.pptx via ?doc=',
       dist: DIST,
-      url: `${staged.url}?doc=sample.pptx`,
+      url: 'http://127.0.0.1:<ephemeral>/?doc=sample.pptx',
       pairing: 'declared FIELD_MAP in l4-slide-probes.cjs',
     },
     structure: {
@@ -503,7 +507,7 @@ function finalizeSlideL4(result, outPath) {
     artifact = {
       version: 1, probe: PROBE_NAME, probeModule: PROBE_MODULE,
       task: 'L4-NONDOCX-CONFORMANCE (M1)',
-      generated: new Date().toISOString(), ok: false,
+      generated: 'deterministic (probe output is byte-reproducible — no wall-clock stamp)', ok: false,
       gate: { checks: result.checks },
       error: 'probe was BLIND — the run measured nothing (see gate.checks); a blind census is never green',
       pageErrors: result.pageErrors,
@@ -542,7 +546,8 @@ if (require.main === module) {
     try {
       fs.writeFileSync(OUT_JSON, JSON.stringify({
         version: 1, probe: PROBE_NAME, probeModule: PROBE_MODULE, ok: false,
-        generated: new Date().toISOString(), error: String(e).slice(0, 400),
+        generated: 'deterministic (probe output is byte-reproducible — no wall-clock stamp)',
+        error: String(e).slice(0, 400),
       }, null, 1));
     } catch (_) { /* nothing more we can do */ }
     process.exit(1);
