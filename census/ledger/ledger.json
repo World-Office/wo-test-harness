@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-04T20:26:29.161355",
+ "generated": "2026-12-06T01:48:03.183235",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -11,7 +11,7 @@
  "totals": {
   "L0": 0,
   "L1": 321,
-  "L2": 146,
+  "L2": 148,
   "L3": 37,
   "L4": 33
  },
@@ -11436,6 +11436,135 @@
     "L4 field parity (dialog-parity.py contract, censused WO dialog columns-dialog): 1/5 OO fields carried {'Number of columns': 'Columns'}; 4 deferred divergences: 1 — OO's per-column width spinner for column 1 collapses into WO's equal-width section mechanism (one data-column-gap knob) — recorded divergence, not gated; 2 — OO's per-column width spinner for column 2 — same equal-width collapse (recorded divergence, not gated); Equal column width — satisfied by mechanism: WO columns are equal-width by construction (no checkbox exists) — recorded divergence, not gated; Column divider — rule between columns is deferred — the section marker has no divider attribute (recorded divergence, not gated); WO extras (superset, allowed): Gap (px) number field (0..200, default 36); Layout > Columns preset menu (One/Two/Three/Left/Right)",
     "L4 fidelity basis: every gated field resolves to its censused WO control; behavior contract: Insert wraps the caret position in <section data-columns=\"N\" data-column-gap=\"G\"> (editor.js confirmColumnsDialog; count clamps 1..6); census route Layout > Columns > 'Custom columns', data-cmd openColumnsDialog; Cancel plants nothing",
     "L4 live probe verified (columns-dialog-l4.test.mjs, 2026-11-16T20:54:41.877Z): 9/9 checks passed against the running editor"
+   ]
+  },
+  {
+   "feature": "nondocx.sheet.l4",
+   "cluster": "nondocx",
+   "kind": "conformance",
+   "oo": [
+    {
+     "surface": "sheet conformance vs production React census",
+     "fields": [
+      "toolbar:Home:Bold",
+      "toolbar:Home:Italic",
+      "toolbar:Home:Underline",
+      "toolbar:Home:Strike",
+      "toolbar:Home:Increase Size",
+      "toolbar:Home:Decrease Size",
+      "toolbar:Home:Text Color",
+      "toolbar:Home:Fill Color",
+      "toolbar:Home:Left",
+      "toolbar:Home:Center",
+      "toolbar:Home:Right",
+      "toolbar:Home:Merge & Center",
+      "toolbar:Home:Currency",
+      "toolbar:Home:Percent",
+      "toolbar:Home:Decimal",
+      "toolbar:Home:Wrap Text",
+      "toolbar:Home:Cut",
+      "toolbar:Home:Copy",
+      "toolbar:Home:Paste",
+      "toolbar:Home:Find",
+      "toolbar:Home:Replace",
+      "toolbar:Home:Sum",
+      "toolbar:Formula:Sum",
+      "toolbar:Home:Sort",
+      "toolbar:Home:Filter",
+      "toolbar:Formula:Average",
+      "toolbar:Formula:Count",
+      "toolbar:Formula:Min",
+      "toolbar:Formula:Max",
+      "toolbar:Formula:IF",
+      "toolbar:Formula:VLOOKUP",
+      "statusbar:Zoom In",
+      "statusbar:Zoom Out",
+      "sheet-tab-bar:Add sheet"
+     ]
+    }
+   ],
+   "wo": {
+    "match": "sheet (wasm sheet-leptos app) live conformance probe (sheet-l4-conformance.test.mjs)",
+    "where": "live wasm app (local static serve, committed sample doc)"
+   },
+   "level": 2,
+   "evidence": [
+    "L2 conformance probe PASS (presence 34/34 applied 32; refusals 1) — honest gaps: 25 unpaired React controls; missing WO tabs: Formula",
+    "gap: toolbar:Home Format Painter has no WO pairing",
+    "gap: toolbar:Home Cell Styles has no WO pairing",
+    "gap: toolbar:Home Conditional has no WO pairing",
+    "gap: toolbar:Home Delete has no WO pairing",
+    "gap: toolbar:Home Format has no WO pairing",
+    "gap: toolbar:Formula Name Manager has no WO pairing",
+    "gap: toolbar:Formula Create from Selection has no WO pairing",
+    "gap: toolbar:Formula Trace Precedents has no WO pairing",
+    "gap: toolbar:Formula Trace Dependents has no WO pairing",
+    "gap: toolbar:Formula Automatic has no WO pairing",
+    "gap: toolbar:Formula Manual has no WO pairing",
+    "gap: left-menu Search has no WO pairing",
+    "gap: left-menu Comments has no WO pairing",
+    "gap: left-menu Chat has no WO pairing",
+    "gap: left-menu Spell Check has no WO pairing",
+    "gap: left-menu Support has no WO pairing",
+    "gap: left-menu About has no WO pairing",
+    "gap: sheet-tab-bar Previous sheet has no WO pairing",
+    "gap: sheet-tab-bar Active sheet has no WO pairing",
+    "gap: statusbar Previous sheet has no WO pairing"
+   ]
+  },
+  {
+   "feature": "nondocx.slide.l4",
+   "cluster": "nondocx",
+   "kind": "conformance",
+   "oo": [
+    {
+     "surface": "slide conformance vs production React census",
+     "fields": [
+      "toolbar:Home:New Slide",
+      "toolbar:Home:First",
+      "toolbar:Home:Next",
+      "toolbar:Home:Previous",
+      "toolbar:Home:Last",
+      "toolbar:Home:Shapes",
+      "toolbar:Home:Text Box",
+      "toolbar:Home:Select",
+      "toolbar:Home:Arrange",
+      "left-menu:Slides (duplicate)",
+      "left-menu:Slides (delete)",
+      "statusbar:Zoom Out",
+      "statusbar:Zoom In",
+      "statusbar:Fit to page",
+      "left-menu:Slides (list toggle)"
+     ]
+    }
+   ],
+   "wo": {
+    "match": "slide (wasm presentation-leptos app) live conformance probe (slide-l4-conformance.test.mjs)",
+    "where": "live wasm app (local static serve, committed sample doc)"
+   },
+   "level": 2,
+   "evidence": [
+    "L2 conformance probe PASS (presence 15/15 applied 15; refusals 0) — honest gaps: 80 unpaired React controls; missing WO tabs: Transitions/Animation",
+    "gap: toolbar:Home Cut has no WO pairing",
+    "gap: toolbar:Home Copy has no WO pairing",
+    "gap: toolbar:Home Paste has no WO pairing",
+    "gap: toolbar:Home Painter has no WO pairing",
+    "gap: toolbar:Home Bold has no WO pairing",
+    "gap: toolbar:Home Italic has no WO pairing",
+    "gap: toolbar:Home Underline has no WO pairing",
+    "gap: toolbar:Home Strike has no WO pairing",
+    "gap: toolbar:Home Grow has no WO pairing",
+    "gap: toolbar:Home Shrink has no WO pairing",
+    "gap: toolbar:Home Color has no WO pairing",
+    "gap: toolbar:Home Highlight has no WO pairing",
+    "gap: toolbar:Home Bullets has no WO pairing",
+    "gap: toolbar:Home Numbering has no WO pairing",
+    "gap: toolbar:Home Left has no WO pairing",
+    "gap: toolbar:Home Center has no WO pairing",
+    "gap: toolbar:Home Right has no WO pairing",
+    "gap: toolbar:Home Top has no WO pairing",
+    "gap: toolbar:Home Middle has no WO pairing",
+    "gap: toolbar:Home Bottom has no WO pairing"
    ]
   }
  ]
