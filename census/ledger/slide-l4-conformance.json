@@ -3,14 +3,14 @@
  "probe": "slide-l4-conformance.test.mjs",
  "probeModule": "l4-slide-probes.cjs",
  "task": "L4-NONDOCX-CONFORMANCE (M1)",
- "generated": "2026-12-06T01:09:35.166Z",
+ "generated": "deterministic (probe output is byte-reproducible — no wall-clock stamp)",
  "ok": true,
  "gate": {
   "checks": [
    {
     "name": "reference committed census readable",
     "pass": true,
-    "detail": "/home/weiss/.local/state/agentflow/campaigns/wo-roadmap-finish/worktrees/L4-NONDOCX-CONFORMANCE/census/census-slide-depth.json"
+    "detail": "census/census-slide-depth.json (committed, path-independent detail)"
    },
    {
     "name": "reference census is a passing capture (ok=true)",
@@ -74,7 +74,7 @@
   "referenceCapturedAt": "2026-10-17T02:06:27.459Z",
   "underTest": "WO wasm presentation app (presentation-leptos dist) served locally, booted on the committed sample.pptx via ?doc=",
   "dist": "/home/weiss/git/World-Office/server-leptos-port/apps/web/apps/presentation-leptos/dist",
-  "url": "http://127.0.0.1:41379/?doc=sample.pptx",
+  "url": "http://127.0.0.1:<ephemeral>/?doc=sample.pptx",
   "pairing": "declared FIELD_MAP in l4-slide-probes.cjs"
  },
  "structure": {
