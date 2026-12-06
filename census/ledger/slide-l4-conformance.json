@@ -1,0 +1,930 @@
+{
+ "version": 1,
+ "probe": "slide-l4-conformance.test.mjs",
+ "task": "L4-NONDOCX-CONFORMANCE (M1)",
+ "generated": "2026-12-06T00:46:52.783Z",
+ "ok": true,
+ "gate": {
+  "checks": [
+   {
+    "name": "reference committed census readable",
+    "pass": true,
+    "detail": "/home/weiss/.local/state/agentflow/campaigns/wo-roadmap-finish/worktrees/L4-NONDOCX-CONFORMANCE/census/census-slide-depth.json"
+   },
+   {
+    "name": "reference census is a passing capture (ok=true)",
+    "pass": true,
+    "detail": "ok=true"
+   },
+   {
+    "name": "wasm dist present",
+    "pass": true,
+    "detail": "/home/weiss/git/World-Office/server-leptos-port/apps/web/apps/presentation-leptos/dist"
+   },
+   {
+    "name": "wasm app mounted (command bar + ready status)",
+    "pass": true,
+    "detail": "ready — ?doc= bytes: 3 slide(s), 8 shape(s) — widescreen — zoom 100%"
+   },
+   {
+    "name": "sample.pptx booted with content (3 slides, 8 shapes)",
+    "pass": true,
+    "detail": "ready — ?doc= bytes: 3 slide(s), 8 shape(s) — widescreen — zoom 100%"
+   },
+   {
+    "name": "slide list rendered (thumbnails painted)",
+    "pass": true,
+    "detail": "3 slide rows"
+   },
+   {
+    "name": "WO tabs enumerated (>= 5)",
+    "pass": true,
+    "detail": "File,Home,Insert,Design,View"
+   },
+   {
+    "name": "paired fields probed (>= 10)",
+    "pass": true,
+    "detail": "15"
+   },
+   {
+    "name": "at least half the paired WO controls present",
+    "pass": true,
+    "detail": "15/15"
+   },
+   {
+    "name": "at least one drive changed observable state",
+    "pass": true,
+    "detail": "15"
+   },
+   {
+    "name": "slide text editor measured",
+    "pass": true,
+    "detail": "{\"present\":true,\"opened\":true,\"applied\":true,\"statusAfter\":\"setText ok — text of shape #11 on slide 4 set (23 chars)\"}"
+   },
+   {
+    "name": "Transitions/Animation gap measured (declared, honest)",
+    "pass": true,
+    "detail": "missing tabs [Transitions,Animation] hold 36 React controls"
+   }
+  ]
+ },
+ "source": {
+  "reference": "census/census-slide-depth.json (committed real-click census of the production React slide editor, census-react-slide.cjs)",
+  "referenceCapturedAt": "2026-10-17T02:06:27.459Z",
+  "underTest": "WO wasm presentation app (presentation-leptos dist) served locally, booted on the committed sample.pptx via ?doc=",
+  "dist": "/home/weiss/git/World-Office/server-leptos-port/apps/web/apps/presentation-leptos/dist",
+  "url": "http://127.0.0.1:42365/?doc=sample.pptx",
+  "pairing": "declared FIELD_MAP in slide-l4-conformance.test.mjs"
+ },
+ "structure": {
+  "tabs": {
+   "react": [
+    "File",
+    "Home",
+    "Transitions",
+    "Animation"
+   ],
+   "wo": [
+    "File",
+    "Home",
+    "Insert",
+    "Design",
+    "View"
+   ],
+   "matched": [
+    "File",
+    "Home"
+   ],
+   "missingInWo": [
+    "Transitions",
+    "Animation"
+   ],
+   "missingTabReactControls": 36,
+   "woExtra": [
+    "Insert",
+    "Design",
+    "View"
+   ]
+  },
+  "fileMenu": {
+   "reactItems": 19,
+   "matched": 4,
+   "unmatched": [
+    "←Back",
+    "Save Copy as...",
+    "Print",
+    "Print with Preview",
+    "Rename...",
+    "Document Info...",
+    "Access Rights...",
+    "Version History...",
+    "Advanced Settings...",
+    "Help...",
+    "Go to Documents",
+    "Close Editor",
+    "External Help",
+    "Suggest Feature",
+    "Open Recent"
+   ],
+   "pairs": [
+    {
+     "react": "Create New",
+     "wo": "New",
+     "present": true
+    },
+    {
+     "react": "Save as...",
+     "wo": "Save",
+     "present": true
+    },
+    {
+     "react": "Download as...",
+     "wo": "Download PPTX",
+     "present": true
+    },
+    {
+     "react": "Export Wizard...",
+     "wo": "Export HTML",
+     "present": true
+    }
+   ],
+   "woControls": [
+    "New",
+    "Save",
+    "Export HTML",
+    "Download PPTX"
+   ]
+  },
+  "leftMenu": {
+   "reactControls": [
+    "Search",
+    "Slides",
+    "Comments",
+    "Chat",
+    "Support",
+    "About"
+   ],
+   "wo": "slide list rendered (thumbnail canvases)"
+  }
+ },
+ "summary": {
+  "reactToolbarControls": 77,
+  "reactFileMenuItems": 19,
+  "mappedFields": 15,
+  "present": 15,
+  "applied": 15,
+  "refusals": 0,
+  "missingFields": [],
+  "presenceScore": 1,
+  "appliedScore": 1,
+  "unpairedReactControls": 69,
+  "textSurface": {
+   "present": true,
+   "opened": true,
+   "applied": true,
+   "statusAfter": "setText ok — text of shape #11 on slide 4 set (23 chars)"
+  },
+  "slideRowsAtStart": 3
+ },
+ "fields": [
+  {
+   "react": "New Slide",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-add-slide",
+    "cmd": "addSlide"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "ready — ?doc= bytes: 3 slide(s), 8 shape(s) — widescreen — zoom 100%",
+    "statusAfter": "addSlide ok — slide Slide 4 inserted at position 2 — 4 slide(s) now",
+    "pixelsChanged": false,
+    "statusOk": true,
+    "rowsBefore": 3,
+    "rowsAfter": 4
+   }
+  },
+  {
+   "react": "First",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-first-slide",
+    "cmd": "goToFirstSlide"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "addSlide ok — slide Slide 4 inserted at position 2 — 4 slide(s) now",
+    "statusAfter": "goToFirstSlide ok — slide 1 of 4",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Next",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-next-slide",
+    "cmd": "goToNextSlide"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "goToFirstSlide ok — slide 1 of 4",
+    "statusAfter": "goToNextSlide ok — slide 2 of 4",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Previous",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-prev-slide",
+    "cmd": "goToPrevSlide"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "goToNextSlide ok — slide 2 of 4",
+    "statusAfter": "goToPrevSlide ok — slide 1 of 4",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Last",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-last-slide",
+    "cmd": "goToLastSlide"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "goToPrevSlide ok — slide 1 of 4",
+    "statusAfter": "goToLastSlide ok — slide 4 of 4",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Shapes",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "insert",
+    "sel": "#cmd-insert-shape",
+    "cmd": "insertShape"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "goToLastSlide ok — slide 4 of 4",
+    "statusAfter": "insertShape ok — text box (#9) on slide 4 at (5.67, 3.90) in — selected",
+    "pixelsChanged": false,
+    "statusOk": true
+   },
+   "note": "React Shapes opens the shape palette; WO inserts the shape directly — nearest pairing"
+  },
+  {
+   "react": "Text Box",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "insert",
+    "sel": "#cmd-insert-textbox",
+    "cmd": "insertTextBox"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "insertShape ok — text box (#9) on slide 4 at (5.67, 3.90) in — selected",
+    "statusAfter": "insertTextBox ok — text box (#10) on slide 4 at (5.17, 4.70) in — selected",
+    "pixelsChanged": false,
+    "statusOk": true
+   },
+   "note": "the WO text box is the slide text surface (React edits text in-place on the canvas)"
+  },
+  {
+   "react": "Select",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-select-all",
+    "cmd": "selectAll"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "insertTextBox ok — text box (#10) on slide 4 at (5.17, 4.70) in — selected",
+    "statusAfter": "selectAll ok — slide 4: 4 shape(s) selected",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Arrange",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-move-shape",
+    "cmd": "moveShape"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "selectAll ok — slide 4: 4 shape(s) selected",
+    "statusAfter": "moveShape ok — #8 → (3.00, 1.40) in; #chart-stub → (0.50, 0.00) in; #9 → (6.17, 3.90) in; #10 → (5.67, 4.70) in",
+    "pixelsChanged": false,
+    "statusOk": true
+   },
+   "note": "React Arrange opens an arrange menu; the WO nudge moves the selected shape — nearest pairing"
+  },
+  {
+   "react": "Slides (duplicate)",
+   "surface": "left-menu",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-duplicate-slide",
+    "cmd": "duplicateSlide"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "moveShape ok — #8 → (3.00, 1.40) in; #chart-stub → (0.50, 0.00) in; #9 → (6.17, 3.90) in; #10 → (5.67, 4.70) in",
+    "statusAfter": "duplicateSlide ok — slide duplicated after slide 4 with 4 shape(s) — 5 slide(s) now",
+    "pixelsChanged": false,
+    "statusOk": true,
+    "rowsBefore": 4,
+    "rowsAfter": 5
+   }
+  },
+  {
+   "react": "Slides (delete)",
+   "surface": "left-menu",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-delete-slide",
+    "cmd": "deleteSlide"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "duplicateSlide ok — slide duplicated after slide 4 with 4 shape(s) — 5 slide(s) now",
+    "statusAfter": "deleteSlide ok — slide Thanks (copy) deleted — 4 slide(s) now, viewing slide 4",
+    "pixelsChanged": false,
+    "statusOk": true,
+    "rowsBefore": 5,
+    "rowsAfter": 4
+   }
+  },
+  {
+   "react": "Zoom Out",
+   "surface": "statusbar",
+   "wo": {
+    "tab": "view",
+    "sel": "#cmd-zoom-out",
+    "cmd": "zoomOut"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "deleteSlide ok — slide Thanks (copy) deleted — 4 slide(s) now, viewing slide 4",
+    "statusAfter": "zoomOut ok — zoom 75% (slide 960×540 px)",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Zoom In",
+   "surface": "statusbar",
+   "wo": {
+    "tab": "view",
+    "sel": "#cmd-zoom-in",
+    "cmd": "zoomIn"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "zoomOut ok — zoom 75% (slide 960×540 px)",
+    "statusAfter": "zoomIn ok — zoom 100% (slide 1280×720 px)",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Fit to page",
+   "surface": "statusbar",
+   "wo": {
+    "tab": "view",
+    "sel": "#cmd-fit-slide",
+    "cmd": "fitToSlide"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "zoomIn ok — zoom 100% (slide 1280×720 px)",
+    "statusAfter": "fitToSlide ok — zoom 113% (slide 1446×814 px)",
+    "pixelsChanged": false,
+    "statusOk": true
+   },
+   "note": "React Fit to page; WO Fit Slide — same capability, rename recorded"
+  },
+  {
+   "react": "Slides (list toggle)",
+   "surface": "left-menu",
+   "wo": {
+    "tab": "view",
+    "sel": "#cmd-slide-list",
+    "cmd": "toggleSlideList"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "fitToSlide ok — zoom 113% (slide 1446×814 px)",
+    "statusAfter": "toggleSlideList ok — slide list hidden",
+    "pixelsChanged": false,
+    "statusOk": true,
+    "pressed": "true",
+    "expectSelVisible": false
+   }
+  }
+ ],
+ "textFields": [
+  {
+   "react": "Text (edit shape text)",
+   "surface": "left-menu",
+   "wo": ".text-panel textarea + Apply",
+   "present": true,
+   "opened": true,
+   "applied": true,
+   "statusAfter": "setText ok — text of shape #11 on slide 4 set (23 chars)"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "pairing-note",
+   "field": "toolbar:Home:Shapes",
+   "detail": "React Shapes opens the shape palette; WO inserts the shape directly — nearest pairing"
+  },
+  {
+   "kind": "pairing-note",
+   "field": "toolbar:Home:Text Box",
+   "detail": "the WO text box is the slide text surface (React edits text in-place on the canvas)"
+  },
+  {
+   "kind": "pairing-note",
+   "field": "toolbar:Home:Arrange",
+   "detail": "React Arrange opens an arrange menu; the WO nudge moves the selected shape — nearest pairing"
+  },
+  {
+   "kind": "pairing-note",
+   "field": "statusbar:Fit to page",
+   "detail": "React Fit to page; WO Fit Slide — same capability, rename recorded"
+  },
+  {
+   "kind": "missing-tabs",
+   "field": "toolbar:Transitions/Animation",
+   "detail": "React ships Transitions and Animation toolbars (36 controls measured); the WO wasm slide app has no counterpart tabs — the transitions/animation contract is absent, reported as the dominant L4 gap"
+  },
+  {
+   "kind": "unpaired-group",
+   "field": "unpaired",
+   "detail": "12 React control(s) with no WO pairing"
+  },
+  {
+   "kind": "unpaired-group",
+   "field": "text formatting",
+   "detail": "10 React control(s) with no WO pairing"
+  },
+  {
+   "kind": "unpaired-group",
+   "field": "paragraph layout",
+   "detail": "12 React control(s) with no WO pairing"
+  },
+  {
+   "kind": "unpaired-group",
+   "field": "transitions",
+   "detail": "27 React control(s) with no WO pairing"
+  },
+  {
+   "kind": "unpaired-group",
+   "field": "animation",
+   "detail": "8 React control(s) with no WO pairing"
+  }
+ ],
+ "unpaired": [
+  {
+   "surface": "toolbar:Home",
+   "react": "Cut",
+   "group": "unpaired"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Copy",
+   "group": "unpaired"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Paste",
+   "group": "unpaired"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Painter",
+   "group": "unpaired"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Bold",
+   "group": "text formatting"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Italic",
+   "group": "text formatting"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Underline",
+   "group": "text formatting"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Strike",
+   "group": "text formatting"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Grow",
+   "group": "text formatting"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Shrink",
+   "group": "text formatting"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Color",
+   "group": "text formatting"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Highlight",
+   "group": "text formatting"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Bullets",
+   "group": "text formatting"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Numbering",
+   "group": "text formatting"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Left",
+   "group": "paragraph layout"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Center",
+   "group": "paragraph layout"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Right",
+   "group": "paragraph layout"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Top",
+   "group": "paragraph layout"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Middle",
+   "group": "paragraph layout"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Bottom",
+   "group": "paragraph layout"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Distrib H",
+   "group": "paragraph layout"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Distrib V",
+   "group": "paragraph layout"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Outdent",
+   "group": "paragraph layout"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Indent",
+   "group": "paragraph layout"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Spacing",
+   "group": "paragraph layout"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Direction",
+   "group": "paragraph layout"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Styles",
+   "group": "unpaired"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Start",
+   "group": "unpaired"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Find",
+   "group": "unpaired"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Replace",
+   "group": "unpaired"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "50%75%100%125%150%175%200%",
+   "group": "unpaired"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Fit Page",
+   "group": "unpaired"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Fit Width",
+   "group": "unpaired"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "None",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "Fade",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "Push",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "Wipe",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "Split",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "Reveal",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "Checker",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "Zoom",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "Morph",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "Circle",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "Uncover",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "Cover",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "V.Fast",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "Fast",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "Normal",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "Slow",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "V.Slow",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "No Sound",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "Sound",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "Click",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "After",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Transitions",
+   "react": "Apply All",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Animation",
+   "react": "None",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Animation",
+   "react": "Entrance",
+   "group": "animation"
+  },
+  {
+   "surface": "toolbar:Animation",
+   "react": "Emphasis",
+   "group": "animation"
+  },
+  {
+   "surface": "toolbar:Animation",
+   "react": "Exit",
+   "group": "animation"
+  },
+  {
+   "surface": "toolbar:Animation",
+   "react": "Paths",
+   "group": "animation"
+  },
+  {
+   "surface": "toolbar:Animation",
+   "react": "Pane",
+   "group": "animation"
+  },
+  {
+   "surface": "toolbar:Animation",
+   "react": "On Click",
+   "group": "animation"
+  },
+  {
+   "surface": "toolbar:Animation",
+   "react": "With Prev",
+   "group": "animation"
+  },
+  {
+   "surface": "toolbar:Animation",
+   "react": "After Prev",
+   "group": "animation"
+  },
+  {
+   "surface": "toolbar:Animation",
+   "react": "Fast",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Animation",
+   "react": "Normal",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Animation",
+   "react": "Slow",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Animation",
+   "react": "V.Slow",
+   "group": "transitions"
+  },
+  {
+   "surface": "toolbar:Animation",
+   "react": "0s0.25s0.5s1s",
+   "group": "unpaired"
+  }
+ ],
+ "otherUnpaired": [
+  {
+   "surface": "left-menu",
+   "react": "Search"
+  },
+  {
+   "surface": "left-menu",
+   "react": "Slides"
+  },
+  {
+   "surface": "left-menu",
+   "react": "Comments"
+  },
+  {
+   "surface": "left-menu",
+   "react": "Chat"
+  },
+  {
+   "surface": "left-menu",
+   "react": "Support"
+  },
+  {
+   "surface": "left-menu",
+   "react": "About"
+  },
+  {
+   "surface": "statusbar",
+   "react": "Previous slide"
+  },
+  {
+   "surface": "statusbar",
+   "react": "Next slide"
+  },
+  {
+   "surface": "statusbar",
+   "react": "Slideshow"
+  },
+  {
+   "surface": "statusbar",
+   "react": "Language"
+  },
+  {
+   "surface": "statusbar",
+   "react": "Fit to width"
+  }
+ ],
+ "pageErrors": []
+}
