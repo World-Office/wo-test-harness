@@ -581,3 +581,7 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L2 **ctx.redo** [ctx-menu] → WO: ctx data-ctx=Redo
 - ✅ L3 **ctx.horizontal-line-settings** [ctx-menu] → WO: ctx data-ctx=HorizontalLineSettings -> hr-settings-dialog (style insert/edit)
 - ✅ L4 **dialog.find-dialog.l4** [dialog] (3 OO fields) → WO: find-l4 (find-dialog-l4.test.mjs)
+
+## nondocx — 2 features (L0:0 L1:0 L3:0)
+- ✅ L2 **nondocx.sheet.l4** [conformance] → WO: sheet (wasm sheet-leptos app) live conformance probe (sheet-l4-conformance.test.mjs)
+- ✅ L2 **nondocx.slide.l4** [conformance] → WO: slide (wasm presentation-leptos app) live conformance probe (slide-l4-conformance.test.mjs)
