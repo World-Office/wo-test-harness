@@ -1,0 +1,378 @@
+{
+ "probe": "ledger/beh-cohort4.test.mjs",
+ "feature": "behavior.cohort-4",
+ "beh_rows": [
+  "BEH-26",
+  "BEH-27",
+  "BEH-28"
+ ],
+ "asserts_on": "the LIVE wasm editors' own serialized bytes (xlsx/pptx/vsdx captured from the real File>Save WOPI PUT via Playwright route interception, unpacked with node:zlib) + .statusbar/UI state (func host, slide list, selection counts)",
+ "honesty": "exit 0 = ran and measured cleanly; pass:false cases are measured gaps (e.g. BEH-27 picture insert), reported in this JSON — never hidden; broken probes exit 1",
+ "apps_dir": "/home/weiss/git/World-Office/server-leptos-port/apps/web/apps",
+ "apps_source": "on-disk leptos-port checkout",
+ "cases": [
+  {
+   "id": "BEH-26a",
+   "beh": "BEH-26",
+   "app": "sheet-leptos",
+   "name": "click a cell, TYPE an IF() formula through the arguments host, commit -> engine value + serialized xlsx formula + reload keeps it",
+   "pass": false,
+   "result": "measured-gap",
+   "measured": {
+    "click": "C4",
+    "fxTarget": "C4",
+    "typed": [
+     "B2>15",
+     "1",
+     "3"
+    ],
+    "commitStatus": "funcIf ok — IF() stored in C4 — the engine evaluates it to 3",
+    "evaluatesTo": "3",
+    "saveStatus": "saveDocument ok — 4396 bytes of xlsx → docserver document beh4-beh-26a",
+    "savedBytes": 4396,
+    "puts": 1,
+    "worksheetParts": [
+     "xl/worksheets/sheet1.xml",
+     "xl/worksheets/sheet2.xml"
+    ],
+    "formulaCell": {
+     "part": "xl/worksheets/sheet1.xml",
+     "formula": "IF(B2>15,1,3)",
+     "rawV": "7",
+     "cellType": "s"
+    },
+    "cachedValueKind": "formula-text (not the computed number)",
+    "reloadCellStatus": "selected C4 = =IF(B2>15,1,3)",
+    "pageErrors": []
+   },
+   "checks": [
+    {
+     "name": "a grid click selected a real cell (the sheet input tier)",
+     "ok": true,
+     "detail": "status=\"selected C4 = 0.3\""
+    },
+    {
+     "name": "the arguments host targeted the clicked cell",
+     "ok": true,
+     "detail": "fx=C4 clicked=C4"
+    },
+    {
+     "name": "commit announced the engine COMPUTED VALUE (IF over B2=12: test false -> 3)",
+     "ok": true,
+     "detail": "status=\"funcIf ok — IF() stored in C4 — the engine evaluates it to 3\""
+    },
+    {
+     "name": "save round-tripped the app serialization (PUT captured, status honest)",
+     "ok": true,
+     "detail": "puts=1 bytes=4396 status=saveDocument ok — 4396 bytes of xlsx → docserver document beh4-beh-26a"
+    },
+    {
+     "name": "SERIALIZED xlsx carries the committed formula in the exact target cell",
+     "ok": true,
+     "detail": "hit={\"part\":\"xl/worksheets/sheet1.xml\",\"formula\":\"IF(B2>15,1,3)\",\"rawV\":\"7\",\"cellType\":\"s\"}"
+    },
+    {
+     "name": "SERIALIZED xlsx caches the computed value 3 (not the formula text)",
+     "ok": false,
+     "detail": "cached=\"=IF(B2>15,1,3)\""
+    },
+    {
+     "name": "RELOAD from the saved bytes keeps the committed formula in the cell",
+     "ok": true,
+     "detail": "reload=\"selected C4 = =IF(B2>15,1,3)\""
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-26b",
+   "beh": "BEH-26",
+   "app": "sheet-leptos",
+   "name": "TYPE a VLOOKUP() through the host -> evaluates over the fixture table; committed formula serializes into the cell",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "fxTarget": "A1",
+    "typed": [
+     "Pads",
+     "A2:B6",
+     "2",
+     "EXACT"
+    ],
+    "commitStatus": "funcVLookup ok — VLOOKUP() stored in A1 — the engine evaluates it to 7",
+    "evaluatesTo": "7",
+    "saveBytes": 4415,
+    "puts": 1,
+    "formulaCell": {
+     "part": "xl/worksheets/sheet1.xml",
+     "formula": "VLOOKUP(Pads,A2:B6,2,FALSE)"
+    }
+   },
+   "checks": [
+    {
+     "name": "commit announced the engine COMPUTED VALUE (VLOOKUP Pads over A2:B6 -> 7)",
+     "ok": true,
+     "detail": "status=\"funcVLookup ok — VLOOKUP() stored in A1 — the engine evaluates it to 7\""
+    },
+    {
+     "name": "the typed formula landed in the SERIALIZED xlsx target cell",
+     "ok": true,
+     "detail": "hit={\"part\":\"xl/worksheets/sheet1.xml\",\"formula\":\"VLOOKUP(Pads,A2:B6,2,FALSE)\"}"
+    },
+    {
+     "name": "save PUT captured exactly once (the app real wire serialization)",
+     "ok": true,
+     "detail": "puts=1"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-27a",
+   "beh": "BEH-27",
+   "app": "presentation-leptos",
+   "name": "insert a slide -> UI slide list AND serialized pptx parts mutate (sldIdLst + new slide part)",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "rowsBefore": 3,
+    "addStatus": "addSlide ok — slide Slide 4 inserted at position 2 — 4 slide(s) now",
+    "rowsAfter": 4,
+    "saveBytes": 3946,
+    "puts": 1,
+    "sldIdLstCount": 4,
+    "slideParts": [
+     "ppt/slides/slide1.xml",
+     "ppt/slides/slide2.xml",
+     "ppt/slides/slide3.xml",
+     "ppt/slides/slide4.xml"
+    ],
+    "newSlidePartBytes": 1536,
+    "saveStatus": "saveDocument ok — 3946 bytes → docserver document beh4-beh-27a"
+   },
+   "checks": [
+    {
+     "name": "addSlide moved the status honestly (4 slide(s) now)",
+     "ok": true,
+     "detail": "status=\"addSlide ok — slide Slide 4 inserted at position 2 — 4 slide(s) now\""
+    },
+    {
+     "name": "the slide LIST follows the deck (3 -> 4 thumbnails)",
+     "ok": true,
+     "detail": "rows 3 -> 4"
+    },
+    {
+     "name": "SERIALIZED pptx sldIdLst holds 4 slides",
+     "ok": true,
+     "detail": "sldIdLst=4"
+    },
+    {
+     "name": "SERIALIZED pptx gained the slide4 part (parts mutate correctly)",
+     "ok": true,
+     "detail": "parts=[\"ppt/slides/slide1.xml\",\"ppt/slides/slide2.xml\",\"ppt/slides/slide3.xml\",\"ppt/slides/slide4.xml\"]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-27b",
+   "beh": "BEH-27",
+   "app": "presentation-leptos",
+   "name": "insert a TEXTBOX on a fresh slide -> the serialized slide part gains the shape",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "insertStatus": "insertTextBox ok — text box (#9) on slide 2 at (5.17, 3.35) in — selected",
+    "saveBytes": 4096,
+    "slide4SpCount": 1,
+    "slide4HasTextBoxShape": true,
+    "slide4Bytes": 1536,
+    "saveStatus": "saveDocument ok — 4096 bytes → docserver document beh4-beh-27b"
+   },
+   "checks": [
+    {
+     "name": "insertTextBox answered honestly",
+     "ok": true,
+     "detail": "status=\"insertTextBox ok — text box (#9) on slide 2 at (5.17, 3.35) in — selected\""
+    },
+    {
+     "name": "the new slide part serializes a shape",
+     "ok": true,
+     "detail": "p:sp count=1"
+    },
+    {
+     "name": "SERIALIZED slide4.xml carries the TEXTBOX shape",
+     "ok": true,
+     "detail": "slide4 bytes=1536 hasTextBox=true"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-27c",
+   "beh": "BEH-27",
+   "app": "presentation-leptos",
+   "name": "insert shape + connector mutate the slide parts; the PICTURE insert tier is probed and its absence measured (honest gap)",
+   "pass": false,
+   "result": "measured-gap",
+   "measured": {
+    "insertTabControls": [
+     {
+      "id": "cmd-insert-textbox",
+      "label": "Insert Text Box"
+     },
+     {
+      "id": "cmd-insert-shape",
+      "label": "Insert Shape"
+     },
+     {
+      "id": "cmd-insert-connector",
+      "label": "Insert Straight Connector"
+     },
+     {
+      "id": "cmd-insert-chart",
+      "label": "Insert Chart"
+     }
+    ],
+    "shapeStatus": "insertShape ok — text box (#9) on slide 1 at (5.67, 3.90) in — selected",
+    "connectorStatus": "insertConnectorStraight ok — straight connector (#10) on slide 1 at (5.17, 4.90) in — selected",
+    "slide1SpBefore": 2,
+    "slide1SpAfter": 3,
+    "slide1CxnSpAfter": 1,
+    "pictureInsertControls": [],
+    "pictureInsertPresent": false
+   },
+   "checks": [
+    {
+     "name": "insertShape + insertConnectorStraight both answered honestly",
+     "ok": true,
+     "detail": "shape=\"insertShape ok — text box (#9) on slide 1 at (5.67, 3.90) in — selected\" conn=\"insertConnectorStraight ok — straight connector (#10) on slide 1 at (5.17, 4.90) in — sele\""
+    },
+    {
+     "name": "SERIALIZED slide1.xml gained the inserted shapes (parts mutate: p:sp shape + p:cxnSp connector)",
+     "ok": true,
+     "detail": "p:sp 2 -> 3, p:cxnSp -> 1"
+    },
+    {
+     "name": "PICTURE insert is available on the Insert tab (OO insert-picture parity)",
+     "ok": false,
+     "detail": "insert controls=[\"Insert Text Box\",\"Insert Shape\",\"Insert Straight Connector\",\"Insert Chart\"]"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-28a",
+   "beh": "BEH-28",
+   "app": "visio-leptos",
+   "name": "clear page, insert 2 shapes, CONNECT them, MOVE the selection -> vsdx parts mutate (connector cells + PinX)",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "baselineShapes": 4,
+    "selectAll1": "selectAll ok — 1 page: 4 shape(s) selected",
+    "deleteStatus": "deleteShape ok — 4 shape(s) removed with 3 glued connector(s) — selection cleared",
+    "insert1": "insertRectangle ok — shape Rectangle.1 (#1) on page 1 at (4.25, 5.50) in — selected",
+    "insert2": "insertEllipse ok — shape Ellipse.1 (#2) on page 1 at (4.25, 6.70) in — selected",
+    "id1": "1",
+    "id2": "2",
+    "midShapeCount": 2,
+    "selectAll2": "selectAll ok — 1 page: 2 shape(s) selected",
+    "connectStatus": "connectShapes ok — Rectangle.1 → Ellipse.1 on page 1 (1 connectors on the page)",
+    "moveStatus": "moveShape ok — Rectangle.1 → (4.75, 5.50) in; Ellipse.1 → (4.75, 6.70) in",
+    "pageXmlPart": "visio/pages/page0.xml",
+    "finalShapeCount": 2,
+    "beginShape": "1",
+    "endShape": "2",
+    "pinDelta": [
+     {
+      "id": "1",
+      "before": "5.5,6.1",
+      "after": "6,6.1"
+     },
+     {
+      "id": "2",
+      "before": "5.5,7.3",
+      "after": "6,7.3"
+     }
+    ],
+    "bytesChanged": true
+   },
+   "checks": [
+    {
+     "name": "delete cleared the fixture page (parts tier starts clean)",
+     "ok": true,
+     "detail": "status=\"deleteShape ok — 4 shape(s) removed with 3 glued connector(s) — selection cleared\""
+    },
+    {
+     "name": "two inserts reported NEW shape ids",
+     "ok": true,
+     "detail": "ids=1,2"
+    },
+    {
+     "name": "connect selected EXACTLY the 2 inserted shapes and glued them",
+     "ok": true,
+     "detail": "sel=\"selectAll ok — 1 page: 2 shape(s) selected\" conn=\"connectShapes ok — Rectangle.1 → Ellipse.1 on page 1 (1 connectors on the page)\""
+    },
+    {
+     "name": "SERIALIZED vsdx carries the connector (BeginShape/EndShape on the inserted ids)",
+     "ok": true,
+     "detail": "begin=1 end=2 want=1->2"
+    },
+    {
+     "name": "MOVE landed in the serialization (PinX/PinY of BOTH selected shapes changed mid-save -> final-save)",
+     "ok": true,
+     "detail": "delta=[{\"id\":\"1\",\"before\":\"5.5,6.1\",\"after\":\"6,6.1\"},{\"id\":\"2\",\"before\":\"5.5,7.3\",\"after\":\"6,7.3\"}]"
+    },
+    {
+     "name": "the saved vsdx bytes mutated vs the baseline (serialization follows the edits)",
+     "ok": true,
+     "detail": "baseline=2776B final=2683B"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-28b",
+   "beh": "BEH-28",
+   "app": "visio-leptos",
+   "name": "RELOAD from the saved bytes preserves the edited diagram census (boot detail + select-all count + connector cells re-serialize)",
+   "pass": true,
+   "result": "pass",
+   "measured": {
+    "savedShapeCellCount": 2,
+    "reloadBoot": "ready — docserver document: 1 page(s), 2 shape(s) — zoom 100%",
+    "reloadSelectAll": "selectAll ok — 1 page: 2 shape(s) selected",
+    "reselectedCount": 2,
+    "reloadResaveHasConnectorCells": true,
+    "begin": "1",
+    "end": "2"
+   },
+   "checks": [
+    {
+     "name": "the app boots the SAVED bytes as a real document",
+     "ok": true,
+     "detail": "boot=\"ready — docserver document: 1 page(s), 2 shape(s) — zoom 100%\""
+    },
+    {
+     "name": "RELOADED selection census matches the saved serialization (shapes survive)",
+     "ok": true,
+     "detail": "selectAll=\"selectAll ok — 1 page: 2 shape(s) selected\" savedShapeCells=2"
+    },
+    {
+     "name": "the CONNECTOR survives reload + re-serialize (BeginShape/EndShape again)",
+     "ok": true,
+     "detail": "begin=1 end=2"
+    }
+   ],
+   "error": null
+  }
+ ],
+ "ok": true,
+ "error": null,
+ "passed": 5,
+ "measuredGaps": [
+  "BEH-26a:1 failed checks",
+  "BEH-27c:1 failed checks"
+ ]
+}
