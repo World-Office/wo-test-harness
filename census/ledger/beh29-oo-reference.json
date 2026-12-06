@@ -1,0 +1,61 @@
+{
+  "schema": "beh29-oo-reference/1",
+  "type": "word",
+  "reference": "OnlyOffice Document Server (onlyoffice/documentserver:latest, 9.4.0) via census rig",
+  "inputScript": [
+    {
+      "action": "focus",
+      "target": "#area_id (OnlyOffice hidden input)"
+    },
+    {
+      "action": "type",
+      "text": "BEH-29 OO reference: Alpha beta gamma 42",
+      "note": "trusted keystrokes at the caret"
+    },
+    {
+      "action": "key",
+      "key": "Control+a",
+      "note": "select all — no WO macro shortcut"
+    },
+    {
+      "action": "read",
+      "method": "asc_GetSelectedText",
+      "note": "full resulting doc text"
+    }
+  ],
+  "state": {
+    "editor": "onlyoffice/document editor",
+    "ds": "http://127.0.0.1:8099",
+    "dsVersion": "9.4.0",
+    "type": "word",
+    "bootstrapDoc": "demo.docx (Welcome to World Office)",
+    "fullText": "BEH-29 OO reference: Alpha beta gamma 42Welcome to World Office\r\n",
+    "chars": 65,
+    "paragraphs": 1,
+    "caretAtDocumentStart": true
+  },
+  "join": [
+    {
+      "behavior": "type text at caret, read whole doc (BEH-29 input script)",
+      "type": "word",
+      "oo": "measured",
+      "wo": "pending",
+      "note": "OO golden captured: \"BEH-29 OO reference: Alpha beta gamma 42\" present, 65 chars, 1 paragraphs"
+    },
+    {
+      "behavior": "type formula in a cell, commit (BEH-26)",
+      "type": "sheet",
+      "oo": "pending",
+      "wo": "measured (beh-cohort4.test.mjs)",
+      "note": "OO sheet reference needs a spreadsheet-type DS session + cell input script"
+    },
+    {
+      "behavior": "insert textbox, shape, connector (BEH-27/BEH-28)",
+      "type": "slide/diagram",
+      "oo": "pending",
+      "wo": "measured (beh-cohort4.test.mjs)",
+      "note": "OO presentation/diagram reference needs a presentation/visual DS session"
+    }
+  ],
+  "assertion": "resulting OO document equals the committed reference (sentinel present at doc start)"
+}
