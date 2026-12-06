@@ -1,0 +1,965 @@
+{
+ "version": 1,
+ "probe": "sheet-l4-conformance.test.mjs",
+ "task": "L4-NONDOCX-CONFORMANCE (M1)",
+ "generated": "2026-12-06T00:44:29.955Z",
+ "ok": true,
+ "gate": {
+  "checks": [
+   {
+    "name": "reference committed census readable",
+    "pass": true,
+    "detail": "/home/weiss/.local/state/agentflow/campaigns/wo-roadmap-finish/worktrees/L4-NONDOCX-CONFORMANCE/census/census-sheet-depth.json"
+   },
+   {
+    "name": "reference census is a passing capture (ok=true)",
+    "pass": true,
+    "detail": "ok=true"
+   },
+   {
+    "name": "wasm dist present",
+    "pass": true,
+    "detail": "/home/weiss/git/World-Office/server-leptos-port/apps/web/apps/sheet-leptos/dist"
+   },
+   {
+    "name": "wasm app mounted (command bar + ready status)",
+    "pass": true,
+    "detail": "ready — ?doc= bytes: 2 sheet(s), 25 cell(s) — zoom 100%"
+   },
+   {
+    "name": "sample.xlsx booted with content (2 sheets, 25 cells)",
+    "pass": true,
+    "detail": "ready — ?doc= bytes: 2 sheet(s), 25 cell(s) — zoom 100%"
+   },
+   {
+    "name": "WO tabs enumerated (>= 5)",
+    "pass": true,
+    "detail": "File,Home,Data,Sheets,View,Edit"
+   },
+   {
+    "name": "sample cell selected (grid click reached the raster)",
+    "pass": true,
+    "detail": "selected A2 = Pens"
+   },
+   {
+    "name": "paired fields probed (>= 20)",
+    "pass": true,
+    "detail": "34"
+   },
+   {
+    "name": "at least half the paired WO controls present",
+    "pass": true,
+    "detail": "34/34"
+   },
+   {
+    "name": "at least one drive changed observable state",
+    "pass": true,
+    "detail": "32"
+   }
+  ]
+ },
+ "source": {
+  "reference": "census/census-sheet-depth.json (committed real-click census of the production React sheet editor, census-react-sheet.cjs)",
+  "referenceCapturedAt": "2026-10-16T09:44:01.695Z",
+  "underTest": "WO wasm sheet app (sheet-leptos dist) served locally, booted on the committed sample.xlsx via ?doc=",
+  "dist": "/home/weiss/git/World-Office/server-leptos-port/apps/web/apps/sheet-leptos/dist",
+  "url": "http://127.0.0.1:35315/?doc=sample.xlsx",
+  "pairing": "declared FIELD_MAP in sheet-l4-conformance.test.mjs"
+ },
+ "structure": {
+  "tabs": {
+   "react": [
+    "File",
+    "Home",
+    "Formula"
+   ],
+   "wo": [
+    "File",
+    "Home",
+    "Data",
+    "Sheets",
+    "View",
+    "Edit"
+   ],
+   "matched": [
+    "File",
+    "Home"
+   ],
+   "missingInWo": [
+    "Formula"
+   ],
+   "woExtra": [
+    "Data",
+    "Sheets",
+    "View",
+    "Edit"
+   ]
+  },
+  "fileMenu": {
+   "reactItems": 20,
+   "matched": 4,
+   "unmatched": [
+    "←Back",
+    "Export Wizard...",
+    "Save Copy as...",
+    "Print with Preview",
+    "Rename...",
+    "Document Info...",
+    "Access Rights...",
+    "Version History...",
+    "Advanced Settings...",
+    "Help...",
+    "Go to Documents",
+    "Close Editor",
+    "External Help",
+    "Suggest Feature",
+    "Open Recent",
+    "Protect Document"
+   ],
+   "pairs": [
+    {
+     "react": "Create New",
+     "wo": "New",
+     "present": true
+    },
+    {
+     "react": "Save as...",
+     "wo": "Save",
+     "present": true
+    },
+    {
+     "react": "Export to PDF",
+     "wo": "Export PDF",
+     "present": true
+    },
+    {
+     "react": "Download as...",
+     "wo": "Export ODS",
+     "present": true
+    }
+   ],
+   "woControls": [
+    "New",
+    "Save",
+    "Export ODS",
+    "Export PDF"
+   ]
+  },
+  "sheetTabBar": {
+   "wo": [
+    "Budget",
+    "Notes",
+    "+"
+   ],
+   "reactControls": [
+    "Previous sheet",
+    "Active sheet",
+    "Add sheet"
+   ]
+  },
+  "leftMenu": {
+   "reactControls": [
+    "Search",
+    "Comments",
+    "Chat",
+    "Spell Check",
+    "Support",
+    "About"
+   ],
+   "wo": "none (the wasm sheet app has no left menu — honest divergence)"
+  }
+ },
+ "summary": {
+  "reactToolbarControls": 42,
+  "reactFileMenuItems": 20,
+  "mappedFields": 34,
+  "present": 34,
+  "applied": 32,
+  "refusals": 1,
+  "missingFields": [],
+  "presenceScore": 1,
+  "appliedScore": 0.941,
+  "unpairedReactControls": 11,
+  "otherUnpairedControls": 14
+ },
+ "fields": [
+  {
+   "react": "Bold",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-bold",
+    "cmd": "bold"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = Pens",
+    "statusBefore": "selected A2 = Pens",
+    "statusAfter": "bold ok — bold on A2 — on",
+    "pixelsChanged": true,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Italic",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-italic",
+    "cmd": "italic"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = Pens",
+    "statusBefore": "selected A2 = Pens",
+    "statusAfter": "italic ok — italic on A2 — on",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Underline",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-underline",
+    "cmd": "underline"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = Pens",
+    "statusBefore": "selected A2 = Pens",
+    "statusAfter": "underline ok — underline on A2 — on",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Strike",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-strike",
+    "cmd": "strikethrough"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = Pens",
+    "statusBefore": "selected A2 = Pens",
+    "statusAfter": "strikethrough ok — strikethrough on A2 — on",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Increase Size",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-font-plus",
+    "cmd": "increaseFontSize"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = Pens",
+    "statusBefore": "selected A2 = Pens",
+    "statusAfter": "increaseFontSize ok — font size 12 pt on A2",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Decrease Size",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-font-minus",
+    "cmd": "decreaseFontSize"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = Pens",
+    "statusBefore": "selected A2 = Pens",
+    "statusAfter": "decreaseFontSize ok — font size 11 pt on A2",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Text Color",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-text-color",
+    "cmd": "textColor"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = Pens",
+    "statusBefore": "selected A2 = Pens",
+    "statusAfter": "textColor ok — text color #c00000 on A2",
+    "pixelsChanged": true,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Fill Color",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-fill-color",
+    "cmd": "fillColor"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = Pens",
+    "statusBefore": "selected A2 = Pens",
+    "statusAfter": "fillColor ok — fill #cfe0f5 on A2",
+    "pixelsChanged": true,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Left",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-align-left",
+    "cmd": "alignLeft"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = Pens",
+    "statusBefore": "selected A2 = Pens",
+    "statusAfter": "alignLeft ok — align left on A2",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Center",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-align-center",
+    "cmd": "alignCenter"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = Pens",
+    "statusBefore": "selected A2 = Pens",
+    "statusAfter": "alignCenter ok — align center on A2",
+    "pixelsChanged": true,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Right",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-align-right",
+    "cmd": "alignRight"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = Pens",
+    "statusBefore": "selected A2 = Pens",
+    "statusAfter": "alignRight ok — align right on A2",
+    "pixelsChanged": true,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Merge & Center",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-merge",
+    "cmd": "mergeCells"
+   },
+   "present": true,
+   "applied": false,
+   "refusal": "mergeCells — select more than one cell to merge (drag or use a range first)",
+   "evidence": {
+    "anchor": "selected A2 = Pens",
+    "rangeStatus": "selected B4 = 40",
+    "statusBefore": "selected B4 = 40",
+    "statusAfter": "mergeCells — select more than one cell to merge (drag or use a range first)",
+    "pixelsChanged": false,
+    "statusOk": false
+   }
+  },
+  {
+   "react": "Currency",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-currency",
+    "cmd": "numberFormatCurrency"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = Pens",
+    "statusBefore": "selected A2 = Pens",
+    "statusAfter": "numberFormatCurrency ok — currency format on A2 — $#,##0.00",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Percent",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-percent",
+    "cmd": "numberFormatPercent"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = Pens",
+    "statusBefore": "selected A2 = Pens",
+    "statusAfter": "numberFormatPercent ok — percent format on A2 — 0.00%",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Decimal",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "home",
+    "sel": "#cmd-decimal-plus",
+    "cmd": "increaseDecimal"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = Pens",
+    "statusBefore": "selected A2 = Pens",
+    "statusAfter": "increaseDecimal ok — 1-decimal format on A2 — #,##0.0",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Wrap Text",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "edit",
+    "sel": "#cmd-wrap",
+    "cmd": "wrapText"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = Pens",
+    "statusBefore": "selected A2 = Pens",
+    "statusAfter": "wrapText ok — wrap ON for A2 — long values re-flow onto the lines that fit the cell",
+    "pixelsChanged": true,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Cut",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "edit",
+    "sel": "#cmd-cut",
+    "cmd": "cut"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = Pens",
+    "statusBefore": "selected A2 = Pens",
+    "statusAfter": "cut ok — cut 1 cell(s) from A2 into the session clipboard — the range is cleared",
+    "pixelsChanged": true,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Copy",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "edit",
+    "sel": "#cmd-copy",
+    "cmd": "copy"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 (empty cell)",
+    "statusBefore": "selected A2 (empty cell)",
+    "statusAfter": "copy ok — copied 0 cell(s) from A2 into the session clipboard (1×1 block)",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Paste",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "edit",
+    "sel": "#cmd-paste",
+    "cmd": "paste"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 (empty cell)",
+    "statusBefore": "selected A2 (empty cell)",
+    "statusAfter": "paste ok — pasted a 1×1 block at A2 from the session clipboard",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Find",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "edit",
+    "sel": "#cmd-find",
+    "cmd": "find"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 (empty cell)",
+    "statusBefore": "selected A2 (empty cell)",
+    "statusAfter": "find ok — found 1 match(es) of \"Item\" — first at A1",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Replace",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "edit",
+    "sel": "#cmd-replace",
+    "cmd": "replace"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 (empty cell)",
+    "statusBefore": "selected A2 (empty cell)",
+    "statusAfter": "replace ok — nothing matched — A2 is empty, 0 cell(s) rewritten",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Sum",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "data",
+    "sel": "#cmd-sum",
+    "cmd": "sum"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 (empty cell)",
+    "statusBefore": "selected A2 (empty cell)",
+    "statusAfter": "sum ok — SUM formula inserted into A2 over A2 — the engine stores it; display shows the formula text (no recalc pass in this app)",
+    "pixelsChanged": true,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Sum",
+   "surface": "toolbar:Formula",
+   "wo": {
+    "tab": "data",
+    "sel": "#cmd-sum",
+    "cmd": "sum"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = =SUM(A2)",
+    "statusBefore": "selected A2 = =SUM(A2)",
+    "statusAfter": "sum ok — SUM formula inserted into A2 over A2 — the engine stores it; display shows the formula text (no recalc pass in this app)",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Sort",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "data",
+    "sel": "#cmd-sort",
+    "cmd": "sort"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "sum ok — SUM formula inserted into A2 over A2 — the engine stores it; display shows the formula text (no recalc pass in this app)",
+    "statusAfter": "sort ok — sorted A2:D8 by column A ascending — the engine's Sort, values reordered in place",
+    "pixelsChanged": true,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Filter",
+   "surface": "toolbar:Home",
+   "wo": {
+    "tab": "data",
+    "sel": "#cmd-filter",
+    "cmd": "filter"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "sort ok — sorted A2:D8 by column A ascending — the engine's Sort, values reordered in place",
+    "statusAfter": "filter ok — autofilter on over A2:D8 — dropdowns on the header row (click again to toggle off)",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Average",
+   "surface": "toolbar:Formula",
+   "wo": {
+    "tab": "data",
+    "sel": "#cmd-average",
+    "cmd": "funcAverage"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 (empty cell)",
+    "statusBefore": "selected A2 (empty cell)",
+    "statusAfter": "funcAverage ok — AVERAGE formula inserted into A2 over A2 — the engine stores it; display shows the formula text (no recalc pass in this app)",
+    "pixelsChanged": true,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Count",
+   "surface": "toolbar:Formula",
+   "wo": {
+    "tab": "data",
+    "sel": "#cmd-count",
+    "cmd": "funcCount"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = =AVERAGE(A2)",
+    "statusBefore": "selected A2 = =AVERAGE(A2)",
+    "statusAfter": "funcCount ok — COUNT formula inserted into A2 over A2 — the engine stores it; display shows the formula text (no recalc pass in this app)",
+    "pixelsChanged": true,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Min",
+   "surface": "toolbar:Formula",
+   "wo": {
+    "tab": "data",
+    "sel": "#cmd-min",
+    "cmd": "funcMin"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = =COUNT(A2)",
+    "statusBefore": "selected A2 = =COUNT(A2)",
+    "statusAfter": "funcMin ok — MIN formula inserted into A2 over A2 — the engine stores it; display shows the formula text (no recalc pass in this app)",
+    "pixelsChanged": true,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Max",
+   "surface": "toolbar:Formula",
+   "wo": {
+    "tab": "data",
+    "sel": "#cmd-max",
+    "cmd": "funcMax"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "anchor": "selected A2 = =MIN(A2)",
+    "statusBefore": "selected A2 = =MIN(A2)",
+    "statusAfter": "funcMax ok — MAX formula inserted into A2 over A2 — the engine stores it; display shows the formula text (no recalc pass in this app)",
+    "pixelsChanged": true,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "IF",
+   "surface": "toolbar:Formula",
+   "wo": {
+    "tab": "data",
+    "sel": "#cmd-func-if",
+    "cmd": "funcIf"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "funcMax ok — MAX formula inserted into A2 over A2 — the engine stores it; display shows the formula text (no recalc pass in this app)",
+    "statusAfter": "funcIf ok — the IF() arguments host is open for A2 — set the test and both branches, then confirm in the panel",
+    "pixelsChanged": false,
+    "statusOk": true,
+    "funcPanel": true
+   }
+  },
+  {
+   "react": "VLOOKUP",
+   "surface": "toolbar:Formula",
+   "wo": {
+    "tab": "data",
+    "sel": "#cmd-vlookup",
+    "cmd": "funcVLookup"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "funcIf ok — the IF() arguments host is open for A2 — set the test and both branches, then confirm in the panel",
+    "statusAfter": "funcVLookup ok — the VLOOKUP() arguments host is open for A2 — lookup value, table, result column, match mode, then confirm in the panel",
+    "pixelsChanged": false,
+    "statusOk": true,
+    "funcPanel": true
+   }
+  },
+  {
+   "react": "Zoom In",
+   "surface": "statusbar",
+   "wo": {
+    "tab": "view",
+    "sel": "#cmd-zoom-in",
+    "cmd": "zoomIn"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "funcVLookup ok — the VLOOKUP() arguments host is open for A2 — lookup value, table, result column, match mode, then confirm in the panel",
+    "statusAfter": "zoomIn ok — zoom 125% (sheet 1010×625 px)",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Zoom Out",
+   "surface": "statusbar",
+   "wo": {
+    "tab": "view",
+    "sel": "#cmd-zoom-out",
+    "cmd": "zoomOut"
+   },
+   "present": true,
+   "applied": true,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "zoomIn ok — zoom 125% (sheet 1010×625 px)",
+    "statusAfter": "zoomOut ok — zoom 100% (sheet 808×500 px)",
+    "pixelsChanged": false,
+    "statusOk": true
+   }
+  },
+  {
+   "react": "Add sheet",
+   "surface": "sheet-tab-bar",
+   "wo": {
+    "tab": null,
+    "sel": ".sheettab.add",
+    "cmd": null
+   },
+   "present": true,
+   "applied": false,
+   "refusal": null,
+   "evidence": {
+    "statusBefore": "zoomOut ok — zoom 100% (sheet 808×500 px)",
+    "statusAfter": "insertSheet ok — sheet Sheet3 added — 3 sheet(s) on the tab strip",
+    "pixelsChanged": true,
+    "sheetTabs": [
+     "Budget",
+     "Notes",
+     "+"
+    ],
+    "insertSheetOk": true,
+    "tabStripRepainted": false
+   }
+  }
+ ],
+ "findings": [
+  {
+   "kind": "refusal",
+   "field": "toolbar:Home:Merge & Center",
+   "detail": "mergeCells — select more than one cell to merge (drag or use a range first)",
+   "rangeAttempt": "selected B4 = 40"
+  },
+  {
+   "kind": "stale-strip",
+   "field": "sheet-tab-bar:Add sheet",
+   "detail": "the + tab executes insertSheet (engine + status line) but the tab strip never repaints — the new sheet tab is not rendered",
+   "evidence": {
+    "statusBefore": "zoomOut ok — zoom 100% (sheet 808×500 px)",
+    "statusAfter": "insertSheet ok — sheet Sheet3 added — 3 sheet(s) on the tab strip",
+    "pixelsChanged": true,
+    "sheetTabs": [
+     "Budget",
+     "Notes",
+     "+"
+    ],
+    "insertSheetOk": true,
+    "tabStripRepainted": false
+   }
+  }
+ ],
+ "unpaired": [
+  {
+   "surface": "toolbar:Home",
+   "react": "Format Painter"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Cell Styles"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Conditional"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Delete"
+  },
+  {
+   "surface": "toolbar:Home",
+   "react": "Format"
+  },
+  {
+   "surface": "toolbar:Formula",
+   "react": "Name Manager"
+  },
+  {
+   "surface": "toolbar:Formula",
+   "react": "Create from Selection"
+  },
+  {
+   "surface": "toolbar:Formula",
+   "react": "Trace Precedents"
+  },
+  {
+   "surface": "toolbar:Formula",
+   "react": "Trace Dependents"
+  },
+  {
+   "surface": "toolbar:Formula",
+   "react": "Automatic"
+  },
+  {
+   "surface": "toolbar:Formula",
+   "react": "Manual"
+  }
+ ],
+ "otherUnpaired": [
+  {
+   "surface": "left-menu",
+   "react": "Search"
+  },
+  {
+   "surface": "left-menu",
+   "react": "Comments"
+  },
+  {
+   "surface": "left-menu",
+   "react": "Chat"
+  },
+  {
+   "surface": "left-menu",
+   "react": "Spell Check"
+  },
+  {
+   "surface": "left-menu",
+   "react": "Support"
+  },
+  {
+   "surface": "left-menu",
+   "react": "About"
+  },
+  {
+   "surface": "sheet-tab-bar",
+   "react": "Previous sheet"
+  },
+  {
+   "surface": "sheet-tab-bar",
+   "react": "Active sheet"
+  },
+  {
+   "surface": "statusbar",
+   "react": "Previous sheet"
+  },
+  {
+   "surface": "statusbar",
+   "react": "Active sheet"
+  },
+  {
+   "surface": "statusbar",
+   "react": "Add sheet"
+  },
+  {
+   "surface": "statusbar",
+   "react": "Language"
+  },
+  {
+   "surface": "statusbar",
+   "react": "Fit to page"
+  },
+  {
+   "surface": "statusbar",
+   "react": "Fit to width"
+  }
+ ],
+ "pageErrors": []
+}
