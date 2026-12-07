@@ -70,10 +70,15 @@ function dedupeTabText(t) {
           ...box(e),
         }))
         .filter((b) => b.label && !/^(Back|Save|Download As|Print|Protect|Info|Help|Suggest a Feature)$/i.test(b.label));
-      // ribbon controls only: below the tab row, above the canvas
-      const tabs = [...document.querySelectorAll('[role=tab]')].filter((e) => e.offsetParent !== null);
-      const tabBottom = tabs.length ? Math.max(...tabs.map((e) => e.getBoundingClientRect().bottom)) : 0;
-      const ribbon = btns.filter((b) => b.y >= tabBottom - 1 && b.y < tabBottom + 150);
+      // ribbon controls only: INSIDE the ribbon panel element. (A fixed y-window
+      // below the tab row leaked the context sidebar's buttons — position:fixed,
+      // outside the panel — in as a phantom third row. Scoping to the panel rect is
+      // what actually separates the ribbon from the chrome around it.)
+      const panel = document.querySelector('#toolbar section.panel');
+      const pr = panel ? panel.getBoundingClientRect() : null;
+      const ribbon = pr
+        ? btns.filter((b) => b.y >= pr.top - 1 && b.y < pr.bottom + 1 && b.x >= pr.left - 1 && b.x < pr.right + 1)
+        : btns;
       // rows: cluster by y (caret buttons sit a few px above their icon, so
       // exact-y would split one visual row into several)
       const sorted = [...ribbon].sort((a, b) => a.y - b.y || a.x - b.x);
