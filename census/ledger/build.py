@@ -1580,11 +1580,11 @@ for _nd_name, _nd_fid, _nd_app in (
                 "conformance probe BLIND or below the applied bar (%s) — re-run %s" % (_nd_score, _nd_name))
         print("  L4 merge: nondocx conformance %s (%s)" % (_nd_fid, _nd_score))
 
-# --------------------------- ribbon census merges (CM-SHEET-PRES)
-# The non-docx editors' ribbon census — the sheet/presentation analogue of
-# word's census-react-deep census, spec-joined instead of OO-joined:
-# ribbon-app-probes.cjs (driven by sheet-ribbon-leptos.test.mjs /
-# presentation-ribbon-leptos.test.mjs) boots the live wasm app, clicks through
+# --------------------------- ribbon census merges (CM-SHEET-PRES + CM-PDF-VISIO)
+# The non-docx editors' ribbon census — the sheet/presentation/pdf/visio
+# analogue of word's census-react-deep census, spec-joined instead of
+# OO-joined: ribbon-app-probes.cjs (driven by <app>-ribbon-leptos.test.mjs)
+# boots the live wasm app, clicks through
 # every tab, drives every button (the status-line ack is the apply evidence)
 # and joins every control of the app's OWN editor-common ribbon spec (vendored
 # byte-identical in ledger/specs/, sha256 recorded in the artifact) against the
@@ -1595,13 +1595,15 @@ for _nd_name, _nd_fid, _nd_app in (
 # and in the artifact's findings[] — reported, never hidden.
 for _rb_name, _rb_fid, _rb_app in (
         ("sheet-ribbon-leptos.json", "sheet.ribbon.leptos", "sheet-leptos"),
-        ("presentation-ribbon-leptos.json", "presentation.ribbon.leptos", "presentation-leptos")):
+        ("presentation-ribbon-leptos.json", "presentation.ribbon.leptos", "presentation-leptos"),
+        ("pdf-ribbon-leptos.json", "pdf.ribbon.leptos", "pdf-leptos"),
+        ("visio-ribbon-leptos.json", "visio.ribbon.leptos", "visio-leptos")):
     _rb_path = HERE / _rb_name
     if not _rb_path.exists():
         raise SystemExit(
-            "ledger: %s missing — re-run %s + build.py; CM-SHEET-PRES pins the "
+            "ledger: %s missing — re-run %s + build.py; CM-SHEET-PRES/CM-PDF-VISIO pin the "
             "non-docx ribbon census rows (a silent drop would recreate the "
-            "sheet/presentation blind spot)" % (_rb_name, _rb_name.replace(".json", ".test.mjs")))
+            "non-docx blind spot)" % (_rb_name, _rb_name.replace(".json", ".test.mjs")))
     try:
         _rb = json.load(open(_rb_path))
     except ValueError:

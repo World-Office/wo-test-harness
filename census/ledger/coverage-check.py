@@ -9,7 +9,8 @@
 // inert content inside this Python string. The `/*` opens a JS block comment
 // that hides the closing triple-quote and the whole Python body from Node; the final
 // line `# */` closes it — a Python comment.)
-// The check reconciles, per app (sheet-leptos / presentation-leptos):
+// The check reconciles, per app (sheet-leptos / presentation-leptos /
+// pdf-leptos / visio-leptos):
 //   1. the committed probe artifact (ledger/<app>-ribbon-leptos.json) is a
 //      real, passing measurement — ok=true, every gate.checks entry green,
 //      controls actually driven, per-tab rows present;
@@ -44,10 +45,13 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# (app key, artifact file, ledger feature id) — the CM-SHEET-PRES contract
+# (app key, artifact file, ledger feature id) — the CM-SHEET-PRES
+# (sheet/presentation) + CM-PDF-VISIO (pdf/visio) contract
 APPS = [
     ("sheet", "sheet-ribbon-leptos.json", "sheet.ribbon.leptos"),
     ("presentation", "presentation-ribbon-leptos.json", "presentation.ribbon.leptos"),
+    ("pdf", "pdf-ribbon-leptos.json", "pdf.ribbon.leptos"),
+    ("visio", "visio-ribbon-leptos.json", "visio.ribbon.leptos"),
 ]
 EVIDENCE_RE = re.compile(r"presence (\d+)/(\d+) \(([\d.]+)%\)")
 

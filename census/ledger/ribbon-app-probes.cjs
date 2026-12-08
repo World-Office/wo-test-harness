@@ -1,27 +1,29 @@
-/* ribbon-app-probes.cjs — ribbon census of the live wasm sheet/presentation
- * apps against their editor-common ribbon specs. Task CM-SHEET-PRES.
+/* ribbon-app-probes.cjs — ribbon census of the live wasm non-docx apps
+ * (sheet / presentation / pdf / visio) against their editor-common ribbon
+ * specs. Tasks CM-SHEET-PRES + CM-PDF-VISIO.
  *
  * The WORD editor's ribbon is censused by census/census-react-deep.cjs (and its
- * leptos twin is gated in the server repo). The SHEET and PRESENTATION editors
- * had no harness-side ribbon census at all — only the L4 field-conformance
- * probes (l4-sheet-probes.cjs / l4-slide-probes.cjs), which score ~34 declared
- * field pairings, not the whole ribbon. This module closes that for the
- * non-docx editors the same way word is measured:
+ * leptos twin is gated in the server repo). The SHEET, PRESENTATION, PDF and
+ * VISIO editors had no harness-side ribbon census at all — only the L4
+ * field-conformance probes (l4-sheet-probes.cjs / l4-slide-probes.cjs), which
+ * score ~34 declared field pairings, not the whole ribbon. This module closes
+ * that for the non-docx editors the same way word is measured:
  *
  *   REFERENCE  the app's own ribbon spec, vendored byte-identical into
- *              census/ledger/specs/{spreadsheet,presentation}-ribbon.ts
+ *              census/ledger/specs/{spreadsheet,presentation,pdf,visio}-ribbon.ts
  *              (source: server-leptos-port packages/editor-common/src/ribbon/
- *              specs/, @ c9855777 2026-12-05). The spec is the CONTRACT the
- *              live app declares for itself — vendored so the committed
- *              artifact stays reproducible from this repo alone (same
- *              committed-reference rule as font-dialog-l4's OO census and the
- *              vendored contract-results.json). If the spec changes upstream,
- *              re-copy the file here and re-run: the artifact records the
- *              spec's sha256.
- *   UNDER TEST the live wasm app (server-leptos-port {sheet,presentation}-
- *              leptos dist, served locally with the wasm MIME type, booted on
- *              its ?doc= query — pass WO_SHEET_DIST / WO_PRESENTATION_DIST to
- *              point at another build). Driven with REAL Playwright clicks.
+ *              specs/, per-app commit recorded in SPEC_SOURCES below). The spec
+ *              is the CONTRACT the live app declares for itself — vendored so
+ *              the committed artifact stays reproducible from this repo alone
+ *              (same committed-reference rule as font-dialog-l4's OO census and
+ *              the vendored contract-results.json). If the spec changes
+ *              upstream, re-copy the file here and re-run: the artifact records
+ *              the spec's sha256.
+ *   UNDER TEST the live wasm app (server-leptos-port {sheet,presentation,pdf,
+ *              visio}-leptos dist, served locally with the wasm MIME type,
+ *              booted on its ?doc= query — pass WO_SHEET_DIST /
+ *              WO_PRESENTATION_DIST / WO_PDF_DIST / WO_VISIO_DIST to point at
+ *              another build). Driven with REAL Playwright clicks.
  *
  * Per spec tab/group/control the census records:
  *   present   a live control implements it — matchBy one of
@@ -49,7 +51,8 @@
  * artifact stays byte-stable.
  *
  * HONEST SCORING (merged into the ledger by build.py as app-scoped rows
- * sheet.ribbon.leptos / presentation.ribbon.leptos):
+ * sheet.ribbon.leptos / presentation.ribbon.leptos / pdf.ribbon.leptos /
+ * visio.ribbon.leptos):
  *   L4  every visible spec control present AND every clicked control acked ok
  *       AND no spec control missing AND no extra live control — full contract
  *       conformance with apply evidence (not reached today; the ladder's
@@ -61,13 +64,14 @@
  * reported, not hidden. Exit 1 = blind (no dist, no mount, no spec, nothing
  * measurable): a blind census must never masquerade as a green one.
  *
- * Env: WO_SHEET_DIST / WO_PRESENTATION_DIST (dist dir override),
- *      WO_SERVER_LEPTOS_PORT (server repo root default),
+ * Env: WO_SHEET_DIST / WO_PRESENTATION_DIST / WO_PDF_DIST / WO_VISIO_DIST
+ *      (dist dir override), WO_SERVER_LEPTOS_PORT (server repo root default),
  *      WO_E2E_NODE_MODULES (playwright).
- * Run: node census/ledger/ribbon-app-probes.cjs sheet|presentation [--out FILE]
+ * Run: node census/ledger/ribbon-app-probes.cjs sheet|presentation|pdf|visio [--out FILE]
  *      node census/ledger/sheet-ribbon-leptos.test.mjs        (test entries,
  *      node census/ledger/presentation-ribbon-leptos.test.mjs  asserting the
- *                                                           measured artifact)
+ *      node census/ledger/pdf-ribbon-leptos.test.mjs           measured
+ *      node census/ledger/visio-ribbon-leptos.test.mjs         artifact)
  */
 
 'use strict';
@@ -84,7 +88,17 @@ const SPECS_DIR = path.join(LEDGER_DIR, 'specs');
 const SERVER_ROOT_DEFAULT =
   process.env.WO_SERVER_LEPTOS_PORT ||
   '/home/weiss/git/World-Office/server-leptos-port';
-const SPEC_SOURCE_COMMIT = 'c9855777';
+/* Per-app source commit of the vendored spec. sheet/presentation were pinned
+ * at c9855777 by CM-SHEET-PRES (their committed artifacts record it); pdf and
+ * visio were vendored for CM-PDF-VISIO at 527aca46 (specs dir last touched at
+ * fa1cced1 2026-12-07 — re-verify with cmp against
+ * packages/editor-common/src/ribbon/specs/ before re-pinning). */
+const SPEC_SOURCES = {
+  sheet: 'c9855777',
+  presentation: 'c9855777',
+  pdf: '527aca46',
+  visio: '527aca46',
+};
 const WATCHDOG_MS = 8 * 60 * 1000;
 
 const APPS = {
@@ -126,6 +140,54 @@ const APPS = {
       'fit-to-page': 'fit-slide',
       'effect-fade': 'transition-fade',
     },
+  },
+  /* CM-PDF-VISIO: the pdf port drives pdf.js over its own command bar
+   * (file/annotate/view/edit) — the editor-common pdf spec is the React
+   * parity contract (home/comment/insert/redact/forms/view) and MOST of it is
+   * honestly absent in the wasm port. The declared ALIAS entries below pair
+   * the spec's Comment-tab annotation TOOLS with the live Annotate tab's
+   * tool checkboxes: same feature, the port models "pick the highlight tool"
+   * as a toggle-highlight checkbox where the spec declares a toggleable
+   * annotationHighlight button. Everything else (page stepping excepted)
+   * must match by command/id/label or be reported missing. */
+  pdf: {
+    key: 'pdf',
+    app: 'pdf-leptos',
+    label: 'pdf (wasm pdf-leptos app)',
+    distEnv: 'WO_PDF_DIST',
+    distDefault: path.join(SERVER_ROOT_DEFAULT, 'apps/web/apps/pdf-leptos/dist'),
+    specFile: 'pdf-ribbon.ts',
+    docQuery: 'sample.pdf',
+    out: path.join(LEDGER_DIR, 'pdf-ribbon-leptos.json'),
+    test: 'pdf-ribbon-leptos.test.mjs',
+    ALIAS: {
+      'text-comment': 'toggle-textnote', // spec "Text Comment" tool == live "Text note" tool checkbox
+      'stamp': 'toggle-stamp',
+      'highlight': 'toggle-highlight',
+      'strikeout': 'toggle-strikeout',
+      'underline-annotation': 'toggle-underline',
+    },
+  },
+  /* CM-PDF-VISIO: the visio port ships a full file/home/view/edit bar while
+   * its editor-common spec is still the minimal View-tab contract (the spec
+   * header says so). Needs NO alias: fit-page/fit-width match by id,
+   * export-svg/interface-theme/toggle-minimap by live dispatch, zoom-level /
+   * snap-to-grid by label. toggleEditorMode/toggleWordWrap and the three
+   * show-* checkboxes are deliberately NOT in the live bar (the ops.rs
+   * comment explains why: wordWrap is a dead store toggle, editor mode would
+   * reveal a surface the port doesn't ship) — honest missing-control
+   * findings, not papered over. */
+  visio: {
+    key: 'visio',
+    app: 'visio-leptos',
+    label: 'visio (wasm visio-leptos app)',
+    distEnv: 'WO_VISIO_DIST',
+    distDefault: path.join(SERVER_ROOT_DEFAULT, 'apps/web/apps/visio-leptos/dist'),
+    specFile: 'visio-ribbon.ts',
+    docQuery: 'sample.vsdx',
+    out: path.join(LEDGER_DIR, 'visio-ribbon-leptos.json'),
+    test: 'visio-ribbon-leptos.test.mjs',
+    ALIAS: {},
   },
 };
 
@@ -268,7 +330,7 @@ const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 /* ── the probe ──────────────────────────────────────────────────────────── */
 async function runRibbonCensus(appKey) {
   const cfg = APPS[appKey];
-  if (!cfg) throw new Error('unknown app ' + appKey + ' (sheet|presentation)');
+  if (!cfg) throw new Error('unknown app ' + appKey + ' (sheet|presentation|pdf|visio)');
   const checks = [];
   const check = (name, pass, detail) => {
     checks.push({ name, pass: !!pass, detail: String(detail || '') });
@@ -507,7 +569,7 @@ async function runRibbonCensus(appKey) {
     app: cfg.app,
     spec: {
       file: 'ledger/specs/' + cfg.specFile,
-      source: 'server-leptos-port packages/editor-common/src/ribbon/specs @ ' + SPEC_SOURCE_COMMIT,
+      source: 'server-leptos-port packages/editor-common/src/ribbon/specs @ ' + (SPEC_SOURCES[appKey] || '?'),
       sha256: crypto.createHash('sha256').update(specRaw).digest('hex'),
       ...stats,
       note: 'cloud tab excluded from the census contract (WOPI-gated: visible = ctx.isWopi; ' +
@@ -606,7 +668,7 @@ if (require.main === module) {
   const key = process.argv[2];
   const cfg = APPS[key];
   if (!cfg) {
-    console.error('usage: node ribbon-app-probes.cjs sheet|presentation');
+    console.error('usage: node ribbon-app-probes.cjs sheet|presentation|pdf|visio');
     process.exit(2);
   }
   runRibbonCensus(key)
