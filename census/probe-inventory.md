@@ -72,6 +72,7 @@ measurement fails the ledger contracts (section B) or the drift gates.
 | `census-oo.cjs`, `census-oo-deep.cjs`, `census-oo-dialogs.cjs`, `interact-oo.cjs`, `visual-oo.cjs` | OO rig (docker OnlyOffice DS, `OO_URL` default `127.0.0.1:8735`) | the OO reference captures (`census/census-oo.json`, deep/dialog sections, interaction reference) — rig-side, refreshed via `CENSUS_OUT` |
 | `census-ctx.cjs` + `ctx-scenarios.cjs` | OO rig + WO editor | T-002 context-menu scenario capture → `census/ctx-*.json` (the data behind section B's offline contract) |
 | `census-react.cjs`, `census-react-deep.cjs`, `census-react-dialogs.cjs`, `census-react-word/sheet/slide/pdf/visio.cjs` | react editors on staging/production (`CENSUS_REACT_URL`, default :8086) | dialog-depth census of the react word/sheet/slide/pdf/diagram editors → `census/*-depth.json` |
+| `ledger/sheet-ribbon-leptos.test.mjs` + `ledger/presentation-ribbon-leptos.test.mjs` (engine: `ledger/ribbon-app-probes.cjs`) | live wasm sheet/presentation dist (server-leptos-port, served locally, `WO_SHEET_DIST`/`WO_PRESENTATION_DIST`) | CM-SHEET-PRES ribbon census: every control of the app's OWN editor-common spec (vendored in `ledger/specs/`) joined against the live command bar (matchBy alias/command/id/label), every live button click-acked on the status line, extras + placements reported → `ledger/<app>-ribbon-leptos.json` (merged by `ledger/build.py` as app-scoped rows; `ledger/coverage-check.py` reconciles artifact ↔ ledger) |
 
 ## D. One-shot probes (ad-hoc; kept for reproduction/history — not wired)
 

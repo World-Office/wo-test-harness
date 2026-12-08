@@ -1580,6 +1580,88 @@ for _nd_name, _nd_fid, _nd_app in (
                 "conformance probe BLIND or below the applied bar (%s) — re-run %s" % (_nd_score, _nd_name))
         print("  L4 merge: nondocx conformance %s (%s)" % (_nd_fid, _nd_score))
 
+# --------------------------- ribbon census merges (CM-SHEET-PRES)
+# The non-docx editors' ribbon census — the sheet/presentation analogue of
+# word's census-react-deep census, spec-joined instead of OO-joined:
+# ribbon-app-probes.cjs (driven by sheet-ribbon-leptos.test.mjs /
+# presentation-ribbon-leptos.test.mjs) boots the live wasm app, clicks through
+# every tab, drives every button (the status-line ack is the apply evidence)
+# and joins every control of the app's OWN editor-common ribbon spec (vendored
+# byte-identical in ledger/specs/, sha256 recorded in the artifact) against the
+# live command bar. Honest ladder like the nondocx L4 rows above: full
+# presence + full ok-acks + zero missing/extras earns L4 (the ceiling, not
+# reached today); presence AND ok-acks both >= 50% earns L2 (surface + acts);
+# a measured-but-thin census stays L1. Every gap stays in the row's evidence
+# and in the artifact's findings[] — reported, never hidden.
+for _rb_name, _rb_fid, _rb_app in (
+        ("sheet-ribbon-leptos.json", "sheet.ribbon.leptos", "sheet-leptos"),
+        ("presentation-ribbon-leptos.json", "presentation.ribbon.leptos", "presentation-leptos")):
+    _rb_path = HERE / _rb_name
+    if not _rb_path.exists():
+        raise SystemExit(
+            "ledger: %s missing — re-run %s + build.py; CM-SHEET-PRES pins the "
+            "non-docx ribbon census rows (a silent drop would recreate the "
+            "sheet/presentation blind spot)" % (_rb_name, _rb_name.replace(".json", ".test.mjs")))
+    try:
+        _rb = json.load(open(_rb_path))
+    except ValueError:
+        raise SystemExit("ledger: %s is not valid JSON — fix the probe artifact" % _rb_name)
+    if not _rb.get("ok"):
+        raise SystemExit(
+            "ledger: %s recorded ok=false / blind (probe gate checks failed) — "
+            "re-run %s; the ribbon census must be a real measurement"
+            % (_rb_name, _rb_name.replace(".json", ".test.mjs")))
+    _rb_s = _rb["summary"]
+    _rb_test = _rb_name.replace(".json", ".test.mjs")
+    add(_rb_fid, "nondocx",
+        {"surface": "spec:%s (app's own editor-common ribbon contract)" % _rb.get("spec", {}).get("file", "?"),
+         "fields": ["%s%s %s/%s present%s" % (
+             t["tab"],
+             " (contextual)" if t["contextual"] else (" [spec-gated:%s]" % t["gated"] if t.get("gated") else ""),
+             t["present"], t["scored"],
+             "" if t["liveTab"] else " — no live tab") for t in _rb.get("perTab", [])]},
+        "conformance")
+    ledger[_rb_fid]["wo"] = {"match": "%s live ribbon census (%s)" % (_rb_app, _rb_test),
+                             "where": "live wasm app (local static serve, %s)" % _rb.get("boot", {}).get("query", "?doc=")}
+    _rb_score = ("presence %s/%s (%s%%) ok-acks %s/%s (%s%%) refusals %s missing %s extra-live %s "
+                 "placement %s shared %s" % (
+                     _rb_s.get("present"), _rb_s.get("specVisible"), _rb_s.get("presentPct"),
+                     _rb_s.get("ackedOk"), _rb_s.get("clicked"), _rb_s.get("ackOkPct"),
+                     _rb_s.get("refused"), _rb_s.get("absent"), _rb_s.get("extraLive"),
+                     _rb_s.get("placement"), _rb_s.get("shared")))
+    # honest level: full contract conformance with full apply evidence = L4;
+    # presence + ok-acks both >= half = L2 (surface + acts); else L1.
+    if _rb_s.get("present") == _rb_s.get("specVisible") and not _rb_s.get("absent") \
+            and not _rb_s.get("extraLive") and _rb_s.get("ackedOk") == _rb_s.get("clicked") \
+            and _rb_s.get("clicked"):
+        ledger[_rb_fid]["level"] = 4
+        ledger[_rb_fid]["evidence"].append(
+            "L4 ribbon census: %s — every visible spec control present and ack-verified vs the "
+            "vendored spec, zero unpaired live controls" % _rb_score)
+    elif _rb_s.get("present", 0) >= 0.5 * (_rb_s.get("specVisible") or 1) \
+            and _rb_s.get("ackedOk", 0) >= 0.5 * (_rb_s.get("clicked") or 1):
+        ledger[_rb_fid]["level"] = 2
+        ledger[_rb_fid]["evidence"].append(
+            "L2 ribbon census (%s) — surface + acts vs the vendored spec; honest gaps in "
+            "findings[] of %s" % (_rb_score, _rb_name))
+        for _rb_f in [f for f in _rb.get("findings", []) if f.get("kind") == "missing-control"][:20]:
+            ledger[_rb_fid]["evidence"].append(
+                "gap: %s/%s has no live pairing" % (_rb_f["spec"]["tab"], _rb_f["spec"]["id"]))
+    else:
+        ledger[_rb_fid]["level"] = 1
+        ledger[_rb_fid]["evidence"].append(
+            "ribbon census below the presence/ack bar (%s) — measured, honestly thin; "
+            "re-run %s after implementing the missing spec controls" % (_rb_score, _rb_test))
+    if _rb_s.get("missingSpecTabs"):
+        ledger[_rb_fid]["evidence"].append(
+            "missing spec tabs (no live counterpart): %s" % "/".join(_rb_s["missingSpecTabs"]))
+    if _rb_s.get("refusals"):
+        ledger[_rb_fid]["evidence"].append(
+            "%s live controls answer an honest refusal (precondition / no docserver / "
+            "unwired plane) — ack texts in liveTabs[].controls[].ack of %s"
+            % (_rb_s["refusals"], _rb_name))
+    print("  ribbon census merge: %s (%s)" % (_rb_fid, _rb_score))
+
 # ---------------------------------------------------------------- report
 by_cluster = defaultdict(lambda: {"L0": 0, "L1": 0, "L2": 0, "L3": 0, "L4": 0, "rows": []})
 for row in ledger.values():
