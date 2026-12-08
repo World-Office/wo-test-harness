@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-06T01:48:03.183235",
+ "generated": "2026-12-08T07:30:43.217625",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -10,8 +10,8 @@
  ],
  "totals": {
   "L0": 0,
-  "L1": 321,
-  "L2": 148,
+  "L1": 322,
+  "L2": 149,
   "L3": 37,
   "L4": 33
  },
@@ -11565,6 +11565,75 @@
     "gap: toolbar:Home Top has no WO pairing",
     "gap: toolbar:Home Middle has no WO pairing",
     "gap: toolbar:Home Bottom has no WO pairing"
+   ]
+  },
+  {
+   "feature": "sheet.ribbon.leptos",
+   "cluster": "nondocx",
+   "kind": "conformance",
+   "oo": [
+    {
+     "surface": "spec:ledger/specs/spreadsheet-ribbon.ts (app's own editor-common ribbon contract)",
+     "fields": [
+      "home 25/28 present",
+      "insert [spec-gated:ctx] 10/18 present — no live tab",
+      "layout [spec-gated:ctx] 10/11 present — no live tab",
+      "formula 4/10 present — no live tab",
+      "datatable (contextual) 0/0 present — no live tab"
+     ]
+    }
+   ],
+   "wo": {
+    "match": "sheet-leptos live ribbon census (sheet-ribbon-leptos.test.mjs)",
+    "where": "live wasm app (local static serve, ?doc=sample.xlsx)"
+   },
+   "level": 2,
+   "evidence": [
+    "L2 ribbon census (presence 49/67 (73.1%) ok-acks 51/75 (68%) refusals 23 missing 18 extra-live 34 placement 33 shared 1) — surface + acts vs the vendored spec; honest gaps in findings[] of sheet-ribbon-leptos.json",
+    "gap: home/format-painter has no live pairing",
+    "gap: home/cell-styles has no live pairing",
+    "gap: home/format-cells has no live pairing",
+    "gap: insert/insert-table has no live pairing",
+    "gap: insert/insert-picture has no live pairing",
+    "gap: insert/online-pictures has no live pairing",
+    "gap: insert/insert-shape has no live pairing",
+    "gap: insert/insert-link has no live pairing",
+    "gap: insert/insert-header has no live pairing",
+    "gap: insert/insert-footer has no live pairing",
+    "gap: insert/insert-icons has no live pairing",
+    "gap: layout/headings has no live pairing",
+    "gap: formula/name-manager has no live pairing",
+    "gap: formula/create-from-selection has no live pairing",
+    "gap: formula/trace-precedents has no live pairing",
+    "gap: formula/trace-dependents has no live pairing",
+    "gap: formula/calculate-automatic has no live pairing",
+    "gap: formula/calculate-manual has no live pairing"
+   ]
+  },
+  {
+   "feature": "presentation.ribbon.leptos",
+   "cluster": "nondocx",
+   "kind": "conformance",
+   "oo": [
+    {
+     "surface": "spec:ledger/specs/presentation-ribbon.ts (app's own editor-common ribbon contract)",
+     "fields": [
+      "home 9/40 present",
+      "insert [spec-gated:ctx] 5/22 present",
+      "design [spec-gated:ctx] 5/13 present",
+      "transitions 1/22 present — no live tab",
+      "animation 0/14 present — no live tab"
+     ]
+    }
+   ],
+   "wo": {
+    "match": "presentation-leptos live ribbon census (presentation-ribbon-leptos.test.mjs)",
+    "where": "live wasm app (local static serve, ?doc=sample.pptx)"
+   },
+   "level": 1,
+   "evidence": [
+    "ribbon census below the presence/ack bar (presence 20/111 (18%) ok-acks 27/32 (84.4%) refusals 5 missing 91 extra-live 15 placement 5 shared 2) — measured, honestly thin; re-run presentation-ribbon-leptos.test.mjs after implementing the missing spec controls",
+    "missing spec tabs (no live counterpart): animation"
    ]
   }
  ]

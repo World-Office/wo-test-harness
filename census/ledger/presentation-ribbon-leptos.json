@@ -1,0 +1,3792 @@
+{
+  "version": 1,
+  "probe": "presentation-ribbon-leptos.test.mjs",
+  "probeModule": "ribbon-app-probes.cjs",
+  "app": "presentation-leptos",
+  "spec": {
+    "file": "ledger/specs/presentation-ribbon.ts",
+    "source": "server-leptos-port packages/editor-common/src/ribbon/specs @ c9855777",
+    "sha256": "91bb1e3b0c8eeb0608447447ae23c9311cdb6dbeb20afac776b50d2216133d66",
+    "tabs": 5,
+    "visibleTabs": 5,
+    "gatedTabs": [
+      "insert",
+      "design"
+    ],
+    "groups": 31,
+    "controls": 115,
+    "visibleControls": 111,
+    "contextualControls": 4,
+    "note": "cloud tab excluded from the census contract (WOPI-gated: visible = ctx.isWopi; a local dist boot is not a WOPI session) — declared divergence, not a gap"
+  },
+  "ok": true,
+  "gate": {
+    "checks": [
+      {
+        "name": "vendored spec readable",
+        "pass": true,
+        "detail": "ledger/specs/presentation-ribbon.ts"
+      },
+      {
+        "name": "spec parsed (tabs + controls)",
+        "pass": true,
+        "detail": "tabs 5 / groups 31 / controls 115"
+      },
+      {
+        "name": "wasm dist present",
+        "pass": true,
+        "detail": "presentation-leptos dist"
+      },
+      {
+        "name": "wasm app mounted (command bar + ready status)",
+        "pass": true,
+        "detail": "ready — blank presentation: 1 slide(s), 0 shape(s) — widescreen — zoom 100%"
+      },
+      {
+        "name": "booted (sample.pptx query)",
+        "pass": true,
+        "detail": "ready — blank presentation: 1 slide(s), 0 shape(s) — widescreen — zoom 100%"
+      },
+      {
+        "name": "live ribbon captured (tabs + controls)",
+        "pass": true,
+        "detail": "5 tabs / 33 controls"
+      },
+      {
+        "name": "controls driven (click -> status-line ack)",
+        "pass": true,
+        "detail": "32 clicked / 27 ok / 5 refused / 0 silent"
+      }
+    ]
+  },
+  "boot": {
+    "query": "?doc=sample.pptx",
+    "status": "ready — blank presentation: 1 slide(s), 0 shape(s) — widescreen — zoom 100%"
+  },
+  "summary": {
+    "specControls": 115,
+    "specVisible": 111,
+    "specContextual": 4,
+    "specGatedTabs": [
+      "insert",
+      "design"
+    ],
+    "present": 20,
+    "absent": 91,
+    "shared": 2,
+    "placement": 5,
+    "presentPct": 18,
+    "liveControls": 33,
+    "extraLive": 15,
+    "clicked": 32,
+    "ackedOk": 27,
+    "refused": 5,
+    "silent": 0,
+    "ackOkPct": 84.4,
+    "missingSpecTabs": [
+      "animation"
+    ]
+  },
+  "perTab": [
+    {
+      "tab": "home",
+      "label": "Home",
+      "contextual": false,
+      "gated": null,
+      "specControls": 40,
+      "scored": 40,
+      "present": 9,
+      "missing": 31,
+      "liveTab": "home"
+    },
+    {
+      "tab": "insert",
+      "label": "Insert",
+      "contextual": false,
+      "gated": "ctx",
+      "specControls": 22,
+      "scored": 22,
+      "present": 5,
+      "missing": 17,
+      "liveTab": "insert"
+    },
+    {
+      "tab": "design",
+      "label": "Design",
+      "contextual": false,
+      "gated": "ctx",
+      "specControls": 13,
+      "scored": 13,
+      "present": 5,
+      "missing": 8,
+      "liveTab": "design"
+    },
+    {
+      "tab": "transitions",
+      "label": "Transitions",
+      "contextual": false,
+      "gated": null,
+      "specControls": 22,
+      "scored": 22,
+      "present": 1,
+      "missing": 21,
+      "liveTab": null
+    },
+    {
+      "tab": "animation",
+      "label": "Animation",
+      "contextual": false,
+      "gated": null,
+      "specControls": 18,
+      "scored": 14,
+      "present": 0,
+      "missing": 14,
+      "liveTab": null
+    }
+  ],
+  "controls": [
+    {
+      "tab": "home",
+      "group": "clipboard",
+      "id": "cut",
+      "label": "Cut",
+      "type": "button",
+      "command": "cut",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "clipboard",
+      "id": "copy",
+      "label": "Copy",
+      "type": "button",
+      "command": "copy",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "clipboard",
+      "id": "paste",
+      "label": "Paste",
+      "type": "button",
+      "command": "paste",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "clipboard",
+      "id": "format-painter",
+      "label": "Painter",
+      "type": "button",
+      "command": "formatPainter",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "slides",
+      "id": "new-slide",
+      "label": "New Slide",
+      "type": "button",
+      "command": "addSlide",
+      "contextual": false,
+      "live": "cmd-add-slide",
+      "matchBy": "command",
+      "liveTab": "home",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "home",
+      "group": "slides",
+      "id": "first-slide",
+      "label": "First",
+      "type": "button",
+      "command": "goToFirstSlide",
+      "contextual": false,
+      "live": "cmd-first-slide",
+      "matchBy": "command",
+      "liveTab": "home",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "home",
+      "group": "slides",
+      "id": "prev-slide",
+      "label": "Previous",
+      "type": "button",
+      "command": "goToPrevSlide",
+      "contextual": false,
+      "live": "cmd-prev-slide",
+      "matchBy": "command",
+      "liveTab": "home",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "home",
+      "group": "slides",
+      "id": "next-slide",
+      "label": "Next",
+      "type": "button",
+      "command": "goToNextSlide",
+      "contextual": false,
+      "live": "cmd-next-slide",
+      "matchBy": "command",
+      "liveTab": "home",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "home",
+      "group": "slides",
+      "id": "last-slide",
+      "label": "Last",
+      "type": "button",
+      "command": "goToLastSlide",
+      "contextual": false,
+      "live": "cmd-last-slide",
+      "matchBy": "command",
+      "liveTab": "home",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "home",
+      "group": "font",
+      "id": "bold",
+      "label": "Bold",
+      "type": "button",
+      "command": "bold",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "font",
+      "id": "italic",
+      "label": "Italic",
+      "type": "button",
+      "command": "italic",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "font",
+      "id": "underline",
+      "label": "Underline",
+      "type": "button",
+      "command": "underline",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "font",
+      "id": "strikethrough",
+      "label": "Strike",
+      "type": "button",
+      "command": "strike",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "font",
+      "id": "font-size-increase",
+      "label": "Grow",
+      "type": "button",
+      "command": "increaseFontSize",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "font",
+      "id": "font-size-decrease",
+      "label": "Shrink",
+      "type": "button",
+      "command": "decreaseFontSize",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "font",
+      "id": "text-color",
+      "label": "Color",
+      "type": "color-picker",
+      "command": null,
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "font",
+      "id": "highlight",
+      "label": "Highlight",
+      "type": "color-picker",
+      "command": null,
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "paragraph",
+      "id": "bullets",
+      "label": "Bullets",
+      "type": "button",
+      "command": "bulletList",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "paragraph",
+      "id": "numbering",
+      "label": "Numbering",
+      "type": "button",
+      "command": "orderedList",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "paragraph",
+      "id": "align-left",
+      "label": "Left",
+      "type": "button",
+      "command": "alignLeft",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "paragraph",
+      "id": "align-center",
+      "label": "Center",
+      "type": "button",
+      "command": "alignCenter",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "paragraph",
+      "id": "align-right",
+      "label": "Right",
+      "type": "button",
+      "command": "alignRight",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "paragraph",
+      "id": "align-top",
+      "label": "Top",
+      "type": "button",
+      "command": "alignTop",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "paragraph",
+      "id": "align-middle",
+      "label": "Middle",
+      "type": "button",
+      "command": "alignMiddle",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "paragraph",
+      "id": "align-bottom",
+      "label": "Bottom",
+      "type": "button",
+      "command": "alignBottom",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "paragraph",
+      "id": "distribute-h",
+      "label": "Distrib H",
+      "type": "button",
+      "command": "distributeHorizontally",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "paragraph",
+      "id": "distribute-v",
+      "label": "Distrib V",
+      "type": "button",
+      "command": "distributeVertically",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "paragraph",
+      "id": "indent-decrease",
+      "label": "Outdent",
+      "type": "button",
+      "command": "outdent",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "paragraph",
+      "id": "indent-increase",
+      "label": "Indent",
+      "type": "button",
+      "command": "indent",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "paragraph",
+      "id": "line-spacing",
+      "label": "Spacing",
+      "type": "button",
+      "command": "lineSpacing",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "paragraph",
+      "id": "text-direction",
+      "label": "Direction",
+      "type": "button",
+      "command": "textDirection",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "drawing",
+      "id": "shapes",
+      "label": "Shapes",
+      "type": "button",
+      "command": "insertShape",
+      "contextual": false,
+      "live": "cmd-insert-shape",
+      "matchBy": "command",
+      "liveTab": "insert",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "home",
+      "group": "drawing",
+      "id": "quick-styles",
+      "label": "Styles",
+      "type": "button",
+      "command": "quickStyles",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "drawing",
+      "id": "select-all",
+      "label": "Select",
+      "type": "button",
+      "command": "selectAll",
+      "contextual": false,
+      "live": "cmd-select-all",
+      "matchBy": "command",
+      "liveTab": "home",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "home",
+      "group": "slideshow",
+      "id": "start-slideshow",
+      "label": "Start",
+      "type": "button",
+      "command": "startPresentation",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "editing",
+      "id": "find",
+      "label": "Find",
+      "type": "button",
+      "command": "find",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "editing",
+      "id": "replace",
+      "label": "Replace",
+      "type": "button",
+      "command": "replace",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "zoom",
+      "id": "zoom-level",
+      "label": null,
+      "type": "select",
+      "command": null,
+      "contextual": false,
+      "live": "cmd-zoom",
+      "matchBy": "alias",
+      "liveTab": "view",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "zoom",
+      "id": "fit-to-page",
+      "label": "Fit Page",
+      "type": "button",
+      "command": "fitToPage",
+      "contextual": false,
+      "live": "cmd-fit-slide",
+      "matchBy": "alias",
+      "liveTab": "view",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "home",
+      "group": "zoom",
+      "id": "fit-to-width",
+      "label": "Fit Width",
+      "type": "button",
+      "command": "fitToWidth",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-slides",
+      "id": "insert-new-slide",
+      "label": "New Slide",
+      "type": "button",
+      "command": "addSlide",
+      "contextual": false,
+      "live": "cmd-add-slide",
+      "matchBy": "command",
+      "liveTab": "home",
+      "shared": "cmd-add-slide",
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "insert",
+      "group": "insert-tables",
+      "id": "insert-table",
+      "label": "Table",
+      "type": "button",
+      "command": "insertTable",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-illustrations",
+      "id": "insert-shapes",
+      "label": "Shapes",
+      "type": "button",
+      "command": "insertShape",
+      "contextual": false,
+      "live": "cmd-insert-shape",
+      "matchBy": "command",
+      "liveTab": "insert",
+      "shared": "cmd-insert-shape",
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "insert",
+      "group": "insert-illustrations",
+      "id": "insert-connector-straight",
+      "label": "Straight",
+      "type": "button",
+      "command": "insertConnectorStraight",
+      "contextual": false,
+      "live": "cmd-insert-connector",
+      "matchBy": "command",
+      "liveTab": "insert",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "insert",
+      "group": "insert-illustrations",
+      "id": "insert-connector-bent",
+      "label": "Bent",
+      "type": "button",
+      "command": "insertConnectorBent",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-illustrations",
+      "id": "insert-connector-curved",
+      "label": "Curved",
+      "type": "button",
+      "command": "insertConnectorCurved",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-illustrations",
+      "id": "insert-chart",
+      "label": "Chart",
+      "type": "button",
+      "command": "insertChart",
+      "contextual": false,
+      "live": "cmd-insert-chart",
+      "matchBy": "command",
+      "liveTab": "insert",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "insert",
+      "group": "insert-illustrations",
+      "id": "insert-icons",
+      "label": "Icons",
+      "type": "button",
+      "command": "insertIcon",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-illustrations",
+      "id": "insert-3d",
+      "label": "3D Models",
+      "type": "button",
+      "command": "insert3dModel",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-images",
+      "id": "insert-picture",
+      "label": "Pictures",
+      "type": "button",
+      "command": "insertPicture",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-images",
+      "id": "insert-online-picture",
+      "label": "Online",
+      "type": "button",
+      "command": "insertOnlinePicture",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-images",
+      "id": "insert-photo-album",
+      "label": "Album",
+      "type": "button",
+      "command": "insertPhotoAlbum",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-links",
+      "id": "insert-link",
+      "label": "Link",
+      "type": "button",
+      "command": "insertLink",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-text",
+      "id": "insert-text-box",
+      "label": "Text Box",
+      "type": "button",
+      "command": "insertTextBox",
+      "contextual": false,
+      "live": "cmd-insert-textbox",
+      "matchBy": "command",
+      "liveTab": "insert",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "insert",
+      "group": "insert-text",
+      "id": "insert-wordart",
+      "label": "WordArt",
+      "type": "button",
+      "command": "insertWordArt",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-text",
+      "id": "insert-header-footer",
+      "label": "H&F",
+      "type": "button",
+      "command": "insertHeaderFooter",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-text",
+      "id": "insert-date-time",
+      "label": "Date",
+      "type": "button",
+      "command": "insertDateTime",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-text",
+      "id": "insert-slide-number",
+      "label": "# Slide",
+      "type": "button",
+      "command": "insertSlideNumber",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-media",
+      "id": "insert-video",
+      "label": "Video",
+      "type": "button",
+      "command": "insertVideo",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-media",
+      "id": "insert-audio",
+      "label": "Audio",
+      "type": "button",
+      "command": "insertAudio",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-symbols",
+      "id": "insert-equation",
+      "label": "Equation",
+      "type": "button",
+      "command": "insertEquation",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-symbols",
+      "id": "insert-symbol",
+      "label": "Symbol",
+      "type": "button",
+      "command": "insertSymbol",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "design",
+      "group": "themes",
+      "id": "theme-standard",
+      "label": "Standard",
+      "type": "button",
+      "command": "setThemeStandard",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "design",
+      "group": "themes",
+      "id": "theme-dark",
+      "label": "Dark",
+      "type": "button",
+      "command": "setThemeDark",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "design",
+      "group": "themes",
+      "id": "theme-gradient",
+      "label": "Gradient",
+      "type": "button",
+      "command": "setThemeGradient",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "design",
+      "group": "themes",
+      "id": "theme-modern",
+      "label": "Modern",
+      "type": "button",
+      "command": "setThemeModern",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "design",
+      "group": "background",
+      "id": "bg-none",
+      "label": "None",
+      "type": "button",
+      "command": "setBackgroundNone",
+      "contextual": false,
+      "live": "cmd-bg-none",
+      "matchBy": "command",
+      "liveTab": "design",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "design",
+      "group": "background",
+      "id": "bg-solid",
+      "label": "Solid",
+      "type": "button",
+      "command": "setBackgroundSolid",
+      "contextual": false,
+      "live": "cmd-bg-solid",
+      "matchBy": "command",
+      "liveTab": "design",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "design",
+      "group": "background",
+      "id": "bg-gradient",
+      "label": "Gradient",
+      "type": "button",
+      "command": "setBackgroundGradient",
+      "contextual": false,
+      "live": "cmd-bg-gradient",
+      "matchBy": "command",
+      "liveTab": "design",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "design",
+      "group": "background",
+      "id": "bg-reset",
+      "label": "Reset",
+      "type": "button",
+      "command": "resetBackground",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "design",
+      "group": "background",
+      "id": "bg-color",
+      "label": "Color",
+      "type": "color-picker",
+      "command": null,
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "design",
+      "group": "background",
+      "id": "bg-color-start",
+      "label": "Start",
+      "type": "color-picker",
+      "command": null,
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "design",
+      "group": "background",
+      "id": "bg-color-end",
+      "label": "End",
+      "type": "color-picker",
+      "command": null,
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "design",
+      "group": "slide-size",
+      "id": "slide-size-standard",
+      "label": "4:3",
+      "type": "button",
+      "command": "setSlideSizeStandard",
+      "contextual": false,
+      "live": "cmd-size-standard",
+      "matchBy": "command",
+      "liveTab": "design",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "design",
+      "group": "slide-size",
+      "id": "slide-size-widescreen",
+      "label": "16:9",
+      "type": "button",
+      "command": "setSlideSizeWidescreen",
+      "contextual": false,
+      "live": "cmd-size-widescreen",
+      "matchBy": "command",
+      "liveTab": "design",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-effect",
+      "id": "effect-none",
+      "label": "None",
+      "type": "button",
+      "command": "setTransitionNone",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-effect",
+      "id": "effect-fade",
+      "label": "Fade",
+      "type": "button",
+      "command": "setTransitionFade",
+      "contextual": false,
+      "live": "cmd-transition-fade",
+      "matchBy": "alias",
+      "liveTab": "design",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-effect",
+      "id": "effect-push",
+      "label": "Push",
+      "type": "button",
+      "command": "setTransitionPush",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-effect",
+      "id": "effect-wipe",
+      "label": "Wipe",
+      "type": "button",
+      "command": "setTransitionWipe",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-effect",
+      "id": "effect-split",
+      "label": "Split",
+      "type": "button",
+      "command": "setTransitionSplit",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-effect",
+      "id": "effect-reveal",
+      "label": "Reveal",
+      "type": "button",
+      "command": "setTransitionReveal",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-effect",
+      "id": "effect-checker",
+      "label": "Checker",
+      "type": "button",
+      "command": "setTransitionChecker",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-effect",
+      "id": "effect-zoom",
+      "label": "Zoom",
+      "type": "button",
+      "command": "setTransitionZoom",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-effect",
+      "id": "effect-morph",
+      "label": "Morph",
+      "type": "button",
+      "command": "setTransitionMorph",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-effect",
+      "id": "effect-circle",
+      "label": "Circle",
+      "type": "button",
+      "command": "setTransitionCircle",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-effect",
+      "id": "effect-uncover",
+      "label": "Uncover",
+      "type": "button",
+      "command": "setTransitionUncover",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-effect",
+      "id": "effect-cover",
+      "label": "Cover",
+      "type": "button",
+      "command": "setTransitionCover",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-duration",
+      "id": "duration-very-fast",
+      "label": "V.Fast",
+      "type": "button",
+      "command": "setDurationVeryFast",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-duration",
+      "id": "duration-fast",
+      "label": "Fast",
+      "type": "button",
+      "command": "setDurationFast",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-duration",
+      "id": "duration-normal",
+      "label": "Normal",
+      "type": "button",
+      "command": "setDurationNormal",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-duration",
+      "id": "duration-slow",
+      "label": "Slow",
+      "type": "button",
+      "command": "setDurationSlow",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-duration",
+      "id": "duration-very-slow",
+      "label": "V.Slow",
+      "type": "button",
+      "command": "setDurationVerySlow",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-sound",
+      "id": "sound-none",
+      "label": "No Sound",
+      "type": "button",
+      "command": "setTransitionSoundNone",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "transition-sound",
+      "id": "sound-select",
+      "label": "Sound",
+      "type": "button",
+      "command": "setTransitionSound",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "advance-slide",
+      "id": "advance-click",
+      "label": "Click",
+      "type": "button",
+      "command": "setAdvanceClick",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "advance-slide",
+      "id": "advance-after",
+      "label": "After",
+      "type": "select",
+      "command": null,
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "transitions",
+      "group": "apply-to-all",
+      "id": "apply-transition-all",
+      "label": "Apply All",
+      "type": "button",
+      "command": "applyTransitionToAll",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-category",
+      "id": "anim-none",
+      "label": "None",
+      "type": "button",
+      "command": "setAnimationCategoryNone",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-category",
+      "id": "anim-entrance",
+      "label": "Entrance",
+      "type": "button",
+      "command": "setAnimationEntrance",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-category",
+      "id": "anim-emphasis",
+      "label": "Emphasis",
+      "type": "button",
+      "command": "setAnimationEmphasis",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-category",
+      "id": "anim-exit",
+      "label": "Exit",
+      "type": "button",
+      "command": "setAnimationExit",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-category",
+      "id": "anim-motion-path",
+      "label": "Paths",
+      "type": "button",
+      "command": "setAnimationMotionPath",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-preview",
+      "id": "anim-preview-play",
+      "label": "Preview",
+      "type": "button",
+      "command": "startPreview",
+      "contextual": true,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": true,
+      "expectedPresent": false,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-preview",
+      "id": "anim-preview-stop",
+      "label": "Stop",
+      "type": "button",
+      "command": "stopPreview",
+      "contextual": true,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": true,
+      "expectedPresent": false,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-advanced",
+      "id": "anim-pane",
+      "label": "Pane",
+      "type": "button",
+      "command": "openAnimationPane",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-timing",
+      "id": "timing-onclick",
+      "label": "On Click",
+      "type": "button",
+      "command": "setStartOnClick",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-timing",
+      "id": "timing-with-previous",
+      "label": "With Prev",
+      "type": "button",
+      "command": "setStartWithPrevious",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-timing",
+      "id": "timing-after-previous",
+      "label": "After Prev",
+      "type": "button",
+      "command": "setStartAfterPrevious",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-duration",
+      "id": "duration-fast",
+      "label": "Fast",
+      "type": "button",
+      "command": "setAnimDurationFast",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-duration",
+      "id": "duration-normal",
+      "label": "Normal",
+      "type": "button",
+      "command": "setAnimDurationNormal",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-duration",
+      "id": "duration-slow",
+      "label": "Slow",
+      "type": "button",
+      "command": "setAnimDurationSlow",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-duration",
+      "id": "duration-very-slow",
+      "label": "V.Slow",
+      "type": "button",
+      "command": "setAnimDurationVerySlow",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-delay",
+      "id": "delay-select",
+      "label": null,
+      "type": "select",
+      "command": null,
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-reorder",
+      "id": "move-earlier",
+      "label": "Earlier",
+      "type": "button",
+      "command": "moveAnimationEarlier",
+      "contextual": true,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": true,
+      "expectedPresent": false,
+      "ackKind": null
+    },
+    {
+      "tab": "animation",
+      "group": "anim-reorder",
+      "id": "move-later",
+      "label": "Later",
+      "type": "button",
+      "command": "moveAnimationLater",
+      "contextual": true,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": true,
+      "expectedPresent": false,
+      "ackKind": null
+    }
+  ],
+  "liveTabs": [
+    {
+      "id": "file",
+      "label": "File",
+      "controls": [
+        {
+          "id": "cmd-new",
+          "kind": "button",
+          "label": "New",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "newDocument",
+            "text": "newDocument — docserver unreachable (http://127.0.0.1:<port>/api/documents/new: status 404); opened a blank local presentation (1 slide(s), 0 shape(s) — widescreen — zoom 100%)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-save",
+          "kind": "button",
+          "label": "Save",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "saveDocument",
+            "text": "saveDocument — save: no docserver document in this session (open a document or boot ?doc_id=)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-export-html",
+          "kind": "button",
+          "label": "Export HTML",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "exportHtml",
+            "text": "exportHtml — http://127.0.0.1:<port>/api/conversion/convert: status 404"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-export-pptx",
+          "kind": "button",
+          "label": "Download PPTX",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "exportPptx",
+            "text": "exportPptx ok — 1969 bytes of pptx downloaded (engine-serialized, byte-faithful)"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "label": "Home",
+      "controls": [
+        {
+          "id": "cmd-add-slide",
+          "kind": "button",
+          "label": "Add Slide",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "addSlide",
+            "text": "addSlide ok — slide Slide 2 inserted at position 2 — 2 slide(s) now"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/new-slide",
+            "insert/insert-new-slide"
+          ]
+        },
+        {
+          "id": "cmd-duplicate-slide",
+          "kind": "button",
+          "label": "Duplicate Slide",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "duplicateSlide",
+            "text": "duplicateSlide ok — slide duplicated after slide 2 with 0 shape(s) — 3 slide(s) now"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-delete-slide",
+          "kind": "button",
+          "label": "Delete Slide",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "deleteSlide",
+            "text": "deleteSlide ok — slide Slide 2 (copy) deleted — 2 slide(s) now, viewing slide 2"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-move-slide-up",
+          "kind": "button",
+          "label": "Move Slide Up",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "moveSlideUp",
+            "text": "moveSlideUp ok — slide moved up to position 1 — now \"Slide 2\""
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-first-slide",
+          "kind": "button",
+          "label": "First Slide",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "goToFirstSlide",
+            "text": "goToFirstSlide ok — slide 1 of 2"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/first-slide"
+          ]
+        },
+        {
+          "id": "cmd-prev-slide",
+          "kind": "button",
+          "label": "Previous Slide",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "goToPrevSlide",
+            "text": "goToPrevSlide ok — slide 1 of 2"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/prev-slide"
+          ]
+        },
+        {
+          "id": "cmd-next-slide",
+          "kind": "button",
+          "label": "Next Slide",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "goToNextSlide",
+            "text": "goToNextSlide ok — slide 2 of 2"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/next-slide"
+          ]
+        },
+        {
+          "id": "cmd-last-slide",
+          "kind": "button",
+          "label": "Last Slide",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "goToLastSlide",
+            "text": "goToLastSlide ok — slide 2 of 2"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/last-slide"
+          ]
+        },
+        {
+          "id": "cmd-move-shape",
+          "kind": "button",
+          "label": "Nudge selected",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "moveShape",
+            "text": "moveShape — select a shape first — nothing is selected"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-delete-shape",
+          "kind": "button",
+          "label": "Delete selected",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "deleteShape",
+            "text": "deleteShape — select a shape first — nothing is selected"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-select-all",
+          "kind": "button",
+          "label": "Select all",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "selectAll",
+            "text": "selectAll ok — slide 2 has no shapes to select"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/select-all"
+          ]
+        },
+        {
+          "id": "cmd-clear-selection",
+          "kind": "button",
+          "label": "Clear selection",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "clearSelection",
+            "text": "clearSelection ok — selection cleared (had 0)"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-undo",
+          "kind": "button",
+          "label": "Undo",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "undo",
+            "text": "undo ok — restored the previous state — 2 slide(s), 0 shape(s) — widescreen — zoom 100%"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-redo",
+          "kind": "button",
+          "label": "Redo",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "redo",
+            "text": "redo ok — re-applied the undone state — 2 slide(s), 0 shape(s) — widescreen — zoom 100%"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        }
+      ]
+    },
+    {
+      "id": "insert",
+      "label": "Insert",
+      "controls": [
+        {
+          "id": "cmd-insert-textbox",
+          "kind": "button",
+          "label": "Insert Text Box",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "insertTextBox",
+            "text": "insertTextBox ok — text box (#2) on slide 1 at (5.17, 3.35) in — selected"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "insert/insert-text-box"
+          ]
+        },
+        {
+          "id": "cmd-insert-shape",
+          "kind": "button",
+          "label": "Insert Shape",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "insertShape",
+            "text": "insertShape ok — text box (#3) on slide 1 at (5.67, 3.45) in — selected"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/shapes",
+            "insert/insert-shapes"
+          ]
+        },
+        {
+          "id": "cmd-insert-connector",
+          "kind": "button",
+          "label": "Insert Straight Connector",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "insertConnectorStraight",
+            "text": "insertConnectorStraight ok — straight connector (#4) on slide 1 at (5.17, 4.45) in — selected"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "insert/insert-connector-straight"
+          ]
+        },
+        {
+          "id": "cmd-insert-chart",
+          "kind": "button",
+          "label": "Insert Chart",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "insertChart",
+            "text": "insertChart ok — chart shape (#5) on slide 1 at (5.07, 3.90) in — selected"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "insert/insert-chart"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "label": "Design",
+      "controls": [
+        {
+          "id": "cmd-bg-solid",
+          "kind": "button",
+          "label": "Background Solid",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "setBackgroundSolid",
+            "text": "setBackgroundSolid ok — slide 1 background set to solid #ffffff"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "design/bg-solid"
+          ]
+        },
+        {
+          "id": "cmd-bg-gradient",
+          "kind": "button",
+          "label": "Background Gradient",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "setBackgroundGradient",
+            "text": "setBackgroundGradient ok — slide 1 background set to gradient #e0e8ff"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "design/bg-gradient"
+          ]
+        },
+        {
+          "id": "cmd-bg-none",
+          "kind": "button",
+          "label": "Background None",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "setBackgroundNone",
+            "text": "setBackgroundNone ok — slide 1 background reset (paints white)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "design/bg-none"
+          ]
+        },
+        {
+          "id": "cmd-size-standard",
+          "kind": "button",
+          "label": "Slide Size Standard (4:3)",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "setSlideSizeStandard",
+            "text": "setSlideSizeStandard ok — slide size set to standard (10.00×7.50 in) — every slide resized"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "design/slide-size-standard"
+          ]
+        },
+        {
+          "id": "cmd-size-widescreen",
+          "kind": "button",
+          "label": "Slide Size Widescreen (16:9)",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "setSlideSizeWidescreen",
+            "text": "setSlideSizeWidescreen ok — slide size set to widescreen (13.33×7.50 in) — every slide resized"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "design/slide-size-widescreen"
+          ]
+        },
+        {
+          "id": "cmd-transition-fade",
+          "kind": "button",
+          "label": "Transition Fade",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "setTransitionFade",
+            "text": "setTransitionFade ok — slide 1 transition set to fade (0.7 s, advance on click)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "transitions/effect-fade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "view",
+      "label": "View",
+      "controls": [
+        {
+          "id": "cmd-zoom",
+          "kind": "select",
+          "label": "Zoom",
+          "disabled": false,
+          "options": [
+            "50",
+            "75",
+            "100",
+            "125",
+            "150",
+            "200"
+          ],
+          "ack": null,
+          "ackKind": null,
+          "claimedBy": [
+            "home/zoom-level"
+          ]
+        },
+        {
+          "id": "cmd-zoom-in",
+          "kind": "button",
+          "label": "Zoom in",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "zoomIn",
+            "text": "zoomIn ok — zoom 125% (slide 1600×900 px)"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-zoom-out",
+          "kind": "button",
+          "label": "Zoom out",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "zoomOut",
+            "text": "zoomOut ok — zoom 100% (slide 1280×720 px)"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-fit-slide",
+          "kind": "button",
+          "label": "Fit Slide",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "fitToSlide",
+            "text": "fitToSlide ok — zoom 113% (slide 1446×814 px)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/fit-to-page"
+          ]
+        },
+        {
+          "id": "cmd-slide-list",
+          "kind": "button",
+          "label": "Slide List",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleSlideList",
+            "text": "toggleSlideList ok — slide list hidden"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "clipboard",
+        "id": "cut",
+        "command": "cut",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/cut (command cut)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "clipboard",
+        "id": "copy",
+        "command": "copy",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/copy (command copy)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "clipboard",
+        "id": "paste",
+        "command": "paste",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/paste (command paste)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "clipboard",
+        "id": "format-painter",
+        "command": "formatPainter",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/format-painter (command formatPainter)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "font",
+        "id": "bold",
+        "command": "bold",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/bold (command bold)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "font",
+        "id": "italic",
+        "command": "italic",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/italic (command italic)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "font",
+        "id": "underline",
+        "command": "underline",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/underline (command underline)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "font",
+        "id": "strikethrough",
+        "command": "strike",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/strikethrough (command strike)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "font",
+        "id": "font-size-increase",
+        "command": "increaseFontSize",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/font-size-increase (command increaseFontSize)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "font",
+        "id": "font-size-decrease",
+        "command": "decreaseFontSize",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/font-size-decrease (command decreaseFontSize)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "font",
+        "id": "text-color",
+        "command": null,
+        "type": "color-picker"
+      },
+      "live": null,
+      "note": "no live control matches spec home/text-color"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "font",
+        "id": "highlight",
+        "command": null,
+        "type": "color-picker"
+      },
+      "live": null,
+      "note": "no live control matches spec home/highlight"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "paragraph",
+        "id": "bullets",
+        "command": "bulletList",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/bullets (command bulletList)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "paragraph",
+        "id": "numbering",
+        "command": "orderedList",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/numbering (command orderedList)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "paragraph",
+        "id": "align-left",
+        "command": "alignLeft",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/align-left (command alignLeft)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "paragraph",
+        "id": "align-center",
+        "command": "alignCenter",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/align-center (command alignCenter)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "paragraph",
+        "id": "align-right",
+        "command": "alignRight",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/align-right (command alignRight)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "paragraph",
+        "id": "align-top",
+        "command": "alignTop",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/align-top (command alignTop)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "paragraph",
+        "id": "align-middle",
+        "command": "alignMiddle",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/align-middle (command alignMiddle)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "paragraph",
+        "id": "align-bottom",
+        "command": "alignBottom",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/align-bottom (command alignBottom)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "paragraph",
+        "id": "distribute-h",
+        "command": "distributeHorizontally",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/distribute-h (command distributeHorizontally)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "paragraph",
+        "id": "distribute-v",
+        "command": "distributeVertically",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/distribute-v (command distributeVertically)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "paragraph",
+        "id": "indent-decrease",
+        "command": "outdent",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/indent-decrease (command outdent)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "paragraph",
+        "id": "indent-increase",
+        "command": "indent",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/indent-increase (command indent)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "paragraph",
+        "id": "line-spacing",
+        "command": "lineSpacing",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/line-spacing (command lineSpacing)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "paragraph",
+        "id": "text-direction",
+        "command": "textDirection",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/text-direction (command textDirection)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "drawing",
+        "id": "quick-styles",
+        "command": "quickStyles",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/quick-styles (command quickStyles)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "slideshow",
+        "id": "start-slideshow",
+        "command": "startPresentation",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/start-slideshow (command startPresentation)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "editing",
+        "id": "find",
+        "command": "find",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/find (command find)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "editing",
+        "id": "replace",
+        "command": "replace",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/replace (command replace)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "zoom",
+        "id": "fit-to-width",
+        "command": "fitToWidth",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/fit-to-width (command fitToWidth)"
+    },
+    {
+      "kind": "shared-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-slides",
+        "id": "insert-new-slide",
+        "command": "addSlide",
+        "type": "button"
+      },
+      "live": "cmd-add-slide",
+      "note": "spec insert/insert-new-slide is implemented by cmd-add-slide, already paired to an earlier spec control"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-tables",
+        "id": "insert-table",
+        "command": "insertTable",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-table (command insertTable)"
+    },
+    {
+      "kind": "shared-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-illustrations",
+        "id": "insert-shapes",
+        "command": "insertShape",
+        "type": "button"
+      },
+      "live": "cmd-insert-shape",
+      "note": "spec insert/insert-shapes is implemented by cmd-insert-shape, already paired to an earlier spec control"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-illustrations",
+        "id": "insert-connector-bent",
+        "command": "insertConnectorBent",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-connector-bent (command insertConnectorBent)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-illustrations",
+        "id": "insert-connector-curved",
+        "command": "insertConnectorCurved",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-connector-curved (command insertConnectorCurved)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-illustrations",
+        "id": "insert-icons",
+        "command": "insertIcon",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-icons (command insertIcon)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-illustrations",
+        "id": "insert-3d",
+        "command": "insert3dModel",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-3d (command insert3dModel)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-images",
+        "id": "insert-picture",
+        "command": "insertPicture",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-picture (command insertPicture)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-images",
+        "id": "insert-online-picture",
+        "command": "insertOnlinePicture",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-online-picture (command insertOnlinePicture)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-images",
+        "id": "insert-photo-album",
+        "command": "insertPhotoAlbum",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-photo-album (command insertPhotoAlbum)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-links",
+        "id": "insert-link",
+        "command": "insertLink",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-link (command insertLink)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-text",
+        "id": "insert-wordart",
+        "command": "insertWordArt",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-wordart (command insertWordArt)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-text",
+        "id": "insert-header-footer",
+        "command": "insertHeaderFooter",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-header-footer (command insertHeaderFooter)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-text",
+        "id": "insert-date-time",
+        "command": "insertDateTime",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-date-time (command insertDateTime)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-text",
+        "id": "insert-slide-number",
+        "command": "insertSlideNumber",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-slide-number (command insertSlideNumber)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-media",
+        "id": "insert-video",
+        "command": "insertVideo",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-video (command insertVideo)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-media",
+        "id": "insert-audio",
+        "command": "insertAudio",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-audio (command insertAudio)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-symbols",
+        "id": "insert-equation",
+        "command": "insertEquation",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-equation (command insertEquation)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-symbols",
+        "id": "insert-symbol",
+        "command": "insertSymbol",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-symbol (command insertSymbol)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "design",
+        "group": "themes",
+        "id": "theme-standard",
+        "command": "setThemeStandard",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec design/theme-standard (command setThemeStandard)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "design",
+        "group": "themes",
+        "id": "theme-dark",
+        "command": "setThemeDark",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec design/theme-dark (command setThemeDark)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "design",
+        "group": "themes",
+        "id": "theme-gradient",
+        "command": "setThemeGradient",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec design/theme-gradient (command setThemeGradient)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "design",
+        "group": "themes",
+        "id": "theme-modern",
+        "command": "setThemeModern",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec design/theme-modern (command setThemeModern)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "design",
+        "group": "background",
+        "id": "bg-reset",
+        "command": "resetBackground",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec design/bg-reset (command resetBackground)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "design",
+        "group": "background",
+        "id": "bg-color",
+        "command": null,
+        "type": "color-picker"
+      },
+      "live": null,
+      "note": "no live control matches spec design/bg-color"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "design",
+        "group": "background",
+        "id": "bg-color-start",
+        "command": null,
+        "type": "color-picker"
+      },
+      "live": null,
+      "note": "no live control matches spec design/bg-color-start"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "design",
+        "group": "background",
+        "id": "bg-color-end",
+        "command": null,
+        "type": "color-picker"
+      },
+      "live": null,
+      "note": "no live control matches spec design/bg-color-end"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-effect",
+        "id": "effect-none",
+        "command": "setTransitionNone",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/effect-none (command setTransitionNone)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-effect",
+        "id": "effect-push",
+        "command": "setTransitionPush",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/effect-push (command setTransitionPush)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-effect",
+        "id": "effect-wipe",
+        "command": "setTransitionWipe",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/effect-wipe (command setTransitionWipe)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-effect",
+        "id": "effect-split",
+        "command": "setTransitionSplit",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/effect-split (command setTransitionSplit)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-effect",
+        "id": "effect-reveal",
+        "command": "setTransitionReveal",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/effect-reveal (command setTransitionReveal)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-effect",
+        "id": "effect-checker",
+        "command": "setTransitionChecker",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/effect-checker (command setTransitionChecker)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-effect",
+        "id": "effect-zoom",
+        "command": "setTransitionZoom",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/effect-zoom (command setTransitionZoom)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-effect",
+        "id": "effect-morph",
+        "command": "setTransitionMorph",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/effect-morph (command setTransitionMorph)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-effect",
+        "id": "effect-circle",
+        "command": "setTransitionCircle",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/effect-circle (command setTransitionCircle)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-effect",
+        "id": "effect-uncover",
+        "command": "setTransitionUncover",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/effect-uncover (command setTransitionUncover)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-effect",
+        "id": "effect-cover",
+        "command": "setTransitionCover",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/effect-cover (command setTransitionCover)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-duration",
+        "id": "duration-very-fast",
+        "command": "setDurationVeryFast",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/duration-very-fast (command setDurationVeryFast)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-duration",
+        "id": "duration-fast",
+        "command": "setDurationFast",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/duration-fast (command setDurationFast)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-duration",
+        "id": "duration-normal",
+        "command": "setDurationNormal",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/duration-normal (command setDurationNormal)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-duration",
+        "id": "duration-slow",
+        "command": "setDurationSlow",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/duration-slow (command setDurationSlow)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-duration",
+        "id": "duration-very-slow",
+        "command": "setDurationVerySlow",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/duration-very-slow (command setDurationVerySlow)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-sound",
+        "id": "sound-none",
+        "command": "setTransitionSoundNone",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/sound-none (command setTransitionSoundNone)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-sound",
+        "id": "sound-select",
+        "command": "setTransitionSound",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/sound-select (command setTransitionSound)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "advance-slide",
+        "id": "advance-click",
+        "command": "setAdvanceClick",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/advance-click (command setAdvanceClick)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "advance-slide",
+        "id": "advance-after",
+        "command": null,
+        "type": "select"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/advance-after"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "transitions",
+        "group": "apply-to-all",
+        "id": "apply-transition-all",
+        "command": "applyTransitionToAll",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec transitions/apply-transition-all (command applyTransitionToAll)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "animation",
+        "group": "anim-category",
+        "id": "anim-none",
+        "command": "setAnimationCategoryNone",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec animation/anim-none (command setAnimationCategoryNone)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "animation",
+        "group": "anim-category",
+        "id": "anim-entrance",
+        "command": "setAnimationEntrance",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec animation/anim-entrance (command setAnimationEntrance)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "animation",
+        "group": "anim-category",
+        "id": "anim-emphasis",
+        "command": "setAnimationEmphasis",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec animation/anim-emphasis (command setAnimationEmphasis)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "animation",
+        "group": "anim-category",
+        "id": "anim-exit",
+        "command": "setAnimationExit",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec animation/anim-exit (command setAnimationExit)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "animation",
+        "group": "anim-category",
+        "id": "anim-motion-path",
+        "command": "setAnimationMotionPath",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec animation/anim-motion-path (command setAnimationMotionPath)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "animation",
+        "group": "anim-advanced",
+        "id": "anim-pane",
+        "command": "openAnimationPane",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec animation/anim-pane (command openAnimationPane)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "animation",
+        "group": "anim-timing",
+        "id": "timing-onclick",
+        "command": "setStartOnClick",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec animation/timing-onclick (command setStartOnClick)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "animation",
+        "group": "anim-timing",
+        "id": "timing-with-previous",
+        "command": "setStartWithPrevious",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec animation/timing-with-previous (command setStartWithPrevious)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "animation",
+        "group": "anim-timing",
+        "id": "timing-after-previous",
+        "command": "setStartAfterPrevious",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec animation/timing-after-previous (command setStartAfterPrevious)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "animation",
+        "group": "anim-duration",
+        "id": "duration-fast",
+        "command": "setAnimDurationFast",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec animation/duration-fast (command setAnimDurationFast)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "animation",
+        "group": "anim-duration",
+        "id": "duration-normal",
+        "command": "setAnimDurationNormal",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec animation/duration-normal (command setAnimDurationNormal)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "animation",
+        "group": "anim-duration",
+        "id": "duration-slow",
+        "command": "setAnimDurationSlow",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec animation/duration-slow (command setAnimDurationSlow)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "animation",
+        "group": "anim-duration",
+        "id": "duration-very-slow",
+        "command": "setAnimDurationVerySlow",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec animation/duration-very-slow (command setAnimDurationVerySlow)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "animation",
+        "group": "anim-delay",
+        "id": "delay-select",
+        "command": null,
+        "type": "select"
+      },
+      "live": null,
+      "note": "no live control matches spec animation/delay-select"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-new",
+      "note": "live control cmd-new (file) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-save",
+      "note": "live control cmd-save (file) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-export-html",
+      "note": "live control cmd-export-html (file) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-export-pptx",
+      "note": "live control cmd-export-pptx (file) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-duplicate-slide",
+      "note": "live control cmd-duplicate-slide (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-delete-slide",
+      "note": "live control cmd-delete-slide (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-move-slide-up",
+      "note": "live control cmd-move-slide-up (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-move-shape",
+      "note": "live control cmd-move-shape (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-delete-shape",
+      "note": "live control cmd-delete-shape (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-clear-selection",
+      "note": "live control cmd-clear-selection (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-undo",
+      "note": "live control cmd-undo (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-redo",
+      "note": "live control cmd-redo (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-zoom-in",
+      "note": "live control cmd-zoom-in (view) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-zoom-out",
+      "note": "live control cmd-zoom-out (view) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-slide-list",
+      "note": "live control cmd-slide-list (view) has no spec counterpart"
+    },
+    {
+      "kind": "placement",
+      "spec": {
+        "tab": "home",
+        "group": "drawing",
+        "id": "shapes",
+        "command": "insertShape",
+        "type": "button"
+      },
+      "live": "cmd-insert-shape",
+      "note": "spec home/shapes is implemented by cmd-insert-shape but on live tab insert (spec places it on home)"
+    },
+    {
+      "kind": "placement",
+      "spec": {
+        "tab": "home",
+        "group": "zoom",
+        "id": "zoom-level",
+        "command": null,
+        "type": "select"
+      },
+      "live": "cmd-zoom",
+      "note": "spec home/zoom-level is implemented by cmd-zoom but on live tab view (spec places it on home)"
+    },
+    {
+      "kind": "placement",
+      "spec": {
+        "tab": "home",
+        "group": "zoom",
+        "id": "fit-to-page",
+        "command": "fitToPage",
+        "type": "button"
+      },
+      "live": "cmd-fit-slide",
+      "note": "spec home/fit-to-page is implemented by cmd-fit-slide but on live tab view (spec places it on home)"
+    },
+    {
+      "kind": "placement",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-slides",
+        "id": "insert-new-slide",
+        "command": "addSlide",
+        "type": "button"
+      },
+      "live": "cmd-add-slide",
+      "note": "spec insert/insert-new-slide is implemented by cmd-add-slide but on live tab home (spec places it on insert)"
+    },
+    {
+      "kind": "placement",
+      "spec": {
+        "tab": "transitions",
+        "group": "transition-effect",
+        "id": "effect-fade",
+        "command": "setTransitionFade",
+        "type": "button"
+      },
+      "live": "cmd-transition-fade",
+      "note": "spec transitions/effect-fade is implemented by cmd-transition-fade but on live tab design (spec places it on transitions)"
+    }
+  ]
+}
