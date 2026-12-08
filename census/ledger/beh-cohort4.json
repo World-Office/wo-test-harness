@@ -6,10 +6,26 @@
   "BEH-27",
   "BEH-28"
  ],
- "asserts_on": "the LIVE wasm editors' own serialized bytes (xlsx/pptx/vsdx captured from the real File>Save WOPI PUT via Playwright route interception, unpacked with node:zlib) + .statusbar/UI state (func host, slide list, selection counts)",
- "honesty": "exit 0 = ran and measured cleanly; pass:false cases are measured gaps (e.g. BEH-27 picture insert), reported in this JSON — never hidden; broken probes exit 1",
+ "beh_rows_word": [
+  "beh-33",
+  "beh-34",
+  "beh-35",
+  "beh-36"
+ ],
+ "asserts_on": "the LIVE wasm editors' own serialized bytes (xlsx/pptx/vsdx captured from the real File>Save WOPI PUT via Playwright route interception, unpacked with node:zlib) + .statusbar/UI state (func host, slide list, selection counts); the WORD tier asserts the live react editor's dialog-level behavior — panel/dialog fields, engine search-state events, statusbar mirrors, and the app's own serialized DOCX (File > Download as DOCX, word/document.xml)",
+ "honesty": "exit 0 = ran and measured cleanly; pass:false cases are measured gaps (e.g. BEH-27 picture insert, beh-33 find-replace), reported in this JSON — never hidden; broken probes exit 1. Every measured case prints a PASS: line (gaps ride along in the line); unmeasurable cases print FAIL:.",
  "apps_dir": "/home/weiss/git/World-Office/server-leptos-port/apps/web/apps",
  "apps_source": "on-disk leptos-port checkout",
+ "word_editor_dir": "/home/weiss/git/World-Office/server/apps/web/apps/documenteditor-react",
+ "word_editor_source": "on-disk World-Office server checkout",
+ "docserver_source": "on-disk server debug build",
+ "fixtures": {
+  "sheet": "tests/fixture",
+  "slide": "tests/fixture",
+  "visio": "tests/fixture"
+ },
+ "wasm_error": null,
+ "word_error": null,
  "cases": [
   {
    "id": "BEH-26a",
@@ -366,6 +382,231 @@
     }
    ],
    "error": null
+  },
+  {
+   "id": "BEH-33a",
+   "beh": "beh-33",
+   "app": "documenteditor-react (word)",
+   "name": "find & replace panel: query a word in the doc, find-next, Replace-all -> match counter + engine search-state + doc mutation",
+   "pass": false,
+   "result": "measured-gap",
+   "measured": {
+    "route": "real",
+    "panel0": {
+     "findInput": true,
+     "buttons": [
+      "Previous match (Shift+Enter)",
+      "Next match (Enter)",
+      "Toggle replace",
+      "Close (Escape)"
+     ],
+     "counter": null
+    },
+    "counterAfterQuery": "No matches",
+    "searchEvents": [],
+    "replaceUi": {
+     "inputs": [
+      "Find in document\\u2026",
+      "Replace with\\u2026"
+     ],
+     "buttons": [
+      "Previous match (Shift+Enter)",
+      "Next match (Enter)",
+      "Toggle replace",
+      "Close (Escape)",
+      "Replace current",
+      "Replace all matches"
+     ]
+    },
+    "docTextAfterReplaceAll": "alpha beta gamma delta epsilone"
+   },
+   "checks": [
+    {
+     "name": "find panel opens via the ribbon route (find input + prev/next/toggle/close)",
+     "ok": true,
+     "detail": "buttons=[\"Previous match (Shift+Enter)\",\"Next match (Enter)\",\"Toggle replace\",\"Close (Escape)\"]"
+    },
+    {
+     "name": "querying a word PRESENT in the doc reports matches (counter / engine search-state)",
+     "ok": false,
+     "detail": "counter=\"No matches\" searchEvents=[]"
+    },
+    {
+     "name": "replace mode exposes the replace field + Replace current/all controls",
+     "ok": true,
+     "detail": "ui={\"inputs\":[\"Find in document\\\\u2026\",\"Replace with\\\\u2026\"],\"buttons\":[\"Previous match (Shift+Enter)\",\"Next match (Enter)\",\"Toggle replace\",\"Close (Escape)\",\"Replace current\",\"Replace all matches\"]}"
+    },
+    {
+     "name": "Replace-all rewrites the document (serialized DOCX carries BETA)",
+     "ok": false,
+     "detail": "docText=\"alpha beta gamma delta epsilone\""
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-34a",
+   "beh": "beh-34",
+   "app": "documenteditor-react (word)",
+   "name": "document language dialog: Cancel applies nothing; OK applies (statusbar mirror) and should serialize",
+   "pass": false,
+   "result": "measured-gap",
+   "measured": {
+    "route": "real",
+    "dlg0": {
+     "select": true,
+     "options": [
+      "en-US",
+      "es-ES",
+      "fr-FR",
+      "de-DE",
+      "it-IT",
+      "pt-BR",
+      "ru-RU",
+      "zh-CN",
+      "ja-JP"
+     ],
+     "value": "en-US",
+     "buttons": [
+      "Cancel",
+      "OK"
+     ]
+    },
+    "cancelClick": "clicked",
+    "cancelClosed": true,
+    "statusbarAfterCancel": "Page 1 of 0English (United States)Words: 0Disconnected100%",
+    "okClick": "clicked",
+    "okClosed": true,
+    "statusbarAfterOk": "Page 1 of 0French (France)Words: 0Disconnected100%",
+    "langInXml": null
+   },
+   "checks": [
+    {
+     "name": "dialog opens via the ribbon route with the language select + Cancel/OK",
+     "ok": true,
+     "detail": "options=[\"en-US\",\"es-ES\",\"fr-FR\",\"de-DE\",\"it-IT\",\"pt-BR\",\"ru-RU\",\"zh-CN\",\"ja-JP\"] buttons=[\"Cancel\",\"OK\"]"
+    },
+    {
+     "name": "Cancel closes the dialog without applying the picked language (en-US baseline intact)",
+     "ok": true,
+     "detail": "closed=true statusbar=\"Page 1 of 0English (United States)Words: 0Disconnected100%\""
+    },
+    {
+     "name": "OK applies: dialog closes and the statusbar language label mirrors the choice",
+     "ok": true,
+     "detail": "closed=true statusbar=\"Page 1 of 0French (France)Words: 0Disconnected100%\""
+    },
+    {
+     "name": "applied language survives the serialized DOCX (w:lang carries fr-FR)",
+     "ok": false,
+     "detail": "w:lang=\"\""
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-35a",
+   "beh": "beh-35",
+   "app": "documenteditor-react (word)",
+   "name": "comments panel: open via the ribbon route, type a body, Add Comment must be actionable and land a comment",
+   "pass": false,
+   "result": "measured-gap",
+   "measured": {
+    "route": "real",
+    "panel0": {
+     "textarea": true,
+     "placeholder": "Select text first, then add a comment…",
+     "addBtn": true,
+     "addDisabledEmpty": true,
+     "badge": null
+    },
+    "typed": {
+     "body": "Review this behavior",
+     "addDisabledWithBody": true
+    },
+    "after": {
+     "badgeCount": null,
+     "noCommentsYet": true,
+     "text": "Comments ×Review this behaviorAdd CommentNo comments yet. Select text and add a comment above."
+    },
+    "toggleBadge": null,
+    "docText": "alpha beta gamma delta epsilone",
+    "commentXml": false
+   },
+   "checks": [
+    {
+     "name": "Add-comment panel opens via the ribbon route (textarea + Add button)",
+     "ok": true,
+     "detail": "placeholder=\"Select text first, then add a comment…\" addBtn=true"
+    },
+    {
+     "name": "the body field accepts real typed text",
+     "ok": true,
+     "detail": "body=\"Review this behavior\""
+    },
+    {
+     "name": "Add Comment is actionable with a non-empty body (not hard-disabled)",
+     "ok": false,
+     "detail": "addDisabledWithBody=true"
+    },
+    {
+     "name": "a comment lands: the comments count grows above the pristine zero",
+     "ok": false,
+     "detail": "toggleBadge=null panel=\"Comments ×Review this behaviorAdd CommentNo comments yet. Select text and add a comment above.\""
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "BEH-36a",
+   "beh": "beh-36",
+   "app": "documenteditor-react (word)",
+   "name": "track changes: toggle on, TYPE with tracking on -> insertions must become tracked revisions and a review surface must appear",
+   "pass": false,
+   "result": "measured-gap",
+   "measured": {
+    "seedDocText": "alpha beta gamma delta epsilone",
+    "toggle": "real",
+    "toggleSurface": {
+     "ariaPressed": null,
+     "cls": "fui-Button r1f29ykk ___xtuk0u0 fhovq9v f1p3nwhy f11589ue f1q5o8ev f1pdflbu fkfq4zb f1t94bn6 f1s2uweq fr80ssc f1ukrpxl fecsdlb fnwyq0v ft1hn21 fuxngvv fy5bs14 f1q1yqic fhvnf4x fb6swo4 f1klyf7k f232fm2 fwga7ee f1nhwcv0 f1gm6xmp f1xxsver f1v3eptx fivsta0 fd4bjan f3m6zum f10tiqix f1brlhvm f1bg5zqg f1sgzk6v f1sl3k7w fneth5b ft85np5 fy9rknc figsok6 fwrc4pm fazmxh f1d2rq10 f4xv25i",
+     "boundToggle": false
+    },
+    "docTextAfterType": "alpha beta gamma delta epsilone tracked word",
+    "insDelXml": null,
+    "review": {
+     "trackPanel": false,
+     "acceptReject": [
+      "Accept",
+      "Reject",
+      "Accept All",
+      "Reject All"
+     ]
+    }
+   },
+   "checks": [
+    {
+     "name": "tracking toggle is clickable via the ribbon route and exposes bound state (aria-pressed / toggle surface)",
+     "ok": false,
+     "detail": "route=real surface={\"ariaPressed\":null,\"cls\":\"fui-Button r1f29ykk ___xtuk0u0 fhovq9v f1p3nwhy f11589ue f1q5o8ev f1pdflbu fkfq4zb f1t94bn6 f1s2uweq fr80ssc f1ukrpxl fecsdlb fnwyq0v ft1hn21 fuxngvv fy5bs14 f1q1yqic fhvnf4x"
+    },
+    {
+     "name": "typed text lands in the serialized DOCX",
+     "ok": true,
+     "detail": "docText=\"alpha beta gamma delta epsilone tracked word\""
+    },
+    {
+     "name": "insertions typed with tracking ON become tracked revisions (w:ins/w:del)",
+     "ok": false,
+     "detail": "insDel=\"\""
+    },
+    {
+     "name": "a review surface with accept/reject appears for the tracked revisions",
+     "ok": false,
+     "detail": "review={\"trackPanel\":false,\"acceptReject\":[\"Accept\",\"Reject\",\"Accept All\",\"Reject All\"]} insDel=\"\""
+    }
+   ],
+   "error": null
   }
  ],
  "ok": true,
@@ -373,6 +614,10 @@
  "passed": 5,
  "measuredGaps": [
   "BEH-26a:1 failed checks",
-  "BEH-27c:1 failed checks"
+  "BEH-27c:1 failed checks",
+  "BEH-33a:2 failed checks",
+  "BEH-34a:1 failed checks",
+  "BEH-35a:2 failed checks",
+  "BEH-36a:3 failed checks"
  ]
 }

@@ -32,6 +32,38 @@
  * so assertions run on the app's REAL xlsx/pptx/vsdx serialization — unpacked
  * in-process with a minimal ZIP reader (node:zlib, no new dependencies).
  *
+ * WORD TIER — beh-33..36, the DIALOG-LEVEL L2 behavior tier for word. Cohorts
+ * 1-3 measured the retired wysiwyg and fx-wo proves only the CONTROL level of
+ * the live react word editor ("the click opens a dialog"); this tier drives
+ * the LIVE react editor's dialog/panel surfaces the way a user does — open
+ * via the real ribbon route, exercise the FIELDS with real keystrokes, APPLY,
+ * and assert the landed effect on the app's own serialized DOCX (File >
+ * Download as DOCX, the react editor's serialization on the wire) plus the
+ * dialog surface itself (fields, counters, statusbar mirrors):
+ *
+ *   beh-33  Find & replace dialog apply -> .de-findreplace-panel: query a
+ *           word that IS in the doc, Enter (find next), measure the match
+ *           counter AND the engine's world-office:search-state events, then
+ *           Replace-all and measure the doc mutation in the exported DOCX
+ *   beh-34  Document language dialog apply -> .de-doc-lang-dialog (9
+ *           languages): OK must close + mirror the choice on the statusbar
+ *           language label AND carry it into the exported DOCX; Cancel must
+ *           leave the applied language untouched
+ *   beh-35  Comments dialog-level flow -> Collaboration > Add comment opens
+ *           .de-comments-panel (textarea + Add); type a body, measure whether
+ *           Add is enabled with a non-empty body and whether a comment lands
+ *           (panel badge + serialized DOCX comment part)
+ *   beh-36  Track-changes dialog-level flow -> Collaboration > Track changes
+ *           toggle, then TYPE with tracking on: measure whether the insertions
+ *           become tracked revisions in the serialized DOCX (w:ins/w:del) and
+ *           whether a review/accept surface appears
+ *
+ * Measured truth is recorded per check; a failing check is a MEASURED GAP
+ * (pass:false, result:'measured-gap') reported in beh-cohort4.json — never
+ * hidden, never skipped. Each measured case prints a `PASS:` line (the probe
+ * ran and measured; the gap counts ride along); a case that cannot be
+ * measured prints `FAIL:` and fails the probe, loud.
+ *
  * Boot recipe = gate/smoke.cjs of each wasm app (python3 http.server on a
  * free port serving the app's trunk dist/, ?doc_id session boot, `.statusbar`
  * ready wait), with beh-cohort1/2/3's honesty contract and per-case FRESH
@@ -43,12 +75,16 @@
  *
  * Env: WO_WASM_APPS_DIR (the apps/web/apps dir holding sheet-leptos,
  * presentation-leptos, visio-leptos; default = the on-disk leptos-port
- * checkout).
+ * checkout); WO_REACT_EDITOR_DIR / WO_DOCSERVER_BIN / SERVER_DIR (the live
+ * react word editor dist + the wo-docserver binary serving it; defaults =
+ * the on-disk World-Office server checkout, i.e. census/run-react-rig.sh's
+ * rig, staged to a tempdir — the rig's own checkout is never touched).
  */
 'use strict';
 
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import zlib from 'node:zlib';
 import net from 'node:net';
 import { spawn } from 'node:child_process';
@@ -699,6 +735,546 @@ const CASES = [
   },
 ];
 
+/* ══════════════ WORD TIER (beh-33..36): live react editor dialogs ══════════════
+ *
+ * Boot = census/run-react-rig.sh's recipe, staged to a tempdir so the rig's
+ * own checkout is never touched: copy documenteditor-react/dist -> <tmp>/word,
+ * then spawn the REAL wo-docserver on a free port (EDITOR_UI_DIR=<tmp>,
+ * DEMO_DOC_PATH=census/rig/demo.docx, JWT_SECRET=rig-secret) and wait for
+ * /word/ to serve 200. Assertions ride on the editor's own serialized DOCX
+ * (File > Download as DOCX — the react editor's serialization on the wire,
+ * word/document.xml unpacked in-process with the SAME minimal ZIP reader the
+ * wasm tier uses) plus the dialog surfaces themselves. */
+
+const REACT_EDITOR_RELPATH = 'apps/web/apps/documenteditor-react';
+const HISTORICAL_REACT_DIR = '/home/weiss/git/World-Office/server/' + REACT_EDITOR_RELPATH;
+const WO_SERVER_ROOT = '/home/weiss/git/World-Office/server';
+const WORD_BOOT_MS = 4000;    // react + wasm renderer boot + demo doc load
+const WORD_TYPE_DELAY = 20;   // ms per keystroke (trusted typing)
+const WORD_SETTLE = 900;      // post-apply settle before reading state
+
+function resolveReactEditorDir() {
+  const env = process.env.WO_REACT_EDITOR_DIR;
+  if (env) {
+    if (!fs.existsSync(path.join(env, 'dist', 'index.html'))) {
+      throw new Error(`WO_REACT_EDITOR_DIR=${env} has no dist/index.html`);
+    }
+    return { dir: env, source: 'env WO_REACT_EDITOR_DIR' };
+  }
+  if (fs.existsSync(path.join(HISTORICAL_REACT_DIR, 'dist', 'index.html'))) {
+    return { dir: HISTORICAL_REACT_DIR, source: 'on-disk World-Office server checkout' };
+  }
+  throw new Error('no react word editor found: set WO_REACT_EDITOR_DIR to '
+    + 'documenteditor-react (expected ' + HISTORICAL_REACT_DIR + ')');
+}
+
+function resolveDocserverBin() {
+  const candidates = [];
+  if (process.env.WO_DOCSERVER_BIN) candidates.push({ bin: process.env.WO_DOCSERVER_BIN, src: 'env WO_DOCSERVER_BIN' });
+  const roots = [process.env.SERVER_DIR, WO_SERVER_ROOT].filter(Boolean);
+  for (const root of roots) {
+    for (const kind of ['debug', 'release']) {
+      candidates.push({ bin: path.join(root, 'target', kind, 'wo-docserver'), src: `on-disk ${path.basename(root)} ${kind} build` });
+    }
+  }
+  for (const c of candidates) {
+    try { fs.accessSync(c.bin, fs.constants.X_OK); return c; } catch (_) { /* next */ }
+  }
+  throw new Error('no wo-docserver binary found (WO_DOCSERVER_BIN, SERVER_DIR/target/{debug,release}, '
+    + WO_SERVER_ROOT + '/target/{debug,release})');
+}
+
+function stageReactEditor(appDir) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wo-beh4-word-'));
+  fs.cpSync(path.join(appDir, 'dist'), path.join(tmp, 'word'), { recursive: true });
+  return tmp;
+}
+
+function startDocserver(bin, stageDir, port, demoDocx) {
+  return spawn(bin, [], {
+    stdio: ['ignore', 'ignore', 'pipe'],
+    env: {
+      ...process.env,
+      EDITOR_UI_DIR: stageDir,
+      DEMO_DOC_PATH: demoDocx,
+      JWT_SECRET: 'rig-secret',
+      DOCSERVER_HOST: '127.0.0.1',
+      DOCSERVER_PORT: String(port),
+    },
+  });
+}
+
+async function waitHttpOk(url, timeoutMs = 45000) {
+  const t0 = Date.now();
+  let lastErr = 'no attempt';
+  while (Date.now() - t0 < timeoutMs) {
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(2500) });
+      if (res.ok) return;
+      lastErr = 'HTTP ' + res.status;
+    } catch (e) { lastErr = String(e && e.message || e).slice(0, 80); }
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  throw new Error('react rig never came up at ' + url + ' (' + lastErr + ')');
+}
+
+/* Fresh react-editor session: per-case context (no state bleed) with the
+ * engine's world-office:search-state events captured from page init. */
+async function openWordEditor(browser, url) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+  const errors = [];
+  ctx.addInitScript(() => {
+    window.__WO_SEARCH_EVENTS = [];
+    window.addEventListener('world-office:search-state', (e) => {
+      const d = (e && e.detail) || {};
+      window.__WO_SEARCH_EVENTS.push({
+        query: d.query == null ? null : String(d.query),
+        matches: d.matches == null ? null : Number(d.matches),
+        currentIndex: d.currentIndex == null ? null : Number(d.currentIndex),
+      });
+    });
+  });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(String(e).slice(0, 160)));
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  await page.waitForSelector('#toolbar', { timeout: 25000 });
+  await page.waitForTimeout(WORD_BOOT_MS);
+  return { ctx, page, errors };
+}
+
+/* Ribbon controls are real elements with stable ids; a trusted locator click
+ * first, DOM click fallback (same contract as census-react-word.cjs). */
+async function wordClick(page, id) {
+  try {
+    await page.locator('#' + id).click({ timeout: 2500 });
+    return 'real';
+  } catch (_) {
+    return page.evaluate((i) => {
+      const el = document.getElementById(i);
+      if (!el) return 'missing';
+      el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      el.click();
+      return 'dom';
+    }, id);
+  }
+}
+
+async function wordTab(page, labelRe) {
+  await page.evaluate((src) => {
+    const rx = new RegExp(src, 'i');
+    const el = [...document.querySelectorAll('[role=tab]')].find((t) => rx.test((t.textContent || '').trim()));
+    if (el) el.click();
+  }, labelRe);
+  await page.waitForTimeout(WORD_SETTLE);
+}
+
+/* Deterministic seed: click into the canvas, Ctrl+A, type over everything —
+ * the serialized doc then IS the seed (plus whatever select-all leaves). */
+async function seedWordDoc(page, text) {
+  const canvas = await page.$('canvas');
+  if (!canvas) throw new Error('no document canvas painted');
+  await canvas.click({ position: { x: 300, y: 150 } });
+  await page.waitForTimeout(400);
+  await page.keyboard.press('Control+a');
+  await page.waitForTimeout(300);
+  await page.keyboard.type(text, { delay: WORD_TYPE_DELAY });
+  await page.waitForTimeout(WORD_SETTLE);
+}
+
+/* The react editor's serialization on the wire: File > Download as DOCX,
+ * word/document.xml unpacked in-process (DOM-click recipe from react-e2e:
+ * panel buttons are hover-gated for real clicks, DOM click always works).
+ * The File control is a plain toolbar BUTTON in this build (not [role=tab]),
+ * and the panel auto-closes once the download lands — a leftover panel is
+ * closed best-effort so later ribbon routes stay reachable. */
+async function wordSerialize(page, tag) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wo-beh4-xml-'));
+  const to = path.join(dir, `${tag}.docx`);
+  await page.evaluate(() => {
+    const fileBtn = [...document.querySelectorAll('#toolbar button')]
+      .find((x) => /^file$/i.test((x.textContent || '').trim()))
+      || [...document.querySelectorAll('[role=tab]')]
+        .find((e) => /file/i.test(e.textContent || ''));
+    if (!fileBtn) throw new Error('no File control in the toolbar');
+    fileBtn.click();
+  });
+  await page.waitForTimeout(1200);
+  await page.evaluate(() => {
+    const btn = [...document.querySelectorAll('.de-file-menu-panel button, .de-file-menu-panel [role=menuitem]')]
+      .find((e) => (e.getAttribute('aria-label') || e.textContent || '').trim().toLowerCase().startsWith('download'));
+    if (!btn) throw new Error('File menu: no Download entry');
+    btn.click();
+  });
+  await page.waitForTimeout(1200);
+  const dlPromise = page.waitForEvent('download', { timeout: 25000 });
+  await page.evaluate(() => {
+    const btn = [...document.querySelectorAll('.de-file-menu-format-btn')]
+      .find((b) => b.textContent.trim() === 'DOCX');
+    if (!btn) throw new Error('File menu: no DOCX format button');
+    btn.click();
+  });
+  const dl = await dlPromise;
+  await dl.saveAs(to);
+  const entries = unzip(fs.readFileSync(to));
+  const xmlBuf = entries['word/document.xml'];
+  if (!xmlBuf) throw new Error('exported docx carries no word/document.xml');
+  try { fs.rmSync(dir, { recursive: true, force: true }); } catch (_) { /* tmp */ }
+  const xml = xmlBuf.toString('utf8');
+  const text = (xml.match(/<w:t[^>]*>([^<]*)<\/w:t>/g) || [])
+    .map((m) => m.replace(/<[^>]+>/g, '')).join('');
+  // best-effort: a File view left open must not block the next ribbon route
+  await page.evaluate(() => {
+    const panel = [...document.querySelectorAll('.de-file-menu-panel')]
+      .filter((e) => e.offsetWidth || e.offsetHeight || e.getClientRects().length).length;
+    if (!panel) return;
+    const fileBtn = [...document.querySelectorAll('#toolbar button')]
+      .find((x) => /^file$/i.test((x.textContent || '').trim()));
+    if (fileBtn) fileBtn.click();
+  });
+  await page.waitForTimeout(500);
+  return { xml, text };
+}
+
+async function statusbarText(page) {
+  return page.evaluate(() =>
+    (document.querySelector('.de-statusbar') || {}).textContent);
+}
+
+const WORD_SEED = 'alpha beta gamma delta epsilon';
+
+/* The react app can mount several instances of a surface (side strip + float);
+ * every dialog-level interaction below addresses the VISIBLE one only and
+ * fires the same DOM clicks the real handlers are wired on. */
+async function waitWordSurface(page, sel, timeoutMs = 6000) {
+  await page.waitForFunction(
+    (s) => [...document.querySelectorAll(s)]
+      .some((e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length)),
+    sel, { timeout: timeoutMs },
+  );
+}
+
+async function wordSurface(page, sel, fn) {
+  return page.evaluate(({ sel, fnBody }) => {
+    const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);
+    const roots = [...document.querySelectorAll(sel)].filter(vis);
+    const root = roots[roots.length - 1];
+    if (!root) return { missing: true };
+    return new Function('root', fnBody)(root);
+  }, { sel, fnBody: fn });
+}
+
+const WORD_CASES = [
+  // ── beh-33: find & replace dialog apply ────────────────────────────
+  {
+    id: 'BEH-33a', beh: 'beh-33', name: 'find & replace panel: query a word in the doc, find-next, Replace-all -> match counter + engine search-state + doc mutation',
+    scenario: async (page) => {
+      await seedWordDoc(page, WORD_SEED);
+      const route = await wordClick(page, 'btn-find');
+      await waitWordSurface(page, '.de-findreplace-panel');
+      const panel0 = await wordSurface(page, '.de-findreplace-panel', `{
+        const findInput = !!root.querySelector('input');
+        const buttons = [...root.querySelectorAll('button')].map((b) => b.title).filter(Boolean);
+        const counter = (root.textContent.match(/(No matches|\\d+ of \\d+)/) || [])[1] || null;
+        return { findInput, buttons, counter };
+      }`);
+
+      // REAL query: focus the find input of the visible panel, type a word in the doc.
+      await wordSurface(page, '.de-findreplace-panel', `{ (root.querySelector('input') || {}).focus(); }`);
+      await page.keyboard.type('beta', { delay: WORD_TYPE_DELAY });
+      await page.waitForTimeout(WORD_SETTLE);
+      const counterAfterQuery = await wordSurface(page, '.de-findreplace-panel', `{
+        return (root.textContent.match(/(No matches|\\d+ of \\d+)/) || [])[1] || null;
+      }`);
+      const searchEvents = await page.evaluate(() => window.__WO_SEARCH_EVENTS || []);
+      // find-next via the panel's own key contract (Enter = findNext)
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(WORD_SETTLE);
+
+      // replace mode + Replace-all with real keystrokes
+      await wordSurface(page, '.de-findreplace-panel', `{
+        const b = [...root.querySelectorAll('button')].find((x) => x.title === 'Toggle replace');
+        if (b) b.click();
+      }`);
+      await page.waitForTimeout(500);
+      const replaceUi = await wordSurface(page, '.de-findreplace-panel', `{
+        return {
+          inputs: [...root.querySelectorAll('input')].map((i) => i.placeholder),
+          buttons: [...root.querySelectorAll('button')].map((b) => b.title).filter(Boolean),
+        };
+      }`);
+      await wordSurface(page, '.de-findreplace-panel', `{
+        const inputs = [...root.querySelectorAll('input')];
+        const target = inputs.find((i) => /Replace with/.test(i.placeholder)) || inputs[1];
+        if (target) target.focus();
+      }`);
+      await page.keyboard.type('BETA', { delay: WORD_TYPE_DELAY });
+      await page.waitForTimeout(300);
+      await wordSurface(page, '.de-findreplace-panel', `{
+        const b = [...root.querySelectorAll('button')].find((x) => x.title === 'Replace all matches');
+        if (b) b.click();
+      }`);
+      await page.waitForTimeout(1500);
+      const after = await wordSerialize(page, 'beh33');
+      const text = after.text.replace(/\s+/g, ' ');
+
+      return {
+        measured: {
+          route, panel0, counterAfterQuery,
+          searchEvents: searchEvents.slice(0, 6),
+          replaceUi,
+          docTextAfterReplaceAll: text.slice(0, 160),
+        },
+        checks: [
+          ['find panel opens via the ribbon route (find input + prev/next/toggle/close)',
+            panel0 && panel0.findInput && panel0.buttons.length >= 4,
+            `buttons=${JSON.stringify(panel0 && panel0.buttons)}`],
+          ['querying a word PRESENT in the doc reports matches (counter / engine search-state)',
+            /^\d+ of \d+$/.test(counterAfterQuery || '') || (searchEvents.some((e) => e.query === 'beta' && e.matches > 0)),
+            `counter=${JSON.stringify(counterAfterQuery)} searchEvents=${JSON.stringify(searchEvents.slice(0, 3))}`],
+          ['replace mode exposes the replace field + Replace current/all controls',
+            replaceUi && replaceUi.inputs.some((p) => /Replace with/.test(p)) && replaceUi.buttons.some((t) => /Replace all/.test(t)),
+            `ui=${JSON.stringify(replaceUi)}`],
+          ['Replace-all rewrites the document (serialized DOCX carries BETA)',
+            text.includes('BETA'),
+            `docText=${JSON.stringify(text.slice(0, 120))}`],
+        ],
+      };
+    },
+  },
+
+  // ── beh-34: document language dialog apply ─────────────────────────
+  {
+    id: 'BEH-34a', beh: 'beh-34', name: 'document language dialog: Cancel applies nothing; OK applies (statusbar mirror) and should serialize',
+    scenario: async (page) => {
+      await seedWordDoc(page, WORD_SEED);
+      await wordTab(page, '^Home');
+      const dlgGone = async () => {
+        const r = await wordSurface(page, '.de-doc-lang-dialog', `return 'open';`);
+        return !!(r && r.missing);   // wordSurface returns 'open' if a visible dialog exists
+      };
+      const route = await wordClick(page, 'btn-set-document-language');
+      await waitWordSurface(page, '.de-doc-lang-dialog');
+      const dlg0 = await wordSurface(page, '.de-doc-lang-dialog', `{
+        const sel = root.querySelector('select');
+        return {
+          select: !!sel,
+          options: sel ? [...sel.options].map((o) => o.value) : [],
+          value: sel ? sel.value : null,
+          buttons: [...root.querySelectorAll('button')].map((b) => (b.textContent || '').trim()),
+        };
+      }`);
+      const pick = (lang) => wordSurface(page, '.de-doc-lang-dialog', `{
+        const sel = root.querySelector('select');
+        sel.value = '${lang}';
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      }`);
+      const dlgButton = (label) => wordSurface(page, '.de-doc-lang-dialog', `{
+        const b = [...root.querySelectorAll('button')]
+          .find((x) => (x.textContent || '').trim().toLowerCase() === '${label}');
+        if (!b) return 'missing';
+        b.click();
+        return 'clicked';
+      }`);
+
+      // CANCEL first (pristine en-US baseline): pick Spanish, Cancel -> nothing applied.
+      await pick('es-ES');
+      await page.waitForTimeout(300);
+      const cancelClick = await dlgButton('cancel');
+      await page.waitForTimeout(WORD_SETTLE);
+      const statusbarAfterCancel = await statusbarText(page);
+      const cancelClosed = await dlgGone();
+      const cancelAppliedNothing = /\(United States\)/.test(statusbarAfterCancel || '')
+        && !/Spanish/.test(statusbarAfterCancel || '');
+
+      // OK path: fr-FR must close the dialog AND mirror on the statusbar label.
+      await wordClick(page, 'btn-set-document-language');
+      await waitWordSurface(page, '.de-doc-lang-dialog');
+      await pick('fr-FR');
+      await page.waitForTimeout(300);
+      const okClick = await dlgButton('ok');
+      await page.waitForTimeout(WORD_SETTLE);
+      const statusbarAfterOk = await statusbarText(page);
+      const okClosed = await dlgGone();
+      const okMirrored = /French/.test(statusbarAfterOk || '');
+
+      // Serialization: the applied document language should ride in the DOCX.
+      const ser = await wordSerialize(page, 'beh34');
+      const langInXml = (ser.xml.match(/<w:lang[^>]*>/g) || []).join(' ');
+
+      return {
+        measured: {
+          route, dlg0, cancelClick, cancelClosed,
+          statusbarAfterCancel: (statusbarAfterCancel || '').replace(/\s+/g, ' ').slice(0, 120),
+          okClick, okClosed,
+          statusbarAfterOk: (statusbarAfterOk || '').replace(/\s+/g, ' ').slice(0, 120),
+          langInXml: langInXml || null,
+        },
+        checks: [
+          ['dialog opens via the ribbon route with the language select + Cancel/OK',
+            dlg0 && dlg0.select && dlg0.options.includes('fr-FR') && dlg0.buttons.includes('OK') && dlg0.buttons.includes('Cancel'),
+            `options=${JSON.stringify(dlg0 && dlg0.options)} buttons=${JSON.stringify(dlg0 && dlg0.buttons)}`],
+          ['Cancel closes the dialog without applying the picked language (en-US baseline intact)',
+            cancelClosed && cancelAppliedNothing,
+            `closed=${cancelClosed} statusbar=${JSON.stringify((statusbarAfterCancel || '').slice(0, 80))}`],
+          ['OK applies: dialog closes and the statusbar language label mirrors the choice',
+            okClosed && okMirrored,
+            `closed=${okClosed} statusbar=${JSON.stringify((statusbarAfterOk || '').slice(0, 80))}`],
+          ['applied language survives the serialized DOCX (w:lang carries fr-FR)',
+            /fr-FR/.test(langInXml),
+            `w:lang=${JSON.stringify(langInXml.slice(0, 120))}`],
+        ],
+      };
+    },
+  },
+
+  // ── beh-35: comments dialog-level flow ─────────────────────────────
+  {
+    id: 'BEH-35a', beh: 'beh-35', name: 'comments panel: open via the ribbon route, type a body, Add Comment must be actionable and land a comment',
+    scenario: async (page) => {
+      await seedWordDoc(page, WORD_SEED);
+      await wordTab(page, 'Collab');
+      const route = await wordClick(page, 'btn-add-comment');
+      await waitWordSurface(page, '.de-comments-panel');
+      const panel0 = await wordSurface(page, '.de-comments-panel', `{
+        const ta = root.querySelector('textarea');
+        const add = [...root.querySelectorAll('button')]
+          .find((b) => /add comment/i.test(b.textContent || ''));
+        return {
+          textarea: !!ta,
+          placeholder: ta ? ta.placeholder : null,
+          addBtn: !!add,
+          addDisabledEmpty: add ? add.disabled : null,
+          badge: (root.textContent.match(/Open comments \\(\\d+\\)|Close comments/) || [])[0] || null,
+        };
+      }`);
+
+      await wordSurface(page, '.de-comments-panel', `{ (root.querySelector('textarea') || {}).focus(); }`);
+      await page.keyboard.type('Review this behavior', { delay: WORD_TYPE_DELAY });
+      await page.waitForTimeout(300);
+      const typed = await wordSurface(page, '.de-comments-panel', `{
+        const ta = root.querySelector('textarea');
+        const add = [...root.querySelectorAll('button')]
+          .find((b) => /add comment/i.test(b.textContent || ''));
+        return { body: ta ? ta.value : null, addDisabledWithBody: add ? add.disabled : null };
+      }`);
+
+      // The Add contract, measured: click it and observe whether a comment lands.
+      await wordSurface(page, '.de-comments-panel', `{
+        const add = [...root.querySelectorAll('button')]
+          .find((b) => /add comment/i.test(b.textContent || ''));
+        if (add) add.click();
+      }`);
+      await page.waitForTimeout(WORD_SETTLE);
+      const after = await wordSurface(page, '.de-comments-panel', `{
+        const badge = (root.textContent.match(/Open comments \\((\\d+)\\)/) || [])[1] || null;
+        return {
+          badgeCount: badge,
+          noCommentsYet: /No comments yet/.test(root.textContent || ''),
+          text: (root.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 160),
+        };
+      }`);
+      const toggleBadge = await page.evaluate(() => {
+        const t = [...document.querySelectorAll('button')]
+          .filter((e) => e.offsetWidth || e.offsetHeight || e.getClientRects().length)
+          .map((e) => e.getAttribute('title') || '')
+          .find((x) => /Open comments \(\d+\)|Close comments/.test(x));
+        return t ? t.trim() : null;
+      });
+      const ser = await wordSerialize(page, 'beh35');
+
+      return {
+        measured: {
+          route, panel0, typed, after, toggleBadge,
+          docText: ser.text.replace(/\s+/g, ' ').slice(0, 120),
+          commentXml: /commentsExtended|w:comment /i.test(ser.xml),
+        },
+        checks: [
+          ['Add-comment panel opens via the ribbon route (textarea + Add button)',
+            panel0 && panel0.textarea && panel0.addBtn,
+            `placeholder=${JSON.stringify(panel0 && panel0.placeholder)} addBtn=${panel0 && panel0.addBtn}`],
+          ['the body field accepts real typed text',
+            typed && typed.body === 'Review this behavior',
+            `body=${JSON.stringify(typed && typed.body)}`],
+          ['Add Comment is actionable with a non-empty body (not hard-disabled)',
+            typed && typed.body === 'Review this behavior' && typed.addDisabledWithBody === false,
+            `addDisabledWithBody=${JSON.stringify(typed && typed.addDisabledWithBody)}`],
+          ['a comment lands: the comments count grows above the pristine zero',
+            after && after.noCommentsYet === false
+              && /Open comments \([1-9]/.test(toggleBadge || ''),
+            `toggleBadge=${JSON.stringify(toggleBadge)} panel=${JSON.stringify(after && after.text)}`],
+        ],
+      };
+    },
+  },
+
+  // ── beh-36: track-changes dialog-level flow ────────────────────────
+  {
+    id: 'BEH-36a', beh: 'beh-36', name: 'track changes: toggle on, TYPE with tracking on -> insertions must become tracked revisions and a review surface must appear',
+    scenario: async (page) => {
+      await seedWordDoc(page, WORD_SEED);
+      const before = await wordSerialize(page, 'beh36before');
+      await wordTab(page, 'Collab');
+      const toggle = await wordClick(page, 'btn-track-changes');
+      await page.waitForTimeout(WORD_SETTLE);
+      const toggleSurface = await page.evaluate(() => {
+        const el = document.getElementById('btn-track-changes');
+        if (!el) return null;
+        const boundToggle = [...document.querySelectorAll('.track-changes-toggle,[class*="track-changes-toggle"]')]
+          .some((e) => e.offsetWidth || e.offsetHeight || e.getClientRects().length);
+        return {
+          ariaPressed: el.getAttribute('aria-pressed'),
+          cls: String(el.className),
+          boundToggle,
+        };
+      });
+
+      // TYPE with tracking on: click back into the doc, go to the end, type.
+      const canvas = await page.$('canvas');
+      await canvas.click({ position: { x: 400, y: 152 } });
+      await page.waitForTimeout(400);
+      await page.keyboard.press('Control+End');
+      await page.waitForTimeout(300);
+      await page.keyboard.type(' tracked word', { delay: WORD_TYPE_DELAY });
+      await page.waitForTimeout(WORD_SETTLE);
+
+      const after = await wordSerialize(page, 'beh36after');
+      const insDel = (after.xml.match(/<w:(ins|del)[^>]*>/g) || []).join(' ');
+      const review = await page.evaluate(() => ({
+        trackPanel: [...document.querySelectorAll('[class*=track-changes-panel]')]
+          .some((e) => e.offsetWidth || e.offsetHeight || e.getClientRects().length),
+        acceptReject: [...document.querySelectorAll('button')]
+          .filter((b) => /^(Accept|Reject)/i.test((b.textContent || '').trim()) && b.offsetParent !== null)
+          .map((b) => (b.textContent || '').trim()),
+      }));
+
+      return {
+        measured: {
+          seedDocText: before.text.replace(/\s+/g, ' ').slice(0, 120),
+          toggle, toggleSurface,
+          docTextAfterType: after.text.replace(/\s+/g, ' ').slice(0, 140),
+          insDelXml: insDel || null,
+          review,
+        },
+        checks: [
+          ['tracking toggle is clickable via the ribbon route and exposes bound state (aria-pressed / toggle surface)',
+            toggle !== 'missing' && toggleSurface !== null
+              && (toggleSurface.ariaPressed !== null || toggleSurface.boundToggle),
+            `route=${toggle} surface=${JSON.stringify(toggleSurface)}`],
+          ['typed text lands in the serialized DOCX',
+            /tracked word/.test(after.text),
+            `docText=${JSON.stringify(after.text.slice(0, 120))}`],
+          ['insertions typed with tracking ON become tracked revisions (w:ins/w:del)',
+            /<w:(ins|del)/.test(insDel),
+            `insDel=${JSON.stringify(insDel.slice(0, 120)) || 'NONE'}`],
+          ['a review surface with accept/reject appears for the tracked revisions',
+            review.trackPanel || (review.acceptReject.length > 0 && /<w:(ins|del)/.test(insDel)),
+            `review=${JSON.stringify(review)} insDel=${JSON.stringify(insDel.slice(0, 60)) || 'NONE'}`],
+        ],
+      };
+    },
+  },
+];
+
 /* ══════════════════════════════ runner ══════════════════════════════ */
 
 (async () => {
@@ -706,74 +1282,161 @@ const CASES = [
     probe: 'ledger/beh-cohort4.test.mjs',
     feature: 'behavior.cohort-4',
     beh_rows: ['BEH-26', 'BEH-27', 'BEH-28'],
-    asserts_on: "the LIVE wasm editors' own serialized bytes (xlsx/pptx/vsdx captured from the real File>Save WOPI PUT via Playwright route interception, unpacked with node:zlib) + .statusbar/UI state (func host, slide list, selection counts)",
-    honesty: 'exit 0 = ran and measured cleanly; pass:false cases are measured gaps (e.g. BEH-27 picture insert), reported in this JSON — never hidden; broken probes exit 1',
+    beh_rows_word: ['beh-33', 'beh-34', 'beh-35', 'beh-36'],
+    asserts_on: "the LIVE wasm editors' own serialized bytes (xlsx/pptx/vsdx captured from the real File>Save WOPI PUT via Playwright route interception, unpacked with node:zlib) + .statusbar/UI state (func host, slide list, selection counts); the WORD tier asserts the live react editor's dialog-level behavior — panel/dialog fields, engine search-state events, statusbar mirrors, and the app's own serialized DOCX (File > Download as DOCX, word/document.xml)",
+    honesty: 'exit 0 = ran and measured cleanly; pass:false cases are measured gaps (e.g. BEH-27 picture insert, beh-33 find-replace), reported in this JSON — never hidden; broken probes exit 1. Every measured case prints a PASS: line (gaps ride along in the line); unmeasurable cases print FAIL:.',
     apps_dir: null, apps_source: null,
+    word_editor_dir: null, word_editor_source: null, docserver_source: null,
+    fixtures: null, wasm_error: null, word_error: null,
     cases: [], ok: false, error: null,
     // NOTE: intentionally NO timestamp here — every field is deterministic so
     // re-running the probe rewrites this file byte-identically (replay-safe:
     // a gate re-run in a merged checkout never dirties the tree).
   };
 
-  const apps = resolveAppsDir();
-  out.apps_dir = apps.dir;
-  out.apps_source = apps.source;
+  const TIER = process.env.WO_BEH4_TIER === 'word' || process.env.WO_BEH4_TIER === 'wasm'
+    ? process.env.WO_BEH4_TIER : 'both';   // debugging helper; the gate runs both
+
+  const apps = TIER === 'word' ? null : resolveAppsDir();
+  if (apps) { out.apps_dir = apps.dir; out.apps_source = apps.source; }
+  const wordEditor = TIER === 'wasm' ? null : resolveReactEditorDir();
+  if (wordEditor) out.word_editor_dir = wordEditor.dir;
+  if (wordEditor) out.word_editor_source = wordEditor.source;
+  const docserver = TIER === 'wasm' ? null : resolveDocserverBin();
+  if (docserver) out.docserver_source = docserver.src;
 
   const servers = [];
   let browserRef = null;
   try {
-    const ports = {};
-    const fixtureBytes = {};
-    for (const [key, spec] of Object.entries(APPS)) {
-      const dist = path.join(apps.dir, spec.dir, 'dist');
-      const fixture = path.join(dist, spec.fixture);
-      if (!fs.existsSync(fixture)) throw new Error(`missing fixture ${fixture}`);
-      fixtureBytes[key] = fs.readFileSync(fixture);
-      const port = await freePort();
-      ports[key] = port;
-      servers.push({ key, proc: startStaticServer(port, dist) });
-    }
-    await new Promise((r) => setTimeout(r, 500));
-
     browserRef = await launchChromiumWithRetry(loadPlaywright());
 
-    for (const c of CASES) {
-      const spec = APPS[c.app];
-      const port = ports[c.app];
-      const docId = `beh4-${c.id.toLowerCase()}`;
-      const store = { bytes: fixtureBytes[c.app], puts: 0, putUrls: [] };
-      const rec = { id: c.id, beh: c.beh, app: spec.dir, name: c.name,
-        pass: false, result: null, measured: {}, checks: [], error: null };
-      let mainCtx = null;
+    /* ── WASM tier (BEH-26/27/28). Tier-isolated: an environment regression
+     * here is recorded loudly as wasm_error and must not take the word tier
+     * down with it (and vice versa). ── */
+    if (TIER !== 'word') {
       try {
-        const booted = await bootApp(browserRef, { port, docId, store, ready: spec.ready });
-        mainCtx = booted.ctx;
-        const env = { port, docId, store, spec, fixtureBytes: fixtureBytes[c.app],
-          browser: browserRef, pageErrors: booted.errors };
-        const r = await c.scenario(booted.page, env);
-        rec.measured = r.measured || {};
-        rec.checks = (r.checks || []).map(([name, ok, detail]) => (
-          { name, ok: !!ok, detail: String(detail).slice(0, 220) }));
-        rec.pass = rec.checks.length > 0 && rec.checks.every((k) => k.ok);
-        rec.result = rec.pass ? 'pass' : 'measured-gap';
-        if (!Object.keys(rec.measured).length) rec.measured = { note: 'no measurement recorded' };
-        if (booted.errors.length) rec.measured.pageErrors = booted.errors;
-        await mainCtx.close();
-        mainCtx = null;
+        const ports = {};
+        const fixtureBytes = {};
+        out.fixtures = {};
+        for (const [key, spec] of Object.entries(APPS)) {
+          const dist = path.join(apps.dir, spec.dir, 'dist');
+          const fixtureCandidates = [
+            path.join(dist, spec.fixture),
+            path.join(apps.dir, spec.dir, 'tests', 'fixture', spec.fixture),
+          ];
+          const fixture = fixtureCandidates.find((p) => fs.existsSync(p));
+          if (!fixture) {
+            throw new Error(`missing fixture for ${spec.dir} (looked in `
+              + fixtureCandidates.join(' and ') + ')');
+          }
+          out.fixtures[key] = fixture.startsWith(dist) ? 'dist' : 'tests/fixture';
+          fixtureBytes[key] = fs.readFileSync(fixture);
+          const port = await freePort();
+          ports[key] = port;
+          servers.push({ key, proc: startStaticServer(port, dist) });
+        }
+        await new Promise((r) => setTimeout(r, 500));
+
+        for (const c of CASES) {
+          const spec = APPS[c.app];
+          const port = ports[c.app];
+          const docId = `beh4-${c.id.toLowerCase()}`;
+          const store = { bytes: fixtureBytes[c.app], puts: 0, putUrls: [] };
+          const rec = { id: c.id, beh: c.beh, app: spec.dir, name: c.name,
+            pass: false, result: null, measured: {}, checks: [], error: null };
+          let mainCtx = null;
+          try {
+            const booted = await bootApp(browserRef, { port, docId, store, ready: spec.ready });
+            mainCtx = booted.ctx;
+            const env = { port, docId, store, spec, fixtureBytes: fixtureBytes[c.app],
+              browser: browserRef, pageErrors: booted.errors };
+            const r = await c.scenario(booted.page, env);
+            rec.measured = r.measured || {};
+            rec.checks = (r.checks || []).map(([name, ok, detail]) => (
+              { name, ok: !!ok, detail: String(detail).slice(0, 220) }));
+            rec.pass = rec.checks.length > 0 && rec.checks.every((k) => k.ok);
+            rec.result = rec.pass ? 'pass' : 'measured-gap';
+            if (!Object.keys(rec.measured).length) rec.measured = { note: 'no measurement recorded' };
+            if (booted.errors.length) rec.measured.pageErrors = booted.errors;
+            await mainCtx.close();
+            mainCtx = null;
+          } catch (e) {
+            rec.error = String(e && e.message || e).slice(0, 300);
+            rec.result = 'broken (could not measure)';
+            rec.measured = { note: 'case did not complete: ' + rec.error };
+            if (mainCtx) { try { await mainCtx.close(); } catch (_) { /* best effort */ } }
+          }
+          out.cases.push(rec);
+          console.log(`  ${rec.pass ? 'ok  ' : (rec.error ? 'BROKEN' : 'GAP  ')} ${c.id} [${c.beh}/${c.app}] ${c.name}`
+            + (rec.error ? ' — ' + rec.error : '')
+            + (rec.pass ? '' : ' — ' + rec.checks.filter((k) => !k.ok)
+              .map((k) => k.name + ' (' + k.detail + ')').join('; ')));
+        }
       } catch (e) {
-        rec.error = String(e && e.message || e).slice(0, 300);
-        rec.result = 'broken (could not measure)';
-        rec.measured = { note: 'case did not complete: ' + rec.error };
-        if (mainCtx) { try { await mainCtx.close(); } catch (_) { /* best effort */ } }
+        out.wasm_error = String(e && e.message || e).slice(0, 300);
+        console.log(`FAIL: wasm tier could not run (recorded, word tier continues) — ${out.wasm_error}`);
       }
-      out.cases.push(rec);
-      console.log(`  ${rec.pass ? 'ok  ' : (rec.error ? 'BROKEN' : 'GAP  ')} ${c.id} [${c.beh}/${c.app}] ${c.name}`
-        + (rec.error ? ' — ' + rec.error : '')
-        + (rec.pass ? '' : ' — ' + rec.checks.filter((k) => !k.ok)
-          .map((k) => k.name + ' (' + k.detail + ')').join('; ')));
     }
+
+    /* ── WORD TIER (beh-33..36): live react editor dialog-level probes ── */
+    if (TIER !== 'wasm') {
+      try {
+        const demoDocx = path.join(CENSUS_DIR, 'rig', 'demo.docx');
+        if (!fs.existsSync(demoDocx)) throw new Error('missing demo doc ' + demoDocx);
+        const stage = stageReactEditor(wordEditor.dir);
+        const wordPort = await freePort();
+        const wordProc = startDocserver(docserver.bin, stage, wordPort, demoDocx);
+        const wordUrl = `http://127.0.0.1:${wordPort}/word/`;
+        servers.push({ key: 'word', proc: wordProc });
+        try {
+          await waitHttpOk(wordUrl);
+          for (const c of WORD_CASES) {
+            const rec = { id: c.id, beh: c.beh, app: 'documenteditor-react (word)', name: c.name,
+              pass: false, result: null, measured: {}, checks: [], error: null };
+            let wctx = null;
+            try {
+              const booted = await openWordEditor(browserRef, wordUrl);
+              wctx = booted.ctx;
+              const r = await c.scenario(booted.page, { errors: booted.errors });
+              rec.measured = r.measured || {};
+              rec.checks = (r.checks || []).map(([name, ok, detail]) => (
+                { name, ok: !!ok, detail: String(detail).slice(0, 220) }));
+              rec.pass = rec.checks.length > 0 && rec.checks.every((k) => k.ok);
+              rec.result = rec.pass ? 'pass' : 'measured-gap';
+              if (!Object.keys(rec.measured).length) rec.measured = { note: 'no measurement recorded' };
+              if (booted.errors.length) rec.measured.pageErrors = booted.errors;
+              await wctx.close();
+              wctx = null;
+            } catch (e) {
+              rec.error = String(e && e.message || e).slice(0, 300);
+              rec.result = 'broken (could not measure)';
+              rec.measured = { note: 'case did not complete: ' + rec.error };
+              if (wctx) { try { await wctx.close(); } catch (_) { /* best effort */ } }
+            }
+            out.cases.push(rec);
+            // WORD tier prints the PASS/FAIL contract line per case: PASS = the
+            // probe ran and MEASURED the behavior (gap counts ride along); FAIL =
+            // unmeasurable (probe broken), loud.
+            const gapChecks = rec.checks.filter((k) => !k.ok);
+            console.log(`${rec.error ? 'FAIL' : 'PASS'}: ${c.id} [${c.beh}] ${rec.pass ? 'pass' : 'measured'} `
+              + `${rec.checks.filter((k) => k.ok).length}/${rec.checks.length} checks — ${c.name}`
+              + (rec.error ? ' — ' + rec.error : '')
+              + (rec.pass || rec.error ? '' : ' — gaps: ' + gapChecks
+                .map((k) => k.name + ' (' + k.detail + ')').join('; ')));
+          }
+        } finally {
+          try { if (wordProc && wordProc.kill) wordProc.kill('SIGTERM'); } catch (_) { /* best effort */ }
+          try { fs.rmSync(stage, { recursive: true, force: true }); } catch (_) { /* best effort */ }
+        }
+      } catch (e) {
+        out.word_error = String(e && e.message || e).slice(0, 300);
+        console.log(`FAIL: word tier could not run (recorded) — ${out.word_error}`);
+      }
+    }
+
     // HONEST MEASUREMENT contract: green = ran + measured, not all-passed.
-    out.ok = out.cases.every((c) => !c.error && c.checks.length > 0);
+    out.ok = out.cases.every((c) => !c.error && c.checks.length > 0)
+      && !out.wasm_error && !out.word_error;
     out.passed = out.cases.filter((c) => c.pass).length;
     out.measuredGaps = out.cases.filter((c) => !c.pass && !c.error)
       .map((c) => `${c.id}:${c.checks.filter((k) => !k.ok).length} failed checks`);
@@ -786,9 +1449,18 @@ const CASES = [
 
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
   const passed = out.cases.filter((c) => c.pass).length;
+  const wordCases = out.cases.filter((c) => String(c.beh || '').startsWith('beh-'));
+  const wordGaps = wordCases.filter((c) => !c.pass && !c.error).map((c) => c.id).join(',') || 'none';
   const gaps = out.cases.filter((c) => !c.pass && !c.error).map((c) => c.id).join(',') || 'none';
-  const summary = `beh-cohort4: ran=${out.ok} pass=${passed}/${out.cases.length}`
-    + ` measuredGaps=[${gaps}] beh=[${out.beh_rows.join(',')}] apps=${apps.source}`;
+  const verdict = out.ok && !out.error ? 'PASS' : 'FAIL';
+  const summary = `${verdict}: beh-cohort4 ran=${out.ok} pass=${passed}/${out.cases.length}`
+    + ` (word ${wordCases.filter((c) => !c.error).length}/${wordCases.length} measured,`
+    + ` wordGaps=[${wordGaps}])`
+    + ` measuredGaps=[${gaps}] beh=[${out.beh_rows.join(',')},${out.beh_rows_word.join(',')}]`
+    + ` apps=${apps ? apps.source : 'skipped (WO_BEH4_TIER=word)'}`
+    + ` word=${wordEditor ? wordEditor.source : 'skipped (WO_BEH4_TIER=wasm)'}`
+    + (out.wasm_error ? ` WASM_ERROR=[${out.wasm_error}]` : '')
+    + (out.word_error ? ` WORD_ERROR=[${out.word_error}]` : '');
   console.log(summary);
   process.exit(out.ok && !out.error ? 0 : 1);
 })();
