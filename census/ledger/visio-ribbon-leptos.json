@@ -1,0 +1,964 @@
+{
+  "version": 1,
+  "probe": "visio-ribbon-leptos.test.mjs",
+  "probeModule": "ribbon-app-probes.cjs",
+  "app": "visio-leptos",
+  "spec": {
+    "file": "ledger/specs/visio-ribbon.ts",
+    "source": "server-leptos-port packages/editor-common/src/ribbon/specs @ 527aca46",
+    "sha256": "ff1e6fe0620dec44b94750ed484c4da12c32f0cde6e6d467e6c35df6be966f35",
+    "tabs": 1,
+    "visibleTabs": 1,
+    "gatedTabs": [],
+    "groups": 7,
+    "controls": 12,
+    "visibleControls": 12,
+    "contextualControls": 0,
+    "note": "cloud tab excluded from the census contract (WOPI-gated: visible = ctx.isWopi; a local dist boot is not a WOPI session) — declared divergence, not a gap"
+  },
+  "ok": true,
+  "gate": {
+    "checks": [
+      {
+        "name": "vendored spec readable",
+        "pass": true,
+        "detail": "ledger/specs/visio-ribbon.ts"
+      },
+      {
+        "name": "spec parsed (tabs + controls)",
+        "pass": true,
+        "detail": "tabs 1 / groups 7 / controls 12"
+      },
+      {
+        "name": "wasm dist present",
+        "pass": true,
+        "detail": "visio-leptos dist"
+      },
+      {
+        "name": "wasm app mounted (command bar + ready status)",
+        "pass": true,
+        "detail": "ready — blank diagram: 1 page(s), 0 shape(s) — zoom 100%"
+      },
+      {
+        "name": "booted (sample.vsdx query)",
+        "pass": true,
+        "detail": "ready — blank diagram: 1 page(s), 0 shape(s) — zoom 100%"
+      },
+      {
+        "name": "live ribbon captured (tabs + controls)",
+        "pass": true,
+        "detail": "4 tabs / 30 controls"
+      },
+      {
+        "name": "controls driven (click -> status-line ack)",
+        "pass": true,
+        "detail": "29 clicked / 22 ok / 7 refused / 0 silent"
+      }
+    ]
+  },
+  "boot": {
+    "query": "?doc=sample.vsdx",
+    "status": "ready — blank diagram: 1 page(s), 0 shape(s) — zoom 100%"
+  },
+  "summary": {
+    "specControls": 12,
+    "specVisible": 12,
+    "specContextual": 0,
+    "specGatedTabs": [],
+    "present": 7,
+    "absent": 5,
+    "shared": 0,
+    "placement": 1,
+    "presentPct": 58.3,
+    "liveControls": 30,
+    "extraLive": 23,
+    "clicked": 29,
+    "ackedOk": 22,
+    "refused": 7,
+    "silent": 0,
+    "ackOkPct": 75.9,
+    "missingSpecTabs": []
+  },
+  "perTab": [
+    {
+      "tab": "view",
+      "label": "View",
+      "contextual": false,
+      "gated": null,
+      "specControls": 12,
+      "scored": 12,
+      "present": 7,
+      "missing": 5,
+      "liveTab": "view"
+    }
+  ],
+  "controls": [
+    {
+      "tab": "view",
+      "group": "view-zoom",
+      "id": "zoom-level",
+      "label": "Zoom",
+      "type": "select",
+      "command": null,
+      "contextual": false,
+      "live": "cmd-zoom",
+      "matchBy": "label",
+      "liveTab": "view",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "view",
+      "group": "view-zoom",
+      "id": "fit-page",
+      "label": "Fit to Page",
+      "type": "button",
+      "command": "fitToPageVisio",
+      "contextual": false,
+      "live": "cmd-fit-page",
+      "matchBy": "command",
+      "liveTab": "view",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "view",
+      "group": "view-zoom",
+      "id": "fit-width",
+      "label": "Fit to Width",
+      "type": "button",
+      "command": "fitToWidthVisio",
+      "contextual": false,
+      "live": "cmd-fit-width",
+      "matchBy": "command",
+      "liveTab": "view",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "view",
+      "group": "editor-mode",
+      "id": "toggle-editor-mode",
+      "label": "Toggle Mode",
+      "type": "button",
+      "command": "toggleEditorMode",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "view",
+      "group": "export",
+      "id": "export-svg",
+      "label": "Export SVG",
+      "type": "button",
+      "command": "exportSvg",
+      "contextual": false,
+      "live": "cmd-export-svg",
+      "matchBy": "command",
+      "liveTab": "file",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "refusal"
+    },
+    {
+      "tab": "view",
+      "group": "grid",
+      "id": "snap-to-grid",
+      "label": "Snap to Grid",
+      "type": "checkbox",
+      "command": null,
+      "contextual": false,
+      "live": "cmd-snap",
+      "matchBy": "label",
+      "liveTab": "view",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "view",
+      "group": "view-theme",
+      "id": "interface-theme",
+      "label": "Interface Theme",
+      "type": "button",
+      "command": "toggleThemeVisio",
+      "contextual": false,
+      "live": "cmd-theme",
+      "matchBy": "command",
+      "liveTab": "view",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "view",
+      "group": "view-code",
+      "id": "toggle-minimap",
+      "label": "Toggle Minimap",
+      "type": "button",
+      "command": "toggleMinimap",
+      "contextual": false,
+      "live": "cmd-minimap",
+      "matchBy": "command",
+      "liveTab": "view",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "view",
+      "group": "view-code",
+      "id": "toggle-word-wrap",
+      "label": "Toggle Word Wrap",
+      "type": "button",
+      "command": "toggleWordWrap",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "view",
+      "group": "view-show",
+      "id": "show-toolbar",
+      "label": "Always show toolbar",
+      "type": "checkbox",
+      "command": null,
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "view",
+      "group": "view-show",
+      "id": "show-statusbar",
+      "label": "Status Bar",
+      "type": "checkbox",
+      "command": null,
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "view",
+      "group": "view-show",
+      "id": "show-left-panel",
+      "label": "Left Panel",
+      "type": "checkbox",
+      "command": null,
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    }
+  ],
+  "liveTabs": [
+    {
+      "id": "file",
+      "label": "File",
+      "controls": [
+        {
+          "id": "cmd-new",
+          "kind": "button",
+          "label": "New",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "newDocument",
+            "text": "newDocument — docserver unreachable (http://127.0.0.1:<port>/api/documents/new: status 404); opened a blank local diagram (1 page(s), 0 shape(s) — zoom 100%)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-save",
+          "kind": "button",
+          "label": "Save",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "saveDocument",
+            "text": "saveDocument — save: no docserver document in this session (open a document or boot ?doc_id=)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-export-svg",
+          "kind": "button",
+          "label": "Export SVG",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "exportSvg",
+            "text": "exportSvg — http://127.0.0.1:<port>/api/conversion/convert: status 404"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "view/export-svg"
+          ]
+        },
+        {
+          "id": "cmd-export-png",
+          "kind": "button",
+          "label": "Export PNG",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "exportPng",
+            "text": "exportPng — http://127.0.0.1:<port>/api/conversion/convert: status 404"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "label": "Home",
+      "controls": [
+        {
+          "id": "cmd-insert-rectangle",
+          "kind": "button",
+          "label": "Insert Rectangle",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "insertRectangle",
+            "text": "insertRectangle ok — shape Rectangle.1 (#1) on page 1 at (4.25, 5.50) in — selected"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-insert-process",
+          "kind": "button",
+          "label": "Insert Process",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "insertProcess",
+            "text": "insertProcess ok — shape Process.1 (#2) on page 1 at (4.25, 6.70) in — selected"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-insert-decision",
+          "kind": "button",
+          "label": "Insert Decision (diamond)",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "insertDecision",
+            "text": "insertDecision ok — shape Decision.1 (#3) on page 1 at (4.25, 7.90) in — selected"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-insert-ellipse",
+          "kind": "button",
+          "label": "Insert Ellipse",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "insertEllipse",
+            "text": "insertEllipse ok — shape Ellipse.1 (#4) on page 1 at (4.25, 9.10) in — selected"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-duplicate",
+          "kind": "button",
+          "label": "Duplicate selected",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "duplicateShape",
+            "text": "duplicateShape ok — duplicated as Ellipse.1 (copy) — page 1 now has 5 shapes"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-move",
+          "kind": "button",
+          "label": "Nudge selected",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "moveShape",
+            "text": "moveShape ok — Ellipse.1 (copy) → (6.00, 8.50) in"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-delete",
+          "kind": "button",
+          "label": "Delete selected",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "deleteShape",
+            "text": "deleteShape ok — 1 shape(s) removed — selection cleared"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-connect",
+          "kind": "button",
+          "label": "Connect the 2 selected shapes",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "connectShapes",
+            "text": "connectShapes — select exactly 2 shapes to connect (0 selected)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-select-all",
+          "kind": "button",
+          "label": "Select all",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "selectAll",
+            "text": "selectAll ok — 1 page: 4 shape(s) selected"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-clear-selection",
+          "kind": "button",
+          "label": "Clear selection",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "clearSelection",
+            "text": "clearSelection ok — selection cleared (had 4)"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-undo",
+          "kind": "button",
+          "label": "Undo",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "undo",
+            "text": "undo ok — restored the previous state — 1 page(s), 5 shape(s) — zoom 100%"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-redo",
+          "kind": "button",
+          "label": "Redo",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "redo",
+            "text": "redo ok — re-applied the undone state — 1 page(s), 4 shape(s) — zoom 100%"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        }
+      ]
+    },
+    {
+      "id": "view",
+      "label": "View",
+      "controls": [
+        {
+          "id": "cmd-zoom",
+          "kind": "select",
+          "label": "Zoom",
+          "disabled": false,
+          "options": [
+            "50",
+            "75",
+            "100",
+            "125",
+            "150",
+            "200"
+          ],
+          "ack": null,
+          "ackKind": null,
+          "claimedBy": [
+            "view/zoom-level"
+          ]
+        },
+        {
+          "id": "cmd-zoom-in",
+          "kind": "button",
+          "label": "Zoom in",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "zoomIn",
+            "text": "zoomIn ok — zoom 125% (page 1020×1320 px)"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-zoom-out",
+          "kind": "button",
+          "label": "Zoom out",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "zoomOut",
+            "text": "zoomOut ok — zoom 100% (page 816×1056 px)"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-fit-page",
+          "kind": "button",
+          "label": "Fit to Page",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "fitToPageVisio",
+            "text": "fitToPageVisio ok — zoom 85% (page 694×898 px)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "view/fit-page"
+          ]
+        },
+        {
+          "id": "cmd-fit-width",
+          "kind": "button",
+          "label": "Fit to Width",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "fitToWidthVisio",
+            "text": "fitToWidthVisio ok — zoom 176% (page 1436×1859 px)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "view/fit-width"
+          ]
+        },
+        {
+          "id": "cmd-minimap",
+          "kind": "button",
+          "label": "Toggle Minimap",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleMinimap",
+            "text": "toggleMinimap ok — minimap shown"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "view/toggle-minimap"
+          ]
+        },
+        {
+          "id": "cmd-snap",
+          "kind": "button",
+          "label": "Snap to Grid",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleSnapToGrid",
+            "text": "toggleSnapToGrid ok — snap to grid on — inserts and nudges land on the 0.25 in grid"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "view/snap-to-grid"
+          ]
+        },
+        {
+          "id": "cmd-theme",
+          "kind": "button",
+          "label": "Interface Theme",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleThemeVisio",
+            "text": "toggleThemeVisio ok — dark theme on — the page canvases render inverted"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "view/interface-theme"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edit",
+      "label": "Edit",
+      "controls": [
+        {
+          "id": "cmd-cut",
+          "kind": "button",
+          "label": "Cut",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "cut",
+            "text": "cut ok — nothing selected — the clipboard is unchanged"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-copy",
+          "kind": "button",
+          "label": "Copy",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "copy",
+            "text": "copy ok — nothing selected — the clipboard is unchanged"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-paste",
+          "kind": "button",
+          "label": "Paste",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "paste",
+            "text": "paste ok — the clipboard is empty — nothing to paste"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-find",
+          "kind": "button",
+          "label": "Find",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "find",
+            "text": "find — no text find host — shape labels are edited through the engine model, not a find bar (yet)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-replace",
+          "kind": "button",
+          "label": "Replace (relabels the selection from model names; find=… wit",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "replace",
+            "text": "replace ok — relabelled 4 shape(s) from their model names in the whole document (nothing selected): Rectangle.1 (#1), Process.1 (#2), Decision.1 (#3), Ellipse.1 (#4)"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-format",
+          "kind": "button",
+          "label": "Format document",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "formatDocument",
+            "text": "formatDocument — no document-wide format op — shapes carry their own fill/stroke"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "view",
+        "group": "editor-mode",
+        "id": "toggle-editor-mode",
+        "command": "toggleEditorMode",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec view/toggle-editor-mode (command toggleEditorMode)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "view",
+        "group": "view-code",
+        "id": "toggle-word-wrap",
+        "command": "toggleWordWrap",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec view/toggle-word-wrap (command toggleWordWrap)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "view",
+        "group": "view-show",
+        "id": "show-toolbar",
+        "command": null,
+        "type": "checkbox"
+      },
+      "live": null,
+      "note": "no live control matches spec view/show-toolbar"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "view",
+        "group": "view-show",
+        "id": "show-statusbar",
+        "command": null,
+        "type": "checkbox"
+      },
+      "live": null,
+      "note": "no live control matches spec view/show-statusbar"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "view",
+        "group": "view-show",
+        "id": "show-left-panel",
+        "command": null,
+        "type": "checkbox"
+      },
+      "live": null,
+      "note": "no live control matches spec view/show-left-panel"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-new",
+      "note": "live control cmd-new (file) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-save",
+      "note": "live control cmd-save (file) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-export-png",
+      "note": "live control cmd-export-png (file) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-insert-rectangle",
+      "note": "live control cmd-insert-rectangle (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-insert-process",
+      "note": "live control cmd-insert-process (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-insert-decision",
+      "note": "live control cmd-insert-decision (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-insert-ellipse",
+      "note": "live control cmd-insert-ellipse (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-duplicate",
+      "note": "live control cmd-duplicate (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-move",
+      "note": "live control cmd-move (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-delete",
+      "note": "live control cmd-delete (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-connect",
+      "note": "live control cmd-connect (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-select-all",
+      "note": "live control cmd-select-all (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-clear-selection",
+      "note": "live control cmd-clear-selection (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-undo",
+      "note": "live control cmd-undo (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-redo",
+      "note": "live control cmd-redo (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-zoom-in",
+      "note": "live control cmd-zoom-in (view) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-zoom-out",
+      "note": "live control cmd-zoom-out (view) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-cut",
+      "note": "live control cmd-cut (edit) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-copy",
+      "note": "live control cmd-copy (edit) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-paste",
+      "note": "live control cmd-paste (edit) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-find",
+      "note": "live control cmd-find (edit) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-replace",
+      "note": "live control cmd-replace (edit) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-format",
+      "note": "live control cmd-format (edit) has no spec counterpart"
+    },
+    {
+      "kind": "placement",
+      "spec": {
+        "tab": "view",
+        "group": "export",
+        "id": "export-svg",
+        "command": "exportSvg",
+        "type": "button"
+      },
+      "live": "cmd-export-svg",
+      "note": "spec view/export-svg is implemented by cmd-export-svg but on live tab file (spec places it on view)"
+    }
+  ]
+}

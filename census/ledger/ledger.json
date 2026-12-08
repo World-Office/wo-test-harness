@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-08T07:30:43.217625",
+ "generated": "2026-12-08T07:41:44.135645",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -10,8 +10,8 @@
  ],
  "totals": {
   "L0": 0,
-  "L1": 322,
-  "L2": 149,
+  "L1": 323,
+  "L2": 150,
   "L3": 37,
   "L4": 33
  },
@@ -11634,6 +11634,59 @@
    "evidence": [
     "ribbon census below the presence/ack bar (presence 20/111 (18%) ok-acks 27/32 (84.4%) refusals 5 missing 91 extra-live 15 placement 5 shared 2) — measured, honestly thin; re-run presentation-ribbon-leptos.test.mjs after implementing the missing spec controls",
     "missing spec tabs (no live counterpart): animation"
+   ]
+  },
+  {
+   "feature": "pdf.ribbon.leptos",
+   "cluster": "nondocx",
+   "kind": "conformance",
+   "oo": [
+    {
+     "surface": "spec:ledger/specs/pdf-ribbon.ts (app's own editor-common ribbon contract)",
+     "fields": [
+      "home 3/16 present — no live tab",
+      "comment 5/6 present — no live tab",
+      "insert [spec-gated:ctx] 0/10 present — no live tab",
+      "redact [spec-gated:ctx] 0/4 present — no live tab",
+      "forms [spec-gated:ctx] 0/11 present — no live tab",
+      "view 1/10 present"
+     ]
+    }
+   ],
+   "wo": {
+    "match": "pdf-leptos live ribbon census (pdf-ribbon-leptos.test.mjs)",
+    "where": "live wasm app (local static serve, ?doc=sample.pdf)"
+   },
+   "level": 1,
+   "evidence": [
+    "ribbon census below the presence/ack bar (presence 9/57 (15.8%) ok-acks 9/19 (47.4%) refusals 10 missing 48 extra-live 12 placement 8 shared 1) — measured, honestly thin; re-run pdf-ribbon-leptos.test.mjs after implementing the missing spec controls",
+    "missing spec tabs (no live counterpart): insert/redact/forms"
+   ]
+  },
+  {
+   "feature": "visio.ribbon.leptos",
+   "cluster": "nondocx",
+   "kind": "conformance",
+   "oo": [
+    {
+     "surface": "spec:ledger/specs/visio-ribbon.ts (app's own editor-common ribbon contract)",
+     "fields": [
+      "view 7/12 present"
+     ]
+    }
+   ],
+   "wo": {
+    "match": "visio-leptos live ribbon census (visio-ribbon-leptos.test.mjs)",
+    "where": "live wasm app (local static serve, ?doc=sample.vsdx)"
+   },
+   "level": 2,
+   "evidence": [
+    "L2 ribbon census (presence 7/12 (58.3%) ok-acks 22/29 (75.9%) refusals 7 missing 5 extra-live 23 placement 1 shared 0) — surface + acts vs the vendored spec; honest gaps in findings[] of visio-ribbon-leptos.json",
+    "gap: view/toggle-editor-mode has no live pairing",
+    "gap: view/toggle-word-wrap has no live pairing",
+    "gap: view/show-toolbar has no live pairing",
+    "gap: view/show-statusbar has no live pairing",
+    "gap: view/show-left-panel has no live pairing"
    ]
   }
  ]

@@ -1,0 +1,2160 @@
+{
+  "version": 1,
+  "probe": "pdf-ribbon-leptos.test.mjs",
+  "probeModule": "ribbon-app-probes.cjs",
+  "app": "pdf-leptos",
+  "spec": {
+    "file": "ledger/specs/pdf-ribbon.ts",
+    "source": "server-leptos-port packages/editor-common/src/ribbon/specs @ 527aca46",
+    "sha256": "f698aaad7eec50e77c85cd8b764de2c822cd055a51bb4ce2bfcb51cc8a4e2ff3",
+    "tabs": 6,
+    "visibleTabs": 6,
+    "gatedTabs": [
+      "insert",
+      "redact",
+      "forms"
+    ],
+    "groups": 22,
+    "controls": 57,
+    "visibleControls": 57,
+    "contextualControls": 0,
+    "note": "cloud tab excluded from the census contract (WOPI-gated: visible = ctx.isWopi; a local dist boot is not a WOPI session) — declared divergence, not a gap"
+  },
+  "ok": true,
+  "gate": {
+    "checks": [
+      {
+        "name": "vendored spec readable",
+        "pass": true,
+        "detail": "ledger/specs/pdf-ribbon.ts"
+      },
+      {
+        "name": "spec parsed (tabs + controls)",
+        "pass": true,
+        "detail": "tabs 6 / groups 22 / controls 57"
+      },
+      {
+        "name": "wasm dist present",
+        "pass": true,
+        "detail": "pdf-leptos dist"
+      },
+      {
+        "name": "wasm app mounted (command bar + ready status)",
+        "pass": true,
+        "detail": "ready — blank pdf: 1 page(s), 0 annotation(s) — zoom 100%"
+      },
+      {
+        "name": "booted (sample.pdf query)",
+        "pass": true,
+        "detail": "ready — blank pdf: 1 page(s), 0 annotation(s) — zoom 100%"
+      },
+      {
+        "name": "live ribbon captured (tabs + controls)",
+        "pass": true,
+        "detail": "4 tabs / 20 controls"
+      },
+      {
+        "name": "controls driven (click -> status-line ack)",
+        "pass": true,
+        "detail": "19 clicked / 9 ok / 10 refused / 0 silent"
+      }
+    ]
+  },
+  "boot": {
+    "query": "?doc=sample.pdf",
+    "status": "ready — blank pdf: 1 page(s), 0 annotation(s) — zoom 100%"
+  },
+  "summary": {
+    "specControls": 57,
+    "specVisible": 57,
+    "specContextual": 0,
+    "specGatedTabs": [
+      "insert",
+      "redact",
+      "forms"
+    ],
+    "present": 9,
+    "absent": 48,
+    "shared": 1,
+    "placement": 8,
+    "presentPct": 15.8,
+    "liveControls": 20,
+    "extraLive": 12,
+    "clicked": 19,
+    "ackedOk": 9,
+    "refused": 10,
+    "silent": 0,
+    "ackOkPct": 47.4,
+    "missingSpecTabs": [
+      "insert",
+      "redact",
+      "forms"
+    ]
+  },
+  "perTab": [
+    {
+      "tab": "home",
+      "label": "Home",
+      "contextual": false,
+      "gated": null,
+      "specControls": 16,
+      "scored": 16,
+      "present": 3,
+      "missing": 13,
+      "liveTab": null
+    },
+    {
+      "tab": "comment",
+      "label": "Comment",
+      "contextual": false,
+      "gated": null,
+      "specControls": 6,
+      "scored": 6,
+      "present": 5,
+      "missing": 1,
+      "liveTab": null
+    },
+    {
+      "tab": "insert",
+      "label": "Insert",
+      "contextual": false,
+      "gated": "ctx",
+      "specControls": 10,
+      "scored": 10,
+      "present": 0,
+      "missing": 10,
+      "liveTab": null
+    },
+    {
+      "tab": "redact",
+      "label": "Redact",
+      "contextual": false,
+      "gated": "ctx",
+      "specControls": 4,
+      "scored": 4,
+      "present": 0,
+      "missing": 4,
+      "liveTab": null
+    },
+    {
+      "tab": "forms",
+      "label": "Forms",
+      "contextual": false,
+      "gated": "ctx",
+      "specControls": 11,
+      "scored": 11,
+      "present": 0,
+      "missing": 11,
+      "liveTab": null
+    },
+    {
+      "tab": "view",
+      "label": "View",
+      "contextual": false,
+      "gated": null,
+      "specControls": 10,
+      "scored": 10,
+      "present": 1,
+      "missing": 9,
+      "liveTab": "view"
+    }
+  ],
+  "controls": [
+    {
+      "tab": "home",
+      "group": "navigation",
+      "id": "first-page",
+      "label": "First",
+      "type": "button",
+      "command": "goToFirstPage",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "navigation",
+      "id": "prev-page",
+      "label": "Previous",
+      "type": "button",
+      "command": "goToPrevPage",
+      "contextual": false,
+      "live": "cmd-prev-page",
+      "matchBy": "id",
+      "liveTab": "view",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "refusal"
+    },
+    {
+      "tab": "home",
+      "group": "navigation",
+      "id": "next-page",
+      "label": "Next",
+      "type": "button",
+      "command": "goToNextPage",
+      "contextual": false,
+      "live": "cmd-next-page",
+      "matchBy": "id",
+      "liveTab": "view",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "refusal"
+    },
+    {
+      "tab": "home",
+      "group": "navigation",
+      "id": "last-page",
+      "label": "Last",
+      "type": "button",
+      "command": "goToLastPage",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "zoom",
+      "id": "zoom-level",
+      "label": "Zoom",
+      "type": "select",
+      "command": null,
+      "contextual": false,
+      "live": "cmd-zoom",
+      "matchBy": "label",
+      "liveTab": "view",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "zoom",
+      "id": "fit-page",
+      "label": "Fit to Page",
+      "type": "button",
+      "command": "toggleFitToPage",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "zoom",
+      "id": "fit-width",
+      "label": "Fit to Width",
+      "type": "button",
+      "command": "toggleFitToWidth",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "edit-mode",
+      "id": "toggle-edit-mode",
+      "label": "Edit Mode",
+      "type": "button",
+      "command": "toggleEditMode",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "tools",
+      "id": "select-tool",
+      "label": "Select",
+      "type": "button",
+      "command": "toggleSelect",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "tools",
+      "id": "hand-tool",
+      "label": "Hand",
+      "type": "button",
+      "command": "toggleHand",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "clipboard",
+      "id": "cut",
+      "label": "Cut",
+      "type": "button",
+      "command": "cut",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "clipboard",
+      "id": "copy",
+      "label": "Copy",
+      "type": "button",
+      "command": "copy",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "clipboard",
+      "id": "paste",
+      "label": "Paste",
+      "type": "button",
+      "command": "paste",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "editing",
+      "id": "find",
+      "label": "Find",
+      "type": "button",
+      "command": "find",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "editing",
+      "id": "replace",
+      "label": "Replace",
+      "type": "button",
+      "command": "replace",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "home",
+      "group": "editing",
+      "id": "select-all",
+      "label": "Select All",
+      "type": "button",
+      "command": "selectAll",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "comment",
+      "group": "annotations",
+      "id": "text-comment",
+      "label": "Text Comment",
+      "type": "button",
+      "command": "annotationTextComment",
+      "contextual": false,
+      "live": "cmd-toggle-textnote",
+      "matchBy": "alias",
+      "liveTab": "annotate",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "comment",
+      "group": "annotations",
+      "id": "stamp",
+      "label": "Stamp",
+      "type": "button",
+      "command": "annotationStamp",
+      "contextual": false,
+      "live": "cmd-toggle-stamp",
+      "matchBy": "alias",
+      "liveTab": "annotate",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "comment",
+      "group": "annotations",
+      "id": "shape-comment",
+      "label": "Shape Comment",
+      "type": "button",
+      "command": "annotationShapeComment",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "comment",
+      "group": "markup",
+      "id": "highlight",
+      "label": "Highlight",
+      "type": "button",
+      "command": "annotationHighlight",
+      "contextual": false,
+      "live": "cmd-toggle-highlight",
+      "matchBy": "alias",
+      "liveTab": "annotate",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "comment",
+      "group": "text-markup",
+      "id": "strikeout",
+      "label": "Strikeout",
+      "type": "button",
+      "command": "annotationStrikeout",
+      "contextual": false,
+      "live": "cmd-toggle-strikeout",
+      "matchBy": "alias",
+      "liveTab": "annotate",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "comment",
+      "group": "text-markup",
+      "id": "underline-annotation",
+      "label": "Underline",
+      "type": "button",
+      "command": "annotationUnderline",
+      "contextual": false,
+      "live": "cmd-toggle-underline",
+      "matchBy": "alias",
+      "liveTab": "annotate",
+      "shared": null,
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": "ok"
+    },
+    {
+      "tab": "insert",
+      "group": "insert-objects",
+      "id": "insert-table",
+      "label": "Table",
+      "type": "button",
+      "command": "insertTable",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-objects",
+      "id": "insert-image",
+      "label": "Image",
+      "type": "button",
+      "command": "insertImage",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-objects",
+      "id": "insert-shape",
+      "label": "Shape",
+      "type": "button",
+      "command": "insertShape",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-text",
+      "id": "insert-text",
+      "label": "Text",
+      "type": "button",
+      "command": "insertText",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-text",
+      "id": "insert-equation",
+      "label": "Equation",
+      "type": "button",
+      "command": "insertEquation",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-illustrations",
+      "id": "insert-chart",
+      "label": "Chart",
+      "type": "button",
+      "command": "insertChart",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-illustrations",
+      "id": "insert-smartart",
+      "label": "SmartArt",
+      "type": "button",
+      "command": "insertSmartArt",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-special",
+      "id": "insert-textart",
+      "label": "TextArt",
+      "type": "button",
+      "command": "insertTextArt",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-special",
+      "id": "insert-symbol",
+      "label": "Symbol",
+      "type": "button",
+      "command": "insertSymbol",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "insert",
+      "group": "insert-special",
+      "id": "insert-hyperlink",
+      "label": "Hyperlink",
+      "type": "button",
+      "command": "insertHyperlink",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "redact",
+      "group": "redact-mark",
+      "id": "mark-redaction",
+      "label": "Mark for Redaction",
+      "type": "button",
+      "command": "markRedaction",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "redact",
+      "group": "redact-pages",
+      "id": "redact-pages-btn",
+      "label": "Redact Pages",
+      "type": "button",
+      "command": "redactPages",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "redact",
+      "group": "redact-apply",
+      "id": "apply-redactions",
+      "label": "Apply Redactions",
+      "type": "button",
+      "command": "applyRedactions",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "redact",
+      "group": "redact-search",
+      "id": "find-redact",
+      "label": "Find to Redact",
+      "type": "button",
+      "command": "findRedact",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "forms",
+      "group": "form-fields",
+      "id": "form-text",
+      "label": "Text Field",
+      "type": "button",
+      "command": "addFormField",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "forms",
+      "group": "form-fields",
+      "id": "form-combobox",
+      "label": "Combo",
+      "type": "button",
+      "command": "addFormField",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "forms",
+      "group": "form-fields",
+      "id": "form-dropdown",
+      "label": "Dropdown",
+      "type": "button",
+      "command": "addFormField",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "forms",
+      "group": "form-fields",
+      "id": "form-checkbox",
+      "label": "Checkbox",
+      "type": "button",
+      "command": "addFormField",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "forms",
+      "group": "form-fields",
+      "id": "form-radio",
+      "label": "Radio",
+      "type": "button",
+      "command": "addFormField",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "forms",
+      "group": "form-fields",
+      "id": "form-picture",
+      "label": "Image",
+      "type": "button",
+      "command": "addFormField",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "forms",
+      "group": "form-fields",
+      "id": "form-email",
+      "label": "Email",
+      "type": "button",
+      "command": "addFormField",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "forms",
+      "group": "form-fields",
+      "id": "form-phone",
+      "label": "Phone",
+      "type": "button",
+      "command": "addFormField",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "forms",
+      "group": "form-fields",
+      "id": "form-datetime",
+      "label": "DateTime",
+      "type": "button",
+      "command": "addFormField",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "forms",
+      "group": "form-fields",
+      "id": "form-zipcode",
+      "label": "ZipCode",
+      "type": "button",
+      "command": "addFormField",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "forms",
+      "group": "form-fields",
+      "id": "form-credit",
+      "label": "Credit Card",
+      "type": "button",
+      "command": "addFormField",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "view",
+      "group": "view-zoom",
+      "id": "view-zoom-level",
+      "label": "Zoom",
+      "type": "select",
+      "command": null,
+      "contextual": false,
+      "live": "cmd-zoom",
+      "matchBy": "label",
+      "liveTab": "view",
+      "shared": "cmd-zoom",
+      "present": true,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "view",
+      "group": "view-zoom",
+      "id": "view-fit-page",
+      "label": "Fit to Page",
+      "type": "button",
+      "command": "toggleFitToPage",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "view",
+      "group": "view-zoom",
+      "id": "view-fit-width",
+      "label": "Fit to Width",
+      "type": "button",
+      "command": "toggleFitToWidth",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "view",
+      "group": "view-theme",
+      "id": "interface-theme",
+      "label": "Interface Theme",
+      "type": "button",
+      "command": "toggleTheme",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "view",
+      "group": "view-show-hide",
+      "id": "show-toolbar",
+      "label": "Always show toolbar",
+      "type": "checkbox",
+      "command": null,
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "view",
+      "group": "view-show-hide",
+      "id": "show-statusbar",
+      "label": "Status Bar",
+      "type": "checkbox",
+      "command": null,
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "view",
+      "group": "view-show-hide",
+      "id": "show-left-panel",
+      "label": "Left Panel",
+      "type": "checkbox",
+      "command": null,
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "view",
+      "group": "view-show-hide",
+      "id": "show-right-panel",
+      "label": "Right Panel",
+      "type": "checkbox",
+      "command": null,
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "view",
+      "group": "view-code",
+      "id": "toggle-word-wrap",
+      "label": "Toggle Word Wrap",
+      "type": "button",
+      "command": "toggleWordWrap",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    },
+    {
+      "tab": "view",
+      "group": "view-code",
+      "id": "toggle-minimap",
+      "label": "Toggle Minimap",
+      "type": "button",
+      "command": "toggleMinimap",
+      "contextual": false,
+      "live": null,
+      "matchBy": null,
+      "liveTab": null,
+      "shared": null,
+      "present": false,
+      "expectedPresent": true,
+      "ackKind": null
+    }
+  ],
+  "liveTabs": [
+    {
+      "id": "file",
+      "label": "File",
+      "controls": [
+        {
+          "id": "cmd-new",
+          "kind": "button",
+          "label": "New",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "newDocument",
+            "text": "newDocument — docserver unreachable (http://127.0.0.1:<port>/api/documents/new: status 404); opened a blank local pdf (1 page(s), 0 annotation(s) — zoom 100%)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-save",
+          "kind": "button",
+          "label": "Save",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "saveDocument",
+            "text": "saveDocument — pdf → wo-pdf-document: http://127.0.0.1:<port>/api/conversion/convert: status 404"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-export-pdf",
+          "kind": "button",
+          "label": "Export PDF (annotations merged)",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "exportPdf",
+            "text": "exportPdf — pdf → wo-pdf-document: http://127.0.0.1:<port>/api/conversion/convert: status 404"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-export-png",
+          "kind": "button",
+          "label": "Export PNG",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "exportPng",
+            "text": "exportPng — http://127.0.0.1:<port>/api/conversion/convert: status 404"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        }
+      ]
+    },
+    {
+      "id": "annotate",
+      "label": "Annotate",
+      "controls": [
+        {
+          "id": "cmd-toggle-highlight",
+          "kind": "button",
+          "label": "Highlight",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleHighlight",
+            "text": "toggleHighlight ok — highlight tool active — click a page to place a highlight (112.5×30 pt)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "comment/highlight"
+          ]
+        },
+        {
+          "id": "cmd-toggle-strikeout",
+          "kind": "button",
+          "label": "Strikeout",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleStrikeout",
+            "text": "toggleStrikeout ok — strikeout tool active — click a page to place a strikeout (112.5×30 pt)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "comment/strikeout"
+          ]
+        },
+        {
+          "id": "cmd-toggle-underline",
+          "kind": "button",
+          "label": "Underline",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleUnderline",
+            "text": "toggleUnderline ok — underline tool active — click a page to place a underline (112.5×30 pt)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "comment/underline-annotation"
+          ]
+        },
+        {
+          "id": "cmd-toggle-textnote",
+          "kind": "button",
+          "label": "Text note",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleTextNote",
+            "text": "toggleTextNote ok — text note tool active — click a page to place a text note (112.5×30 pt)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "comment/text-comment"
+          ]
+        },
+        {
+          "id": "cmd-toggle-stamp",
+          "kind": "button",
+          "label": "Stamp",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleStamp",
+            "text": "toggleStamp ok — stamp tool active — click a page to place a stamp (112.5×30 pt)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "comment/stamp"
+          ]
+        },
+        {
+          "id": "cmd-toggle-freetext",
+          "kind": "button",
+          "label": "Free text",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleFreeText",
+            "text": "toggleFreeText ok — free text tool active — click a page to place a free text (112.5×30 pt)"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-delete-annotation",
+          "kind": "button",
+          "label": "Delete selected annotation",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "deleteAnnotation",
+            "text": "deleteAnnotation — deleteAnnotation — select an annotation first (click it on the page)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-clear-annotations",
+          "kind": "button",
+          "label": "Clear all annotations",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "clearAnnotations",
+            "text": "clearAnnotations — clearAnnotations — the document has no annotations"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        }
+      ]
+    },
+    {
+      "id": "view",
+      "label": "View",
+      "controls": [
+        {
+          "id": "cmd-zoom",
+          "kind": "select",
+          "label": "Zoom",
+          "disabled": false,
+          "options": [
+            "50",
+            "75",
+            "100",
+            "125",
+            "150",
+            "200"
+          ],
+          "ack": null,
+          "ackKind": null,
+          "claimedBy": [
+            "home/zoom-level",
+            "view/view-zoom-level"
+          ]
+        },
+        {
+          "id": "cmd-zoom-in",
+          "kind": "button",
+          "label": "Zoom in",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "zoomIn",
+            "text": "zoomIn ok — zoom 125%"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-zoom-out",
+          "kind": "button",
+          "label": "Zoom out",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "zoomOut",
+            "text": "zoomOut ok — zoom 100%"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-prev-page",
+          "kind": "button",
+          "label": "Previous page",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "prevPage",
+            "text": "prevPage — prevPage — page 1 is already the first (1 page(s) in the document)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "home/prev-page"
+          ]
+        },
+        {
+          "id": "cmd-next-page",
+          "kind": "button",
+          "label": "Next page",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "nextPage",
+            "text": "nextPage — nextPage — page 1 is already the last (1 page(s) in the document)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "home/next-page"
+          ]
+        },
+        {
+          "id": "cmd-toggle-thumbnails",
+          "kind": "button",
+          "label": "Toggle Thumbnails",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleThumbnails",
+            "text": "toggleThumbnails ok — thumbnails on — click one to make its page current"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        }
+      ]
+    },
+    {
+      "id": "edit",
+      "label": "Edit",
+      "controls": [
+        {
+          "id": "cmd-undo",
+          "kind": "button",
+          "label": "Undo",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "undo",
+            "text": "undo — undo — nothing to undo (no annotation changed yet)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-redo",
+          "kind": "button",
+          "label": "Redo",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "redo",
+            "text": "redo — redo — nothing to redo (undo first)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "navigation",
+        "id": "first-page",
+        "command": "goToFirstPage",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/first-page (command goToFirstPage)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "navigation",
+        "id": "last-page",
+        "command": "goToLastPage",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/last-page (command goToLastPage)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "zoom",
+        "id": "fit-page",
+        "command": "toggleFitToPage",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/fit-page (command toggleFitToPage)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "zoom",
+        "id": "fit-width",
+        "command": "toggleFitToWidth",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/fit-width (command toggleFitToWidth)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "edit-mode",
+        "id": "toggle-edit-mode",
+        "command": "toggleEditMode",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/toggle-edit-mode (command toggleEditMode)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "tools",
+        "id": "select-tool",
+        "command": "toggleSelect",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/select-tool (command toggleSelect)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "tools",
+        "id": "hand-tool",
+        "command": "toggleHand",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/hand-tool (command toggleHand)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "clipboard",
+        "id": "cut",
+        "command": "cut",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/cut (command cut)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "clipboard",
+        "id": "copy",
+        "command": "copy",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/copy (command copy)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "clipboard",
+        "id": "paste",
+        "command": "paste",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/paste (command paste)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "editing",
+        "id": "find",
+        "command": "find",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/find (command find)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "editing",
+        "id": "replace",
+        "command": "replace",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/replace (command replace)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "home",
+        "group": "editing",
+        "id": "select-all",
+        "command": "selectAll",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec home/select-all (command selectAll)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "comment",
+        "group": "annotations",
+        "id": "shape-comment",
+        "command": "annotationShapeComment",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec comment/shape-comment (command annotationShapeComment)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-objects",
+        "id": "insert-table",
+        "command": "insertTable",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-table (command insertTable)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-objects",
+        "id": "insert-image",
+        "command": "insertImage",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-image (command insertImage)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-objects",
+        "id": "insert-shape",
+        "command": "insertShape",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-shape (command insertShape)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-text",
+        "id": "insert-text",
+        "command": "insertText",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-text (command insertText)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-text",
+        "id": "insert-equation",
+        "command": "insertEquation",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-equation (command insertEquation)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-illustrations",
+        "id": "insert-chart",
+        "command": "insertChart",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-chart (command insertChart)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-illustrations",
+        "id": "insert-smartart",
+        "command": "insertSmartArt",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-smartart (command insertSmartArt)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-special",
+        "id": "insert-textart",
+        "command": "insertTextArt",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-textart (command insertTextArt)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-special",
+        "id": "insert-symbol",
+        "command": "insertSymbol",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-symbol (command insertSymbol)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "insert",
+        "group": "insert-special",
+        "id": "insert-hyperlink",
+        "command": "insertHyperlink",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec insert/insert-hyperlink (command insertHyperlink)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "redact",
+        "group": "redact-mark",
+        "id": "mark-redaction",
+        "command": "markRedaction",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec redact/mark-redaction (command markRedaction)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "redact",
+        "group": "redact-pages",
+        "id": "redact-pages-btn",
+        "command": "redactPages",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec redact/redact-pages-btn (command redactPages)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "redact",
+        "group": "redact-apply",
+        "id": "apply-redactions",
+        "command": "applyRedactions",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec redact/apply-redactions (command applyRedactions)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "redact",
+        "group": "redact-search",
+        "id": "find-redact",
+        "command": "findRedact",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec redact/find-redact (command findRedact)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "forms",
+        "group": "form-fields",
+        "id": "form-text",
+        "command": "addFormField",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec forms/form-text (command addFormField)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "forms",
+        "group": "form-fields",
+        "id": "form-combobox",
+        "command": "addFormField",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec forms/form-combobox (command addFormField)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "forms",
+        "group": "form-fields",
+        "id": "form-dropdown",
+        "command": "addFormField",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec forms/form-dropdown (command addFormField)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "forms",
+        "group": "form-fields",
+        "id": "form-checkbox",
+        "command": "addFormField",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec forms/form-checkbox (command addFormField)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "forms",
+        "group": "form-fields",
+        "id": "form-radio",
+        "command": "addFormField",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec forms/form-radio (command addFormField)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "forms",
+        "group": "form-fields",
+        "id": "form-picture",
+        "command": "addFormField",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec forms/form-picture (command addFormField)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "forms",
+        "group": "form-fields",
+        "id": "form-email",
+        "command": "addFormField",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec forms/form-email (command addFormField)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "forms",
+        "group": "form-fields",
+        "id": "form-phone",
+        "command": "addFormField",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec forms/form-phone (command addFormField)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "forms",
+        "group": "form-fields",
+        "id": "form-datetime",
+        "command": "addFormField",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec forms/form-datetime (command addFormField)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "forms",
+        "group": "form-fields",
+        "id": "form-zipcode",
+        "command": "addFormField",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec forms/form-zipcode (command addFormField)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "forms",
+        "group": "form-fields",
+        "id": "form-credit",
+        "command": "addFormField",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec forms/form-credit (command addFormField)"
+    },
+    {
+      "kind": "shared-control",
+      "spec": {
+        "tab": "view",
+        "group": "view-zoom",
+        "id": "view-zoom-level",
+        "command": null,
+        "type": "select"
+      },
+      "live": "cmd-zoom",
+      "note": "spec view/view-zoom-level is implemented by cmd-zoom, already paired to an earlier spec control"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "view",
+        "group": "view-zoom",
+        "id": "view-fit-page",
+        "command": "toggleFitToPage",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec view/view-fit-page (command toggleFitToPage)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "view",
+        "group": "view-zoom",
+        "id": "view-fit-width",
+        "command": "toggleFitToWidth",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec view/view-fit-width (command toggleFitToWidth)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "view",
+        "group": "view-theme",
+        "id": "interface-theme",
+        "command": "toggleTheme",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec view/interface-theme (command toggleTheme)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "view",
+        "group": "view-show-hide",
+        "id": "show-toolbar",
+        "command": null,
+        "type": "checkbox"
+      },
+      "live": null,
+      "note": "no live control matches spec view/show-toolbar"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "view",
+        "group": "view-show-hide",
+        "id": "show-statusbar",
+        "command": null,
+        "type": "checkbox"
+      },
+      "live": null,
+      "note": "no live control matches spec view/show-statusbar"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "view",
+        "group": "view-show-hide",
+        "id": "show-left-panel",
+        "command": null,
+        "type": "checkbox"
+      },
+      "live": null,
+      "note": "no live control matches spec view/show-left-panel"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "view",
+        "group": "view-show-hide",
+        "id": "show-right-panel",
+        "command": null,
+        "type": "checkbox"
+      },
+      "live": null,
+      "note": "no live control matches spec view/show-right-panel"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "view",
+        "group": "view-code",
+        "id": "toggle-word-wrap",
+        "command": "toggleWordWrap",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec view/toggle-word-wrap (command toggleWordWrap)"
+    },
+    {
+      "kind": "missing-control",
+      "spec": {
+        "tab": "view",
+        "group": "view-code",
+        "id": "toggle-minimap",
+        "command": "toggleMinimap",
+        "type": "button"
+      },
+      "live": null,
+      "note": "no live control matches spec view/toggle-minimap (command toggleMinimap)"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-new",
+      "note": "live control cmd-new (file) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-save",
+      "note": "live control cmd-save (file) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-export-pdf",
+      "note": "live control cmd-export-pdf (file) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-export-png",
+      "note": "live control cmd-export-png (file) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-toggle-freetext",
+      "note": "live control cmd-toggle-freetext (annotate) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-delete-annotation",
+      "note": "live control cmd-delete-annotation (annotate) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-clear-annotations",
+      "note": "live control cmd-clear-annotations (annotate) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-zoom-in",
+      "note": "live control cmd-zoom-in (view) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-zoom-out",
+      "note": "live control cmd-zoom-out (view) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-toggle-thumbnails",
+      "note": "live control cmd-toggle-thumbnails (view) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-undo",
+      "note": "live control cmd-undo (edit) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-redo",
+      "note": "live control cmd-redo (edit) has no spec counterpart"
+    },
+    {
+      "kind": "placement",
+      "spec": {
+        "tab": "home",
+        "group": "navigation",
+        "id": "prev-page",
+        "command": "goToPrevPage",
+        "type": "button"
+      },
+      "live": "cmd-prev-page",
+      "note": "spec home/prev-page is implemented by cmd-prev-page but on live tab view (spec places it on home)"
+    },
+    {
+      "kind": "placement",
+      "spec": {
+        "tab": "home",
+        "group": "navigation",
+        "id": "next-page",
+        "command": "goToNextPage",
+        "type": "button"
+      },
+      "live": "cmd-next-page",
+      "note": "spec home/next-page is implemented by cmd-next-page but on live tab view (spec places it on home)"
+    },
+    {
+      "kind": "placement",
+      "spec": {
+        "tab": "home",
+        "group": "zoom",
+        "id": "zoom-level",
+        "command": null,
+        "type": "select"
+      },
+      "live": "cmd-zoom",
+      "note": "spec home/zoom-level is implemented by cmd-zoom but on live tab view (spec places it on home)"
+    },
+    {
+      "kind": "placement",
+      "spec": {
+        "tab": "comment",
+        "group": "annotations",
+        "id": "text-comment",
+        "command": "annotationTextComment",
+        "type": "button"
+      },
+      "live": "cmd-toggle-textnote",
+      "note": "spec comment/text-comment is implemented by cmd-toggle-textnote but on live tab annotate (spec places it on comment)"
+    },
+    {
+      "kind": "placement",
+      "spec": {
+        "tab": "comment",
+        "group": "annotations",
+        "id": "stamp",
+        "command": "annotationStamp",
+        "type": "button"
+      },
+      "live": "cmd-toggle-stamp",
+      "note": "spec comment/stamp is implemented by cmd-toggle-stamp but on live tab annotate (spec places it on comment)"
+    },
+    {
+      "kind": "placement",
+      "spec": {
+        "tab": "comment",
+        "group": "markup",
+        "id": "highlight",
+        "command": "annotationHighlight",
+        "type": "button"
+      },
+      "live": "cmd-toggle-highlight",
+      "note": "spec comment/highlight is implemented by cmd-toggle-highlight but on live tab annotate (spec places it on comment)"
+    },
+    {
+      "kind": "placement",
+      "spec": {
+        "tab": "comment",
+        "group": "text-markup",
+        "id": "strikeout",
+        "command": "annotationStrikeout",
+        "type": "button"
+      },
+      "live": "cmd-toggle-strikeout",
+      "note": "spec comment/strikeout is implemented by cmd-toggle-strikeout but on live tab annotate (spec places it on comment)"
+    },
+    {
+      "kind": "placement",
+      "spec": {
+        "tab": "comment",
+        "group": "text-markup",
+        "id": "underline-annotation",
+        "command": "annotationUnderline",
+        "type": "button"
+      },
+      "live": "cmd-toggle-underline",
+      "note": "spec comment/underline-annotation is implemented by cmd-toggle-underline but on live tab annotate (spec places it on comment)"
+    }
+  ]
+}
