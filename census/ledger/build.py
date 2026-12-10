@@ -617,12 +617,18 @@ if rt_path.exists():
 # ------------------------------------------ L4 merge (dialog-parity.py)
 # Contract: parity=true means every OO dialog FIELD resolved to a WO field
 # with a compatible control kind (superset allowed — no OO field missing).
+# The artifact is MERGED: dialog-parity.py delegates to leptos-contract.py,
+# so it also carries source="leptos-contract" entries re-scored from the
+# Leptos editor's dialog contract results — those are applied by the
+# dedicated re-score merge below (LAST, so the re-score wins), never here.
 dp_path = HERE / "dialog-parity.json"
 dp_merged = False
 if dp_path.exists():
     dp = json.load(open(dp_path))
     _l4 = 0
     for e in dp.get("dialogs", []):
+        if e.get("source") == "leptos-contract":
+            continue  # re-scored by the leptos-contract merge below
         if not e.get("parity"):
             continue
         row = ledger.get(e["feature"])
@@ -1846,6 +1852,53 @@ for _fxgg in ("pagecolor", "comment", "speech"):
             + "-dialog-l4.test.mjs + build.py; FXG-G pins pagecolor/comment/"
             "speech at L4 (batch parity -> census gold + live behavior)")
 
+# ------------- L4 re-score merge (leptos-contract.py, dialog depth 8/8)
+# Spec §8 (harness leg): the dialog rows are re-scored from the LEPTOS
+# editor's dialog contract results (server-leptos-port/tests/parity/
+# dialog-contract-results.json, joined with the golden
+# apps/web/apps/ribbon-leptos/gate/dialogs/oo-contract.json by
+# ledger/leptos-contract.py into dialog-parity.json). A leptos-contract
+# entry SUPERSEDES the legacy census join for its ledger feature key:
+# parity = no missing, no undeclared, behaviour pass — deferred fields are
+# DECLARED deferrals with a reason in the golden (honesty rule), not
+# missing fields. Merged LAST on purpose: the re-score is the freshest
+# measurement of the dialog row and outranks every earlier bump.
+_lc_bumped = 0
+_lc_entries = 0
+if dp_merged:
+    for e in dp.get("dialogs", []):
+        if e.get("source") != "leptos-contract":
+            continue
+        _lc_entries += 1
+        row = ledger.get(e["feature"])
+        if row is None:
+            raise SystemExit(
+                "ledger: leptos-contract entry maps onto missing ledger row "
+                "%s (dialog %s) — the ledger lost the row; fix the "
+                "DIALOG_FEATURES map in ledger/leptos-contract.py"
+                % (e["feature"], e.get("dialog")))
+        _lc_def = e.get("deferred") or []
+        _lc_tail = (("; %d deferred declared: %s" % (len(_lc_def), ", ".join(_lc_def)))
+                    if _lc_def else "; no deferred fields")
+        if e.get("parity"):
+            row["level"] = max(row["level"], 4)
+            _lc_bumped += 1
+            row["evidence"].append(
+                "L4 re-score (leptos-contract:%s): %d/%d dialog-contract golden fields "
+                "carried, behaviour pass%s (supersedes the legacy dialog-parity.py "
+                "census join for this row)"
+                % (e.get("dialog"), e.get("covered", 0), e.get("total", 0), _lc_tail))
+        else:
+            row["evidence"].append(
+                "L4 re-score DEFECT (leptos-contract:%s): behaviour %s, missing %s, "
+                "undeclared %s — NOT L4 (supersedes the legacy dialog-parity.py "
+                "census join for this row)"
+                % (e.get("dialog"), e.get("behaviour"), e.get("missing"),
+                   e.get("undeclared")))
+    print("  L4 re-score merge: %d/%d leptos-contract dialog rows at parity "
+          "(leptos-contract.py over the server dialog contract results)"
+          % (_lc_bumped, _lc_entries))
+
 out = HERE / "ledger.json"
 new_ledger = {"version": 1, "generated": __import__("datetime").datetime.now().isoformat(),
               "levels": ["L0 missing", "L1 surface", "L2 acts", "L3 persists", "L4 fidelity"],
@@ -1884,6 +1937,9 @@ else:
     print("  L2/L3/L4   : not yet probed (ledger/roundtrip.cjs fills L3)")
 if dp_merged:
     print(f"  L4 fidelity: {tot['L4']}  (dialog-parity.py: {dp.get('summary', {}).get('parity', 0)}/{dp.get('summary', {}).get('probed', 0)} dialogs at full field parity)")
+    _lc = dp.get("summary", {}).get("leptos-contract") or {}
+    if _lc:
+        print(f"  L4 re-score: {_lc.get('parity', 0)}/{_lc.get('entries', 0)} leptos-contract dialog rows at parity across {_lc.get('dialogs', 0)} dialogs (Leptos editor's dialog contract results)")
 
 # markdown report
 md = ["# Feature Ledger v1 — real completeness map", ""]
@@ -1892,6 +1948,12 @@ if rt_merged:
     md.append(f"L3 layer: ledger/roundtrip.cjs ({rt.get('survived', 0)}/{rt.get('probed', 0)} commands survive html->docx->html).")
 if dp_merged:
     md.append(f"L4 layer: ledger/dialog-parity.py ({dp.get('summary', {}).get('parity', 0)}/{dp.get('summary', {}).get('probed', 0)} dialogs carry the OO field contract).")
+    _lc = dp.get("summary", {}).get("leptos-contract") or {}
+    if _lc:
+        md.append(f"L4 re-score: ledger/leptos-contract.py re-scores the dialog rows from the "
+                  f"Leptos editor's dialog contract results ({_lc.get('parity', 0)}/{_lc.get('entries', 0)} "
+                  f"dialog rows at parity across {_lc.get('dialogs', 0)} dialogs; these supersede the "
+                  f"legacy census join per ledger row).")
 md.append("Levels: **L0** missing · **L1** surface exists (visual parity — the old")
 md.append("census ceiling, 'deficit 3' lives here) · **L2** acts (behavior probe) ·")
 md.append("**L3** persists (round-trip) · **L4** fidelity vs OO output. ⏸ marks a")

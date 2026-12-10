@@ -22,7 +22,11 @@ as input/text, WO renders selects).
 Usage: /usr/bin/python3 ledger/dialog-parity.py   (from the census dir)
 Reads : census/census-oo-dialogs.json, census/census-wo-dialogs.json,
         ledger/ledger.json (the audited OO->WO pairing)
-Writes: ledger/dialog-parity.json (merged by ledger/build.py as L4)
+Writes: ledger/dialog-parity.json (merged by ledger/build.py as L4; this
+        probe then DELEGATES to ledger/leptos-contract.py so the file also
+        carries the Leptos editor's dialog-contract re-score — source
+        "leptos-contract" entries supersede these census joins per ledger
+        feature key)
 """
 import json
 import re
@@ -165,3 +169,20 @@ for r in rows:
           f"oo={r['oo_title']!r} wo={r['wo_dialog']}"
           + (f" missing={r['missing']}" if r["missing"] else ""))
 print("wrote", HERE / "dialog-parity.json")
+
+# ---------------------------------------------- leptos-contract delegation
+# Spec §8 (harness leg): the ledger's dialog rows are re-scored from the
+# LEPTOS editor's dialog contract results (server-leptos-port), not only
+# from the legacy-editor census join above. ledger/leptos-contract.py
+# merges those rows into the SAME dialog-parity.json (source
+# "leptos-contract", superseding these entries per ledger feature key);
+# one full dialog-parity.py run therefore yields the merged artifact.
+# Delegation, not duplication: the merge logic lives there, fail loud with
+# its templates.
+_leptos_contract = HERE / "leptos-contract.py"
+if not _leptos_contract.exists():
+    raise SystemExit("dialog-parity: %s missing — the Leptos dialog-contract "
+                     "re-score cannot be merged; restore the script (Spec §8)"
+                     % _leptos_contract)
+import runpy
+runpy.run_path(str(_leptos_contract), run_name="__main__")

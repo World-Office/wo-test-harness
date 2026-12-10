@@ -2,7 +2,8 @@
 
 Generated from: census-oo-deep + census-oo-dialogs + census-wo-deep. 
 L3 layer: ledger/roundtrip.cjs (31/31 commands survive html->docx->html).
-L4 layer: ledger/dialog-parity.py (1/7 dialogs carry the OO field contract).
+L4 layer: ledger/dialog-parity.py (1/5 dialogs carry the OO field contract).
+L4 re-score: ledger/leptos-contract.py re-scores the dialog rows from the Leptos editor's dialog contract results (13/13 dialog rows at parity across 8 dialogs; these supersede the legacy census join per ledger row).
 Levels: **L0** missing · **L1** surface exists (visual parity — the old
 census ceiling, 'deficit 3' lives here) · **L2** acts (behavior probe) ·
 **L3** persists (round-trip) · **L4** fidelity vs OO output. ⏸ marks a
@@ -57,9 +58,7 @@ LOUD as a divergence row (never a silent stub).
 - 🔲 L1 **formatting.font-color** [control] → WO: text-color
 - 🔲 L1 **formatting.replace-ctrl-h** [control] → WO: btn-replace
 - 🔲 L1 **formatting.select-all-ctrl-a** [control] → WO: selectAll
-- 🔲 L1 **formatting.dlg-list-settings** [dialog] (9 OO fields) → WO: bullets-numbering-dialog
 - 🔲 L1 **formatting.dlg-menu-item-more-colors** [dialog] (4 OO fields) → WO: colors-dialog
-- 🔲 L1 **formatting.dlg-paragraph-advanced-settings** [dialog] (29 OO fields) → WO: paragraph-settings-dialog
 - 🔲 L1 **shortcut.copyformat** [shortcut] → WO: Ctrl+Alt+C (format painter — captures inline + semantic char formatting)
 - 🔲 L1 **shortcut.pasteformat** [shortcut] → WO: Ctrl+Alt+V (format painter — applies to next selection as style span)
 - ✅ L2 **formatting.font** [control] → WO: font-family
@@ -110,6 +109,8 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L3 **formatting.heading-1** [formatting] → WO: applyHeading1
 - ✅ L3 **formatting.heading-2** [formatting] → WO: applyHeading2
 - ✅ L3 **formatting.heading-3** [formatting] → WO: applyHeading3
+- ✅ L4 **formatting.dlg-list-settings** [dialog] (9 OO fields) → WO: bullets-numbering-dialog
+- ✅ L4 **formatting.dlg-paragraph-advanced-settings** [dialog] (29 OO fields) → WO: paragraph-settings-dialog
 - ✅ L4 **dialog.font-dialog.l4** [dialog] (11 OO fields) → WO: font group (font-dialog-l4.test.mjs)
 - ✅ L4 **dialog.paragraph-settings-dialog.l4** [dialog] (11 OO fields) → WO: paragraph-settings-dialog (paragraph-dialog-l4.test.mjs)
 - ✅ L4 **dialog.dropcap-dialog.l4** [dialog] (3 OO fields) → WO: dropcap-l4 (dropcap-dialog-l4.test.mjs)
@@ -179,7 +180,6 @@ LOUD as a divergence row (never a silent stub).
 - 🔲 L1 **table.draw-table** [menu-item] → WO: Draw table
 - 🔲 L1 **table.erase-table** [menu-item] → WO: Erase table
 - 🔲 L1 **table.dlg-table-of-figures** [dialog] (7 OO fields) → WO: tableoffigures-dialog
-- 🔲 L1 **table.dlg-table-of-contents** [dialog] (7 OO fields) → WO: toc-dialog
 - 🔲 L1 **ctx.merge-cells** [ctx-menu] → WO: ctx data-ctx=TableMergeCells
 - 🔲 L1 **ctx.split-cell** [ctx-menu] → WO: ctx data-ctx=TableSplitCell
 - 🔲 L1 **ctx.distribute-rows** [ctx-menu] → WO: ctx data-ctx=DistributeRows -> distributeTableRows (equalize row heights)
@@ -191,6 +191,7 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L3 **table.table** [control] → WO: Table ▾
 - ✅ L3 **table.insert-custom-table** [menu-item] → WO: btn-table
 - ✅ L3 **table.convert-text-to-table** [menu-item] → WO: Convert Text to Table…
+- ✅ L4 **table.dlg-table-of-contents** [dialog] (7 OO fields) → WO: toc-dialog
 - ✅ L4 **dialog.table-dialog.l4** [dialog] (2 OO fields) → WO: table-dialog
 - ✅ L4 **dialog.text-to-table-dialog.l4** [dialog] (3 OO fields) → WO: text-to-table-l4 (texttotable-dialog-l4.test.mjs)
 
@@ -281,8 +282,6 @@ LOUD as a divergence row (never a silent stub).
 - 🔲 L1 **page.left** [menu-item] → WO: Left
 - 🔲 L1 **page.right** [menu-item] → WO: Right
 - 🔲 L1 **page.custom-columns** [menu-item] → WO: Custom columns
-- 🔲 L1 **page.dlg-page-size** [dialog] (3 OO fields) → WO: btn-multipage
-- 🔲 L1 **page.dlg-columns** [dialog] (5 OO fields) → WO: columns-dialog
 - ✅ L2 **page.margins** [control] → WO: Margins
 - ✅ L2 **page.orientation** [control] → WO: Orientation
 - ✅ L2 **page.size** [control] → WO: Size
@@ -295,7 +294,9 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L2 **page.none** [menu-item] → WO: toggleHyphenation
 - ✅ L2 **page.automatic** [menu-item] → WO: toggleHyphenation
 - ✅ L2 **page.hyphenation-options** [menu-item] → WO: toggleHyphenation
-- ✅ L2 **page.dlg-margins** [dialog] (8 OO fields) → WO: Margins
+- ✅ L4 **page.dlg-margins** [dialog] (8 OO fields) → WO: Margins
+- ✅ L4 **page.dlg-page-size** [dialog] (3 OO fields) → WO: btn-multipage
+- ✅ L4 **page.dlg-columns** [dialog] (5 OO fields) → WO: columns-dialog
 - ✅ L4 **page.dlg-hyphenation** [dialog] (2 OO fields) → WO: page.dlg-hyphenation (hyphenation-dialog-l4.test.mjs)
 - ✅ L4 **dialog.linenumbers-dialog.l4** [dialog] (1 OO fields) → WO: linenumbers-l4 (linenumbers-dialog-l4.test.mjs)
 - ✅ L4 **dialog.watermark-dialog.l4** [dialog] (3 OO fields) → WO: watermark-l4 (watermark-dialog-l4.test.mjs)
