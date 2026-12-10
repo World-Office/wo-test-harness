@@ -60,6 +60,19 @@ DIALOG_FEATURES = {
     "list":      ["formatting.dlg-list-settings"],
     "toc":       ["table.dlg-table-of-contents", "dialog.toc-dialog.l4"],
     "columns":   ["page.dlg-columns", "dialog.columns-dialog.l4"],
+    # References-depth 7/7 (references campaign): six more dialogs scored from
+    # the same contract results. One ledger row each — the legacy
+    # *-dialog-l4 rows (dialog.caption-dialog.l4, dialog.crossref-dialog.l4,
+    # dialog.bookmark-dialog.l4, dialog.tableoffigures-dialog.l4,
+    # insert.dlg-date-time) stay on their legacy probes by design; the leptos
+    # re-score re-points only the rows measured below (page.dlg-hyphenation
+    # is already L4 from a legacy probe and keeps L4, evidence re-pointed).
+    "caption":     ["references.dlg-insert-caption"],
+    "crossref":    ["references.dlg-cross-reference"],
+    "figures":     ["table.dlg-table-of-figures"],
+    "bookmarks":   ["references.dlg-bookmarks"],
+    "datetime":    ["headerfooter.dlg-date-time"],
+    "hyphenation": ["page.dlg-hyphenation"],
 }
 
 

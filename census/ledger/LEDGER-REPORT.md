@@ -2,8 +2,8 @@
 
 Generated from: census-oo-deep + census-oo-dialogs + census-wo-deep. 
 L3 layer: ledger/roundtrip.cjs (31/31 commands survive html->docx->html).
-L4 layer: ledger/dialog-parity.py (1/5 dialogs carry the OO field contract).
-L4 re-score: ledger/leptos-contract.py re-scores the dialog rows from the Leptos editor's dialog contract results (13/13 dialog rows at parity across 8 dialogs; these supersede the legacy census join per ledger row).
+L4 layer: ledger/dialog-parity.py (1/1 dialogs carry the OO field contract).
+L4 re-score: ledger/leptos-contract.py re-scores the dialog rows from the Leptos editor's dialog contract results (19/19 dialog rows at parity across 14 dialogs; these supersede the legacy census join per ledger row).
 Levels: **L0** missing · **L1** surface exists (visual parity — the old
 census ceiling, 'deficit 3' lives here) · **L2** acts (behavior probe) ·
 **L3** persists (round-trip) · **L4** fidelity vs OO output. ⏸ marks a
@@ -179,7 +179,6 @@ LOUD as a divergence row (never a silent stub).
 ## table — 17 features (L0:0 L1:9 L3:3)
 - 🔲 L1 **table.draw-table** [menu-item] → WO: Draw table
 - 🔲 L1 **table.erase-table** [menu-item] → WO: Erase table
-- 🔲 L1 **table.dlg-table-of-figures** [dialog] (7 OO fields) → WO: tableoffigures-dialog
 - 🔲 L1 **ctx.merge-cells** [ctx-menu] → WO: ctx data-ctx=TableMergeCells
 - 🔲 L1 **ctx.split-cell** [ctx-menu] → WO: ctx data-ctx=TableSplitCell
 - 🔲 L1 **ctx.distribute-rows** [ctx-menu] → WO: ctx data-ctx=DistributeRows -> distributeTableRows (equalize row heights)
@@ -191,6 +190,7 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L3 **table.table** [control] → WO: Table ▾
 - ✅ L3 **table.insert-custom-table** [menu-item] → WO: btn-table
 - ✅ L3 **table.convert-text-to-table** [menu-item] → WO: Convert Text to Table…
+- ✅ L4 **table.dlg-table-of-figures** [dialog] (7 OO fields) → WO: tableoffigures-dialog
 - ✅ L4 **table.dlg-table-of-contents** [dialog] (7 OO fields) → WO: toc-dialog
 - ✅ L4 **dialog.table-dialog.l4** [dialog] (2 OO fields) → WO: table-dialog
 - ✅ L4 **dialog.text-to-table-dialog.l4** [dialog] (3 OO fields) → WO: text-to-table-l4 (texttotable-dialog-l4.test.mjs)
@@ -246,7 +246,7 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L3 **headerfooter.header-footer** [control] → WO: insertHeaderFooter
 - ✅ L3 **headerfooter.page-number** [control] → WO: insertPageNumber
 - ✅ L3 **headerfooter.date-time** [control] → WO: btn-datetime
-- ✅ L3 **headerfooter.dlg-date-time** [dialog] (1 OO fields) → WO: btn-datetime
+- ✅ L4 **headerfooter.dlg-date-time** [dialog] (1 OO fields) → WO: btn-datetime
 
 ## page — 54 features (L0:0 L1:35 L3:0)
 - 🔲 L1 **page.wrapping** [control] → WO: Wrapping
@@ -308,12 +308,12 @@ LOUD as a divergence row (never a silent stub).
 - 🔲 L1 **references.add-text** [control] → WO: btn-addtext
 - 🔲 L1 **references.bookmark** [control] → WO: bookmark-dialog
 - 🔲 L1 **references.cross-reference** [control] → WO: crossref-dialog
-- 🔲 L1 **references.dlg-bookmarks** [dialog] (2 OO fields) → WO: bookmark-dialog
-- 🔲 L1 **references.dlg-insert-caption** [dialog] (8 OO fields) → WO: insertCaption
-- 🔲 L1 **references.dlg-cross-reference** [dialog] (5 OO fields) → WO: crossref-dialog
 - ✅ L2 **references.footnote** [control] → WO: insertFootnote
 - ✅ L2 **references.caption** [control] → WO: insertCaption
 - ✅ L3 **references.link** [control] → WO: link
+- ✅ L4 **references.dlg-bookmarks** [dialog] (2 OO fields) → WO: bookmark-dialog
+- ✅ L4 **references.dlg-insert-caption** [dialog] (8 OO fields) → WO: insertCaption
+- ✅ L4 **references.dlg-cross-reference** [dialog] (5 OO fields) → WO: crossref-dialog
 - ✅ L4 **dialog.link-dialog.l4** [dialog] (2 OO fields) → WO: link-dialog
 - ✅ L4 **dialog.bookmark-dialog.l4** [dialog] (1 OO fields) → WO: bookmark-l4 (bookmark-dialog-l4.test.mjs)
 - ✅ L4 **dialog.toc-dialog.l4** [dialog] (7 OO fields) → WO: toc-l4 (toc-dialog-l4.test.mjs)

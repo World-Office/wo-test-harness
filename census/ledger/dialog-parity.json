@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-10T06:37:06.497342",
+ "generated": "2026-12-10T15:31:37.528957",
  "source": {
   "oo": "census/census-oo-dialogs.json",
   "wo": "census/census/census-wo-dialogs.json",
@@ -12,12 +12,12 @@
   }
  },
  "summary": {
-  "probed": 5,
+  "probed": 1,
   "parity": 1,
   "leptos-contract": {
-   "dialogs": 8,
-   "entries": 13,
-   "parity": 13
+   "dialogs": 14,
+   "entries": 19,
+   "parity": 19
   }
  },
  "dialogs": [
@@ -417,6 +417,55 @@
    "note": "leptos-contract:link — 10/10 golden fields carried (behaviour pass); no deferred fields"
   },
   {
+   "feature": "references.dlg-insert-caption",
+   "source": "leptos-contract",
+   "dialog": "caption",
+   "covered": 7,
+   "total": 8,
+   "deferred": [
+    "textInsert"
+   ],
+   "missing": [],
+   "undeclared": [],
+   "behaviour": "pass",
+   "checks": 20,
+   "parity": true,
+   "mapping": {
+    "textCaption": "#caption-text",
+    "textLabel": "#caption-label",
+    "textExclude": "#caption-exclude-label",
+    "textNumbering": "#caption-numbering",
+    "textChapterInc": "#caption-include-chapter",
+    "textChapter": "#caption-chapter-style",
+    "textSeparator": "#caption-separator"
+   },
+   "note": "leptos-contract:caption — 7/8 golden fields carried (behaviour pass); 1 deferred declared: textInsert"
+  },
+  {
+   "feature": "table.dlg-table-of-figures",
+   "source": "leptos-contract",
+   "dialog": "figures",
+   "covered": 6,
+   "total": 7,
+   "deferred": [
+    "textStyles"
+   ],
+   "missing": [],
+   "undeclared": [],
+   "behaviour": "pass",
+   "checks": 21,
+   "parity": true,
+   "mapping": {
+    "strShowPages": "#tof-show-pages",
+    "strAlign": "#tof-right-align",
+    "textLeader": "#tof-leader",
+    "strLinksOF": "#toc-links-of",
+    "textBuildTableOF": "#tof-build-caption",
+    "strFullCaption": "#toc-full-caption"
+   },
+   "note": "leptos-contract:figures — 6/7 golden fields carried (behaviour pass); 1 deferred declared: textStyles"
+  },
+  {
    "feature": "dialog.columns-dialog.l4",
    "source": "leptos-contract",
    "dialog": "columns",
@@ -503,6 +552,27 @@
    "note": "leptos-contract:size — 5/5 golden fields carried (behaviour pass); no deferred fields"
   },
   {
+   "feature": "references.dlg-cross-reference",
+   "source": "leptos-contract",
+   "dialog": "crossref",
+   "covered": 5,
+   "total": 5,
+   "deferred": [],
+   "missing": [],
+   "undeclared": [],
+   "behaviour": "pass",
+   "checks": 18,
+   "parity": true,
+   "mapping": {
+    "txtType": "#crossref-type",
+    "txtReference": "#crossref-target",
+    "textInsertAs": "#crossref-link",
+    "textIncludeAbove": "#crossref-above-below",
+    "textSeparate": "#crossref-separate"
+   },
+   "note": "leptos-contract:crossref — 5/5 golden fields carried (behaviour pass); no deferred fields"
+  },
+  {
    "feature": "insert.dlg-symbol",
    "oo_title": "Symbol",
    "wo_dialog": "symbol-dialog",
@@ -528,121 +598,58 @@
    "parity": true
   },
   {
-   "feature": "table.dlg-table-of-figures",
-   "oo_title": "Table of figures",
-   "wo_dialog": "tableoffigures-dialog",
-   "covered": 1,
-   "total": 7,
-   "missing": [
-    "Show page numbers",
-    "Right align page numbers",
-    "Leader",
-    "Format table of figures as links",
-    "Build table of figures from",
-    "Include label and number"
-   ],
-   "extra_wo": [
-    "Label"
-   ],
+   "feature": "headerfooter.dlg-date-time",
+   "source": "leptos-contract",
+   "dialog": "datetime",
+   "covered": 2,
+   "total": 2,
+   "deferred": [],
+   "missing": [],
+   "undeclared": [],
+   "behaviour": "pass",
+   "checks": 28,
+   "parity": true,
    "mapping": {
-    "Styles": "Style"
+    "textFormat": "#datetime-format",
+    "textUpdate": "#datetime-update"
    },
-   "buttons": {
-    "oo": [
-     "OK",
-     "Cancel"
-    ],
-    "wo": [
-     "Cancel",
-     "Insert"
-    ]
-   },
-   "parity": false
-  },
-  {
-   "feature": "references.dlg-cross-reference",
-   "oo_title": "Cross-reference",
-   "wo_dialog": "crossref-dialog",
-   "covered": 0,
-   "total": 5,
-   "missing": [
-    "Reference type",
-    "Insert reference to",
-    "Insert as link",
-    "Include above/below",
-    "Separate numbers with"
-   ],
-   "extra_wo": [
-    "Target bookmark",
-    "Display text"
-   ],
-   "mapping": {},
-   "buttons": {
-    "oo": [
-     "Insert",
-     "Close"
-    ],
-    "wo": [
-     "Cancel",
-     "Insert"
-    ]
-   },
-   "parity": false
+   "note": "leptos-contract:datetime — 2/2 golden fields carried (behaviour pass); no deferred fields"
   },
   {
    "feature": "page.dlg-hyphenation",
-   "oo_title": "Hyphenation",
-   "wo_dialog": "hyphenation-dialog",
-   "covered": 0,
+   "source": "leptos-contract",
+   "dialog": "hyphenation",
+   "covered": 2,
    "total": 2,
-   "missing": [
-    "Automatically hyphenate document",
-    "Hyphenate words in CAPS"
-   ],
-   "extra_wo": [
-    "Hyphenation"
-   ],
-   "mapping": {},
-   "buttons": {
-    "oo": [
-     "OK",
-     "Cancel"
-    ],
-    "wo": [
-     "Cancel",
-     "OK"
-    ]
+   "deferred": [],
+   "missing": [],
+   "undeclared": [],
+   "behaviour": "pass",
+   "checks": 21,
+   "parity": true,
+   "mapping": {
+    "textAuto": "#hyphen-auto",
+    "textCaps": "#hyphen-caps"
    },
-   "parity": false
+   "note": "leptos-contract:hyphenation — 2/2 golden fields carried (behaviour pass); no deferred fields"
   },
   {
    "feature": "references.dlg-bookmarks",
-   "oo_title": "Bookmarks",
-   "wo_dialog": "bookmark-dialog",
-   "covered": 0,
+   "source": "leptos-contract",
+   "dialog": "bookmarks",
+   "covered": 2,
    "total": 2,
-   "missing": [
-    "Sort by",
-    "Hidden bookmarks"
-   ],
-   "extra_wo": [
-    "Name"
-   ],
-   "mapping": {},
-   "buttons": {
-    "oo": [
-     "Add",
-     "Go to",
-     "Get link",
-     "Delete",
-     "Close"
-    ],
-    "wo": [
-     "Cancel",
-     "Insert"
-    ]
+   "deferred": [],
+   "missing": [],
+   "undeclared": [],
+   "behaviour": "pass",
+   "checks": 24,
+   "parity": true,
+   "mapping": {
+    "textSort": "#bookmarks-sort",
+    "textHidden": "#bookmarks-hidden"
    },
-   "parity": false
+   "note": "leptos-contract:bookmarks — 2/2 golden fields carried (behaviour pass); no deferred fields"
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-10T06:37:41.860217",
+ "generated": "2026-12-10T15:31:39.637420",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -4340,7 +4340,8 @@
     "2 OO fields: Automatically hyphenate document, Hyphenate words in CAPS",
     "L4 live probe (hyphenation-dialog-l4.test.mjs): Automatic + OK plants body div.hyphenation[data-mode=automatic] (flat HTML) which the converters round-trip to DOCX; None removes it; Cancel mutates nothing",
     "L4 fidelity: every probe check passed (9/9 — field contract + apply semantics + negative paths, live-verified against the running editor)",
-    "declared divergence: OO \"Hyphenate words in CAPS\" checkbox has no WO counterpart"
+    "declared divergence: OO \"Hyphenate words in CAPS\" checkbox has no WO counterpart",
+    "L4 re-score (leptos-contract:hyphenation): 2/2 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)"
    ]
   },
   {
@@ -4369,9 +4370,10 @@
     "match": "bookmark-dialog",
     "where": "dialog:bookmark-dialog"
    },
-   "level": 1,
+   "level": 4,
    "evidence": [
-    "2 OO fields: Sort by, Hidden bookmarks"
+    "2 OO fields: Sort by, Hidden bookmarks",
+    "L4 re-score (leptos-contract:bookmarks): 2/2 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)"
    ]
   },
   {
@@ -4405,9 +4407,10 @@
     "match": "insertCaption",
     "where": "tab:references"
    },
-   "level": 1,
+   "level": 4,
    "evidence": [
-    "8 OO fields: Caption, Insert, Label, Exclude label from caption, Numbering, Include chapter number, Chapter starts with style, Use separator"
+    "8 OO fields: Caption, Insert, Label, Exclude label from caption, Numbering, Include chapter number, Chapter starts with style, Use separator",
+    "L4 re-score (leptos-contract:caption): 7/8 dialog-contract golden fields carried, behaviour pass; 1 deferred declared: textInsert (supersedes the legacy dialog-parity.py census join for this row)"
    ]
   },
   {
@@ -4436,9 +4439,10 @@
     "match": "crossref-dialog",
     "where": "dialog:crossref-dialog"
    },
-   "level": 1,
+   "level": 4,
    "evidence": [
-    "5 OO fields: Reference type, Insert reference to, Insert as link, Include above/below, Separate numbers with"
+    "5 OO fields: Reference type, Insert reference to, Insert as link, Include above/below, Separate numbers with",
+    "L4 re-score (leptos-contract:crossref): 5/5 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)"
    ]
   },
   {
@@ -4469,9 +4473,10 @@
     "match": "tableoffigures-dialog",
     "where": "dialog:tableoffigures-dialog"
    },
-   "level": 1,
+   "level": 4,
    "evidence": [
-    "7 OO fields: Show page numbers, Right align page numbers, Leader, Format table of figures as links, Build table of figures from, Include label and number, Styles"
+    "7 OO fields: Show page numbers, Right align page numbers, Leader, Format table of figures as links, Build table of figures from, Include label and number, Styles",
+    "L4 re-score (leptos-contract:figures): 6/7 dialog-contract golden fields carried, behaviour pass; 1 deferred declared: textStyles (supersedes the legacy dialog-parity.py census join for this row)"
    ]
   },
   {
@@ -4565,10 +4570,11 @@
     "match": "btn-datetime",
     "where": "tab:insert"
    },
-   "level": 3,
+   "level": 4,
    "evidence": [
     "1 OO fields: Update automatically",
-    "L3 roundtrip ok [btn-datetime]: marker \"2026-11-02\" survived html->docx->html"
+    "L3 roundtrip ok [btn-datetime]: marker \"2026-11-02\" survived html->docx->html",
+    "L4 re-score (leptos-contract:datetime): 2/2 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)"
    ]
   },
   {

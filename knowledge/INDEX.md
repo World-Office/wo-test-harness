@@ -12,7 +12,7 @@ Search it: `cd wo-test-harness && python3 knowledge/kb.py "your question"`
 | Register | Path | Contents |
 |---|---|---|
 | Feature register | `harness-graph/features.yaml` (+ `graph.json` via `seed.py`) | Every parity feature F-###, `parity: full\|partial\|missing`, `fidelity: L0–L4`, COVERS edges to tests; `select-tests.py` maps a diff → affected e2e tests (CI) |
-| Ledger (census) | `census/ledger/` (+ `census/ledger/build.py`) | 542 rows, fidelity scores L0–L4 per control; the "is anything missing" oracle |
+| Ledger (census) | `census/ledger/` (+ `census/ledger/build.py`) | 543 rows, fidelity scores L0–L4 per control; the "is anything missing" oracle |
 | Behavioral inventory | `census/behavioral-inventory.md` | BEH-01..16+ behavioral test types (live-editor input → asserted state); status flips are obvious PRs |
 | Gap triage | `census/ledger-gap.py`, `census/visual-triage.py` | Advisory AI/vision-LLM escalations; flip deliberately WITH the register row |
 | Architecture | `server/docs/arc42/` (13 docs) + `docs/arc42/` (harness) | The drawn architecture, decisions (09), risks (11), glossary (12) |
@@ -38,7 +38,11 @@ Search it: `cd wo-test-harness && python3 knowledge/kb.py "your question"`
   ins/review = 93% w/ 1 missing each, 0 findings, height 108 vs OO 116);
   fullframe pixel-diff ≥ 90 (827×1064 match); gaps 0/214; spec --check up to
   date (12 tabs / 56 groups / 205 controls).
-- Ledger: **L0 = 0** (L1 319 · L2 146 · L3 37 · L4 32); roundtrip 13/13.
+- Ledger: **L0 = 0** (L1 314 · L2 149 · L3 36 · L4 44); roundtrip 31/31. Dialog rows are
+  re-scored from the Leptos editor's dialog-contract results
+  (`server-leptos-port tests/parity/dialog-contract-results.json`) via
+  `census/ledger/leptos-contract.py` — 14 dialogs, 19/19 ledger rows at parity; the
+  leptos entries supersede the legacy `dialog-parity.py` census join per row.
 - AI: `gate/ai-roundtrip.sh` ALL PASS; provider default
   `AI_BASE_URL=http://192.168.42.20:4000/v1` (single litellm, no new gateway;
   key via `AI_API_KEY`/`LITELLM_API_KEY`); endpoints `GET /ai/config`,
