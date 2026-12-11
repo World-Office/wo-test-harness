@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-11T12:13:54.243868",
+ "generated": "2026-12-11T20:15:51.704448",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -10,9 +10,9 @@
  ],
  "totals": {
   "L0": 0,
-  "L1": 325,
-  "L2": 160,
-  "L3": 25,
+  "L1": 215,
+  "L2": 259,
+  "L3": 36,
   "L4": 33
  },
  "features": [
@@ -33,7 +33,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-file' (label 'File') on ribbon-tabs replaces retired React selector 'btn-textfile'"
+    "L2 acts (contract PASS): file.file asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-file' (label 'File') on ribbon-tabs replaces retired React selector 'btn-textfile' — the prior evidence ('L2 acts (contract PASS): file.file asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -54,7 +55,8 @@
    "level": 1,
    "evidence": [
     "WO backstage open/new/history panes cover recents",
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-home' (label 'Home') on ribbon-tabs replaces retired React selector 'tab:home'"
+    "L2 acts (contract PASS): file.home asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-home' (label 'Home') on ribbon-tabs replaces retired React selector 'tab:home' — the prior evidence ('WO backstage open/new/history panes cover recents…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -115,7 +117,8 @@
    "level": 1,
    "evidence": [
     "WO Layout tab (margins/orientation/size/columns) + page-setup-dialog",
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-layout' (label 'Layout') on ribbon-tabs replaces retired React selector 'tab:layout'"
+    "L2 acts (contract PASS): file.layout asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-layout' (label 'Layout') on ribbon-tabs replaces retired React selector 'tab:layout' — the prior evidence ('WO Layout tab (margins/orientation/size/columns) + page-setup-dialog…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -136,7 +139,8 @@
    "level": 1,
    "evidence": [
     "WO References tab (TOC/footnotes/endnotes/captions/crossrefs)",
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-references' (label 'References') on ribbon-tabs replaces retired React selector 'tab:references'"
+    "L2 acts (contract PASS): file.references asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-references' (label 'References') on ribbon-tabs replaces retired React selector 'tab:references' — the prior evidence ('WO References tab (TOC/footnotes/endnotes/captions/crossrefs)…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -157,7 +161,8 @@
    "level": 1,
    "evidence": [
     "WO Collaboration tab (co-editing/track-changes/chat/compare)",
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-collaboration' (label 'Collaboration') on ribbon-tabs replaces retired React selector 'tab:collaboration'"
+    "L2 acts (contract PASS): file.collaboration asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-collaboration' (label 'Collaboration') on ribbon-tabs replaces retired React selector 'tab:collaboration' — the prior evidence ('WO Collaboration tab (co-editing/track-changes/chat/compare)…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -271,7 +276,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='find' (label 'Find') on tab:home replaces retired React selector 'btn-find'"
+    "L2 acts (contract PASS): file.find-ctrl-f asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='find' (label 'Find') on tab:home replaces retired React selector 'btn-find' — the prior evidence ('L2 acts (contract PASS): file.find-ctrl-f asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -291,7 +297,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='copy' (label 'Copy') on tab:home replaces retired React selector 'btn-copy'"
+    "L2 acts (contract PASS): file.copy-ctrl-insert asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='copy' (label 'Copy') on tab:home replaces retired React selector 'btn-copy' — the prior evidence ('L2 acts (contract PASS): file.copy-ctrl-insert asserted via parity run…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -311,7 +318,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='paste' (label 'Paste') on tab:home replaces retired React selector 'btn-paste'"
+    "L2 acts (contract PASS): file.paste-ctrl-v asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='paste' (label 'Paste') on tab:home replaces retired React selector 'btn-paste' — the prior evidence ('L2 acts (contract PASS): file.paste-ctrl-v asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -331,7 +339,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='cut' (label 'Cut') on tab:home replaces retired React selector 'btn-cut'"
+    "L2 acts (contract PASS): file.cut-ctrl-x asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='cut' (label 'Cut') on tab:home replaces retired React selector 'btn-cut' — the prior evidence ('L2 acts (contract PASS): file.cut-ctrl-x asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -409,8 +418,10 @@
     "match": "font-size",
     "where": "tab:home"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): formatting.increment-font-size-ctrl asserted via parity runner"
+   ]
   },
   {
    "feature": "formatting.decrement-font-size-ctrl",
@@ -427,8 +438,10 @@
     "match": "font-size",
     "where": "tab:home"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): formatting.decrement-font-size-ctrl asserted via parity runner"
+   ]
   },
   {
    "feature": "formatting.change-case",
@@ -469,7 +482,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:bold mutated #editor DOM: STRONG",
-    "L3 roundtrip ok [bold]: leptos roundtrip 2026-12-11: marker /fo:font-weight=\"bold\"/ preserved in the saved package (content.xml/styles.xml); los"
+    "L3 roundtrip ok [bold]: leptos roundtrip 2026-12-11: marker /\"bold\"\\s*:\\s*true/ survived editor model -> canonical ODT save -> odt->html -> html"
    ]
   },
   {
@@ -490,7 +503,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:italic mutated #editor DOM: H1:+SPAN",
-    "L3 roundtrip ok [italic]: leptos roundtrip 2026-12-11: marker /fo:font-style=\"italic\"/ preserved in the saved package (content.xml/styles.xml); lo"
+    "L3 roundtrip ok [italic]: leptos roundtrip 2026-12-11: marker /\"italic\"\\s*:\\s*true/ survived editor model -> canonical ODT save -> odt->html -> ht"
    ]
   },
   {
@@ -511,7 +524,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:underline mutated #editor DOM: I:+U",
-    "L3 roundtrip ok [underline]: leptos roundtrip 2026-12-11: marker /style:text-underline-style/ preserved in the saved package (content.xml/styles.xml)"
+    "L3 roundtrip ok [underline]: leptos roundtrip 2026-12-11: marker /\"underline\"\\s*:\\s*\"Single\"/ survived editor model -> canonical ODT save -> odt->htm"
    ]
   },
   {
@@ -532,7 +545,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:strikeThrough mutated #editor DOM: U",
-    "L3 roundtrip ok [strikeThrough]: leptos roundtrip 2026-12-11: marker /style:text-line-through-style/ preserved in the saved package (content.xml/styles.x"
+    "L3 roundtrip ok [strikeThrough]: leptos roundtrip 2026-12-11: marker /\"strikethrough\"\\s*:\\s*true/ survived editor model -> canonical ODT save -> odt->htm"
    ]
   },
   {
@@ -550,9 +563,10 @@
     "match": "superscript",
     "where": "tab:home"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts (live probe ?): cmd:superscript mutated #editor DOM: STRIKE:+SUP"
+    "L2 acts (live probe ?): cmd:superscript mutated #editor DOM: STRIKE:+SUP",
+    "L3 roundtrip ok [superscript]: leptos roundtrip 2026-12-11: marker /\"vertical_alignment\"\\s*:\\s*\"Superscript\"/ survived editor model -> canonical ODT sa"
    ]
   },
   {
@@ -570,9 +584,10 @@
     "match": "subscript",
     "where": "tab:home"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts (live probe ?): cmd:subscript mutated #editor DOM: SUP"
+    "L2 acts (live probe ?): cmd:subscript mutated #editor DOM: SUP",
+    "L3 roundtrip ok [subscript]: leptos roundtrip 2026-12-11: marker /\"vertical_alignment\"\\s*:\\s*\"Subscript\"/ survived editor model -> canonical ODT save"
    ]
   },
   {
@@ -595,8 +610,10 @@
     "match": "highlight-color",
     "where": "tab:home"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): formatting.highlight-color asserted via parity runner"
+   ]
   },
   {
    "feature": "formatting.font-color",
@@ -618,8 +635,10 @@
     "match": "text-color",
     "where": "tab:home"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): formatting.font-color asserted via parity runner"
+   ]
   },
   {
    "feature": "formatting.clear-style",
@@ -691,7 +710,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): formatting.numbering asserted via parity runner",
-    "L3 roundtrip ok [insertOrderedList]: leptos roundtrip 2026-12-11: marker /text:list/ preserved in the saved package (content.xml/styles.xml); lost downstream"
+    "L3 roundtrip ok [insertOrderedList]: leptos roundtrip 2026-12-11: marker /\"num_id\"\\s*:\\s*[1-9]/ survived editor model -> canonical ODT save -> odt->html -> h"
    ]
   },
   {
@@ -749,9 +768,10 @@
     "match": "indent",
     "where": "tab:home"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts (live probe ?): cmd:indent mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)"
+    "L2 acts (live probe ?): cmd:indent mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)",
+    "L3 roundtrip ok [indent]: leptos roundtrip 2026-12-11: marker /\"ilvl\"\\s*:\\s*1|margin-left/ survived editor model -> canonical ODT save -> odt->htm"
    ]
   },
   {
@@ -830,9 +850,10 @@
     "match": "justifyCenter",
     "where": "tab:home"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts (contract PASS): formatting.align-center-ctrl-e asserted via parity runner"
+    "L2 acts (contract PASS): formatting.align-center-ctrl-e asserted via parity runner",
+    "L3 roundtrip ok [justifyCenter]: leptos roundtrip 2026-12-11: marker /\"alignment\"\\s*:\\s*\"Center\"/ survived editor model -> canonical ODT save -> odt->htm"
    ]
   },
   {
@@ -850,9 +871,10 @@
     "match": "justifyRight",
     "where": "tab:home"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts (contract PASS): formatting.align-right-ctrl-r asserted via parity runner"
+    "L2 acts (contract PASS): formatting.align-right-ctrl-r asserted via parity runner",
+    "L3 roundtrip ok [justifyRight]: leptos roundtrip 2026-12-11: marker /\"alignment\"\\s*:\\s*\"Right\"/ survived editor model -> canonical ODT save -> odt->html"
    ]
   },
   {
@@ -870,9 +892,10 @@
     "match": "justifyFull",
     "where": "tab:home"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts (contract PASS): formatting.justified-ctrl-j asserted via parity runner"
+    "L2 acts (contract PASS): formatting.justified-ctrl-j asserted via parity runner",
+    "L3 roundtrip ok [justifyFull]: leptos roundtrip 2026-12-11: marker /\"alignment\"\\s*:\\s*\"Both\"/ survived editor model -> canonical ODT save -> odt->html "
    ]
   },
   {
@@ -968,7 +991,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='replace' (label 'Replace') on tab:home replaces retired React selector 'btn-replace'"
+    "L2 acts (contract PASS): formatting.replace-ctrl-h asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='replace' (label 'Replace') on tab:home replaces retired React selector 'btn-replace' — the prior evidence ('L2 acts (contract PASS): formatting.replace-ctrl-h asserted via parity…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -1025,8 +1049,10 @@
     "match": "Breaks",
     "where": "tab:insert"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): insert.breaks asserted via parity runner"
+   ]
   },
   {
    "feature": "table.table",
@@ -1045,6 +1071,7 @@
    },
    "level": 3,
    "evidence": [
+    "L2 acts (contract PASS): table.table asserted via parity runner",
     "L3 roundtrip ok [btn-table]: leptos roundtrip 2026-12-11: marker /\"kind\"\\s*:\\s*\"table\"/ survived editor model -> canonical ODT save -> odt->html -> h"
    ]
   },
@@ -1090,7 +1117,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-shape' (label 'Form (Shape)') on tab:insert replaces retired React selector 'insertObject'"
+    "L2 acts (contract PASS): insert.shape asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-shape' (label 'Form (Shape)') on tab:insert replaces retired React selector 'insertObject' — the prior evidence ('L2 acts (contract PASS): insert.shape asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -1110,7 +1138,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-smart-art' (label 'SmartArt') on tab:insert replaces retired React selector 'btn-smartart'"
+    "L2 acts (contract PASS): insert.smartart asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-smart-art' (label 'SmartArt') on tab:insert replaces retired React selector 'btn-smartart' — the prior evidence ('L2 acts (contract PASS): insert.smartart asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -1130,7 +1159,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-chart' (label 'Chart') on tab:insert replaces retired React selector 'insertObject'"
+    "L2 acts (contract PASS): chart.chart asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-chart' (label 'Chart') on tab:insert replaces retired React selector 'insertObject' — the prior evidence ('L2 acts (contract PASS): chart.chart asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -1168,8 +1198,10 @@
     "match": "link",
     "where": "tab:references"
    },
-   "level": 1,
-   "evidence": []
+   "level": 3,
+   "evidence": [
+    "L3 roundtrip ok [link]: leptos roundtrip 2026-12-11: marker /\"hyperlink_rid\"\\s*:\\s*\"rId|example\\.com/ survived editor model -> canonical ODT sav"
+   ]
   },
   {
    "feature": "headerfooter.header-footer",
@@ -1191,9 +1223,10 @@
     "match": "insertHeaderFooter",
     "where": "tab:insert"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts (live probe ?): cmd:insertHeaderFooter mutated #editor DOM: DIV:+HEADER"
+    "L2 acts (live probe ?): cmd:insertHeaderFooter mutated #editor DOM: DIV:+HEADER",
+    "L3 roundtrip ok [insertHeaderFooter]: leptos roundtrip 2026-12-11: marker /WO RT header text/ survived editor model -> canonical ODT save -> odt->html -> html"
    ]
   },
   {
@@ -1211,9 +1244,10 @@
     "match": "insertPageNumber",
     "where": "tab:insert"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts (live probe ?): cmd:insertPageNumber mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)"
+    "L2 acts (live probe ?): cmd:insertPageNumber mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)",
+    "L3 roundtrip ok [insertPageNumber]: leptos roundtrip 2026-12-11: marker /PAGE/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fre"
    ]
   },
   {
@@ -1293,6 +1327,7 @@
    },
    "level": 3,
    "evidence": [
+    "L2 acts (contract PASS): insert.date-time asserted via parity runner",
     "L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> canonical ODT save -> odt->html -> html->docx ",
     "surface re-point, level kept (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='date-time-dialog' (label 'Date and time ...') on tab:insert replaces retired React selector 'btn-datetime'; behaviour evidence is current (L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> cano)"
    ]
@@ -1314,7 +1349,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='text-from-file' (label 'Text from File') on tab:insert replaces retired React selector 'btn-textfile'"
+    "L2 acts (contract PASS): insert.text-from-file asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='text-from-file' (label 'Text from File') on tab:insert replaces retired React selector 'btn-textfile' — the prior evidence ('L2 acts (contract PASS): insert.text-from-file asserted via parity run…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -1732,7 +1768,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='page-color' (label 'Page Color') on tab:layout replaces retired React selector 'btn-multipage'"
+    "L2 acts (contract PASS): page.page-color asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='page-color' (label 'Page Color') on tab:layout replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): page.page-color asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -1792,7 +1829,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='add-toc-text' (label 'Add Text') on tab:references replaces retired React selector 'btn-addtext'"
+    "L2 acts (contract PASS): references.add-text asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='add-toc-text' (label 'Add Text') on tab:references replaces retired React selector 'btn-addtext' — the prior evidence ('L2 acts (contract PASS): references.add-text asserted via parity runne…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -1855,8 +1893,10 @@
     "match": "link",
     "where": "tab:references"
    },
-   "level": 1,
-   "evidence": []
+   "level": 3,
+   "evidence": [
+    "L3 roundtrip ok [link]: leptos roundtrip 2026-12-11: marker /\"hyperlink_rid\"\\s*:\\s*\"rId|example\\.com/ survived editor model -> canonical ODT sav"
+   ]
   },
   {
    "feature": "references.bookmark",
@@ -1911,8 +1951,10 @@
     "match": "crossref-dialog",
     "where": "dialog:crossref-dialog"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): references.cross-reference asserted via parity runner"
+   ]
   },
   {
    "feature": "table.table-of-figures",
@@ -1949,8 +1991,10 @@
     "match": "coedit-mode",
     "where": "tab:collaboration"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): review.co-editing-mode asserted via parity runner"
+   ]
   },
   {
    "feature": "review.add-comment",
@@ -2208,8 +2252,10 @@
     "match": "mailMerge",
     "where": "tab:collaboration"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): file.mail-merge asserted via parity runner"
+   ]
   },
   {
    "feature": "protect.encrypt",
@@ -2288,7 +2334,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-fit-to-page' (label 'Fit to page') on tab:view replaces retired React selector 'btn-multipage'"
+    "L2 acts (contract PASS): view.fit-to-page asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-fit-to-page' (label 'Fit to page') on tab:view replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): view.fit-to-page asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -2348,7 +2395,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-multiple-pages' (label 'Multiple pages') on tab:view replaces retired React selector 'btn-multipage'"
+    "L2 acts (contract PASS): view.multiple-pages asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-multiple-pages' (label 'Multiple pages') on tab:view replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): view.multiple-pages asserted via parity runne…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -2366,8 +2414,10 @@
     "match": "view-theme-select",
     "where": "tab:view"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): view.interface-theme asserted via parity runner"
+   ]
   },
   {
    "feature": "view.dark-document",
@@ -2406,8 +2456,9 @@
    },
    "level": 1,
    "evidence": [
+    "L2 acts (contract PASS): macros.macros asserted via parity runner",
     "registered park (plan C12): btn-macro-menu emits wo:macro event markers only — no macro engine",
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='macros' (label 'Macros') on tab:view replaces retired React selector 'btn-macro-menu'"
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='macros' (label 'Macros') on tab:view replaces retired React selector 'btn-macro-menu' — the prior evidence ('L2 acts (contract PASS): macros.macros asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ],
    "divergence": "registered"
   },
@@ -2426,8 +2477,9 @@
     "match": "Record macro",
     "where": "menu:btn-macro-menu"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
+    "L2 acts (contract PASS): macros.record-macro asserted via parity runner",
     "registered park (plan C12): btn-macro-record is a wo:macro marker stub"
    ],
    "divergence": "registered"
@@ -2504,8 +2556,10 @@
     "match": "photoEditor",
     "where": "tab:plugins"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): image.photo-editor asserted via parity runner"
+   ]
   },
   {
    "feature": "plugins.youtube",
@@ -2688,9 +2742,10 @@
     "match": "insertPageNumber",
     "where": "tab:insert"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts (live probe ?): cmd:insertPageNumber mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)"
+    "L2 acts (live probe ?): cmd:insertPageNumber mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)",
+    "L3 roundtrip ok [insertPageNumber]: leptos roundtrip 2026-12-11: marker /PAGE/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fre"
    ]
   },
   {
@@ -2710,6 +2765,7 @@
    },
    "level": 3,
    "evidence": [
+    "L2 acts (contract PASS): headerfooter.date-time asserted via parity runner",
     "L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> canonical ODT save -> odt->html -> html->docx ",
     "surface re-point, level kept (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-date-time' (label 'Date & Time') on tab:layout replaces retired React selector 'btn-datetime'; behaviour evidence is current (L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> cano)"
    ]
@@ -2751,7 +2807,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='close-header-footer' (label 'Close') on tab:layout replaces retired React selector 'btn-hf-close'"
+    "L2 acts (contract PASS): headerfooter.close asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='close-header-footer' (label 'Close') on tab:layout replaces retired React selector 'btn-hf-close' — the prior evidence ('L2 acts (contract PASS): headerfooter.close asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -2906,8 +2963,10 @@
     "match": "chartEditData",
     "where": "tab:chart-design"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): chart.edit-data asserted via parity runner"
+   ]
   },
   {
    "feature": "chart.update-data",
@@ -2960,8 +3019,10 @@
     "match": "chartSettings",
     "where": "tab:chart-design"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): chart.advanced-settings asserted via parity runner"
+   ]
   },
   {
    "feature": "chart.wrapping",
@@ -3244,8 +3305,10 @@
     "match": "Fractions",
     "where": "menu:Symbols ▾"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): insert.fractions asserted via parity runner"
+   ]
   },
   {
    "feature": "insert.scripts",
@@ -3262,8 +3325,10 @@
     "match": "Scripts",
     "where": "menu:Symbols ▾"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): insert.scripts asserted via parity runner"
+   ]
   },
   {
    "feature": "insert.radicals",
@@ -3280,8 +3345,10 @@
     "match": "Radicals",
     "where": "menu:Symbols ▾"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): insert.radicals asserted via parity runner"
+   ]
   },
   {
    "feature": "insert.integrals",
@@ -3298,8 +3365,10 @@
     "match": "Integrals",
     "where": "menu:Symbols ▾"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): insert.integrals asserted via parity runner"
+   ]
   },
   {
    "feature": "insert.large-operators",
@@ -3316,8 +3385,10 @@
     "match": "Large operators",
     "where": "menu:Symbols ▾"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): insert.large-operators asserted via parity runner"
+   ]
   },
   {
    "feature": "insert.brackets",
@@ -3334,8 +3405,10 @@
     "match": "Brackets",
     "where": "menu:Symbols ▾"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): insert.brackets asserted via parity runner"
+   ]
   },
   {
    "feature": "insert.functions",
@@ -3352,8 +3425,10 @@
     "match": "Functions",
     "where": "menu:Symbols ▾"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): insert.functions asserted via parity runner"
+   ]
   },
   {
    "feature": "insert.accents",
@@ -3370,8 +3445,10 @@
     "match": "Accents",
     "where": "menu:Symbols ▾"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): insert.accents asserted via parity runner"
+   ]
   },
   {
    "feature": "insert.limits-and-logarithms",
@@ -3388,8 +3465,10 @@
     "match": "Limits and logarithms",
     "where": "menu:Symbols ▾"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): insert.limits-and-logarithms asserted via parity runner"
+   ]
   },
   {
    "feature": "insert.operators",
@@ -3406,8 +3485,10 @@
     "match": "Operators",
     "where": "menu:Symbols ▾"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): insert.operators asserted via parity runner"
+   ]
   },
   {
    "feature": "insert.matrices",
@@ -3424,8 +3505,10 @@
     "match": "Matrices",
     "where": "menu:Symbols ▾"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): insert.matrices asserted via parity runner"
+   ]
   },
   {
    "feature": "page.last-custom",
@@ -3442,8 +3525,10 @@
     "match": "Last Custom",
     "where": "menu:Margins"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): page.last-custom asserted via parity runner"
+   ]
   },
   {
    "feature": "page.normal",
@@ -3786,7 +3871,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='page-size' (label 'Größe (Size)') on tab:layout replaces retired React selector 'btn-multipage'"
+    "L2 acts (contract PASS): page.custom-page-size asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='page-size' (label 'Größe (Size)') on tab:layout replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): page.custom-page-size asserted via parity run…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -4306,6 +4392,7 @@
    "evidence": [
     "3 OO fields: Preset, Width, Height",
     "3 OO fields: Preset, Width, Height",
+    "L2 acts (contract PASS): page.dlg-page-size asserted via parity runner",
     "L4 re-score (leptos-contract:size): 5/5 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)",
     "surface re-point (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='page-size-dialog' (label 'Size ...') on tab:layout replaces retired React selector 'btn-multipage'; level kept on the row's leptos-contract evidence"
    ]
@@ -4481,6 +4568,7 @@
    "level": 4,
    "evidence": [
     "8 OO fields: Caption, Insert, Label, Exclude label from caption, Numbering, Include chapter number, Chapter starts with style, Use separator",
+    "L2 acts (contract PASS): references.dlg-insert-caption asserted via parity runner",
     "L4 re-score (leptos-contract:caption): 7/8 dialog-contract golden fields carried, behaviour pass; 1 deferred declared: textInsert (supersedes the legacy dialog-parity.py census join for this row)"
    ]
   },
@@ -4513,6 +4601,7 @@
    "level": 4,
    "evidence": [
     "5 OO fields: Reference type, Insert reference to, Insert as link, Include above/below, Separate numbers with",
+    "L2 acts (contract PASS): references.dlg-cross-reference asserted via parity runner",
     "L4 re-score (leptos-contract:crossref): 5/5 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)"
    ]
   },
@@ -4547,6 +4636,7 @@
    "level": 4,
    "evidence": [
     "7 OO fields: Show page numbers, Right align page numbers, Leader, Format table of figures as links, Build table of figures from, Include label and number, Styles",
+    "L2 acts (contract PASS): table.dlg-table-of-figures asserted via parity runner",
     "L4 re-score (leptos-contract:figures): 6/7 dialog-contract golden fields carried, behaviour pass; 1 deferred declared: textStyles (supersedes the legacy dialog-parity.py census join for this row)"
    ]
   },
@@ -4581,6 +4671,7 @@
    "level": 4,
    "evidence": [
     "7 OO fields: Show page numbers, Right align page numbers, Leader, Format table of contents as links, Build table of contents from, Levels, Styles",
+    "L2 acts (contract PASS): table.dlg-table-of-contents asserted via parity runner",
     "L4 re-score (leptos-contract:toc): 12/24 dialog-contract golden fields carried, behaviour pass; 12 deferred declared: textRadioStyles, textRadioStyle, txtCurrent, txtSimple, txtOnline, txtClassic, txtDistinctive, txtCentered, txtFormal, txtStandard, txtModern, textNone (supersedes the legacy dialog-parity.py census join for this row)"
    ]
   },
@@ -4614,8 +4705,9 @@
    "level": 1,
    "evidence": [
     "1 OO fields: Autostart",
+    "L2 acts (contract PASS): macros.dlg-macros asserted via parity runner",
     "registered park (plan C12): OO Macros modal is not implemented (marker stub only)",
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='macros' (label 'Macros') on tab:view replaces retired React selector 'btn-macro-menu'"
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='macros' (label 'Macros') on tab:view replaces retired React selector 'btn-macro-menu' — the prior evidence ('1 OO fields: Autostart…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ],
    "divergence": "registered"
   },
@@ -4645,6 +4737,7 @@
    "level": 4,
    "evidence": [
     "1 OO fields: Update automatically",
+    "L2 acts (contract PASS): headerfooter.dlg-date-time asserted via parity runner",
     "L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> canonical ODT save -> odt->html -> html->docx ",
     "L4 re-score (leptos-contract:datetime): 2/2 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)",
     "surface re-point (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='date-time-dialog' (label 'Date and time ...') on tab:insert replaces retired React selector 'btn-datetime'; level kept on the row's leptos-contract evidence"
@@ -4795,8 +4888,10 @@
     "match": "Back",
     "where": "backstage"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): file.back asserted via parity runner"
+   ]
   },
   {
    "feature": "file.save",
@@ -4863,8 +4958,10 @@
     "match": "chartSettings",
     "where": "tab:chart-design"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): file.advanced-settings asserted via parity runner"
+   ]
   },
   {
    "feature": "file.suggest-a-feature",
@@ -4909,8 +5006,10 @@
     "match": "sb-word-count",
     "where": "statusbar"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): statusbar.word-count asserted via parity runner"
+   ]
   },
   {
    "feature": "statusbar.english-united-states",
@@ -4976,8 +5075,10 @@
     "match": "sb-doc-spell",
     "where": "statusbar"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): statusbar.btn-doc-spell asserted via parity runner"
+   ]
   },
   {
    "feature": "statusbar.btn-doc-review",
@@ -4993,8 +5094,10 @@
     "match": "sb-track-changes",
     "where": "statusbar"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): statusbar.btn-doc-review asserted via parity runner"
+   ]
   },
   {
    "feature": "statusbar.status-btn-multiple-pages",
@@ -5010,8 +5113,9 @@
     "match": "btn-multipage",
     "where": "statusbar"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
+    "L2 acts (contract PASS): statusbar.status-btn-multiple-pages asserted via parity runner",
     "surface re-score UNRESOLVED (census-wo-leptos 2026-12-11T10:50:01.021Z: 11 tabs / 211 live ribbon+statusbar controls): retired React selector 'btn-multipage' has no counterpart in the current editor — surface unproven, level kept with the retired selector for traceability"
    ]
   },
@@ -5031,7 +5135,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-fit-page' (label 'Seite einpassen') on statusbar replaces retired React selector 'btn-zoom-fit'"
+    "L2 acts (contract PASS): statusbar.btn-zoom-topage asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-fit-page' (label 'Seite einpassen') on statusbar replaces retired React selector 'btn-zoom-fit' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-topage asserted via parity…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -5050,7 +5155,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-fit-width' (label 'An Breite anpassen') on statusbar replaces retired React selector 'btn-zoom-fit'"
+    "L2 acts (contract PASS): statusbar.btn-zoom-towidth asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-fit-width' (label 'An Breite anpassen') on statusbar replaces retired React selector 'btn-zoom-fit' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-towidth asserted via parit…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -5069,7 +5175,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-zoom-out' (label 'Verkleinern') on statusbar replaces retired React selector 'btn-zoom-out'"
+    "L2 acts (contract PASS): statusbar.btn-zoom-down asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-zoom-out' (label 'Verkleinern') on statusbar replaces retired React selector 'btn-zoom-out' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-down asserted via parity r…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -5088,7 +5195,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-zoom-in' (label 'Vergrößern') on statusbar replaces retired React selector 'btn-zoom-in'"
+    "L2 acts (contract PASS): statusbar.btn-zoom-up asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-zoom-in' (label 'Vergrößern') on statusbar replaces retired React selector 'btn-zoom-in' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-up asserted via parity run…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -5329,9 +5437,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movetostartline asserted via parity runner"
    ]
   },
   {
@@ -5350,9 +5459,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movetostartdocument asserted via parity runner"
    ]
   },
   {
@@ -5371,9 +5481,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movetoendline asserted via parity runner"
    ]
   },
   {
@@ -5392,9 +5503,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movetoenddocument asserted via parity runner"
    ]
   },
   {
@@ -5413,9 +5525,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.scrolldown asserted via parity runner"
    ]
   },
   {
@@ -5434,9 +5547,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.scrollup asserted via parity runner"
    ]
   },
   {
@@ -5455,8 +5569,10 @@
     "match": "Ctrl+Plus/=",
     "where": "shortcut"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (contract PASS): shortcut.zoomin asserted via parity runner"
+   ]
   },
   {
    "feature": "shortcut.zoomout",
@@ -5495,9 +5611,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movetorightchar asserted via parity runner"
    ]
   },
   {
@@ -5516,9 +5633,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movetoleftchar asserted via parity runner"
    ]
   },
   {
@@ -5537,9 +5655,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movetoupline asserted via parity runner"
    ]
   },
   {
@@ -5558,9 +5677,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movetodownline asserted via parity runner"
    ]
   },
   {
@@ -5579,9 +5699,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.nextmodalcontrol asserted via parity runner"
    ]
   },
   {
@@ -5600,9 +5721,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.previousmodalcontrol asserted via parity runner"
    ]
   },
   {
@@ -5621,9 +5743,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movetolowerheaderfooter asserted via parity runner"
    ]
   },
   {
@@ -5642,9 +5765,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movetoupperheaderfooter asserted via parity runner"
    ]
   },
   {
@@ -5663,9 +5787,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movetolowerheader asserted via parity runner"
    ]
   },
   {
@@ -5684,9 +5809,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movetoupperheader asserted via parity runner"
    ]
   },
   {
@@ -5705,9 +5831,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.endparagraph asserted via parity runner"
    ]
   },
   {
@@ -5832,9 +5959,10 @@
     "match": "Backspace",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "Backspace"
+    "Backspace",
+    "L2 acts (contract PASS): shortcut.deleteleftchar asserted via parity runner"
    ]
   },
   {
@@ -5853,9 +5981,10 @@
     "match": "Delete",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "Delete"
+    "Delete",
+    "L2 acts (contract PASS): shortcut.deleterightchar asserted via parity runner"
    ]
   },
   {
@@ -6142,9 +6271,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.selecttostartline asserted via parity runner"
    ]
   },
   {
@@ -6163,9 +6293,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.selecttoendline asserted via parity runner"
    ]
   },
   {
@@ -6184,9 +6315,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.selecttostartdocument asserted via parity runner"
    ]
   },
   {
@@ -6205,9 +6337,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.selecttoenddocument asserted via parity runner"
    ]
   },
   {
@@ -6226,9 +6359,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.selectrightchar asserted via parity runner"
    ]
   },
   {
@@ -6247,9 +6381,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.selectleftchar asserted via parity runner"
    ]
   },
   {
@@ -6268,9 +6403,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.selectlineup asserted via parity runner"
    ]
   },
   {
@@ -6289,9 +6425,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.selectlinedown asserted via parity runner"
    ]
   },
   {
@@ -6310,9 +6447,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.selectpageup asserted via parity runner"
    ]
   },
   {
@@ -6331,9 +6469,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.selectpagedown asserted via parity runner"
    ]
   },
   {
@@ -6941,9 +7080,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.bigmoveobjectleft asserted via parity runner"
    ]
   },
   {
@@ -6962,9 +7102,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.bigmoveobjectright asserted via parity runner"
    ]
   },
   {
@@ -6983,9 +7124,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.bigmoveobjectup asserted via parity runner"
    ]
   },
   {
@@ -7004,9 +7146,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.bigmoveobjectdown asserted via parity runner"
    ]
   },
   {
@@ -7025,9 +7168,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movefocustonextobject asserted via parity runner"
    ]
   },
   {
@@ -7046,9 +7190,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movefocustopreviousobject asserted via parity runner"
    ]
   },
   {
@@ -7214,9 +7359,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.inserttablebreak asserted via parity runner"
    ]
   },
   {
@@ -7235,9 +7381,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movetonextform asserted via parity runner"
    ]
   },
   {
@@ -7256,9 +7403,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movetopreviousform asserted via parity runner"
    ]
   },
   {
@@ -7277,9 +7425,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.choosenextcomboboxoption asserted via parity runner"
    ]
   },
   {
@@ -7298,9 +7447,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.choosepreviouscomboboxoption asserted via parity runner"
    ]
   },
   {
@@ -7319,9 +7469,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.insertlinebreakmultilineform asserted via parity runner"
    ]
   },
   {
@@ -7546,9 +7697,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movetostartword asserted via parity runner"
    ]
   },
   {
@@ -7567,9 +7719,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.movetoendword asserted via parity runner"
    ]
   },
   {
@@ -7741,9 +7894,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.selectrightword asserted via parity runner"
    ]
   },
   {
@@ -7762,9 +7916,10 @@
     "match": "browser caret/scroll (n/a for web editor)",
     "where": "shortcut"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "browser caret/scroll (n/a for web editor)"
+    "browser caret/scroll (n/a for web editor)",
+    "L2 acts (contract PASS): shortcut.selectleftword asserted via parity runner"
    ]
   },
   {
@@ -7786,7 +7941,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+Alt+1 mutated #editor DOM: DIV:+H1",
-    "L3 roundtrip ok [applyHeading1]: leptos roundtrip 2026-12-11: marker /text:outline-level/ preserved in the saved package (content.xml/styles.xml); lost d"
+    "L3 roundtrip ok [applyHeading1]: leptos roundtrip 2026-12-11: marker /\"outline_level\"\\s*:\\s*1/ survived editor model -> canonical ODT save -> odt->html -"
    ]
   },
   {
@@ -7808,7 +7963,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+Alt+2 mutated #editor DOM: DIV:+H2",
-    "L3 roundtrip ok [applyHeading2]: leptos roundtrip 2026-12-11: marker /text:outline-level/ preserved in the saved package (content.xml/styles.xml); lost d"
+    "L3 roundtrip ok [applyHeading2]: leptos roundtrip 2026-12-11: marker /\"outline_level\"\\s*:\\s*2/ survived editor model -> canonical ODT save -> odt->html -"
    ]
   },
   {
@@ -7830,7 +7985,8 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+Alt+3 mutated #editor DOM: DIV:+H3",
-    "L3 roundtrip ok [applyHeading3]: leptos roundtrip 2026-12-11: marker /text:outline-level/ preserved in the saved package (content.xml/styles.xml); lost d"
+    "L3 roundtrip ok [applyHeading1-relevel]: leptos roundtrip 2026-12-11: marker /\"outline_level\"\\s*:\\s*3/ survived editor model -> canonical ODT save -> odt->html -",
+    "L3 roundtrip ok [applyHeading3]: leptos roundtrip 2026-12-11: marker /\"outline_level\"\\s*:\\s*3/ survived editor model -> canonical ODT save -> odt->html -"
    ]
   },
   {
@@ -8183,7 +8339,7 @@
    "evidence": [
     "OO style gallery Heading 1 + shortcut Ctrl+Alt+1 (census-shortcuts: matched); WO Home 'Heading 1' control (formatBlock) + applyHeading1 command",
     "L2 acts (contract PASS): formatting.heading-1 asserted via parity runner",
-    "L3 roundtrip ok [applyHeading1]: leptos roundtrip 2026-12-11: marker /text:outline-level/ preserved in the saved package (content.xml/styles.xml); lost d"
+    "L3 roundtrip ok [applyHeading1]: leptos roundtrip 2026-12-11: marker /\"outline_level\"\\s*:\\s*1/ survived editor model -> canonical ODT save -> odt->html -"
    ]
   },
   {
@@ -8205,8 +8361,8 @@
    "evidence": [
     "OO style gallery Heading 2 + shortcut Ctrl+Alt+2 (census-shortcuts: matched); WO Home 'Heading 2' control (formatBlock) + applyHeading2 command",
     "L2 acts (contract PASS): formatting.heading-2 asserted via parity runner",
-    "L3 roundtrip ok [applyHeading2]: leptos roundtrip 2026-12-11: marker /text:outline-level/ preserved in the saved package (content.xml/styles.xml); lost d",
-    "L3 roundtrip ok [applyHeading2-styled-run]: leptos roundtrip 2026-12-11: marker /text:outline-level/ preserved in the saved package (content.xml/styles.xml); lost d"
+    "L3 roundtrip ok [applyHeading2]: leptos roundtrip 2026-12-11: marker /\"outline_level\"\\s*:\\s*2/ survived editor model -> canonical ODT save -> odt->html -",
+    "L3 roundtrip ok [applyHeading2-styled-run]: leptos roundtrip 2026-12-11: marker /(?=[\\s\\S]*\"outline_level\"\\s*:\\s*2)(?=[\\s\\S]*\"italic\"\\s*:\\s*true)/ survived editor m"
    ]
   },
   {
@@ -8228,7 +8384,8 @@
    "evidence": [
     "OO style gallery Heading 3 + shortcut Ctrl+Alt+3 (census-shortcuts: matched); WO Home 'Heading 3' control (formatBlock) + applyHeading3 command",
     "L2 acts (contract PASS): formatting.heading-3 asserted via parity runner",
-    "L3 roundtrip ok [applyHeading3]: leptos roundtrip 2026-12-11: marker /text:outline-level/ preserved in the saved package (content.xml/styles.xml); lost d"
+    "L3 roundtrip ok [applyHeading1-relevel]: leptos roundtrip 2026-12-11: marker /\"outline_level\"\\s*:\\s*3/ survived editor model -> canonical ODT save -> odt->html -",
+    "L3 roundtrip ok [applyHeading3]: leptos roundtrip 2026-12-11: marker /\"outline_level\"\\s*:\\s*3/ survived editor model -> canonical ODT save -> odt->html -"
    ]
   },
   {

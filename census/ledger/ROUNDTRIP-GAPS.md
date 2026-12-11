@@ -1,14 +1,14 @@
 # LEDGER2-ROUNDTRIP: persistence gaps
 
-Generated: 2026-12-11T11:18:19.292Z (leptos roundtrip 2026-12-11)
-Conversion endpoint: `http://192.168.42.42:8086/api/conversion/convert` (odt -> html -> docx)
-Editor: `/home/weiss/git/World-Office/server-leptos-port/apps/web/apps/ribbon-leptos/dist` — the LEPTOS/wasm editor (trunk dist, served statically,
+Generated: 2026-12-11T19:15:41.544Z (leptos roundtrip 2026-12-11)
+Conversion endpoint: `http://127.0.0.1:18642/api/conversion/convert` (odt -> html -> docx)
+Editor: `/home/weiss/.local/state/agentflow/campaigns/wo-odt-fidelity/worktrees/O-REMEASURE/apps/web/apps/ribbon-leptos/dist` — the LEPTOS/wasm editor (trunk dist, served statically,
 booted with `?doc_id=` and the docclient fetch stubbed; mutations applied by
 clicking the REAL ribbon controls; serialization = `woProbe("model")`; the save =
 `#file-save` (saveFile -> ODT bytes captured from the stubbed PUT). This probe was
 PORTED from the retired React editor (contentEditable + flat-HTML serialization),
 which no longer exists — see the header of roundtrip.cjs.
-Probed: 29 document-level commands (28 command probes + 1 direct converter case) — survived: 18, lost: 11
+Probed: 29 document-level commands (28 command probes + 1 direct converter case) — survived: 28, lost: 1
 
 A feature reaches **L3 (persists)** only when its mutation marker is present
 in the editor serialization *and* still present after booting a fresh editor
@@ -22,70 +22,6 @@ Payloads are converted verbatim — any converter regression fails loudly.
 
 ## Non-surviving commands (exact lost stage + attribute)
 
-### applyHeading1-relevel — ledger features: shortcut.applyheading3, formatting.heading-3
-
-- **Lost at stage:** `survive`
-- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: survive /"outline_level"\s*:\s*3/ missing from the fresh model
-- Engine DOCX save/reopen kept the marker: **false** (woProbe("list-roundtrip"))
-- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":3,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":null,"`
-- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":"<w:pPr><w:pStyle w:val=\"Heading4\"/></w:pPr>","runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":f`
-
-### indent — ledger features: formatting.increase-indent-ctrl-m
-
-- **Lost at stage:** `survive`
-- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: htmlExpect /margin-left|text:indent/ missing from the converter html
-- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
-- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":1,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":1,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":null,"fon`
-- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":0,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":1,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":"<w:pPr><w:pStyle w:val=\"ListParagraph\"/><w:numPr><w:ilvl w:val=\"0\"/><w:numId w:val=\"1\"/></w:numPr></w:pPr>","runs":[{"all_caps":false,"bold":false,"bookmark":nul`
-
-### insertHeaderFooter — ledger features: headerfooter.header-footer
-
-- **Lost at stage:** `survive`
-- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: survive /WO RT header text/ missing from the fresh model
-- Engine DOCX save/reopen kept the marker: **false** (woProbe("list-roundtrip"))
-- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
-- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
-
-### insertPageNumber — ledger features: insert.page-number, headerfooter.page-number
-
-- **Lost at stage:** `survive`
-- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: survive /PAGE/ missing from the fresh model
-- Engine DOCX save/reopen kept the marker: **false** (woProbe("list-roundtrip"))
-- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
-- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
-
-### justifyCenter — ledger features: formatting.align-center-ctrl-e
-
-- **Lost at stage:** `survive`
-- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: htmlExpect /text-align\s*:\s*center|<center/ missing from the converter html; survive /"alignment"\s*:\s*"Center"/ missing from the fresh model
-- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
-- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":"Center","bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font"`
-- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
-
-### justifyFull — ledger features: formatting.justified-ctrl-j
-
-- **Lost at stage:** `survive`
-- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: htmlExpect /text-align\s*:\s*justify/ missing from the converter html; survive /"alignment"\s*:\s*"Both"/ missing from the fresh model
-- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
-- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":"Both","bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":n`
-- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
-
-### justifyRight — ledger features: formatting.align-right-ctrl-r
-
-- **Lost at stage:** `survive`
-- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: htmlExpect /text-align\s*:\s*right|<right|align="right"/ missing from the converter html; survive /"alignment"\s*:\s*"Right"/ missing from the fresh model
-- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
-- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":"Right","bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":`
-- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
-
-### link — ledger features: insert.link, references.link
-
-- **Lost at stage:** `survive`
-- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: htmlExpect /<a\b/ missing from the converter html; survive /"hyperlink_rid"\s*:\s*"rId|example\.com/ missing from the fresh model
-- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
-- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
-- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
-
 ### outdent — ledger features: formatting.decrease-indent-ctrl-shift-m
 
 - **Lost at stage:** `survive`
@@ -93,22 +29,6 @@ Payloads are converted verbatim — any converter regression fails loudly.
 - Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
 - Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":0,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":1,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":null,"fon`
 - Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":0,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":1,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":"<w:pPr><w:pStyle w:val=\"ListParagraph\"/><w:numPr><w:ilvl w:val=\"0\"/><w:numId w:val=\"1\"/></w:numPr></w:pPr>","runs":[{"all_caps":false,"bold":false,"bookmark":nul`
-
-### subscript — ledger features: formatting.subscript-ctrl
-
-- **Lost at stage:** `survive`
-- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: htmlExpect /<sub\b|vertical-align[^>]*\bsub\b/ missing from the converter html; survive /"vertical_alignment"\s*:\s*"Subscript"/ missing from the fresh model
-- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
-- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
-- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
-
-### superscript — ledger features: formatting.superscript-ctrl
-
-- **Lost at stage:** `survive`
-- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: htmlExpect /<sup\b|vertical-align[^>]*super/ missing from the converter html; survive /"vertical_alignment"\s*:\s*"Superscript"/ missing from the fresh model
-- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
-- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
-- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
 
 ## Probes not re-measured on the Leptos editor (stale pre-Leptos evidence)
 

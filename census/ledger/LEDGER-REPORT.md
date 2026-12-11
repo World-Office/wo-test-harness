@@ -1,7 +1,7 @@
 # Feature Ledger v1 — real completeness map
 
 Generated from: census-oo-deep + census-oo-dialogs + census-wo-deep. 
-L3 layer: ledger/roundtrip.cjs (18/29 commands survive editor -> canonical save -> odt->html -> html->docx -> fresh editor; see ROUNDTRIP-GAPS.md).
+L3 layer: ledger/roundtrip.cjs (28/29 commands survive editor -> canonical save -> odt->html -> html->docx -> fresh editor; see ROUNDTRIP-GAPS.md).
 L4 layer: ledger/dialog-parity.py (1/1 dialogs carry the OO field contract).
 L4 re-score: ledger/leptos-contract.py re-scores the dialog rows from the Leptos editor's dialog contract results (19/19 dialog rows at parity across 14 dialogs; these supersede the legacy census join per ledger row).
 Levels: **L0** missing · **L1** surface exists (visual parity — the old
@@ -15,13 +15,13 @@ LOUD as a divergence row (never a silent stub).
 Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (census-wo.cjs CENSUS_WO_URL capture of live prod, 11 tabs / 211 live ribbon+statusbar controls). The old join matched the retired React editor (census-wo-deep 2026-11-01), so rows cited btn-*/tab:*/toggleInk/insertObject/objectOp selectors that no longer exist.
 
 - retired-selector rows found: 58
-- re-pointed onto live census-wo-leptos controls: 55 (of which 6 dropped to L1: their L2/L3 evidence probed the retired editor — contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the current editor until re-probed)
+- re-pointed onto live census-wo-leptos controls: 55 (of which 32 dropped to L1: their L2/L3 evidence probed the retired editor — contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the current editor until re-probed)
 - leptos-contract L4 rows re-pointed, level kept: 2
 - unresolved on the current editor (level kept, written reason in the row): 1 — statusbar.status-btn-multiple-pages
-- level counts before → after: L0 0→0 · L1 316→322 · L2 159→153 · L3 24→24 · L4 44→44.
+- level counts before → after: L0 0→0 · L1 211→243 · L2 253→221 · L3 35→35 · L4 44→44.
 - rows still citing a retired React selector in wo.match: 1
 
-## file — 39 features (L0:0 L1:30 L3:0)
+## file — 39 features (L0:0 L1:18 L3:0)
 - 🔲 L1 **file.file** [control] → WO: tab-file
 - 🔲 L1 **file.home** [control] → WO: tab-home
 - 🔲 L1 **file.draw** [control] → WO: tab-draw
@@ -36,12 +36,9 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - 🔲 L1 **file.paste-ctrl-v** [control] → WO: paste
 - 🔲 L1 **file.cut-ctrl-x** [control] → WO: cut
 - 🔲 L1 **file.copy-style-ctrl-alt-c** [control] → WO: copy-style
-- 🔲 L1 **file.mail-merge** [control] → WO: mailMerge
-- 🔲 L1 **file.back** [backstage-item] → WO: Back
 - 🔲 L1 **file.save** [backstage-item] → WO: Save
 - 🔲 L1 **file.download-as** [backstage-item] → WO: Download As
 - 🔲 L1 **file.protect** [backstage-item] → WO: Protect
-- 🔲 L1 **file.advanced-settings** [backstage-item] → WO: chartSettings
 - 🔲 L1 **file.suggest-a-feature** [backstage-item] → WO: Suggest a feature
 - 🔲 L1 **shortcut.opencommentspanel** [shortcut] → WO: Ctrl+Shift+H (comments rail)
 - 🔲 L1 **shortcut.openhelpmenu** [shortcut] → WO: F1 opens Help dialog
@@ -55,6 +52,9 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L2 **file.insert** [control] → WO: insertBlankPage
 - ✅ L2 **file.protection** [control] → WO: protectDialog
 - ✅ L2 **file.view** [control] → WO: displayMode
+- ✅ L2 **file.mail-merge** [control] → WO: mailMerge
+- ✅ L2 **file.back** [backstage-item] → WO: Back
+- ✅ L2 **file.advanced-settings** [backstage-item] → WO: chartSettings
 - ✅ L2 **shortcut.openfinddialog** [shortcut] → WO: Ctrl+F
 - ✅ L2 **shortcut.openfindandreplacemenu** [shortcut] → WO: Ctrl+H
 - ✅ L2 **shortcut.save** [shortcut] → WO: Ctrl+S
@@ -62,11 +62,7 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L2 **shortcut.saveas** [shortcut] → WO: Ctrl+Shift+S (export backstage pane)
 - ✅ L2 **shortcut.openfilepanel** [shortcut] → WO: Ctrl+Alt+F (openBackstage("open") + focus recent-files rail)
 
-## formatting — 62 features (L0:0 L1:11 L3:15)
-- 🔲 L1 **formatting.increment-font-size-ctrl** [control] → WO: font-size
-- 🔲 L1 **formatting.decrement-font-size-ctrl** [control] → WO: font-size
-- 🔲 L1 **formatting.highlight-color** [control] → WO: highlight-color
-- 🔲 L1 **formatting.font-color** [control] → WO: text-color
+## formatting — 62 features (L0:0 L1:6 L3:21)
 - 🔲 L1 **formatting.nonprinting-characters-ctrl-shift-8** [control] → WO: nonprinting
 - 🔲 L1 **formatting.replace-ctrl-h** [control] → WO: replace
 - 🔲 L1 **formatting.select-all-ctrl-a** [control] → WO: selectAll
@@ -75,16 +71,14 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - 🔲 L1 **shortcut.pasteformat** [shortcut] → WO: Ctrl+Alt+V (format painter — applies to next selection as style span)
 - ✅ L2 **formatting.font** [control] → WO: font-family
 - ✅ L2 **formatting.font-size** [control] → WO: font-size
-- ✅ L2 **formatting.superscript-ctrl** [control] → WO: superscript
-- ✅ L2 **formatting.subscript-ctrl** [control] → WO: subscript
+- ✅ L2 **formatting.increment-font-size-ctrl** [control] → WO: font-size
+- ✅ L2 **formatting.decrement-font-size-ctrl** [control] → WO: font-size
+- ✅ L2 **formatting.highlight-color** [control] → WO: highlight-color
+- ✅ L2 **formatting.font-color** [control] → WO: text-color
 - ✅ L2 **formatting.multilevel-list** [control] → WO: multilevel
 - ✅ L2 **formatting.decrease-indent-ctrl-shift-m** [control] → WO: outdent
-- ✅ L2 **formatting.increase-indent-ctrl-m** [control] → WO: indent
 - ✅ L2 **formatting.paragraph-line-spacing** [control] → WO: line-spacing
 - ✅ L2 **formatting.text-direction** [control] → WO: directionRtl
-- ✅ L2 **formatting.align-center-ctrl-e** [control] → WO: justifyCenter
-- ✅ L2 **formatting.align-right-ctrl-r** [control] → WO: justifyRight
-- ✅ L2 **formatting.justified-ctrl-j** [control] → WO: justifyFull
 - ✅ L2 **formatting.shading** [control] → WO: Shading
 - ✅ L2 **formatting.borders** [control] → WO: openBorders
 - ✅ L2 **shortcut.bold** [shortcut] → WO: Ctrl+B
@@ -110,10 +104,16 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L3 **formatting.italic-ctrl-i** [control] → WO: italic
 - ✅ L3 **formatting.underline-ctrl-u** [control] → WO: underline
 - ✅ L3 **formatting.strikethrough-ctrl-5** [control] → WO: strikeThrough
+- ✅ L3 **formatting.superscript-ctrl** [control] → WO: superscript
+- ✅ L3 **formatting.subscript-ctrl** [control] → WO: subscript
 - ✅ L3 **formatting.clear-style** [control] → WO: removeFormat
 - ✅ L3 **formatting.bullets** [control] → WO: insertUnorderedList
 - ✅ L3 **formatting.numbering** [control] → WO: Numbering style options
+- ✅ L3 **formatting.increase-indent-ctrl-m** [control] → WO: indent
 - ✅ L3 **formatting.align-left-ctrl-l** [control] → WO: justifyLeft
+- ✅ L3 **formatting.align-center-ctrl-e** [control] → WO: justifyCenter
+- ✅ L3 **formatting.align-right-ctrl-r** [control] → WO: justifyRight
+- ✅ L3 **formatting.justified-ctrl-j** [control] → WO: justifyFull
 - ✅ L3 **shortcut.applyheading1** [shortcut] → WO: Ctrl+Alt+1
 - ✅ L3 **shortcut.applyheading2** [shortcut] → WO: Ctrl+Alt+2
 - ✅ L3 **shortcut.applyheading3** [shortcut] → WO: Ctrl+Alt+3
@@ -126,12 +126,10 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L4 **dialog.paragraph-settings-dialog.l4** [dialog] (11 OO fields) → WO: paragraph-settings-dialog (paragraph-dialog-l4.test.mjs)
 - ✅ L4 **dialog.dropcap-dialog.l4** [dialog] (3 OO fields) → WO: dropcap-l4 (dropcap-dialog-l4.test.mjs)
 
-## insert — 59 features (L0:0 L1:28 L3:4)
+## insert — 59 features (L0:0 L1:10 L3:6)
 - 🔲 L1 **insert.blank-page** [control] → WO: blank-page
-- 🔲 L1 **insert.breaks** [control] → WO: Breaks
 - 🔲 L1 **insert.shape** [control] → WO: insert-shape
 - 🔲 L1 **insert.smartart** [control] → WO: insert-smart-art
-- 🔲 L1 **insert.link** [control] → WO: link
 - 🔲 L1 **insert.text-from-file** [control] → WO: text-from-file
 - 🔲 L1 **insert.field** [control] → WO: insert-field
 - 🔲 L1 **insert.equation** [control] → WO: insert-equation
@@ -142,27 +140,25 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - 🔲 L1 **insert.insert-column-break** [menu-item] → WO: Insert column break
 - 🔲 L1 **insert.insert-section-break** [menu-item] → WO: Insert section break
 - 🔲 L1 **insert.insert-spreadsheet** [menu-item] → WO: Spreadsheet
-- 🔲 L1 **insert.fractions** [menu-item] → WO: Fractions
-- 🔲 L1 **insert.scripts** [menu-item] → WO: Scripts
-- 🔲 L1 **insert.radicals** [menu-item] → WO: Radicals
-- 🔲 L1 **insert.integrals** [menu-item] → WO: Integrals
-- 🔲 L1 **insert.large-operators** [menu-item] → WO: Large operators
-- 🔲 L1 **insert.brackets** [menu-item] → WO: Brackets
-- 🔲 L1 **insert.functions** [menu-item] → WO: Functions
-- 🔲 L1 **insert.accents** [menu-item] → WO: Accents
-- 🔲 L1 **insert.limits-and-logarithms** [menu-item] → WO: Limits and logarithms
-- 🔲 L1 **insert.operators** [menu-item] → WO: Operators
-- 🔲 L1 **insert.matrices** [menu-item] → WO: Matrices
 - 🔲 L1 **shortcut.inserthyperlink** [shortcut] → WO: Ctrl+K
 - 🔲 L1 **shortcut.inserttab** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.inserttablebreak** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.insertlinebreakmultilineform** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.insertequation** [shortcut] → WO: Ctrl+Alt+=
 - 🔲 L1 **shortcut.horizontalellipsis** [shortcut] → WO: Alt+;
-- ✅ L2 **insert.page-number** [control] → WO: insertPageNumber
+- ✅ L2 **insert.breaks** [control] → WO: Breaks
 - ✅ L2 **insert.text-box** [control] → WO: insertTextbox
 - ✅ L2 **insert.text-art** [control] → WO: insertTextart
 - ✅ L2 **insert.drop-cap** [control] → WO: toggleDropcap
+- ✅ L2 **insert.fractions** [menu-item] → WO: Fractions
+- ✅ L2 **insert.scripts** [menu-item] → WO: Scripts
+- ✅ L2 **insert.radicals** [menu-item] → WO: Radicals
+- ✅ L2 **insert.integrals** [menu-item] → WO: Integrals
+- ✅ L2 **insert.large-operators** [menu-item] → WO: Large operators
+- ✅ L2 **insert.brackets** [menu-item] → WO: Brackets
+- ✅ L2 **insert.functions** [menu-item] → WO: Functions
+- ✅ L2 **insert.accents** [menu-item] → WO: Accents
+- ✅ L2 **insert.limits-and-logarithms** [menu-item] → WO: Limits and logarithms
+- ✅ L2 **insert.operators** [menu-item] → WO: Operators
+- ✅ L2 **insert.matrices** [menu-item] → WO: Matrices
 - ✅ L2 **shortcut.insertlinebreak** [shortcut] → WO: Shift+Enter inserts <br> natively in contentEditable
 - ✅ L2 **shortcut.insertcolumnbreak** [shortcut] → WO: Ctrl+Shift+Enter
 - ✅ L2 **shortcut.nonbreakingspace** [shortcut] → WO: Ctrl+Shift+Space
@@ -170,6 +166,8 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L2 **shortcut.insertpagebreak** [shortcut] → WO: Ctrl+Enter
 - ✅ L2 **shortcut.insertpagenumber** [shortcut] → WO: Ctrl+Shift+P (realigned 2026-11-03 to OO combo; inserts PAGE-field span)
 - ✅ L2 **shortcut.insertendnotenow** [shortcut] → WO: Ctrl+Alt+D
+- ✅ L2 **shortcut.inserttablebreak** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.insertlinebreakmultilineform** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L2 **shortcut.copyrightsign** [shortcut] → WO: Ctrl+Alt+G
 - ✅ L2 **shortcut.eurosign** [shortcut] → WO: Ctrl+Alt+E
 - ✅ L2 **shortcut.registeredsign** [shortcut] → WO: Ctrl+Alt+R
@@ -177,6 +175,8 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L2 **shortcut.insertfootnotenow** [shortcut] → WO: Ctrl+Alt+F
 - ✅ L2 **shortcut.emdash** [shortcut] → WO: Ctrl+Alt+Minus (OO uses Ctrl+Alt+NumpadMinus; numpad-less web adaptation)
 - ✅ L2 **shortcut.endash** [shortcut] → WO: Ctrl+Minus (OO true combo; preventDefault blocks browser zoom-out)
+- ✅ L3 **insert.link** [control] → WO: link
+- ✅ L3 **insert.page-number** [control] → WO: insertPageNumber
 - ✅ L3 **insert.date-time** [control] → WO: date-time-dialog
 - ✅ L3 **insert.symbol** [control] → WO: insert-symbol
 - ✅ L3 **insert.more-symbols** [menu-item] → WO: Symbols ▾
@@ -187,7 +187,7 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L4 **dialog.hr-settings-dialog.l4** [dialog] (4 OO fields) → WO: hr-settings-l4 (hr-settings-dialog-l4.test.mjs)
 - ✅ L4 **dialog.pagenumber-dialog.l4** [dialog] (3 OO fields) → WO: pagenumber-l4 (pagenumber-dialog-l4.test.mjs)
 
-## table — 17 features (L0:0 L1:9 L3:3)
+## table — 17 features (L0:0 L1:7 L3:3)
 - 🔲 L1 **table.draw-table** [menu-item] → WO: Draw table
 - 🔲 L1 **table.erase-table** [menu-item] → WO: Erase table
 - 🔲 L1 **ctx.merge-cells** [ctx-menu] → WO: ctx data-ctx=TableMergeCells
@@ -206,18 +206,16 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L4 **dialog.table-dialog.l4** [dialog] (2 OO fields) → WO: table-dialog
 - ✅ L4 **dialog.text-to-table-dialog.l4** [dialog] (3 OO fields) → WO: text-to-table-l4 (texttotable-dialog-l4.test.mjs)
 
-## image — 3 features (L0:0 L1:2 L3:0)
+## image — 3 features (L0:0 L1:1 L3:0)
 - 🔲 L1 **image.image** [control] → WO: insert-image
-- 🔲 L1 **image.photo-editor** [control] → WO: photoEditor
+- ✅ L2 **image.photo-editor** [control] → WO: photoEditor
 - ✅ L4 **dialog.image-dialog.l4** [dialog] (3 OO fields) → WO: image-dialog (image-dialog-l4.test.mjs)
 
-## chart — 20 features (L0:0 L1:20 L3:0)
+## chart — 20 features (L0:0 L1:17 L3:0)
 - 🔲 L1 **chart.chart** [control] → WO: insert-chart
 - 🔲 L1 **chart.chart-elements** [control] → WO: Chart elements ▾
-- 🔲 L1 **chart.edit-data** [control] → WO: chartEditData
 - 🔲 L1 **chart.update-data** [control] → WO: chartUpdateData
 - 🔲 L1 **chart.chart-type** [control] → WO: Chart type ▾
-- 🔲 L1 **chart.advanced-settings** [control] → WO: chartSettings
 - 🔲 L1 **chart.wrapping** [control] → WO: Wrapping
 - 🔲 L1 **chart.width** [control] → WO: chart-width-input
 - 🔲 L1 **chart.height** [control] → WO: chart-height-input
@@ -232,14 +230,16 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - 🔲 L1 **chart.trendline** [menu-item] → WO: Trendline
 - 🔲 L1 **chart.up-down-bars** [menu-item] → WO: Up/Down Bars
 - 🔲 L1 **ctx.chart.datatable** [ctx-menu] → WO: chartElement dataTable toggle renders data table in chartSVG
+- ✅ L2 **chart.edit-data** [control] → WO: chartEditData
+- ✅ L2 **chart.advanced-settings** [control] → WO: chartSettings
 
-## review — 16 features (L0:0 L1:4 L3:0)
-- 🔲 L1 **review.co-editing-mode** [control] → WO: coedit-mode
+## review — 16 features (L0:0 L1:3 L3:0)
 - 🔲 L1 **review.add-comment** [control] → WO: add-comment
 - 🔲 L1 **review.track-changes** [control] → WO: track-changes
 - 🔲 L1 **review.thesaurus** [control] → WO: aiRewrite
 - 🔲 L1 **review.grammar-spelling** [control] → WO: ai-grammar-spelling
 - ✅ L2 **review.comment** [control] → WO: insertComment
+- ✅ L2 **review.co-editing-mode** [control] → WO: coedit-mode
 - ✅ L2 **review.delete** [control] → WO: deleteComment
 - ✅ L2 **review.resolve** [control] → WO: resolveComment
 - ✅ L2 **review.display-mode** [control] → WO: displayMode
@@ -251,15 +251,15 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L2 **review.combine** [control] → WO: combineRevisions
 - ✅ L2 **review.chat** [control] → WO: toggleChat
 
-## headerfooter — 6 features (L0:0 L1:2 L3:2)
+## headerfooter — 6 features (L0:0 L1:1 L3:4)
 - 🔲 L1 **headerfooter.field** [control] → WO: insert-field
 - 🔲 L1 **headerfooter.close** [control] → WO: close-header-footer
-- ✅ L2 **headerfooter.header-footer** [control] → WO: insertHeaderFooter
-- ✅ L2 **headerfooter.page-number** [control] → WO: insertPageNumber
+- ✅ L3 **headerfooter.header-footer** [control] → WO: insertHeaderFooter
+- ✅ L3 **headerfooter.page-number** [control] → WO: insertPageNumber
 - ✅ L3 **headerfooter.date-time** [control] → WO: insert-date-time
 - ✅ L4 **headerfooter.dlg-date-time** [dialog] (1 OO fields) → WO: date-time-dialog
 
-## page — 54 features (L0:0 L1:35 L3:0)
+## page — 54 features (L0:0 L1:31 L3:0)
 - 🔲 L1 **page.wrapping** [control] → WO: Wrapping
 - 🔲 L1 **page.bring-forward** [control] → WO: bring-forward
 - 🔲 L1 **page.send-backward** [control] → WO: send-backward
@@ -267,7 +267,6 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - 🔲 L1 **page.group** [control] → WO: group
 - 🔲 L1 **page.merge-shapes** [control] → WO: merge-shapes
 - 🔲 L1 **page.page-color** [control] → WO: page-color
-- 🔲 L1 **page.last-custom** [menu-item] → WO: Last Custom
 - 🔲 L1 **page.normal** [menu-item] → WO: Normal
 - 🔲 L1 **page.narrow** [menu-item] → WO: Narrow
 - 🔲 L1 **page.moderate** [menu-item] → WO: Moderate
@@ -302,6 +301,7 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L2 **page.hyphenation** [control] → WO: toggleHyphenation
 - ✅ L2 **page.watermark** [control] → WO: toggleWatermark
 - ✅ L2 **page.colors** [control] → WO: themecolors
+- ✅ L2 **page.last-custom** [menu-item] → WO: Last Custom
 - ✅ L2 **page.none** [menu-item] → WO: toggleHyphenation
 - ✅ L2 **page.automatic** [menu-item] → WO: toggleHyphenation
 - ✅ L2 **page.hyphenation-options** [menu-item] → WO: toggleHyphenation
@@ -315,13 +315,13 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L4 **dialog.page-size-dialog.l4** [dialog] (3 OO fields) → WO: page-setup-dialog
 - ✅ L4 **dialog.columns-dialog.l4** [dialog] (5 OO fields) → WO: columns-dialog
 
-## references — 15 features (L0:0 L1:7 L3:0)
+## references — 15 features (L0:0 L1:2 L3:1)
 - 🔲 L1 **references.add-text** [control] → WO: add-toc-text
-- 🔲 L1 **references.link** [control] → WO: link
 - 🔲 L1 **references.bookmark** [control] → WO: bookmark-dialog
-- 🔲 L1 **references.cross-reference** [control] → WO: crossref-dialog
 - ✅ L2 **references.footnote** [control] → WO: insertFootnote
 - ✅ L2 **references.caption** [control] → WO: insertCaption
+- ✅ L2 **references.cross-reference** [control] → WO: crossref-dialog
+- ✅ L3 **references.link** [control] → WO: link
 - ✅ L4 **references.dlg-bookmarks** [dialog] (2 OO fields) → WO: bookmark-dialog
 - ✅ L4 **references.dlg-insert-caption** [dialog] (8 OO fields) → WO: insertCaption
 - ✅ L4 **references.dlg-cross-reference** [dialog] (5 OO fields) → WO: crossref-dialog
@@ -336,20 +336,20 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L2 **protect.encrypt** [control] → WO: protectDialog
 - ✅ L2 **protect.protect-document** [control] → WO: restrictEditing
 
-## view — 8 features (L0:0 L1:8 L3:0)
+## view — 8 features (L0:0 L1:5 L3:0)
 - 🔲 L1 **view.headings** [control] → WO: navigation
 - 🔲 L1 **view.fit-to-page** [control] → WO: view-fit-to-page
 - 🔲 L1 **view.fit-to-width** [control] → WO: view-fit-to-width
 - 🔲 L1 **view.zoom-to-100** [control] → WO: zoom-100
 - 🔲 L1 **view.multiple-pages** [control] → WO: view-multiple-pages
-- 🔲 L1 **view.interface-theme** [control] → WO: view-theme-select
 - 🔲 L1 **view.dark-document** [control] → WO: dark-document
 - 🔲 L1 **view.pause-recording** [control] → WO: Pause recording
+- ✅ L2 **view.interface-theme** [control] → WO: view-theme-select
 
-## macros — 3 features (L0:0 L1:3 L3:0)
+## macros — 3 features (L0:0 L1:0 L3:0)
 - 🔲 L1 **macros.macros** [control] → WO: macros ⏸ registered park
-- 🔲 L1 **macros.record-macro** [control] → WO: Record macro ⏸ registered park
 - 🔲 L1 **macros.dlg-macros** [dialog] (1 OO fields) → WO: macros ⏸ registered park
+- ✅ L2 **macros.record-macro** [control] → WO: Record macro ⏸ registered park
 
 ## plugins — 10 features (L0:0 L1:9 L3:0)
 - 🔲 L1 **plugins.plugin-manager** [control] → WO: plugins-dialog ⏸ registered park
@@ -379,38 +379,20 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L4 **dialog.field-dialog.l4** [dialog] (1 OO fields) → WO: field-l4 (field-dialog-l4.test.mjs)
 - ✅ L4 **dialog.speech-dialog.l4** [dialog] (3 OO fields) → WO: speech-l4 (speech-dialog-l4.test.mjs)
 
-## statusbar — 10 features (L0:0 L1:8 L3:0)
-- 🔲 L1 **statusbar.word-count** [statusbar-item] → WO: sb-word-count
-- 🔲 L1 **statusbar.btn-doc-spell** [statusbar-item] → WO: sb-doc-spell
-- 🔲 L1 **statusbar.btn-doc-review** [statusbar-item] → WO: sb-track-changes
-- 🔲 L1 **statusbar.status-btn-multiple-pages** [statusbar-item] → WO: btn-multipage
+## statusbar — 10 features (L0:0 L1:0 L3:0)
 - 🔲 L1 **statusbar.btn-zoom-topage** [statusbar-item] → WO: status-fit-page
 - 🔲 L1 **statusbar.btn-zoom-towidth** [statusbar-item] → WO: status-fit-width
 - 🔲 L1 **statusbar.btn-zoom-down** [statusbar-item] → WO: status-zoom-out
 - 🔲 L1 **statusbar.btn-zoom-up** [statusbar-item] → WO: status-zoom-in
+- ✅ L2 **statusbar.word-count** [statusbar-item] → WO: sb-word-count
 - ✅ L2 **statusbar.english-united-states** [statusbar-item] → WO: sb-lang
 - ✅ L2 **statusbar.btn-doc-lang** [statusbar-item] → WO: sb-lang
+- ✅ L2 **statusbar.btn-doc-spell** [statusbar-item] → WO: sb-doc-spell
+- ✅ L2 **statusbar.btn-doc-review** [statusbar-item] → WO: sb-track-changes
+- ✅ L2 **statusbar.status-btn-multiple-pages** [statusbar-item] → WO: btn-multipage
 
-## shortcuts — 62 features (L0:0 L1:55 L3:0)
+## shortcuts — 62 features (L0:0 L1:25 L3:0)
 - 🔲 L1 **shortcut.zoom100** [shortcut] → WO: Ctrl+0
-- 🔲 L1 **shortcut.movetostartline** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.movetostartdocument** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.movetoendline** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.movetoenddocument** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.scrolldown** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.scrollup** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.zoomin** [shortcut] → WO: Ctrl+Plus/=
-- 🔲 L1 **shortcut.movetorightchar** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.movetoleftchar** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.movetoupline** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.movetodownline** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.nextmodalcontrol** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.previousmodalcontrol** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.movetolowerheaderfooter** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.movetoupperheaderfooter** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.movetolowerheader** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.movetoupperheader** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.endparagraph** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.equationaddplaceholder** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.equationchangealignmentleft** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.equationchangealignmentright** [shortcut] → WO: browser caret/scroll (n/a for web editor)
@@ -420,61 +402,65 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - 🔲 L1 **shortcut.startunindent** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.mixedindent** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.mixedunindent** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.bigmoveobjectleft** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.bigmoveobjectright** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.bigmoveobjectup** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.bigmoveobjectdown** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.movefocustonextobject** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.movefocustopreviousobject** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.movetonextcell** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.movetopreviouscell** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.movetonextrow** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.movetopreviousrow** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.endparagraphcell** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.addnewrow** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.movetonextform** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.movetopreviousform** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.choosenextcomboboxoption** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.choosepreviouscomboboxoption** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.speechworker** [shortcut] → WO: Ctrl+Alt+Z read-aloud (OO SpeechWorker panel; WO maps to TTS)
 - 🔲 L1 **shortcut.movetostartpreviouspage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.movetostartnextpage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.movetostartword** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.movetoendword** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.littlemoveobjectleft** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.littlemoveobjectright** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.littlemoveobjectup** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.littlemoveobjectdown** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.movetonextpage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.movetopreviouspage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.movetostartline** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.movetostartdocument** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.movetoendline** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.movetoenddocument** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.scrolldown** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.scrollup** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.zoomin** [shortcut] → WO: Ctrl+Plus/=
 - ✅ L2 **shortcut.zoomout** [shortcut] → WO: Ctrl+Minus
+- ✅ L2 **shortcut.movetorightchar** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.movetoleftchar** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.movetoupline** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.movetodownline** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.nextmodalcontrol** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.previousmodalcontrol** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.movetolowerheaderfooter** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.movetoupperheaderfooter** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.movetolowerheader** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.movetoupperheader** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.endparagraph** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L2 **shortcut.specialoptionskeepsourceformat** [shortcut] → WO: Ctrl+V default rich paste; Ctrl+K = hyperlink (OO collision)
 - ✅ L2 **shortcut.specialoptionsoverwritecells** [shortcut] → WO: Ctrl+O consumed by browser (open file); spreadsheet cell semantics n/a
 - ✅ L2 **shortcut.specialoptionsnesttable** [shortcut] → WO: Ctrl+N consumed by browser (new window)
+- ✅ L2 **shortcut.bigmoveobjectleft** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.bigmoveobjectright** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.bigmoveobjectup** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.bigmoveobjectdown** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.movefocustonextobject** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.movefocustopreviousobject** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.movetonextform** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.movetopreviousform** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.choosenextcomboboxoption** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.choosepreviouscomboboxoption** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.movetostartword** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.movetoendword** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L2 **shortcut.replaceunicodetosymbol** [shortcut] → WO: Opt+Cmd+X / Ctrl+Alt+X (convert \uXXXX / \u{...} under caret)
 - ✅ L2 **shortcut.nextfiletab** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L2 **shortcut.previousfiletab** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 
-## edit — 137 features (L0:0 L1:88 L3:1)
-- 🔲 L1 **shortcut.deleteleftchar** [shortcut] → WO: Backspace
-- 🔲 L1 **shortcut.deleterightchar** [shortcut] → WO: Delete
+## edit — 137 features (L0:0 L1:74 L3:1)
 - 🔲 L1 **shortcut.editselectall** [shortcut] → WO: Ctrl+A
-- 🔲 L1 **shortcut.selecttostartline** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.selecttoendline** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.selecttostartdocument** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.selecttoenddocument** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.selectrightchar** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.selectleftchar** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.selectlineup** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.selectlinedown** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.selectpageup** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.selectpagedown** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.selecttobeginpreviouspage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.selecttobeginnextpage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.editshape** [shortcut] → WO: Enter edits object
 - 🔲 L1 **shortcut.editchart** [shortcut] → WO: Enter edits object
-- 🔲 L1 **shortcut.selectrightword** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.selectleftword** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **ctx.save-as-picture** [ctx-menu] → WO: ctx data-ctx=SaveAsPicture -> objectOp save-as-picture
 - 🔲 L1 **ctx.align-left** [ctx-menu] → WO: Layout tab objectOp align-left
 - 🔲 L1 **ctx.align-center** [ctx-menu] → WO: Layout tab objectOp align-center
@@ -544,14 +530,28 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - 🔲 L1 **ctx.clear-field** [ctx-menu] → WO: ctx data-ctx=ClearField (empties page-number/[data-field])
 - 🔲 L1 **ctx.group** [ctx-menu] → WO: Layout tab objectOp group (groupSelectedObjects)
 - 🔲 L1 **ctx.ungroup** [ctx-menu] → WO: Layout tab objectOp ungroup (ungroupSelectedObjects)
+- ✅ L2 **shortcut.deleteleftchar** [shortcut] → WO: Backspace
+- ✅ L2 **shortcut.deleterightchar** [shortcut] → WO: Delete
 - ✅ L2 **shortcut.editundo** [shortcut] → WO: Ctrl+Z
 - ✅ L2 **shortcut.editredo** [shortcut] → WO: Ctrl+Y / Ctrl+Shift+Z
+- ✅ L2 **shortcut.selecttostartline** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.selecttoendline** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.selecttostartdocument** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.selecttoenddocument** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.selectrightchar** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.selectleftchar** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.selectlineup** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.selectlinedown** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.selectpageup** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.selectpagedown** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L2 **shortcut.deleteleftword** [shortcut] → WO: Alt+Backspace
 - ✅ L2 **shortcut.deleterightword** [shortcut] → WO: Alt+Delete
 - ✅ L2 **shortcut.cut** [shortcut] → WO: Ctrl+X / Cmd+X
 - ✅ L2 **shortcut.copy** [shortcut] → WO: Ctrl+C / Cmd+C
 - ✅ L2 **shortcut.paste** [shortcut] → WO: Ctrl+V / Cmd+V
 - ✅ L2 **shortcut.pastetextwithoutformat** [shortcut] → WO: Ctrl+Shift+V
+- ✅ L2 **shortcut.selectrightword** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L2 **shortcut.selectleftword** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L2 **ctx.insert-caption** [ctx-menu] → WO: ctx data-ctx=Caption + Home tab caption (table/text figcaption; object binding differs)
 - ✅ L2 **ctx.distribute-horizontally** [ctx-menu] → WO: ctx data-ctx=DistributeHorizontally -> distributeObjectsHorizontally (shift-click multi-select + equal gaps)
 - ✅ L2 **ctx.distribute-vertically** [ctx-menu] → WO: ctx data-ctx=DistributeVertically -> distributeObjectsVertically (shift-click multi-select + equal gaps)
