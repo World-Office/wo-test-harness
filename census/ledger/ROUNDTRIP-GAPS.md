@@ -1,47 +1,145 @@
 # LEDGER2-ROUNDTRIP: persistence gaps
 
-Generated: 2026-11-11T19:26:40.039Z (post-CHROME-A, Chrome rounds 2–3)
-Conversion endpoint: `http://192.168.42.42:8086/api/conversion/convert` (html -> docx -> html)
-Editor: `/home/weiss/git/World-Office/server/apps/web/apps/documenteditor-wysiwyg`
-Probed: 31 document-level commands (30 command probes + 1 direct converter case) — survived: 31, lost: 0
-L4 Fidelity State: L4=32 features at full parity
+Generated: 2026-12-11T11:18:19.292Z (leptos roundtrip 2026-12-11)
+Conversion endpoint: `http://192.168.42.42:8086/api/conversion/convert` (odt -> html -> docx)
+Editor: `/home/weiss/git/World-Office/server-leptos-port/apps/web/apps/ribbon-leptos/dist` — the LEPTOS/wasm editor (trunk dist, served statically,
+booted with `?doc_id=` and the docclient fetch stubbed; mutations applied by
+clicking the REAL ribbon controls; serialization = `woProbe("model")`; the save =
+`#file-save` (saveFile -> ODT bytes captured from the stubbed PUT). This probe was
+PORTED from the retired React editor (contentEditable + flat-HTML serialization),
+which no longer exists — see the header of roundtrip.cjs.
+Probed: 29 document-level commands (28 command probes + 1 direct converter case) — survived: 18, lost: 11
 
 A feature reaches **L3 (persists)** only when its mutation marker is present
 in the editor serialization *and* still present after booting a fresh editor
-from the round-tripped (html->docx->html) document. Where the production
-docx->html decoder drops a marker that IS verifiably present in the generated
-docx XML, the probe records `persisted-docx-xml` and the decoder gap is
-reported below.
+from the round-tripped document (canonical save -> odt->html -> html->docx ->
+reload). Where the odt->html decoder drops a marker that IS verifiably present
+in the saved package, the probe records `persisted-save-xml` and names the gap.
 
 ## Known endpoint deviations
 
-All harness-side workarounds were RETIRED after the LEDGER2 converter
-fixes (named entities, UTF-8, run styling, sup/sub, alignment, lists,
-hyperlinks all round-trip natively now); the probe converts payloads
-verbatim so any converter regression fails loudly.
+Payloads are converted verbatim — any converter regression fails loudly.
+
+## Non-surviving commands (exact lost stage + attribute)
+
+### applyHeading1-relevel — ledger features: shortcut.applyheading3, formatting.heading-3
+
+- **Lost at stage:** `survive`
+- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: survive /"outline_level"\s*:\s*3/ missing from the fresh model
+- Engine DOCX save/reopen kept the marker: **false** (woProbe("list-roundtrip"))
+- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":3,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":null,"`
+- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":"<w:pPr><w:pStyle w:val=\"Heading4\"/></w:pPr>","runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":f`
+
+### indent — ledger features: formatting.increase-indent-ctrl-m
+
+- **Lost at stage:** `survive`
+- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: htmlExpect /margin-left|text:indent/ missing from the converter html
+- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
+- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":1,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":1,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":null,"fon`
+- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":0,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":1,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":"<w:pPr><w:pStyle w:val=\"ListParagraph\"/><w:numPr><w:ilvl w:val=\"0\"/><w:numId w:val=\"1\"/></w:numPr></w:pPr>","runs":[{"all_caps":false,"bold":false,"bookmark":nul`
+
+### insertHeaderFooter — ledger features: headerfooter.header-footer
+
+- **Lost at stage:** `survive`
+- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: survive /WO RT header text/ missing from the fresh model
+- Engine DOCX save/reopen kept the marker: **false** (woProbe("list-roundtrip"))
+- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
+- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
+
+### insertPageNumber — ledger features: insert.page-number, headerfooter.page-number
+
+- **Lost at stage:** `survive`
+- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: survive /PAGE/ missing from the fresh model
+- Engine DOCX save/reopen kept the marker: **false** (woProbe("list-roundtrip"))
+- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
+- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
+
+### justifyCenter — ledger features: formatting.align-center-ctrl-e
+
+- **Lost at stage:** `survive`
+- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: htmlExpect /text-align\s*:\s*center|<center/ missing from the converter html; survive /"alignment"\s*:\s*"Center"/ missing from the fresh model
+- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
+- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":"Center","bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font"`
+- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
+
+### justifyFull — ledger features: formatting.justified-ctrl-j
+
+- **Lost at stage:** `survive`
+- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: htmlExpect /text-align\s*:\s*justify/ missing from the converter html; survive /"alignment"\s*:\s*"Both"/ missing from the fresh model
+- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
+- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":"Both","bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":n`
+- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
+
+### justifyRight — ledger features: formatting.align-right-ctrl-r
+
+- **Lost at stage:** `survive`
+- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: htmlExpect /text-align\s*:\s*right|<right|align="right"/ missing from the converter html; survive /"alignment"\s*:\s*"Right"/ missing from the fresh model
+- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
+- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":"Right","bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":`
+- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
+
+### link — ledger features: insert.link, references.link
+
+- **Lost at stage:** `survive`
+- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: htmlExpect /<a\b/ missing from the converter html; survive /"hyperlink_rid"\s*:\s*"rId|example\.com/ missing from the fresh model
+- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
+- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
+- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
+
+### outdent — ledger features: formatting.decrease-indent-ctrl-shift-m
+
+- **Lost at stage:** `survive`
+- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: notSurvive /"ilvl"\s*:\s*1/ still present in the fresh model
+- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
+- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":0,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":1,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":null,"fon`
+- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":0,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":1,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":"<w:pPr><w:pStyle w:val=\"ListParagraph\"/><w:numPr><w:ilvl w:val=\"0\"/><w:numId w:val=\"1\"/></w:numPr></w:pPr>","runs":[{"all_caps":false,"bold":false,"bookmark":nul`
+
+### subscript — ledger features: formatting.subscript-ctrl
+
+- **Lost at stage:** `survive`
+- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: htmlExpect /<sub\b|vertical-align[^>]*\bsub\b/ missing from the converter html; survive /"vertical_alignment"\s*:\s*"Subscript"/ missing from the fresh model
+- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
+- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
+- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
+
+### superscript — ledger features: formatting.superscript-ctrl
+
+- **Lost at stage:** `survive`
+- **Lost attribute:** leptos roundtrip 2026-12-11: lost on editor->ODT save->odt->html->docx->fresh editor: htmlExpect /<sup\b|vertical-align[^>]*super/ missing from the converter html; survive /"vertical_alignment"\s*:\s*"Superscript"/ missing from the fresh model
+- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
+- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
+- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null,"field":null,"font":nul`
+
+## Probes not re-measured on the Leptos editor (stale pre-Leptos evidence)
+
+These React-era probes have no drivable Leptos counterpart. Their ledger rows
+KEEP their level with a stale-evidence note (build.py) — the note names this run.
+
+- `convertTextToTable` — no Convert-Text-to-Table control on the Leptos ribbon (the React probe clicked cmd convertTextToTable + #ttt-sep dialog)
+- `applyHeading1-demote` — no Body/Normal demote control in the Leptos style gallery (only #heading1/2/3) — H1->P not drivable
 
 ## Features with wo.match but no persistence probe
 
 These stay at L1: no document-level mutation probe is defined (UI-only,
 dialog-only, or state toggles with no serialized marker).
 
-- `file.file` (wo.match `btn-textfile`) — lost attribute: none serialized (no marker contract)
-- `file.home` (wo.match `tab:home`) — lost attribute: none serialized (no marker contract)
+- `file.file` (wo.match `tab-file`) — lost attribute: none serialized (no marker contract)
+- `file.home` (wo.match `tab-home`) — lost attribute: none serialized (no marker contract)
 - `file.insert` (wo.match `insertBlankPage`) — lost attribute: none serialized (no marker contract)
-- `file.draw` (wo.match `toggleInk`) — lost attribute: none serialized (no marker contract)
-- `file.layout` (wo.match `tab:layout`) — lost attribute: none serialized (no marker contract)
-- `file.references` (wo.match `tab:references`) — lost attribute: none serialized (no marker contract)
-- `file.collaboration` (wo.match `tab:collaboration`) — lost attribute: none serialized (no marker contract)
+- `file.draw` (wo.match `tab-draw`) — lost attribute: none serialized (no marker contract)
+- `file.layout` (wo.match `tab-layout`) — lost attribute: none serialized (no marker contract)
+- `file.references` (wo.match `tab-references`) — lost attribute: none serialized (no marker contract)
+- `file.collaboration` (wo.match `tab-collaboration`) — lost attribute: none serialized (no marker contract)
 - `file.protection` (wo.match `protectDialog`) — lost attribute: none serialized (no marker contract)
 - `file.view` (wo.match `displayMode`) — lost attribute: none serialized (no marker contract)
 - `file.plugins` (wo.match `plugins-dialog`) — lost attribute: none serialized (no marker contract)
 - `file.ai` (wo.match `AI changes`) — lost attribute: none serialized (no marker contract)
 - `file.editing` (wo.match `coedit-mode`) — lost attribute: none serialized (no marker contract)
-- `file.find-ctrl-f` (wo.match `btn-find`) — lost attribute: none serialized (no marker contract)
-- `file.copy-ctrl-insert` (wo.match `btn-copy`) — lost attribute: none serialized (no marker contract)
-- `file.paste-ctrl-v` (wo.match `btn-paste`) — lost attribute: none serialized (no marker contract)
-- `file.cut-ctrl-x` (wo.match `btn-cut`) — lost attribute: none serialized (no marker contract)
-- `file.copy-style-ctrl-alt-c` (wo.match `btn-copy`) — lost attribute: none serialized (no marker contract)
+- `file.find-ctrl-f` (wo.match `find`) — lost attribute: none serialized (no marker contract)
+- `file.copy-ctrl-insert` (wo.match `copy`) — lost attribute: none serialized (no marker contract)
+- `file.paste-ctrl-v` (wo.match `paste`) — lost attribute: none serialized (no marker contract)
+- `file.cut-ctrl-x` (wo.match `cut`) — lost attribute: none serialized (no marker contract)
+- `file.copy-style-ctrl-alt-c` (wo.match `copy-style`) — lost attribute: none serialized (no marker contract)
 - `formatting.font` (wo.match `font-family`) — lost attribute: none serialized (no marker contract)
 - `formatting.font-size` (wo.match `font-size`) — lost attribute: none serialized (no marker contract)
 - `formatting.increment-font-size-ctrl` (wo.match `font-size`) — lost attribute: none serialized (no marker contract)
@@ -51,27 +149,27 @@ dialog-only, or state toggles with no serialized marker).
 - `formatting.multilevel-list` (wo.match `multilevel`) — lost attribute: none serialized (no marker contract)
 - `formatting.paragraph-line-spacing` (wo.match `line-spacing`) — lost attribute: none serialized (no marker contract)
 - `formatting.text-direction` (wo.match `directionRtl`) — lost attribute: none serialized (no marker contract)
-- `formatting.nonprinting-characters-ctrl-shift-8` (wo.match `btn-home-formatmarks`) — lost attribute: none serialized (no marker contract)
+- `formatting.nonprinting-characters-ctrl-shift-8` (wo.match `nonprinting`) — lost attribute: none serialized (no marker contract)
 - `formatting.shading` (wo.match `Shading`) — lost attribute: none serialized (no marker contract)
 - `formatting.borders` (wo.match `openBorders`) — lost attribute: none serialized (no marker contract)
-- `formatting.replace-ctrl-h` (wo.match `btn-replace`) — lost attribute: none serialized (no marker contract)
+- `formatting.replace-ctrl-h` (wo.match `replace`) — lost attribute: none serialized (no marker contract)
 - `formatting.select-all-ctrl-a` (wo.match `selectAll`) — lost attribute: none serialized (no marker contract)
-- `insert.blank-page` (wo.match `btn-multipage`) — lost attribute: none serialized (no marker contract)
+- `insert.blank-page` (wo.match `blank-page`) — lost attribute: none serialized (no marker contract)
 - `insert.breaks` (wo.match `Breaks`) — lost attribute: none serialized (no marker contract)
-- `image.image` (wo.match `btn-hf-image`) — lost attribute: none serialized (no marker contract)
-- `insert.shape` (wo.match `insertObject`) — lost attribute: none serialized (no marker contract)
-- `insert.smartart` (wo.match `btn-smartart`) — lost attribute: none serialized (no marker contract)
-- `chart.chart` (wo.match `insertObject`) — lost attribute: none serialized (no marker contract)
+- `image.image` (wo.match `insert-image`) — lost attribute: none serialized (no marker contract)
+- `insert.shape` (wo.match `insert-shape`) — lost attribute: none serialized (no marker contract)
+- `insert.smartart` (wo.match `insert-smart-art`) — lost attribute: none serialized (no marker contract)
+- `chart.chart` (wo.match `insert-chart`) — lost attribute: none serialized (no marker contract)
 - `review.comment` (wo.match `insertComment`) — lost attribute: none serialized (no marker contract)
 - `insert.text-box` (wo.match `insertTextbox`) — lost attribute: none serialized (no marker contract)
 - `insert.text-art` (wo.match `insertTextart`) — lost attribute: none serialized (no marker contract)
 - `insert.drop-cap` (wo.match `toggleDropcap`) — lost attribute: none serialized (no marker contract)
-- `insert.text-from-file` (wo.match `btn-textfile`) — lost attribute: none serialized (no marker contract)
-- `insert.field` (wo.match `btn-field`) — lost attribute: none serialized (no marker contract)
-- `insert.equation` (wo.match `btn-equation`) — lost attribute: none serialized (no marker contract)
-- `insert.content-controls` (wo.match `btn-contentcontrol`) — lost attribute: none serialized (no marker contract)
+- `insert.text-from-file` (wo.match `text-from-file`) — lost attribute: none serialized (no marker contract)
+- `insert.field` (wo.match `insert-field`) — lost attribute: none serialized (no marker contract)
+- `insert.equation` (wo.match `insert-equation`) — lost attribute: none serialized (no marker contract)
+- `insert.content-controls` (wo.match `insert-content-control`) — lost attribute: none serialized (no marker contract)
 - `insert.select` (wo.match `inkSelect`) — lost attribute: none serialized (no marker contract)
-- `insert.eraser` (wo.match `toggleInk`) — lost attribute: none serialized (no marker contract)
+- `insert.eraser` (wo.match `draw-eraser`) — lost attribute: none serialized (no marker contract)
 - `page.margins` (wo.match `Margins`) — lost attribute: none serialized (no marker contract)
 - `page.orientation` (wo.match `Orientation`) — lost attribute: none serialized (no marker contract)
 - `page.size` (wo.match `Size`) — lost attribute: none serialized (no marker contract)
@@ -80,16 +178,16 @@ dialog-only, or state toggles with no serialized marker).
 - `page.line-numbers` (wo.match `toggleLineNumbers`) — lost attribute: none serialized (no marker contract)
 - `page.hyphenation` (wo.match `toggleHyphenation`) — lost attribute: none serialized (no marker contract)
 - `page.wrapping` (wo.match `Wrapping`) — lost attribute: none serialized (no marker contract)
-- `page.bring-forward` (wo.match `objectOp`) — lost attribute: none serialized (no marker contract)
-- `page.send-backward` (wo.match `objectOp`) — lost attribute: none serialized (no marker contract)
+- `page.bring-forward` (wo.match `bring-forward`) — lost attribute: none serialized (no marker contract)
+- `page.send-backward` (wo.match `send-backward`) — lost attribute: none serialized (no marker contract)
 - `page.align` (wo.match `Align`) — lost attribute: none serialized (no marker contract)
-- `page.group` (wo.match `objectOp`) — lost attribute: none serialized (no marker contract)
-- `page.merge-shapes` (wo.match `btn-mergeshapes`) — lost attribute: none serialized (no marker contract)
+- `page.group` (wo.match `group`) — lost attribute: none serialized (no marker contract)
+- `page.merge-shapes` (wo.match `merge-shapes`) — lost attribute: none serialized (no marker contract)
 - `page.watermark` (wo.match `toggleWatermark`) — lost attribute: none serialized (no marker contract)
-- `page.page-color` (wo.match `btn-multipage`) — lost attribute: none serialized (no marker contract)
+- `page.page-color` (wo.match `page-color`) — lost attribute: none serialized (no marker contract)
 - `page.colors` (wo.match `themecolors`) — lost attribute: none serialized (no marker contract)
 - `table.table-of-contents` (wo.match `updatetoc-dialog`) — lost attribute: none serialized (no marker contract)
-- `references.add-text` (wo.match `btn-addtext`) — lost attribute: none serialized (no marker contract)
+- `references.add-text` (wo.match `add-toc-text`) — lost attribute: none serialized (no marker contract)
 - `table.update-table` (wo.match `updateToc`) — lost attribute: none serialized (no marker contract)
 - `references.footnote` (wo.match `insertFootnote`) — lost attribute: none serialized (no marker contract)
 - `references.bookmark` (wo.match `bookmark-dialog`) — lost attribute: none serialized (no marker contract)
@@ -97,10 +195,10 @@ dialog-only, or state toggles with no serialized marker).
 - `references.cross-reference` (wo.match `crossref-dialog`) — lost attribute: none serialized (no marker contract)
 - `table.table-of-figures` (wo.match `tableoffigures-dialog`) — lost attribute: none serialized (no marker contract)
 - `review.co-editing-mode` (wo.match `coedit-mode`) — lost attribute: none serialized (no marker contract)
-- `review.add-comment` (wo.match `btn-comment`) — lost attribute: none serialized (no marker contract)
+- `review.add-comment` (wo.match `add-comment`) — lost attribute: none serialized (no marker contract)
 - `review.delete` (wo.match `deleteComment`) — lost attribute: none serialized (no marker contract)
 - `review.resolve` (wo.match `resolveComment`) — lost attribute: none serialized (no marker contract)
-- `review.track-changes` (wo.match `btn-track-changes`) — lost attribute: none serialized (no marker contract)
+- `review.track-changes` (wo.match `track-changes`) — lost attribute: none serialized (no marker contract)
 - `review.display-mode` (wo.match `displayMode`) — lost attribute: none serialized (no marker contract)
 - `review.previous` (wo.match `prevTrackedChange`) — lost attribute: none serialized (no marker contract)
 - `review.next` (wo.match `nextTrackedChange`) — lost attribute: none serialized (no marker contract)
@@ -112,14 +210,14 @@ dialog-only, or state toggles with no serialized marker).
 - `file.mail-merge` (wo.match `mailMerge`) — lost attribute: none serialized (no marker contract)
 - `protect.encrypt` (wo.match `protectDialog`) — lost attribute: none serialized (no marker contract)
 - `protect.protect-document` (wo.match `restrictEditing`) — lost attribute: none serialized (no marker contract)
-- `view.headings` (wo.match `btn-view-headings`) — lost attribute: none serialized (no marker contract)
-- `view.fit-to-page` (wo.match `btn-multipage`) — lost attribute: none serialized (no marker contract)
-- `view.fit-to-width` (wo.match `btn-view-fit-width`) — lost attribute: none serialized (no marker contract)
-- `view.zoom-to-100` (wo.match `btn-zoom-reset`) — lost attribute: none serialized (no marker contract)
-- `view.multiple-pages` (wo.match `btn-multipage`) — lost attribute: none serialized (no marker contract)
+- `view.headings` (wo.match `navigation`) — lost attribute: none serialized (no marker contract)
+- `view.fit-to-page` (wo.match `view-fit-to-page`) — lost attribute: none serialized (no marker contract)
+- `view.fit-to-width` (wo.match `view-fit-to-width`) — lost attribute: none serialized (no marker contract)
+- `view.zoom-to-100` (wo.match `zoom-100`) — lost attribute: none serialized (no marker contract)
+- `view.multiple-pages` (wo.match `view-multiple-pages`) — lost attribute: none serialized (no marker contract)
 - `view.interface-theme` (wo.match `view-theme-select`) — lost attribute: none serialized (no marker contract)
-- `view.dark-document` (wo.match `btn-view-darkdoc`) — lost attribute: none serialized (no marker contract)
-- `macros.macros` (wo.match `btn-macro-menu`) — lost attribute: none serialized (no marker contract)
+- `view.dark-document` (wo.match `dark-document`) — lost attribute: none serialized (no marker contract)
+- `macros.macros` (wo.match `macros`) — lost attribute: none serialized (no marker contract)
 - `macros.record-macro` (wo.match `Record macro`) — lost attribute: none serialized (no marker contract)
 - `view.pause-recording` (wo.match `Pause recording`) — lost attribute: none serialized (no marker contract)
 - `plugins.plugin-manager` (wo.match `plugins-dialog`) — lost attribute: none serialized (no marker contract)
@@ -132,15 +230,15 @@ dialog-only, or state toggles with no serialized marker).
 - `review.thesaurus` (wo.match `aiRewrite`) — lost attribute: none serialized (no marker contract)
 - `plugins.highlight-code` (wo.match `code`) — lost attribute: none serialized (no marker contract)
 - `plugins.zotero` (wo.match `pluginUnavailable`) — lost attribute: none serialized (no marker contract)
-- `plugins.speech` (wo.match `btn-speech`) — lost attribute: none serialized (no marker contract)
+- `plugins.speech` (wo.match `speech`) — lost attribute: none serialized (no marker contract)
 - `plugins.speech-input` (wo.match `dictate`) — lost attribute: none serialized (no marker contract)
-- `headerfooter.field` (wo.match `btn-field`) — lost attribute: none serialized (no marker contract)
-- `headerfooter.close` (wo.match `btn-hf-close`) — lost attribute: none serialized (no marker contract)
+- `headerfooter.field` (wo.match `insert-field`) — lost attribute: none serialized (no marker contract)
+- `headerfooter.close` (wo.match `close-header-footer`) — lost attribute: none serialized (no marker contract)
 - `other.settings` (wo.match `aiSettings`) — lost attribute: none serialized (no marker contract)
-- `other.chatbot` (wo.match `btn-ai-assistant`) — lost attribute: none serialized (no marker contract)
+- `other.chatbot` (wo.match `ai-chatbot`) — lost attribute: none serialized (no marker contract)
 - `other.summarization` (wo.match `aiSummarize`) — lost attribute: none serialized (no marker contract)
 - `other.translation` (wo.match `aiTranslate`) — lost attribute: none serialized (no marker contract)
-- `review.grammar-spelling` (wo.match `btn-ai-grammar`) — lost attribute: none serialized (no marker contract)
+- `review.grammar-spelling` (wo.match `ai-grammar-spelling`) — lost attribute: none serialized (no marker contract)
 - `other.create-ai-assistant` (wo.match `createAiAssistant`) — lost attribute: none serialized (no marker contract)
 - `chart.chart-elements` (wo.match `Chart elements ▾`) — lost attribute: none serialized (no marker contract)
 - `chart.edit-data` (wo.match `chartEditData`) — lost attribute: none serialized (no marker contract)
@@ -151,11 +249,12 @@ dialog-only, or state toggles with no serialized marker).
 - `chart.width` (wo.match `chart-width-input`) — lost attribute: none serialized (no marker contract)
 - `chart.height` (wo.match `chart-height-input`) — lost attribute: none serialized (no marker contract)
 - `chart.3d-rotation` (wo.match `chart3d`) — lost attribute: none serialized (no marker contract)
-- `insert.insert-page-break` (wo.match `btn-multipage`) — lost attribute: none serialized (no marker contract)
+- `insert.insert-page-break` (wo.match `page-break`) — lost attribute: none serialized (no marker contract)
 - `insert.insert-column-break` (wo.match `Insert column break`) — lost attribute: none serialized (no marker contract)
 - `insert.insert-section-break` (wo.match `Insert section break`) — lost attribute: none serialized (no marker contract)
 - `table.draw-table` (wo.match `Draw table`) — lost attribute: none serialized (no marker contract)
 - `table.erase-table` (wo.match `Erase table`) — lost attribute: none serialized (no marker contract)
+- `table.convert-text-to-table` (wo.match `Convert Text to Table…`) — lost attribute: none serialized (no marker contract)
 - `insert.insert-spreadsheet` (wo.match `Spreadsheet`) — lost attribute: none serialized (no marker contract)
 - `insert.fractions` (wo.match `Fractions`) — lost attribute: none serialized (no marker contract)
 - `insert.scripts` (wo.match `Scripts`) — lost attribute: none serialized (no marker contract)
@@ -187,7 +286,7 @@ dialog-only, or state toggles with no serialized marker).
 - `page.roc-16k` (wo.match `ROC 16K`) — lost attribute: none serialized (no marker contract)
 - `page.envelope-choukei-3` (wo.match `Envelope Choukei 3`) — lost attribute: none serialized (no marker contract)
 - `page.super-b-a3` (wo.match `Super B/A3`) — lost attribute: none serialized (no marker contract)
-- `page.custom-page-size` (wo.match `btn-multipage`) — lost attribute: none serialized (no marker contract)
+- `page.custom-page-size` (wo.match `page-size`) — lost attribute: none serialized (no marker contract)
 - `page.one` (wo.match `One`) — lost attribute: none serialized (no marker contract)
 - `page.two` (wo.match `Two`) — lost attribute: none serialized (no marker contract)
 - `page.three` (wo.match `Three`) — lost attribute: none serialized (no marker contract)
@@ -202,21 +301,25 @@ dialog-only, or state toggles with no serialized marker).
 - `chart.chart-title` (wo.match `Chart title`) — lost attribute: none serialized (no marker contract)
 - `chart.data-labels` (wo.match `Data labels`) — lost attribute: none serialized (no marker contract)
 - `chart.error-bars` (wo.match `Error Bars`) — lost attribute: none serialized (no marker contract)
-- `chart.gridlines` (wo.match `btn-gridlines`) — lost attribute: none serialized (no marker contract)
+- `chart.gridlines` (wo.match `gridlines`) — lost attribute: none serialized (no marker contract)
 - `chart.legend` (wo.match `Legend`) — lost attribute: none serialized (no marker contract)
 - `chart.trendline` (wo.match `Trendline`) — lost attribute: none serialized (no marker contract)
 - `chart.up-down-bars` (wo.match `Up/Down Bars`) — lost attribute: none serialized (no marker contract)
+- `insert.dlg-date-time` (wo.match `insert.dlg-date-time (datetime-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
 - `insert.dlg-symbol` (wo.match `symbol-dialog`) — lost attribute: none serialized (no marker contract)
 - `page.dlg-margins` (wo.match `Margins`) — lost attribute: none serialized (no marker contract)
-- `page.dlg-page-size` (wo.match `btn-multipage`) — lost attribute: none serialized (no marker contract)
+- `page.dlg-page-size` (wo.match `page-size-dialog`) — lost attribute: none serialized (no marker contract)
 - `page.dlg-columns` (wo.match `columns-dialog`) — lost attribute: none serialized (no marker contract)
-- `page.dlg-hyphenation` (wo.match `hyphenation-dialog`) — lost attribute: none serialized (no marker contract)
+- `page.dlg-hyphenation` (wo.match `page.dlg-hyphenation (hyphenation-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
 - `references.dlg-bookmarks` (wo.match `bookmark-dialog`) — lost attribute: none serialized (no marker contract)
 - `references.dlg-insert-caption` (wo.match `insertCaption`) — lost attribute: none serialized (no marker contract)
 - `references.dlg-cross-reference` (wo.match `crossref-dialog`) — lost attribute: none serialized (no marker contract)
 - `table.dlg-table-of-figures` (wo.match `tableoffigures-dialog`) — lost attribute: none serialized (no marker contract)
 - `table.dlg-table-of-contents` (wo.match `toc-dialog`) — lost attribute: none serialized (no marker contract)
-- `macros.dlg-macros` (wo.match `btn-macro-menu`) — lost attribute: none serialized (no marker contract)
+- `macros.dlg-macros` (wo.match `macros`) — lost attribute: none serialized (no marker contract)
+- `formatting.dlg-list-settings` (wo.match `bullets-numbering-dialog`) — lost attribute: none serialized (no marker contract)
+- `formatting.dlg-menu-item-more-colors` (wo.match `colors-dialog`) — lost attribute: none serialized (no marker contract)
+- `formatting.dlg-paragraph-advanced-settings` (wo.match `paragraph-settings-dialog`) — lost attribute: none serialized (no marker contract)
 - `file.back` (wo.match `Back`) — lost attribute: none serialized (no marker contract)
 - `file.save` (wo.match `Save`) — lost attribute: none serialized (no marker contract)
 - `file.download-as` (wo.match `Download As`) — lost attribute: none serialized (no marker contract)
@@ -229,10 +332,10 @@ dialog-only, or state toggles with no serialized marker).
 - `statusbar.btn-doc-spell` (wo.match `sb-doc-spell`) — lost attribute: none serialized (no marker contract)
 - `statusbar.btn-doc-review` (wo.match `sb-track-changes`) — lost attribute: none serialized (no marker contract)
 - `statusbar.status-btn-multiple-pages` (wo.match `btn-multipage`) — lost attribute: none serialized (no marker contract)
-- `statusbar.btn-zoom-topage` (wo.match `btn-zoom-fit`) — lost attribute: none serialized (no marker contract)
-- `statusbar.btn-zoom-towidth` (wo.match `btn-zoom-fit`) — lost attribute: none serialized (no marker contract)
-- `statusbar.btn-zoom-down` (wo.match `btn-zoom-out`) — lost attribute: none serialized (no marker contract)
-- `statusbar.btn-zoom-up` (wo.match `btn-zoom-in`) — lost attribute: none serialized (no marker contract)
+- `statusbar.btn-zoom-topage` (wo.match `status-fit-page`) — lost attribute: none serialized (no marker contract)
+- `statusbar.btn-zoom-towidth` (wo.match `status-fit-width`) — lost attribute: none serialized (no marker contract)
+- `statusbar.btn-zoom-down` (wo.match `status-zoom-out`) — lost attribute: none serialized (no marker contract)
+- `statusbar.btn-zoom-up` (wo.match `status-zoom-in`) — lost attribute: none serialized (no marker contract)
 - `shortcut.openfinddialog` (wo.match `Ctrl+F`) — lost attribute: none serialized (no marker contract)
 - `shortcut.openfindandreplacemenu` (wo.match `Ctrl+H`) — lost attribute: none serialized (no marker contract)
 - `shortcut.opencommentspanel` (wo.match `Ctrl+Shift+H (comments rail)`) — lost attribute: none serialized (no marker contract)
@@ -301,19 +404,19 @@ dialog-only, or state toggles with no serialized marker).
 - `shortcut.smallcaps` (wo.match `Ctrl+Shift+K`) — lost attribute: none serialized (no marker contract)
 - `shortcut.subscript` (wo.match `Ctrl+.`) — lost attribute: none serialized (no marker contract)
 - `shortcut.superscript` (wo.match `Ctrl+,`) — lost attribute: none serialized (no marker contract)
-- `shortcut.applylistbullet` (wo.match `Ctrl+Shift+8 (OO uses Ctrl+Shift+L)`) — lost attribute: none serialized (no marker contract)
+- `shortcut.applylistbullet` (wo.match `Ctrl+Shift+L (realigned 2026-11-03 to OO combo)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.resetchar` (wo.match `Ctrl+Space (remove formatting)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.increasefontsize` (wo.match `Ctrl+]`) — lost attribute: none serialized (no marker contract)
 - `shortcut.decreasefontsize` (wo.match `Ctrl+[`) — lost attribute: none serialized (no marker contract)
 - `shortcut.centerpara` (wo.match `Ctrl+E`) — lost attribute: none serialized (no marker contract)
 - `shortcut.justifypara` (wo.match `Ctrl+J`) — lost attribute: none serialized (no marker contract)
 - `shortcut.rightpara` (wo.match `Ctrl+R`) — lost attribute: none serialized (no marker contract)
-- `shortcut.leftpara` (wo.match `Ctrl+Shift+L`) — lost attribute: none serialized (no marker contract)
+- `shortcut.leftpara` (wo.match `Ctrl+L`) — lost attribute: none serialized (no marker contract)
 - `shortcut.insertpagebreak` (wo.match `Ctrl+Enter`) — lost attribute: none serialized (no marker contract)
 - `shortcut.indent` (wo.match `Ctrl+M`) — lost attribute: none serialized (no marker contract)
 - `shortcut.unindent` (wo.match `Ctrl+Shift+M`) — lost attribute: none serialized (no marker contract)
-- `shortcut.insertpagenumber` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
-- `shortcut.showall` (wo.match `¶ button / View toggle (Ctrl+Shift+8 is bulleted-list in WO — OO collision kept as-is)`) — lost attribute: none serialized (no marker contract)
+- `shortcut.insertpagenumber` (wo.match `Ctrl+Shift+P (realigned 2026-11-03 to OO combo; inserts PAGE-field span)`) — lost attribute: none serialized (no marker contract)
+- `shortcut.showall` (wo.match `Ctrl+Shift+8 (realigned 2026-11-03 to OO combo; marks overlay toggle)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.startindent` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.startunindent` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.inserttab` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
@@ -497,15 +600,15 @@ dialog-only, or state toggles with no serialized marker).
 - `dialog.symbol-dialog.l4` (wo.match `symbol-dialog (symbol-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
 - `dialog.image-dialog.l4` (wo.match `image-dialog (image-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
 - `dialog.paragraph-settings-dialog.l4` (wo.match `paragraph-settings-dialog (paragraph-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
-- `dialog.equation-dialog.l4` (wo.match `equation-dialog`) — lost attribute: none serialized (no marker contract)
-- `dialog.pagecolor-dialog.l4` (wo.match `pagecolor-dialog`) — lost attribute: none serialized (no marker contract)
-- `dialog.chart-dialog.l4` (wo.match `chart-dialog`) — lost attribute: none serialized (no marker contract)
-- `dialog.comment-dialog.l4` (wo.match `comment-dialog`) — lost attribute: none serialized (no marker contract)
-- `dialog.compare-dialog.l4` (wo.match `compare-dialog`) — lost attribute: none serialized (no marker contract)
-- `dialog.combine-dialog.l4` (wo.match `combine-dialog`) — lost attribute: none serialized (no marker contract)
-- `dialog.textfromfile-dialog.l4` (wo.match `textfromfile-dialog`) — lost attribute: none serialized (no marker contract)
-- `dialog.field-dialog.l4` (wo.match `field-dialog`) — lost attribute: none serialized (no marker contract)
-- `dialog.speech-dialog.l4` (wo.match `speech-dialog`) — lost attribute: none serialized (no marker contract)
+- `dialog.equation-dialog.l4` (wo.match `equation-l4 (equation-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `dialog.pagecolor-dialog.l4` (wo.match `pagecolor-l4 (pagecolor-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `dialog.chart-dialog.l4` (wo.match `chart-l4 (chart-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `dialog.comment-dialog.l4` (wo.match `comment-l4 (comment-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `dialog.compare-dialog.l4` (wo.match `compare-l4 (compare-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `dialog.combine-dialog.l4` (wo.match `combine-l4 (combine-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `dialog.textfromfile-dialog.l4` (wo.match `textfromfile-l4 (textfromfile-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `dialog.field-dialog.l4` (wo.match `field-l4 (field-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `dialog.speech-dialog.l4` (wo.match `speech-l4 (speech-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
 - `dialog.hr-settings-dialog.l4` (wo.match `hr-settings-l4 (hr-settings-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
 - `dialog.linenumbers-dialog.l4` (wo.match `linenumbers-l4 (linenumbers-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
 - `dialog.find-dialog.l4` (wo.match `find-l4 (find-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
@@ -514,4 +617,17 @@ dialog-only, or state toggles with no serialized marker).
 - `dialog.watermark-dialog.l4` (wo.match `watermark-l4 (watermark-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
 - `dialog.pagenumber-dialog.l4` (wo.match `pagenumber-l4 (pagenumber-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
 - `dialog.bookmark-dialog.l4` (wo.match `bookmark-l4 (bookmark-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `dialog.toc-dialog.l4` (wo.match `toc-l4 (toc-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `dialog.crossref-dialog.l4` (wo.match `crossref-l4 (crossref-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `dialog.caption-dialog.l4` (wo.match `caption-l4 (caption-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `dialog.tableoffigures-dialog.l4` (wo.match `tableoffigures-l4 (tableoffigures-dialog-l4.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `dialog.margins-dialog.l4` (wo.match `page-setup-dialog`) — lost attribute: none serialized (no marker contract)
+- `dialog.page-size-dialog.l4` (wo.match `page-setup-dialog`) — lost attribute: none serialized (no marker contract)
+- `dialog.columns-dialog.l4` (wo.match `columns-dialog`) — lost attribute: none serialized (no marker contract)
+- `nondocx.sheet.l4` (wo.match `sheet (wasm sheet-leptos app) live conformance probe (sheet-l4-conformance.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `nondocx.slide.l4` (wo.match `slide (wasm presentation-leptos app) live conformance probe (slide-l4-conformance.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `sheet.ribbon.leptos` (wo.match `sheet-leptos live ribbon census (sheet-ribbon-leptos.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `presentation.ribbon.leptos` (wo.match `presentation-leptos live ribbon census (presentation-ribbon-leptos.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `pdf.ribbon.leptos` (wo.match `pdf-leptos live ribbon census (pdf-ribbon-leptos.test.mjs)`) — lost attribute: none serialized (no marker contract)
+- `visio.ribbon.leptos` (wo.match `visio-leptos live ribbon census (visio-ribbon-leptos.test.mjs)`) — lost attribute: none serialized (no marker contract)
 
