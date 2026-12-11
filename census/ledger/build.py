@@ -2111,6 +2111,25 @@ for _fid, _row in ledger.items():
     _rs_rep += 1
     _prev_level = _row["level"]
     _row["wo"] = {"match": _rid, "where": _rwhere}
+    # P-ROUNDTRIP (2026-12): behaviour evidence may be CURRENT even when the
+    # row's census-era wo.match was a retired React selector. The L3 merge
+    # above runs first: a row whose leptos roundtrip probe survived on the
+    # live editor (or whose not-re-driven probe the L3 stale pass deliberately
+    # kept at level) must NOT be demoted here — that would contradict
+    # evidence measured on the current editor. Re-point the match, keep the
+    # level, and name the evidence that justifies keeping it.
+    _rt_fresh = next((str(e) for e in _row.get("evidence", [])
+                      if "leptos roundtrip" in str(e)), None)
+    _rt_stale = any("L3 evidence STALE" in str(e) for e in _row.get("evidence", []))
+    if _prev_level > 1 and (_rt_fresh or _rt_stale):
+        _keep_why = _rt_fresh or "L3 stale pass kept the level pending a drivable probe"
+        _row["evidence"].append(
+            "surface re-point, level kept (census-wo-leptos %s): live control "
+            "id='%s' (label '%s') on %s replaces retired React selector '%s'; "
+            "behaviour evidence is current (%s)"
+            % (_wo_leptos.get("capturedAt", "?"), _rid, _rlabel, _rwhere, _old,
+               _keep_why[:110]))
+        continue
     if _prev_level > 1:
         _rs_down += 1
         _row["level"] = 1
@@ -2172,7 +2191,7 @@ print(f"ledger: {len(ledger)} features across {len(by_cluster)} clusters")
 print(f"  L0 missing : {tot['L0']}")
 print(f"  L1 surface : {tot['L1']}  (the old census ceiling)")
 if rt_merged:
-    print(f"  L3 persists: {tot['L3']}  (roundtrip.cjs: {rt.get('survived', 0)}/{rt.get('probed', 0)} commands survived html->docx->html)")
+    print(f"  L3 persists: {tot['L3']}  (roundtrip.cjs: {rt.get('survived', 0)}/{rt.get('probed', 0)} commands survived editor -> save -> odt->html -> html->docx -> fresh editor)")
 else:
     print("  L2/L3/L4   : not yet probed (ledger/roundtrip.cjs fills L3)")
 if dp_merged:
@@ -2185,7 +2204,7 @@ if dp_merged:
 md = ["# Feature Ledger v1 — real completeness map", ""]
 md.append(f"Generated from: census-oo-deep + census-oo-dialogs + census-wo-deep. ")
 if rt_merged:
-    md.append(f"L3 layer: ledger/roundtrip.cjs ({rt.get('survived', 0)}/{rt.get('probed', 0)} commands survive html->docx->html).")
+    md.append(f"L3 layer: ledger/roundtrip.cjs ({rt.get('survived', 0)}/{rt.get('probed', 0)} commands survive editor -> canonical save -> odt->html -> html->docx -> fresh editor; see ROUNDTRIP-GAPS.md).")
 if dp_merged:
     md.append(f"L4 layer: ledger/dialog-parity.py ({dp.get('summary', {}).get('parity', 0)}/{dp.get('summary', {}).get('probed', 0)} dialogs carry the OO field contract).")
     _lc = dp.get("summary", {}).get("leptos-contract") or {}

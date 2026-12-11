@@ -1,7 +1,7 @@
 # Feature Ledger v1 — real completeness map
 
 Generated from: census-oo-deep + census-oo-dialogs + census-wo-deep. 
-L3 layer: ledger/roundtrip.cjs (31/31 commands survive html->docx->html).
+L3 layer: ledger/roundtrip.cjs (18/29 commands survive editor -> canonical save -> odt->html -> html->docx -> fresh editor; see ROUNDTRIP-GAPS.md).
 L4 layer: ledger/dialog-parity.py (1/1 dialogs carry the OO field contract).
 L4 re-score: ledger/leptos-contract.py re-scores the dialog rows from the Leptos editor's dialog contract results (19/19 dialog rows at parity across 14 dialogs; these supersede the legacy census join per ledger row).
 Levels: **L0** missing · **L1** surface exists (visual parity — the old
@@ -15,10 +15,10 @@ LOUD as a divergence row (never a silent stub).
 Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (census-wo.cjs CENSUS_WO_URL capture of live prod, 11 tabs / 211 live ribbon+statusbar controls). The old join matched the retired React editor (census-wo-deep 2026-11-01), so rows cited btn-*/tab:*/toggleInk/insertObject/objectOp selectors that no longer exist.
 
 - retired-selector rows found: 58
-- re-pointed onto live census-wo-leptos controls: 55 (of which 10 dropped to L1: their L2/L3 evidence probed the retired editor — contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the current editor until re-probed)
+- re-pointed onto live census-wo-leptos controls: 55 (of which 6 dropped to L1: their L2/L3 evidence probed the retired editor — contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the current editor until re-probed)
 - leptos-contract L4 rows re-pointed, level kept: 2
 - unresolved on the current editor (level kept, written reason in the row): 1 — statusbar.status-btn-multiple-pages
-- level counts before → after: L0 0→0 · L1 314→324 · L2 149→143 · L3 36→32 · L4 44→44.
+- level counts before → after: L0 0→0 · L1 316→322 · L2 159→153 · L3 24→24 · L4 44→44.
 - rows still citing a retired React selector in wo.match: 1
 
 ## file — 39 features (L0:0 L1:30 L3:0)
@@ -62,7 +62,7 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L2 **shortcut.saveas** [shortcut] → WO: Ctrl+Shift+S (export backstage pane)
 - ✅ L2 **shortcut.openfilepanel** [shortcut] → WO: Ctrl+Alt+F (openBackstage("open") + focus recent-files rail)
 
-## formatting — 62 features (L0:0 L1:11 L3:22)
+## formatting — 62 features (L0:0 L1:11 L3:15)
 - 🔲 L1 **formatting.increment-font-size-ctrl** [control] → WO: font-size
 - 🔲 L1 **formatting.decrement-font-size-ctrl** [control] → WO: font-size
 - 🔲 L1 **formatting.highlight-color** [control] → WO: highlight-color
@@ -75,9 +75,16 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - 🔲 L1 **shortcut.pasteformat** [shortcut] → WO: Ctrl+Alt+V (format painter — applies to next selection as style span)
 - ✅ L2 **formatting.font** [control] → WO: font-family
 - ✅ L2 **formatting.font-size** [control] → WO: font-size
+- ✅ L2 **formatting.superscript-ctrl** [control] → WO: superscript
+- ✅ L2 **formatting.subscript-ctrl** [control] → WO: subscript
 - ✅ L2 **formatting.multilevel-list** [control] → WO: multilevel
+- ✅ L2 **formatting.decrease-indent-ctrl-shift-m** [control] → WO: outdent
+- ✅ L2 **formatting.increase-indent-ctrl-m** [control] → WO: indent
 - ✅ L2 **formatting.paragraph-line-spacing** [control] → WO: line-spacing
 - ✅ L2 **formatting.text-direction** [control] → WO: directionRtl
+- ✅ L2 **formatting.align-center-ctrl-e** [control] → WO: justifyCenter
+- ✅ L2 **formatting.align-right-ctrl-r** [control] → WO: justifyRight
+- ✅ L2 **formatting.justified-ctrl-j** [control] → WO: justifyFull
 - ✅ L2 **formatting.shading** [control] → WO: Shading
 - ✅ L2 **formatting.borders** [control] → WO: openBorders
 - ✅ L2 **shortcut.bold** [shortcut] → WO: Ctrl+B
@@ -103,17 +110,10 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L3 **formatting.italic-ctrl-i** [control] → WO: italic
 - ✅ L3 **formatting.underline-ctrl-u** [control] → WO: underline
 - ✅ L3 **formatting.strikethrough-ctrl-5** [control] → WO: strikeThrough
-- ✅ L3 **formatting.superscript-ctrl** [control] → WO: superscript
-- ✅ L3 **formatting.subscript-ctrl** [control] → WO: subscript
 - ✅ L3 **formatting.clear-style** [control] → WO: removeFormat
 - ✅ L3 **formatting.bullets** [control] → WO: insertUnorderedList
 - ✅ L3 **formatting.numbering** [control] → WO: Numbering style options
-- ✅ L3 **formatting.decrease-indent-ctrl-shift-m** [control] → WO: outdent
-- ✅ L3 **formatting.increase-indent-ctrl-m** [control] → WO: indent
 - ✅ L3 **formatting.align-left-ctrl-l** [control] → WO: justifyLeft
-- ✅ L3 **formatting.align-center-ctrl-e** [control] → WO: justifyCenter
-- ✅ L3 **formatting.align-right-ctrl-r** [control] → WO: justifyRight
-- ✅ L3 **formatting.justified-ctrl-j** [control] → WO: justifyFull
 - ✅ L3 **shortcut.applyheading1** [shortcut] → WO: Ctrl+Alt+1
 - ✅ L3 **shortcut.applyheading2** [shortcut] → WO: Ctrl+Alt+2
 - ✅ L3 **shortcut.applyheading3** [shortcut] → WO: Ctrl+Alt+3
@@ -126,16 +126,15 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L4 **dialog.paragraph-settings-dialog.l4** [dialog] (11 OO fields) → WO: paragraph-settings-dialog (paragraph-dialog-l4.test.mjs)
 - ✅ L4 **dialog.dropcap-dialog.l4** [dialog] (3 OO fields) → WO: dropcap-l4 (dropcap-dialog-l4.test.mjs)
 
-## insert — 59 features (L0:0 L1:27 L3:6)
+## insert — 59 features (L0:0 L1:28 L3:4)
 - 🔲 L1 **insert.blank-page** [control] → WO: blank-page
 - 🔲 L1 **insert.breaks** [control] → WO: Breaks
 - 🔲 L1 **insert.shape** [control] → WO: insert-shape
 - 🔲 L1 **insert.smartart** [control] → WO: insert-smart-art
-- 🔲 L1 **insert.date-time** [control] → WO: date-time-dialog
+- 🔲 L1 **insert.link** [control] → WO: link
 - 🔲 L1 **insert.text-from-file** [control] → WO: text-from-file
 - 🔲 L1 **insert.field** [control] → WO: insert-field
 - 🔲 L1 **insert.equation** [control] → WO: insert-equation
-- 🔲 L1 **insert.symbol** [control] → WO: insert-symbol
 - 🔲 L1 **insert.content-controls** [control] → WO: insert-content-control
 - 🔲 L1 **insert.select** [control] → WO: inkSelect
 - 🔲 L1 **insert.eraser** [control] → WO: draw-eraser
@@ -160,6 +159,7 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - 🔲 L1 **shortcut.insertlinebreakmultilineform** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.insertequation** [shortcut] → WO: Ctrl+Alt+=
 - 🔲 L1 **shortcut.horizontalellipsis** [shortcut] → WO: Alt+;
+- ✅ L2 **insert.page-number** [control] → WO: insertPageNumber
 - ✅ L2 **insert.text-box** [control] → WO: insertTextbox
 - ✅ L2 **insert.text-art** [control] → WO: insertTextart
 - ✅ L2 **insert.drop-cap** [control] → WO: toggleDropcap
@@ -177,8 +177,8 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L2 **shortcut.insertfootnotenow** [shortcut] → WO: Ctrl+Alt+F
 - ✅ L2 **shortcut.emdash** [shortcut] → WO: Ctrl+Alt+Minus (OO uses Ctrl+Alt+NumpadMinus; numpad-less web adaptation)
 - ✅ L2 **shortcut.endash** [shortcut] → WO: Ctrl+Minus (OO true combo; preventDefault blocks browser zoom-out)
-- ✅ L3 **insert.link** [control] → WO: link
-- ✅ L3 **insert.page-number** [control] → WO: insertPageNumber
+- ✅ L3 **insert.date-time** [control] → WO: date-time-dialog
+- ✅ L3 **insert.symbol** [control] → WO: insert-symbol
 - ✅ L3 **insert.more-symbols** [menu-item] → WO: Symbols ▾
 - ✅ L3 **insert.symbols** [menu-item] → WO: Symbols ▾
 - ✅ L4 **insert.dlg-date-time** [dialog] (1 OO fields) → WO: insert.dlg-date-time (datetime-dialog-l4.test.mjs)
@@ -188,7 +188,6 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L4 **dialog.pagenumber-dialog.l4** [dialog] (3 OO fields) → WO: pagenumber-l4 (pagenumber-dialog-l4.test.mjs)
 
 ## table — 17 features (L0:0 L1:9 L3:3)
-- 🔲 L1 **table.insert-custom-table** [menu-item] → WO: insert-table
 - 🔲 L1 **table.draw-table** [menu-item] → WO: Draw table
 - 🔲 L1 **table.erase-table** [menu-item] → WO: Erase table
 - 🔲 L1 **ctx.merge-cells** [ctx-menu] → WO: ctx data-ctx=TableMergeCells
@@ -200,6 +199,7 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L2 **table.update-table** [control] → WO: updateToc
 - ✅ L2 **table.table-of-figures** [control] → WO: tableoffigures-dialog
 - ✅ L3 **table.table** [control] → WO: Table ▾
+- ✅ L3 **table.insert-custom-table** [menu-item] → WO: insert-table
 - ✅ L3 **table.convert-text-to-table** [menu-item] → WO: Convert Text to Table…
 - ✅ L4 **table.dlg-table-of-figures** [dialog] (7 OO fields) → WO: tableoffigures-dialog
 - ✅ L4 **table.dlg-table-of-contents** [dialog] (7 OO fields) → WO: toc-dialog
@@ -251,12 +251,12 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L2 **review.combine** [control] → WO: combineRevisions
 - ✅ L2 **review.chat** [control] → WO: toggleChat
 
-## headerfooter — 6 features (L0:0 L1:2 L3:4)
-- 🔲 L1 **headerfooter.date-time** [control] → WO: insert-date-time
+## headerfooter — 6 features (L0:0 L1:2 L3:2)
 - 🔲 L1 **headerfooter.field** [control] → WO: insert-field
 - 🔲 L1 **headerfooter.close** [control] → WO: close-header-footer
-- ✅ L3 **headerfooter.header-footer** [control] → WO: insertHeaderFooter
-- ✅ L3 **headerfooter.page-number** [control] → WO: insertPageNumber
+- ✅ L2 **headerfooter.header-footer** [control] → WO: insertHeaderFooter
+- ✅ L2 **headerfooter.page-number** [control] → WO: insertPageNumber
+- ✅ L3 **headerfooter.date-time** [control] → WO: insert-date-time
 - ✅ L4 **headerfooter.dlg-date-time** [dialog] (1 OO fields) → WO: date-time-dialog
 
 ## page — 54 features (L0:0 L1:35 L3:0)
@@ -315,13 +315,13 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L4 **dialog.page-size-dialog.l4** [dialog] (3 OO fields) → WO: page-setup-dialog
 - ✅ L4 **dialog.columns-dialog.l4** [dialog] (5 OO fields) → WO: columns-dialog
 
-## references — 15 features (L0:0 L1:6 L3:1)
+## references — 15 features (L0:0 L1:7 L3:0)
 - 🔲 L1 **references.add-text** [control] → WO: add-toc-text
+- 🔲 L1 **references.link** [control] → WO: link
 - 🔲 L1 **references.bookmark** [control] → WO: bookmark-dialog
 - 🔲 L1 **references.cross-reference** [control] → WO: crossref-dialog
 - ✅ L2 **references.footnote** [control] → WO: insertFootnote
 - ✅ L2 **references.caption** [control] → WO: insertCaption
-- ✅ L3 **references.link** [control] → WO: link
 - ✅ L4 **references.dlg-bookmarks** [dialog] (2 OO fields) → WO: bookmark-dialog
 - ✅ L4 **references.dlg-insert-caption** [dialog] (8 OO fields) → WO: insertCaption
 - ✅ L4 **references.dlg-cross-reference** [dialog] (5 OO fields) → WO: crossref-dialog
