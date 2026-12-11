@@ -1,7 +1,7 @@
 # Feature Ledger v1 — real completeness map
 
 Generated from: census-oo-deep + census-oo-dialogs + census-wo-deep. 
-L3 layer: ledger/roundtrip.cjs (31/31 commands survive html->docx->html).
+L3 layer: ledger/roundtrip.cjs (18/29 commands survive html->docx->html).
 L4 layer: ledger/dialog-parity.py (1/1 dialogs carry the OO field contract).
 L4 re-score: ledger/leptos-contract.py re-scores the dialog rows from the Leptos editor's dialog contract results (19/19 dialog rows at parity across 14 dialogs; these supersede the legacy census join per ledger row).
 Levels: **L0** missing · **L1** surface exists (visual parity — the old
@@ -51,7 +51,7 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L2 **shortcut.saveas** [shortcut] → WO: Ctrl+Shift+S (export backstage pane)
 - ✅ L2 **shortcut.openfilepanel** [shortcut] → WO: Ctrl+Alt+F (openBackstage("open") + focus recent-files rail)
 
-## formatting — 62 features (L0:0 L1:11 L3:22)
+## formatting — 62 features (L0:0 L1:11 L3:15)
 - 🔲 L1 **formatting.increment-font-size-ctrl** [control] → WO: font-size
 - 🔲 L1 **formatting.decrement-font-size-ctrl** [control] → WO: font-size
 - 🔲 L1 **formatting.highlight-color** [control] → WO: highlight-color
@@ -63,9 +63,16 @@ LOUD as a divergence row (never a silent stub).
 - 🔲 L1 **shortcut.pasteformat** [shortcut] → WO: Ctrl+Alt+V (format painter — applies to next selection as style span)
 - ✅ L2 **formatting.font** [control] → WO: font-family
 - ✅ L2 **formatting.font-size** [control] → WO: font-size
+- ✅ L2 **formatting.superscript-ctrl** [control] → WO: superscript
+- ✅ L2 **formatting.subscript-ctrl** [control] → WO: subscript
 - ✅ L2 **formatting.multilevel-list** [control] → WO: multilevel
+- ✅ L2 **formatting.decrease-indent-ctrl-shift-m** [control] → WO: outdent
+- ✅ L2 **formatting.increase-indent-ctrl-m** [control] → WO: indent
 - ✅ L2 **formatting.paragraph-line-spacing** [control] → WO: line-spacing
 - ✅ L2 **formatting.text-direction** [control] → WO: directionRtl
+- ✅ L2 **formatting.align-center-ctrl-e** [control] → WO: justifyCenter
+- ✅ L2 **formatting.align-right-ctrl-r** [control] → WO: justifyRight
+- ✅ L2 **formatting.justified-ctrl-j** [control] → WO: justifyFull
 - ✅ L2 **formatting.nonprinting-characters-ctrl-shift-8** [control] → WO: btn-home-formatmarks
 - ✅ L2 **formatting.shading** [control] → WO: Shading
 - ✅ L2 **formatting.borders** [control] → WO: openBorders
@@ -92,17 +99,10 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L3 **formatting.italic-ctrl-i** [control] → WO: italic
 - ✅ L3 **formatting.underline-ctrl-u** [control] → WO: underline
 - ✅ L3 **formatting.strikethrough-ctrl-5** [control] → WO: strikeThrough
-- ✅ L3 **formatting.superscript-ctrl** [control] → WO: superscript
-- ✅ L3 **formatting.subscript-ctrl** [control] → WO: subscript
 - ✅ L3 **formatting.clear-style** [control] → WO: removeFormat
 - ✅ L3 **formatting.bullets** [control] → WO: insertUnorderedList
 - ✅ L3 **formatting.numbering** [control] → WO: Numbering style options
-- ✅ L3 **formatting.decrease-indent-ctrl-shift-m** [control] → WO: outdent
-- ✅ L3 **formatting.increase-indent-ctrl-m** [control] → WO: indent
 - ✅ L3 **formatting.align-left-ctrl-l** [control] → WO: justifyLeft
-- ✅ L3 **formatting.align-center-ctrl-e** [control] → WO: justifyCenter
-- ✅ L3 **formatting.align-right-ctrl-r** [control] → WO: justifyRight
-- ✅ L3 **formatting.justified-ctrl-j** [control] → WO: justifyFull
 - ✅ L3 **shortcut.applyheading1** [shortcut] → WO: Ctrl+Alt+1
 - ✅ L3 **shortcut.applyheading2** [shortcut] → WO: Ctrl+Alt+2
 - ✅ L3 **shortcut.applyheading3** [shortcut] → WO: Ctrl+Alt+3
@@ -115,10 +115,11 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L4 **dialog.paragraph-settings-dialog.l4** [dialog] (11 OO fields) → WO: paragraph-settings-dialog (paragraph-dialog-l4.test.mjs)
 - ✅ L4 **dialog.dropcap-dialog.l4** [dialog] (3 OO fields) → WO: dropcap-l4 (dropcap-dialog-l4.test.mjs)
 
-## insert — 59 features (L0:0 L1:27 L3:6)
+## insert — 59 features (L0:0 L1:28 L3:4)
 - 🔲 L1 **insert.breaks** [control] → WO: Breaks
 - 🔲 L1 **insert.shape** [control] → WO: insertObject
 - 🔲 L1 **insert.smartart** [control] → WO: btn-smartart
+- 🔲 L1 **insert.link** [control] → WO: link
 - 🔲 L1 **insert.text-from-file** [control] → WO: btn-textfile
 - 🔲 L1 **insert.field** [control] → WO: btn-field
 - 🔲 L1 **insert.select** [control] → WO: inkSelect
@@ -144,6 +145,7 @@ LOUD as a divergence row (never a silent stub).
 - 🔲 L1 **shortcut.insertequation** [shortcut] → WO: Ctrl+Alt+=
 - 🔲 L1 **shortcut.horizontalellipsis** [shortcut] → WO: Alt+;
 - ✅ L2 **insert.blank-page** [control] → WO: btn-multipage
+- ✅ L2 **insert.page-number** [control] → WO: insertPageNumber
 - ✅ L2 **insert.text-box** [control] → WO: insertTextbox
 - ✅ L2 **insert.text-art** [control] → WO: insertTextart
 - ✅ L2 **insert.drop-cap** [control] → WO: toggleDropcap
@@ -164,8 +166,6 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L2 **shortcut.insertfootnotenow** [shortcut] → WO: Ctrl+Alt+F
 - ✅ L2 **shortcut.emdash** [shortcut] → WO: Ctrl+Alt+Minus (OO uses Ctrl+Alt+NumpadMinus; numpad-less web adaptation)
 - ✅ L2 **shortcut.endash** [shortcut] → WO: Ctrl+Minus (OO true combo; preventDefault blocks browser zoom-out)
-- ✅ L3 **insert.link** [control] → WO: link
-- ✅ L3 **insert.page-number** [control] → WO: insertPageNumber
 - ✅ L3 **insert.date-time** [control] → WO: btn-datetime
 - ✅ L3 **insert.symbol** [control] → WO: btn-symbol
 - ✅ L3 **insert.more-symbols** [menu-item] → WO: Symbols ▾
@@ -240,11 +240,11 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L2 **review.combine** [control] → WO: combineRevisions
 - ✅ L2 **review.chat** [control] → WO: toggleChat
 
-## headerfooter — 6 features (L0:0 L1:2 L3:4)
+## headerfooter — 6 features (L0:0 L1:2 L3:2)
 - 🔲 L1 **headerfooter.field** [control] → WO: btn-field
 - 🔲 L1 **headerfooter.close** [control] → WO: btn-hf-close
-- ✅ L3 **headerfooter.header-footer** [control] → WO: insertHeaderFooter
-- ✅ L3 **headerfooter.page-number** [control] → WO: insertPageNumber
+- ✅ L2 **headerfooter.header-footer** [control] → WO: insertHeaderFooter
+- ✅ L2 **headerfooter.page-number** [control] → WO: insertPageNumber
 - ✅ L3 **headerfooter.date-time** [control] → WO: btn-datetime
 - ✅ L4 **headerfooter.dlg-date-time** [dialog] (1 OO fields) → WO: btn-datetime
 
@@ -304,13 +304,13 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L4 **dialog.page-size-dialog.l4** [dialog] (3 OO fields) → WO: page-setup-dialog
 - ✅ L4 **dialog.columns-dialog.l4** [dialog] (5 OO fields) → WO: columns-dialog
 
-## references — 15 features (L0:0 L1:6 L3:1)
+## references — 15 features (L0:0 L1:7 L3:0)
 - 🔲 L1 **references.add-text** [control] → WO: btn-addtext
+- 🔲 L1 **references.link** [control] → WO: link
 - 🔲 L1 **references.bookmark** [control] → WO: bookmark-dialog
 - 🔲 L1 **references.cross-reference** [control] → WO: crossref-dialog
 - ✅ L2 **references.footnote** [control] → WO: insertFootnote
 - ✅ L2 **references.caption** [control] → WO: insertCaption
-- ✅ L3 **references.link** [control] → WO: link
 - ✅ L4 **references.dlg-bookmarks** [dialog] (2 OO fields) → WO: bookmark-dialog
 - ✅ L4 **references.dlg-insert-caption** [dialog] (8 OO fields) → WO: insertCaption
 - ✅ L4 **references.dlg-cross-reference** [dialog] (5 OO fields) → WO: crossref-dialog

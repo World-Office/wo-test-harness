@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-10T15:31:39.637420",
+ "generated": "2026-12-11T12:05:41.683655",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -10,9 +10,9 @@
  ],
  "totals": {
   "L0": 0,
-  "L1": 323,
-  "L2": 150,
-  "L3": 37,
+  "L1": 325,
+  "L2": 160,
+  "L3": 25,
   "L4": 33
  },
  "features": [
@@ -430,7 +430,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): formatting.change-case asserted via parity runner",
-    "L3 roundtrip ok [changeCase]: marker /SENTINEL/ survived html->docx->html"
+    "L3 roundtrip ok [changeCase]: leptos roundtrip 2026-12-11: marker /SENTINEL/ survived editor model -> canonical ODT save -> odt->html -> html->docx ->"
    ]
   },
   {
@@ -451,7 +451,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:bold mutated #editor DOM: STRONG",
-    "L3 roundtrip ok [bold]: marker /<(b|strong)\\b|font-weight\\s*:\\s*(bold|[6-9]00)/ survived html->docx->html"
+    "L3 roundtrip ok [bold]: leptos roundtrip 2026-12-11: marker /fo:font-weight=\"bold\"/ preserved in the saved package (content.xml/styles.xml); los"
    ]
   },
   {
@@ -472,7 +472,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:italic mutated #editor DOM: H1:+SPAN",
-    "L3 roundtrip ok [italic]: marker /<(i|em)\\b|font-style\\s*:\\s*italic/ survived html->docx->html"
+    "L3 roundtrip ok [italic]: leptos roundtrip 2026-12-11: marker /fo:font-style=\"italic\"/ preserved in the saved package (content.xml/styles.xml); lo"
    ]
   },
   {
@@ -493,7 +493,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:underline mutated #editor DOM: I:+U",
-    "L3 roundtrip ok [underline]: marker /<u\\b|text-decoration[^>]*underline/ survived html->docx->html"
+    "L3 roundtrip ok [underline]: leptos roundtrip 2026-12-11: marker /style:text-underline-style/ preserved in the saved package (content.xml/styles.xml)"
    ]
   },
   {
@@ -514,7 +514,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:strikeThrough mutated #editor DOM: U",
-    "L3 roundtrip ok [strikeThrough]: marker /<(s|strike|del)\\b|line-through/ survived html->docx->html"
+    "L3 roundtrip ok [strikeThrough]: leptos roundtrip 2026-12-11: marker /style:text-line-through-style/ preserved in the saved package (content.xml/styles.x"
    ]
   },
   {
@@ -532,10 +532,9 @@
     "match": "superscript",
     "where": "tab:home"
    },
-   "level": 3,
+   "level": 2,
    "evidence": [
-    "L2 acts (live probe ?): cmd:superscript mutated #editor DOM: STRIKE:+SUP",
-    "L3 roundtrip ok [superscript]: marker /<sup\\b|vertical-align[^>]*super/ survived html->docx->html"
+    "L2 acts (live probe ?): cmd:superscript mutated #editor DOM: STRIKE:+SUP"
    ]
   },
   {
@@ -553,10 +552,9 @@
     "match": "subscript",
     "where": "tab:home"
    },
-   "level": 3,
+   "level": 2,
    "evidence": [
-    "L2 acts (live probe ?): cmd:subscript mutated #editor DOM: SUP",
-    "L3 roundtrip ok [subscript]: marker /<sub\\b|vertical-align[^>]*\\bsub\\b/ survived html->docx->html"
+    "L2 acts (live probe ?): cmd:subscript mutated #editor DOM: SUP"
    ]
   },
   {
@@ -623,7 +621,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:removeFormat mutated #editor DOM: P",
-    "L3 roundtrip ok [removeFormat]: marker /sentinel/ survived html->docx->html"
+    "L3 roundtrip ok [removeFormat]: leptos roundtrip 2026-12-11: marker /sentinel/ survived editor model -> canonical ODT save -> odt->html -> html->docx ->"
    ]
   },
   {
@@ -649,7 +647,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): formatting.bullets asserted via parity runner",
-    "L3 roundtrip ok [insertUnorderedList]: marker /<ul\\b/ survived html->docx->html"
+    "L3 roundtrip ok [insertUnorderedList]: leptos roundtrip 2026-12-11: marker /\"num_id\"\\s*:\\s*[1-9]/ survived editor model -> canonical ODT save -> odt->html -> h"
    ]
   },
   {
@@ -675,7 +673,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): formatting.numbering asserted via parity runner",
-    "L3 roundtrip ok [insertOrderedList]: marker /<ol\\b/ survived html->docx->html"
+    "L3 roundtrip ok [insertOrderedList]: leptos roundtrip 2026-12-11: marker /text:list/ preserved in the saved package (content.xml/styles.xml); lost downstream"
    ]
   },
   {
@@ -713,10 +711,9 @@
     "match": "outdent",
     "where": "tab:home"
    },
-   "level": 3,
+   "level": 2,
    "evidence": [
-    "L2 acts (live probe ?): cmd:outdent mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)",
-    "L3 roundtrip ok [outdent]: marker /sentinel/ survived html->docx->html"
+    "L2 acts (live probe ?): cmd:outdent mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)"
    ]
   },
   {
@@ -734,10 +731,9 @@
     "match": "indent",
     "where": "tab:home"
    },
-   "level": 3,
+   "level": 2,
    "evidence": [
-    "L2 acts (live probe ?): cmd:indent mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)",
-    "L3 roundtrip ok [indent]: marker /<blockquote\\b|margin-left\\s*:/ survived html->docx->html"
+    "L2 acts (live probe ?): cmd:indent mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)"
    ]
   },
   {
@@ -798,7 +794,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): formatting.align-left-ctrl-l asserted via parity runner",
-    "L3 roundtrip ok [justifyLeft]: marker /sentinel/ survived html->docx->html"
+    "L3 roundtrip ok [justifyLeft]: leptos roundtrip 2026-12-11: marker /sentinel/ survived editor model -> canonical ODT save -> odt->html -> html->docx ->"
    ]
   },
   {
@@ -816,10 +812,9 @@
     "match": "justifyCenter",
     "where": "tab:home"
    },
-   "level": 3,
+   "level": 2,
    "evidence": [
-    "L2 acts (contract PASS): formatting.align-center-ctrl-e asserted via parity runner",
-    "L3 roundtrip ok [justifyCenter]: marker /text-align\\s*:\\s*center/ survived html->docx->html"
+    "L2 acts (contract PASS): formatting.align-center-ctrl-e asserted via parity runner"
    ]
   },
   {
@@ -837,10 +832,9 @@
     "match": "justifyRight",
     "where": "tab:home"
    },
-   "level": 3,
+   "level": 2,
    "evidence": [
-    "L2 acts (contract PASS): formatting.align-right-ctrl-r asserted via parity runner",
-    "L3 roundtrip ok [justifyRight]: marker /text-align\\s*:\\s*right/ survived html->docx->html"
+    "L2 acts (contract PASS): formatting.align-right-ctrl-r asserted via parity runner"
    ]
   },
   {
@@ -858,10 +852,9 @@
     "match": "justifyFull",
     "where": "tab:home"
    },
-   "level": 3,
+   "level": 2,
    "evidence": [
-    "L2 acts (contract PASS): formatting.justified-ctrl-j asserted via parity runner",
-    "L3 roundtrip ok [justifyFull]: marker /text-align\\s*:\\s*justify/ survived html->docx->html"
+    "L2 acts (contract PASS): formatting.justified-ctrl-j asserted via parity runner"
    ]
   },
   {
@@ -1030,7 +1023,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 roundtrip ok [btn-table]: marker /<table\\b/ survived html->docx->html"
+    "L3 roundtrip ok [btn-table]: leptos roundtrip 2026-12-11: marker /\"kind\"\\s*:\\s*\"table\"/ survived editor model -> canonical ODT save -> odt->html -> h"
    ]
   },
   {
@@ -1145,10 +1138,8 @@
     "match": "link",
     "where": "tab:references"
    },
-   "level": 3,
-   "evidence": [
-    "L3 roundtrip ok [link]: marker /<a\\b/ survived html->docx->html"
-   ]
+   "level": 1,
+   "evidence": []
   },
   {
    "feature": "headerfooter.header-footer",
@@ -1170,10 +1161,9 @@
     "match": "insertHeaderFooter",
     "where": "tab:insert"
    },
-   "level": 3,
+   "level": 2,
    "evidence": [
-    "L2 acts (live probe ?): cmd:insertHeaderFooter mutated #editor DOM: DIV:+HEADER",
-    "L3 roundtrip ok [insertHeaderFooter]: marker /page-header|page-footer|wo-hf/ survived html->docx->html"
+    "L2 acts (live probe ?): cmd:insertHeaderFooter mutated #editor DOM: DIV:+HEADER"
    ]
   },
   {
@@ -1191,10 +1181,9 @@
     "match": "insertPageNumber",
     "where": "tab:insert"
    },
-   "level": 3,
+   "level": 2,
    "evidence": [
-    "L2 acts (live probe ?): cmd:insertPageNumber mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)",
-    "L3 roundtrip ok [insertPageNumber]: marker /page-number|wo:field-op[^>]*PAGE|field[^>]*PAGE/ survived html->docx->html"
+    "L2 acts (live probe ?): cmd:insertPageNumber mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)"
    ]
   },
   {
@@ -1274,7 +1263,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 roundtrip ok [btn-datetime]: marker \"2026-11-02\" survived html->docx->html"
+    "L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> canonical ODT save -> odt->html -> html->docx "
    ]
   },
   {
@@ -1351,7 +1340,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): insert.symbol asserted via parity runner",
-    "L3 roundtrip ok [btn-symbol]: marker \"!\" survived html->docx->html"
+    "L3 roundtrip ok [btn-symbol]: leptos roundtrip 2026-12-11: marker /©/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fresh "
    ]
   },
   {
@@ -1814,10 +1803,8 @@
     "match": "link",
     "where": "tab:references"
    },
-   "level": 3,
-   "evidence": [
-    "L3 roundtrip ok [link]: marker /<a\\b/ survived html->docx->html"
-   ]
+   "level": 1,
+   "evidence": []
   },
   {
    "feature": "references.bookmark",
@@ -2631,10 +2618,9 @@
     "match": "insertPageNumber",
     "where": "tab:insert"
    },
-   "level": 3,
+   "level": 2,
    "evidence": [
-    "L2 acts (live probe ?): cmd:insertPageNumber mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)",
-    "L3 roundtrip ok [insertPageNumber]: marker /page-number|wo:field-op[^>]*PAGE|field[^>]*PAGE/ survived html->docx->html"
+    "L2 acts (live probe ?): cmd:insertPageNumber mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)"
    ]
   },
   {
@@ -2654,7 +2640,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 roundtrip ok [btn-datetime]: marker \"2026-11-02\" survived html->docx->html"
+    "L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> canonical ODT save -> odt->html -> html->docx "
    ]
   },
   {
@@ -3043,7 +3029,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 roundtrip ok [btn-table]: marker /<table\\b/ survived html->docx->html"
+    "L3 roundtrip ok [btn-table]: leptos roundtrip 2026-12-11: marker /\"kind\"\\s*:\\s*\"table\"/ survived editor model -> canonical ODT save -> odt->html -> h"
    ]
   },
   {
@@ -3099,7 +3085,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 roundtrip ok [convertTextToTable]: marker /<table\\b/ survived html->docx->html"
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['convertTextToTable'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no Convert-Text-to-Table control on the Leptos ribbon (the React probe clicked cmd convertTextToTable + #ttt-sep dialog)); level kept pending a drivable probe"
    ]
   },
   {
@@ -3138,7 +3124,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): insert.more-symbols asserted via parity runner",
-    "L3 roundtrip ok [btn-symbol]: marker \"!\" survived html->docx->html"
+    "L3 roundtrip ok [btn-symbol]: leptos roundtrip 2026-12-11: marker /©/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fresh "
    ]
   },
   {
@@ -3159,7 +3145,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): insert.symbols asserted via parity runner",
-    "L3 roundtrip ok [btn-symbol]: marker \"!\" survived html->docx->html"
+    "L3 roundtrip ok [btn-symbol]: leptos roundtrip 2026-12-11: marker /©/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fresh "
    ]
   },
   {
@@ -4084,7 +4070,6 @@
    "level": 4,
    "evidence": [
     "1 OO fields: Update automatically",
-    "L3 roundtrip ok [btn-datetime]: marker \"2026-11-02\" survived html->docx->html",
     "L4 live probe (datetime-dialog-l4.test.mjs): btn-datetime inserts current date at caret (flat HTML); NO WO dialog exists to carry the OO field contract — this registration pins the row at L4 via artifact existence (FXG-D: dlg-date-time L3->L4)",
     "L4 fidelity: every probe check passed (7/7 — field contract + apply semantics + negative paths, live-verified against the running editor)",
     "declared divergence: WO carries NO date-time dialog (only btn-datetime button)",
@@ -4573,7 +4558,7 @@
    "level": 4,
    "evidence": [
     "1 OO fields: Update automatically",
-    "L3 roundtrip ok [btn-datetime]: marker \"2026-11-02\" survived html->docx->html",
+    "L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> canonical ODT save -> odt->html -> html->docx ",
     "L4 re-score (leptos-contract:datetime): 2/2 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)"
    ]
   },
@@ -7703,8 +7688,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+Alt+1 mutated #editor DOM: DIV:+H1",
-    "L3 roundtrip ok [applyHeading1]: marker /<h1\\b/ survived html->docx->html",
-    "L3 roundtrip ok [applyHeading1-demote]: marker /sentinel/ survived html->docx->html"
+    "L3 roundtrip ok [applyHeading1]: leptos roundtrip 2026-12-11: marker /text:outline-level/ preserved in the saved package (content.xml/styles.xml); lost d"
    ]
   },
   {
@@ -7726,8 +7710,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+Alt+2 mutated #editor DOM: DIV:+H2",
-    "L3 roundtrip ok [applyHeading2]: marker /<h2\\b/ survived html->docx->html",
-    "L3 roundtrip ok [applyHeading2-styled-run]: marker /(?=[\\s\\S]*<h2\\b)(?=[\\s\\S]*<(?:i|em)\\b|font-style\\s*:\\s*italic)/ survived html->docx->html"
+    "L3 roundtrip ok [applyHeading2]: leptos roundtrip 2026-12-11: marker /text:outline-level/ preserved in the saved package (content.xml/styles.xml); lost d"
    ]
   },
   {
@@ -7749,8 +7732,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+Alt+3 mutated #editor DOM: DIV:+H3",
-    "L3 roundtrip ok [applyHeading1-relevel]: marker /<h3\\b/ survived html->docx->html",
-    "L3 roundtrip ok [applyHeading3]: marker /<h3\\b/ survived html->docx->html"
+    "L3 roundtrip ok [applyHeading3]: leptos roundtrip 2026-12-11: marker /text:outline-level/ preserved in the saved package (content.xml/styles.xml); lost d"
    ]
   },
   {
@@ -8103,8 +8085,7 @@
    "evidence": [
     "OO style gallery Heading 1 + shortcut Ctrl+Alt+1 (census-shortcuts: matched); WO Home 'Heading 1' control (formatBlock) + applyHeading1 command",
     "L2 acts (contract PASS): formatting.heading-1 asserted via parity runner",
-    "L3 roundtrip ok [applyHeading1]: marker /<h1\\b/ survived html->docx->html",
-    "L3 roundtrip ok [applyHeading1-demote]: marker /sentinel/ survived html->docx->html"
+    "L3 roundtrip ok [applyHeading1]: leptos roundtrip 2026-12-11: marker /text:outline-level/ preserved in the saved package (content.xml/styles.xml); lost d"
    ]
   },
   {
@@ -8126,8 +8107,8 @@
    "evidence": [
     "OO style gallery Heading 2 + shortcut Ctrl+Alt+2 (census-shortcuts: matched); WO Home 'Heading 2' control (formatBlock) + applyHeading2 command",
     "L2 acts (contract PASS): formatting.heading-2 asserted via parity runner",
-    "L3 roundtrip ok [applyHeading2]: marker /<h2\\b/ survived html->docx->html",
-    "L3 roundtrip ok [applyHeading2-styled-run]: marker /(?=[\\s\\S]*<h2\\b)(?=[\\s\\S]*<(?:i|em)\\b|font-style\\s*:\\s*italic)/ survived html->docx->html"
+    "L3 roundtrip ok [applyHeading2]: leptos roundtrip 2026-12-11: marker /text:outline-level/ preserved in the saved package (content.xml/styles.xml); lost d",
+    "L3 roundtrip ok [applyHeading2-styled-run]: leptos roundtrip 2026-12-11: marker /text:outline-level/ preserved in the saved package (content.xml/styles.xml); lost d"
    ]
   },
   {
@@ -8149,8 +8130,7 @@
    "evidence": [
     "OO style gallery Heading 3 + shortcut Ctrl+Alt+3 (census-shortcuts: matched); WO Home 'Heading 3' control (formatBlock) + applyHeading3 command",
     "L2 acts (contract PASS): formatting.heading-3 asserted via parity runner",
-    "L3 roundtrip ok [applyHeading1-relevel]: marker /<h3\\b/ survived html->docx->html",
-    "L3 roundtrip ok [applyHeading3]: marker /<h3\\b/ survived html->docx->html"
+    "L3 roundtrip ok [applyHeading3]: leptos roundtrip 2026-12-11: marker /text:outline-level/ preserved in the saved package (content.xml/styles.xml); lost d"
    ]
   },
   {
@@ -9252,7 +9232,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): ctx:HorizontalLineSettings mutated #editor DOM: LI:+HR",
-    "L3 roundtrip ok [insertHR]: marker /<hr\\b/ survived html->docx->html"
+    "L3 roundtrip ok [insertHR]: leptos roundtrip 2026-12-11: marker /─{20,}/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> f"
    ]
   },
   {
