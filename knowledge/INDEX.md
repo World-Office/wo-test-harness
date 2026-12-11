@@ -38,11 +38,19 @@ Search it: `cd wo-test-harness && python3 knowledge/kb.py "your question"`
   ins/review = 93% w/ 1 missing each, 0 findings, height 108 vs OO 116);
   fullframe pixel-diff ≥ 90 (827×1064 match); gaps 0/214; spec --check up to
   date (12 tabs / 56 groups / 205 controls).
-- Ledger: **L0 = 0** (L1 314 · L2 149 · L3 36 · L4 44); roundtrip 31/31. Dialog rows are
+- Ledger: **L0 = 0** (L1 324 · L2 143 · L3 32 · L4 44); roundtrip 31/31 (React-era —
+  roundtrip.cjs still defaults WO_EDITOR_DIR to the retired React editor; not re-run on
+  Leptos). Dialog rows are
   re-scored from the Leptos editor's dialog-contract results
   (`server-leptos-port tests/parity/dialog-contract-results.json`) via
   `census/ledger/leptos-contract.py` — 14 dialogs, 19/19 ledger rows at parity; the
   leptos entries supersede the legacy `dialog-parity.py` census join per row.
+- Ledger surface re-score (P-LEDGER, 2026-12-11): the WO join now names live controls —
+  every `wo.match` but one resolves in `census/census/census-wo-leptos.json` (live-prod
+  capture, 11 tabs / 206 ribbon controls); 58 retired React-selector rows → 55
+  re-pointed (10 demoted L2/L3→L1: their contract/roundtrip probe ran on the retired
+  editor), 2 leptos-contract L4 kept, 1 unresolved
+  (statusbar.status-btn-multiple-pages — kept L1 with a written reason).
 - AI: `gate/ai-roundtrip.sh` ALL PASS; provider default
   `AI_BASE_URL=http://192.168.42.20:4000/v1` (single litellm, no new gateway;
   key via `AI_API_KEY`/`LITELLM_API_KEY`); endpoints `GET /ai/config`,
