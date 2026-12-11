@@ -597,12 +597,28 @@ if cr_path.exists():
         print("L2 contracts merge skipped (%s)" % e)
 
 # ------------------------------------------------- L3 merge (roundtrip.cjs)
-# Contract: entries with ok=true survived html -> docx -> html; entry.features
-# lists ledger feature ids (matched by wo.match incl. label aliases).
+# Contract: entries with ok=true survived editor -> canonical save -> odt->html
+# -> html->docx -> fresh editor; entry.features lists ledger feature ids
+# (matched by wo.match incl. label aliases). P-ROUNDTRIP (2026-12): the probe
+# now runs against the LEPTOS editor (ribbon-leptos trunk dist); the pre-2026-12
+# evidence it replaces was measured against the RETIRED React editor, so a row
+# the new run does not re-measure KEEPS its level but its roundtrip evidence is
+# explicitly marked stale — never left looking current.
 rt_path = HERE / "roundtrip-results.json"
 rt_merged = False
 if rt_path.exists():
     rt = json.load(open(rt_path))
+    # The prior ledger (the on-disk artifact this build replaces) carries the
+    # React-era roundtrip evidence; read it BEFORE any output is written.
+    _prior = {}
+    try:
+        _prior = json.load(open(HERE / "ledger.json"))
+    except Exception:
+        _prior = {}
+    _remeasured = set()
+    _new_keys = {str(e.get("key")) for e in rt.get("entries", [])}
+    _not_driven = rt.get("not_driven", {})
+    _run = rt.get("run") or rt.get("generated", "2026-12")
     for entry in rt.get("entries", []):
         if not entry.get("ok"):
             continue
@@ -612,6 +628,48 @@ if rt_path.exists():
                 row["level"] = max(row["level"], 3)
                 row["evidence"].append(
                     f"L3 roundtrip ok [{entry.get('key')}]: {str(entry.get('detail'))[:120]}")
+                _remeasured.add(fid)
+    # Stale-evidence pass: prior roundtrip rows whose probes the new run did
+    # NOT drive (no drivable Leptos counterpart). Keep the level (capped at
+    # L3 — L4 needs its own live merge), name the staleness and the reason.
+    _prior_feats = _prior.get("features", []) if isinstance(_prior, dict) else []
+    if isinstance(_prior_feats, dict):
+        _prior_feats = list(_prior_feats.values())
+    for _prow in _prior_feats:
+        if not isinstance(_prow, dict):
+            continue
+        _fid = _prow.get("feature")
+        _pk = [e for e in (_prow.get("evidence") or []) if "roundtrip" in e]
+        if not _fid or not _pk or _fid in _remeasured:
+            continue
+        _row = ledger.get(_fid)
+        if _row is None:
+            continue
+        # Probe keys from either the React-era merge lines ("roundtrip ok [k]")
+        # or a previous stale note ("probes ['k'] not re-driven") — the stale
+        # state must survive rebuilds, not just the first one.
+        _prior_keys = set()
+        for e in _pk:
+            if "roundtrip ok [" in e:
+                _prior_keys.add(e.split("roundtrip ok [", 1)[1].split("]", 1)[0])
+            else:
+                _m = re.search(r"probes \[([^\]]*)\]", e)
+                if _m:
+                    _prior_keys.update(re.findall(r"'([^']+)'", _m.group(1)))
+        _prior_keys = sorted(_prior_keys)
+        if not _prior_keys:
+            continue
+        _still = [k for k in _prior_keys if k in _new_keys]
+        if _still:
+            continue  # its probe re-ran (ok or not) — the new result governs
+        _row["level"] = max(_row["level"], min(_prow.get("level", 0), 3))
+        _reason = next((_v for _k, _v in _not_driven.items() if _k in _prior_keys),
+                       "no drivable Leptos counterpart recorded")
+        _stale_note = (f"L3 evidence STALE (pre-Leptos React-editor roundtrip; probes {_prior_keys} "
+                       f"not re-driven on the Leptos editor by the {_run} run — {_reason}); "
+                       "level kept pending a drivable probe")
+        if not any(_e == _stale_note for _e in _row["evidence"]):
+            _row["evidence"].append(_stale_note)
     rt_merged = True
 
 # ------------------------------------------ L4 merge (dialog-parity.py)
