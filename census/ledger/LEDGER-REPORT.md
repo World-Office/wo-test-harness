@@ -10,21 +10,32 @@ census ceiling, 'deficit 3' lives here) · **L2** acts (behavior probe) ·
 registered park: a deliberately deferred capability plane, declared
 LOUD as a divergence row (never a silent stub).
 
+## Leptos surface re-score (P-LEDGER, capture 2026-12-11T10:50:01.021Z)
+
+Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (census-wo.cjs CENSUS_WO_URL capture of live prod, 11 tabs / 211 live ribbon+statusbar controls). The old join matched the retired React editor (census-wo-deep 2026-11-01), so rows cited btn-*/tab:*/toggleInk/insertObject/objectOp selectors that no longer exist.
+
+- retired-selector rows found: 58
+- re-pointed onto live census-wo-leptos controls: 55 (of which 10 dropped to L1: their L2/L3 evidence probed the retired editor — contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the current editor until re-probed)
+- leptos-contract L4 rows re-pointed, level kept: 2
+- unresolved on the current editor (level kept, written reason in the row): 1 — statusbar.status-btn-multiple-pages
+- level counts before → after: L0 0→0 · L1 314→324 · L2 149→143 · L3 36→32 · L4 44→44.
+- rows still citing a retired React selector in wo.match: 1
+
 ## file — 39 features (L0:0 L1:30 L3:0)
-- 🔲 L1 **file.file** [control] → WO: btn-textfile
-- 🔲 L1 **file.home** [control] → WO: tab:home
-- 🔲 L1 **file.draw** [control] → WO: toggleInk
-- 🔲 L1 **file.layout** [control] → WO: tab:layout
-- 🔲 L1 **file.references** [control] → WO: tab:references
-- 🔲 L1 **file.collaboration** [control] → WO: tab:collaboration
+- 🔲 L1 **file.file** [control] → WO: tab-file
+- 🔲 L1 **file.home** [control] → WO: tab-home
+- 🔲 L1 **file.draw** [control] → WO: tab-draw
+- 🔲 L1 **file.layout** [control] → WO: tab-layout
+- 🔲 L1 **file.references** [control] → WO: tab-references
+- 🔲 L1 **file.collaboration** [control] → WO: tab-collaboration
 - 🔲 L1 **file.plugins** [control] → WO: plugins-dialog
 - 🔲 L1 **file.ai** [control] → WO: AI changes
 - 🔲 L1 **file.editing** [control] → WO: coedit-mode
-- 🔲 L1 **file.find-ctrl-f** [control] → WO: btn-find
-- 🔲 L1 **file.copy-ctrl-insert** [control] → WO: btn-copy
-- 🔲 L1 **file.paste-ctrl-v** [control] → WO: btn-paste
-- 🔲 L1 **file.cut-ctrl-x** [control] → WO: btn-cut
-- 🔲 L1 **file.copy-style-ctrl-alt-c** [control] → WO: btn-copy
+- 🔲 L1 **file.find-ctrl-f** [control] → WO: find
+- 🔲 L1 **file.copy-ctrl-insert** [control] → WO: copy
+- 🔲 L1 **file.paste-ctrl-v** [control] → WO: paste
+- 🔲 L1 **file.cut-ctrl-x** [control] → WO: cut
+- 🔲 L1 **file.copy-style-ctrl-alt-c** [control] → WO: copy-style
 - 🔲 L1 **file.mail-merge** [control] → WO: mailMerge
 - 🔲 L1 **file.back** [backstage-item] → WO: Back
 - 🔲 L1 **file.save** [backstage-item] → WO: Save
@@ -56,7 +67,8 @@ LOUD as a divergence row (never a silent stub).
 - 🔲 L1 **formatting.decrement-font-size-ctrl** [control] → WO: font-size
 - 🔲 L1 **formatting.highlight-color** [control] → WO: highlight-color
 - 🔲 L1 **formatting.font-color** [control] → WO: text-color
-- 🔲 L1 **formatting.replace-ctrl-h** [control] → WO: btn-replace
+- 🔲 L1 **formatting.nonprinting-characters-ctrl-shift-8** [control] → WO: nonprinting
+- 🔲 L1 **formatting.replace-ctrl-h** [control] → WO: replace
 - 🔲 L1 **formatting.select-all-ctrl-a** [control] → WO: selectAll
 - 🔲 L1 **formatting.dlg-menu-item-more-colors** [dialog] (4 OO fields) → WO: colors-dialog
 - 🔲 L1 **shortcut.copyformat** [shortcut] → WO: Ctrl+Alt+C (format painter — captures inline + semantic char formatting)
@@ -66,7 +78,6 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L2 **formatting.multilevel-list** [control] → WO: multilevel
 - ✅ L2 **formatting.paragraph-line-spacing** [control] → WO: line-spacing
 - ✅ L2 **formatting.text-direction** [control] → WO: directionRtl
-- ✅ L2 **formatting.nonprinting-characters-ctrl-shift-8** [control] → WO: btn-home-formatmarks
 - ✅ L2 **formatting.shading** [control] → WO: Shading
 - ✅ L2 **formatting.borders** [control] → WO: openBorders
 - ✅ L2 **shortcut.bold** [shortcut] → WO: Ctrl+B
@@ -116,13 +127,19 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L4 **dialog.dropcap-dialog.l4** [dialog] (3 OO fields) → WO: dropcap-l4 (dropcap-dialog-l4.test.mjs)
 
 ## insert — 59 features (L0:0 L1:27 L3:6)
+- 🔲 L1 **insert.blank-page** [control] → WO: blank-page
 - 🔲 L1 **insert.breaks** [control] → WO: Breaks
-- 🔲 L1 **insert.shape** [control] → WO: insertObject
-- 🔲 L1 **insert.smartart** [control] → WO: btn-smartart
-- 🔲 L1 **insert.text-from-file** [control] → WO: btn-textfile
-- 🔲 L1 **insert.field** [control] → WO: btn-field
+- 🔲 L1 **insert.shape** [control] → WO: insert-shape
+- 🔲 L1 **insert.smartart** [control] → WO: insert-smart-art
+- 🔲 L1 **insert.date-time** [control] → WO: date-time-dialog
+- 🔲 L1 **insert.text-from-file** [control] → WO: text-from-file
+- 🔲 L1 **insert.field** [control] → WO: insert-field
+- 🔲 L1 **insert.equation** [control] → WO: insert-equation
+- 🔲 L1 **insert.symbol** [control] → WO: insert-symbol
+- 🔲 L1 **insert.content-controls** [control] → WO: insert-content-control
 - 🔲 L1 **insert.select** [control] → WO: inkSelect
-- 🔲 L1 **insert.eraser** [control] → WO: toggleInk
+- 🔲 L1 **insert.eraser** [control] → WO: draw-eraser
+- 🔲 L1 **insert.insert-page-break** [menu-item] → WO: page-break
 - 🔲 L1 **insert.insert-column-break** [menu-item] → WO: Insert column break
 - 🔲 L1 **insert.insert-section-break** [menu-item] → WO: Insert section break
 - 🔲 L1 **insert.insert-spreadsheet** [menu-item] → WO: Spreadsheet
@@ -143,13 +160,9 @@ LOUD as a divergence row (never a silent stub).
 - 🔲 L1 **shortcut.insertlinebreakmultilineform** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.insertequation** [shortcut] → WO: Ctrl+Alt+=
 - 🔲 L1 **shortcut.horizontalellipsis** [shortcut] → WO: Alt+;
-- ✅ L2 **insert.blank-page** [control] → WO: btn-multipage
 - ✅ L2 **insert.text-box** [control] → WO: insertTextbox
 - ✅ L2 **insert.text-art** [control] → WO: insertTextart
 - ✅ L2 **insert.drop-cap** [control] → WO: toggleDropcap
-- ✅ L2 **insert.equation** [control] → WO: btn-equation
-- ✅ L2 **insert.content-controls** [control] → WO: btn-contentcontrol
-- ✅ L2 **insert.insert-page-break** [menu-item] → WO: btn-multipage
 - ✅ L2 **shortcut.insertlinebreak** [shortcut] → WO: Shift+Enter inserts <br> natively in contentEditable
 - ✅ L2 **shortcut.insertcolumnbreak** [shortcut] → WO: Ctrl+Shift+Enter
 - ✅ L2 **shortcut.nonbreakingspace** [shortcut] → WO: Ctrl+Shift+Space
@@ -166,8 +179,6 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L2 **shortcut.endash** [shortcut] → WO: Ctrl+Minus (OO true combo; preventDefault blocks browser zoom-out)
 - ✅ L3 **insert.link** [control] → WO: link
 - ✅ L3 **insert.page-number** [control] → WO: insertPageNumber
-- ✅ L3 **insert.date-time** [control] → WO: btn-datetime
-- ✅ L3 **insert.symbol** [control] → WO: btn-symbol
 - ✅ L3 **insert.more-symbols** [menu-item] → WO: Symbols ▾
 - ✅ L3 **insert.symbols** [menu-item] → WO: Symbols ▾
 - ✅ L4 **insert.dlg-date-time** [dialog] (1 OO fields) → WO: insert.dlg-date-time (datetime-dialog-l4.test.mjs)
@@ -177,6 +188,7 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L4 **dialog.pagenumber-dialog.l4** [dialog] (3 OO fields) → WO: pagenumber-l4 (pagenumber-dialog-l4.test.mjs)
 
 ## table — 17 features (L0:0 L1:9 L3:3)
+- 🔲 L1 **table.insert-custom-table** [menu-item] → WO: insert-table
 - 🔲 L1 **table.draw-table** [menu-item] → WO: Draw table
 - 🔲 L1 **table.erase-table** [menu-item] → WO: Erase table
 - 🔲 L1 **ctx.merge-cells** [ctx-menu] → WO: ctx data-ctx=TableMergeCells
@@ -188,7 +200,6 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L2 **table.update-table** [control] → WO: updateToc
 - ✅ L2 **table.table-of-figures** [control] → WO: tableoffigures-dialog
 - ✅ L3 **table.table** [control] → WO: Table ▾
-- ✅ L3 **table.insert-custom-table** [menu-item] → WO: btn-table
 - ✅ L3 **table.convert-text-to-table** [menu-item] → WO: Convert Text to Table…
 - ✅ L4 **table.dlg-table-of-figures** [dialog] (7 OO fields) → WO: tableoffigures-dialog
 - ✅ L4 **table.dlg-table-of-contents** [dialog] (7 OO fields) → WO: toc-dialog
@@ -196,12 +207,12 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L4 **dialog.text-to-table-dialog.l4** [dialog] (3 OO fields) → WO: text-to-table-l4 (texttotable-dialog-l4.test.mjs)
 
 ## image — 3 features (L0:0 L1:2 L3:0)
-- 🔲 L1 **image.image** [control] → WO: btn-hf-image
+- 🔲 L1 **image.image** [control] → WO: insert-image
 - 🔲 L1 **image.photo-editor** [control] → WO: photoEditor
 - ✅ L4 **dialog.image-dialog.l4** [dialog] (3 OO fields) → WO: image-dialog (image-dialog-l4.test.mjs)
 
 ## chart — 20 features (L0:0 L1:20 L3:0)
-- 🔲 L1 **chart.chart** [control] → WO: insertObject
+- 🔲 L1 **chart.chart** [control] → WO: insert-chart
 - 🔲 L1 **chart.chart-elements** [control] → WO: Chart elements ▾
 - 🔲 L1 **chart.edit-data** [control] → WO: chartEditData
 - 🔲 L1 **chart.update-data** [control] → WO: chartUpdateData
@@ -216,7 +227,7 @@ LOUD as a divergence row (never a silent stub).
 - 🔲 L1 **chart.chart-title** [menu-item] → WO: Chart title
 - 🔲 L1 **chart.data-labels** [menu-item] → WO: Data labels
 - 🔲 L1 **chart.error-bars** [menu-item] → WO: Error Bars
-- 🔲 L1 **chart.gridlines** [menu-item] → WO: btn-gridlines
+- 🔲 L1 **chart.gridlines** [menu-item] → WO: gridlines
 - 🔲 L1 **chart.legend** [menu-item] → WO: Legend
 - 🔲 L1 **chart.trendline** [menu-item] → WO: Trendline
 - 🔲 L1 **chart.up-down-bars** [menu-item] → WO: Up/Down Bars
@@ -224,11 +235,11 @@ LOUD as a divergence row (never a silent stub).
 
 ## review — 16 features (L0:0 L1:4 L3:0)
 - 🔲 L1 **review.co-editing-mode** [control] → WO: coedit-mode
-- 🔲 L1 **review.track-changes** [control] → WO: btn-track-changes
+- 🔲 L1 **review.add-comment** [control] → WO: add-comment
+- 🔲 L1 **review.track-changes** [control] → WO: track-changes
 - 🔲 L1 **review.thesaurus** [control] → WO: aiRewrite
-- 🔲 L1 **review.grammar-spelling** [control] → WO: btn-ai-grammar
+- 🔲 L1 **review.grammar-spelling** [control] → WO: ai-grammar-spelling
 - ✅ L2 **review.comment** [control] → WO: insertComment
-- ✅ L2 **review.add-comment** [control] → WO: btn-comment
 - ✅ L2 **review.delete** [control] → WO: deleteComment
 - ✅ L2 **review.resolve** [control] → WO: resolveComment
 - ✅ L2 **review.display-mode** [control] → WO: displayMode
@@ -241,21 +252,21 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L2 **review.chat** [control] → WO: toggleChat
 
 ## headerfooter — 6 features (L0:0 L1:2 L3:4)
-- 🔲 L1 **headerfooter.field** [control] → WO: btn-field
-- 🔲 L1 **headerfooter.close** [control] → WO: btn-hf-close
+- 🔲 L1 **headerfooter.date-time** [control] → WO: insert-date-time
+- 🔲 L1 **headerfooter.field** [control] → WO: insert-field
+- 🔲 L1 **headerfooter.close** [control] → WO: close-header-footer
 - ✅ L3 **headerfooter.header-footer** [control] → WO: insertHeaderFooter
 - ✅ L3 **headerfooter.page-number** [control] → WO: insertPageNumber
-- ✅ L3 **headerfooter.date-time** [control] → WO: btn-datetime
-- ✅ L4 **headerfooter.dlg-date-time** [dialog] (1 OO fields) → WO: btn-datetime
+- ✅ L4 **headerfooter.dlg-date-time** [dialog] (1 OO fields) → WO: date-time-dialog
 
 ## page — 54 features (L0:0 L1:35 L3:0)
 - 🔲 L1 **page.wrapping** [control] → WO: Wrapping
-- 🔲 L1 **page.bring-forward** [control] → WO: objectOp
-- 🔲 L1 **page.send-backward** [control] → WO: objectOp
+- 🔲 L1 **page.bring-forward** [control] → WO: bring-forward
+- 🔲 L1 **page.send-backward** [control] → WO: send-backward
 - 🔲 L1 **page.align** [control] → WO: Align
-- 🔲 L1 **page.group** [control] → WO: objectOp
-- 🔲 L1 **page.merge-shapes** [control] → WO: btn-mergeshapes
-- 🔲 L1 **page.page-color** [control] → WO: btn-multipage
+- 🔲 L1 **page.group** [control] → WO: group
+- 🔲 L1 **page.merge-shapes** [control] → WO: merge-shapes
+- 🔲 L1 **page.page-color** [control] → WO: page-color
 - 🔲 L1 **page.last-custom** [menu-item] → WO: Last Custom
 - 🔲 L1 **page.normal** [menu-item] → WO: Normal
 - 🔲 L1 **page.narrow** [menu-item] → WO: Narrow
@@ -275,7 +286,7 @@ LOUD as a divergence row (never a silent stub).
 - 🔲 L1 **page.roc-16k** [menu-item] → WO: ROC 16K
 - 🔲 L1 **page.envelope-choukei-3** [menu-item] → WO: Envelope Choukei 3
 - 🔲 L1 **page.super-b-a3** [menu-item] → WO: Super B/A3
-- 🔲 L1 **page.custom-page-size** [menu-item] → WO: btn-multipage
+- 🔲 L1 **page.custom-page-size** [menu-item] → WO: page-size
 - 🔲 L1 **page.one** [menu-item] → WO: One
 - 🔲 L1 **page.two** [menu-item] → WO: Two
 - 🔲 L1 **page.three** [menu-item] → WO: Three
@@ -295,7 +306,7 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L2 **page.automatic** [menu-item] → WO: toggleHyphenation
 - ✅ L2 **page.hyphenation-options** [menu-item] → WO: toggleHyphenation
 - ✅ L4 **page.dlg-margins** [dialog] (8 OO fields) → WO: Margins
-- ✅ L4 **page.dlg-page-size** [dialog] (3 OO fields) → WO: btn-multipage
+- ✅ L4 **page.dlg-page-size** [dialog] (3 OO fields) → WO: page-size-dialog
 - ✅ L4 **page.dlg-columns** [dialog] (5 OO fields) → WO: columns-dialog
 - ✅ L4 **page.dlg-hyphenation** [dialog] (2 OO fields) → WO: page.dlg-hyphenation (hyphenation-dialog-l4.test.mjs)
 - ✅ L4 **dialog.linenumbers-dialog.l4** [dialog] (1 OO fields) → WO: linenumbers-l4 (linenumbers-dialog-l4.test.mjs)
@@ -305,7 +316,7 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L4 **dialog.columns-dialog.l4** [dialog] (5 OO fields) → WO: columns-dialog
 
 ## references — 15 features (L0:0 L1:6 L3:1)
-- 🔲 L1 **references.add-text** [control] → WO: btn-addtext
+- 🔲 L1 **references.add-text** [control] → WO: add-toc-text
 - 🔲 L1 **references.bookmark** [control] → WO: bookmark-dialog
 - 🔲 L1 **references.cross-reference** [control] → WO: crossref-dialog
 - ✅ L2 **references.footnote** [control] → WO: insertFootnote
@@ -326,19 +337,19 @@ LOUD as a divergence row (never a silent stub).
 - ✅ L2 **protect.protect-document** [control] → WO: restrictEditing
 
 ## view — 8 features (L0:0 L1:8 L3:0)
-- 🔲 L1 **view.headings** [control] → WO: btn-view-headings
-- 🔲 L1 **view.fit-to-page** [control] → WO: btn-multipage
-- 🔲 L1 **view.fit-to-width** [control] → WO: btn-view-fit-width
-- 🔲 L1 **view.zoom-to-100** [control] → WO: btn-zoom-reset
-- 🔲 L1 **view.multiple-pages** [control] → WO: btn-multipage
+- 🔲 L1 **view.headings** [control] → WO: navigation
+- 🔲 L1 **view.fit-to-page** [control] → WO: view-fit-to-page
+- 🔲 L1 **view.fit-to-width** [control] → WO: view-fit-to-width
+- 🔲 L1 **view.zoom-to-100** [control] → WO: zoom-100
+- 🔲 L1 **view.multiple-pages** [control] → WO: view-multiple-pages
 - 🔲 L1 **view.interface-theme** [control] → WO: view-theme-select
-- 🔲 L1 **view.dark-document** [control] → WO: btn-view-darkdoc
+- 🔲 L1 **view.dark-document** [control] → WO: dark-document
 - 🔲 L1 **view.pause-recording** [control] → WO: Pause recording
 
 ## macros — 3 features (L0:0 L1:3 L3:0)
-- 🔲 L1 **macros.macros** [control] → WO: btn-macro-menu ⏸ registered park
+- 🔲 L1 **macros.macros** [control] → WO: macros ⏸ registered park
 - 🔲 L1 **macros.record-macro** [control] → WO: Record macro ⏸ registered park
-- 🔲 L1 **macros.dlg-macros** [dialog] (1 OO fields) → WO: btn-macro-menu ⏸ registered park
+- 🔲 L1 **macros.dlg-macros** [dialog] (1 OO fields) → WO: macros ⏸ registered park
 
 ## plugins — 10 features (L0:0 L1:9 L3:0)
 - 🔲 L1 **plugins.plugin-manager** [control] → WO: plugins-dialog ⏸ registered park
@@ -348,12 +359,12 @@ LOUD as a divergence row (never a silent stub).
 - 🔲 L1 **plugins.translator** [control] → WO: aiTranslate
 - 🔲 L1 **plugins.mendeley** [control] → WO: pluginUnavailable
 - 🔲 L1 **plugins.zotero** [control] → WO: pluginUnavailable
-- 🔲 L1 **plugins.speech** [control] → WO: btn-speech
+- 🔲 L1 **plugins.speech** [control] → WO: speech
 - 🔲 L1 **plugins.speech-input** [control] → WO: dictate
 - ✅ L2 **plugins.highlight-code** [control] → WO: code
 
 ## other — 14 features (L0:0 L1:4 L3:0)
-- 🔲 L1 **other.chatbot** [control] → WO: btn-ai-assistant
+- 🔲 L1 **other.chatbot** [control] → WO: ai-chatbot
 - 🔲 L1 **other.summarization** [control] → WO: aiSummarize
 - 🔲 L1 **other.translation** [control] → WO: aiTranslate
 - 🔲 L1 **other.create-ai-assistant** [control] → WO: createAiAssistant
@@ -373,10 +384,10 @@ LOUD as a divergence row (never a silent stub).
 - 🔲 L1 **statusbar.btn-doc-spell** [statusbar-item] → WO: sb-doc-spell
 - 🔲 L1 **statusbar.btn-doc-review** [statusbar-item] → WO: sb-track-changes
 - 🔲 L1 **statusbar.status-btn-multiple-pages** [statusbar-item] → WO: btn-multipage
-- 🔲 L1 **statusbar.btn-zoom-topage** [statusbar-item] → WO: btn-zoom-fit
-- 🔲 L1 **statusbar.btn-zoom-towidth** [statusbar-item] → WO: btn-zoom-fit
-- 🔲 L1 **statusbar.btn-zoom-down** [statusbar-item] → WO: btn-zoom-out
-- 🔲 L1 **statusbar.btn-zoom-up** [statusbar-item] → WO: btn-zoom-in
+- 🔲 L1 **statusbar.btn-zoom-topage** [statusbar-item] → WO: status-fit-page
+- 🔲 L1 **statusbar.btn-zoom-towidth** [statusbar-item] → WO: status-fit-width
+- 🔲 L1 **statusbar.btn-zoom-down** [statusbar-item] → WO: status-zoom-out
+- 🔲 L1 **statusbar.btn-zoom-up** [statusbar-item] → WO: status-zoom-in
 - ✅ L2 **statusbar.english-united-states** [statusbar-item] → WO: sb-lang
 - ✅ L2 **statusbar.btn-doc-lang** [statusbar-item] → WO: sb-lang
 
