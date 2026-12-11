@@ -1899,6 +1899,188 @@ if dp_merged:
           "(leptos-contract.py over the server dialog contract results)"
           % (_lc_bumped, _lc_entries))
 
+# ---------------------------------------------------------------- Leptos surface re-score (P-LEDGER)
+# The ledger's WO join was built against the RETIRED React editor: the WO
+# census artifacts it matched on are React-era (census-wo-deep.json captured
+# 2026-11-01, census-wo.json 2026-11-20), so rows cite control ids like
+# btn-*, tab:*, toggleInk, insertObject, objectOp, data-stub that do not
+# exist in the current editor. The Leptos editor renders [role=tab] with
+# id="tab-<slug>" and swaps one #toolbar section.panel per tab (ribbon
+# tabbar.rs); the fixed census-wo.cjs against live prod sees 11 tabs /
+# 206 ribbon controls (census/census/census-wo-leptos.json).
+#
+# Re-score rules (honest failure over a massaged number):
+#   - a row whose wo.match cites a retired selector is re-pointed onto the
+#     live control id ONLY where the live capture actually has one (explicit
+#     RESCORE map below — every entry is verified against the capture and a
+#     drift fails the build HERE, at the cause);
+#   - a re-pointed row whose level rests on a probe of the RETIRED editor
+#     (parity contract runner ranAt 2026-11-21, roundtrip generated
+#     2026-11-02 — both name the retired selector in the evidence string)
+#     drops to L1 SURFACE with a written reason: a probe of btn-datetime is
+#     not evidence about the current editor;
+#   - rows carrying leptos-contract evidence (the dialog campaign's
+#     Leptos-era L4 re-score) keep level AND evidence; only the match is
+#     re-pointed;
+#   - a row with no live counterpart stays at its level with its retired
+#     match kept for traceability and a written "unresolved" reason.
+_LEPTOS_CAPTURE = CEN / "census-wo-leptos.json"
+_RETIRED_RE = re.compile(r"^(btn-|tab:|toggleInk|insertObject|objectOp|data-stub)")
+# feature -> (live tab slug or "statusbar", live control id, ledger `where`)
+_RESCORE = {
+    "file.file": ("file", "tab-file", "ribbon-tabs"),
+    "file.home": ("home", "tab-home", "ribbon-tabs"),
+    "file.draw": ("draw", "tab-draw", "ribbon-tabs"),
+    "file.layout": ("layout", "tab-layout", "ribbon-tabs"),
+    "file.references": ("references", "tab-references", "ribbon-tabs"),
+    "file.collaboration": ("collaboration", "tab-collaboration", "ribbon-tabs"),
+    "file.find-ctrl-f": ("home", "find", "tab:home"),
+    "file.copy-ctrl-insert": ("home", "copy", "tab:home"),
+    "file.paste-ctrl-v": ("home", "paste", "tab:home"),
+    "file.cut-ctrl-x": ("home", "cut", "tab:home"),
+    "file.copy-style-ctrl-alt-c": ("home", "copy-style", "tab:home"),
+    "formatting.nonprinting-characters-ctrl-shift-8": ("home", "nonprinting", "tab:home"),
+    "formatting.replace-ctrl-h": ("home", "replace", "tab:home"),
+    "insert.blank-page": ("insert", "blank-page", "tab:insert"),
+    "image.image": ("insert", "insert-image", "tab:insert"),
+    "insert.shape": ("insert", "insert-shape", "tab:insert"),
+    "insert.smartart": ("insert", "insert-smart-art", "tab:insert"),
+    "chart.chart": ("insert", "insert-chart", "tab:insert"),
+    "insert.date-time": ("insert", "date-time-dialog", "tab:insert"),
+    "insert.text-from-file": ("insert", "text-from-file", "tab:insert"),
+    "insert.field": ("layout", "insert-field", "tab:layout"),
+    "insert.equation": ("insert", "insert-equation", "tab:insert"),
+    "insert.symbol": ("insert", "insert-symbol", "tab:insert"),
+    "insert.content-controls": ("insert", "insert-content-control", "tab:insert"),
+    "insert.eraser": ("draw", "draw-eraser", "tab:draw"),
+    "page.bring-forward": ("layout", "bring-forward", "tab:layout"),
+    "page.send-backward": ("layout", "send-backward", "tab:layout"),
+    "page.group": ("layout", "group", "tab:layout"),
+    "page.merge-shapes": ("layout", "merge-shapes", "tab:layout"),
+    "page.page-color": ("layout", "page-color", "tab:layout"),
+    "page.custom-page-size": ("layout", "page-size", "tab:layout"),
+    "page.dlg-page-size": ("layout", "page-size-dialog", "tab:layout"),
+    "references.add-text": ("references", "add-toc-text", "tab:references"),
+    "review.add-comment": ("collaboration", "add-comment", "tab:collaboration"),
+    "review.track-changes": ("collaboration", "track-changes", "tab:collaboration"),
+    "view.headings": ("view", "navigation", "tab:view"),
+    "view.fit-to-page": ("view", "view-fit-to-page", "tab:view"),
+    "view.fit-to-width": ("view", "view-fit-to-width", "tab:view"),
+    "view.zoom-to-100": ("view", "zoom-100", "tab:view"),
+    "view.multiple-pages": ("view", "view-multiple-pages", "tab:view"),
+    "view.dark-document": ("view", "dark-document", "tab:view"),
+    "macros.macros": ("view", "macros", "tab:view"),
+    "macros.dlg-macros": ("view", "macros", "tab:view"),
+    "plugins.speech": ("plugins", "speech", "tab:plugins"),
+    "headerfooter.date-time": ("layout", "insert-date-time", "tab:layout"),
+    "headerfooter.field": ("layout", "insert-field", "tab:layout"),
+    "headerfooter.close": ("layout", "close-header-footer", "tab:layout"),
+    "headerfooter.dlg-date-time": ("insert", "date-time-dialog", "tab:insert"),
+    "other.chatbot": ("ai", "ai-chatbot", "tab:ai"),
+    "review.grammar-spelling": ("ai", "ai-grammar-spelling", "tab:ai"),
+    "insert.insert-page-break": ("insert", "page-break", "tab:insert"),
+    "table.insert-custom-table": ("insert", "insert-table", "tab:insert"),
+    "chart.gridlines": ("view", "gridlines", "tab:view"),
+    "statusbar.btn-zoom-topage": ("statusbar", "status-fit-page", "statusbar"),
+    "statusbar.btn-zoom-towidth": ("statusbar", "status-fit-width", "statusbar"),
+    "statusbar.btn-zoom-down": ("statusbar", "status-zoom-out", "statusbar"),
+    "statusbar.btn-zoom-up": ("statusbar", "status-zoom-in", "statusbar"),
+}
+
+_rs_before = {k: 0 for k in ["L0", "L1", "L2", "L3", "L4"]}
+for _r in ledger.values():
+    _rs_before["L%d" % _r["level"]] += 1
+
+try:
+    _wo_leptos = json.load(open(_LEPTOS_CAPTURE))
+except (OSError, ValueError) as _e:
+    raise SystemExit("ledger: Leptos surface re-score needs %s (%s) — "
+                     "re-run: cd census && CENSUS_WO_URL=<editor url> "
+                     "CENSUS_OUT=<dir> node census-wo.cjs" % (_LEPTOS_CAPTURE, _e))
+_live = {}
+for _tab, _body in _wo_leptos.get("tabs", {}).items():
+    _live[_tab] = {b.get("id"): (b.get("label") or "") for b in _body.get("buttons", [])}
+    _live[_tab].update({c.get("id"): (c.get("label") or "") for c in _body.get("combos", [])})
+_live["statusbar"] = {b.get("id"): (b.get("label") or "")
+                      for b in (_wo_leptos.get("surfaces", {}).get("statusbar", {}).get("buttons") or [])}
+_live_controls = sum(len(v) for v in _live.values())
+_rs_rep = _rs_down = _rs_prot = _rs_unres = 0
+_rs_unres_ids = []
+for _fid, _row in ledger.items():
+    _old = str((_row.get("wo") or {}).get("match") or "")
+    if not _RETIRED_RE.match(_old):
+        continue
+    _protected = any("leptos-contract" in str(e) for e in _row.get("evidence", []))
+    _hit = _RESCORE.get(_fid)
+    if _hit is None:
+        # no live counterpart found in the current editor: NOT parity — the
+        # row stays at its level with the retired selector kept for
+        # traceability and a written reason naming the probe.
+        _rs_unres += 1
+        _rs_unres_ids.append(_fid)
+        _row.setdefault("evidence", []).append(
+            "surface re-score UNRESOLVED (census-wo-leptos %s: %d tabs / %d live "
+            "ribbon+statusbar controls): retired React selector '%s' has no "
+            "counterpart in the current editor — surface unproven, level kept "
+            "with the retired selector for traceability"
+            % (_wo_leptos.get("capturedAt", "?"), len(_wo_leptos.get("tabs", {})), _live_controls, _old))
+        continue
+    _rtab, _rid, _rwhere = _hit
+    if _rid.startswith("tab-"):
+        # the row's counterpart IS the tab: live ids are tab-<slug> on
+        # [role=tab] (ribbon tabbar.rs) — the capture's tab slugs are the
+        # source of truth here, not a button id.
+        _rtab_ok = _rid[len("tab-"):] in _wo_leptos.get("tabs", {})
+        _rlabel = (_wo_leptos.get("tabs", {}).get(_rid[len("tab-"):], {}) or {}).get("label", "")
+    else:
+        _rtab_ok = _rid in _live.get(_rtab, {})
+        _rlabel = _live.get(_rtab, {}).get(_rid, "")
+    if not _rtab_ok:
+        raise SystemExit(
+            "ledger: Leptos re-score maps %s onto '%s' but the live capture "
+            "(%s) has no such control on %s — the editor drifted; re-capture "
+            "and update the RESCORE map in ledger/build.py"
+            % (_fid, _rid, _LEPTOS_CAPTURE, _rtab))
+    if _protected:
+        _rs_prot += 1
+        _row["wo"] = {"match": _rid, "where": _rwhere}
+        _row["evidence"].append(
+            "surface re-point (census-wo-leptos %s): live control id='%s' "
+            "(label '%s') on %s replaces retired React selector '%s'; level "
+            "kept on the row's leptos-contract evidence"
+            % (_wo_leptos.get("capturedAt", "?"), _rid, _rlabel, _rwhere, _old))
+        continue
+    _rs_rep += 1
+    _prev_level = _row["level"]
+    _row["wo"] = {"match": _rid, "where": _rwhere}
+    if _prev_level > 1:
+        _rs_down += 1
+        _row["level"] = 1
+        _prev_ev = (_row.get("evidence") or [""])[0]
+        _row["evidence"].append(
+            "level re-score L%d→L1 (census-wo-leptos %s): live control id='%s' "
+            "(label '%s') on %s replaces retired React selector '%s' — the prior "
+            "evidence ('%s…') probed the retired React editor (contract ranAt "
+            "2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven "
+            "on the current editor; behaviour not yet re-proven"
+            % (_prev_level, _wo_leptos.get("capturedAt", "?"), _rid, _rlabel, _rwhere,
+               _old, _prev_ev[:70]))
+    else:
+        _row["evidence"].append(
+            "surface re-score (census-wo-leptos %s): live control id='%s' "
+            "(label '%s') on %s replaces retired React selector '%s'"
+            % (_wo_leptos.get("capturedAt", "?"), _rid, _rlabel, _rwhere, _old))
+_rs_after = {k: 0 for k in ["L0", "L1", "L2", "L3", "L4"]}
+for _r in ledger.values():
+    _rs_after["L%d" % _r["level"]] += 1
+_rs_left = sum(1 for _r in ledger.values()
+               if _RETIRED_RE.match(str((_r.get("wo") or {}).get("match") or "")))
+print("  Leptos surface re-score (census-wo-leptos %s, %d tabs / %d controls): "
+      "%d retired-selector rows -> %d re-pointed (%d downgraded to L1, %d "
+      "leptos-contract L4 kept), %d unresolved"
+      % (_wo_leptos.get("capturedAt", "?"), len(_wo_leptos.get("tabs", {})), _live_controls,
+         _rs_rep + _rs_prot + _rs_unres, _rs_rep, _rs_down, _rs_prot, _rs_unres))
+
 out = HERE / "ledger.json"
 new_ledger = {"version": 1, "generated": __import__("datetime").datetime.now().isoformat(),
               "levels": ["L0 missing", "L1 surface", "L2 acts", "L3 persists", "L4 fidelity"],
@@ -1959,6 +2141,28 @@ md.append("census ceiling, 'deficit 3' lives here) · **L2** acts (behavior prob
 md.append("**L3** persists (round-trip) · **L4** fidelity vs OO output. ⏸ marks a")
 md.append("registered park: a deliberately deferred capability plane, declared")
 md.append("LOUD as a divergence row (never a silent stub).")
+md.append("")
+md.append(f"## Leptos surface re-score (P-LEDGER, capture {_wo_leptos.get('capturedAt', '?')})")
+md.append("")
+md.append(f"Re-scored against the CURRENT editor: census/census/census-wo-leptos.json "
+          f"(census-wo.cjs CENSUS_WO_URL capture of live prod, {len(_wo_leptos.get('tabs', {}))} tabs "
+          f"/ {_live_controls} live ribbon+statusbar controls). The old join matched the retired "
+          f"React editor (census-wo-deep 2026-11-01), so rows cited btn-*/tab:*/toggleInk/"
+          f"insertObject/objectOp selectors that no longer exist.")
+md.append("")
+md.append(f"- retired-selector rows found: {_rs_rep + _rs_prot + _rs_unres}")
+md.append(f"- re-pointed onto live census-wo-leptos controls: {_rs_rep} "
+          f"(of which {_rs_down} dropped to L1: their L2/L3 evidence probed the retired editor — "
+          f"contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the "
+          f"current editor until re-probed)")
+md.append(f"- leptos-contract L4 rows re-pointed, level kept: {_rs_prot}")
+md.append(f"- unresolved on the current editor (level kept, written reason in the row): "
+          f"{_rs_unres}{(' — ' + ', '.join(_rs_unres_ids)) if _rs_unres_ids else ''}")
+md.append(f"- level counts before → after: "
+          + " · ".join(f"L{lv} {_rs_before['L%d' % lv]}→{_rs_after['L%d' % lv]}"
+                       for lv in (0, 1, 2, 3, 4))
+          + ".")
+md.append(f"- rows still citing a retired React selector in wo.match: {_rs_left}")
 md.append("")
 for cl in sorted(by_cluster, key=lambda c: by_cluster[c]["L0"], reverse=True):
     v = by_cluster[cl]

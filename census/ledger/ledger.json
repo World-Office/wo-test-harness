@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-10T15:31:39.637420",
+ "generated": "2026-12-11T11:51:27.525740",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -28,11 +28,13 @@
     }
    ],
    "wo": {
-    "match": "btn-textfile",
-    "where": "tab:insert"
+    "match": "tab-file",
+    "where": "ribbon-tabs"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-file' (label 'File') on ribbon-tabs replaces retired React selector 'btn-textfile'"
+   ]
   },
   {
    "feature": "file.home",
@@ -46,12 +48,13 @@
     }
    ],
    "wo": {
-    "match": "tab:home",
-    "where": "backstage/tab"
+    "match": "tab-home",
+    "where": "ribbon-tabs"
    },
    "level": 1,
    "evidence": [
-    "WO backstage open/new/history panes cover recents"
+    "WO backstage open/new/history panes cover recents",
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-home' (label 'Home') on ribbon-tabs replaces retired React selector 'tab:home'"
    ]
   },
   {
@@ -86,11 +89,13 @@
     }
    ],
    "wo": {
-    "match": "toggleInk",
-    "where": "tab:draw"
+    "match": "tab-draw",
+    "where": "ribbon-tabs"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-draw' (label 'Draw') on ribbon-tabs replaces retired React selector 'toggleInk'"
+   ]
   },
   {
    "feature": "file.layout",
@@ -104,12 +109,13 @@
     }
    ],
    "wo": {
-    "match": "tab:layout",
-    "where": "backstage/tab"
+    "match": "tab-layout",
+    "where": "ribbon-tabs"
    },
    "level": 1,
    "evidence": [
-    "WO Layout tab (margins/orientation/size/columns) + page-setup-dialog"
+    "WO Layout tab (margins/orientation/size/columns) + page-setup-dialog",
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-layout' (label 'Layout') on ribbon-tabs replaces retired React selector 'tab:layout'"
    ]
   },
   {
@@ -124,12 +130,13 @@
     }
    ],
    "wo": {
-    "match": "tab:references",
-    "where": "backstage/tab"
+    "match": "tab-references",
+    "where": "ribbon-tabs"
    },
    "level": 1,
    "evidence": [
-    "WO References tab (TOC/footnotes/endnotes/captions/crossrefs)"
+    "WO References tab (TOC/footnotes/endnotes/captions/crossrefs)",
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-references' (label 'References') on ribbon-tabs replaces retired React selector 'tab:references'"
    ]
   },
   {
@@ -144,12 +151,13 @@
     }
    ],
    "wo": {
-    "match": "tab:collaboration",
-    "where": "backstage/tab"
+    "match": "tab-collaboration",
+    "where": "ribbon-tabs"
    },
    "level": 1,
    "evidence": [
-    "WO Collaboration tab (co-editing/track-changes/chat/compare)"
+    "WO Collaboration tab (co-editing/track-changes/chat/compare)",
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-collaboration' (label 'Collaboration') on ribbon-tabs replaces retired React selector 'tab:collaboration'"
    ]
   },
   {
@@ -258,11 +266,13 @@
     }
    ],
    "wo": {
-    "match": "btn-find",
+    "match": "find",
     "where": "tab:home"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='find' (label 'Find') on tab:home replaces retired React selector 'btn-find'"
+   ]
   },
   {
    "feature": "file.copy-ctrl-insert",
@@ -276,11 +286,13 @@
     }
    ],
    "wo": {
-    "match": "btn-copy",
+    "match": "copy",
     "where": "tab:home"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='copy' (label 'Copy') on tab:home replaces retired React selector 'btn-copy'"
+   ]
   },
   {
    "feature": "file.paste-ctrl-v",
@@ -294,11 +306,13 @@
     }
    ],
    "wo": {
-    "match": "btn-paste",
+    "match": "paste",
     "where": "tab:home"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='paste' (label 'Paste') on tab:home replaces retired React selector 'btn-paste'"
+   ]
   },
   {
    "feature": "file.cut-ctrl-x",
@@ -312,11 +326,13 @@
     }
    ],
    "wo": {
-    "match": "btn-cut",
+    "match": "cut",
     "where": "tab:home"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='cut' (label 'Cut') on tab:home replaces retired React selector 'btn-cut'"
+   ]
   },
   {
    "feature": "file.copy-style-ctrl-alt-c",
@@ -330,11 +346,13 @@
     }
    ],
    "wo": {
-    "match": "btn-copy",
+    "match": "copy-style",
     "where": "tab:home"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='copy-style' (label 'Copy style') on tab:home replaces retired React selector 'btn-copy'"
+   ]
   },
   {
    "feature": "formatting.font",
@@ -881,12 +899,13 @@
     }
    ],
    "wo": {
-    "match": "btn-home-formatmarks",
+    "match": "nonprinting",
     "where": "tab:home"
    },
-   "level": 2,
+   "level": 1,
    "evidence": [
-    "L2 acts (contract PASS): formatting.nonprinting-characters-ctrl-shift-8 asserted via parity runner"
+    "L2 acts (contract PASS): formatting.nonprinting-characters-ctrl-shift-8 asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='nonprinting' (label 'Nonprinting characters') on tab:home replaces retired React selector 'btn-home-formatmarks' — the prior evidence ('L2 acts (contract PASS): formatting.nonprinting-characters-ctrl-shift-…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -951,11 +970,13 @@
     }
    ],
    "wo": {
-    "match": "btn-replace",
+    "match": "replace",
     "where": "tab:home"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='replace' (label 'Replace') on tab:home replaces retired React selector 'btn-replace'"
+   ]
   },
   {
    "feature": "formatting.select-all-ctrl-a",
@@ -987,12 +1008,13 @@
     }
    ],
    "wo": {
-    "match": "btn-multipage",
-    "where": "statusbar"
+    "match": "blank-page",
+    "where": "tab:insert"
    },
-   "level": 2,
+   "level": 1,
    "evidence": [
-    "L2 acts (contract PASS): insert.blank-page asserted via parity runner"
+    "L2 acts (contract PASS): insert.blank-page asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='blank-page' (label 'Blank Page') on tab:insert replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): insert.blank-page asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -1050,11 +1072,13 @@
     }
    ],
    "wo": {
-    "match": "btn-hf-image",
-    "where": "tab:header-footer"
+    "match": "insert-image",
+    "where": "tab:insert"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-image' (label 'Image') on tab:insert replaces retired React selector 'btn-hf-image'"
+   ]
   },
   {
    "feature": "insert.shape",
@@ -1068,11 +1092,13 @@
     }
    ],
    "wo": {
-    "match": "insertObject",
+    "match": "insert-shape",
     "where": "tab:insert"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-shape' (label 'Form (Shape)') on tab:insert replaces retired React selector 'insertObject'"
+   ]
   },
   {
    "feature": "insert.smartart",
@@ -1086,11 +1112,13 @@
     }
    ],
    "wo": {
-    "match": "btn-smartart",
+    "match": "insert-smart-art",
     "where": "tab:insert"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-smart-art' (label 'SmartArt') on tab:insert replaces retired React selector 'btn-smartart'"
+   ]
   },
   {
    "feature": "chart.chart",
@@ -1104,11 +1132,13 @@
     }
    ],
    "wo": {
-    "match": "insertObject",
+    "match": "insert-chart",
     "where": "tab:insert"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-chart' (label 'Chart') on tab:insert replaces retired React selector 'insertObject'"
+   ]
   },
   {
    "feature": "review.comment",
@@ -1269,12 +1299,13 @@
     }
    ],
    "wo": {
-    "match": "btn-datetime",
+    "match": "date-time-dialog",
     "where": "tab:insert"
    },
-   "level": 3,
+   "level": 1,
    "evidence": [
-    "L3 roundtrip ok [btn-datetime]: marker \"2026-11-02\" survived html->docx->html"
+    "L3 roundtrip ok [btn-datetime]: marker \"2026-11-02\" survived html->docx->html",
+    "level re-score L3→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='date-time-dialog' (label 'Date and time ...') on tab:insert replaces retired React selector 'btn-datetime' — the prior evidence ('L3 roundtrip ok [btn-datetime]: marker \"2026-11-02\" survived html->doc…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -1289,11 +1320,13 @@
     }
    ],
    "wo": {
-    "match": "btn-textfile",
+    "match": "text-from-file",
     "where": "tab:insert"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='text-from-file' (label 'Text from File') on tab:insert replaces retired React selector 'btn-textfile'"
+   ]
   },
   {
    "feature": "insert.field",
@@ -1307,11 +1340,13 @@
     }
    ],
    "wo": {
-    "match": "btn-field",
-    "where": "tab:references"
+    "match": "insert-field",
+    "where": "tab:layout"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-field' (label 'Field') on tab:layout replaces retired React selector 'btn-field'"
+   ]
   },
   {
    "feature": "insert.equation",
@@ -1325,12 +1360,13 @@
     }
    ],
    "wo": {
-    "match": "btn-equation",
+    "match": "insert-equation",
     "where": "tab:insert"
    },
-   "level": 2,
+   "level": 1,
    "evidence": [
-    "L2 acts (contract PASS): insert.equation asserted via parity runner"
+    "L2 acts (contract PASS): insert.equation asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-equation' (label 'Equation') on tab:insert replaces retired React selector 'btn-equation' — the prior evidence ('L2 acts (contract PASS): insert.equation asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -1345,13 +1381,14 @@
     }
    ],
    "wo": {
-    "match": "btn-symbol",
+    "match": "insert-symbol",
     "where": "tab:insert"
    },
-   "level": 3,
+   "level": 1,
    "evidence": [
     "L2 acts (contract PASS): insert.symbol asserted via parity runner",
-    "L3 roundtrip ok [btn-symbol]: marker \"!\" survived html->docx->html"
+    "L3 roundtrip ok [btn-symbol]: marker \"!\" survived html->docx->html",
+    "level re-score L3→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-symbol' (label 'Symbol') on tab:insert replaces retired React selector 'btn-symbol' — the prior evidence ('L2 acts (contract PASS): insert.symbol asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -1366,12 +1403,13 @@
     }
    ],
    "wo": {
-    "match": "btn-contentcontrol",
+    "match": "insert-content-control",
     "where": "tab:insert"
    },
-   "level": 2,
+   "level": 1,
    "evidence": [
-    "L2 acts (contract PASS): insert.content-controls asserted via parity runner"
+    "L2 acts (contract PASS): insert.content-controls asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-content-control' (label 'Content Controls') on tab:insert replaces retired React selector 'btn-contentcontrol' — the prior evidence ('L2 acts (contract PASS): insert.content-controls asserted via parity r…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -1404,11 +1442,13 @@
     }
    ],
    "wo": {
-    "match": "toggleInk",
+    "match": "draw-eraser",
     "where": "tab:draw"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='draw-eraser' (label 'Eraser') on tab:draw replaces retired React selector 'toggleInk'"
+   ]
   },
   {
    "feature": "page.margins",
@@ -1580,11 +1620,13 @@
     }
    ],
    "wo": {
-    "match": "objectOp",
+    "match": "bring-forward",
     "where": "tab:layout"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='bring-forward' (label 'Bring Forward') on tab:layout replaces retired React selector 'objectOp'"
+   ]
   },
   {
    "feature": "page.send-backward",
@@ -1598,11 +1640,13 @@
     }
    ],
    "wo": {
-    "match": "objectOp",
+    "match": "send-backward",
     "where": "tab:layout"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='send-backward' (label 'Send Backward') on tab:layout replaces retired React selector 'objectOp'"
+   ]
   },
   {
    "feature": "page.align",
@@ -1634,11 +1678,13 @@
     }
    ],
    "wo": {
-    "match": "objectOp",
+    "match": "group",
     "where": "tab:layout"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='group' (label 'Group') on tab:layout replaces retired React selector 'objectOp'"
+   ]
   },
   {
    "feature": "page.merge-shapes",
@@ -1652,11 +1698,13 @@
     }
    ],
    "wo": {
-    "match": "btn-mergeshapes",
-    "where": "tab:draw"
+    "match": "merge-shapes",
+    "where": "tab:layout"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='merge-shapes' (label 'Merge Shapes') on tab:layout replaces retired React selector 'btn-mergeshapes'"
+   ]
   },
   {
    "feature": "page.watermark",
@@ -1690,11 +1738,13 @@
     }
    ],
    "wo": {
-    "match": "btn-multipage",
-    "where": "statusbar"
+    "match": "page-color",
+    "where": "tab:layout"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='page-color' (label 'Page Color') on tab:layout replaces retired React selector 'btn-multipage'"
+   ]
   },
   {
    "feature": "page.colors",
@@ -1748,11 +1798,13 @@
     }
    ],
    "wo": {
-    "match": "btn-addtext",
-    "where": "tab:insert"
+    "match": "add-toc-text",
+    "where": "tab:references"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='add-toc-text' (label 'Add Text') on tab:references replaces retired React selector 'btn-addtext'"
+   ]
   },
   {
    "feature": "table.update-table",
@@ -1925,12 +1977,13 @@
     }
    ],
    "wo": {
-    "match": "btn-comment",
+    "match": "add-comment",
     "where": "tab:collaboration"
    },
-   "level": 2,
+   "level": 1,
    "evidence": [
-    "L2 acts (contract PASS): review.add-comment asserted via parity runner"
+    "L2 acts (contract PASS): review.add-comment asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='add-comment' (label 'Add Comment') on tab:collaboration replaces retired React selector 'btn-comment' — the prior evidence ('L2 acts (contract PASS): review.add-comment asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -1985,11 +2038,13 @@
     }
    ],
    "wo": {
-    "match": "btn-track-changes",
+    "match": "track-changes",
     "where": "tab:collaboration"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='track-changes' (label 'Track Changes') on tab:collaboration replaces retired React selector 'btn-track-changes'"
+   ]
   },
   {
    "feature": "review.display-mode",
@@ -2221,11 +2276,13 @@
     }
    ],
    "wo": {
-    "match": "btn-view-headings",
+    "match": "navigation",
     "where": "tab:view"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='navigation' (label 'Headings') on tab:view replaces retired React selector 'btn-view-headings'"
+   ]
   },
   {
    "feature": "view.fit-to-page",
@@ -2239,11 +2296,13 @@
     }
    ],
    "wo": {
-    "match": "btn-multipage",
-    "where": "statusbar"
+    "match": "view-fit-to-page",
+    "where": "tab:view"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-fit-to-page' (label 'Fit to page') on tab:view replaces retired React selector 'btn-multipage'"
+   ]
   },
   {
    "feature": "view.fit-to-width",
@@ -2257,11 +2316,13 @@
     }
    ],
    "wo": {
-    "match": "btn-view-fit-width",
+    "match": "view-fit-to-width",
     "where": "tab:view"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-fit-to-width' (label 'Fit to width') on tab:view replaces retired React selector 'btn-view-fit-width'"
+   ]
   },
   {
    "feature": "view.zoom-to-100",
@@ -2275,11 +2336,13 @@
     }
    ],
    "wo": {
-    "match": "btn-zoom-reset",
-    "where": "statusbar"
+    "match": "zoom-100",
+    "where": "tab:view"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='zoom-100' (label 'Zoom to 100%') on tab:view replaces retired React selector 'btn-zoom-reset'"
+   ]
   },
   {
    "feature": "view.multiple-pages",
@@ -2293,11 +2356,13 @@
     }
    ],
    "wo": {
-    "match": "btn-multipage",
-    "where": "statusbar"
+    "match": "view-multiple-pages",
+    "where": "tab:view"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-multiple-pages' (label 'Multiple pages') on tab:view replaces retired React selector 'btn-multipage'"
+   ]
   },
   {
    "feature": "view.interface-theme",
@@ -2329,11 +2394,13 @@
     }
    ],
    "wo": {
-    "match": "btn-view-darkdoc",
+    "match": "dark-document",
     "where": "tab:view"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='dark-document' (label 'Dark Document') on tab:view replaces retired React selector 'btn-view-darkdoc'"
+   ]
   },
   {
    "feature": "macros.macros",
@@ -2347,12 +2414,13 @@
     }
    ],
    "wo": {
-    "match": "btn-macro-menu",
+    "match": "macros",
     "where": "tab:view"
    },
    "level": 1,
    "evidence": [
-    "registered park (plan C12): btn-macro-menu emits wo:macro event markers only — no macro engine"
+    "registered park (plan C12): btn-macro-menu emits wo:macro event markers only — no macro engine",
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='macros' (label 'Macros') on tab:view replaces retired React selector 'btn-macro-menu'"
    ],
    "divergence": "registered"
   },
@@ -2592,11 +2660,13 @@
     }
    ],
    "wo": {
-    "match": "btn-speech",
-    "where": "tab:view"
+    "match": "speech",
+    "where": "tab:plugins"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='speech' (label 'Rede (Speech)') on tab:plugins replaces retired React selector 'btn-speech'"
+   ]
   },
   {
    "feature": "plugins.speech-input",
@@ -2649,12 +2719,13 @@
     }
    ],
    "wo": {
-    "match": "btn-datetime",
-    "where": "tab:insert"
+    "match": "insert-date-time",
+    "where": "tab:layout"
    },
-   "level": 3,
+   "level": 1,
    "evidence": [
-    "L3 roundtrip ok [btn-datetime]: marker \"2026-11-02\" survived html->docx->html"
+    "L3 roundtrip ok [btn-datetime]: marker \"2026-11-02\" survived html->docx->html",
+    "level re-score L3→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-date-time' (label 'Date & Time') on tab:layout replaces retired React selector 'btn-datetime' — the prior evidence ('L3 roundtrip ok [btn-datetime]: marker \"2026-11-02\" survived html->doc…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -2669,11 +2740,13 @@
     }
    ],
    "wo": {
-    "match": "btn-field",
-    "where": "tab:references"
+    "match": "insert-field",
+    "where": "tab:layout"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-field' (label 'Field') on tab:layout replaces retired React selector 'btn-field'"
+   ]
   },
   {
    "feature": "headerfooter.close",
@@ -2687,11 +2760,13 @@
     }
    ],
    "wo": {
-    "match": "btn-hf-close",
-    "where": "tab:header-footer"
+    "match": "close-header-footer",
+    "where": "tab:layout"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='close-header-footer' (label 'Close') on tab:layout replaces retired React selector 'btn-hf-close'"
+   ]
   },
   {
    "feature": "other.settings",
@@ -2725,11 +2800,13 @@
     }
    ],
    "wo": {
-    "match": "btn-ai-assistant",
+    "match": "ai-chatbot",
     "where": "tab:ai"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='ai-chatbot' (label 'Chatbot') on tab:ai replaces retired React selector 'btn-ai-assistant'"
+   ]
   },
   {
    "feature": "other.summarization",
@@ -2779,11 +2856,13 @@
     }
    ],
    "wo": {
-    "match": "btn-ai-grammar",
+    "match": "ai-grammar-spelling",
     "where": "tab:ai"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='ai-grammar-spelling' (label 'Grammar &Spelling') on tab:ai replaces retired React selector 'btn-ai-grammar'"
+   ]
   },
   {
    "feature": "other.create-ai-assistant",
@@ -2982,12 +3061,13 @@
     }
    ],
    "wo": {
-    "match": "btn-multipage",
-    "where": "statusbar"
+    "match": "page-break",
+    "where": "tab:insert"
    },
-   "level": 2,
+   "level": 1,
    "evidence": [
-    "L2 acts (contract PASS): insert.insert-page-break asserted via parity runner"
+    "L2 acts (contract PASS): insert.insert-page-break asserted via parity runner",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='page-break' (label 'Breaks') on tab:insert replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): insert.insert-page-break asserted via parity …') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -3038,12 +3118,13 @@
     }
    ],
    "wo": {
-    "match": "btn-table",
+    "match": "insert-table",
     "where": "tab:insert"
    },
-   "level": 3,
+   "level": 1,
    "evidence": [
-    "L3 roundtrip ok [btn-table]: marker /<table\\b/ survived html->docx->html"
+    "L3 roundtrip ok [btn-table]: marker /<table\\b/ survived html->docx->html",
+    "level re-score L3→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-table' (label 'Table') on tab:insert replaces retired React selector 'btn-table' — the prior evidence ('L3 roundtrip ok [btn-table]: marker /<table\\b/ survived html->docx->ht…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
    ]
   },
   {
@@ -3714,11 +3795,13 @@
     }
    ],
    "wo": {
-    "match": "btn-multipage",
-    "where": "statusbar"
+    "match": "page-size",
+    "where": "tab:layout"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='page-size' (label 'Größe (Size)') on tab:layout replaces retired React selector 'btn-multipage'"
+   ]
   },
   {
    "feature": "page.one",
@@ -3990,11 +4073,13 @@
     }
    ],
    "wo": {
-    "match": "btn-gridlines",
+    "match": "gridlines",
     "where": "tab:view"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='gridlines' (label 'Gridlines') on tab:view replaces retired React selector 'btn-gridlines'"
+   ]
   },
   {
    "feature": "chart.legend",
@@ -4229,14 +4314,15 @@
     }
    ],
    "wo": {
-    "match": "btn-multipage",
-    "where": "statusbar"
+    "match": "page-size-dialog",
+    "where": "tab:layout"
    },
    "level": 4,
    "evidence": [
     "3 OO fields: Preset, Width, Height",
     "3 OO fields: Preset, Width, Height",
-    "L4 re-score (leptos-contract:size): 5/5 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)"
+    "L4 re-score (leptos-contract:size): 5/5 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)",
+    "surface re-point (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='page-size-dialog' (label 'Size ...') on tab:layout replaces retired React selector 'btn-multipage'; level kept on the row's leptos-contract evidence"
    ]
   },
   {
@@ -4537,13 +4623,14 @@
     }
    ],
    "wo": {
-    "match": "btn-macro-menu",
+    "match": "macros",
     "where": "tab:view"
    },
    "level": 1,
    "evidence": [
     "1 OO fields: Autostart",
-    "registered park (plan C12): OO Macros modal is not implemented (marker stub only)"
+    "registered park (plan C12): OO Macros modal is not implemented (marker stub only)",
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='macros' (label 'Macros') on tab:view replaces retired React selector 'btn-macro-menu'"
    ],
    "divergence": "registered"
   },
@@ -4567,14 +4654,15 @@
     }
    ],
    "wo": {
-    "match": "btn-datetime",
+    "match": "date-time-dialog",
     "where": "tab:insert"
    },
    "level": 4,
    "evidence": [
     "1 OO fields: Update automatically",
     "L3 roundtrip ok [btn-datetime]: marker \"2026-11-02\" survived html->docx->html",
-    "L4 re-score (leptos-contract:datetime): 2/2 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)"
+    "L4 re-score (leptos-contract:datetime): 2/2 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)",
+    "surface re-point (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='date-time-dialog' (label 'Date and time ...') on tab:insert replaces retired React selector 'btn-datetime'; level kept on the row's leptos-contract evidence"
    ]
   },
   {
@@ -4938,7 +5026,9 @@
     "where": "statusbar"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score UNRESOLVED (census-wo-leptos 2026-12-11T10:50:01.021Z: 11 tabs / 211 live ribbon+statusbar controls): retired React selector 'btn-multipage' has no counterpart in the current editor — surface unproven, level kept with the retired selector for traceability"
+   ]
   },
   {
    "feature": "statusbar.btn-zoom-topage",
@@ -4951,11 +5041,13 @@
     }
    ],
    "wo": {
-    "match": "btn-zoom-fit",
+    "match": "status-fit-page",
     "where": "statusbar"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-fit-page' (label 'Seite einpassen') on statusbar replaces retired React selector 'btn-zoom-fit'"
+   ]
   },
   {
    "feature": "statusbar.btn-zoom-towidth",
@@ -4968,11 +5060,13 @@
     }
    ],
    "wo": {
-    "match": "btn-zoom-fit",
+    "match": "status-fit-width",
     "where": "statusbar"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-fit-width' (label 'An Breite anpassen') on statusbar replaces retired React selector 'btn-zoom-fit'"
+   ]
   },
   {
    "feature": "statusbar.btn-zoom-down",
@@ -4985,11 +5079,13 @@
     }
    ],
    "wo": {
-    "match": "btn-zoom-out",
+    "match": "status-zoom-out",
     "where": "statusbar"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-zoom-out' (label 'Verkleinern') on statusbar replaces retired React selector 'btn-zoom-out'"
+   ]
   },
   {
    "feature": "statusbar.btn-zoom-up",
@@ -5002,11 +5098,13 @@
     }
    ],
    "wo": {
-    "match": "btn-zoom-in",
+    "match": "status-zoom-in",
     "where": "statusbar"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-zoom-in' (label 'Vergrößern') on statusbar replaces retired React selector 'btn-zoom-in'"
+   ]
   },
   {
    "feature": "shortcut.openfinddialog",
