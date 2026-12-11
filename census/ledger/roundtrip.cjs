@@ -143,6 +143,7 @@ const PROBES = [
   { key: 'subscript', tab: 'home', clicks: [{ click: '#subscript' }], ack: '^subscript ok', expect: '"vertical_alignment"\\s*:\\s*"Subscript"', htmlExpect: '<sub\\b|vertical-align[^>]*\\bsub\\b', survive: '"vertical_alignment"\\s*:\\s*"Subscript"', savedXml: 'style:text-position' },
   {
     key: 'btn-datetime',
+    also: ['date-time-dialog', 'insert-date-time'],
     tab: 'insert',
     clicks: [{ click: '#date-time-dialog' }, { click: '#dialog-ok' }],
     ack: 'dateTimeDialog ok \\(inserted',
@@ -153,7 +154,7 @@ const PROBES = [
   },
   {
     key: 'btn-symbol',
-    also: ['Symbols ▾'],
+    also: ['Symbols ▾', 'insert-symbol'],
     tab: 'insert',
     clicks: [{ click: '#insert-symbol' }, { click: '.it-sym' }],
     ack: '^symbol ok',
@@ -163,7 +164,7 @@ const PROBES = [
   },
   {
     key: 'btn-table',
-    also: ['Table ▾'],
+    also: ['Table ▾', 'insert-table'],
     tab: 'insert',
     clicks: [{ click: '#insert-table' }, { click: '#structure-cell-2-2' }],
     ack: '^insertTable ok',
