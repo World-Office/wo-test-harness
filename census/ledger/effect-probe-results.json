@@ -1,0 +1,728 @@
+{
+ "apps": {
+  "pdf": {
+   "controls": 20,
+   "controls_map": {
+    "Annotate:cmd-clear-annotations": {
+     "effect": "fixture annotation + a placed one — one click — the engine holds 0 annotations across both pages while the page text stays; the empty-document refusal is honest",
+     "verdict": "proved"
+    },
+    "Annotate:cmd-delete-annotation": {
+     "effect": "a placed Highlight selected — one click — the engine holds the fixture annotation only again; the nothing-selected AND stale-pointer refusals are honest (the selection pointer itself stays put — measured)",
+     "verdict": "proved"
+    },
+    "Annotate:cmd-toggle-freetext": {
+     "effect": "toggle arms the free-text tool and a page click places a REAL FreeText annotation in the engine (empty editable text, black border, tool color)",
+     "verdict": "proved"
+    },
+    "Annotate:cmd-toggle-highlight": {
+     "effect": "toggle arms the highlight tool and a page click places a REAL Highlight annotation in the engine (rect 300,387→412.5,417 pt, quadPoints, the tool color) with its overlay marker",
+     "verdict": "proved"
+    },
+    "Annotate:cmd-toggle-stamp": {
+     "effect": "toggle arms the stamp tool and a page click places a REAL Stamp annotation in the engine (rect 300,387→412.5,417 pt, the tool color)",
+     "verdict": "proved"
+    },
+    "Annotate:cmd-toggle-strikeout": {
+     "effect": "toggle arms the strikeout tool and a page click places a REAL StrikeOut annotation in the engine (rect 300,387→412.5,417 pt, quadPoints, the tool color)",
+     "verdict": "proved"
+    },
+    "Annotate:cmd-toggle-textnote": {
+     "effect": "toggle arms the text-note tool and a page click places a REAL Text annotation in the engine (empty editable note, tool color no markup quad points)",
+     "verdict": "proved"
+    },
+    "Annotate:cmd-toggle-underline": {
+     "effect": "toggle arms the underline tool and a page click places a REAL Underline annotation in the engine (rect 300,387→412.5,417 pt, quadPoints, the tool color)",
+     "verdict": "proved"
+    },
+    "Edit:cmd-redo": {
+     "effect": "place then undo — one redo click — the Highlight is back in the engine with the same rect and redo is exhausted; the nothing-to-redo refusal is honest",
+     "verdict": "proved"
+    },
+    "Edit:cmd-undo": {
+     "effect": "a Highlight placed over the fixture annot — one undo click — the engine holds the fixture annotation only, history moved to redo (depth 1); the nothing-to-undo refusal is honest",
+     "verdict": "proved"
+    },
+    "File:cmd-export-pdf": {
+     "effect": "GAP: annotated-pdf export needs the docserver conversion round-trip (status 501 on the static gate) — the probe asserts the honest refusal and an untouched model",
+     "verdict": "gap"
+    },
+    "File:cmd-export-png": {
+     "effect": "GAP: png export needs the docserver conversion service (status 501 on the static gate) — the probe asserts the honest refusal and an untouched model",
+     "verdict": "gap"
+    },
+    "File:cmd-new": {
+     "effect": "the 2-page fixture + an annotation — one click — the engine holds a fresh blank one-page pdf (0 annotations), honestly reported as a LOCAL unsaved blank",
+     "verdict": "proved"
+    },
+    "File:cmd-save": {
+     "effect": "GAP: save needs the docserver conversion round-trip (pdf → wo-pdf-document → pdf; status 501 on the static gate) — the probe asserts the honest refusal and an untouched model",
+     "verdict": "gap"
+    },
+    "View:cmd-next-page": {
+     "effect": "a 2-page document on page 1 — one click — the engine current page is 2 (0-based 1); at the last page the refusal is honest",
+     "verdict": "proved"
+    },
+    "View:cmd-prev-page": {
+     "effect": "page 2 current (setup) — one click — the engine current page is 1 again; at the first page the refusal is honest",
+     "verdict": "proved"
+    },
+    "View:cmd-toggle-thumbnails": {
+     "effect": "one click — the layout flag flips on AND 2 real thumbnail canvases mount in the DOM (one per page); the second click removes both",
+     "verdict": "proved"
+    },
+    "View:cmd-zoom": {
+     "effect": "select value=150 — the layout reports zoom 150, the viewport transform moves 1.333→2.0 px/pt and the canvas is exactly 1224×1584 px",
+     "verdict": "proved"
+    },
+    "View:cmd-zoom-in": {
+     "effect": "one click from 100 — the layout reports zoom 125 (the next combo option) and the canvas is exactly 1020×1320 px",
+     "verdict": "proved"
+    },
+    "View:cmd-zoom-out": {
+     "effect": "one click from 100 — the layout reports zoom 75 and the canvas is exactly 612×792 px",
+     "verdict": "proved"
+    }
+   },
+   "gap": 3,
+   "proved": 17
+  },
+  "presentation": {
+   "controls": 33,
+   "controls_map": {
+    "Design:cmd-bg-gradient": {
+     "effect": "one click — the engine holds the slide background {type Gradient, color #e0e8ff}",
+     "verdict": "proved"
+    },
+    "Design:cmd-bg-none": {
+     "effect": "background solid via a click, then bg-none — the slide background record is GONE from the engine again",
+     "verdict": "proved"
+    },
+    "Design:cmd-bg-solid": {
+     "effect": "one click — the engine holds the slide background {type Solid, color #ffffff}",
+     "verdict": "proved"
+    },
+    "Design:cmd-size-standard": {
+     "effect": "widescreen deck — one click — the engine slide size is 4:3 (10×7.5 in, cx 9144000) and the canvas follows",
+     "verdict": "proved"
+    },
+    "Design:cmd-size-widescreen": {
+     "effect": "standard 4:3 deck (anchored by a click) — one click — the engine slide size is widescreen (cx 12192000)",
+     "verdict": "proved"
+    },
+    "Design:cmd-transition-fade": {
+     "effect": "one click — the engine holds the slide transition {Fade, 0.7 s, advance Manual}",
+     "verdict": "proved"
+    },
+    "File:cmd-export-html": {
+     "effect": "GAP: html export needs the docserver conversion service (no docserver on the static gate) — the probe asserts the honest refusal and an untouched 3-slide deck",
+     "verdict": "gap"
+    },
+    "File:cmd-export-pptx": {
+     "effect": "3-slide deck — one click — presentation.pptx downloads and its bytes are the engine-serialized zip carrying ppt/slides/slide1..3.xml",
+     "verdict": "proved"
+    },
+    "File:cmd-new": {
+     "effect": "3-slide deck + a shape — one click — the engine holds a fresh blank one-slide deck (0 shapes), honestly reported as a LOCAL unsaved blank",
+     "verdict": "proved"
+    },
+    "File:cmd-save": {
+     "effect": "GAP: save needs the docserver (no docserver on the static gate) — the probe asserts the honest refusal and an untouched 3-slide deck",
+     "verdict": "gap"
+    },
+    "Home:cmd-add-slide": {
+     "effect": "blank deck — one click — the engine holds 2 slides, the new one empty and current, and the deck is undoable",
+     "verdict": "proved"
+    },
+    "Home:cmd-clear-selection": {
+     "effect": "shape 2 selected — one click — the engine selection is empty and the deck is untouched",
+     "verdict": "proved"
+    },
+    "Home:cmd-delete-shape": {
+     "effect": "shape 3 selected — one click — shape 3 is missing from the engine and slide 1 holds 1 shape; the empty-selection refusal is honest",
+     "verdict": "proved"
+    },
+    "Home:cmd-delete-slide": {
+     "effect": "slide 2 of 3 deleted — the engine holds 2 slides and the old slide 3 (text box + chart) is now slide 2; the last slide refuses to be deleted",
+     "verdict": "proved"
+    },
+    "Home:cmd-duplicate-slide": {
+     "effect": "slide 1 (2 shapes) — one click — the engine holds 4 slides, the copy at index 1 with the same 2 shapes and current",
+     "verdict": "proved"
+    },
+    "Home:cmd-first-slide": {
+     "effect": "viewing slide 3 with a selection — one click — deck.current is 0 and the selection is cleared",
+     "verdict": "proved"
+    },
+    "Home:cmd-last-slide": {
+     "effect": "3-slide deck — one click — deck.current is 2 (the last slide) in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-move-shape": {
+     "effect": "shape 2 selected — one nudge click — shape 2 x_in grows by exactly 0.5 in the engine (y untouched)",
+     "verdict": "proved"
+    },
+    "Home:cmd-move-slide-up": {
+     "effect": "viewing slide 2 (4 shapes) — one click — the engine order is 4-shape slide first, and slide 1 refuses to move above itself",
+     "verdict": "proved"
+    },
+    "Home:cmd-next-slide": {
+     "effect": "viewing slide 1 — one click — deck.current is 1 (slide 2) in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-prev-slide": {
+     "effect": "viewing slide 3 — one click — deck.current is 1 (slide 2) in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-redo": {
+     "effect": "add-slide then undo — one redo click — the deck holds 2 slides again with the same added-slide id",
+     "verdict": "proved"
+    },
+    "Home:cmd-select-all": {
+     "effect": "slide 1 (2 shapes) — one click — the engine selection holds both ids with their full records",
+     "verdict": "proved"
+    },
+    "Home:cmd-undo": {
+     "effect": "add-slide seed — one undo click — the deck is back to 1 slide in the engine and the seed is redoable",
+     "verdict": "proved"
+    },
+    "Insert:cmd-insert-chart": {
+     "effect": "blank slide — one click — the engine holds a chart shape (type bar) with real bounds and it is selected",
+     "verdict": "proved"
+    },
+    "Insert:cmd-insert-connector": {
+     "effect": "blank slide — one click — the engine holds a straight connector with an end arrow and the default stroke fill",
+     "verdict": "proved"
+    },
+    "Insert:cmd-insert-shape": {
+     "effect": "blank slide — one click — the engine holds a textbox shape filled #4f81bd (the palette fill) with real bounds",
+     "verdict": "proved"
+    },
+    "Insert:cmd-insert-textbox": {
+     "effect": "blank slide — one click — the engine holds a textbox shape with the default text, real bounds, and it is selected",
+     "verdict": "proved"
+    },
+    "View:cmd-fit-slide": {
+     "effect": "one click — the layout zoom equals the viewport-fit math the command implements (min of width/height fits, rounded)",
+     "verdict": "proved"
+    },
+    "View:cmd-slide-list": {
+     "effect": "one click hides the slide list (engine slide_list false, 0 thumbnails in the DOM), the second brings it back",
+     "verdict": "proved"
+    },
+    "View:cmd-zoom": {
+     "effect": "select value=150 — the layout reports zoom 150 and the slide canvas is exactly 1920 px wide",
+     "verdict": "proved"
+    },
+    "View:cmd-zoom-in": {
+     "effect": "one click from 100 — the layout reports zoom 125 and the canvas is exactly 1600 px wide",
+     "verdict": "proved"
+    },
+    "View:cmd-zoom-out": {
+     "effect": "one click from 100 — the layout reports zoom 75 and the canvas is exactly 960 px wide",
+     "verdict": "proved"
+    }
+   },
+   "gap": 2,
+   "proved": 31
+  },
+  "sheet": {
+   "controls": 82,
+   "controls_map": {
+    "Data:cmd-average": {
+     "effect": "A2:A4 = 2,3,4 with A1:A4 anchored — one click — A1 holds =AVERAGE(A1:A4) (stored; range-arg evaluation is not wired into this app)",
+     "verdict": "proved"
+    },
+    "Data:cmd-count": {
+     "effect": "A2:A4 = 2,3,4 with A1:A4 anchored — one click — A1 holds =COUNT(A1:A4) (stored; range-arg evaluation is not wired into this app)",
+     "verdict": "proved"
+    },
+    "Data:cmd-delete-cells": {
+     "effect": "A1:A3 = 1,2,3, selection A2 — one click, shift up — the old A3 is at A2 and A3 is empty in the engine",
+     "verdict": "proved"
+    },
+    "Data:cmd-delete-col": {
+     "effect": "row A1:D1 = 1,2,3,4, active C1 — one click — the old column D is at column C in the engine",
+     "verdict": "proved"
+    },
+    "Data:cmd-delete-row": {
+     "effect": "rows A1:A4 = 1,2,3,4, active A3 — one click — the old row 4 is at row 3 in the engine (row 3 is gone)",
+     "verdict": "proved"
+    },
+    "Data:cmd-filter": {
+     "effect": "header + 2 data rows — one click puts autofilter range A1:B3 in the engine, a second click removes it",
+     "verdict": "proved"
+    },
+    "Data:cmd-func-if": {
+     "effect": "B2=12 — host filled B2>10,1,0 and confirmed — cell A1 holds formula IF(B2>10,1,0), evaluated to 1",
+     "verdict": "proved"
+    },
+    "Data:cmd-insert-cells": {
+     "effect": "A1:A3 = 1,2,3, selection A2 — one click, shift down — the old A3 is at A4 and A2 is empty in the engine",
+     "verdict": "proved"
+    },
+    "Data:cmd-insert-col": {
+     "effect": "row A1:C1 = 1,2,3, active B1 — one click — the old column C is at column D in the engine",
+     "verdict": "proved"
+    },
+    "Data:cmd-insert-row": {
+     "effect": "rows A1:A3 = 1,2,3, active A2 — one click — the old row 3 is at row 4 in the engine (a row went in)",
+     "verdict": "proved"
+    },
+    "Data:cmd-max": {
+     "effect": "A2:A4 = 2,3,4 with A1:A4 anchored — one click — A1 holds =MAX(A1:A4) (stored; range-arg evaluation is not wired into this app)",
+     "verdict": "proved"
+    },
+    "Data:cmd-min": {
+     "effect": "A2:A4 = 2,3,4 with A1:A4 anchored — one click — A1 holds =MIN(A1:A4) (stored; range-arg evaluation is not wired into this app)",
+     "verdict": "proved"
+    },
+    "Data:cmd-pivot": {
+     "effect": "Item/Qty block with Apples 2+4 — after one click the engine holds a pivot block below the data whose Sum of Qty is 6",
+     "verdict": "proved"
+    },
+    "Data:cmd-sort": {
+     "effect": "column d,c,a,b — after one click the engine holds a,b,c,d in A1:A4",
+     "verdict": "proved"
+    },
+    "Data:cmd-sort-asc": {
+     "effect": "column d,c,a,b — one click — the engine holds a,b,c,d in A1:A4 (ascending)",
+     "verdict": "proved"
+    },
+    "Data:cmd-sort-desc": {
+     "effect": "column a,b,c,d — one click — the engine holds d,c,b,a in A1:A4 (descending)",
+     "verdict": "proved"
+    },
+    "Data:cmd-sum": {
+     "effect": "A2:A4 = 2,3,4 with A1:A4 anchored — after one click A1 holds formula =SUM(A1:A4) stored (the wo-formula evaluator collapses range args to Empty — the recalc pass that would evaluate it is not wired into this app; named as a gap)",
+     "verdict": "proved"
+    },
+    "Data:cmd-validation": {
+     "effect": "A1=Qty, A2=5 — after one click the engine holds a whole-number validation over A1:A2",
+     "verdict": "proved"
+    },
+    "Data:cmd-vlookup": {
+     "effect": "A2=Pads, B2=7 — host filled Pads, A2:B2, 2, EXACT and confirmed — cell A1 stores the VLOOKUP formula (the wo-formula evaluator has no VLOOKUP — the app evaluates the lookup at confirm time)",
+     "verdict": "proved"
+    },
+    "Edit:cmd-align-objects": {
+     "effect": "GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
+     "verdict": "gap"
+    },
+    "Edit:cmd-bring-forward": {
+     "effect": "GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
+     "verdict": "gap"
+    },
+    "Edit:cmd-bring-front": {
+     "effect": "GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
+     "verdict": "gap"
+    },
+    "Edit:cmd-chart-area": {
+     "effect": "GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
+     "verdict": "gap"
+    },
+    "Edit:cmd-chart-bar": {
+     "effect": "GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
+     "verdict": "gap"
+    },
+    "Edit:cmd-chart-col": {
+     "effect": "GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
+     "verdict": "gap"
+    },
+    "Edit:cmd-chart-line": {
+     "effect": "GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
+     "verdict": "gap"
+    },
+    "Edit:cmd-chart-pie": {
+     "effect": "GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
+     "verdict": "gap"
+    },
+    "Edit:cmd-chart-scatter": {
+     "effect": "GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
+     "verdict": "gap"
+    },
+    "Edit:cmd-copy": {
+     "effect": "A1=9, A2=8, range A1:A2 — one click — the clipboard holds a 2x1 block (first 9) and the cells are intact",
+     "verdict": "proved"
+    },
+    "Edit:cmd-cut": {
+     "effect": "A1=9, A2=8, range A1:A2 — one click — both cells are empty in the engine and the clipboard holds the block",
+     "verdict": "proved"
+    },
+    "Edit:cmd-find": {
+     "effect": "A1=zz, C9=zz, active C9 — one click — the engine reports A1 active (the first match)",
+     "verdict": "proved"
+    },
+    "Edit:cmd-group": {
+     "effect": "GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
+     "verdict": "gap"
+    },
+    "Edit:cmd-paste": {
+     "effect": "copy A1:A2 (9,8), active B5 — one paste click — B5=9 and B6=8 in the engine",
+     "verdict": "proved"
+    },
+    "Edit:cmd-redo": {
+     "effect": "undo click then redo click — A2=6 is back in the engine",
+     "verdict": "proved"
+    },
+    "Edit:cmd-replace": {
+     "effect": "A1==1+1 — one click — the engine holds the literal 2, formula null",
+     "verdict": "proved"
+    },
+    "Edit:cmd-send-back": {
+     "effect": "GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
+     "verdict": "gap"
+    },
+    "Edit:cmd-send-backward": {
+     "effect": "GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
+     "verdict": "gap"
+    },
+    "Edit:cmd-spark-col": {
+     "effect": "A1:A3 = 1,2,3 — one click — the engine holds a Column sparkline at A1 over A1:A3",
+     "verdict": "proved"
+    },
+    "Edit:cmd-spark-line": {
+     "effect": "A1:A3 = 1,2,3 — one click — the engine holds a Line sparkline at A1 over A1:A3 and the canvas paints more ink",
+     "verdict": "proved"
+    },
+    "Edit:cmd-spark-winloss": {
+     "effect": "A1:A3 = 1,2,3 — one click — the engine holds a Win/loss sparkline at A1 over A1:A3",
+     "verdict": "proved"
+    },
+    "Edit:cmd-undo": {
+     "effect": "typed A1=5 then A2=6 — one undo click — A2 is empty in the engine again, A1 still 5",
+     "verdict": "proved"
+    },
+    "Edit:cmd-ungroup": {
+     "effect": "GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
+     "verdict": "gap"
+    },
+    "Edit:cmd-wrap": {
+     "effect": "long A1 — one click puts 0!A1 in the wrapped set, a second click removes it",
+     "verdict": "proved"
+    },
+    "File:cmd-export-ods": {
+     "effect": "A1=42 — one click — a download named sheet.ods arrives and the bytes are a zip (PK) written by wo-sheet",
+     "verdict": "proved"
+    },
+    "File:cmd-export-pdf": {
+     "effect": "GAP: pdf export needs the docserver conversion service (no docserver on the static gate) — the probe asserts the honest refusal and an untouched engine",
+     "verdict": "gap"
+    },
+    "File:cmd-new": {
+     "effect": "A1=5 — one click — the engine holds a fresh blank workbook (0 cells) and the status says it opened a blank LOCAL workbook",
+     "verdict": "proved"
+    },
+    "File:cmd-save": {
+     "effect": "GAP: save needs the docserver (no docserver on the static gate) — the probe asserts the honest refusal and an untouched engine",
+     "verdict": "gap"
+    },
+    "Home:cmd-align-center": {
+     "effect": "one click — cell A1 style.horizontal_align is center in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-align-left": {
+     "effect": "one click — cell A1 style.horizontal_align is left in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-align-right": {
+     "effect": "one click — cell A1 style.horizontal_align is right in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-bold": {
+     "effect": "typed A1, clicked bold twice — cell A1 style.bold flips true then false in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-clear-format": {
+     "effect": "bold + fill via clicks, then clear-format — the cell style is back to default in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-cond-format": {
+     "effect": "block 1,2,3,10 — after one click cell A4 (above the 4-average) carries background #e2efda in the engine, A1 carries none",
+     "verdict": "proved"
+    },
+    "Home:cmd-cond-remove": {
+     "effect": "cond-format click then remove click — cell A4 background #e2efda is gone from the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-currency": {
+     "effect": "A1=5 — one click — cell A1 style.number_format is $#,##0.00 in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-decimal-minus": {
+     "effect": "decimal-plus then decimal-minus — cell A1 style.number_format is #,##0 in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-decimal-plus": {
+     "effect": "one click on the blank default — cell A1 style.number_format is #,##0.0 in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-fill-color": {
+     "effect": "select value=#cfe0f5 — cell A1 style.background_color is #cfe0f5 in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-font-family": {
+     "effect": "select value=Times New Roman — cell A1 style.font_family is Times in the engine (the bar dispatch truncates multi-word values at the space — honest finding)",
+     "verdict": "proved"
+    },
+    "Home:cmd-font-minus": {
+     "effect": "font-plus then font-minus — cell A1 style.font_size is back to 11 pt in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-font-plus": {
+     "effect": "one click on the blank default — cell A1 style.font_size is 12 pt in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-italic": {
+     "effect": "typed A1, clicked italic twice — cell A1 style.italic flips true then false in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-merge": {
+     "effect": "A1:B2 anchored via setup, one click — the engine holds merges [\"A1:B2\"]",
+     "verdict": "proved"
+    },
+    "Home:cmd-percent": {
+     "effect": "one click — cell A1 style.number_format is 0.00% in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-strike": {
+     "effect": "one click — cell A1 style.strikethrough=true in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-text-color": {
+     "effect": "select value=#c00000 — cell A1 style.color is #c00000 in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-underline": {
+     "effect": "one click — cell A1 style.underline=true in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-unmerge": {
+     "effect": "merge click then unmerge click over A1:B2 — the engine holds merges [] again",
+     "verdict": "proved"
+    },
+    "Sheets:cmd-sheet-add": {
+     "effect": "one click — the engine holds 2 sheets, the new one named Sheet2",
+     "verdict": "proved"
+    },
+    "Sheets:cmd-sheet-del": {
+     "effect": "insert click then delete click — the engine is back to 1 sheet (Sheet2, the survivor)",
+     "verdict": "proved"
+    },
+    "Sheets:cmd-sheet-dup": {
+     "effect": "A1=7 — one click — the engine holds a second sheet \"Sheet1 (copy)\" whose A1 is 7",
+     "verdict": "proved"
+    },
+    "Sheets:cmd-sheet-rename": {
+     "effect": "one click — the engine holds sheet Sheet2 where Sheet1 was",
+     "verdict": "proved"
+    },
+    "Sheets:cmd-sheet-select": {
+     "effect": "insert click then select value=2 — the engine reports sheet index 1 active",
+     "verdict": "proved"
+    },
+    "View:cmd-col-width": {
+     "effect": "select value=12 with A1 active — the engine holds col_widths A = 84 pt",
+     "verdict": "proved"
+    },
+    "View:cmd-gridlines": {
+     "effect": "one click — layout.gridlines false; a second click — true again",
+     "verdict": "proved"
+    },
+    "View:cmd-margins": {
+     "effect": "one click — the engine holds the per-sheet margins model (pageSetup material)",
+     "verdict": "proved"
+    },
+    "View:cmd-orientation": {
+     "effect": "one click — the engine holds print.orientation landscape",
+     "verdict": "proved"
+    },
+    "View:cmd-page-size": {
+     "effect": "one click — the engine holds the per-sheet paper model (pageSetup material)",
+     "verdict": "proved"
+    },
+    "View:cmd-row-height": {
+     "effect": "select value=20 with A1 active — the engine holds row_heights 1 = 20 pt",
+     "verdict": "proved"
+    },
+    "View:cmd-zoom": {
+     "effect": "select value=150 — the layout reports zoom 150 and the sheet canvas grew",
+     "verdict": "proved"
+    },
+    "View:cmd-zoom-in": {
+     "effect": "one click from 100 — the layout reports zoom 125",
+     "verdict": "proved"
+    },
+    "View:cmd-zoom-out": {
+     "effect": "one click from 100 — the layout reports zoom 75",
+     "verdict": "proved"
+    }
+   },
+   "gap": 15,
+   "proved": 67
+  },
+  "visio": {
+   "controls": 30,
+   "controls_map": {
+    "Edit:cmd-copy": {
+     "effect": "Rectangle.1 selected — one click — the clipboard holds the shape and the DOCUMENT is untouched (no undo step)",
+     "verdict": "proved"
+    },
+    "Edit:cmd-cut": {
+     "effect": "Rectangle.1 selected — one click — the shape is gone from the engine and the clipboard holds it (undoable); the nothing-selected case is an honest no-op that keeps the clipboard",
+     "verdict": "proved"
+    },
+    "Edit:cmd-find": {
+     "effect": "GAP: no text find host in wo-visio-leptos (shape labels are edited through the engine model, not a find bar) — the probe asserts the honest refusal and an untouched engine",
+     "verdict": "gap"
+    },
+    "Edit:cmd-format": {
+     "effect": "GAP: no document-wide format op (shapes carry their own fill/stroke) — the probe asserts the honest refusal and an untouched engine",
+     "verdict": "gap"
+    },
+    "Edit:cmd-paste": {
+     "effect": "copy of Rectangle.1 — two paste clicks — the engine holds fresh-id copies at +0.25 in then +0.5 in down-right, each paste selected, the offset walk advancing",
+     "verdict": "proved"
+    },
+    "Edit:cmd-replace": {
+     "effect": "Rectangle.1 with label \"Rectangle\" — one click — the ENGINE label becomes the model name \"Rectangle.1\"; a second click relabels nothing (labels already carry the names)",
+     "verdict": "proved"
+    },
+    "File:cmd-export-png": {
+     "effect": "GAP: png export needs the docserver conversion service (status 501 on the static gate) — the probe asserts the honest refusal and an untouched 4-shape sample",
+     "verdict": "gap"
+    },
+    "File:cmd-export-svg": {
+     "effect": "GAP: svg export needs the docserver conversion service (status 501 on the static gate) — the probe asserts the honest refusal and an untouched 4-shape sample",
+     "verdict": "gap"
+    },
+    "File:cmd-new": {
+     "effect": "the 4-shape sample loaded — one click — the engine holds a fresh blank one-page diagram (0 shapes), honestly reported as a LOCAL unsaved blank",
+     "verdict": "proved"
+    },
+    "File:cmd-save": {
+     "effect": "GAP: save needs the docserver (no docserver session on the static gate) — the probe asserts the honest refusal and an untouched 4-shape sample",
+     "verdict": "gap"
+    },
+    "Home:cmd-clear-selection": {
+     "effect": "3 shapes selected — one click — the engine selection is empty and the document is untouched",
+     "verdict": "proved"
+    },
+    "Home:cmd-connect": {
+     "effect": "two shapes selected — one click — the engine holds a connector edge 1→2 on page 1 (the glue graph); the empty and one-shape refusals are honest",
+     "verdict": "proved"
+    },
+    "Home:cmd-delete": {
+     "effect": "two connected shapes, one selected — one click — the shape is missing from the engine AND its glued connector is gone; the empty-selection refusal is honest",
+     "verdict": "proved"
+    },
+    "Home:cmd-duplicate": {
+     "effect": "Rectangle.2 selected — one click — the engine holds a third shape Rectangle.2 (copy) with a fresh id at the +1.25/-0.6 in offset, and the copy is the selection",
+     "verdict": "proved"
+    },
+    "Home:cmd-insert-decision": {
+     "effect": "blank page — one click — the engine holds shape Decision.1 (2.5×1.2 in at the staggered center footprint, #4472c4 fill), selected and undoable",
+     "verdict": "proved"
+    },
+    "Home:cmd-insert-ellipse": {
+     "effect": "blank page — one click — the engine holds shape Ellipse.1 (2.5×1.2 in at the staggered center footprint, #4472c4 fill), selected and undoable",
+     "verdict": "proved"
+    },
+    "Home:cmd-insert-process": {
+     "effect": "blank page — one click — the engine holds shape Process.1 (2.5×1.2 in at the staggered center footprint, #4472c4 fill), selected and undoable",
+     "verdict": "proved"
+    },
+    "Home:cmd-insert-rectangle": {
+     "effect": "blank page — one click — the engine holds shape Rectangle.1 (2.5×1.2 in at the page-center footprint, #4472c4 fill, \"Rectangle\" label), selected and undoable",
+     "verdict": "proved"
+    },
+    "Home:cmd-move": {
+     "effect": "Rectangle.1 selected — one click — the shape x moves +0.5 in in the engine (y untouched), the move is undoable",
+     "verdict": "proved"
+    },
+    "Home:cmd-redo": {
+     "effect": "insert then undo — one redo click — the engine holds the ellipse again with the same id and redo is exhausted",
+     "verdict": "proved"
+    },
+    "Home:cmd-select-all": {
+     "effect": "three shapes on page 1 — one click — the engine selection holds all 3 ids with their full records",
+     "verdict": "proved"
+    },
+    "Home:cmd-undo": {
+     "effect": "an ellipse inserted — one undo click — the engine holds 0 shapes again with the history moved to redo (depth 1); the nothing-to-undo refusal is honest",
+     "verdict": "proved"
+    },
+    "View:cmd-fit-page": {
+     "effect": "zoom moved off the default first — one click — the layout zoom equals the min-of-fits the command computes and the canvas fits the window",
+     "verdict": "proved"
+    },
+    "View:cmd-fit-width": {
+     "effect": "one click — the layout zoom equals the width-only fit (taller than the window is allowed) and the canvas width fills the viewport share",
+     "verdict": "proved"
+    },
+    "View:cmd-minimap": {
+     "effect": "one click — the layout flag flips to shown AND the .minimap canvas mounts in the DOM; the second click removes both",
+     "verdict": "proved"
+    },
+    "View:cmd-snap": {
+     "effect": "a shape nudged OFF the grid (x 4.56) — snap on — the next nudge lands the shape EXACTLY on the 0.25 in grid (x 5.0), where snap-off would leave 5.06",
+     "verdict": "proved"
+    },
+    "View:cmd-theme": {
+     "effect": "one click — the layout dark flag flips true AND the body carries the dark-canvas class (the canvases invert); the second click removes both",
+     "verdict": "proved"
+    },
+    "View:cmd-zoom": {
+     "effect": "select value=150 — the layout reports zoom 150 and the page canvas is exactly 1224×1584 px (8.5×11 in at 96 dpi × 1.5)",
+     "verdict": "proved"
+    },
+    "View:cmd-zoom-in": {
+     "effect": "one click from 100 — the layout reports zoom 125 and the canvas is exactly 1020×1320 px",
+     "verdict": "proved"
+    },
+    "View:cmd-zoom-out": {
+     "effect": "one click from 100 — the layout reports zoom 75 and the canvas is exactly 612×792 px",
+     "verdict": "proved"
+    }
+   },
+   "gap": 5,
+   "proved": 25
+  }
+ },
+ "ledger_features": {
+  "pdf": "pdf.ribbon.leptos",
+  "presentation": "presentation.ribbon.leptos",
+  "sheet": "sheet.ribbon.leptos",
+  "visio": "visio.ribbon.leptos"
+ },
+ "note": "Vendored snapshot of the four non-docx editors' browser-level effect-probe results (B-LEDGER, multi-editor truth 5/5). Deterministic — no timestamps — so a re-run does not churn the file; ledger/effect-probe.py --check reconciles it against the live server files and build.py merges it into the four <app>.ribbon.leptos ledger rows.",
+ "scorer": "census/ledger/effect-probe.py",
+ "server_repo": "/home/weiss/git/World-Office/server-leptos-port",
+ "source": {
+  "pdf": {
+   "file": "apps/web/apps/pdf-leptos/gate/effect-results.json",
+   "generated_by": "gate/effect.sh — the pdf-leptos effect cohort (gate/effects.cjs)",
+   "note": "pdf-leptos EFFECT results — one probe per command-bar control (20). Each probe sets the state the control needs through window.woSetup (the fixture the boot opened, page moves, placements through the click handler's own path), drives the control through the REAL bus (a click / selectOption / the armed page-canvas click), and reads the RESULT out of the engine with window.woProbe (doc / page / annot: p:i / selection / layout / render). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist without the docserver (save / annotated-pdf export / png export are conversion round-trips) — the probe asserts the honest refusal and an untouched model instead.",
+   "sha256": "bfb8f480a341c4ab77ac411efc4c06a3c791f6591601ae8d26f77e938fa8107a"
+  },
+  "presentation": {
+   "file": "apps/web/apps/presentation-leptos/gate/effect-results.json",
+   "generated_by": "gate/effect.sh — the presentation-leptos effect cohort (gate/effects.cjs)",
+   "note": "presentation-leptos EFFECT results — one probe per command-bar control (33). Each probe sets the state the control needs through window.woSetup (the app's own op paths), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (deck / slide / selection / shape:<id> / layout / render). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist without the docserver and the probe asserts the honest refusal instead (save / html export are docserver round-trips).",
+   "sha256": "494a1784b8610d9830c7337c010ed7c51ed12b36af28c89e55e8e1f4be17d011"
+  },
+  "sheet": {
+   "file": "apps/web/apps/sheet-leptos/gate/effect-results.json",
+   "generated_by": "gate/effect.sh — the sheet-leptos effect cohort (gate/effects.cjs)",
+   "note": "sheet-leptos EFFECT results — one probe per command-bar control. Each probe sets the state the control needs through window.woSetup (the app's own op path), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (model / sheet / selected / cell:<ref> / render / layout). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist in this app and the probe asserts the honest refusal instead (charts have no host, arrange verbs have no floating objects, save/pdf need the docserver).",
+   "sha256": "f81616c2a39fd2ddb212ae6bc25243cd5b5c39c1cb23661d9a374f267bfa3135"
+  },
+  "visio": {
+   "file": "apps/web/apps/visio-leptos/gate/effect-results.json",
+   "generated_by": "gate/effect.sh — the visio-leptos effect cohort (gate/effects.cjs)",
+   "note": "visio-leptos EFFECT results — one probe per command-bar control (30). Each probe sets the state the control needs through window.woSetup (the app's own op paths), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (doc / page / shape:<id> / selection / connectors / layout / render). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist without the docserver (save / svg / png export are docserver round-trips) or is deliberately not shipped (the find bar / document-wide format Monaco hosts) — the probe asserts the honest refusal and an untouched engine instead.",
+   "sha256": "ad7bc56aeb802d644ddd153a53e397e3d496b411fb5b8af6222c83f481cf7838"
+  }
+ },
+ "version": 1
+}

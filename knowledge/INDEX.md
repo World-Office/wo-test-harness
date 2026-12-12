@@ -51,6 +51,17 @@ Search it: `cd wo-test-harness && python3 knowledge/kb.py "your question"`
   re-pointed (10 demoted L2/L3→L1: their contract/roundtrip probe ran on the retired
   editor), 2 leptos-contract L4 kept, 1 unresolved
   (statusbar.status-btn-multiple-pages — kept L1 with a written reason).
+- Ledger effect-probe re-score (B-LEDGER, multi-editor truth 5/5, 2026-12-12): the four
+  non-docx editors now carry BROWSER-LEVEL acts evidence — gate/effect.sh per app arms
+  the state through `window.woSetup`, drives the control through the real bus
+  (click/selectOption) and reads the result out of the engine with `window.woProbe`.
+  Measured: sheet 67/82 controls proved, presentation 31/33, visio 25/30, pdf 17/20
+  (140/165; the 25 refusals are honest — docserver conversion / unwired planes — and are
+  named in the row). `census/ledger/effect-probe.py` vendors the four serverside
+  `gate/effect-results.json` files into `census/ledger/effect-probe-results.json`
+  (deterministic, no timestamps; `--check` fails the build on drift) and build.py
+  re-scores ONLY the four `<app>.ribbon.leptos` rows: presentation + pdf L1→L2,
+  sheet/visio keep L2, every unmeasured row keeps its level.
 - AI: `gate/ai-roundtrip.sh` ALL PASS; provider default
   `AI_BASE_URL=http://192.168.42.20:4000/v1` (single litellm, no new gateway;
   key via `AI_API_KEY`/`LITELLM_API_KEY`); endpoints `GET /ai/config`,

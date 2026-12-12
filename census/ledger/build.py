@@ -1728,6 +1728,118 @@ for _rb_name, _rb_fid, _rb_app in (
             % (_rb_s["refusals"], _rb_name))
     print("  ribbon census merge: %s (%s)" % (_rb_fid, _rb_score))
 
+# ------------- effect-probe re-score merge (B-LEDGER, multi-editor truth 5/5)
+# The four non-docx editors now carry a browser-level EFFECT cohort —
+# gate/effect.sh → gate/effects.cjs per app — that per command-bar control
+# arms the state through window.woSetup, drives the control through the REAL
+# bus (a click / a selectOption) and reads the RESULT out of the engine with
+# window.woProbe. That is acts evidence measured on the CURRENT app, exactly
+# the L2 contract, and it supersedes the sweep's status-string acknowledgements
+# for these controls (a sweep ack is a pick-a prompt or a state-empty refusal,
+# NOT proof). ledger/effect-probe.py vendors the four apps'
+# gate/effect-results.json as ledger/effect-probe-results.json (deterministic,
+# no timestamps) and --check reconciles vendor vs live: a re-measured cohort
+# fails the build HERE until the ledger re-scores it — never a stale merge.
+# Only the rows the cohorts actually measured are re-scored; every other row
+# keeps its level. The legacy nondocx.*.l4 conformance rows keep their legacy
+# probes (not re-driven here; the new evidence supersedes on merge).
+import subprocess as _subprocess
+import sys as _sys
+
+_ep_check = _subprocess.run(
+    [_sys.executable, str(HERE / "effect-probe.py"), "--check"],
+    capture_output=True, text=True)
+_ep_check_out = (_ep_check.stdout + _ep_check.stderr).strip()
+if _ep_check_out:
+    print("  " + _ep_check_out.replace("\n", "\n  "))
+if _ep_check.returncode not in (0,):
+    raise SystemExit(
+        "ledger: effect-probe-results.json is stale/broken vs the server repo's "
+        "gate/effect-results.json (effect-probe.py --check rc=%d) — re-run "
+        "/usr/bin/python3 census/ledger/effect-probe.py and rebuild; the ledger "
+        "must never merge a stale effect snapshot" % _ep_check.returncode)
+_ep_path = HERE / "effect-probe-results.json"
+if not _ep_path.exists():
+    raise SystemExit(
+        "ledger: effect-probe-results.json missing — re-run "
+        "census/ledger/effect-probe.py; B-LEDGER pins the four non-docx "
+        "effect-probe rows (a silent drop would recreate the non-docx "
+        "blind spot)")
+try:
+    _ep = json.load(open(_ep_path))
+except ValueError:
+    raise SystemExit("ledger: effect-probe-results.json is not valid JSON — "
+                     "re-run census/ledger/effect-probe.py")
+_ep_bumped = 0
+_ep_scored = 0
+_ep_prev_levels = {}
+for _ep_app, _ep_fid in (("sheet", "sheet.ribbon.leptos"),
+                         ("presentation", "presentation.ribbon.leptos"),
+                         ("visio", "visio.ribbon.leptos"),
+                         ("pdf", "pdf.ribbon.leptos")):
+    _ep_a = (_ep.get("apps") or {}).get(_ep_app)
+    if not _ep_a or not _ep_a.get("controls"):
+        raise SystemExit(
+            "ledger: effect-probe-results.json carries no measurement for %s — "
+            "re-run census/ledger/effect-probe.py; the merge refuses to guess"
+            % _ep_app)
+    if _ep.get("ledger_features", {}).get(_ep_app) != _ep_fid:
+        raise SystemExit(
+            "ledger: effect-probe-results.json maps %s onto %r, build.py "
+            "expects %s — the scorer and the merge disagree; fix one"
+            % (_ep_app, _ep.get("ledger_features", {}).get(_ep_app), _ep_fid))
+    row = ledger.get(_ep_fid)
+    if row is None:
+        raise SystemExit(
+            "ledger: effect-probe entry maps onto missing ledger row %s — the "
+            "ledger lost the app row; restore it before re-scoring" % _ep_fid)
+    _ep_scored += 1
+    _ep_prev = row["level"]
+    _ep_prev_levels[_ep_fid] = _ep_prev
+    _ep_gaps = sorted(k for k, v in _ep_a["controls_map"].items()
+                      if v["verdict"] == "gap")
+    if _ep_a["proved"] > 0:
+        # acts proven in the browser on the CURRENT app -> at least L2
+        row["level"] = max(_ep_prev, 2)
+        if _ep_prev < 2:
+            _ep_bumped += 1
+        row["evidence"].append(
+            "L%d effect-probe re-score (effect-probe.py over %s-leptos "
+            "gate/effect-results.json): %d/%d command-bar controls PROVED to "
+            "act in the engine — window.woSetup arms the state, the real bus "
+            "(click/selectOption) drives the control, window.woProbe reads the "
+            "engine back; %d controls assert their honest refusal instead "
+            "(verdict gap, reasons below)"
+            % (row["level"], _ep_app, _ep_a["proved"], _ep_a["controls"],
+               _ep_a["gap"]))
+    else:
+        row["evidence"].append(
+            "effect-probe re-score, level kept (effect-probe.py over %s-leptos "
+            "gate/effect-results.json): 0/%d controls proved their effect — "
+            "the cohort measured only honest refusals; acts NOT proven on the "
+            "current app" % (_ep_app, _ep_a["controls"]))
+    for _ep_k in _ep_gaps[:20]:
+        _ep_eff = _ep_a["controls_map"][_ep_k]["effect"]
+        if len(_ep_eff) > 200:
+            _ep_eff = _ep_eff[:197] + "…"
+        row["evidence"].append("gap (effect-probe) %s: %s" % (_ep_k, _ep_eff))
+    if len(_ep_gaps) > 20:
+        row["evidence"].append(
+            "gap (effect-probe): +%d more honest refusals in "
+            "effect-probe-results.json apps.%s.controls_map" %
+            (len(_ep_gaps) - 20, _ep_app))
+_ep_proved = sum(a["proved"] for a in _ep["apps"].values())
+_ep_ctl = sum(a["controls"] for a in _ep["apps"].values())
+_ep_gap = sum(a["gap"] for a in _ep["apps"].values())
+print("  effect-probe re-score merge: %d non-docx rows carry current-editor "
+      "acts evidence (%s; %d/%d controls proved, %d honest refusals; %d rows "
+      "re-scored L1→L2)" % (
+          _ep_scored,
+          ", ".join("%s %d/%d" % (_app, _ep["apps"][_app]["proved"],
+                                  _ep["apps"][_app]["controls"])
+                    for _app in ("sheet", "presentation", "visio", "pdf")),
+          _ep_proved, _ep_ctl, _ep_gap, _ep_bumped))
+
 # ---------------------------------------------------------------- report
 by_cluster = defaultdict(lambda: {"L0": 0, "L1": 0, "L2": 0, "L3": 0, "L4": 0, "rows": []})
 for row in ledger.values():
@@ -2240,6 +2352,31 @@ md.append(f"- level counts before → after: "
                        for lv in (0, 1, 2, 3, 4))
           + ".")
 md.append(f"- rows still citing a retired React selector in wo.match: {_rs_left}")
+md.append("")
+md.append("## Effect-probe re-score (B-LEDGER, multi-editor truth 5/5)")
+md.append("")
+md.append(f"Re-scored from BROWSER-LEVEL acts evidence: ledger/effect-probe.py vendors the "
+          f"four non-docx editors' effect cohorts ({_ep_ctl} command-bar controls) from the "
+          f"server repo's gate/effect-results.json files and build.py merges them into the "
+          f"four <app>.ribbon.leptos rows. Per control the probe arms the state through "
+          f"window.woSetup, drives the control through the REAL bus (click/selectOption) and "
+          f"reads the RESULT out of the engine with window.woProbe — verdict proved = the "
+          f"effect was asserted in the engine, verdict gap = the app's honest refusal is "
+          f"asserted instead (named in the row's evidence). Rows the cohorts did not measure "
+          f"keep their level.")
+md.append("")
+for _app in ("sheet", "presentation", "visio", "pdf"):
+    _a = _ep["apps"][_app]
+    _fid = _ep["ledger_features"][_app]
+    _lvl = ledger[_fid]["level"]
+    _gaps = sum(1 for v in _a["controls_map"].values() if v["verdict"] == "gap")
+    md.append(f"- {_app}-leptos: **{_a['proved']}/{_a['controls']}** controls proved in the "
+              f"engine, {_gaps} honest refusals → row {_fid} "
+              f"{'re-scored L1→L2' if _ep_prev_levels.get(_fid) == 1 and _lvl == 2 else ('keeps L%d' % _lvl)}")
+md.append(f"- {_ep_scored} rows re-scored (only the rows actually measured); "
+          f"{_ep_proved}/{_ep_ctl} controls across the four editors now carry browser-level "
+          f"acts proof; {_ep_gap} controls assert honest refusals (docserver-conversion, "
+          f"unwired planes) — named per row in ledger.json.")
 md.append("")
 for cl in sorted(by_cluster, key=lambda c: by_cluster[c]["L0"], reverse=True):
     v = by_cluster[cl]
