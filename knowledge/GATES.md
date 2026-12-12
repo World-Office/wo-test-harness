@@ -85,3 +85,15 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
    set and say so; a re-run with the env set reproduces `gate/effect-results.json`
    byte-identically (verified X-RESCORE 2026-12-12, sheet 189 / presentation 143 /
    visio 158 / pdf 150 asserts, 0 failed).
+   A re-run measures the DEPLOYED docserver, not the branch: if the branch's
+   converters gained edges the deploy lacks (E-RESCORE 2026-12-12: deploy had 58
+   format pairs, the branch 217 — no `wo-spreadsheet→pdf`), a proved export
+   control honestly flips back to failed/UnsupportedFormat and the scorer
+   REJECTS the file (verdict `failed` is not proved|gap). Re-run an export flip
+   against a docserver built from the merged branch source (`cargo build
+   --release -p wo-docserver`, then `WO_DOCSERVER_URL=http://127.0.0.1:<port>`)
+   — E-RESCORE reproduced sheet byte-identically that way (190 asserts; the
+   other three reproduced against the deploy). Kill the local docserver by
+   PORT afterwards (`ss -ltnp | grep :<port>`), never `pkill -f wo-docserver`
+   — the pattern matches your own shell when the cmdline names the binary or
+   data dir.

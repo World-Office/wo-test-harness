@@ -76,6 +76,28 @@ Search it: `cd wo-test-harness && python3 knowledge/kb.py "your question"`
   visio find/format (no host), pdf save measured LOSSY (the converter's pdf output
   re-opens empty). Levels unchanged: all four measured rows keep L2 (row-true totals
   L0 0 / L1 213 / L2 261 / L3 36 / L4 33).
+- Ledger effect-probe RE-re-score (E-RESCORE, export parity 5/5, 2026-12-12,
+  leptos-port after the export tasks): all four cohorts re-ran green and
+  reproduced `gate/effect-results.json` byte-identically (sheet 190 asserts,
+  presentation 156, visio 170, pdf 150 — 0 failed). Measurement environment
+  matters: the deployed 192.168.42.42:8082 still had 58 format pairs (no
+  `wo-spreadsheet→pdf`), so the sheet export leg ran against a docserver BUILT
+  FROM THE MERGED BRANCH (`cargo build --release -p wo-docserver`, 217 pairs
+  incl. `wo-spreadsheet→{pdf,html,odt,…}`); against the stale deploy the same
+  control honestly answers UnsupportedFormat. New counts: sheet 75/82,
+  presentation 34/34 (new control `cmd-export-odp` via
+  pptx→wo-presentation→odp), visio 28/30, pdf 18/20 — **155/166 proved, 11
+  honest refusals** (was 151/14). The 4 flips: sheet `cmd-export-pdf` (the app
+  serialises ODS and chains ods→wo-spreadsheet→pdf, %PDF- bytes), presentation
+  `cmd-export-odp` (new control), visio `cmd-find` + `cmd-format` (host gaps
+  closed). REMAINING 11 REFUSALS = the NEXT campaign's backlog: 7 sheet arrange
+  verbs (a grid has no floating objects — out of scope for a spreadsheet),
+  visio `cmd-export-png` + `cmd-export-svg` (the server's own UnsupportedFormat:
+  no vsdx→png/svg conversion), pdf `cmd-export-png` (no pdf→png), pdf `cmd-save`
+  (the annotated save round-trip is real but re-opens EMPTY — the converter's
+  pdf output carries no pages this app's parser reads; lossy). Levels unchanged:
+  all four measured rows keep L2 (row-true totals L0 0 / L1 213 / L2 261 / L3 36
+  / L4 33).
 - AI: `gate/ai-roundtrip.sh` ALL PASS; provider default
   `AI_BASE_URL=http://192.168.42.20:4000/v1` (single litellm, no new gateway;
   key via `AI_API_KEY`/`LITELLM_API_KEY`); endpoints `GET /ai/config`,
