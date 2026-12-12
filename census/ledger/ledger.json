@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-11T20:15:51.704448",
+ "generated": "2026-12-12T08:10:43.568798",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -10,8 +10,8 @@
  ],
  "totals": {
   "L0": 0,
-  "L1": 215,
-  "L2": 259,
+  "L1": 213,
+  "L2": 261,
   "L3": 36,
   "L4": 33
  },
@@ -11861,7 +11861,23 @@
     "gap: formula/trace-precedents has no live pairing",
     "gap: formula/trace-dependents has no live pairing",
     "gap: formula/calculate-automatic has no live pairing",
-    "gap: formula/calculate-manual has no live pairing"
+    "gap: formula/calculate-manual has no live pairing",
+    "L2 effect-probe re-score (effect-probe.py over sheet-leptos gate/effect-results.json): 67/82 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 15 controls assert their honest refusal instead (verdict gap, reasons below)",
+    "gap (effect-probe) Edit:cmd-align-objects: GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
+    "gap (effect-probe) Edit:cmd-bring-forward: GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
+    "gap (effect-probe) Edit:cmd-bring-front: GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
+    "gap (effect-probe) Edit:cmd-chart-area: GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
+    "gap (effect-probe) Edit:cmd-chart-bar: GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
+    "gap (effect-probe) Edit:cmd-chart-col: GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
+    "gap (effect-probe) Edit:cmd-chart-line: GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
+    "gap (effect-probe) Edit:cmd-chart-pie: GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
+    "gap (effect-probe) Edit:cmd-chart-scatter: GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
+    "gap (effect-probe) Edit:cmd-group: GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
+    "gap (effect-probe) Edit:cmd-send-back: GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
+    "gap (effect-probe) Edit:cmd-send-backward: GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
+    "gap (effect-probe) Edit:cmd-ungroup: GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
+    "gap (effect-probe) File:cmd-export-pdf: GAP: pdf export needs the docserver conversion service (no docserver on the static gate) — the probe asserts the honest refusal and an untouched engine",
+    "gap (effect-probe) File:cmd-save: GAP: save needs the docserver (no docserver on the static gate) — the probe asserts the honest refusal and an untouched engine"
    ]
   },
   {
@@ -11884,10 +11900,13 @@
     "match": "presentation-leptos live ribbon census (presentation-ribbon-leptos.test.mjs)",
     "where": "live wasm app (local static serve, ?doc=sample.pptx)"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
     "ribbon census below the presence/ack bar (presence 20/111 (18%) ok-acks 27/32 (84.4%) refusals 5 missing 91 extra-live 15 placement 5 shared 2) — measured, honestly thin; re-run presentation-ribbon-leptos.test.mjs after implementing the missing spec controls",
-    "missing spec tabs (no live counterpart): animation"
+    "missing spec tabs (no live counterpart): animation",
+    "L2 effect-probe re-score (effect-probe.py over presentation-leptos gate/effect-results.json): 31/33 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 2 controls assert their honest refusal instead (verdict gap, reasons below)",
+    "gap (effect-probe) File:cmd-export-html: GAP: html export needs the docserver conversion service (no docserver on the static gate) — the probe asserts the honest refusal and an untouched 3-slide deck",
+    "gap (effect-probe) File:cmd-save: GAP: save needs the docserver (no docserver on the static gate) — the probe asserts the honest refusal and an untouched 3-slide deck"
    ]
   },
   {
@@ -11911,10 +11930,14 @@
     "match": "pdf-leptos live ribbon census (pdf-ribbon-leptos.test.mjs)",
     "where": "live wasm app (local static serve, ?doc=sample.pdf)"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
     "ribbon census below the presence/ack bar (presence 9/57 (15.8%) ok-acks 9/19 (47.4%) refusals 10 missing 48 extra-live 12 placement 8 shared 1) — measured, honestly thin; re-run pdf-ribbon-leptos.test.mjs after implementing the missing spec controls",
-    "missing spec tabs (no live counterpart): insert/redact/forms"
+    "missing spec tabs (no live counterpart): insert/redact/forms",
+    "L2 effect-probe re-score (effect-probe.py over pdf-leptos gate/effect-results.json): 17/20 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 3 controls assert their honest refusal instead (verdict gap, reasons below)",
+    "gap (effect-probe) File:cmd-export-pdf: GAP: annotated-pdf export needs the docserver conversion round-trip (status 501 on the static gate) — the probe asserts the honest refusal and an untouched model",
+    "gap (effect-probe) File:cmd-export-png: GAP: png export needs the docserver conversion service (status 501 on the static gate) — the probe asserts the honest refusal and an untouched model",
+    "gap (effect-probe) File:cmd-save: GAP: save needs the docserver conversion round-trip (pdf → wo-pdf-document → pdf; status 501 on the static gate) — the probe asserts the honest refusal and an untouched model"
    ]
   },
   {
@@ -11940,7 +11963,13 @@
     "gap: view/toggle-word-wrap has no live pairing",
     "gap: view/show-toolbar has no live pairing",
     "gap: view/show-statusbar has no live pairing",
-    "gap: view/show-left-panel has no live pairing"
+    "gap: view/show-left-panel has no live pairing",
+    "L2 effect-probe re-score (effect-probe.py over visio-leptos gate/effect-results.json): 25/30 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 5 controls assert their honest refusal instead (verdict gap, reasons below)",
+    "gap (effect-probe) Edit:cmd-find: GAP: no text find host in wo-visio-leptos (shape labels are edited through the engine model, not a find bar) — the probe asserts the honest refusal and an untouched engine",
+    "gap (effect-probe) Edit:cmd-format: GAP: no document-wide format op (shapes carry their own fill/stroke) — the probe asserts the honest refusal and an untouched engine",
+    "gap (effect-probe) File:cmd-export-png: GAP: png export needs the docserver conversion service (status 501 on the static gate) — the probe asserts the honest refusal and an untouched 4-shape sample",
+    "gap (effect-probe) File:cmd-export-svg: GAP: svg export needs the docserver conversion service (status 501 on the static gate) — the probe asserts the honest refusal and an untouched 4-shape sample",
+    "gap (effect-probe) File:cmd-save: GAP: save needs the docserver (no docserver session on the static gate) — the probe asserts the honest refusal and an untouched 4-shape sample"
    ]
   }
  ]

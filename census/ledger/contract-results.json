@@ -1,9 +1,9 @@
 {
- "ranAt": "2026-11-21T22:33:26.058Z",
- "total": 673,
- "pass": 133,
- "knownGap": 0,
- "retarget": 540,
+ "ranAt": "2026-11-27T02:30:35.759Z",
+ "total": 678,
+ "pass": 350,
+ "knownGap": 2,
+ "retarget": 326,
  "fail": 0,
  "results": [
   {
@@ -21,20 +21,20 @@
    "feature": "file.home",
    "tab": "tab:file",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-attr\",\"selector\":\".ribbon-tab[data-tab=\\\"home\\\"]\",\"attr\":\"aria-selected\",\"equals\":\"true\"}",
+   "observed": "attrs {\"aria-selected\":\"true\"}"
   },
   {
    "token": "insertblankpage",
    "feature": "file.insert",
    "tab": "tab:file",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"#editor > div:nth-child(2) canvas\"}",
+   "observed": "found"
   },
   {
    "token": "toggleink",
@@ -51,30 +51,30 @@
    "feature": "file.layout",
    "tab": "tab:file",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-attr\",\"selector\":\".ribbon-tab[data-tab=\\\"layout\\\"]\",\"attr\":\"aria-selected\",\"equals\":\"true\"}",
+   "observed": "attrs {\"aria-selected\":\"true\"}"
   },
   {
    "token": "tab:references",
    "feature": "file.references",
    "tab": "tab:file",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-attr\",\"selector\":\".ribbon-tab[data-tab=\\\"references\\\"]\",\"attr\":\"aria-selected\",\"equals\":\"true\"}",
+   "observed": "attrs {\"aria-selected\":\"true\"}"
   },
   {
    "token": "tab:collaboration",
    "feature": "file.collaboration",
    "tab": "tab:file",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-attr\",\"selector\":\".ribbon-tab[data-tab=\\\"collaboration\\\"]\",\"attr\":\"aria-selected\",\"equals\":\"true\"}",
+   "observed": "attrs {\"aria-selected\":\"true\"}"
   },
   {
    "token": "protectdialog",
@@ -91,10 +91,10 @@
    "feature": "file.view",
    "tab": "tab:file",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\".de-track-changes-panel\"} +2 subFeatures",
+   "observed": "found"
   },
   {
    "token": "plugins-dialog",
@@ -131,40 +131,40 @@
    "feature": "file.find-ctrl-f",
    "tab": "tab:file",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dialog-visible\",\"dialogSelector\":\".de-findreplace-panel\"} +0 subFeatures",
+   "observed": "dialog visible (de-findreplace-panel)"
   },
   {
    "token": "btn-copy",
    "feature": "file.copy-ctrl-insert",
    "tab": "tab:file",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"clipboard\",\"contains\":\"Hello canvas paragraph text.\"}",
+   "observed": ""
   },
   {
    "token": "btn-paste",
    "feature": "file.paste-ctrl-v",
    "tab": "tab:file",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"text-mutation\",\"selector\":\".de-statusbar\",\"contains\":\"Pasted\"}",
+   "observed": "text matches \"Pasted\""
   },
   {
    "token": "btn-cut",
    "feature": "file.cut-ctrl-x",
    "tab": "tab:file",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"rev-bump\"}",
+   "observed": "rev 28 -> 29"
   },
   {
    "token": "btn-copy",
@@ -173,8 +173,7 @@
    "cls": "op",
    "xfail": true,
    "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "observed": "known-gap (fast-path: not driven)"
   },
   {
    "token": "font-family",
@@ -201,20 +200,20 @@
    "feature": "formatting.increment-font-size-ctrl",
    "tab": "tab:home",
    "cls": "format",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"rev-bump\"}",
+   "observed": "rev 28 -> 30"
   },
   {
    "token": "font-size",
    "feature": "formatting.decrement-font-size-ctrl",
    "tab": "tab:home",
    "cls": "format",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"rev-bump\"}",
+   "observed": "rev 28 -> 30"
   },
   {
    "token": "formatting.change-case",
@@ -291,20 +290,20 @@
    "feature": "formatting.highlight-color",
    "tab": "tab:home",
    "cls": "format",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"rev-bump\"}",
+   "observed": "rev 28 -> 29"
   },
   {
    "token": "text-color",
    "feature": "formatting.font-color",
    "tab": "tab:home",
    "cls": "format",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"rev-bump\"}",
+   "observed": "rev 28 -> 29"
   },
   {
    "token": "removeformat",
@@ -461,10 +460,10 @@
    "feature": "formatting.replace-ctrl-h",
    "tab": "tab:home",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dialog-visible\",\"dialogSelector\":\".de-findreplace-panel\"} +0 subFeatures",
+   "observed": "dialog visible (de-findreplace-panel)"
   },
   {
    "token": "selectall",
@@ -491,20 +490,20 @@
    "feature": "insert.breaks",
    "tab": "tab:ins",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"paragraph\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "table.table",
    "feature": "table.table",
    "tab": "tab:ins",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dialog-visible\",\"dialogSelector\":\"[data-wo-right-panel=\\\"table\\\"]\"}",
+   "observed": "dialog visible (de-viewport-right-menu)"
   },
   {
    "token": "btn-hf-image",
@@ -521,10 +520,10 @@
    "feature": "insert.shape",
    "tab": "tab:ins",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dialog-visible\",\"dialogSelector\":\"[data-wo-right-panel=\\\"shape\\\"]\"} +0 subFeatures",
+   "observed": "dialog visible (de-viewport-right-menu)"
   },
   {
    "token": "btn-smartart",
@@ -541,20 +540,20 @@
    "feature": "chart.chart",
    "tab": "tab:ins",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dialog-visible\",\"dialogSelector\":\"[data-wo-right-panel=\\\"chart\\\"]\"} +0 subFeatures",
+   "observed": "dialog visible (de-viewport-right-menu)"
   },
   {
    "token": "insertcomment",
    "feature": "review.comment",
    "tab": "tab:ins",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"comments\\\"]\"} +3 subFeatures",
+   "observed": "found"
   },
   {
    "token": "link",
@@ -571,10 +570,10 @@
    "feature": "headerfooter.header-footer",
    "tab": "tab:ins",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dialog-visible\",\"dialogSelector\":\"[data-header-footer-region=\\\"header\\\"]\"} +0 subFeatures",
+   "observed": "dialog visible ()"
   },
   {
    "token": "insertpagenumber",
@@ -590,7 +589,7 @@
    "token": "inserttextbox",
    "feature": "insert.text-box",
    "tab": "tab:ins",
-   "cls": "op",
+   "cls": "dialog",
    "xfail": false,
    "ok": true,
    "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"shape\\\"]\"} +5 subFeatures",
@@ -600,7 +599,7 @@
    "token": "inserttextart",
    "feature": "insert.text-art",
    "tab": "tab:ins",
-   "cls": "op",
+   "cls": "dialog",
    "xfail": false,
    "ok": true,
    "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"textart\\\"]\"} +5 subFeatures",
@@ -621,10 +620,10 @@
    "feature": "insert.date-time",
    "tab": "tab:ins",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"text-mutation\",\"selector\":\"[data-header-footer-region=\\\"header\\\"]\",\"containsDate\":true}",
+   "observed": "text contains today/yesterday (2026-11-27/2026-11-26)"
   },
   {
    "token": "btn-textfile",
@@ -650,7 +649,7 @@
    "token": "btn-equation",
    "feature": "insert.equation",
    "tab": "tab:ins",
-   "cls": "op",
+   "cls": "dialog",
    "xfail": false,
    "ok": true,
    "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"} +4 subFeatures",
@@ -660,7 +659,7 @@
    "token": "btn-symbol",
    "feature": "insert.symbol",
    "tab": "tab:ins",
-   "cls": "op",
+   "cls": "dialog",
    "xfail": false,
    "ok": true,
    "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"} +4 subFeatures",
@@ -704,7 +703,7 @@
    "xfail": false,
    "ok": true,
    "expected": "{\"kind\":\"op-emitted\",\"event\":\"world-office:page-layout\"} +2 subFeatures",
-   "observed": "events: world-office:page-layout"
+   "observed": "events: world-office:page-layout,wo-command"
   },
   {
    "token": "orientation",
@@ -714,7 +713,7 @@
    "xfail": false,
    "ok": true,
    "expected": "{\"kind\":\"op-emitted\",\"event\":\"world-office:page-layout\"}",
-   "observed": "events: world-office:page-layout"
+   "observed": "events: world-office:page-layout,wo-command"
   },
   {
    "token": "size",
@@ -724,7 +723,7 @@
    "xfail": false,
    "ok": true,
    "expected": "{\"kind\":\"op-emitted\",\"event\":\"world-office:page-layout\"} +4 subFeatures",
-   "observed": "events: world-office:page-layout"
+   "observed": "events: world-office:page-layout,wo-command"
   },
   {
    "token": "columns",
@@ -734,13 +733,13 @@
    "xfail": false,
    "ok": true,
    "expected": "{\"kind\":\"op-emitted\",\"event\":\"world-office:columns\"} +4 subFeatures",
-   "observed": "events: world-office:columns"
+   "observed": "events: world-office:columns,wo-command"
   },
   {
    "token": "breaks",
    "feature": "page.breaks",
    "tab": "tab:layout",
-   "cls": "op",
+   "cls": "structure",
    "xfail": false,
    "ok": true,
    "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"paragraph\\\"]\"}",
@@ -841,16 +840,16 @@
    "feature": "page.page-color",
    "tab": "tab:layout",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"rev-bump\"} +2 subFeatures",
+   "observed": "rev 28 -> 29"
   },
   {
    "token": "themecolors",
    "feature": "page.colors",
    "tab": "tab:layout",
-   "cls": "op",
+   "cls": "dialog",
    "xfail": false,
    "ok": true,
    "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"theme\\\"]\"} +6 subFeatures",
@@ -931,10 +930,10 @@
    "feature": "references.cross-reference",
    "tab": "tab:links",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dialog-visible\",\"dialogSelector\":\"[data-wo-right-panel=\\\"crossreference\\\"]\"} +0 subFeatures",
+   "observed": "dialog visible (de-viewport-right-menu)"
   },
   {
    "token": "tableoffigures-dialog",
@@ -1081,10 +1080,10 @@
    "feature": "file.mail-merge",
    "tab": "tab:review",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dialog-visible\",\"dialogSelector\":\"[data-wo-right-panel=\\\"mailmerge\\\"]\"} +0 subFeatures",
+   "observed": "dialog visible (de-viewport-right-menu)"
   },
   {
    "token": "protectdialog",
@@ -1121,10 +1120,10 @@
    "feature": "view.fit-to-page",
    "tab": "tab:view",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"rev-bump\"}",
+   "observed": "rev 28 -> 29"
   },
   {
    "token": "btn-view-fit-width",
@@ -1151,20 +1150,20 @@
    "feature": "view.multiple-pages",
    "tab": "tab:view",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"rev-bump\"}",
+   "observed": "rev 28 -> 29"
   },
   {
    "token": "view-theme-select",
    "feature": "view.interface-theme",
    "tab": "tab:view",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-attr\",\"selector\":\"html\",\"attr\":\"data-theme\",\"equals\":\"dark\"}",
+   "observed": "attrs {\"data-theme\":\"dark\"}"
   },
   {
    "token": "btn-view-darkdoc",
@@ -1181,20 +1180,20 @@
    "feature": "macros.macros",
    "tab": "tab:view",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"} +1 subFeatures",
+   "observed": "found"
   },
   {
    "token": "macros.record-macro",
    "feature": "macros.record-macro",
    "tab": "tab:view",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "view.pause-recording",
@@ -1341,10 +1340,10 @@
    "feature": "headerfooter.date-time",
    "tab": "tab:headerfooter",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"text-mutation\",\"selector\":\"[data-header-footer-region=\\\"header\\\"]\",\"containsDate\":true}",
+   "observed": "text contains today/yesterday (2026-11-27/2026-11-26)"
   },
   {
    "token": "btn-field",
@@ -1361,20 +1360,20 @@
    "feature": "headerfooter.close",
    "tab": "tab:headerfooter",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-header-footer-region]\",\"absent\":true}",
+   "observed": "gone"
   },
   {
    "token": "aisettings",
    "feature": "other.settings",
    "tab": "tab:8713d619-4e06-ab2c-09da-f8ce4a3a70e0",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"ai-assistant\\\"]\"} +5 subFeatures",
+   "observed": "found"
   },
   {
    "token": "btn-ai-assistant",
@@ -1600,7 +1599,7 @@
    "token": "insert.more-symbols",
    "feature": "insert.more-symbols",
    "tab": "menu:equation\n\n \n \nsymbol",
-   "cls": "op",
+   "cls": "dialog",
    "xfail": false,
    "ok": true,
    "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"} +4 subFeatures",
@@ -1610,7 +1609,7 @@
    "token": "insert.symbols",
    "feature": "insert.symbols",
    "tab": "menu:equation",
-   "cls": "op",
+   "cls": "dialog",
    "xfail": false,
    "ok": true,
    "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"} +11 subFeatures",
@@ -1621,120 +1620,120 @@
    "feature": "insert.fractions",
    "tab": "menu:equation",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "scripts",
    "feature": "insert.scripts",
    "tab": "menu:equation",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "radicals",
    "feature": "insert.radicals",
    "tab": "menu:equation",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "integrals",
    "feature": "insert.integrals",
    "tab": "menu:equation",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "insert.large-operators",
    "feature": "insert.large-operators",
    "tab": "menu:equation",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "brackets",
    "feature": "insert.brackets",
    "tab": "menu:equation",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "functions",
    "feature": "insert.functions",
    "tab": "menu:equation",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "accents",
    "feature": "insert.accents",
    "tab": "menu:equation",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "insert.limits-and-logarithms",
    "feature": "insert.limits-and-logarithms",
    "tab": "menu:equation",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "operators",
    "feature": "insert.operators",
    "tab": "menu:equation",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "matrices",
    "feature": "insert.matrices",
    "tab": "menu:equation",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "page.last-custom",
    "feature": "page.last-custom",
    "tab": "menu:margins",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"world-office:page-layout\"}",
+   "observed": "events: world-office:page-layout,wo-command"
   },
   {
    "token": "normal",
@@ -1921,10 +1920,10 @@
    "feature": "page.custom-page-size",
    "tab": "menu:size",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"rev-bump\"} +4 subFeatures",
+   "observed": "rev 28 -> 29"
   },
   {
    "token": "one",
@@ -2134,17 +2133,17 @@
    "xfail": false,
    "ok": true,
    "expected": "{\"kind\":\"op-emitted\",\"event\":\"world-office:page-layout\"} +2 subFeatures",
-   "observed": "events: world-office:page-layout"
+   "observed": "events: world-office:page-layout,wo-command"
   },
   {
    "token": "btn-multipage",
    "feature": "page.dlg-page-size",
    "tab": "dialog:Page size",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"rev-bump\"} +2 subFeatures",
+   "observed": "rev 28 -> 29"
   },
   {
    "token": "columns-dialog",
@@ -2181,70 +2180,70 @@
    "feature": "references.dlg-insert-caption",
    "tab": "dialog:Insert caption",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"#cross-reference-panel\"} +0 subFeatures",
+   "observed": "found"
   },
   {
    "token": "crossref-dialog",
    "feature": "references.dlg-cross-reference",
    "tab": "dialog:Cross-reference",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dialog-visible\",\"dialogSelector\":\"[data-wo-right-panel=\\\"crossreference\\\"]\"} +0 subFeatures",
+   "observed": "dialog visible (de-viewport-right-menu)"
   },
   {
    "token": "tableoffigures-dialog",
    "feature": "table.dlg-table-of-figures",
    "tab": "dialog:Table of figures",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"#cross-reference-panel\"}",
+   "observed": "found"
   },
   {
    "token": "toc-dialog",
    "feature": "table.dlg-table-of-contents",
    "tab": "dialog:Table of contents",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\".de-viewport-right-menu[data-wo-right-panel=\\\"crossreference\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "btn-macro-menu",
    "feature": "macros.dlg-macros",
    "tab": "dialog:Macros",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"} +2 subFeatures",
+   "observed": "found"
   },
   {
    "token": "btn-datetime",
    "feature": "headerfooter.dlg-date-time",
    "tab": "dialog:Date & time",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"text-mutation\",\"selector\":\"[data-header-footer-region=\\\"header\\\"]\",\"containsDate\":true}",
+   "observed": "text contains today/yesterday (2026-11-27/2026-11-26)"
   },
   {
    "token": "back",
    "feature": "file.back",
    "tab": "backstage",
-   "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "cls": "op",
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-style\",\"selector\":\".de-file-menu-panel\",\"prop\":\"display\",\"equals\":\"none\"}",
+   "observed": "display=none"
   },
   {
    "token": "save",
@@ -2301,10 +2300,10 @@
    "feature": "statusbar.word-count",
    "tab": "statusbar",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"word-count\\\"]\"} +5 subFeatures",
+   "observed": "found"
   },
   {
    "token": "sb-lang",
@@ -2331,70 +2330,70 @@
    "feature": "statusbar.btn-doc-spell",
    "tab": "statusbar",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\".de-statusbar [title=\\\"Spell Check\\\"].active\",\"absent\":true}",
+   "observed": "gone"
   },
   {
    "token": "sb-track-changes",
    "feature": "statusbar.btn-doc-review",
    "tab": "statusbar",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\".de-statusbar [title=\\\"Track Changes\\\"].active\"}",
+   "observed": "found"
   },
   {
    "token": "btn-multipage",
    "feature": "statusbar.status-btn-multiple-pages",
    "tab": "statusbar",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"rev-bump\"}",
+   "observed": "rev 28 -> 29"
   },
   {
    "token": "btn-zoom-fit",
    "feature": "statusbar.btn-zoom-topage",
    "tab": "statusbar",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\".de-statusbar [title=\\\"Fit to Page\\\"].active\"}",
+   "observed": "found"
   },
   {
    "token": "btn-zoom-fit",
    "feature": "statusbar.btn-zoom-towidth",
    "tab": "statusbar",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\".de-statusbar [title=\\\"Fit to Page\\\"].active\"}",
+   "observed": "found"
   },
   {
    "token": "btn-zoom-out",
    "feature": "statusbar.btn-zoom-down",
    "tab": "statusbar",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"text-mutation\",\"selector\":\".de-statusbar-zoom-label\",\"contains\":\"75\"}",
+   "observed": "text matches \"75\""
   },
   {
    "token": "btn-zoom-in",
    "feature": "statusbar.btn-zoom-up",
    "tab": "statusbar",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"text-mutation\",\"selector\":\".de-statusbar-zoom-label\",\"contains\":\"150\"}",
+   "observed": "text matches \"150\""
   },
   {
    "token": "ctrl+f",
@@ -2511,190 +2510,190 @@
    "feature": "shortcut.movetostartline",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [0,0,\"alpha beta gamma delta\",true,0]"
   },
   {
    "token": "shortcut.movetostartdocument",
    "feature": "shortcut.movetostartdocument",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [0,0,\"alpha beta gamma delta\",true,0]"
   },
   {
    "token": "shortcut.movetoendline",
    "feature": "shortcut.movetoendline",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [22,22,\"alpha beta gamma delta\",true,0]"
   },
   {
    "token": "shortcut.movetoenddocument",
    "feature": "shortcut.movetoenddocument",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [22,22,\"epsilon zeta eta theta\",true,0]"
   },
   {
    "token": "shortcut.scrolldown",
    "feature": "shortcut.scrolldown",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [22,22,\"epsilon zeta eta theta\",true,0]"
   },
   {
    "token": "shortcut.scrollup",
    "feature": "shortcut.scrollup",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [0,0,\"alpha beta gamma delta\",true,0]"
   },
   {
    "token": "ctrl+plus/=",
    "feature": "shortcut.zoomin",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"text-mutation\",\"selector\":\".de-statusbar-zoom-label\",\"contains\":\"150\"}",
+   "observed": "text matches \"150\""
   },
   {
    "token": "ctrl+minus",
    "feature": "shortcut.zoomout",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"text-mutation\",\"selector\":\".de-statusbar-zoom-label\",\"contains\":\"75\"}",
+   "observed": "text matches \"75\""
   },
   {
    "token": "shortcut.movetorightchar",
    "feature": "shortcut.movetorightchar",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [2,2,\"alpha beta gamma delta\",true,0]"
   },
   {
    "token": "shortcut.movetoleftchar",
    "feature": "shortcut.movetoleftchar",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [0,0,\"alpha beta gamma delta\",true,0]"
   },
   {
    "token": "shortcut.movetoupline",
    "feature": "shortcut.movetoupline",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [0,0,\"alpha beta gamma delta\",true,0]"
   },
   {
    "token": "shortcut.movetodownline",
    "feature": "shortcut.movetodownline",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [1,1,\"epsilon zeta eta theta\",true,0]"
   },
   {
    "token": "shortcut.nextmodalcontrol",
    "feature": "shortcut.nextmodalcontrol",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"focus-moved\"}",
+   "observed": "focus INPUT -> BUTTON"
   },
   {
    "token": "shortcut.previousmodalcontrol",
    "feature": "shortcut.previousmodalcontrol",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"focus-moved\"}",
+   "observed": "focus INPUT -> CANVAS"
   },
   {
    "token": "shortcut.movetolowerheaderfooter",
    "feature": "shortcut.movetolowerheaderfooter",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-header-footer-region=\\\"footer\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "shortcut.movetoupperheaderfooter",
    "feature": "shortcut.movetoupperheaderfooter",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"text-mutation\",\"selector\":\"[data-header-footer-region=\\\"header\\\"]\",\"containsDate\":true}",
+   "observed": "text contains today/yesterday (2026-11-27/2026-11-26)"
   },
   {
    "token": "shortcut.movetolowerheader",
    "feature": "shortcut.movetolowerheader",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-header-footer-region=\\\"footer\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "shortcut.movetoupperheader",
    "feature": "shortcut.movetoupperheader",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-header-footer-region=\\\"header\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "shortcut.endparagraph",
    "feature": "shortcut.endparagraph",
    "tab": "shortcut",
    "cls": "format",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"Footer\",true,0] -> [6,6,\"Footer\",true,0]"
   },
   {
    "token": "shortcut.insertlinebreak",
@@ -2751,20 +2750,20 @@
    "feature": "shortcut.deleteleftchar",
    "tab": "shortcut",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"rev-bump\"}",
+   "observed": "rev 28 -> 29"
   },
   {
    "token": "delete",
    "feature": "shortcut.deleterightchar",
    "tab": "shortcut",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"rev-bump\"}",
+   "observed": "rev 28 -> 29"
   },
   {
    "token": "ctrl+shift+space",
@@ -2901,100 +2900,100 @@
    "feature": "shortcut.selecttostartline",
    "tab": "shortcut",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [1,0,\"alpha beta gamma delta\",false,0]"
   },
   {
    "token": "shortcut.selecttoendline",
    "feature": "shortcut.selecttoendline",
    "tab": "shortcut",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"Footer\",true,0] -> [1,6,\"Footer\",false,0]"
   },
   {
    "token": "shortcut.selecttostartdocument",
    "feature": "shortcut.selecttostartdocument",
    "tab": "shortcut",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"Footer\",true,0] -> [1,0,\"Footer\",false,0]"
   },
   {
    "token": "shortcut.selecttoenddocument",
    "feature": "shortcut.selecttoenddocument",
    "tab": "shortcut",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"Footer\",true,0] -> [1,6,\"Footer\",false,0]"
   },
   {
    "token": "shortcut.selectrightchar",
    "feature": "shortcut.selectrightchar",
    "tab": "shortcut",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"Footer\",true,0] -> [1,2,\"Footer\",false,0]"
   },
   {
    "token": "shortcut.selectleftchar",
    "feature": "shortcut.selectleftchar",
    "tab": "shortcut",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"Footer\",true,0] -> [1,0,\"Footer\",false,0]"
   },
   {
    "token": "shortcut.selectlineup",
    "feature": "shortcut.selectlineup",
    "tab": "shortcut",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"Footer\",true,0] -> [1,0,\"Footer\",false,0]"
   },
   {
    "token": "shortcut.selectlinedown",
    "feature": "shortcut.selectlinedown",
    "tab": "shortcut",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [1,1,\"alpha beta gamma delta\",false,0]"
   },
   {
    "token": "shortcut.selectpageup",
    "feature": "shortcut.selectpageup",
    "tab": "shortcut",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [1,0,\"alpha beta gamma delta\",false,0]"
   },
   {
    "token": "shortcut.selectpagedown",
    "feature": "shortcut.selectpagedown",
    "tab": "shortcut",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [1,22,\"alpha beta gamma delta\",false,0]"
   },
   {
    "token": "shortcut.selecttobeginpreviouspage",
@@ -3281,60 +3280,60 @@
    "feature": "shortcut.bigmoveobjectleft",
    "tab": "shortcut",
    "cls": "format",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"Footer\",true,0] -> [0,0,\"Footer\",true,0]"
   },
   {
    "token": "shortcut.bigmoveobjectright",
    "feature": "shortcut.bigmoveobjectright",
    "tab": "shortcut",
    "cls": "format",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"Footer\",true,0] -> [2,2,\"Footer\",true,0]"
   },
   {
    "token": "shortcut.bigmoveobjectup",
    "feature": "shortcut.bigmoveobjectup",
    "tab": "shortcut",
    "cls": "format",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"Footer\",true,0] -> [0,0,\"Footer\",true,0]"
   },
   {
    "token": "shortcut.bigmoveobjectdown",
    "feature": "shortcut.bigmoveobjectdown",
    "tab": "shortcut",
    "cls": "format",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"Footer\",true,0] -> [6,6,\"Footer\",true,0]"
   },
   {
    "token": "shortcut.movefocustonextobject",
    "feature": "shortcut.movefocustonextobject",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"focus-moved\"}",
+   "observed": "focus DIV -> BUTTON"
   },
   {
    "token": "shortcut.movefocustopreviousobject",
    "feature": "shortcut.movefocustopreviousobject",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"focus-moved\"}",
+   "observed": "focus DIV -> CANVAS"
   },
   {
    "token": "ctrl+alt+d",
@@ -3411,60 +3410,60 @@
    "feature": "shortcut.inserttablebreak",
    "tab": "shortcut",
    "cls": "structure",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"rev-bump\"}",
+   "observed": "rev 28 -> 29"
   },
   {
    "token": "shortcut.movetonextform",
    "feature": "shortcut.movetonextform",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"focus-moved\"}",
+   "observed": "focus ff-1 -> ff-2"
   },
   {
    "token": "shortcut.movetopreviousform",
    "feature": "shortcut.movetopreviousform",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"focus-moved\"}",
+   "observed": "focus ff-2 -> ff-1"
   },
   {
    "token": "shortcut.choosenextcomboboxoption",
    "feature": "shortcut.choosenextcomboboxoption",
    "tab": "shortcut",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"select-value\",\"selector\":\"#ff-cb\",\"equals\":\"b\"}",
+   "observed": "#ff-cb.value=b"
   },
   {
    "token": "shortcut.choosepreviouscomboboxoption",
    "feature": "shortcut.choosepreviouscomboboxoption",
    "tab": "shortcut",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"select-value\",\"selector\":\"#ff-cb\",\"equals\":\"b\"}",
+   "observed": "#ff-cb.value=b"
   },
   {
    "token": "shortcut.insertlinebreakmultilineform",
    "feature": "shortcut.insertlinebreakmultilineform",
    "tab": "shortcut",
-   "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "cls": "structure",
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"text-mutation\",\"selector\":\"#ff-ml\",\"html\":true,\"contains\":\"<br>\"}",
+   "observed": "text matches \"<br>\""
   },
   {
    "token": "ctrl+alt+g",
@@ -3571,20 +3570,20 @@
    "feature": "shortcut.movetostartword",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [0,0,\"alpha beta gamma delta\",true,0]"
   },
   {
    "token": "shortcut.movetoendword",
    "feature": "shortcut.movetoendword",
    "tab": "shortcut",
    "cls": "view",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [5,5,\"alpha beta gamma delta\",true,0]"
   },
   {
    "token": "alt+backspace",
@@ -3661,20 +3660,20 @@
    "feature": "shortcut.selectrightword",
    "tab": "shortcut",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [1,5,\"alpha beta gamma delta\",false,0]"
   },
   {
    "token": "shortcut.selectleftword",
    "feature": "shortcut.selectleftword",
    "tab": "shortcut",
    "cls": "op",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"selection-moved\"}",
+   "observed": "selection [1,1,\"alpha beta gamma delta\",true,0] -> [1,0,\"alpha beta gamma delta\",false,0]"
   },
   {
    "token": "ctrl+alt+1",
@@ -5051,60 +5050,60 @@
    "feature": "dialog.link-dialog.l4",
    "tab": "dialog:Hyperlink",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"crossreference\\\"]\"} +4 subFeatures",
+   "observed": "found"
   },
   {
    "token": "dialog.font-dialog.l4",
    "feature": "dialog.font-dialog.l4",
    "tab": "tab:home (font group)",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"#sel-font-size\"}",
+   "observed": "found"
   },
   {
    "token": "table-dialog",
    "feature": "dialog.table-dialog.l4",
    "tab": "insert:btn-inserttable",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"table\\\"]\"} +4 subFeatures",
+   "observed": "found"
   },
   {
    "token": "dialog.symbol-dialog.l4",
    "feature": "dialog.symbol-dialog.l4",
    "tab": "dialog:Symbol",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialog.image-dialog.l4",
    "feature": "dialog.image-dialog.l4",
    "tab": "insert:btn-image",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"image\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialog.paragraph-settings-dialog.l4",
    "feature": "dialog.paragraph-settings-dialog.l4",
    "tab": "ctx-menu:ParagraphSettings",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"paragraph\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialog.equation-dialog.l4",
@@ -5141,10 +5140,10 @@
    "feature": "dialog.comment-dialog.l4",
    "tab": "dialog:comment-dialog",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dialog-visible\",\"dialogSelector\":\"[data-wo-right-panel=\\\"comments\\\"]\"} +0 subFeatures",
+   "observed": "dialog visible (de-viewport-right-menu)"
   },
   {
    "token": "dialog.compare-dialog.l4",
@@ -5201,10 +5200,10 @@
    "feature": "dialog.hr-settings-dialog.l4",
    "tab": "ctx-menu:HorizontalLineSettings",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"rev-bump\"} +0 subFeatures",
+   "observed": "rev 0 -> 1"
   },
   {
    "token": "dialog.linenumbers-dialog.l4",
@@ -5221,120 +5220,120 @@
    "feature": "dialog.find-dialog.l4",
    "tab": "toolbar:btn-find",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dialog-visible\",\"dialogSelector\":\".de-findreplace-panel\"} +0 subFeatures",
+   "observed": "dialog visible (de-findreplace-panel)"
   },
   {
    "token": "dialog.text-to-table-dialog.l4",
    "feature": "dialog.text-to-table-dialog.l4",
    "tab": "insert:btn-table (Table menu: Convert)",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"table\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialog.dropcap-dialog.l4",
    "feature": "dialog.dropcap-dialog.l4",
    "tab": "ctx-menu:DropcapSettings",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\".de-styles-panel\"}",
+   "observed": "found"
   },
   {
    "token": "dialog.watermark-dialog.l4",
    "feature": "dialog.watermark-dialog.l4",
    "tab": "layout:btn-watermark",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\".de-properties-panel\"}",
+   "observed": "found"
   },
   {
    "token": "dialog.pagenumber-dialog.l4",
    "feature": "dialog.pagenumber-dialog.l4",
    "tab": "insert:btn-pagenumber",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-header-footer-region=\\\"footer\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialog.bookmark-dialog.l4",
    "feature": "dialog.bookmark-dialog.l4",
    "tab": "references:btn-bookmark",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"#cross-reference-panel\"}",
+   "observed": "found"
   },
   {
    "token": "dialog.toc-dialog.l4",
    "feature": "dialog.toc-dialog.l4",
    "tab": "references:btn-toc",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"#cross-reference-panel\"}",
+   "observed": "found"
   },
   {
    "token": "dialog.crossref-dialog.l4",
    "feature": "dialog.crossref-dialog.l4",
    "tab": "references:openCrossref",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"crossreference\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialog.caption-dialog.l4",
    "feature": "dialog.caption-dialog.l4",
    "tab": "references:insertCaption",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"crossreference\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialog.tableoffigures-dialog.l4",
    "feature": "dialog.tableoffigures-dialog.l4",
    "tab": "references:insertTableOfFigures",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"crossreference\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "page-setup-dialog",
    "feature": "dialog.margins-dialog.l4",
    "tab": "dialog:Margins",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"world-office:page-layout\"}",
+   "observed": "events: world-office:page-layout,wo-command"
   },
   {
    "token": "page-setup-dialog",
    "feature": "dialog.page-size-dialog.l4",
    "tab": "dialog:Page size",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"world-office:page-layout\"}",
+   "observed": "events: world-office:page-layout,wo-command"
   },
   {
    "token": "columns-dialog",
@@ -5351,20 +5350,20 @@
    "feature": "info",
    "tab": "",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dialog-visible\",\"dialogSelector\":\".de-file-menu-info-table\"} +3 subFeatures",
+   "observed": "dialog visible (de-file-menu-info-table)"
   },
   {
    "token": "backstage.overlay",
    "feature": "backstage.overlay",
-   "tab": "backstage",
+   "tab": "",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dialog-visible\",\"dialogSelector\":\".de-file-menu-panel\"} +8 subFeatures",
+   "observed": "dialog visible (de-file-menu-panel)"
   },
   {
    "token": "backstage.rail-groups",
@@ -5531,50 +5530,50 @@
    "feature": "backstage.settings-cancel",
    "tab": "backstage",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-style\",\"selector\":\".de-file-menu-panel\",\"prop\":\"display\",\"equals\":\"none\"} +0 subFeatures",
+   "observed": "display=none"
   },
   {
    "token": "backstage.help-open",
    "feature": "backstage.help-open",
    "tab": "backstage",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dialog-visible\",\"dialogSelector\":\".de-file-menu-help-content\"} +0 subFeatures",
+   "observed": "dialog visible (de-file-menu-help-content)"
   },
   {
    "token": "backstage.help-close",
    "feature": "backstage.help-close",
    "tab": "backstage",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-style\",\"selector\":\".de-file-menu-content-box:has(.de-file-menu-help-content)\",\"prop\":\"display\",\"equals\":\"none\"}",
+   "observed": "display=none"
   },
   {
    "token": "backstage.history-open",
    "feature": "backstage.history-open",
    "tab": "backstage",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dialog-visible\",\"dialogSelector\":\".de-file-menu-history\"} +1 subFeatures",
+   "observed": "dialog visible (de-file-menu-content-box)"
   },
   {
    "token": "backstage.history-close",
    "feature": "backstage.history-close",
    "tab": "backstage",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-style\",\"selector\":\".de-file-menu-history\",\"prop\":\"display\",\"equals\":\"none\"}",
+   "observed": "display=none"
   },
   {
    "token": "backstage.ai-review-open",
@@ -5583,18 +5582,17 @@
    "cls": "dialog",
    "xfail": true,
    "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "observed": "known-gap (fast-path: not driven)"
   },
   {
    "token": "backstage.ai-review-close",
    "feature": "backstage.ai-review-close",
    "tab": "backstage",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"wo-command\"}",
+   "observed": "events: wo-command"
   },
   {
    "token": "backstage.active-settings",
@@ -5611,96 +5609,96 @@
    "feature": "chart.advanced-settings",
    "tab": "chart-design",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"chart\\\"]\"} +3 subFeatures",
+   "observed": "found"
   },
   {
    "token": "dialoginput.set-numbering-value",
    "feature": "dialoginput.set-numbering-value",
    "tab": "",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"wo-command\"}",
+   "observed": "events: wo-command"
   },
   {
    "token": "dialoginput.adjust-list-indents",
    "feature": "dialoginput.adjust-list-indents",
    "tab": "",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"wo-command\"}",
+   "observed": "events: wo-command"
   },
   {
    "token": "dialoginput.several-rows-columns",
    "feature": "dialoginput.several-rows-columns",
    "tab": "insert",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"wo-command\"}",
+   "observed": "events: wo-command"
   },
   {
    "token": "dialoginput.paragraph-advanced-settings",
    "feature": "dialoginput.paragraph-advanced-settings",
    "tab": "",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"paragraph\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialoginput.drop-cap-settings",
    "feature": "dialoginput.drop-cap-settings",
    "tab": "",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"paragraph\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialoginput.dropcap",
    "feature": "dialoginput.dropcap",
    "tab": "insert",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"paragraph\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialoginput.contentcontrol",
    "feature": "dialoginput.contentcontrol",
    "tab": "insert",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[role=\\\"menu\\\"], [role=\\\"listbox\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialoginput.equation",
    "feature": "dialoginput.equation",
    "tab": "insert",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialoginput.textbox",
    "feature": "dialoginput.textbox",
    "tab": "insert",
-   "cls": "op",
+   "cls": "dialog",
    "xfail": false,
    "ok": true,
    "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"shape\\\"]\"}",
@@ -5710,7 +5708,7 @@
    "token": "dialoginput.textart",
    "feature": "dialoginput.textart",
    "tab": "insert",
-   "cls": "op",
+   "cls": "dialog",
    "xfail": false,
    "ok": true,
    "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"textart\\\"]\"}",
@@ -5721,300 +5719,300 @@
    "feature": "dialoginput.symbol",
    "tab": "insert",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialoginput.shape",
    "feature": "dialoginput.shape",
    "tab": "insert",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"shape\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialoginput.page-setup-margins",
    "feature": "dialoginput.page-setup-margins",
    "tab": "layout",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"world-office:page-layout\"}",
+   "observed": "events: world-office:page-layout,wo-command"
   },
   {
    "token": "dialoginput.page-setup-size",
    "feature": "dialoginput.page-setup-size",
    "tab": "layout",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"world-office:page-layout\"}",
+   "observed": "events: world-office:page-layout,wo-command"
   },
   {
    "token": "dialoginput.page-setup-custom-size",
    "feature": "dialoginput.page-setup-custom-size",
    "tab": "layout",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"world-office:page-layout\"}",
+   "observed": "events: world-office:page-layout,wo-command"
   },
   {
    "token": "dialoginput.columns-count-gap",
    "feature": "dialoginput.columns-count-gap",
    "tab": "layout",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"world-office:columns\"}",
+   "observed": "events: world-office:columns,wo-command"
   },
   {
    "token": "dialoginput.watermark-custom-text",
    "feature": "dialoginput.watermark-custom-text",
    "tab": "layout",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"image\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialoginput.bookmark",
    "feature": "dialoginput.bookmark",
    "tab": "references",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"crossreference\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialoginput.insert-field",
    "feature": "dialoginput.insert-field",
    "tab": "references",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"crossreference\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialoginput.comment",
    "feature": "dialoginput.comment",
    "tab": "collaboration",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"comments\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialoginput.insert-comment",
    "feature": "dialoginput.insert-comment",
    "tab": "insert",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"comments\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialoginput.ctx-add-comment",
    "feature": "dialoginput.ctx-add-comment",
    "tab": "",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"comments\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialoginput.cross-reference",
    "feature": "dialoginput.cross-reference",
    "tab": "references",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"crossreference\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialoginput.headerfooter-field",
    "feature": "dialoginput.headerfooter-field",
    "tab": "header-footer",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-header-footer-region=\\\"footer\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialoginput.find-replace-all",
    "feature": "dialoginput.find-replace-all",
    "tab": "home",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\".de-findreplace-panel\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth-fr.textfromfile-cancel",
    "feature": "dialogdepth-fr.textfromfile-cancel",
    "tab": "insert",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"wo-command\"}",
+   "observed": "events: wo-command"
   },
   {
    "token": "dialogdepth-fr.textfromfile-insert",
    "feature": "dialogdepth-fr.textfromfile-insert",
    "tab": "insert",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"wo-command\"}",
+   "observed": "events: wo-command"
   },
   {
    "token": "dialogdepth-fr.displaymode-ok-view",
    "feature": "dialogdepth-fr.displaymode-ok-view",
    "tab": "view",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"review\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth-fr.displaymode-ok-collab",
    "feature": "dialogdepth-fr.displaymode-ok-collab",
    "tab": "collaboration",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"review\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth-fr.plugins-close",
    "feature": "dialogdepth-fr.plugins-close",
    "tab": "plugins",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth-fr.protect-apply",
    "feature": "dialogdepth-fr.protect-apply",
    "tab": "protection",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\".de-file-menu-panel\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth-fr.downloadas-pdf",
    "feature": "dialogdepth-fr.downloadas-pdf",
    "tab": "",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\".de-file-menu-panel\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth-fr.suggest-cancel",
    "feature": "dialogdepth-fr.suggest-cancel",
    "tab": "",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\".de-file-menu-panel\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth-fr.comment-cancel-insertcomment",
    "feature": "dialogdepth-fr.comment-cancel-insertcomment",
    "tab": "insert",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"comments\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth-fr.comment-cancel-collab",
    "feature": "dialogdepth-fr.comment-cancel-collab",
    "tab": "collaboration",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"comments\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth-fr.trackchanges-close",
    "feature": "dialogdepth-fr.trackchanges-close",
    "tab": "collaboration",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\".de-file-menu-panel\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth-fr.compare-apply",
    "feature": "dialogdepth-fr.compare-apply",
    "tab": "collaboration",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"review\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth-fr.combine-apply",
    "feature": "dialogdepth-fr.combine-apply",
    "tab": "collaboration",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"review\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth-fr.grammar-ai-propose-cancel",
    "feature": "dialogdepth-fr.grammar-ai-propose-cancel",
    "tab": "ai",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"ai-assistant\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "insert.smartart",
    "feature": "insert.smartart",
    "tab": "insert",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"shape\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "insert.drop-cap",
@@ -6031,16 +6029,16 @@
    "feature": "insert.text-from-file",
    "tab": "insert",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"wo-command\"}",
+   "observed": "events: wo-command"
   },
   {
    "token": "insert.equation",
    "feature": "insert.equation",
    "tab": "insert",
-   "cls": "op",
+   "cls": "dialog",
    "xfail": false,
    "ok": true,
    "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
@@ -6051,16 +6049,16 @@
    "feature": "insert.symbol",
    "tab": "insert",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "insert.content-controls",
    "feature": "insert.content-controls",
    "tab": "insert",
-   "cls": "op",
+   "cls": "dialog",
    "xfail": false,
    "ok": true,
    "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"form\\\"]\"}",
@@ -6071,326 +6069,336 @@
    "feature": "image.photo-editor",
    "tab": "plugins",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth.link-cancel",
    "feature": "dialogdepth.link-cancel",
    "tab": "insert",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"crossreference\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth.table-cancel",
    "feature": "dialogdepth.table-cancel",
    "tab": "insert",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"table\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth.equation-cancel",
    "feature": "dialogdepth.equation-cancel",
    "tab": "insert",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth.comment-cancel",
    "feature": "dialogdepth.comment-cancel",
    "tab": "collaboration",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"comments\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth.compare-cancel",
    "feature": "dialogdepth.compare-cancel",
    "tab": "collaboration",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"review\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth.combine-cancel",
    "feature": "dialogdepth.combine-cancel",
    "tab": "collaboration",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"review\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth.textfromfile-cancel",
    "feature": "dialogdepth.textfromfile-cancel",
    "tab": "insert",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"wo-command\"}",
+   "observed": "events: wo-command"
   },
   {
    "token": "dialogdepth.field-cancel",
    "feature": "dialogdepth.field-cancel",
-   "tab": "references",
+   "tab": "layout",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"wo-command\"}",
+   "observed": "events: wo-command"
   },
   {
    "token": "dialogdepth.plugins-close",
    "feature": "dialogdepth.plugins-close",
    "tab": "plugins",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth.ocr-cancel",
    "feature": "dialogdepth.ocr-cancel",
    "tab": "plugins",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth.ai-propose-cancel",
    "feature": "dialogdepth.ai-propose-cancel",
    "tab": "ai",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"ai-assistant\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth.speech-close",
    "feature": "dialogdepth.speech-close",
    "tab": "plugins",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth.speechinput-cancel",
    "feature": "dialogdepth.speechinput-cancel",
    "tab": "plugins",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth.settings-cancel",
    "feature": "dialogdepth.settings-cancel",
    "tab": "ai",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"ai-assistant\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth.settings-ok",
    "feature": "dialogdepth.settings-ok",
    "tab": "ai",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"ai-assistant\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth.mailmerge-close",
    "feature": "dialogdepth.mailmerge-close",
    "tab": "collaboration",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"mailmerge\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "dialogdepth.protect-cancel",
    "feature": "dialogdepth.protect-cancel",
    "tab": "protection",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-style\",\"selector\":\".de-file-menu-panel\",\"prop\":\"display\",\"equals\":\"block\"}",
+   "observed": "display=block"
   },
   {
    "token": "dialogdepth.speechinput-ok",
    "feature": "dialogdepth.speechinput-ok",
    "tab": "plugins",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"plugins\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "page.margins",
    "feature": "page.margins",
    "tab": "layout",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"world-office:page-layout\"} +2 subFeatures",
+   "observed": "events: world-office:page-layout,wo-command"
   },
   {
    "token": "page.columns",
    "feature": "page.columns",
    "tab": "layout",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"world-office:columns\"}",
+   "observed": "events: world-office:columns,wo-command"
   },
   {
    "token": "page.line-numbers",
    "feature": "page.line-numbers",
    "tab": "layout",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"wo-command\"}",
+   "observed": "events: wo-command"
   },
   {
    "token": "page.hyphenation",
    "feature": "page.hyphenation",
    "tab": "layout",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"paragraph\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "page.none",
    "feature": "page.none",
    "tab": "layout",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"paragraph\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "page.automatic",
    "feature": "page.automatic",
    "tab": "layout",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"paragraph\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "page.hyphenation-options",
    "feature": "page.hyphenation-options",
    "tab": "layout",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"paragraph\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "page.watermark",
    "feature": "page.watermark",
    "tab": "layout",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"image\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "page.colors",
    "feature": "page.colors",
    "tab": "layout",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"image\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "table.update-table",
    "feature": "table.update-table",
    "tab": "references",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"crossreference\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "references.add-text",
    "feature": "references.add-text",
    "tab": "references",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"crossreference\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "references.cross-reference",
    "feature": "references.cross-reference",
    "tab": "references",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"crossreference\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "references.dlg-cross-reference",
    "feature": "references.dlg-cross-reference",
    "tab": "references",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"crossreference\\\"]\"} +0 subFeatures",
+   "observed": "found"
   },
   {
    "token": "file.file",
    "feature": "file.file",
    "tab": "insert",
    "cls": "dialog",
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"wo-command\"} +0 subFeatures",
+   "observed": "events: wo-command"
+  },
+  {
+   "token": "file.back",
+   "feature": "file.back",
+   "tab": "",
+   "cls": "view",
    "xfail": true,
    "ok": false,
    "retarget": true,
@@ -6487,44 +6495,134 @@
    "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
   },
   {
-   "token": "ctx.edit-alt-text",
-   "feature": "ctx.edit-alt-text",
+   "token": "statusbar.btn-zoom-topage",
+   "feature": "statusbar.btn-zoom-topage",
    "tab": "",
-   "cls": "dialog",
+   "cls": "view",
    "xfail": true,
    "ok": false,
    "retarget": true,
    "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+  },
+  {
+   "token": "statusbar.btn-zoom-towidth",
+   "feature": "statusbar.btn-zoom-towidth",
+   "tab": "",
+   "cls": "view",
+   "xfail": true,
+   "ok": false,
+   "retarget": true,
+   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+  },
+  {
+   "token": "page.dlg-margins",
+   "feature": "page.dlg-margins",
+   "tab": "layout",
+   "cls": "dialog",
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"op-emitted\",\"event\":\"world-office:page-layout\"} +2 subFeatures",
+   "observed": "events: world-office:page-layout,wo-command"
+  },
+  {
+   "token": "file.advanced-settings",
+   "feature": "file.advanced-settings",
+   "tab": "chart-design",
+   "cls": "dialog",
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dialog-visible\",\"dialogSelector\":\".de-file-menu-content-box:has(.de-file-menu-select)\"} +3 subFeatures",
+   "observed": "dialog visible (de-file-menu-content-box)"
+  },
+  {
+   "token": "ctx.edit-alt-text",
+   "feature": "ctx.edit-alt-text",
+   "tab": "",
+   "cls": "dialog",
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"image\\\"] input[placeholder=\\\"Descriptive text for accessibility\\\"]\"} +0 subFeatures",
+   "observed": "found"
   },
   {
    "token": "chart.edit-data",
    "feature": "chart.edit-data",
    "tab": "chart-design",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"chart\\\"]\"} +0 subFeatures",
+   "observed": "found"
   },
   {
    "token": "file.find-ctrl-f",
    "feature": "file.find-ctrl-f",
    "tab": "home",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\".de-findreplace-panel\"} +0 subFeatures",
+   "observed": "found"
   },
   {
    "token": "review.co-editing-mode",
    "feature": "review.co-editing-mode",
    "tab": "collaboration",
    "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\".de-statusbar-btn[title=\\\"Co-editing Mode\\\"].active\"} +0 subFeatures",
+   "observed": "found"
+  },
+  {
+   "token": "insert.content-controls.insertCheckboxControl",
+   "feature": "insert.content-controls.insertCheckboxControl",
+   "tab": "insert",
+   "cls": "op",
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"form\\\"]\"}",
+   "observed": "found"
+  },
+  {
+   "token": "insert.content-controls.insertDropdownControl",
+   "feature": "insert.content-controls.insertDropdownControl",
+   "tab": "insert",
+   "cls": "op",
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"form\\\"]\"}",
+   "observed": "found"
+  },
+  {
+   "token": "insert.content-controls.insertDatePickerControl",
+   "feature": "insert.content-controls.insertDatePickerControl",
+   "tab": "insert",
+   "cls": "op",
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"form\\\"]\"}",
+   "observed": "found"
+  },
+  {
+   "token": "insert.content-controls.insertPlainTextControl",
+   "feature": "insert.content-controls.insertPlainTextControl",
+   "tab": "insert",
+   "cls": "op",
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"form\\\"]\"}",
+   "observed": "found"
+  },
+  {
+   "token": "insert.content-controls.insertContentControl",
+   "feature": "insert.content-controls.insertContentControl",
+   "tab": "insert",
+   "cls": "op",
+   "xfail": false,
+   "ok": true,
+   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"form\\\"]\"}",
+   "observed": "found"
   },
   {
    "token": "strikeout",
@@ -6647,6 +6745,16 @@
    "observed": "rev 28 -> 29"
   },
   {
+   "token": "statusbar.btn-doc-spell",
+   "feature": "statusbar.btn-doc-spell",
+   "tab": "",
+   "cls": "view",
+   "xfail": true,
+   "ok": false,
+   "retarget": true,
+   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
+  },
+  {
    "token": "hyphenation-dialog",
    "feature": "hyphenation-dialog",
    "tab": "layout",
@@ -6667,74 +6775,14 @@
    "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
   },
   {
-   "token": "page.dlg-margins",
-   "feature": "page.dlg-margins",
-   "tab": "layout",
-   "cls": "dialog",
+   "token": "table.dlg-table-of-contents",
+   "feature": "table.dlg-table-of-contents",
+   "tab": "references",
+   "cls": "structure",
    "xfail": true,
    "ok": false,
    "retarget": true,
    "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
-  },
-  {
-   "token": "file.advanced-settings",
-   "feature": "file.advanced-settings",
-   "tab": "chart-design",
-   "cls": "dialog",
-   "xfail": true,
-   "ok": false,
-   "retarget": true,
-   "observed": "retarget: react canvas editor has no legacy parity DOM (#status/.dialog-overlay/data-cmd vocabulary) — row needs a react-port spec (manifest \"contract\") before it can be verified again"
-  },
-  {
-   "token": "insert.content-controls.insertCheckboxControl",
-   "feature": "insert.content-controls.insertCheckboxControl",
-   "tab": "insert",
-   "cls": "op",
-   "xfail": false,
-   "ok": true,
-   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"form\\\"]\"}",
-   "observed": "found"
-  },
-  {
-   "token": "insert.content-controls.insertDropdownControl",
-   "feature": "insert.content-controls.insertDropdownControl",
-   "tab": "insert",
-   "cls": "op",
-   "xfail": false,
-   "ok": true,
-   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"form\\\"]\"}",
-   "observed": "found"
-  },
-  {
-   "token": "insert.content-controls.insertDatePickerControl",
-   "feature": "insert.content-controls.insertDatePickerControl",
-   "tab": "insert",
-   "cls": "op",
-   "xfail": false,
-   "ok": true,
-   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"form\\\"]\"}",
-   "observed": "found"
-  },
-  {
-   "token": "insert.content-controls.insertPlainTextControl",
-   "feature": "insert.content-controls.insertPlainTextControl",
-   "tab": "insert",
-   "cls": "op",
-   "xfail": false,
-   "ok": true,
-   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"form\\\"]\"}",
-   "observed": "found"
-  },
-  {
-   "token": "insert.content-controls.insertContentControl",
-   "feature": "insert.content-controls.insertContentControl",
-   "tab": "insert",
-   "cls": "op",
-   "xfail": false,
-   "ok": true,
-   "expected": "{\"kind\":\"dom-mutation\",\"selector\":\"[data-wo-right-panel=\\\"form\\\"]\"}",
-   "observed": "found"
   }
  ],
  "unclassified": []

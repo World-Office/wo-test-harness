@@ -18,8 +18,18 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - re-pointed onto live census-wo-leptos controls: 55 (of which 32 dropped to L1: their L2/L3 evidence probed the retired editor — contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the current editor until re-probed)
 - leptos-contract L4 rows re-pointed, level kept: 2
 - unresolved on the current editor (level kept, written reason in the row): 1 — statusbar.status-btn-multiple-pages
-- level counts before → after: L0 0→0 · L1 211→243 · L2 253→221 · L3 35→35 · L4 44→44.
+- level counts before → after: L0 0→0 · L1 209→241 · L2 255→223 · L3 35→35 · L4 44→44.
 - rows still citing a retired React selector in wo.match: 1
+
+## Effect-probe re-score (B-LEDGER, multi-editor truth 5/5)
+
+Re-scored from BROWSER-LEVEL acts evidence: ledger/effect-probe.py vendors the four non-docx editors' effect cohorts (165 command-bar controls) from the server repo's gate/effect-results.json files and build.py merges them into the four <app>.ribbon.leptos rows. Per control the probe arms the state through window.woSetup, drives the control through the REAL bus (click/selectOption) and reads the RESULT out of the engine with window.woProbe — verdict proved = the effect was asserted in the engine, verdict gap = the app's honest refusal is asserted instead (named in the row's evidence). Rows the cohorts did not measure keep their level.
+
+- sheet-leptos: **67/82** controls proved in the engine, 15 honest refusals → row sheet.ribbon.leptos keeps L2
+- presentation-leptos: **31/33** controls proved in the engine, 2 honest refusals → row presentation.ribbon.leptos re-scored L1→L2
+- visio-leptos: **25/30** controls proved in the engine, 5 honest refusals → row visio.ribbon.leptos keeps L2
+- pdf-leptos: **17/20** controls proved in the engine, 3 honest refusals → row pdf.ribbon.leptos re-scored L1→L2
+- 4 rows re-scored (only the rows actually measured); 140/165 controls across the four editors now carry browser-level acts proof; 25 controls assert honest refusals (docserver-conversion, unwired planes) — named per row in ledger.json.
 
 ## file — 39 features (L0:0 L1:18 L3:0)
 - 🔲 L1 **file.file** [control] → WO: tab-file
@@ -594,10 +604,10 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - ✅ L3 **ctx.horizontal-line-settings** [ctx-menu] → WO: ctx data-ctx=HorizontalLineSettings -> hr-settings-dialog (style insert/edit)
 - ✅ L4 **dialog.find-dialog.l4** [dialog] (3 OO fields) → WO: find-l4 (find-dialog-l4.test.mjs)
 
-## nondocx — 6 features (L0:0 L1:2 L3:0)
-- 🔲 L1 **presentation.ribbon.leptos** [conformance] → WO: presentation-leptos live ribbon census (presentation-ribbon-leptos.test.mjs)
-- 🔲 L1 **pdf.ribbon.leptos** [conformance] → WO: pdf-leptos live ribbon census (pdf-ribbon-leptos.test.mjs)
+## nondocx — 6 features (L0:0 L1:0 L3:0)
 - ✅ L2 **nondocx.sheet.l4** [conformance] → WO: sheet (wasm sheet-leptos app) live conformance probe (sheet-l4-conformance.test.mjs)
 - ✅ L2 **nondocx.slide.l4** [conformance] → WO: slide (wasm presentation-leptos app) live conformance probe (slide-l4-conformance.test.mjs)
 - ✅ L2 **sheet.ribbon.leptos** [conformance] → WO: sheet-leptos live ribbon census (sheet-ribbon-leptos.test.mjs)
+- ✅ L2 **presentation.ribbon.leptos** [conformance] → WO: presentation-leptos live ribbon census (presentation-ribbon-leptos.test.mjs)
+- ✅ L2 **pdf.ribbon.leptos** [conformance] → WO: pdf-leptos live ribbon census (pdf-ribbon-leptos.test.mjs)
 - ✅ L2 **visio.ribbon.leptos** [conformance] → WO: visio-leptos live ribbon census (visio-ribbon-leptos.test.mjs)
