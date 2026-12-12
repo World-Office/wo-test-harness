@@ -25,11 +25,11 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 
 Re-scored from BROWSER-LEVEL acts evidence: ledger/effect-probe.py vendors the four non-docx editors' effect cohorts (165 command-bar controls) from the server repo's gate/effect-results.json files and build.py merges them into the four <app>.ribbon.leptos rows. Per control the probe arms the state through window.woSetup, drives the control through the REAL bus (click/selectOption) and reads the RESULT out of the engine with window.woProbe — verdict proved = the effect was asserted in the engine, verdict gap = the app's honest refusal is asserted instead (named in the row's evidence). Rows the cohorts did not measure keep their level.
 
-- sheet-leptos: **67/82** controls proved in the engine, 15 honest refusals → row sheet.ribbon.leptos keeps L2
-- presentation-leptos: **31/33** controls proved in the engine, 2 honest refusals → row presentation.ribbon.leptos re-scored L1→L2
-- visio-leptos: **25/30** controls proved in the engine, 5 honest refusals → row visio.ribbon.leptos keeps L2
-- pdf-leptos: **17/20** controls proved in the engine, 3 honest refusals → row pdf.ribbon.leptos re-scored L1→L2
-- 4 rows re-scored (only the rows actually measured); 140/165 controls across the four editors now carry browser-level acts proof; 25 controls assert honest refusals (docserver-conversion, unwired planes) — named per row in ledger.json.
+- sheet-leptos: **74/82** controls proved in the engine, 8 honest refusals → row sheet.ribbon.leptos keeps L2
+- presentation-leptos: **33/33** controls proved in the engine, 0 honest refusals → row presentation.ribbon.leptos re-scored L1→L2
+- visio-leptos: **26/30** controls proved in the engine, 4 honest refusals → row visio.ribbon.leptos keeps L2
+- pdf-leptos: **18/20** controls proved in the engine, 2 honest refusals → row pdf.ribbon.leptos re-scored L1→L2
+- 4 rows re-scored (only the rows actually measured); 151/165 controls across the four editors now carry browser-level acts proof; 14 controls assert honest refusals (docserver-conversion, unwired planes) — named per row in ledger.json.
 
 ## file — 39 features (L0:0 L1:18 L3:0)
 - 🔲 L1 **file.file** [control] → WO: tab-file

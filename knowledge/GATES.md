@@ -76,3 +76,12 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
    fix creds/network, not the handler.
 5. L4 probe red → harness probe bug (e.g. the link-dialog-l4 browser-launch
    failure) — fix the PROBE, not the feature row, and re-score live.
+
+6. Effect-cohort re-run mode is part of the measurement: the four `<app>-leptos`
+   `gate/effect.sh` cohorts run their save/export legs through the LIVE wo-docserver
+   when `WO_DOCSERVER_URL` is set (coedit stack default `http://192.168.42.42:8082`,
+   `GET /health` → `ok`). Unset, those controls assert the static-gate honest refusal
+   instead — a DIFFERENT (and worse) measurement. Always run a re-score with the env
+   set and say so; a re-run with the env set reproduces `gate/effect-results.json`
+   byte-identically (verified X-RESCORE 2026-12-12, sheet 189 / presentation 143 /
+   visio 158 / pdf 150 asserts, 0 failed).

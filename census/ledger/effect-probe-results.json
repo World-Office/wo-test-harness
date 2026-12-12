@@ -44,11 +44,11 @@
      "verdict": "proved"
     },
     "File:cmd-export-pdf": {
-     "effect": "GAP: annotated-pdf export needs the docserver conversion round-trip (status 501 on the static gate) — the probe asserts the honest refusal and an untouched model",
-     "verdict": "gap"
+     "effect": "docserver-backed annotated-pdf export: the app's pdf → wo-pdf-document → merge → pdf round-trip on the LIVE conversion service downloads annotated.pdf — real pdf bytes (%PDF-) carrying the 2-annotation model, engine untouched",
+     "verdict": "proved"
     },
     "File:cmd-export-png": {
-     "effect": "GAP: png export needs the docserver conversion service (status 501 on the static gate) — the probe asserts the honest refusal and an untouched model",
+     "effect": "GAP (the server's own answer): the LIVE docserver has no pdf→png conversion — POST /api/conversion/convert answers \"status UnsupportedFormat — Conversion from pdf to png is not supported\"; the probe drives the export through the live server, asserts that refusal and an untouched model",
      "verdict": "gap"
     },
     "File:cmd-new": {
@@ -56,7 +56,7 @@
      "verdict": "proved"
     },
     "File:cmd-save": {
-     "effect": "GAP: save needs the docserver conversion round-trip (pdf → wo-pdf-document → pdf; status 501 on the static gate) — the probe asserts the honest refusal and an untouched model",
+     "effect": "GAP (measured against the LIVE docserver): the save itself is real — the app boots the docserver document via ?doc_id=, a highlight is placed, one click runs the app's pdf → wo-pdf-document → merge → pdf round-trip on the live conversion service and PUTs real annotated pdf bytes (%PDF-, differing from the boot snapshot) through the docserver — but the saved document re-opens EMPTY (\"ready — docserver document: 0 page(s), 0 annotation(s)\"): the conversion service's pdf output carries no pages this app's parser can read, so the save round-trip is lossy and the control stays an honest gap",
      "verdict": "gap"
     },
     "View:cmd-next-page": {
@@ -84,8 +84,8 @@
      "verdict": "proved"
     }
    },
-   "gap": 3,
-   "proved": 17
+   "gap": 2,
+   "proved": 18
   },
   "presentation": {
    "controls": 33,
@@ -115,8 +115,8 @@
      "verdict": "proved"
     },
     "File:cmd-export-html": {
-     "effect": "GAP: html export needs the docserver conversion service (no docserver on the static gate) — the probe asserts the honest refusal and an untouched 3-slide deck",
-     "verdict": "gap"
+     "effect": "docserver-backed html export: the LIVE server's pptx→html conversion of the app's own serialized 3-slide deck downloads as presentation.html — real html (<!DOCTYPE html>) whose 3 .slide divs carry the deck's own texts (QUARTERLY REVIEW / Q1 Results / THANKS!), engine untouched",
+     "verdict": "proved"
     },
     "File:cmd-export-pptx": {
      "effect": "3-slide deck — one click — presentation.pptx downloads and its bytes are the engine-serialized zip carrying ppt/slides/slide1..3.xml",
@@ -127,8 +127,8 @@
      "verdict": "proved"
     },
     "File:cmd-save": {
-     "effect": "GAP: save needs the docserver (no docserver on the static gate) — the probe asserts the honest refusal and an untouched 3-slide deck",
-     "verdict": "gap"
+     "effect": "docserver-backed save: a live docserver document seeded with the fixture pptx is booted via ?doc_id=, the deck grows a 4th slide, one click — saveDocument PUTs the app's serialized pptx through the live server, the bytes read back differ from the boot snapshot (a zip), and the reload from the same ?doc_id= re-opens the SAVED deck with 4 slides in the engine",
+     "verdict": "proved"
     },
     "Home:cmd-add-slide": {
      "effect": "blank deck — one click — the engine holds 2 slides, the new one empty and current, and the deck is undoable",
@@ -223,8 +223,8 @@
      "verdict": "proved"
     }
    },
-   "gap": 2,
-   "proved": 31
+   "gap": 0,
+   "proved": 33
   },
   "sheet": {
    "controls": 82,
@@ -318,28 +318,28 @@
      "verdict": "gap"
     },
     "Edit:cmd-chart-area": {
-     "effect": "GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
-     "verdict": "gap"
+     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds an Area chart (ChartKind \"area\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
+     "verdict": "proved"
     },
     "Edit:cmd-chart-bar": {
-     "effect": "GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
-     "verdict": "gap"
+     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds a Bar chart (ChartKind \"bar\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
+     "verdict": "proved"
     },
     "Edit:cmd-chart-col": {
-     "effect": "GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
-     "verdict": "gap"
+     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds a Column chart (ChartKind \"column\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
+     "verdict": "proved"
     },
     "Edit:cmd-chart-line": {
-     "effect": "GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
-     "verdict": "gap"
+     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds a Line chart (ChartKind \"line\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
+     "verdict": "proved"
     },
     "Edit:cmd-chart-pie": {
-     "effect": "GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
-     "verdict": "gap"
+     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds a Pie chart (ChartKind \"pie\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
+     "verdict": "proved"
     },
     "Edit:cmd-chart-scatter": {
-     "effect": "GAP: charts are a wo-chart host — no chart op is wired into this app (honest refusal asserted, engine untouched)",
-     "verdict": "gap"
+     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds a Scatter chart (ChartKind \"scatter\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
+     "verdict": "proved"
     },
     "Edit:cmd-copy": {
      "effect": "A1=9, A2=8, range A1:A2 — one click — the clipboard holds a 2x1 block (first 9) and the cells are intact",
@@ -406,7 +406,7 @@
      "verdict": "proved"
     },
     "File:cmd-export-pdf": {
-     "effect": "GAP: pdf export needs the docserver conversion service (no docserver on the static gate) — the probe asserts the honest refusal and an untouched engine",
+     "effect": "GAP (the server's own answer): the LIVE docserver has no xlsx→pdf conversion — POST /api/conversion/convert answers \"status UnsupportedFormat — Conversion from xlsx to pdf is not supported\"; the probe drives the export through the live server, asserts that refusal and an untouched engine",
      "verdict": "gap"
     },
     "File:cmd-new": {
@@ -414,8 +414,8 @@
      "verdict": "proved"
     },
     "File:cmd-save": {
-     "effect": "GAP: save needs the docserver (no docserver on the static gate) — the probe asserts the honest refusal and an untouched engine",
-     "verdict": "gap"
+     "effect": "docserver-backed save: a live docserver document seeded with the fixture xlsx is booted via ?doc_id=, A1 edited, one click — saveDocument PUTs the app's serialized xlsx through the live server, the bytes read back differ from the boot snapshot (a zip), and the reload from the same ?doc_id= re-opens the SAVED document with the edit in the engine (A1=4242)",
+     "verdict": "proved"
     },
     "Home:cmd-align-center": {
      "effect": "one click — cell A1 style.horizontal_align is center in the engine",
@@ -558,8 +558,8 @@
      "verdict": "proved"
     }
    },
-   "gap": 15,
-   "proved": 67
+   "gap": 8,
+   "proved": 74
   },
   "visio": {
    "controls": 30,
@@ -589,11 +589,11 @@
      "verdict": "proved"
     },
     "File:cmd-export-png": {
-     "effect": "GAP: png export needs the docserver conversion service (status 501 on the static gate) — the probe asserts the honest refusal and an untouched 4-shape sample",
+     "effect": "GAP (the server's own answer): the LIVE docserver has no vsdx→png conversion — POST /api/conversion/convert answers \"status UnsupportedFormat — Conversion from vsdx to png is not supported\"; the probe drives the export through the live server, asserts that refusal and an untouched 4-shape sample",
      "verdict": "gap"
     },
     "File:cmd-export-svg": {
-     "effect": "GAP: svg export needs the docserver conversion service (status 501 on the static gate) — the probe asserts the honest refusal and an untouched 4-shape sample",
+     "effect": "GAP (the server's own answer): the LIVE docserver has no vsdx→svg conversion — POST /api/conversion/convert answers \"status UnsupportedFormat — Conversion from vsdx to svg is not supported\"; the probe drives the export through the live server, asserts that refusal and an untouched 4-shape sample",
      "verdict": "gap"
     },
     "File:cmd-new": {
@@ -601,8 +601,8 @@
      "verdict": "proved"
     },
     "File:cmd-save": {
-     "effect": "GAP: save needs the docserver (no docserver session on the static gate) — the probe asserts the honest refusal and an untouched 4-shape sample",
-     "verdict": "gap"
+     "effect": "docserver-backed save: a live docserver document seeded with the fixture vsdx is booted via ?doc_id=, a process shape inserted, one click — saveDocument PUTs the app's serialized vsdx through the live server, the bytes read back differ from the boot snapshot (a zip), and the reload from the same ?doc_id= re-opens the SAVED diagram with 5 shapes in the engine",
+     "verdict": "proved"
     },
     "Home:cmd-clear-selection": {
      "effect": "3 shapes selected — one click — the engine selection is empty and the document is untouched",
@@ -685,8 +685,8 @@
      "verdict": "proved"
     }
    },
-   "gap": 5,
-   "proved": 25
+   "gap": 4,
+   "proved": 26
   }
  },
  "ledger_features": {
@@ -702,26 +702,26 @@
   "pdf": {
    "file": "apps/web/apps/pdf-leptos/gate/effect-results.json",
    "generated_by": "gate/effect.sh — the pdf-leptos effect cohort (gate/effects.cjs)",
-   "note": "pdf-leptos EFFECT results — one probe per command-bar control (20). Each probe sets the state the control needs through window.woSetup (the fixture the boot opened, page moves, placements through the click handler's own path), drives the control through the REAL bus (a click / selectOption / the armed page-canvas click), and reads the RESULT out of the engine with window.woProbe (doc / page / annot: p:i / selection / layout / render). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist without the docserver (save / annotated-pdf export / png export are conversion round-trips) — the probe asserts the honest refusal and an untouched model instead.",
-   "sha256": "bfb8f480a341c4ab77ac411efc4c06a3c791f6591601ae8d26f77e938fa8107a"
+   "note": "pdf-leptos EFFECT results — one probe per command-bar control (20). Each probe sets the state the control needs through window.woSetup (the fixture the boot opened, page moves, placements through the click handler's own path), drives the control through the REAL bus (a click / selectOption / the armed page-canvas click), and reads the RESULT out of the engine with window.woProbe (doc / page / annot: p:i / selection / layout / render). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist without the docserver (save / annotated-pdf export / png export are conversion round-trips) — the probe asserts the honest refusal and an untouched model instead. With WO_DOCSERVER_URL set save and the annotated-pdf export drive the LIVE docserver (proved through the real conversion round-trip) and the png export quotes the server's own UnsupportedFormat answer (no pdf→png pair); without the URL they assert the honest refusal.",
+   "sha256": "078080d13b2d24b423bae04e3687b21324c3a6e83bbb67cb66a8af5573f28be5"
   },
   "presentation": {
    "file": "apps/web/apps/presentation-leptos/gate/effect-results.json",
    "generated_by": "gate/effect.sh — the presentation-leptos effect cohort (gate/effects.cjs)",
-   "note": "presentation-leptos EFFECT results — one probe per command-bar control (33). Each probe sets the state the control needs through window.woSetup (the app's own op paths), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (deck / slide / selection / shape:<id> / layout / render). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist without the docserver and the probe asserts the honest refusal instead (save / html export are docserver round-trips).",
-   "sha256": "494a1784b8610d9830c7337c010ed7c51ed12b36af28c89e55e8e1f4be17d011"
+   "note": "presentation-leptos EFFECT results — one probe per command-bar control (33). Each probe sets the state the control needs through window.woSetup (the app's own op paths), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (deck / slide / selection / shape:<id> / layout / render). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist without the docserver and the probe asserts the honest refusal instead (save / html export are docserver round-trips). With WO_DOCSERVER_URL set those file-path controls drive the LIVE docserver — save and the pptx→html conversion are proved through the real round-trip; without the URL they assert the honest refusal.",
+   "sha256": "c1d8fc3bb1cfc25e13d61cb3a7c6aa2f14b3d2f16abb00a05626d809a8da7df8"
   },
   "sheet": {
    "file": "apps/web/apps/sheet-leptos/gate/effect-results.json",
    "generated_by": "gate/effect.sh — the sheet-leptos effect cohort (gate/effects.cjs)",
-   "note": "sheet-leptos EFFECT results — one probe per command-bar control. Each probe sets the state the control needs through window.woSetup (the app's own op path), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (model / sheet / selected / cell:<ref> / render / layout). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist in this app and the probe asserts the honest refusal instead (charts have no host, arrange verbs have no floating objects, save/pdf need the docserver).",
-   "sha256": "f81616c2a39fd2ddb212ae6bc25243cd5b5c39c1cb23661d9a374f267bfa3135"
+   "note": "sheet-leptos EFFECT results — one probe per command-bar control. Each probe sets the state the control needs through window.woSetup (the app's own op path), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (model / sheet / selected / cell:<ref> / render / layout). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist in this app and the probe asserts the honest refusal instead (arrange verbs have no floating objects; the six chart inserts are real session-held wo-chart models with the xlsx drawing leg DECLARED deferred — the save/reload loss is host-test-pinned; save/pdf need the docserver). With WO_DOCSERVER_URL set the file-path controls drive the LIVE docserver — save is proved through the real save/reload round-trip, and the pdf export quotes the server's own UnsupportedFormat answer (its /api/conversion/formats has no xlsx→pdf pair); without the URL they assert the honest refusal.",
+   "sha256": "258fce6e748556d060284a0d2e4c9689fb8c376e95271c4754bbf4e32b35920f"
   },
   "visio": {
    "file": "apps/web/apps/visio-leptos/gate/effect-results.json",
    "generated_by": "gate/effect.sh — the visio-leptos effect cohort (gate/effects.cjs)",
-   "note": "visio-leptos EFFECT results — one probe per command-bar control (30). Each probe sets the state the control needs through window.woSetup (the app's own op paths), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (doc / page / shape:<id> / selection / connectors / layout / render). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist without the docserver (save / svg / png export are docserver round-trips) or is deliberately not shipped (the find bar / document-wide format Monaco hosts) — the probe asserts the honest refusal and an untouched engine instead.",
-   "sha256": "ad7bc56aeb802d644ddd153a53e397e3d496b411fb5b8af6222c83f481cf7838"
+   "note": "visio-leptos EFFECT results — one probe per command-bar control (30). Each probe sets the state the control needs through window.woSetup (the app's own op paths), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (doc / page / shape:<id> / selection / connectors / layout / render). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist without the docserver (save / svg / png export are docserver round-trips) or is deliberately not shipped (the find bar / document-wide format Monaco hosts) — the probe asserts the honest refusal and an untouched engine instead. With WO_DOCSERVER_URL set the save control drives the LIVE docserver (proved through the real save/reload round-trip) and the svg/png exports quote the server's own UnsupportedFormat answer (its /api/conversion/formats has no vsdx→svg or vsdx→png pair); without the URL they assert the honest refusal.",
+   "sha256": "58873d21c0e2c19539968aa88fa3bb0371636732ae58fae986f5b97480583e21"
   }
  },
  "version": 1
