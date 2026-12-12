@@ -62,6 +62,20 @@ Search it: `cd wo-test-harness && python3 knowledge/kb.py "your question"`
   (deterministic, no timestamps; `--check` fails the build on drift) and build.py
   re-scores ONLY the four `<app>.ribbon.leptos` rows: presentation + pdf L1→L2,
   sheet/visio keep L2, every unmeasured row keeps its level.
+- Ledger effect-probe RE-re-score (X-RESCORE, multi-editor truth ext 3/3, 2026-12-12,
+  leptos-port be8f75d0b after X-DOCSERVER 1/3 + X-SHEET-CHART 2/3): all four cohorts
+  re-ran green and reproduced `gate/effect-results.json` byte-identically (sheet 189
+  asserts, presentation 143, visio 158, pdf 150 — 0 failed; docserver legs ran with
+  `WO_DOCSERVER_URL=http://192.168.42.42:8082`). New counts: sheet 74/82 proved,
+  presentation 33/33, visio 26/30, pdf 18/20 — **151/165 proved, 14 honest refusals**
+  (was 140/25). The 11 flips are the extensions' proved controls: 6 sheet chart kinds
+  (ChartKind wired into the app), sheet/presentation/visio save + presentation
+  export-html + pdf annotated export (docserver-backed). The 14 refusals are named per
+  row: 7 sheet arrange verbs (a grid has no floating objects), xlsx→pdf / vsdx→png /
+  vsdx→svg / pdf→png (the LIVE docserver's own UnsupportedFormat answer, asserted),
+  visio find/format (no host), pdf save measured LOSSY (the converter's pdf output
+  re-opens empty). Levels unchanged: all four measured rows keep L2 (row-true totals
+  L0 0 / L1 213 / L2 261 / L3 36 / L4 33).
 - AI: `gate/ai-roundtrip.sh` ALL PASS; provider default
   `AI_BASE_URL=http://192.168.42.20:4000/v1` (single litellm, no new gateway;
   key via `AI_API_KEY`/`LITELLM_API_KEY`); endpoints `GET /ai/config`,
