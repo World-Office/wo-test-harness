@@ -43,6 +43,17 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
 - **A green gate never hides a gap.** Honest failure (500, loud error) is the
   expected shape until a surface is real; a silent stub that makes the gate
   green is a defect, not a win.
+- **B-LEDGER's `slide` gate line is unsatisfiable** — the acceptance loop
+  `for a in sheet slide presentation visio pdf` demands
+  `apps/web/apps/slide-leptos/gate/effect-results.json`, but no `slide-leptos`
+  app exists in server-leptos-port: B-SLIDE delivered the slide editor's
+  33-control effect cohort as **presentation-leptos** (server commit
+  `0e80da299`), and the same loop already checks `presentation` separately and
+  passes. The honest state is: four apps emit results (sheet 82,
+  presentation 33, visio 30, pdf 20 — 140/165 proved, 25 honest refusals),
+  the harness scorer (`census/ledger/effect-probe.py`) vendors exactly those
+  four, and every other gate line is green. Fix the gate, not the world:
+  drop `slide` from the loop (or alias slide→presentation).
 - **Declared divergences live in features.yaml** (`divergence:` entries with
   justification). A claim of parity without a divergence row for a known
   difference is false advertising.
