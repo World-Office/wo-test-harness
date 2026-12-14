@@ -14,10 +14,18 @@ name the live WO selector per OO key.
 
 Contract:
   parity = true  when the row has no missing, no undeclared, and
-                 behaviour == "pass". covered == fields_total - len(deferred)
+                 behaviour == "pass" AND the golden declares the dialog
+                 `shipped`. covered == fields_total - len(deferred)
                  is an invariant (a mismatch fails loud): deferred fields are
                  DECLARED deferrals with a reason in the golden — honesty
                  rule — not missing fields.
+  NOT SHIPPED (L-CONTRACT, ledger truth 2/3): a golden with status "pending"
+  (the Leptos editor does not open that dialog at all — the probe answers
+  "PASS <dialog> not shipped yet (declared pending)" with behaviour "pass"
+  and every key deferred) is NOT parity: 0/N fields carried is an honest
+  record of an absent dialog, never an L4 claim. The entry carries
+  shipped=false, parity=false, and the note says NOT SHIPPED; build.py
+  appends it as evidence WITHOUT bumping the level.
   One entry per LEDGER FEATURE key the dialog maps onto (the primary row plus
   the dialog's other ledger rows), source "leptos-contract", mapping = the
   golden OO key -> WO selector join, note naming the dialog + deferred keys.
@@ -73,6 +81,16 @@ DIALOG_FEATURES = {
     "bookmarks":   ["references.dlg-bookmarks"],
     "datetime":    ["headerfooter.dlg-date-time"],
     "hyphenation": ["page.dlg-hyphenation"],
+    # L-CONTRACT (ledger truth 2/3): the three L4 rows whose dialogs the OO
+    # source has but the Leptos editor does not open — their goldens are
+    # declared pending (every key a declared deferral), so these entries are
+    # NOT parity (shipped=false) and the rows keep the level their legacy
+    # evidence earned. comment / textfromfile are NOT dialogs in OO's source
+    # (a popover, a native file picker) and have no golden — build.py records
+    # them as declared non-dialogs instead of mapping a contract row.
+    "table":       ["dialog.table-dialog.l4"],
+    "image":       ["dialog.image-dialog.l4"],
+    "pagenumber":  ["dialog.pagenumber-dialog.l4"],
 }
 
 
@@ -111,6 +129,7 @@ def build_entries(results: dict, golden: dict, ledger_ids: set) -> list:
         if gold is None:
             fail("oo-contract.json golden carries no %r dialog — the golden "
                  "and the results have drifted; re-pin them together" % dlg)
+        shipped = gold.get("status", "shipped") == "shipped"
         total = row.get("fields_total", 0)
         covered = row.get("covered", 0)
         deferred = list(row.get("deferred") or [])
@@ -145,9 +164,21 @@ def build_entries(results: dict, golden: dict, ledger_ids: set) -> list:
                  "declared-deferral sets disagree; re-pin oo-contract.json "
                  "and dialog-contract-results.json together"
                  % (dlg, sorted(deferred), gdef))
-        parity = not missing and not undeclared and behaviour == "pass"
+        parity = shipped and not missing and not undeclared and behaviour == "pass"
         mapping = {f["key"]: f["wo"] for f in gfields if f.get("wo")}
-        if deferred:
+        if not shipped:
+            if covered or gfields or missing or undeclared:
+                fail("dialog %r golden is pending but the results row carries "
+                     "%d covered / %d golden fields / missing %s / undeclared "
+                     "%s — a dialog that does not open cannot carry fields; "
+                     "re-pin the golden" % (dlg, covered, len(gfields), missing,
+                                            undeclared))
+            note = ("%s:%s — NOT SHIPPED on the Leptos editor (golden status "
+                    "%s): 0/%d dialog-contract golden fields carried, %d "
+                    "deferred declared with their measured reason: %s"
+                    % (SOURCE_TAG, dlg, gold.get("status"), total, len(deferred),
+                       ", ".join(deferred)))
+        elif deferred:
             note = ("%s:%s — %d/%d golden fields carried (behaviour %s); %d "
                     "deferred declared: %s" % (SOURCE_TAG, dlg, covered, total,
                                                behaviour, len(deferred),
@@ -161,7 +192,7 @@ def build_entries(results: dict, golden: dict, ledger_ids: set) -> list:
                 fail("dialog %r maps onto ledger row %r which the ledger does "
                      "not carry — fix DIALOG_FEATURES in "
                      "census/ledger/leptos-contract.py" % (dlg, fid))
-            entries.append({
+            entry = {
                 "feature": fid,
                 "source": SOURCE_TAG,
                 "dialog": dlg,
@@ -175,7 +206,10 @@ def build_entries(results: dict, golden: dict, ledger_ids: set) -> list:
                 "parity": parity,
                 "mapping": mapping,
                 "note": note,
-            })
+            }
+            if not shipped:
+                entry["shipped"] = False  # only the NOT SHIPPED entries carry the flag
+            entries.append(entry)
     return entries
 
 
@@ -268,6 +302,32 @@ def self_test() -> int:
                if e["dialog"] == "search"]
         assert len(ent) == len(DIALOG_FEATURES["search"]) and \
             not any(e["parity"] for e in ent), (why, ent)
+    # NOT SHIPPED (L-CONTRACT): a pending golden with every key deferred is an
+    # honest record, never parity — shipped=false, level untouched by build.py.
+    res, gld = fixtures()
+    res["dialogs"]["search"].update(covered=0, deferred=["k1", "k2"],
+                                    behaviour="pass", checks=1,
+                                    notes="not shipped yet (declared pending)")
+    gld["dialogs"]["search"].update(status="pending", fields=[],
+                                    deferred=[{"key": "k1", "label": "K1", "reason": "r"},
+                                              {"key": "k2", "label": "K2", "reason": "r"}])
+    e_pend = {e["feature"]: e for e in build_entries(res, gld, ids)
+              if e["dialog"] == "search"}
+    assert e_pend and all(not e["parity"] and e["shipped"] is False
+                          and "NOT SHIPPED" in e["note"] for e in e_pend.values()), e_pend
+    assert all(e["mapping"] == {} for e in e_pend.values()), e_pend
+    # a pending golden that pretends to carry a field fails loud (the
+    # counts reconcile — only the pending rule trips)
+    res, gld = fixtures()
+    res["dialogs"]["search"].update(covered=1, deferred=["k2"])
+    gld["dialogs"]["search"].update(status="pending",
+                                    fields=[{"key": "k1", "wo": "#a"}],
+                                    deferred=[{"key": "k2", "label": "K2", "reason": "r"}])
+    try:
+        build_entries(res, gld, ids)
+        raise AssertionError("pending-with-fields did not trip")
+    except SystemExit as exc:
+        assert "cannot carry fields" in str(exc), exc
     # covered invariant must fail loud
     res, gld = fixtures()
     res["dialogs"]["search"].update(covered=2, deferred=["k2"])

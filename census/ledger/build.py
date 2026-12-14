@@ -2169,6 +2169,7 @@ for _fxgg in ("pagecolor", "comment", "speech"):
 # measurement of the dialog row and outranks every earlier bump.
 _lc_bumped = 0
 _lc_entries = 0
+_lc_notshipped = 0
 if dp_merged:
     for e in dp.get("dialogs", []):
         if e.get("source") != "leptos-contract":
@@ -2184,6 +2185,23 @@ if dp_merged:
         _lc_def = e.get("deferred") or []
         _lc_tail = (("; %d deferred declared: %s" % (len(_lc_def), ", ".join(_lc_def)))
                     if _lc_def else "; no deferred fields")
+        if e.get("shipped") is False:
+            # L-CONTRACT (ledger truth 2/3): the golden declares the dialog
+            # pending — the Leptos editor does not open it at all. An honest
+            # record, NOT an L4 claim: no bump, no "DEFECT" either; the row
+            # keeps the level its legacy evidence earned and the L-CONTRACT
+            # section further down re-points it at the live control.
+            _lc_notshipped += 1
+            row["evidence"].append(
+                "L4 re-score NOT SHIPPED (leptos-contract:%s): the Leptos editor "
+                "does not open this dialog — OO's contract is pinned (%d golden "
+                "keys), 0/%d carried, %d declared deferred with their measured "
+                "reason (supersedes the legacy dialog-parity.py census join for "
+                "this row; level left to the legacy evidence, which probed the "
+                "retired React editor — ledger truth 2/3)"
+                % (e.get("dialog"), e.get("total", 0), e.get("total", 0),
+                   len(_lc_def)))
+            continue
         if e.get("parity"):
             row["level"] = max(row["level"], 4)
             _lc_bumped += 1
@@ -2200,8 +2218,9 @@ if dp_merged:
                 % (e.get("dialog"), e.get("behaviour"), e.get("missing"),
                    e.get("undeclared")))
     print("  L4 re-score merge: %d/%d leptos-contract dialog rows at parity "
-          "(leptos-contract.py over the server dialog contract results)"
-          % (_lc_bumped, _lc_entries))
+          "(leptos-contract.py over the server dialog contract results); "
+          "%d declared NOT SHIPPED (pending goldens, level kept)"
+          % (_lc_bumped, _lc_entries, _lc_notshipped))
 
 # ---------------------------------------------------------------- Leptos surface re-score (P-LEDGER)
 # The ledger's WO join was built against the RETIRED React editor: the WO
@@ -2481,6 +2500,167 @@ for _fid, (_tab, _rid, _extra) in _SB_RESCORE.items():
 print("  statusbar lang/spell/review re-point: %d rows -> live ribbon "
       "controls (L2→L1, sweep-acked, caveats carried)" % _sb_rep)
 
+# ------------- dialog contract truth (L-CONTRACT, ledger truth 2/3) ---
+# Five L4 dialog rows carried ZERO dialog-contract coverage — table, image,
+# comment, pagenumber, textfromfile — their L4 resting on probes of the
+# RETIRED React editor's dialogs. The OO source (container nc-ooh-onlyoffice-1)
+# settles each one:
+#   table / image / pagenumber — real OO windows (Common.Views.InsertTableDialog
+#     'Table size'; DE.Views.ImageSettingsAdvanced 'Image - advanced settings';
+#     DE.Views.PageNumberingDlg 'Page numbering'). They are now IN the contract
+#     (server gate/dialogs/oo-contract.json) as PENDING goldens: the Leptos
+#     editor opens none of them, every OO key a declared deferral with its
+#     measured reason. ledger/leptos-contract.py maps them (shipped=false,
+#     NOT parity) — the merge above wrote the NOT SHIPPED line.
+#   comment / textfromfile — NOT dialogs in OO's own source: Insert > Comment
+#     runs addDummyComment → the comment POPOVER (controller/DocumentHolder.js:681,
+#     common/main/lib/controller/Comments.js:1432 getPopover()); Insert > Text
+#     from File calls api.asc_insertTextFromFile() — the NATIVE OS file picker
+#     (controller/Toolbar.js:1716). No contract entry is invented for them; the
+#     ledger records the measured reason instead (a declared non-dialog is the
+#     truth; a golden fabricated to turn a row green would be a lie).
+# What the Leptos editor has instead is the CONTROL (live capture census-wo-leptos,
+# tab:insert): the grid picker inserting a fixed 2×2, the inline picture panel,
+# the comments side panel, the direct PAGE-field insert, the hidden file input.
+# Each row is re-pointed at that live control (the `wo` match named a React-era
+# dialog id that does not exist), the level is LEFT to its legacy evidence —
+# this task records the truth of the contract coverage; demoting the five L4s
+# (they describe dialogs the current editor does not have) is ledger truth 3/3's
+# call, made visibly there, never smuggled in here.
+# Drift guards (fail HERE, at the cause): the three pending entries must be in
+# dialog-parity.json (run dialog-parity.py with WO_SERVER_REPO first); no
+# leptos-contract entry may name comment / textfromfile and the server golden
+# may not grow them without this map being revisited; every cited control id
+# must exist in the live capture.
+_LC_PENDING = {"table": "dialog.table-dialog.l4",
+               "image": "dialog.image-dialog.l4",
+               "pagenumber": "dialog.pagenumber-dialog.l4"}
+if dp_merged:
+    _lc_seen = {e.get("dialog"): e for e in dp.get("dialogs", [])
+                if e.get("source") == "leptos-contract"}
+    for _dlg, _fid in _LC_PENDING.items():
+        _e = _lc_seen.get(_dlg)
+        if _e is None or _e.get("feature") != _fid:
+            raise SystemExit("ledger: L-CONTRACT expects a leptos-contract entry "
+                             "for dialog %r -> %s in dialog-parity.json — run "
+                             "census/ledger/dialog-parity.py with WO_SERVER_REPO "
+                             "pointing at the server checkout that carries the "
+                             "contract" % (_dlg, _fid))
+        if _e.get("shipped") is not False:
+            raise SystemExit("ledger: L-CONTRACT recorded dialog %r as NOT "
+                             "SHIPPED, but dialog-parity.json now says shipped "
+                             "(parity %s) — the Leptos editor grew the dialog: "
+                             "update the L-CONTRACT section in ledger/build.py "
+                             "(re-point is no longer the truth)"
+                             % (_dlg, _e.get("parity")))
+    for _dlg in ("comment", "textfromfile"):
+        if _dlg in _lc_seen:
+            raise SystemExit("ledger: L-CONTRACT records %r as NOT a dialog in "
+                             "OO's source, but dialog-parity.json now carries a "
+                             "leptos-contract entry for it — revisit the "
+                             "L-CONTRACT section in ledger/build.py" % _dlg)
+import os as _os
+_lc_golden_path = (Path(_os.environ.get("WO_SERVER_REPO")
+                        or "/home/weiss/git/World-Office/server-leptos-port")
+                   / "apps/web/apps/ribbon-leptos/gate/dialogs/oo-contract.json")
+try:
+    _lc_golden = json.load(open(_lc_golden_path, encoding="utf-8"))
+except (OSError, ValueError) as _e:
+    raise SystemExit("ledger: L-CONTRACT needs the server dialog golden %s "
+                     "(%s) — set WO_SERVER_REPO to the server-leptos-port "
+                     "checkout that carries it" % (_lc_golden_path, _e))
+for _dlg in ("comment", "textfromfile"):
+    if _dlg in (_lc_golden.get("dialogs") or {}):
+        raise SystemExit("ledger: the server golden oo-contract.json now "
+                         "carries a %r dialog while L-CONTRACT records it as "
+                         "NOT a dialog in OO's source — one of the two is "
+                         "wrong; revisit ledger/build.py (L-CONTRACT) and "
+                         "the golden together" % _dlg)
+_LC_ROWS = {
+    "dialog.table-dialog.l4": (
+        "insert", "insert-table",
+        "NOT a dialog on the Leptos editor (leptos-contract:table — the golden "
+        "pins OO's 'Table size' window, Common.Views.InsertTableDialog, the "
+        "grid menu's 'custom' item; pending, 0/4 keys carried, 4 deferred): "
+        "Insert > Table opens ONLYOFFICE's 8×8 grid picker and every pick "
+        "inserts a FIXED 2×2 — the engine's insert-table arm takes no size "
+        "parameter (ribbon/ops/structure.rs, status 'insertTable ok (2×2)'); "
+        "OO's 'Table - advanced settings' window is likewise absent (golden "
+        "tableadvanced, pending 0/30; the right rail's table settings is "
+        "rendered disabled)"),
+    "dialog.image-dialog.l4": (
+        "insert", "insert-image",
+        "NOT a dialog on the Leptos editor (leptos-contract:image — the golden "
+        "pins OO's 'Image - advanced settings' window, DE.Views."
+        "ImageSettingsAdvanced; pending, 0/77 keys carried, 77 deferred: 41 "
+        "image + 27 chart-only + 9 shape-only categories): Insert > Image opens "
+        "the ribbon's inline picture panel (#ops-shapes: one data:/base64 "
+        "input + Apply — 'Lands after the caret paragraph at its native size', "
+        "ribbon/ops/shapes.rs); the right rail's image settings is rendered "
+        "disabled; the only picture-formatting control is Layout > Arrange > "
+        "Wrapping (set-wrap), a ribbon menu. OO's own insert flow has no "
+        "field-level dialog either (OS picker / storage / the one-field URL "
+        "dialog), so the React-era 'Insert image' file + width/height shape "
+        "had no OO window to pin"),
+    "dialog.pagenumber-dialog.l4": (
+        "insert", "insert-page-number",
+        "NOT a dialog on the Leptos editor (leptos-contract:pagenumber — the "
+        "golden pins OO's 'Page numbering' window, DE.Views.PageNumberingDlg "
+        "from the Header & Footer tab; pending, 0/4 keys carried, 4 deferred): "
+        "Insert > Header & Footer > Page Number runs the engine's "
+        "insert-page-number op directly (status 'insertPageNumber ok (PAGE "
+        "field in the header)', ribbon/ops/fields.rs); no start-at / "
+        "number-format / continue-from-previous control and no Header & Footer "
+        "contextual tab exist on the ribbon"),
+    "dialog.comment-dialog.l4": (
+        "insert", "insert-comment",
+        "NOT a dialog — in OO's own source too (L-CONTRACT, ledger truth 2/3): "
+        "Insert > Comment runs Common.Controllers.Comments.addDummyComment() → "
+        "the comment POPOVER over the selection plus the left comments list "
+        "(controller/DocumentHolder.js:681; Comments.js:1432 getPopover()); no "
+        "OO comment window exists to pin, so NO contract entry is invented. "
+        "The Leptos editor matches: Insert > Comment (id insert-comment) opens "
+        "the comments side panel on its new-comment input (ribbon/ops/comments."
+        "rs); the row's L4 rests on the retired React editor's comment-dialog "
+        "probe"),
+    "dialog.textfromfile-dialog.l4": (
+        "insert", "text-from-file",
+        "NOT a dialog — a menu action, in OO's own source too (L-CONTRACT, "
+        "ledger truth 2/3): Insert > Text from File (controller/Toolbar.js:1716 "
+        "onTextFromFileClick) calls api.asc_insertTextFromFile() — the native "
+        "OS file picker, no OO view at all, so NO contract entry is invented. "
+        "The Leptos editor matches: the Text from File control (id "
+        "text-from-file) opens a hidden <input type=file accept='.txt,text/"
+        "plain,.md,.csv'> (ribbon/ops/file.rs open_picker) with no dialog; "
+        "the row's L4 rests on the retired React editor's textfromfile-dialog "
+        "probe"),
+}
+_lc_rep = 0
+for _fid, (_tab, _rid, _truth) in _LC_ROWS.items():
+    _row = ledger.get(_fid)
+    if _row is None:
+        raise SystemExit("ledger: L-CONTRACT maps missing row %s — update "
+                         "_LC_ROWS in ledger/build.py" % _fid)
+    if _rid not in _live.get(_tab, {}):
+        raise SystemExit(
+            "ledger: L-CONTRACT maps %s onto control '%s' but the live capture "
+            "(%s) has no such control on tab %s — the editor drifted; "
+            "re-capture (census-wo.cjs) and update _LC_ROWS in ledger/build.py"
+            % (_fid, _rid, _LEPTOS_CAPTURE, _tab))
+    _lc_label = _live[_tab][_rid]
+    _row["wo"] = {"match": _rid, "where": "tab:" + _tab}
+    _row["evidence"].append(
+        "contract truth re-point (L-CONTRACT, ledger truth 2/3; live control "
+        "id='%s' (label '%s') on tab:%s, census-wo-leptos): %s — level kept at "
+        "L%d (the legacy evidence stands; the demotion of a dialog the current "
+        "editor does not have is ledger truth 3/3's call)"
+        % (_rid, _lc_label, _tab, _truth, _row["level"]))
+    _lc_rep += 1
+print("  L-CONTRACT dialog truth: %d rows re-pointed at the live Insert-tab "
+      "controls (%d NOT SHIPPED contract goldens: table/image/pagenumber; "
+      "2 declared non-dialogs: comment/textfromfile; levels kept)"
+      % (_lc_rep, len(_LC_PENDING)))
+
 out = HERE / "ledger.json"
 new_ledger = {"version": 1, "generated": __import__("datetime").datetime.now().isoformat(),
               "levels": ["L0 missing", "L1 surface", "L2 acts", "L3 persists", "L4 fidelity"],
@@ -2563,6 +2743,26 @@ md.append(f"- level counts before → after: "
                        for lv in (0, 1, 2, 3, 4))
           + ".")
 md.append(f"- rows still citing a retired React selector in wo.match: {_rs_left}")
+md.append("")
+md.append("## Dialog contract truth (L-CONTRACT, ledger truth 2/3)")
+md.append("")
+md.append("The five L4 dialog rows with ZERO dialog-contract coverage are settled from OO's own "
+          "source (container nc-ooh-onlyoffice-1) and re-pointed at the live Insert-tab controls "
+          f"(census-wo-leptos): {_lc_rep} rows, levels kept.")
+md.append("")
+md.append("- **table / image / pagenumber** — real OO windows (Common.Views.InsertTableDialog "
+          "'Table size'; DE.Views.ImageSettingsAdvanced 'Image - advanced settings'; "
+          "DE.Views.PageNumberingDlg 'Page numbering'). Now IN the dialog contract as PENDING "
+          "goldens: the Leptos editor opens none of them, every OO key a declared deferral with "
+          "its measured reason (table 0/4, tableadvanced 0/30, image 0/77, pagenumber 0/4). "
+          f"{_lc_notshipped} leptos-contract entries are NOT parity (shipped=false): 0/N carried is "
+          "an honest record, never an L4 claim.")
+md.append("- **comment / textfromfile** — NOT dialogs in OO's source either: Insert > Comment "
+          "opens the comment popover (addDummyComment → getPopover), Insert > Text from File "
+          "calls the native OS file picker (api.asc_insertTextFromFile). No contract entry is "
+          "invented; the rows carry the measured reason.")
+md.append("- the five rows keep their legacy level; their L4 describes dialogs the current "
+          "editor does not have — the demotion is ledger truth 3/3's call, made visibly there.")
 md.append("")
 md.append("## Effect-probe re-score (B-LEDGER, multi-editor truth 5/5)")
 md.append("")

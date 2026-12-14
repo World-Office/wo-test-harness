@@ -3,7 +3,7 @@
 Generated from: census-oo-deep + census-oo-dialogs + census-wo-deep. 
 L3 layer: ledger/roundtrip.cjs (28/29 commands survive editor -> canonical save -> odt->html -> html->docx -> fresh editor; see ROUNDTRIP-GAPS.md).
 L4 layer: ledger/dialog-parity.py (1/1 dialogs carry the OO field contract).
-L4 re-score: ledger/leptos-contract.py re-scores the dialog rows from the Leptos editor's dialog contract results (19/19 dialog rows at parity across 14 dialogs; these supersede the legacy census join per ledger row).
+L4 re-score: ledger/leptos-contract.py re-scores the dialog rows from the Leptos editor's dialog contract results (19/22 dialog rows at parity across 17 dialogs; these supersede the legacy census join per ledger row).
 Levels: **L0** missing · **L1** surface exists (visual parity — the old
 census ceiling, 'deficit 3' lives here) · **L2** acts (behavior probe) ·
 **L3** persists (round-trip) · **L4** fidelity vs OO output. ⏸ marks a
@@ -20,6 +20,14 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - unresolved on the current editor (level kept, written reason in the row): 1 — statusbar.status-btn-multiple-pages
 - level counts before → after: L0 0→0 · L1 209→241 · L2 256→224 · L3 35→35 · L4 44→44.
 - rows still citing a retired React selector in wo.match: 1
+
+## Dialog contract truth (L-CONTRACT, ledger truth 2/3)
+
+The five L4 dialog rows with ZERO dialog-contract coverage are settled from OO's own source (container nc-ooh-onlyoffice-1) and re-pointed at the live Insert-tab controls (census-wo-leptos): 5 rows, levels kept.
+
+- **table / image / pagenumber** — real OO windows (Common.Views.InsertTableDialog 'Table size'; DE.Views.ImageSettingsAdvanced 'Image - advanced settings'; DE.Views.PageNumberingDlg 'Page numbering'). Now IN the dialog contract as PENDING goldens: the Leptos editor opens none of them, every OO key a declared deferral with its measured reason (table 0/4, tableadvanced 0/30, image 0/77, pagenumber 0/4). 3 leptos-contract entries are NOT parity (shipped=false): 0/N carried is an honest record, never an L4 claim.
+- **comment / textfromfile** — NOT dialogs in OO's source either: Insert > Comment opens the comment popover (addDummyComment → getPopover), Insert > Text from File calls the native OS file picker (api.asc_insertTextFromFile). No contract entry is invented; the rows carry the measured reason.
+- the five rows keep their legacy level; their L4 describes dialogs the current editor does not have — the demotion is ledger truth 3/3's call, made visibly there.
 
 ## Effect-probe re-score (B-LEDGER, multi-editor truth 5/5)
 
@@ -202,7 +210,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **insert.dlg-symbol** [dialog] (2 OO fields) → WO: symbol-dialog
 - ✅ L4 **dialog.symbol-dialog.l4** [dialog] (5 OO fields) → WO: symbol-dialog (symbol-dialog-l4.test.mjs)
 - ✅ L4 **dialog.hr-settings-dialog.l4** [dialog] (4 OO fields) → WO: hr-settings-l4 (hr-settings-dialog-l4.test.mjs)
-- ✅ L4 **dialog.pagenumber-dialog.l4** [dialog] (3 OO fields) → WO: pagenumber-l4 (pagenumber-dialog-l4.test.mjs)
+- ✅ L4 **dialog.pagenumber-dialog.l4** [dialog] (3 OO fields) → WO: insert-page-number
 
 ## table — 17 features (L0:0 L1:7 L3:3)
 - 🔲 L1 **table.draw-table** [menu-item] → WO: Draw table
@@ -220,13 +228,13 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **table.convert-text-to-table** [menu-item] → WO: Convert Text to Table…
 - ✅ L4 **table.dlg-table-of-figures** [dialog] (7 OO fields) → WO: tableoffigures-dialog
 - ✅ L4 **table.dlg-table-of-contents** [dialog] (7 OO fields) → WO: toc-dialog
-- ✅ L4 **dialog.table-dialog.l4** [dialog] (2 OO fields) → WO: table-dialog
+- ✅ L4 **dialog.table-dialog.l4** [dialog] (2 OO fields) → WO: insert-table
 - ✅ L4 **dialog.text-to-table-dialog.l4** [dialog] (3 OO fields) → WO: text-to-table-l4 (texttotable-dialog-l4.test.mjs)
 
 ## image — 3 features (L0:0 L1:1 L3:0)
 - 🔲 L1 **image.image** [control] → WO: insert-image
 - ✅ L2 **image.photo-editor** [control] → WO: photoEditor
-- ✅ L4 **dialog.image-dialog.l4** [dialog] (3 OO fields) → WO: image-dialog (image-dialog-l4.test.mjs)
+- ✅ L4 **dialog.image-dialog.l4** [dialog] (3 OO fields) → WO: insert-image
 
 ## chart — 20 features (L0:0 L1:17 L3:0)
 - 🔲 L1 **chart.chart** [control] → WO: insert-chart
@@ -389,10 +397,10 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **dialog.equation-dialog.l4** [dialog] (2 OO fields) → WO: equation-l4 (equation-dialog-l4.test.mjs)
 - ✅ L4 **dialog.pagecolor-dialog.l4** [dialog] (6 OO fields) → WO: pagecolor-l4 (pagecolor-dialog-l4.test.mjs)
 - ✅ L4 **dialog.chart-dialog.l4** [dialog] (3 OO fields) → WO: chart-l4 (chart-dialog-l4.test.mjs)
-- ✅ L4 **dialog.comment-dialog.l4** [dialog] (1 OO fields) → WO: comment-l4 (comment-dialog-l4.test.mjs)
+- ✅ L4 **dialog.comment-dialog.l4** [dialog] (1 OO fields) → WO: insert-comment
 - ✅ L4 **dialog.compare-dialog.l4** [dialog] (1 OO fields) → WO: compare-l4 (compare-dialog-l4.test.mjs)
 - ✅ L4 **dialog.combine-dialog.l4** [dialog] (1 OO fields) → WO: combine-l4 (combine-dialog-l4.test.mjs)
-- ✅ L4 **dialog.textfromfile-dialog.l4** [dialog] (1 OO fields) → WO: textfromfile-l4 (textfromfile-dialog-l4.test.mjs)
+- ✅ L4 **dialog.textfromfile-dialog.l4** [dialog] (1 OO fields) → WO: text-from-file
 - ✅ L4 **dialog.field-dialog.l4** [dialog] (1 OO fields) → WO: field-l4 (field-dialog-l4.test.mjs)
 - ✅ L4 **dialog.speech-dialog.l4** [dialog] (3 OO fields) → WO: speech-l4 (speech-dialog-l4.test.mjs)
 

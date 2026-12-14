@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-14T20:13:06.206881",
+ "generated": "2026-12-14T20:38:55.096241",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -10803,14 +10803,16 @@
     }
    ],
    "wo": {
-    "match": "table-dialog",
-    "where": "dialog:table-dialog"
+    "match": "insert-table",
+    "where": "tab:insert"
    },
    "level": 4,
    "evidence": [
     "L4 live probe (table-dialog-l4.test.mjs, 2026-11-16T20:54:51.409Z): opens via real clicks (Insert tab + #btn-table); title 'Insert table', Rows/Columns number fields (min/max 1-20/1-10, defaults 2/3), Cancel+Insert(primary) verified",
     "L4 fidelity: rows x cols + Insert puts a real <table> (3x4 verified) into the doc at the saved selection; out-of-range values clamp (99x0 -> 20x1); Cancel mutates nothing",
-    "declared divergence: OO Insert->Table is a hover GRID picker (census btn-inserttable; the committed OO dialog census captured no numeric insert-table dialog and no OK/Cancel) — the numeric rows/cols contract is pinned from the MS-Word-style insert-table shape; WO ships a rows/cols popover with Insert(=OK)/Cancel as the semantic carrier (measured)"
+    "declared divergence: OO Insert->Table is a hover GRID picker (census btn-inserttable; the committed OO dialog census captured no numeric insert-table dialog and no OK/Cancel) — the numeric rows/cols contract is pinned from the MS-Word-style insert-table shape; WO ships a rows/cols popover with Insert(=OK)/Cancel as the semantic carrier (measured)",
+    "L4 re-score NOT SHIPPED (leptos-contract:table): the Leptos editor does not open this dialog — OO's contract is pinned (4 golden keys), 0/4 carried, 4 declared deferred with their measured reason (supersedes the legacy dialog-parity.py census join for this row; level left to the legacy evidence, which probed the retired React editor — ledger truth 2/3)",
+    "contract truth re-point (L-CONTRACT, ledger truth 2/3; live control id='insert-table' (label 'Table') on tab:insert, census-wo-leptos): NOT a dialog on the Leptos editor (leptos-contract:table — the golden pins OO's 'Table size' window, Common.Views.InsertTableDialog, the grid menu's 'custom' item; pending, 0/4 keys carried, 4 deferred): Insert > Table opens ONLYOFFICE's 8×8 grid picker and every pick inserts a FIXED 2×2 — the engine's insert-table arm takes no size parameter (ribbon/ops/structure.rs, status 'insertTable ok (2×2)'); OO's 'Table - advanced settings' window is likewise absent (golden tableadvanced, pending 0/30; the right rail's table settings is rendered disabled) — level kept at L4 (the legacy evidence stands; the demotion of a dialog the current editor does not have is ledger truth 3/3's call)"
    ]
   },
   {
@@ -10856,14 +10858,16 @@
     }
    ],
    "wo": {
-    "match": "image-dialog (image-dialog-l4.test.mjs)",
-    "where": "dialog:image-dialog"
+    "match": "insert-image",
+    "where": "tab:insert"
    },
    "level": 4,
    "evidence": [
     "L4 live probe (image-dialog-l4.test.mjs, 2026-11-16T20:54:47.613Z): opens via a real click (Insert tab + #btn-image); title 'Insert image', Image file input (accepts png; real bytes -> data: preview + size fields + armed Insert), Width/Height number inputs (min 1, hidden until a file), size hint; Cancel+Insert(primary, disabled until file) verified",
     "L4 fidelity: real PNG via setInputFiles previews + arms Insert; invalid type rejected with error (Insert stays disabled); width 123 + Insert puts <img width=\"123\"> into the flat HTML at the saved caret; empty size inserts at natural size (no width/height attrs); Cancel mutates nothing; selection-on-<img> routes the same dialog into the contextual Replace-image path (measured) — text-caret inserts are the plain case",
-    "declared divergence: OO Insert→Image opens a menu into the native OS file picker (interact census: insert/Image opens \"menu\", header-footer/Image opens a 0-control modal mask; the committed OO dialog census captured NO field-level insert-image dialog) — the file + width/height + Insert/Cancel contract is pinned from the MS-Word-style insert-image shape; WO ships an anchored popover with preview + size fields as the semantic carrier (table-dialog precedent, measured)"
+    "declared divergence: OO Insert→Image opens a menu into the native OS file picker (interact census: insert/Image opens \"menu\", header-footer/Image opens a 0-control modal mask; the committed OO dialog census captured NO field-level insert-image dialog) — the file + width/height + Insert/Cancel contract is pinned from the MS-Word-style insert-image shape; WO ships an anchored popover with preview + size fields as the semantic carrier (table-dialog precedent, measured)",
+    "L4 re-score NOT SHIPPED (leptos-contract:image): the Leptos editor does not open this dialog — OO's contract is pinned (77 golden keys), 0/77 carried, 77 declared deferred with their measured reason (supersedes the legacy dialog-parity.py census join for this row; level left to the legacy evidence, which probed the retired React editor — ledger truth 2/3)",
+    "contract truth re-point (L-CONTRACT, ledger truth 2/3; live control id='insert-image' (label 'Image') on tab:insert, census-wo-leptos): NOT a dialog on the Leptos editor (leptos-contract:image — the golden pins OO's 'Image - advanced settings' window, DE.Views.ImageSettingsAdvanced; pending, 0/77 keys carried, 77 deferred: 41 image + 27 chart-only + 9 shape-only categories): Insert > Image opens the ribbon's inline picture panel (#ops-shapes: one data:/base64 input + Apply — 'Lands after the caret paragraph at its native size', ribbon/ops/shapes.rs); the right rail's image settings is rendered disabled; the only picture-formatting control is Layout > Arrange > Wrapping (set-wrap), a ribbon menu. OO's own insert flow has no field-level dialog either (OS picker / storage / the one-field URL dialog), so the React-era 'Insert image' file + width/height shape had no OO window to pin — level kept at L4 (the legacy evidence stands; the demotion of a dialog the current editor does not have is ledger truth 3/3's call)"
    ]
   },
   {
@@ -11046,8 +11050,8 @@
     }
    ],
    "wo": {
-    "match": "comment-l4 (comment-dialog-l4.test.mjs)",
-    "where": "dialog:comment-l4"
+    "match": "insert-comment",
+    "where": "tab:insert"
    },
    "level": 4,
    "evidence": [
@@ -11057,7 +11061,8 @@
     "declared divergence: the committed OO interaction census proves the Comment trigger opens a surface (insert/Comment -> modal; the OO rig captured its dropdown — 87 controls — not field-level dialog fields); the OO field contract (Comment) is pinned from the batch PROBES dict and flips deliberately with this probe",
     "declared divergence: WO stores a comment as span.comment metadata on the wrapped selection (data-id/data-author/data-comment) + a comments side panel; OO keeps comments in its own annotation layer — the wrap + panel contract is what this probe pins (declared divergence)",
     "declared divergence: comment persistence across html->docx->html is the roundtrip layer (roundtrip.cjs); this probe pins the dialog + insert semantics",
-    "declared divergence: measured quirk: confirmCommentDialog wraps whatever range it captured at open — a comment confirmed with no live selection plants an empty span.comment (metadata carried, wrapped text empty); the probe always opens with a real selection (the user flow) and asserts the wrap"
+    "declared divergence: measured quirk: confirmCommentDialog wraps whatever range it captured at open — a comment confirmed with no live selection plants an empty span.comment (metadata carried, wrapped text empty); the probe always opens with a real selection (the user flow) and asserts the wrap",
+    "contract truth re-point (L-CONTRACT, ledger truth 2/3; live control id='insert-comment' (label 'Comment') on tab:insert, census-wo-leptos): NOT a dialog — in OO's own source too (L-CONTRACT, ledger truth 2/3): Insert > Comment runs Common.Controllers.Comments.addDummyComment() → the comment POPOVER over the selection plus the left comments list (controller/DocumentHolder.js:681; Comments.js:1432 getPopover()); no OO comment window exists to pin, so NO contract entry is invented. The Leptos editor matches: Insert > Comment (id insert-comment) opens the comments side panel on its new-comment input (ribbon/ops/comments.rs); the row's L4 rests on the retired React editor's comment-dialog probe — level kept at L4 (the legacy evidence stands; the demotion of a dialog the current editor does not have is ledger truth 3/3's call)"
    ]
   },
   {
@@ -11153,8 +11158,8 @@
     }
    ],
    "wo": {
-    "match": "textfromfile-l4 (textfromfile-dialog-l4.test.mjs)",
-    "where": "dialog:textfromfile-l4"
+    "match": "text-from-file",
+    "where": "tab:insert"
    },
    "level": 4,
    "evidence": [
@@ -11163,7 +11168,8 @@
     "L4 fidelity: every probe check passed (12/12 — field contract + apply semantics + negative paths, live-verified against the running editor)",
     "declared divergence: the committed OO interaction census proves the Text fromFile modal exists (insert/Text fromFile -> modal, controls:0 — the OO rig captured the modal mask, not fields); the OO field contract is pinned from the file-picker shape (Choose file) and flips deliberately with this probe; WO additionally carries Insert mode / Format",
     "declared divergence: MEASURED QUIRK (Chromium insertHTML block semantics): the FIRST file line merges into the caret’s block while every FOLLOWING line lands in its own new paragraph — MS Word splits the caret paragraph so each file line becomes its own paragraph (recorded divergence, never a silent pass)",
-    "declared divergence: the .docx insert path needs the docserver import-docx endpoint — the offline probe proves the .txt/.html paths (per-line paragraphs, escaping, raw-HTML keep-formatting, replace-selection); the docx conversion itself is server-side"
+    "declared divergence: the .docx insert path needs the docserver import-docx endpoint — the offline probe proves the .txt/.html paths (per-line paragraphs, escaping, raw-HTML keep-formatting, replace-selection); the docx conversion itself is server-side",
+    "contract truth re-point (L-CONTRACT, ledger truth 2/3; live control id='text-from-file' (label 'Text from File') on tab:insert, census-wo-leptos): NOT a dialog — a menu action, in OO's own source too (L-CONTRACT, ledger truth 2/3): Insert > Text from File (controller/Toolbar.js:1716 onTextFromFileClick) calls api.asc_insertTextFromFile() — the native OS file picker, no OO view at all, so NO contract entry is invented. The Leptos editor matches: the Text from File control (id text-from-file) opens a hidden <input type=file accept='.txt,text/plain,.md,.csv'> (ribbon/ops/file.rs open_picker) with no dialog; the row's L4 rests on the retired React editor's textfromfile-dialog probe — level kept at L4 (the legacy evidence stands; the demotion of a dialog the current editor does not have is ledger truth 3/3's call)"
    ]
   },
   {
@@ -11423,8 +11429,8 @@
     }
    ],
    "wo": {
-    "match": "pagenumber-l4 (pagenumber-dialog-l4.test.mjs)",
-    "where": "dialog:pagenumber-l4"
+    "match": "insert-page-number",
+    "where": "tab:insert"
    },
    "level": 4,
    "evidence": [
@@ -11432,7 +11438,9 @@
     "L4 fidelity: every probe check passed (10/10 — field contract + apply semantics + negative paths, live-verified against the running editor)",
     "declared divergence: the committed OO dialog census captured NO field-level page-number modal (OO inserts via the Insert header/footer flow) — the field contract is pinned from the MS-Word-style Page Numbers shape (Position top/bottom, Format, Alignment, Insert/Cancel)",
     "declared divergence: MS Word additionally offers a \"First page\" checkbox; WO defers that to the header/footer different-first-page marker — recorded divergence, not gated",
-    "declared divergence: declared quirk (measured): the #btn-pagenumber ribbon click carries data-cmd=\"insertPageNumber\" AND the dialog-open intercept, so opening the dialog also plants a bare inline span.page-number at the caret (no data-format) — the OK/Insert flow above is unaffected; recorded, not gated"
+    "declared divergence: declared quirk (measured): the #btn-pagenumber ribbon click carries data-cmd=\"insertPageNumber\" AND the dialog-open intercept, so opening the dialog also plants a bare inline span.page-number at the caret (no data-format) — the OK/Insert flow above is unaffected; recorded, not gated",
+    "L4 re-score NOT SHIPPED (leptos-contract:pagenumber): the Leptos editor does not open this dialog — OO's contract is pinned (4 golden keys), 0/4 carried, 4 declared deferred with their measured reason (supersedes the legacy dialog-parity.py census join for this row; level left to the legacy evidence, which probed the retired React editor — ledger truth 2/3)",
+    "contract truth re-point (L-CONTRACT, ledger truth 2/3; live control id='insert-page-number' (label 'Page Number') on tab:insert, census-wo-leptos): NOT a dialog on the Leptos editor (leptos-contract:pagenumber — the golden pins OO's 'Page numbering' window, DE.Views.PageNumberingDlg from the Header & Footer tab; pending, 0/4 keys carried, 4 deferred): Insert > Header & Footer > Page Number runs the engine's insert-page-number op directly (status 'insertPageNumber ok (PAGE field in the header)', ribbon/ops/fields.rs); no start-at / number-format / continue-from-previous control and no Header & Footer contextual tab exist on the ribbon — level kept at L4 (the legacy evidence stands; the demotion of a dialog the current editor does not have is ledger truth 3/3's call)"
    ]
   },
   {
