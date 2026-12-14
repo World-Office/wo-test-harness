@@ -157,7 +157,11 @@ const COPY_FORMAT = new Set(["Ctrl+Alt+C", "Ctrl+Alt+V"]);
     const canon = canonCombo(combo);
     const key = "shortcut:" + canon;
     const prev = results[key];
-    if (prev && (prev.mutated || prev.dialog)) {
+    // same tie-break as the merge below: an UNtagged dialog entry is
+    // stale provenance — re-measure it so the current keyboard probe's
+    // tag lands (build.py's promotion guard requires it)
+    const prevTagged = prev && (String(prev.via || "") + String(prev.evidence || "")).includes(PROBE_TAG);
+    if (prev && (prev.mutated || (prev.dialog && prevTagged))) {
       console.log("  [=] " + combo.padEnd(18) + key + " already has an acting entry — preserved, not re-measured");
       continue;
     }
@@ -227,11 +231,14 @@ const COPY_FORMAT = new Set(["Ctrl+Alt+C", "Ctrl+Alt+V"]);
         evidence = "OO mac-only binding (Meta), not reproducible on the linux probe surface — census verdict kept" +
           " (keyboard probe on prod ribbon-leptos: pressed anyway, model byte-unchanged, chrome unchanged, status '" + s2 + "')";
       } else {
+        const st = prev && prev.dialog && !prevTagged
+          ? " — an earlier untagged capture recorded a dialog on a pre-rebuild surface; superseded by this measurement"
+          : "";
         evidence = PROBE_TAG + ": trusted key " + combo + " on the focused #ime-bridge — no keydown" +
           " binding ships for it (engine Ctrl set A/Z/Y/B/I/U + nav keys" +
           (isAlt ? "; Alt combos return to the browser" : "") + ")" +
           (prepNote ? "; " + prepNote : "") +
-          " — model byte-unchanged, chrome unchanged, status '" + s2 + "'";
+          " — model byte-unchanged, chrome unchanged, status '" + s2 + "'" + st;
       }
       entry = {
         mutated,
@@ -257,7 +264,12 @@ const COPY_FORMAT = new Set(["Ctrl+Alt+C", "Ctrl+Alt+V"]);
     }
     const restored = (await model()) === m1 || (await seedIntact());
 
-    if (entry && !(prev && (prev.mutated || prev.dialog))) results[key] = entry;
+    // monotone merge — tagged truth is never downgraded; stale untagged
+    // evidence loses to ANY fresh measurement (a pre-rebuild surface's
+    // dialog claim must not outlive a verified noop on the current build)
+    // prev.mutated (tagged or not) always wins: auditing covered keys is
+    // out of this probe's scope
+    if (entry && !(prev && (prev.mutated || (prev.dialog && prevTagged)))) results[key] = entry;
     measured.push({ combo, key, mutated: entry ? entry.mutated : null, dialog: entry ? entry.dialog : null,
       undone, repaired, restored, status: entry ? "measured" : "press-failed" });
     console.log("  [" + (entry ? (entry.mutated ? "M" : entry.dialog ? "D" : "-") : "!") + "] " +

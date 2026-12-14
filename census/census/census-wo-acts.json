@@ -1187,9 +1187,9 @@
   },
   "shortcut:Ctrl+F": {
    "mutated": false,
-   "dialog": true,
-   "confirmed": true,
-   "evidence": "dialog confirmed with no doc mutation"
+   "dialog": false,
+   "evidence": "wo-shortcut-core keyboard phase (prod ribbon-leptos): trusted key Ctrl+F on the focused #ime-bridge — no keydown binding ships for it (engine Ctrl set A/Z/Y/B/I/U + nav keys) — model byte-unchanged, chrome unchanged, status 'insert ok' — an earlier untagged capture recorded a dialog on a pre-rebuild",
+   "via": "wo-shortcut-core keyboard phase (prod ribbon-leptos)"
   },
   "key:Ctrl+H": {
    "mutated": false,
@@ -1199,9 +1199,9 @@
   },
   "shortcut:Ctrl+H": {
    "mutated": false,
-   "dialog": true,
-   "confirmed": true,
-   "evidence": "dialog confirmed with no doc mutation"
+   "dialog": false,
+   "evidence": "wo-shortcut-core keyboard phase (prod ribbon-leptos): trusted key Ctrl+H on the focused #ime-bridge — no keydown binding ships for it (engine Ctrl set A/Z/Y/B/I/U + nav keys) — model byte-unchanged, chrome unchanged, status 'insert ok' — an earlier untagged capture recorded a dialog on a pre-rebuild",
+   "via": "wo-shortcut-core keyboard phase (prod ribbon-leptos)"
   },
   "key:Ctrl+Shift+H": {
    "mutated": false,
@@ -1451,9 +1451,9 @@
   },
   "shortcut:Ctrl+K": {
    "mutated": false,
-   "dialog": true,
-   "confirmed": true,
-   "evidence": "dialog confirmed with no doc mutation"
+   "dialog": false,
+   "evidence": "wo-shortcut-core keyboard phase (prod ribbon-leptos): trusted key Ctrl+K on the focused #ime-bridge — no keydown binding ships for it (engine Ctrl set A/Z/Y/B/I/U + nav keys) — model byte-unchanged, chrome unchanged, status 'insert ok' — an earlier untagged capture recorded a dialog on a pre-rebuild",
+   "via": "wo-shortcut-core keyboard phase (prod ribbon-leptos)"
   },
   "key:Ctrl+O": {
    "mutated": false,
@@ -1987,17 +1987,17 @@
  "totals": {
   "probed": 352,
   "mutated": 151,
-  "dialog": 52,
-  "noop": 149
+  "dialog": 49,
+  "noop": 152
  },
  "keyboardProbe": {
-  "at": "2026-12-14T21:35:48.538Z",
+  "at": "2026-12-14T21:53:09.644Z",
   "url": "http://192.168.42.42:8082/word/",
   "surface": "ribbon-leptos prod editor (canvas + #ime-bridge); serialization = woProbe('model')",
   "combos": [
    {
-    "combo": "Alt+Meta+X",
-    "key": "shortcut:Alt+Cmd+X",
+    "combo": "Ctrl+F",
+    "key": "shortcut:Ctrl+F",
     "mutated": false,
     "dialog": false,
     "undone": true,
@@ -2006,8 +2006,8 @@
     "status": "measured"
    },
    {
-    "combo": "Alt+Semicolon",
-    "key": "shortcut:Alt+Semicolon",
+    "combo": "Ctrl+H",
+    "key": "shortcut:Ctrl+H",
     "mutated": false,
     "dialog": false,
     "undone": true,
@@ -2016,148 +2016,8 @@
     "status": "measured"
    },
    {
-    "combo": "Ctrl+0",
-    "key": "shortcut:Ctrl+0",
-    "mutated": false,
-    "dialog": false,
-    "undone": true,
-    "repaired": false,
-    "restored": true,
-    "status": "measured"
-   },
-   {
-    "combo": "Ctrl+Alt+C",
-    "key": "shortcut:Ctrl+Alt+C",
-    "mutated": false,
-    "dialog": false,
-    "undone": false,
-    "repaired": false,
-    "restored": true,
-    "status": "measured"
-   },
-   {
-    "combo": "Ctrl+Alt+Equal",
-    "key": "shortcut:Ctrl+Alt+Equal",
-    "mutated": false,
-    "dialog": false,
-    "undone": true,
-    "repaired": false,
-    "restored": true,
-    "status": "measured"
-   },
-   {
-    "combo": "Ctrl+Alt+Q",
-    "key": "shortcut:Ctrl+Alt+Q",
-    "mutated": false,
-    "dialog": false,
-    "undone": true,
-    "repaired": false,
-    "restored": true,
-    "status": "measured"
-   },
-   {
-    "combo": "Ctrl+Alt+V",
-    "key": "shortcut:Ctrl+Alt+V",
-    "mutated": false,
-    "dialog": false,
-    "undone": false,
-    "repaired": false,
-    "restored": true,
-    "status": "measured"
-   },
-   {
-    "combo": "Ctrl+BracketLeft",
-    "key": "shortcut:Ctrl+BracketLeft",
-    "mutated": false,
-    "dialog": false,
-    "undone": true,
-    "repaired": false,
-    "restored": true,
-    "status": "measured"
-   },
-   {
-    "combo": "Ctrl+BracketRight",
-    "key": "shortcut:Ctrl+BracketRight",
-    "mutated": false,
-    "dialog": false,
-    "undone": true,
-    "repaired": false,
-    "restored": true,
-    "status": "measured"
-   },
-   {
-    "combo": "Ctrl+Escape",
-    "key": "shortcut:Ctrl+Escape",
-    "mutated": false,
-    "dialog": false,
-    "undone": true,
-    "repaired": false,
-    "restored": true,
-    "status": "measured"
-   },
-   {
-    "combo": "Ctrl+Shift+H",
-    "key": "shortcut:Ctrl+Shift+H",
-    "mutated": false,
-    "dialog": false,
-    "undone": true,
-    "repaired": false,
-    "restored": true,
-    "status": "measured"
-   },
-   {
-    "combo": "Ctrl+Shift+P",
-    "key": "shortcut:Ctrl+Shift+P",
-    "mutated": false,
-    "dialog": false,
-    "undone": true,
-    "repaired": false,
-    "restored": true,
-    "status": "measured"
-   },
-   {
-    "combo": "Ctrl+T",
-    "key": "shortcut:Ctrl+T",
-    "mutated": false,
-    "dialog": false,
-    "undone": true,
-    "repaired": false,
-    "restored": true,
-    "status": "measured"
-   },
-   {
-    "combo": "F1",
-    "key": "shortcut:F1",
-    "mutated": false,
-    "dialog": false,
-    "undone": true,
-    "repaired": false,
-    "restored": true,
-    "status": "measured"
-   },
-   {
-    "combo": "F9",
-    "key": "shortcut:F9",
-    "mutated": false,
-    "dialog": false,
-    "undone": false,
-    "repaired": false,
-    "restored": true,
-    "status": "measured"
-   },
-   {
-    "combo": "Meta+O",
-    "key": "shortcut:Cmd+O",
-    "mutated": false,
-    "dialog": false,
-    "undone": true,
-    "repaired": false,
-    "restored": true,
-    "status": "measured"
-   },
-   {
-    "combo": "Meta+W",
-    "key": "shortcut:Cmd+W",
+    "combo": "Ctrl+K",
+    "key": "shortcut:Ctrl+K",
     "mutated": false,
     "dialog": false,
     "undone": true,

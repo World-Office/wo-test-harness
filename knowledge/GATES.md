@@ -181,8 +181,13 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
   canvas click focuses #ime-bridge, verdicts from byte-equal settled
   `woProbe("model")` baselines + caret/`.sel`-excluded chrome fingerprint):
   **all 20 uncovered combos are honest noops** — matched-with-live-acts is
-  54/57 (45 required), acting combos 3/20 (the React-era Ctrl+F/H/K
-  dialog:true entries, preserved not clobbered; fresh leptos-era hits: 0).
+  54/57 (45 required), acting combos 0/20 (CORRECTION 2026-12-14, same
+  evening: the React-era Ctrl+F/H/K dialog:true entries were STALE —
+  fingerprint-diff verified no fresh surface opens on the current build
+  (rail-search pre-exists the keypress); the probe's merge rule now
+  supersedes untagged evidence with any fresh tagged measurement, and
+  build.py refused those entries for promotion anyway (no via tag).
+  Fresh leptos-era hits: 0 — matches the worker's headline claim.
   Consequences: (a) S-WIRE must ADD the bindings; the probe is its
   regression rig — a wired combo then records mutated|dialog with the
   `via: "wo-shortcut-core keyboard phase"` tag and build.py's shortcut L2
