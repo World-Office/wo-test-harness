@@ -167,3 +167,32 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
    re-pointed + 4 honest records + 3 genuinely stale. Over-stating the debt
    6× is how a ledger stops being believed — measure the claim, not the
    archive.
+- **wo-shortcut-core keyboard truth (S-PROBE, 2026-12-14, prod
+  :8082/word/ = ribbon-leptos @9bc363e26)**: the prod editor's ONE keydown
+  surface is the hidden `#ime-bridge` textarea (editor.rs); it ships only
+  the engine set — Ctrl+A/Z/Y/B/I/U + Enter/Backspace/Delete/Tab + arrows/
+  Home/End (ENGINE_CTRL / ENGINE_KEYS) — and **Alt keydowns return to the
+  browser** (`key()` bails on `alt_key()`). There is NO global shortcut
+  dispatcher: Ctrl+F/H/K, Ctrl+Shift+H/P, Ctrl+0/T, Ctrl+Alt+C/Q/V/Equal,
+  Ctrl+BracketLeft/Right, Ctrl+Escape, F1, F9 are toolbar-label hints only
+  (the OO census "matched" verdicts do not imply keyboard wiring — the
+  labels say Ctrl+F; nothing listens). Measured with the keyboard phase
+  (`census/census-wo-shortcuts.cjs`, real `page.keyboard.press` after a
+  canvas click focuses #ime-bridge, verdicts from byte-equal settled
+  `woProbe("model")` baselines + caret/`.sel`-excluded chrome fingerprint):
+  **all 20 uncovered combos are honest noops** — matched-with-live-acts is
+  54/57 (45 required), acting combos 3/20 (the React-era Ctrl+F/H/K
+  dialog:true entries, preserved not clobbered; fresh leptos-era hits: 0).
+  Consequences: (a) S-WIRE must ADD the bindings; the probe is its
+  regression rig — a wired combo then records mutated|dialog with the
+  `via: "wo-shortcut-core keyboard phase"` tag and build.py's shortcut L2
+  merge (dialog-borrowed evidence must carry that via provenance — older
+  captures' dialog flags are another editor's claim) promotes the row
+  (promotion proven on an injected hit; absent the tag, 0 promote and the
+  ledger rebuild is byte-identical); (b) two measured-prod traps for any
+  keyboard probe: an empty-undo-stack Ctrl+Z DELETES one trailing character
+  per press (undo exactly as many mutations as recorded, never blind), and
+  the caret blinks at 530ms / select-all draws `DIV.sel` — exclude both
+  from any chrome fingerprint or every verdict is noise. Honestly L1
+  after this probe: all 20 target combos (each row's noop evidence names
+  the missing binding); Meta-combos carry the census-kept mac-only record.
