@@ -533,6 +533,7 @@ if acts_path.exists():
                 return "ctx:" + m[len("ctx "):].split(" ")[0]
             return "cmd:" + m
         _l2_promoted = 0
+        _l2_dialog = 0
         for _row in ledger.values():
             if 1 <= _row.get("level", 0) < 2 and _row.get("kind") in (
                     "control", "menu-item", "ctx-menu", "shortcut") and _row.get("wo"):
@@ -545,6 +546,15 @@ if acts_path.exists():
                 if _dlg_row and _hit and not _hit.get("dialog"):
                     _hit = None
                 _src = _k or ""
+                # S-PROBE (wo-shortcut-core): a shortcut ACTS when the key
+                # mutated the document OR opened a dialog/panel (Ctrl+K's
+                # dialog is the act). Dialog-borrowed evidence must be REAL —
+                # only a hit recorded by the current-editor keyboard probe
+                # (via tag "keyboard phase") counts; an older capture's
+                # dialog flag is another editor's claim, not this one's.
+                _kdlg = (_row.get("kind") == "shortcut" and _hit
+                         and _hit.get("dialog") and not _hit.get("mutated")
+                         and "keyboard phase" in str(_hit.get("via") or _hit.get("evidence") or ""))
                 if not (_hit and _hit.get("mutated")) and _row.get("kind") == "shortcut":
                     # transitivity: combo -> command -> acts
                     _combo = _canon_combo(_row["wo"].get("match", ""))
@@ -552,14 +562,22 @@ if acts_path.exists():
                     if _c and _acts.get("cmd:" + _c, {}).get("mutated"):
                         _src = "cmd:" + _c
                         _hit = _acts.get("cmd:" + _c)
+                        _kdlg = False
                 if _hit and _hit.get("mutated"):
                     _row["level"] = 2
                     _row.setdefault("evidence", []).append(
                         "L2 acts (live probe %s): %s mutated #editor DOM: %s" % (
                             _row.get("where", "?"), _src, str(_hit.get("evidence"))[:90]))
                     _l2_promoted += 1
-        print("  L2 merge: %d rows promoted (acts probe: %d mutated surfaces)" % (
-            _l2_promoted, sum(1 for v in _acts.values() if v.get("mutated"))))
+                elif _kdlg:
+                    _row["level"] = 2
+                    _row.setdefault("evidence", []).append(
+                        "L2 acts (keyboard phase, prod editor): %s opened a surface (dialog/panel, no doc mutation): %s" % (
+                            _src, str(_hit.get("evidence"))[:110]))
+                    _l2_dialog += 1
+        print("  L2 merge: %d rows promoted, %d of them via a keyboard-phase dialog surface (acts probe: %d mutated surfaces)" % (
+            _l2_promoted + _l2_dialog, _l2_dialog,
+            sum(1 for v in _acts.values() if v.get("mutated"))))
 
 # ------------------------------------------------- L2 merge (contract results)
 # The parity runner (server/tests/parity/run-parity.cjs) proves L2 the same

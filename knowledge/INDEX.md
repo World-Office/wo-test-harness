@@ -278,3 +278,20 @@ GATES.md "A gate that CANNOT START must fail loudly")
   RUSTUP_HOME=/home/weiss/.rustup CARGO_HOME=/home/weiss/.cargo` before a
   measurement run; common.sh / parity-report.sh do the Playwright fallback
   themselves, the four `gate/effect.sh` cohorts do NOT.
+- wo-shortcut-core keyboard acts phase (S-PROBE, 2026-12-14):
+  `census/census-wo-shortcuts.cjs` is the shortcut census's keyboard half —
+  it measures the prod ribbon-leptos editor's REAL trusted key events
+  (canvas click focuses `#ime-bridge`, the only keydown surface;
+  serialization truth `woProbe("model")`) and merges into
+  `census/census/census-wo-acts.json` without clobbering click-era results
+  (monotone: an existing mutated|dialog entry wins; fresh truth lives in
+  the capture's `keyboardProbe` block). Measured: all 20 uncovered OO
+  shortcut combos honest noops — the editor ships no shortcut bindings
+  beyond the engine set (Ctrl+A/Z/Y/B/I/U + nav); build.py's shortcut L2
+  merge now also accepts a dialog/panel surface, but ONLY from a hit that
+  carries the `via: wo-shortcut-core keyboard phase` provenance tag (an
+  older capture's dialog flag is another editor's claim — the 3 React-era
+  Ctrl+F/H/K dialog rows keep their levels from their own evidence, no new
+  promotion; rebuild byte-identical). See GATES.md for the two measured
+  probe traps (empty-stack Ctrl+Z eats a character; caret/.sel chrome
+  noise) and the S-WIRE hand-off.
