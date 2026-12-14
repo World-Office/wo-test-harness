@@ -147,6 +147,45 @@ GATES.md "A gate that CANNOT START must fail loudly")
   it — its manifests ARE the contract), and roundtrip.cjs (L3) has never run on
   it; word-dom's compose deploy mount is still to do (compose lists the five
   ro-mounts — W-PARITY's note).
+- Ledger stale-evidence guard (L-DETECT, ledger truth 1/3, 2026-12-14,
+  leptos-port 65b07d5d2): THE ONE RULE is now a runnable guard —
+  `census/ledger/stale-evidence.check.py` fails when a row's **LATEST
+  evidence entry** cites a selector the current editor does not have
+  (stale string = contains `.ribbon-tab`, or a `btn-` selector with no
+  'leptos' in it; the 18 stale-string rows break down as 12 already
+  re-pointed — history, not claims — 4 honest records, 3 genuinely stale).
+  Exemptions are explicit and narrow: a latest entry saying 'registered
+  park' / 'declared divergence' / 'declared quirk' is an honest record of a
+  decision (a loose match on the word 'retired' was measured to exempt 7
+  genuine claims — never widen it). Cited ids are cross-checked against
+  `ribbon-leptos/src` + `editor-common/src/ribbon/specs` before failing:
+  quoted occurrences count, bare ones only outside comment lines —
+  `ops/spell.rs`'s Phase-0 ledger-awareness comment NAMES the ledger item
+  `statusbar.btn-doc-spell` while its status says "not available — no
+  dictionaries are embedded"; a comment naming a ledger row is not a live
+  control. PROVEN red two ways: on the pre-re-point ledger it is RED on
+  exactly the 3 real rows, and `--inject` runs 3 self-test cases (red on an
+  injected `btn-ldetect-stale-probe` latest entry naming it; a registered
+  park stays green; a 'retired'-worded dead selector still fails). The 3
+  rows re-pointed at controls that exist (measured: the Leptos status bar
+  has NO language/spell/review item — statusbar.rs; the capabilities live on
+  the ribbon, word-ribbon.ts set-document-language :20 / spell-checking :27
+  / track-changes :35, Draw tab draw-language-select :888 /
+  draw-spell-checking :913 / draw-track-changes :927): statusbar.btn-doc-lang
+  → Home `set-document-language`, statusbar.btn-doc-spell → Home
+  `spell-checking`, statusbar.btn-doc-review → Home `track-changes`, each
+  demoted L2→L1 by a build.py `_SB_RESCORE` pass (drift-checked against the
+  census-wo-leptos capture) with fresh sweep evidence (word ribbon sweep
+  2026-12-14, gate/gaps.sh rc=0, GAPS 0 of 206 controls, all three PASS with
+  real-bus acks) and the caveats carried verbatim — language: the ack itself
+  reads "a display value only — the engine has no language model"; spell:
+  host-only toggle, no dictionaries embedded (ops/spell.rs); review:
+  toggle-track-changes flips `w:trackRevisions` (ops/revisions.rs). Levels
+  L1 324→327, L2 143→140. Campaign-HOME gotchas for the sweep: trunk needs
+  the wasm32 target in the CAMPAIGN rustup home (`rustup target add
+  wasm32-unknown-unknown --toolchain <tc>`) AND
+  `PLAYWRIGHT_BROWSERS_PATH=/home/weiss/.cache/ms-playwright` or the probe
+  dies at browserType.launch.
 - AI: `gate/ai-roundtrip.sh` ALL PASS; provider default
   `AI_BASE_URL=http://192.168.42.20:4000/v1` (single litellm, no new gateway;
   key via `AI_API_KEY`/`LITELLM_API_KEY`); endpoints `GET /ai/config`,
