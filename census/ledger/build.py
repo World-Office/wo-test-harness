@@ -2661,6 +2661,150 @@ print("  L-CONTRACT dialog truth: %d rows re-pointed at the live Insert-tab "
       "2 declared non-dialogs: comment/textfromfile; levels kept)"
       % (_lc_rep, len(_LC_PENDING)))
 
+# ------------- level reconcile (L-RESCORE, ledger truth 3/3, 2026-12-14) ---
+# L-CONTRACT re-pointed five dialog rows and left the LEVEL call to this
+# pass ("the demotion of a dialog the current editor does not have is ledger
+# truth 3/3's call"). The ONE RULE decides it: a row's claim is its LATEST
+# evidence entry, and that entry is what the level must state. Three rows
+# carry "NOT SHIPPED / NOT a dialog on the Leptos editor" as their newest
+# entry while still claiming L4 fidelity-at-parity — an L4 the current
+# editor cannot cash (0/N contract keys carried; the legacy L4 evidence —
+# table/image/pagenumber-dialog-l4.test.mjs, 2026-11-16 — probed the
+# RETIRED React editor's dialogs, its own text cites the #btn-* selectors).
+# Two more rows overstate in the other direction: an L2 "acts" whose
+# re-point came back UNRESOLVED (no live counterpart at all) and an L3
+# "persists" whose roundtrip evidence is declared STALE with the control
+# absent from the current ribbon. Demote each to the level its latest
+# evidence can actually cash, with the reason on the row:
+#   - L4 → L1 (table/image/pagenumber): the live Insert-tab control exists
+#     (sweep-acked) — surface is real; the dialog is not. L4 stays reserved
+#     for dialogs carried at parity (the leptos-contract rule: parity=true
+#     → L4; these rows are parity=false, shipped=false).
+#   - L2 → L0 (statusbar.status-btn-multiple-pages): no counterpart on the
+#     current editor at all (P-LEDGER measured: statusbar.rs has no
+#     multipage item; the sweep drives all 206 live controls) — the
+#     capability lives on the VIEW tab and view.multiple-pages claims it.
+#   - L3 → L0 (table.convert-text-to-table): the stale pass kept the level
+#     "pending a drivable probe"; pending is not persists — zero
+#     Convert-Text-to-Table controls exist in ribbon-leptos/src (measured),
+#     so nothing on the current editor can even attempt the behaviour.
+# The 27 other L1 rows whose EARLIER evidence says "L2 acts (contract
+# PASS)" need NO change: their LATEST entry is the P-LEDGER demotion note
+# naming the live control — the L2 line is history, not the claim (that
+# reading IS the over-count lesson: the first stale-evidence pass tested
+# ANY evidence entry and reported 18 stale rows; testing only the LATEST
+# entry reports the 3 real ones). word-dom.flows.gate stays L2: its latest
+# entry already argues NOT L3 / NOT L4 with reasons.
+_LR_RESCORE = {
+    "dialog.table-dialog.l4": (
+        "insert", "insert-table",
+        "L4→L1: the LATEST evidence is the claim and it records the current "
+        "Leptos editor does not open a table dialog (leptos-contract:table "
+        "pending golden, 0/4 keys carried, shipped=false; every grid pick "
+        "inserts a FIXED 2×2 — ribbon/ops/structure.rs takes no size "
+        "parameter); the demoted L4 was earned by the retired React "
+        "editor's dialog (table-dialog-l4.test.mjs 2026-11-16, #btn-table). "
+        "What exists: live control id='insert-table' on tab:insert, "
+        "sweep-acked — surface, not dialog fidelity"),
+    "dialog.image-dialog.l4": (
+        "insert", "insert-image",
+        "L4→L1: the LATEST evidence is the claim and it records the current "
+        "Leptos editor does not open an image dialog (leptos-contract:image "
+        "pending golden, 0/77 keys carried, shipped=false; Insert > Image is "
+        "the ribbon's inline picture panel, ribbon/ops/shapes.rs, and the "
+        "right-rail image settings renders disabled); the demoted L4 was "
+        "earned by the retired React editor's dialog (image-dialog-l4."
+        "test.mjs 2026-11-16, #btn-image). What exists: live control "
+        "id='insert-image' on tab:insert, sweep-acked — surface, not "
+        "dialog fidelity"),
+    "dialog.pagenumber-dialog.l4": (
+        "insert", "insert-page-number",
+        "L4→L1: the LATEST evidence is the claim and it records the current "
+        "Leptos editor does not open a page-number dialog "
+        "(leptos-contract:pagenumber pending golden, 0/4 keys carried, "
+        "shipped=false; Insert > Header & Footer > Page Number runs the "
+        "engine op directly — no start-at/format controls, "
+        "ribbon/ops/fields.rs); the demoted L4 was earned by the retired "
+        "React editor's dialog (pagenumber-dialog-l4.test.mjs, "
+        "#btn-pagenumber). What exists: live control id='insert-page-number'"
+        " on tab:insert, sweep-acked — surface, not dialog fidelity"),
+    "statusbar.status-btn-multiple-pages": (
+        None,
+        "L2→L0: the LATEST evidence is the claim and it is the P-LEDGER "
+        "UNRESOLVED verdict — the retired React statusbar selector has no "
+        "counterpart on the current Leptos editor (statusbar.rs ships "
+        "status/statusbar/status-fit-page/status-fit-width/status-page/"
+        "status-words/status-zoom/status-zoom-in/status-zoom-out only; the "
+        "word ribbon sweep GAPS 0 of 206 confirms no multiple-pages item). "
+        "The capability lives on the VIEW tab (view-multiple-pages, "
+        "spec.rs) and the view.multiple-pages row claims it — this row "
+        "claimed the statusbar item, which is gone; L0 missing is the "
+        "honest level, the retired match kept only for traceability"),
+    "table.convert-text-to-table": (
+        None,
+        "L3→L0: the LATEST evidence is the claim and it declares the "
+        "roundtrip evidence STALE — probes ['convertTextToTable'] were "
+        "never re-driven on the Leptos editor, and no Convert-Text-to-Table "
+        "control exists on the current ribbon (measured: zero hits in "
+        "ribbon-leptos/src; the sweep drives all 206 live controls). "
+        "'persists through the roundtrip' was measured only on the retired "
+        "React editor (cmd convertTextToTable + the #ttt-sep dialog); "
+        "claiming it today would overstate the engine — L0 missing pending "
+        "a drivable probe"),
+}
+_lr_l4 = _lr_l0 = 0
+for _fid, _spec in _LR_RESCORE.items():
+    _tab = _spec[0]
+    _rid = _spec[1] if len(_spec) > 2 else None
+    _why = _spec[-1]
+    _row = ledger.get(_fid)
+    if _row is None:
+        raise SystemExit("ledger: L-RESCORE maps missing row %s — update "
+                         "_LR_RESCORE in ledger/build.py" % _fid)
+    if _tab is not None:
+        # a live control is claimed — re-validate it against the capture so
+        # an editor drift fails HERE instead of shipping a dead re-point
+        if _rid not in _live.get(_tab, {}):
+            raise SystemExit(
+                "ledger: L-RESCORE maps %s onto '%s' but the live capture "
+                "(%s) has no such control on tab %s — the editor grew the "
+                "dialog: re-score the row ABOVE L1 and update _LR_RESCORE "
+                "in ledger/build.py" % (_fid, _rid, _LEPTOS_CAPTURE, _tab))
+        _prev = _row["level"]
+        _row["level"] = 1
+        _lr_l4 += 1
+    else:
+        # L0 demotions stand on an ABSENCE measurement — drift-guard on the
+        # exact prior state my reason cites, so a change (the control turns
+        # up / the probe gets driven) fails loud instead of shipping a stale L0
+        if _fid == "statusbar.status-btn-multiple-pages":
+            _anchored = any("surface re-score UNRESOLVED" in str(e)
+                            for e in _row.get("evidence", []))
+            _gone = "the editor grew the control: re-score the row ABOVE L0"
+        else:
+            _anchored = any("L3 evidence STALE" in str(e)
+                            for e in _row.get("evidence", []))
+            _gone = "the probe was re-driven on the Leptos editor: re-score"
+        if not _anchored:
+            raise SystemExit("ledger: L-RESCORE demotes %s to L0 because the "
+                             "latest evidence records the absence, but that "
+                             "anchor is gone — %s and update _LR_RESCORE in "
+                             "ledger/build.py" % (_fid, _gone))
+        _prev = _row["level"]
+        _row["level"] = 0
+        _lr_l0 += 1
+    _row.setdefault("evidence", []).append(
+        "level reconcile (L-RESCORE, ledger truth 3/3): %s%s"
+        % (_why, "" if _prev == (1 if _tab is not None else 0) else
+           " (from L%d)" % _prev))
+print("  L-RESCORE level reconcile: %d dialog rows L4→L1 (NOT SHIPPED on the "
+      "current editor), %d rows →L0 (no live counterpart / stale-only "
+      "evidence); the 27 demoted L1 rows keep their levels — their LATEST "
+      "evidence already names the live control (the 'L2 acts' lines are "
+      "history, not claims)"
+      % (_lr_l4, _lr_l0))
+
+
 out = HERE / "ledger.json"
 new_ledger = {"version": 1, "generated": __import__("datetime").datetime.now().isoformat(),
               "levels": ["L0 missing", "L1 surface", "L2 acts", "L3 persists", "L4 fidelity"],
@@ -2736,7 +2880,10 @@ md.append(f"- re-pointed onto live census-wo-leptos controls: {_rs_rep} "
           f"contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the "
           f"current editor until re-probed)")
 md.append(f"- leptos-contract L4 rows re-pointed, level kept: {_rs_prot}")
-md.append(f"- unresolved on the current editor (level kept, written reason in the row): "
+_lr_unres = [(i, (ledger.get(i) or {}).get("level")) for i in _rs_unres_ids]
+md.append(f"- unresolved on the current editor (written reason in the row; "
+          f"level per L-RESCORE's reconcile: "
+          f"{', '.join('%s L%s' % (i, l) for i, l in _lr_unres) or 'n/a'}): "
           f"{_rs_unres}{(' — ' + ', '.join(_rs_unres_ids)) if _rs_unres_ids else ''}")
 md.append(f"- level counts before → after: "
           + " · ".join(f"L{lv} {_rs_before['L%d' % lv]}→{_rs_after['L%d' % lv]}"

@@ -149,3 +149,21 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
    PORT afterwards (`ss -ltnp | grep :<port>`), never `pkill -f wo-docserver`
    — the pattern matches your own shell when the cmdline names the binary or
    data dir.
+
+7. Ledger evidence law (L-DETECT + L-RESCORE, ledger truth 1/3–3/3): a
+   ledger row's claim is its **LATEST evidence entry** — an older stale line
+   is history, not a false claim; a 'registered park' / 'declared
+   divergence' / 'declared quirk' latest entry is an honest record of a
+   decision, not a live capability claim; and every latest entry must name a
+   control that exists on the current editor
+   (`census/ledger/stale-evidence.check.py` enforces the selector half). The
+   level must state what the latest entry can cash: L-RESCORE demoted the 3
+   NOT-SHIPPED dialog rows (table/image/pagenumber — the current editor
+   never opens those dialogs, 0/N contract keys) L4→L1, and 2 rows to L0
+   (status-btn-multiple-pages: UNRESOLVED re-point, no live counterpart;
+   convert-text-to-table: declared-STALE roundtrip, no live control). THE
+   OVER-COUNT LESSON: the first pass reported 18 "stale" rows because it
+   tested ANY evidence entry; testing only the LATEST entry gives 12 already
+   re-pointed + 4 honest records + 3 genuinely stale. Over-stating the debt
+   6× is how a ledger stops being believed — measure the claim, not the
+   archive.
