@@ -397,15 +397,15 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **dialog.speech-dialog.l4** [dialog] (3 OO fields) → WO: speech-l4 (speech-dialog-l4.test.mjs)
 
 ## statusbar — 10 features (L0:0 L1:0 L3:0)
+- 🔲 L1 **statusbar.btn-doc-lang** [statusbar-item] → WO: set-document-language
+- 🔲 L1 **statusbar.btn-doc-spell** [statusbar-item] → WO: spell-checking
+- 🔲 L1 **statusbar.btn-doc-review** [statusbar-item] → WO: track-changes
 - 🔲 L1 **statusbar.btn-zoom-topage** [statusbar-item] → WO: status-fit-page
 - 🔲 L1 **statusbar.btn-zoom-towidth** [statusbar-item] → WO: status-fit-width
 - 🔲 L1 **statusbar.btn-zoom-down** [statusbar-item] → WO: status-zoom-out
 - 🔲 L1 **statusbar.btn-zoom-up** [statusbar-item] → WO: status-zoom-in
 - ✅ L2 **statusbar.word-count** [statusbar-item] → WO: sb-word-count
 - ✅ L2 **statusbar.english-united-states** [statusbar-item] → WO: sb-lang
-- ✅ L2 **statusbar.btn-doc-lang** [statusbar-item] → WO: sb-lang
-- ✅ L2 **statusbar.btn-doc-spell** [statusbar-item] → WO: sb-doc-spell
-- ✅ L2 **statusbar.btn-doc-review** [statusbar-item] → WO: sb-track-changes
 - ✅ L2 **statusbar.status-btn-multiple-pages** [statusbar-item] → WO: btn-multipage
 
 ## shortcuts — 62 features (L0:0 L1:25 L3:0)

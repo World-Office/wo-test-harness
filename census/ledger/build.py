@@ -2404,6 +2404,83 @@ print("  Leptos surface re-score (census-wo-leptos %s, %d tabs / %d controls): "
       % (_wo_leptos.get("capturedAt", "?"), len(_wo_leptos.get("tabs", {})), _live_controls,
          _rs_rep + _rs_prot + _rs_unres, _rs_rep, _rs_down, _rs_prot, _rs_unres))
 
+# ------------- statusbar lang/spell/review re-point (L-DETECT, 2026-12-14) ---
+# The three statusbar rows escaped the P-LEDGER pass above (their retired
+# matches are sb-*, which _RETIRED_RE does not cover), and their only
+# evidence — "L2 acts (contract PASS): … asserted via parity runner" —
+# probed the RETIRED React statusbar (contract ranAt 2026-11-21). The
+# current Leptos status bar has no language/spell/review item
+# (ribbon/statusbar.rs ids: status, statusbar, status-fit-page,
+# status-fit-width, status-page, status-words, status-zoom, status-zoom-in,
+# status-zoom-out); the capabilities live on the RIBBON under different ids
+# (word-ribbon.ts: set-document-language :20, spell-checking :27,
+# track-changes :35; draw-language-select :888, draw-spell-checking :913,
+# draw-track-changes :927).
+#
+# Re-point at the live ribbon controls and demote to L1: the word ribbon
+# sweep (gate/gaps.sh over gate/sweep.cjs, 2026-12-14, GAPS 0 of 206
+# controls) drives each control through the real bus and its answer is ok —
+# surface + bus ack, not a document-effect assertion. The sweep's caveats
+# are carried verbatim, never upgraded:
+#   - language: the ack itself says "a display value only — the engine has
+#     no language model" (ribbon/ops/lang.rs); the Draw tab carries
+#     draw-language-select / draw-set-language;
+#   - spell: host-only toggle — no dictionaries are embedded, so no actual
+#     spelling is checked (ribbon/ops/spell.rs); Draw tab:
+#     draw-spell-checking;
+#   - review: toggle-track-changes flips w:trackRevisions in the engine
+#     (ribbon/ops/revisions.rs); the Collaboration tab carries the same
+#     control.
+# The re-pointed (latest) evidence deliberately does not repeat the retired
+# selector names: the latest entry IS the row's claim and must name
+# something that exists (ledger/stale-evidence.check.py, L-DETECT).
+_SB_RESCORE = {
+    "statusbar.btn-doc-lang": ("home", "set-document-language",
+                               "the ack reads 'setDocumentLanguage ok (en-US — "
+                               "a display value only — the engine has no "
+                               "language model)' and the dialog carries that "
+                               "wording (ribbon/ops/lang.rs); the Draw tab "
+                               "carries draw-language-select / "
+                               "draw-set-language"),
+    "statusbar.btn-doc-spell": ("home", "spell-checking",
+                                "host-only toggle — no dictionaries are "
+                                "embedded, so no actual spelling is checked "
+                                "(ribbon/ops/spell.rs); the Draw tab carries "
+                                "draw-spell-checking"),
+    "statusbar.btn-doc-review": ("home", "track-changes",
+                                 "toggle-track-changes flips w:trackRevisions "
+                                 "in the engine (ribbon/ops/revisions.rs); "
+                                 "the Collaboration tab carries the same "
+                                 "control"),
+}
+_sb_rep = 0
+for _fid, (_tab, _rid, _extra) in _SB_RESCORE.items():
+    _row = ledger.get(_fid)
+    if _row is None:
+        raise SystemExit("ledger: statusbar re-score maps missing row %s — "
+                         "update _SB_RESCORE in ledger/build.py" % _fid)
+    if _rid not in _live.get(_tab, {}):
+        raise SystemExit(
+            "ledger: statusbar re-score maps %s onto '%s' but the live "
+            "capture (%s) has no such control on %s — the editor drifted; "
+            "re-capture (census-wo.cjs) and update _SB_RESCORE in "
+            "ledger/build.py" % (_fid, _rid, _LEPTOS_CAPTURE, _tab))
+    _sb_label = _live[_tab][_rid]
+    _sb_prev = _row["level"]
+    _row["wo"] = {"match": _rid, "where": "tab:" + _tab}
+    _row["level"] = 1
+    _row.setdefault("evidence", []).append(
+        "level re-score L%d→L1 (word ribbon sweep 2026-12-14, gate/gaps.sh "
+        "rc=0, GAPS 0 of 206 controls): the current Leptos status bar has "
+        "no such item (ribbon/statusbar.rs) — the capability lives on the "
+        "ribbon: live control id='%s' (label '%s') on the %s tab, sweep "
+        "PASS, answer ok (real bus ack) — %s; only SURFACE + bus ack "
+        "proven, behaviour not re-proven by a document-effect probe"
+        % (_sb_prev, _rid, _sb_label, _tab, _extra))
+    _sb_rep += 1
+print("  statusbar lang/spell/review re-point: %d rows -> live ribbon "
+      "controls (L2→L1, sweep-acked, caveats carried)" % _sb_rep)
+
 out = HERE / "ledger.json"
 new_ledger = {"version": 1, "generated": __import__("datetime").datetime.now().isoformat(),
               "levels": ["L0 missing", "L1 surface", "L2 acts", "L3 persists", "L4 fidelity"],

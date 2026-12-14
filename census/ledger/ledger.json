@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-14T10:27:59.967646",
+ "generated": "2026-12-14T20:13:06.206881",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -5053,12 +5053,13 @@
     }
    ],
    "wo": {
-    "match": "sb-lang",
-    "where": "statusbar"
+    "match": "set-document-language",
+    "where": "tab:home"
    },
-   "level": 2,
+   "level": 1,
    "evidence": [
-    "L2 acts (contract PASS): statusbar.btn-doc-lang asserted via parity runner"
+    "L2 acts (contract PASS): statusbar.btn-doc-lang asserted via parity runner",
+    "level re-score L2→L1 (word ribbon sweep 2026-12-14, gate/gaps.sh rc=0, GAPS 0 of 206 controls): the current Leptos status bar has no such item (ribbon/statusbar.rs) — the capability lives on the ribbon: live control id='set-document-language' (label 'English – United States') on the home tab, sweep PASS, answer ok (real bus ack) — the ack reads 'setDocumentLanguage ok (en-US — a display value only — the engine has no language model)' and the dialog carries that wording (ribbon/ops/lang.rs); the Draw tab carries draw-language-select / draw-set-language; only SURFACE + bus ack proven, behaviour not re-proven by a document-effect probe"
    ]
   },
   {
@@ -5072,12 +5073,13 @@
     }
    ],
    "wo": {
-    "match": "sb-doc-spell",
-    "where": "statusbar"
+    "match": "spell-checking",
+    "where": "tab:home"
    },
-   "level": 2,
+   "level": 1,
    "evidence": [
-    "L2 acts (contract PASS): statusbar.btn-doc-spell asserted via parity runner"
+    "L2 acts (contract PASS): statusbar.btn-doc-spell asserted via parity runner",
+    "level re-score L2→L1 (word ribbon sweep 2026-12-14, gate/gaps.sh rc=0, GAPS 0 of 206 controls): the current Leptos status bar has no such item (ribbon/statusbar.rs) — the capability lives on the ribbon: live control id='spell-checking' (label 'Spell checking') on the home tab, sweep PASS, answer ok (real bus ack) — host-only toggle — no dictionaries are embedded, so no actual spelling is checked (ribbon/ops/spell.rs); the Draw tab carries draw-spell-checking; only SURFACE + bus ack proven, behaviour not re-proven by a document-effect probe"
    ]
   },
   {
@@ -5091,12 +5093,13 @@
     }
    ],
    "wo": {
-    "match": "sb-track-changes",
-    "where": "statusbar"
+    "match": "track-changes",
+    "where": "tab:home"
    },
-   "level": 2,
+   "level": 1,
    "evidence": [
-    "L2 acts (contract PASS): statusbar.btn-doc-review asserted via parity runner"
+    "L2 acts (contract PASS): statusbar.btn-doc-review asserted via parity runner",
+    "level re-score L2→L1 (word ribbon sweep 2026-12-14, gate/gaps.sh rc=0, GAPS 0 of 206 controls): the current Leptos status bar has no such item (ribbon/statusbar.rs) — the capability lives on the ribbon: live control id='track-changes' (label 'Track changes') on the home tab, sweep PASS, answer ok (real bus ack) — toggle-track-changes flips w:trackRevisions in the engine (ribbon/ops/revisions.rs); the Collaboration tab carries the same control; only SURFACE + bus ack proven, behaviour not re-proven by a document-effect probe"
    ]
   },
   {
