@@ -17,8 +17,8 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - retired-selector rows found: 58
 - re-pointed onto live census-wo-leptos controls: 55 (of which 32 dropped to L1: their L2/L3 evidence probed the retired editor — contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the current editor until re-probed)
 - leptos-contract L4 rows re-pointed, level kept: 2
-- unresolved on the current editor (level kept, written reason in the row): 1 — statusbar.status-btn-multiple-pages
-- level counts before → after: L0 0→0 · L1 209→241 · L2 256→224 · L3 35→35 · L4 44→44.
+- unresolved on the current editor (written reason in the row; level per L-RESCORE's reconcile: statusbar.status-btn-multiple-pages L0): 1 — statusbar.status-btn-multiple-pages
+- level counts before → after: L0 0→0 · L1 210→242 · L2 256→224 · L3 34→34 · L4 44→44.
 - rows still citing a retired React selector in wo.match: 1
 
 ## Dialog contract truth (L-CONTRACT, ledger truth 2/3)
@@ -169,6 +169,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - 🔲 L1 **shortcut.inserttab** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.insertequation** [shortcut] → WO: Ctrl+Alt+=
 - 🔲 L1 **shortcut.horizontalellipsis** [shortcut] → WO: Alt+;
+- 🔲 L1 **dialog.pagenumber-dialog.l4** [dialog] (3 OO fields) → WO: insert-page-number
 - ✅ L2 **insert.breaks** [control] → WO: Breaks
 - ✅ L2 **insert.text-box** [control] → WO: insertTextbox
 - ✅ L2 **insert.text-art** [control] → WO: insertTextart
@@ -210,9 +211,9 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **insert.dlg-symbol** [dialog] (2 OO fields) → WO: symbol-dialog
 - ✅ L4 **dialog.symbol-dialog.l4** [dialog] (5 OO fields) → WO: symbol-dialog (symbol-dialog-l4.test.mjs)
 - ✅ L4 **dialog.hr-settings-dialog.l4** [dialog] (4 OO fields) → WO: hr-settings-l4 (hr-settings-dialog-l4.test.mjs)
-- ✅ L4 **dialog.pagenumber-dialog.l4** [dialog] (3 OO fields) → WO: insert-page-number
 
-## table — 17 features (L0:0 L1:7 L3:3)
+## table — 17 features (L0:0 L1:8 L3:2)
+- ❌ L0 **table.convert-text-to-table** [menu-item] → WO: Convert Text to Table…
 - 🔲 L1 **table.draw-table** [menu-item] → WO: Draw table
 - 🔲 L1 **table.erase-table** [menu-item] → WO: Erase table
 - 🔲 L1 **ctx.merge-cells** [ctx-menu] → WO: ctx data-ctx=TableMergeCells
@@ -220,21 +221,20 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - 🔲 L1 **ctx.distribute-rows** [ctx-menu] → WO: ctx data-ctx=DistributeRows -> distributeTableRows (equalize row heights)
 - 🔲 L1 **ctx.distribute-columns** [ctx-menu] → WO: ctx data-ctx=DistributeColumns -> distributeTableColumns (equalize column widths)
 - 🔲 L1 **ctx.several-rows-columns** [ctx-menu] → WO: table-ops dialog Insert several rows/cols (op-apply-rows/op-apply-cols; insertTableRow/Col count)
+- 🔲 L1 **dialog.table-dialog.l4** [dialog] (2 OO fields) → WO: insert-table
 - ✅ L2 **table.table-of-contents** [control] → WO: updatetoc-dialog
 - ✅ L2 **table.update-table** [control] → WO: updateToc
 - ✅ L2 **table.table-of-figures** [control] → WO: tableoffigures-dialog
 - ✅ L3 **table.table** [control] → WO: Table ▾
 - ✅ L3 **table.insert-custom-table** [menu-item] → WO: insert-table
-- ✅ L3 **table.convert-text-to-table** [menu-item] → WO: Convert Text to Table…
 - ✅ L4 **table.dlg-table-of-figures** [dialog] (7 OO fields) → WO: tableoffigures-dialog
 - ✅ L4 **table.dlg-table-of-contents** [dialog] (7 OO fields) → WO: toc-dialog
-- ✅ L4 **dialog.table-dialog.l4** [dialog] (2 OO fields) → WO: insert-table
 - ✅ L4 **dialog.text-to-table-dialog.l4** [dialog] (3 OO fields) → WO: text-to-table-l4 (texttotable-dialog-l4.test.mjs)
 
 ## image — 3 features (L0:0 L1:1 L3:0)
 - 🔲 L1 **image.image** [control] → WO: insert-image
+- 🔲 L1 **dialog.image-dialog.l4** [dialog] (3 OO fields) → WO: insert-image
 - ✅ L2 **image.photo-editor** [control] → WO: photoEditor
-- ✅ L4 **dialog.image-dialog.l4** [dialog] (3 OO fields) → WO: insert-image
 
 ## chart — 20 features (L0:0 L1:17 L3:0)
 - 🔲 L1 **chart.chart** [control] → WO: insert-chart
@@ -405,6 +405,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **dialog.speech-dialog.l4** [dialog] (3 OO fields) → WO: speech-l4 (speech-dialog-l4.test.mjs)
 
 ## statusbar — 10 features (L0:0 L1:0 L3:0)
+- ❌ L0 **statusbar.status-btn-multiple-pages** [statusbar-item] → WO: btn-multipage
 - 🔲 L1 **statusbar.btn-doc-lang** [statusbar-item] → WO: set-document-language
 - 🔲 L1 **statusbar.btn-doc-spell** [statusbar-item] → WO: spell-checking
 - 🔲 L1 **statusbar.btn-doc-review** [statusbar-item] → WO: track-changes
@@ -414,7 +415,6 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - 🔲 L1 **statusbar.btn-zoom-up** [statusbar-item] → WO: status-zoom-in
 - ✅ L2 **statusbar.word-count** [statusbar-item] → WO: sb-word-count
 - ✅ L2 **statusbar.english-united-states** [statusbar-item] → WO: sb-lang
-- ✅ L2 **statusbar.status-btn-multiple-pages** [statusbar-item] → WO: btn-multipage
 
 ## shortcuts — 62 features (L0:0 L1:25 L3:0)
 - 🔲 L1 **shortcut.zoom100** [shortcut] → WO: Ctrl+0

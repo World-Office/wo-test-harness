@@ -186,6 +186,48 @@ GATES.md "A gate that CANNOT START must fail loudly")
   wasm32-unknown-unknown --toolchain <tc>`) AND
   `PLAYWRIGHT_BROWSERS_PATH=/home/weiss/.cache/ms-playwright` or the probe
   dies at browserType.launch.
+- Ledger level reconcile (L-RESCORE, ledger truth 3/3, 2026-12-14, harness
+  tf/L-RESCORE): the ONE RULE applied to levels — a row's claim is its
+  **LATEST evidence entry**, so the level must state what THAT entry can
+  cash. Five rows carried a level their latest evidence retracted; all fixed
+  by a build.py `_LR_RESCORE` pass (drift-guarded: the L4→L1 trio
+  re-validates the live control against the census-wo-leptos capture, the
+  L0 pair anchors on the exact absence measurement and fails loud if it
+  disappears):
+  - dialog.table-dialog.l4 / dialog.image-dialog.l4 /
+    dialog.pagenumber-dialog.l4 **L4→L1** — their latest evidence is
+    L-CONTRACT's NOT SHIPPED verdict (leptos-contract pending goldens, 0/4 ·
+    0/77 · 0/4 keys carried, shipped=false; the current editor never opens
+    those dialogs — the engine's insert-table arm takes no size parameter,
+    Insert>Image is the inline picture panel, page number runs the op
+    directly). The L4 they carried was earned by the RETIRED React editor's
+    dialog probes (2026-11-16, `#btn-*` selectors). L4 stays reserved for
+    parity=true dialogs; the live Insert-tab controls (insert-table /
+    insert-image / insert-page-number, sweep-acked) are the honest L1.
+  - statusbar.status-btn-multiple-pages **L2→L0** — P-LEDGER's re-point came
+    back UNRESOLVED (no counterpart; statusbar.rs ships no multipage item,
+    sweep GAPS 0 of 206); the capability lives on the view tab and
+    view.multiple-pages claims it. L0 missing is the honest level; the
+    retired match is kept only for traceability.
+  - table.convert-text-to-table **L3→L0** — its only roundtrip evidence is
+    declared STALE (probes `['convertTextToTable']` never re-driven on the
+    Leptos editor) and zero Convert-Text-to-Table controls exist in
+    ribbon-leptos/src (measured); "pending a drivable probe" is not
+    "persists".
+  NOT changed, deliberately: the 27 L1 rows whose EARLIER evidence says
+  "L2 acts (contract PASS)" — their latest entry is the P-LEDGER demotion
+  note naming the live control, so the L2 line is history, not a claim;
+  word-dom.flows.gate stays L2 (its latest entry argues NOT L3 / NOT L4
+  with reasons). THE OVER-COUNT LESSON (why this is written down): the
+  first stale-evidence pass reported 18 "stale" rows because it tested ANY
+  evidence entry; testing only the LATEST entry yields 12 already
+  re-pointed (history) + 4 honest records (exempt) + 3 genuinely stale —
+  over-counting the debt 6× is how a ledger stops being believed; measure
+  the claim, not the archive. Row-true levels before/after: L0 0→2 ·
+  L1 244→247 · L2 221→220 · L3 35→34 · L4 44→41 (544 rows). Known
+  pre-existing drift, still open: build.py's printed/totals counts are
+  computed BEFORE the late re-score merges (B-LEDGER flagged it) — the
+  per-row lines and features[] are the truth, the totals are not.
 - AI: `gate/ai-roundtrip.sh` ALL PASS; provider default
   `AI_BASE_URL=http://192.168.42.20:4000/v1` (single litellm, no new gateway;
   key via `AI_API_KEY`/`LITELLM_API_KEY`); endpoints `GET /ai/config`,
