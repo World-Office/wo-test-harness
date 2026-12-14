@@ -1,0 +1,741 @@
+{
+ "bundle": {
+  "js_bytes": 64410,
+  "source": "gate/common.sh gate: line",
+  "wasm_bytes": 2056619,
+  "wasm_gzip_bytes": 805671
+ },
+ "flows": {
+  "breaks": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW breaks: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 4
+   },
+   "pass_lines": 14,
+   "passed": [
+    "breaks: the Insert tab has a Page break button, and Ctrl+Enter does the same",
+    "breaks: a page break at the caret starts the text after it on a new page",
+    "breaks: Undo removes the page break and the text moves back",
+    "breaks: the page break survives Save and reopening the downloaded document"
+   ],
+   "rc": 0,
+   "required": 4,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "comments": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW comments: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 5
+   },
+   "pass_lines": 8,
+   "passed": [
+    "comments: a paragraph that carries a comment shows the comment's text in the margin beside it (rich-fixture.docx)",
+    "comments: the Review tab has a Comments switch that shows and hides the comment margin",
+    "comments: New comment on a selection adds a comment with the typed text beside that selection",
+    "comments: the new comment survives Save and reopening the downloaded document",
+    "comments: the Review tab has a Spell check switch, on by default, that turns the browser's spell marking of the document area on and off"
+   ],
+   "rc": 0,
+   "required": 5,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "docname": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW docname: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 3
+   },
+   "pass_lines": 4,
+   "passed": [
+    "docname: the tab shows letter.docx for a percent-encoded path",
+    "docname: the document opens from that path",
+    "docname: a plain ?doc=letter.docx shows the same name"
+   ],
+   "rc": 0,
+   "required": 3,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "fileio": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW fileio: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 4
+   },
+   "pass_lines": 8,
+   "passed": [
+    "fileio: a document opened from a document store URL (?doc=<store>/api/documents/<id>/contents) loads and shows its name in the document tab",
+    "fileio: Save sends the changed document back to that same URL and reports success",
+    "fileio: reopening the document from the store shows the edit",
+    "fileio: a document opened from a plain file URL still downloads on Save, as before"
+   ],
+   "rc": 0,
+   "required": 4,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "findr": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW findr: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 6
+   },
+   "pass_lines": 7,
+   "passed": [
+    "findr: Ctrl+H opens a Find and Replace dialog with Find what, Replace with, Find next, Replace and Replace all",
+    "findr: Find next selects the next occurrence of the text in the document",
+    "findr: Replace replaces the selected occurrence with the new text",
+    "findr: Replace all replaces every occurrence, in body paragraphs and in table cells, and reports how many",
+    "findr: Undo restores what Replace all changed",
+    "findr: Escape closes the dialog and leaves the document as it was"
+   ],
+   "rc": 0,
+   "required": 6,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "font": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW font: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 6
+   },
+   "pass_lines": 7,
+   "passed": [
+    "font: the Home tab has a Font group with a font family box, a size box, a colour button and Strikethrough",
+    "font: choosing a font family in the box changes the font of the selected text, and of nothing else",
+    "font: choosing a size in the box changes the size of the selected text",
+    "font: the colour button changes the colour of the selected text",
+    "font: Strikethrough strikes exactly the selected text",
+    "font: the Bold button shows as pressed with the caret inside bold text, and not pressed beside it"
+   ],
+   "rc": 0,
+   "required": 6,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "gui": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW gui: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 16
+   },
+   "pass_lines": 20,
+   "passed": [
+    "gui: the toolbar sits on the top edge of the window",
+    "gui: the document area starts right below the toolbar",
+    "gui: opening a document does not scroll the window",
+    "gui: the document area scrolls on its own",
+    "gui: scrolling the document leaves the toolbar where it is",
+    "gui: the toolbar is on top at 1920x1080 too",
+    "gui: the document's file name is shown in a tab above the ribbon",
+    "gui: the ribbon shows File, Home and View among its tabs, and no tab is empty",
+    "gui: the Home tab shows the Clipboard, Font and Paragraph groups",
+    "gui: the View tab shows the Zoom group and switches back to Home",
+    "gui: every ribbon button carries an icon and a name a person understands",
+    "gui: the ribbon fits a 1280-pixel window without scrolling",
+    "gui: Undo, Redo, Bold, Italic and Underline act on the document from the ribbon",
+    "gui: Save downloads the document as .docx from the ribbon",
+    "gui: the status bar shows the number of words in the document",
+    "gui: the zoom control scales the page"
+   ],
+   "rc": 0,
+   "required": 16,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "ipic": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW ipic: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 4
+   },
+   "pass_lines": 12,
+   "passed": [
+    "ipic: the Insert tab has a Picture button that opens a file chooser",
+    "ipic: choosing a PNG puts the picture into the document at the caret",
+    "ipic: the page shows the picture at the size it was given",
+    "ipic: the picture survives Save and reopening the downloaded document"
+   ],
+   "rc": 0,
+   "required": 4,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "itable": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW itable: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 5
+   },
+   "pass_lines": 7,
+   "passed": [
+    "itable: the Insert tab has a Table button with a size picker",
+    "itable: inserting a 3x3 table at the caret puts an empty table with three rows and three columns into the document",
+    "itable: typing right after the insert lands in the first cell of the new table",
+    "itable: the page lays the new table out as three columns beside each other and three rows below each other",
+    "itable: the inserted table survives Save and reopening the downloaded document"
+   ],
+   "rc": 0,
+   "required": 5,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "layout": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW layout: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 5
+   },
+   "pass_lines": 8,
+   "passed": [
+    "layout: the Layout tab has Margins, Orientation and Size",
+    "layout: Landscape turns the page sideways and Portrait turns it back",
+    "layout: Wide margins move the text inward and Normal margins put it back",
+    "layout: Letter makes the page 11 inches tall (1056 px at 96 dpi) and A4 puts it back",
+    "layout: the layout survives Save and reopening the downloaded document"
+   ],
+   "rc": 0,
+   "required": 5,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "letter": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW letter: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 25
+   },
+   "pass_lines": 25,
+   "passed": [
+    "letter: a new document from the template opens as one empty paragraph",
+    "letter: the DOM shows that paragraph",
+    "letter: heading and sentence are two paragraphs in the document",
+    "letter: the DOM shows the same two paragraphs",
+    "letter: Shift+End selects the heading line",
+    "letter: Ctrl+B bolds the heading in the document",
+    "letter: Ctrl+B bolds the heading in the DOM",
+    "letter: the selection stays on the heading after Ctrl+B",
+    "letter: the next sentence lands after the first one",
+    "letter: Backspace drops the full stop",
+    "letter: undo brings the full stop back",
+    "letter: redo drops it again",
+    "letter: after undo the next keystroke lands after the restored text",
+    "letter: the DOM shows that keystroke too",
+    "letter: Delete removes the character under the caret",
+    "letter: after undo (keyboard) the next keystroke lands where the edit was undone",
+    "letter: after redo (keyboard) the next keystroke lands where the edit was redone",
+    "letter: after undo (toolbar) the next keystroke lands where the edit was undone",
+    "letter: after redo (toolbar) the next keystroke lands where the edit was redone",
+    "letter: the saved file is a Word document",
+    "letter: the saved file re-opens with the whole letter",
+    "letter: the heading is still bold in the saved file",
+    "letter: the DOM shows the re-opened letter",
+    "letter: undo right after re-opening leaves the document untouched",
+    "letter: no page errors"
+   ],
+   "rc": 0,
+   "required": 25,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "link": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW link: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 4
+   },
+   "pass_lines": 8,
+   "passed": [
+    "link: the Insert tab has a Link button that opens a dialog with an Address field",
+    "link: Insert › Link turns the selected text into a link to the address entered",
+    "link: the page shows the link underlined and coloured",
+    "link: the link survives Save and reopening the downloaded document as a hyperlink to the address"
+   ],
+   "rc": 0,
+   "required": 4,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "mark": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW mark: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 10
+   },
+   "pass_lines": 12,
+   "passed": [
+    "mark: a drag inside a paragraph selects exactly that text",
+    "mark: a drag that ends in the next paragraph selects from the press to the release point",
+    "mark: a drag upwards across paragraphs selects the text in between",
+    "mark: typing replaces exactly the dragged selection",
+    "mark: double-click selects one word",
+    "mark: triple-click selects the whole paragraph",
+    "mark: Shift+Click extends the selection into the next paragraph",
+    "mark: Ctrl+A selects the whole document body",
+    "mark: Ctrl+B bolds exactly the dragged selection and nothing else",
+    "mark: Undo restores the dragged selection's text and formatting"
+   ],
+   "rc": 0,
+   "required": 10,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "para": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW para: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 6
+   },
+   "pass_lines": 14,
+   "passed": [
+    "para: the Home tab has a Paragraph group with Left, Center, Right and Justify, Bullets, Numbering, Increase indent and Decrease indent",
+    "para: Center centres the paragraph and Left puts it back",
+    "para: Bullets turns the paragraph into a bulleted list and the page shows the bullet",
+    "para: Numbering turns the paragraph into a numbered list and the page shows its number",
+    "para: Increase indent moves the paragraph right and Decrease indent puts it back",
+    "para: switching the list off returns the paragraph to a plain paragraph without a marker"
+   ],
+   "rc": 0,
+   "required": 6,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "paste": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW paste: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 13
+   },
+   "pass_lines": 13,
+   "passed": [
+    "paste: the letter starts with a line",
+    "paste: a multi-line paste lands at the caret as paragraphs",
+    "paste: the DOM shows the pasted paragraphs",
+    "paste: double-click selects the word “third”",
+    "paste: a paste over a selection replaces it",
+    "paste: undo takes the pasted text back completely",
+    "paste: the text of a web snippet arrives",
+    "paste: the DOM shows it",
+    "paste: a paste inside a table cell lands in the cell, as paragraphs",
+    "paste: and nowhere else",
+    "paste: no page errors",
+    "paste: bold from the web page is kept",
+    "paste: the link from the web page is kept"
+   ],
+   "rc": 0,
+   "required": 13,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "quickbar": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW quickbar: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 2
+   },
+   "pass_lines": 3,
+   "passed": [
+    "quickbar: the quick buttons end at least 3 px above the strip's bottom edge",
+    "quickbar: no quick button overlaps the ribbon body"
+   ],
+   "rc": 0,
+   "required": 2,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "report": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW report: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 26
+   },
+   "pass_lines": 26,
+   "passed": [
+    "report: the report opens with its eight paragraphs",
+    "report: the DOM shows the report",
+    "report: a click puts the caret where the user clicked and typing lands there",
+    "report: the DOM shows the typed text",
+    "report: double-click selects the word \"gamma\"",
+    "report: typing over the selected word replaces it",
+    "report: the DOM shows the replaced word",
+    "report: undo brings \"gamma\" back",
+    "report: undo brings the selection back and stops there",
+    "report: double-click selects \"Second\"",
+    "report: Backspace deletes exactly what was selected",
+    "report: undo brings the word back and selects it",
+    "report: Ctrl+B bolds the line",
+    "report: the DOM shows the bold line",
+    "report: the toolbar Italic button italicises the selected line",
+    "report: the DOM shows the italic line",
+    "report: the selection survives the toolbar click",
+    "report: Enter splits the line where the caret is",
+    "report: undo joins the line again",
+    "report: after undoing the split the caret is back at the split point",
+    "report: editing leaves the other paragraphs untouched",
+    "report: the saved report re-opens with the edits",
+    "report: bold and italic survive the save",
+    "report: and the untouched paragraphs are still there",
+    "report: the saved file still carries its footer, comments and styles",
+    "report: no page errors"
+   ],
+   "rc": 0,
+   "required": 26,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "ribbon": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW ribbon: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 4
+   },
+   "pass_lines": 5,
+   "passed": [
+    "ribbon: at 640 px the ribbon content is wider than the ribbon",
+    "ribbon: a right scroll control moves the ribbon to its end",
+    "ribbon: a left scroll control moves it back to the start",
+    "ribbon: the tab strip still shows all six tabs at 640 px"
+   ],
+   "rc": 0,
+   "required": 4,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "richpaste": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW richpaste: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 5
+   },
+   "pass_lines": 6,
+   "passed": [
+    "richpaste: pasting bold text from a web page keeps it bold",
+    "richpaste: pasting a link from a web page keeps it as a link",
+    "richpaste: pasting a heading and a list from a web page keeps the heading and the list items",
+    "richpaste: pasting from Word (HTML with Office classes) keeps bold, italic and the paragraphs",
+    "richpaste: an HTML paste is one Undo step"
+   ],
+   "rc": 0,
+   "required": 5,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "styles": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW styles: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 6
+   },
+   "pass_lines": 10,
+   "passed": [
+    "styles: the Home tab has a Styles gallery showing Normal, Heading 1, Heading 2, Title and Quote",
+    "styles: applying Heading 1 changes the paragraph's style in the document and its look in the page",
+    "styles: applying Normal returns the paragraph to body text",
+    "styles: with the caret in a Heading 1 paragraph the gallery marks Heading 1 as current, and in body text Normal",
+    "styles: the headings of demo.docx are marked Heading 1 in the gallery when the caret is in one",
+    "styles: an applied style survives Save and reopening the downloaded document"
+   ],
+   "rc": 0,
+   "required": 6,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "table": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW table: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 19
+   },
+   "pass_lines": 19,
+   "passed": [
+    "table: the demo document opens with its table",
+    "table: the DOM shows every cell",
+    "table: a click puts the caret in the cell and typing lands there",
+    "table: the DOM shows the typed cell",
+    "table: double-click selects \"Export\" in the cell",
+    "table: typing over the selected word replaces it",
+    "table: undo brings \"Export\" and its selection back",
+    "table: Ctrl+B bolds inside the cell",
+    "table: the DOM shows the bold cell",
+    "table: Enter inside a cell splits the cell paragraph, not the document",
+    "table: the DOM shows both cell paragraphs",
+    "table: after undo the caret is back at the split point inside the cell",
+    "table: Backspace at the start of the second cell paragraph joins them",
+    "table: the other cells are untouched",
+    "table: and the paragraphs outside the table too",
+    "table: the saved document re-opens with the cell edits",
+    "table: bold survives the save",
+    "table: and the rest of the document is still there",
+    "table: no page errors"
+   ],
+   "rc": 0,
+   "required": 19,
+   "tolerated": 0,
+   "untolerated_fail": []
+  },
+  "track": {
+   "accept_ok": true,
+   "cannot_run": false,
+   "fail_lines": 0,
+   "flow_line": "FLOW track: OK",
+   "gate_line": "gate: wasm 2056619 B (805671 B gzip)  js 64410 B",
+   "missing": [],
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 5
+   },
+   "pass_lines": 6,
+   "passed": [
+    "track: the Review tab has Track changes, off by default",
+    "track: with tracking on, typed text is recorded as an insertion and deleted text as a deletion",
+    "track: the page shows an insertion underlined and coloured, and a deletion struck through",
+    "track: Accept keeps the tracked changes as plain text and Reject restores the original text",
+    "track: the tracked changes survive Save and reopening the downloaded document"
+   ],
+   "rc": 0,
+   "required": 5,
+   "tolerated": 0,
+   "untolerated_fail": []
+  }
+ },
+ "ledger_feature": "word-dom.flows.gate",
+ "manifest_grammar": "one full check label per line; # starts a comment; ~<label> is a known failure tolerated until the gate owner drops the ~ (the manifest is the contract)",
+ "note": "Vendored measurement of word-dom's own gate flows (W-RESCORE, word-dom wiring 4/4). Deterministic — no timestamps — so a re-run does not churn the file; ledger/word-dom-flows.py --check reconciles it against the live server manifests/flows it was measured with, and build.py merges it into the word-dom.flows.gate ledger row. Every flow was run through gate/common.sh (the runner accept.sh uses), judged like accept.sh (every required manifest check PASS, no FAIL unless ~-tolerated, exit < 2) and scored with parity-report.sh's arithmetic (ok/err = PASS/FAIL lines capped at the manifest, dead = the rest — never a silent zero).",
+ "parity": {
+  "accepted": true,
+  "controls": 35,
+  "dead": 0,
+  "err": 0,
+  "gaps": 0,
+  "nodispatch": 0,
+  "ok": 35
+ },
+ "parity_flows": [
+  "gui",
+  "table"
+ ],
+ "parity_report": "tests/parity/parity-report.sh",
+ "parity_roles": {
+  "gui": 1,
+  "table": 2
+ },
+ "runner": "bash apps/web/apps/word-dom/gate/common.sh apps/web/apps/word-dom/gate/<flow>.cjs  (timeout -k 5 400)",
+ "scorer": "census/ledger/word-dom-flows.py",
+ "server_head": "e8ab37768",
+ "server_repo": "/home/weiss/git/World-Office/server-leptos-port",
+ "source": {
+  "apps/web/apps/word-dom/gate/accept.sh": "8776cd29434ada3c2cbcaaf64f00bfe660b4d11043292298642875cc98bdf59e",
+  "apps/web/apps/word-dom/gate/breaks.cjs": "2473b350dbe840243cdfdce2456138606eb7f47f0330bc4e43cefb64c712ea12",
+  "apps/web/apps/word-dom/gate/breaks.labels": "6b540ef72dd0130903d6c562a86a95aec645955da88248f350204e65abc59d58",
+  "apps/web/apps/word-dom/gate/comments.cjs": "c1694595a7f479f9b379b3780f01959418737f88179d4be10205d340d0bc2832",
+  "apps/web/apps/word-dom/gate/comments.labels": "596888c960d5338eb91709a7168cd4c6932b671c7679900178ffc200997d3719",
+  "apps/web/apps/word-dom/gate/common.sh": "e35b35a03d4c56868126e69425401bae4a7cd7ac8370684745000c32f2061818",
+  "apps/web/apps/word-dom/gate/docname.cjs": "f69278f025fe5933b7f62e37b572c4f875ff5bc4d135cdb888e3e9c1d121a4fd",
+  "apps/web/apps/word-dom/gate/docname.labels": "c703d1ab75fa79a7bf6326cd10c5597c3f7dd9d53999a54823cad1565db408d2",
+  "apps/web/apps/word-dom/gate/fileio.cjs": "133ba71037b05316b37acd2e89c891f87900bbeccf382fec8f04690a6a885d66",
+  "apps/web/apps/word-dom/gate/fileio.labels": "604fd59046b2b0be9a6d21bbbe7dc7e2f6084b2b0081850a1b80c25fd746f1d3",
+  "apps/web/apps/word-dom/gate/findr.cjs": "085f4ccfaa96f75f9bad39ec754aaeaafca72cb1b5e6675aa9767c3083aef687",
+  "apps/web/apps/word-dom/gate/findr.labels": "968b03d925f53510cba41858e8f8f4956f458a54e6d9c82c8f4a378bad0f5e0d",
+  "apps/web/apps/word-dom/gate/font.cjs": "2459a72665b48b74c9f01a28c4c3567a1d26f40fe362a781c20749e6a697880a",
+  "apps/web/apps/word-dom/gate/font.labels": "1394047fe28b4d472bbf84848c9c5487689da424f2c79ae7c6e13f7a4912b0b7",
+  "apps/web/apps/word-dom/gate/gui.cjs": "96c652fff3e6f4b0654885ae14efc991983e6a61e65ec8c411aae746889185d0",
+  "apps/web/apps/word-dom/gate/gui.labels": "e7e746d08ba754c5e4d87c12804a7fa256a7155bfb81945c0441300b0ca91a63",
+  "apps/web/apps/word-dom/gate/ipic.cjs": "09c56065b33621af3be0830c59e3a69ea179cf428b973489323760c30fed5690",
+  "apps/web/apps/word-dom/gate/ipic.labels": "19e12f9ed06e43e5c802400286227d856b67540f138c75090a4c22fcaab7a5b0",
+  "apps/web/apps/word-dom/gate/itable.cjs": "3b9046ab9b4a5aa42d012fbe91a3b5d8d5ad51fbaf7d97a9a02a3e330067114f",
+  "apps/web/apps/word-dom/gate/itable.labels": "ab140b0d055bc2d066fa40c25470d0a566d0965211507f238440c303c573494b",
+  "apps/web/apps/word-dom/gate/layout.cjs": "c8bbacdf5ac972597e1078d276df347a8d07d7464c61739154bfeb7d12351e4e",
+  "apps/web/apps/word-dom/gate/layout.labels": "4c96e1fcf63106f000b2e5bddeb7d1172419c4e2c5693a60c9610f7b0fee84fb",
+  "apps/web/apps/word-dom/gate/letter.cjs": "e3547b2f8b493998700289ea6a80d6fca810a0febd4a77593e9ba23fd8722c73",
+  "apps/web/apps/word-dom/gate/letter.labels": "409c97f1eeb180da06cc6515e98bb466fae93060fa2dfb805e2b235cece06cbf",
+  "apps/web/apps/word-dom/gate/lib.cjs": "2a835681ad5f1e5c7dd166fa6f0e449445a9af3e87bdcacb1362d8c8cb20ae50",
+  "apps/web/apps/word-dom/gate/link.cjs": "78e66757edd685365fc8e4e712f1893294b0795afb29ddc2d095b5e7c7e20aa2",
+  "apps/web/apps/word-dom/gate/link.labels": "d705312ef452548dd6ae52ed7f330c88ec8c92cbac2fbecd971737040630268a",
+  "apps/web/apps/word-dom/gate/mark.cjs": "46337559a53bb65ccca1f727e791cb25025c77c7ac2643b2d1f60461fd7612ba",
+  "apps/web/apps/word-dom/gate/mark.labels": "22de86c6a5ed2e3842be7f8f608f7bb72874ab48a5148437d5f0f9c6cddd1b3c",
+  "apps/web/apps/word-dom/gate/para.cjs": "6171a58059f00665fecacd7b474ac7d7ab18bfa6f93cfa3bafd98dedd5e2cebd",
+  "apps/web/apps/word-dom/gate/para.labels": "9788410daaaefa9bc0f455e0f8a0d4eca8f6df8a88f935fdc8ce7e96a2e0f1f6",
+  "apps/web/apps/word-dom/gate/paste.cjs": "615a0c7a07c4715c2a7dbbb7b461e222b5a04e3bb0a403cb34fafcd4620130fa",
+  "apps/web/apps/word-dom/gate/paste.labels": "a98f317744dfb4757b0efcb7a1821f0d80e4ad45f5228c16d8ff59de8c6aa627",
+  "apps/web/apps/word-dom/gate/quickbar.cjs": "dab5bb30a74df6650f3043ce12f82b7382b2ae97ff897f1aba9006eefa0da2c0",
+  "apps/web/apps/word-dom/gate/quickbar.labels": "02abd12561b1600acce72f29910d3821433a86e89d3b8e6becc32e3577991bd5",
+  "apps/web/apps/word-dom/gate/report.cjs": "50ad453ef918a7e63a4f00f7fd28d2fe7fc8d7c1d27d5f91e6f2853078baee24",
+  "apps/web/apps/word-dom/gate/report.labels": "a56e2a4e4106ad125e5382e8ada6f1ca5ba446d2bac304cec52ca00b0f804c07",
+  "apps/web/apps/word-dom/gate/ribbon.cjs": "be4b371aaea2e888e4e5892362f98d36b63b35441c0abb90610cd3f42f036d37",
+  "apps/web/apps/word-dom/gate/ribbon.labels": "c14470636a9a506cb2600242a5fbe4205af84139118377e1dcb3a4fd1d465457",
+  "apps/web/apps/word-dom/gate/richpaste.cjs": "2430db225a51d503f7a9a6bee77f66913782075778dbe1aa6ff7211eb8bed485",
+  "apps/web/apps/word-dom/gate/richpaste.labels": "8a9fbc741b980162626a61fd7d63b6ad4b0c8e3e6c9e179f5a8e3edf510d6c1e",
+  "apps/web/apps/word-dom/gate/styles.cjs": "d7c90698e3886ef865cf74e80970dd163931708fc45b70f102c730173a6049a5",
+  "apps/web/apps/word-dom/gate/styles.labels": "b53c850502d09c03d6dc274a7c1f3b52544b7546ee577879834ec5623ee3f800",
+  "apps/web/apps/word-dom/gate/table.cjs": "65b61208b88989d19aca0c0d1a462b0343a55d0e81212fb0796bee1a873e08a3",
+  "apps/web/apps/word-dom/gate/table.labels": "b9bc7d865321a2f63bf4ba0552ee5ef6a784fef6d63e7f0c525bc9df90bc9fbf",
+  "apps/web/apps/word-dom/gate/track.cjs": "3b21a5532e82edb3395e7cc7c54cea99ca32bca6fc595934f239b174055edfea",
+  "apps/web/apps/word-dom/gate/track.labels": "50c25344cad2ddc9a25b23feff9e35f3cb891070fc0f75f7471e40047d9012cd",
+  "tests/parity/parity-report.sh": "73caf51780ddf4d3e916ed99c392bcfb8309262226ea0d0ca4fcd86db9e2a3f7"
+ },
+ "suite": {
+  "accepted": 22,
+  "cannot_run": [],
+  "fail_lines": 0,
+  "flows": 22,
+  "pass_lines": 242,
+  "rejected": [],
+  "required": 183,
+  "tolerated": 0
+ },
+ "version": 1
+}

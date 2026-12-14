@@ -50,10 +50,57 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
   33-control effect cohort as **presentation-leptos** (server commit
   `0e80da299`), and the same loop already checks `presentation` separately and
   passes. The honest state is: four apps emit results (sheet 82,
-  presentation 33, visio 30, pdf 20 — 140/165 proved, 25 honest refusals),
+  presentation 33, visio 30, pdf 20 — 140/165 proved, 25 honest refusals;
+  by W-RESCORE 2026-12-14: 164/166 proved, 2 refusals, see INDEX.md),
   the harness scorer (`census/ledger/effect-probe.py`) vendors exactly those
   four, and every other gate line is green. Fix the gate, not the world:
   drop `slide` from the loop (or alias slide→presentation).
+- **A gate that CANNOT START must fail loudly** — it must never be
+  mistaken for a gate with nothing to test. The proof case is word-dom
+  (W-SERVER, 2026-12-14): `apps/web/apps/word-dom/gate/common.sh:39` started
+  its dist server with bare `python3 -m http.server … &`; on legion the FIRST
+  `python3` on PATH is a broken shim — `/home/weiss/.pi/agent/bin/python3`,
+  whose entire body is `exec /var/lib/taskfleet/pytools/venv/bin/python3
+  "$@"`, and that venv no longer exists. The server never came up, every one
+  of the 22 flows read `net::ERR_CONNECTION_REFUSED` and burned the 300 s
+  timeout — for DAYS, looking like an app bug. `/usr/bin/python3` (3.14.10)
+  works; the 21 other gate scripts (every app's smoke/sweep/effect.sh,
+  tests/parity/*.sh) already use the ABSOLUTE path. Two rules follow:
+  (1) **never bare `python3` in a new script — write `/usr/bin/python3`**;
+  (2) a gate that launches a server CONFIRMS ITS OWN server answered on the
+  chosen port (live pid + an answering `/dev/tcp` connect, bounded wait)
+  and exits 2 naming the port and printing the server log otherwise.
+  Measured effect of the one-line fix: `breaks` went from FAIL
+  ERR_CONNECTION_REFUSED + 300 s timeout to rc=0, 9/9 PASS; `accept.sh
+  --all` 15 flows OK / 0 FAILED at the time (22/22 on leptos-port e8ab37768,
+  W-RESCORE). Same family, same triage: a campaign
+  worktree HOME is an isolated dir with an EMPTY `~/.cache/ms-playwright`
+  (chromium.launch "Executable doesn't exist") and a rustup home with no
+  `wasm32-unknown-unknown` (`E0463: can't find crate for core`) — gate-START
+  failures, not flow failures. common.sh and parity-report.sh fall back to
+  `/home/weiss/.cache/ms-playwright` when the local cache is empty; for a
+  measurement run from a campaign shell export
+  `RUSTUP_HOME=/home/weiss/.rustup CARGO_HOME=/home/weiss/.cargo` too.
+  And a measurement that emits NO result line is not a zero-gap measurement:
+  parity-report.sh names every editor with no `PARITY` line and refuses the
+  vacuous total with exit 1 (W-PARITY).
+- **word-dom is measured through its own flows, not a sweep** — it has no
+  ribbon-spec census; its parity contract is its committed
+  `gate/<flow>.labels` manifests (22). parity-report.sh (since W-PARITY)
+  runs `gui` (chrome census: toolbar/ribbon/statusbar at three window
+  sizes) + `table` (core editing through the model: caret, typing, bold,
+  undo, split/join, Save → reopen) via the app's own `gate/common.sh` and
+  prints `PARITY word-dom controls=35 ok=35 err=0 dead=0 nodispatch=0
+  gaps=0` — manifest-required checks without a PASS are `err` (a FAIL) or
+  `dead` (a check the flow failed to execute), never a silent zero. CI runs
+  all 22 through `accept.sh --all` (.github/workflows/word-dom-gate.yml,
+  W-CI) + `cargo test --locked` in the app. Harness side (W-RESCORE):
+  `census/ledger/word-dom-flows.py` runs the suite, vendors
+  `ledger/word-dom-flows-results.json` (deterministic) and build.py merges
+  it into the `word-dom.flows.gate` ledger row; coverage-check.py reconciles
+  the row with the artifact. Commands: `WO_E2E_NODE_MODULES=/tmp/wo-pw/
+  node_modules bash apps/web/apps/word-dom/gate/accept.sh <flow>` (or
+  `--all`) from the leptos-port root.
 - **Declared divergences live in features.yaml** (`divergence:` entries with
   justification). A claim of parity without a divergence row for a known
   difference is false advertising.
@@ -62,6 +109,11 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
 
 ## When a gate is red — triage order
 
+0. exit 2 / a `gate:` line / no `PARITY` line at all → the gate did not
+   START, it did not fail: bare `python3` hitting legion's broken shim,
+   empty Playwright cache, missing `wasm32-unknown-unknown`, a build that
+   broke. Fix the ENVIRONMENT (see the cannot-start truth above); never read
+   it as an app failure, and never let it count as zero gaps.
 1. `GAPS > 0` → read `/tmp/wo-gaps.md`; classify each row
    (real-missing / err-as-ok / DEAD-as-missing) — the oracle is the ledger's
    `err`/`DEAD` semantics, not the count.

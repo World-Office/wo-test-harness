@@ -5,14 +5,16 @@
 facts that change too often to trust to memory. Agents landing in this repo
 should read this file first, then pull details from the cited sources.
 
-Search it: `cd wo-test-harness && python3 knowledge/kb.py "your question"`
+Search it: `cd wo-test-harness && /usr/bin/python3 knowledge/kb.py "your question"`
+(NEVER bare `python3` on legion — the first one on PATH is a broken shim; see
+GATES.md "A gate that CANNOT START must fail loudly")
 
 ## The registers (single sources of truth)
 
 | Register | Path | Contents |
 |---|---|---|
 | Feature register | `harness-graph/features.yaml` (+ `graph.json` via `seed.py`) | Every parity feature F-###, `parity: full\|partial\|missing`, `fidelity: L0–L4`, COVERS edges to tests; `select-tests.py` maps a diff → affected e2e tests (CI) |
-| Ledger (census) | `census/ledger/` (+ `census/ledger/build.py`) | 543 rows, fidelity scores L0–L4 per control; the "is anything missing" oracle |
+| Ledger (census) | `census/ledger/` (+ `census/ledger/build.py`) | 544 rows, fidelity scores L0–L4 per control; the "is anything missing" oracle (word-dom since W-RESCORE: `word-dom.flows.gate`, scored by `ledger/word-dom-flows.py`) |
 | Behavioral inventory | `census/behavioral-inventory.md` | BEH-01..16+ behavioral test types (live-editor input → asserted state); status flips are obvious PRs |
 | Gap triage | `census/ledger-gap.py`, `census/visual-triage.py` | Advisory AI/vision-LLM escalations; flip deliberately WITH the register row |
 | Architecture | `server/docs/arc42/` (13 docs) + `docs/arc42/` (harness) | The drawn architecture, decisions (09), risks (11), glossary (12) |
@@ -30,6 +32,12 @@ Search it: `cd wo-test-harness && python3 knowledge/kb.py "your question"`
   `/tmp/wo-gaps.md`); `g<=0 && k>=157` is the campaign accept.
 - **A green gate never hides the gap**: "unwired/honest" failures are 500s, not
   silent stubs; `STALE-DEFERRED` is a hard gate failure.
+- **A gate that CANNOT START fails loudly** (exit 2, named, with the reason) —
+  it is never a flow failure and never a zero-gap gate. Proof case: word-dom's
+  22 flows sat dead for days behind bare `python3` → legion's broken shim
+  (`/home/weiss/.pi/agent/bin/python3` execs a deleted venv; use
+  `/usr/bin/python3`). Same family: an empty Playwright cache / no wasm32
+  target under a campaign HOME. Full story + rules: GATES.md.
 
 ## Current measured state (2026-12-04, base leptos-port 4bbf7b14)
 
@@ -98,6 +106,47 @@ Search it: `cd wo-test-harness && python3 knowledge/kb.py "your question"`
   pdf output carries no pages this app's parser reads; lossy). Levels unchanged:
   all four measured rows keep L2 (row-true totals L0 0 / L1 213 / L2 261 / L3 36
   / L4 33).
+- word-dom wiring (W-SERVER/W-CI/W-PARITY/W-RESCORE, 2026-12-14, leptos-port
+  e8ab37768): the contenteditable semantic-DOM word editor was an ORPHAN of the
+  quality net — its gate suite had never run (common.sh started its server with
+  bare `python3` → legion's broken shim → every flow `ERR_CONNECTION_REFUSED` +
+  a 300 s timeout), 0 CI files referenced it, parity/deploy/budget listed five
+  apps. Now: common.sh uses `/usr/bin/python3` + a readiness check (exit 2, port
+  named, server log printed); CI runs all 22 flows + unit tests
+  (.github/workflows/word-dom-gate.yml, `accept.sh --all`, no `|| true`);
+  parity-report.sh measures it through two flows (gui = chrome census, table =
+  core editing) and refuses a vacuous total when any editor emits no PARITY
+  line; it is staged under its OWN deploy slot `word-dom` (the shipped `word`
+  slot stays ribbon-leptos) and listed in bundle-size-check.js with NO budget
+  raised. **Numbers, measured in the harness (W-RESCORE):** parity
+  `PARITY word-dom controls=35 ok=35 err=0 dead=0 gaps=0` (gui 16/16 + table
+  19/19 manifest checks; 20 + 19 PASS lines); the full suite 22/22 flows
+  accepted, 183 manifest checks required, 242 PASS lines, 0 FAIL, 0
+  `~`-tolerated; bundle wasm 2,056,619 B (805,671 B gzip), js 64,410 B.
+  Ledger: `census/ledger/word-dom-flows.py` runs the 22 flows through the app's
+  own gate/common.sh, judges each like accept.sh, scores the parity flows with
+  parity-report.sh's arithmetic and vendors `ledger/word-dom-flows-results.json`
+  (deterministic; `--check` = sha256 of the 48 measured manifests/flows/runner
+  files → DRIFT fails the build); build.py writes the `word-dom.flows.gate` row
+  at **L2** (gui → surface, table → acts in the DOM; NOT L3 — the ledger's L3 is
+  the roundtrip.cjs probe, not run on word-dom; NOT L4 — no OO comparison);
+  coverage-check.py reconciles the row with the artifact. Totals now
+  L0 0 / L1 213 / L2 262 / L3 36 / L4 33 (544 rows). Measurement environment
+  matters here too: the four `gate/effect.sh` cohorts have NO Playwright-cache
+  fallback (only common.sh / parity-report.sh do) — from a campaign HOME export
+  `PLAYWRIGHT_BROWSERS_PATH=/home/weiss/.cache/ms-playwright` or they die at
+  chromium.launch with exit 2; with it (and `WO_DOCSERVER_URL=
+  http://192.168.42.42:8082`) the sheet and pdf cohorts reproduced their
+  committed `gate/effect-results.json` BYTE-IDENTICALLY (sheet 214 asserts,
+  pdf 153, 0 failed), which is what let the ledger re-vendor them: sheet
+  82/82 (was 75/7 — G-SHEET-ARRANGE proved the 7 arrange verbs on charts),
+  pdf 20/20 (was 18/2 — G-PDFSAVE cmd-save, G-RASTER cmd-export-png), so
+  **164/166 proved, 2 honest refusals** (visio cmd-export-png/-svg: no
+  vsdx→png/svg conversion). NOT wired, with the reason: the ledger row does
+  not cover word-dom with an OO ribbon/dialog census (no such census exists for
+  it — its manifests ARE the contract), and roundtrip.cjs (L3) has never run on
+  it; word-dom's compose deploy mount is still to do (compose lists the five
+  ro-mounts — W-PARITY's note).
 - AI: `gate/ai-roundtrip.sh` ALL PASS; provider default
   `AI_BASE_URL=http://192.168.42.20:4000/v1` (single litellm, no new gateway;
   key via `AI_API_KEY`/`LITELLM_API_KEY`); endpoints `GET /ai/config`,
@@ -111,6 +160,13 @@ Search it: `cd wo-test-harness && python3 knowledge/kb.py "your question"`
   (`gaps.sh`, `ai-roundtrip.sh`, `oosurface/{capture,diff,parity,score-tab,
   fullframe,wo-local-capture,require-surfaces}`, `review.cjs`, `revisions.*`,
   `display-mode.cjs`, `insert-text.cjs`, `tools.cjs`).
+- word-dom's done gate: `server-leptos-port/apps/web/apps/word-dom/gate/`
+  (`accept.sh <flow>` / `--all` — the campaign's done gate; `common.sh` builds
+  with trunk, serves dist/ on a free port 8700-8799 with `/usr/bin/python3`,
+  confirms readiness, runs one flow with a 300 s cap; `gate/<flow>.labels` is
+  the CONTRACT and belongs to the gate owner — a task must NOT edit gate/ to
+  make its own flow pass, accept.sh enforces it). Run:
+  `WO_E2E_NODE_MODULES=/tmp/wo-pw/node_modules bash apps/web/apps/word-dom/gate/accept.sh --all`.
 - Reconcile contract: `census/reconcile.py --check --seed-check` (CI);
   `--side-by-side` (SIDE_BY_SIDE width/locale/gate); deep: `--interactions
   --fx --geometry --visual --ai`.
@@ -128,3 +184,16 @@ Search it: `cd wo-test-harness && python3 knowledge/kb.py "your question"`
   per-task-ID files when parallel (`WO_GAPS_OUT`/`WO_GAPS_LOG`).
 - Never `cargo fmt --all` / sweep beyond scoped files; `git checkout --`
   out-of-scope edits; a dirty merge-target is a park, not a failure.
+- NEVER bare `python3` in a script or doc on legion: the first on PATH is
+  `/home/weiss/.pi/agent/bin/python3`, a shim whose whole body is
+  `exec /var/lib/taskfleet/pytools/venv/bin/python3 "$@"` — that venv is gone,
+  so it exits silently and anything started with it never comes up (this is
+  what killed word-dom's gate suite for days). Write `/usr/bin/python3`
+  (3.14.10; 21 gate scripts already do).
+- A campaign worktree HOME is an isolated dir: `~/.cache/ms-playwright` is
+  empty (chromium.launch "Executable doesn't exist") and `~/.rustup` has no
+  wasm32 target (`E0463: can't find crate for core`). These are gate-START
+  failures — export `PLAYWRIGHT_BROWSERS_PATH=/home/weiss/.cache/ms-playwright
+  RUSTUP_HOME=/home/weiss/.rustup CARGO_HOME=/home/weiss/.cargo` before a
+  measurement run; common.sh / parity-report.sh do the Playwright fallback
+  themselves, the four `gate/effect.sh` cohorts do NOT.

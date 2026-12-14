@@ -25,7 +25,7 @@ behavioral questions, the source tree for structural/label questions:
 sudo docker run -d --name oo-rig -p 8199:80 \
   --add-host=host.docker.internal:host-gateway \
   -e JWT_ENABLED=false onlyoffice/documentserver:latest
-RIG_BIND=0.0.0.0 DS_URL=http://127.0.0.1:8199 python3 census/rig/rig-server.py 8735
+RIG_BIND=0.0.0.0 DS_URL=http://127.0.0.1:8199 /usr/bin/python3 census/rig/rig-server.py 8735
 ```
 
 - JWT **must** be disabled (`JWT_ENABLED=false`) or the DS injects `checkJwt`
