@@ -1840,6 +1840,140 @@ print("  effect-probe re-score merge: %d non-docx rows carry current-editor "
                     for _app in ("sheet", "presentation", "visio", "pdf")),
           _ep_proved, _ep_ctl, _ep_gap, _ep_bumped))
 
+# ------------- word-dom gate-flows merge (W-RESCORE, word-dom wiring 4/4)
+# word-dom (the contenteditable semantic-DOM word editor) has no ribbon-spec
+# census and no effect cohort: its parity contract is its committed
+# gate/<flow>.labels manifests (22), and tests/parity/parity-report.sh measures
+# it through two of them — gui (chrome census) + table (core editing through
+# the model, Save → reopen) — as `PARITY word-dom controls=35 ok=35 …`.
+# ledger/word-dom-flows.py runs EVERY flow through the app's own
+# gate/common.sh, judges each the way gate/accept.sh does (every required
+# check PASS, no FAIL unless ~-tolerated, exit < 2), scores the parity flows
+# with parity-report.sh's arithmetic and vendors the run as
+# ledger/word-dom-flows-results.json (deterministic, no timestamps); --check
+# fails the build HERE when the server repo's manifests/flows/runner moved
+# since the vendored run — never a stale merge. Only the row the run actually
+# measured is written (word-dom.flows.gate); every other row keeps its level.
+# Level = the highest role (parity_roles: gui → L1 surface, table → L2 acts)
+# whose flow is accepted — never L3 (the ledger's L3 is the flatHtml → docx →
+# reload roundtrip probe, which does not run on word-dom) and never L4 (no
+# OnlyOffice comparison). A parity flow that could not START is refused: a
+# gate that cannot start is not a measurement (knowledge/GATES.md).
+_wf_check = _subprocess.run(
+    [_sys.executable, str(HERE / "word-dom-flows.py"), "--check"],
+    capture_output=True, text=True)
+_wf_check_out = (_wf_check.stdout + _wf_check.stderr).strip()
+if _wf_check_out:
+    print("  " + _wf_check_out.replace("\n", "\n  "))
+if _wf_check.returncode not in (0,):
+    raise SystemExit(
+        "ledger: word-dom-flows-results.json is stale/broken vs the server repo's "
+        "gate/ (word-dom-flows.py --check rc=%d) — re-run "
+        "/usr/bin/python3 census/ledger/word-dom-flows.py (it runs the 22 flows; "
+        "from a campaign HOME export RUSTUP_HOME=/home/weiss/.rustup "
+        "CARGO_HOME=/home/weiss/.cargo) and rebuild; the ledger must never merge "
+        "a stale gate-flow snapshot" % _wf_check.returncode)
+_wf_path = HERE / "word-dom-flows-results.json"
+if not _wf_path.exists():
+    raise SystemExit(
+        "ledger: word-dom-flows-results.json missing — re-run "
+        "census/ledger/word-dom-flows.py; W-RESCORE pins the word-dom gate-flow "
+        "row (a silent drop would recreate the word-dom blind spot)")
+try:
+    _wf = json.load(open(_wf_path))
+except ValueError:
+    raise SystemExit("ledger: word-dom-flows-results.json is not valid JSON — "
+                     "re-run census/ledger/word-dom-flows.py")
+_wf_fid = "word-dom.flows.gate"
+if _wf.get("ledger_feature") != _wf_fid:
+    raise SystemExit(
+        "ledger: word-dom-flows-results.json maps onto %r, build.py expects %s — "
+        "the scorer and the merge disagree; fix one"
+        % (_wf.get("ledger_feature"), _wf_fid))
+_wf_flows = _wf.get("flows") or {}
+if not _wf_flows:
+    raise SystemExit(
+        "ledger: word-dom-flows-results.json carries no flows — re-run "
+        "census/ledger/word-dom-flows.py; the merge refuses to guess")
+_wf_p = _wf["parity"]
+_wf_s = _wf["suite"]
+_wf_b = _wf.get("bundle") or {}
+_wf_pf = list(_wf.get("parity_flows") or ())
+_wf_roles = _wf.get("parity_roles") or {}
+if not _wf_pf or any(f not in _wf_flows for f in _wf_pf):
+    raise SystemExit(
+        "ledger: word-dom-flows-results.json parity_flows %r are not all measured "
+        "flows — re-run census/ledger/word-dom-flows.py" % (_wf_pf,))
+for _f in _wf_pf:
+    if _wf_flows[_f]["cannot_run"]:
+        raise SystemExit(
+            "ledger: word-dom parity flow %s COULD NOT RUN in the vendored run "
+            "(exit %s: %s) — a gate that cannot start is not a measurement; fix "
+            "the environment and re-run census/ledger/word-dom-flows.py"
+            % (_f, _wf_flows[_f]["rc"],
+               _wf_flows[_f]["gate_line"] or _wf_flows[_f]["flow_line"]))
+add(_wf_fid, "word-dom",
+    {"surface": "spec:apps/web/apps/word-dom/gate/<flow>.labels (the app's own "
+                "committed check manifests — word-dom has no OO ribbon census; its "
+                "parity contract is its browser flows)",
+     "fields": ["%s %d/%d checks PASS%s" % (
+         f, len(_wf_flows[f]["passed"]), _wf_flows[f]["required"],
+         "" if _wf_flows[f]["accept_ok"] else " — REJECTED") for f in _wf_pf]},
+    "conformance")
+ledger[_wf_fid]["wo"] = {
+    "match": "word-dom live gate flows (gate/common.sh → gate/<flow>.cjs, judged like gate/accept.sh)",
+    "where": "live wasm app (trunk dist served on 127.0.0.1:<free port 8700-8799>), "
+             "leptos-port %s" % _wf.get("server_head", "?")}
+_wf_lvl = 0
+for _f in _wf_pf:
+    if _wf_flows[_f]["accept_ok"]:
+        _wf_lvl = max(_wf_lvl, int(_wf_roles.get(_f, 1)))
+ledger[_wf_fid]["level"] = _wf_lvl
+ledger[_wf_fid]["evidence"].append(
+    "L%d gate-flows re-score (word-dom-flows.py over word-dom gate/<flow>.labels, "
+    "measured at leptos-port %s): parity flows %s — manifest checks %d/%d (%s%%) "
+    "PASS, err %d dead %d (parity-report.sh arithmetic: PARITY word-dom "
+    "controls=%d ok=%d err=%d dead=%d gaps=%d); every flow judged like "
+    "gate/accept.sh — each required check PASS, no FAIL unless ~-tolerated, "
+    "exit < 2 (a check the flow failed to execute is dead, never a silent zero)"
+    % (_wf_lvl, _wf.get("server_head", "?"), "+".join(_wf_pf), _wf_p["ok"],
+       _wf_p["controls"], "%.1f" % (100.0 * _wf_p["ok"] / max(_wf_p["controls"], 1)),
+       _wf_p["err"], _wf_p["dead"], _wf_p["controls"], _wf_p["ok"], _wf_p["err"],
+       _wf_p["dead"], _wf_p["gaps"]))
+ledger[_wf_fid]["evidence"].append(
+    "suite — the %d flows CI runs (.github/workflows/word-dom-gate.yml, "
+    "gate/accept.sh --all): %d/%d flows accepted, %d could not run, %d rejected; "
+    "%d manifest checks required, %d PASS lines, %d FAIL lines, %d ~-tolerated"
+    % (_wf_s["flows"], _wf_s["accepted"], _wf_s["flows"], len(_wf_s["cannot_run"]),
+       len(_wf_s["rejected"]), _wf_s["required"], _wf_s["pass_lines"],
+       _wf_s["fail_lines"], _wf_s["tolerated"]))
+for _f in sorted(_wf_flows):
+    _r = _wf_flows[_f]
+    if _r["accept_ok"]:
+        continue
+    _why = "; ".join(x for x in (
+        "COULD NOT RUN (exit %s): %s" % (_r["rc"], _r["gate_line"] or _r["flow_line"])
+        if _r["cannot_run"] else "",
+        "missing %s" % _r["missing"] if _r["missing"] else "",
+        "untolerated FAIL %s" % _r["untolerated_fail"] if _r["untolerated_fail"] else "",
+    ) if x) or "rc=%s" % _r["rc"]
+    ledger[_wf_fid]["evidence"].append("gap (word-dom flows) %s: %s" % (_f, _why))
+if _wf_b:
+    ledger[_wf_fid]["evidence"].append(
+        "bundle (common.sh gate: line): wasm %d B (%d B gzip), js %d B — inside "
+        "the per-kind ceilings (wasm 7.28 MB, js 0.18 MB; scripts/bundle-size-check.js "
+        "lists word-dom since W-PARITY, no budget raised)"
+        % (_wf_b["wasm_bytes"], _wf_b["wasm_gzip_bytes"], _wf_b["js_bytes"]))
+ledger[_wf_fid]["evidence"].append(
+    "NOT L3: the table flow's closing checks assert save → reopen persistence "
+    "through the app's own docx writer, but the ledger's L3 contract is the "
+    "flatHtml → docx → reload roundtrip probe (roundtrip.cjs), which has not run "
+    "on word-dom; NOT L4: no OnlyOffice comparison was made")
+print("  word-dom gate-flows merge: %s at L%d (parity %s %d/%d, gaps %d; suite "
+      "%d/%d flows accepted)" % (_wf_fid, _wf_lvl, "+".join(_wf_pf), _wf_p["ok"],
+                                 _wf_p["controls"], _wf_p["gaps"], _wf_s["accepted"],
+                                 _wf_s["flows"]))
+
 # ---------------------------------------------------------------- report
 by_cluster = defaultdict(lambda: {"L0": 0, "L1": 0, "L2": 0, "L3": 0, "L4": 0, "rows": []})
 for row in ledger.values():
@@ -2377,6 +2511,30 @@ md.append(f"- {_ep_scored} rows re-scored (only the rows actually measured); "
           f"{_ep_proved}/{_ep_ctl} controls across the four editors now carry browser-level "
           f"acts proof; {_ep_gap} controls assert honest refusals (docserver-conversion, "
           f"unwired planes) — named per row in ledger.json.")
+md.append("")
+md.append("## word-dom gate-flows re-score (W-RESCORE, word-dom wiring 4/4)")
+md.append("")
+md.append(f"Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the "
+          f"{_wf_s['flows']} committed gate/<flow>.labels flows through the app's "
+          f"gate/common.sh, judges each like gate/accept.sh and vendors the run as "
+          f"ledger/word-dom-flows-results.json (measured at leptos-port "
+          f"{_wf.get('server_head', '?')}); build.py merges it into the "
+          f"{_wf_fid} row. Its parity number is tests/parity/parity-report.sh's "
+          f"`PARITY word-dom controls={_wf_p['controls']} ok={_wf_p['ok']} "
+          f"err={_wf_p['err']} dead={_wf_p['dead']} gaps={_wf_p['gaps']}` "
+          f"({' + '.join(_wf_pf)}).")
+md.append("")
+md.append(f"- {_wf_s['accepted']}/{_wf_s['flows']} flows accepted in the run "
+          f"({len(_wf_s['cannot_run'])} could not run, {len(_wf_s['rejected'])} rejected); "
+          f"{_wf_s['required']} manifest checks required, {_wf_s['pass_lines']} PASS lines, "
+          f"{_wf_s['fail_lines']} FAIL lines, {_wf_s['tolerated']} ~-tolerated → row "
+          f"{_wf_fid} at L{_wf_lvl}"
+          + (f"; bundle wasm {_wf_b['wasm_bytes']:,} B ({_wf_b['wasm_gzip_bytes']:,} B gzip), "
+             f"js {_wf_b['js_bytes']:,} B" if _wf_b else "") + ".")
+md.append("- word-dom was an orphan of the quality net until W-SERVER/W-CI/W-PARITY: "
+          "its gate suite had never run (bare `python3` on legion is a broken shim), "
+          "no CI file referenced it, parity/deploy/budget listed five apps. A gate that "
+          "cannot START must fail loudly — see knowledge/GATES.md.")
 md.append("")
 for cl in sorted(by_cluster, key=lambda c: by_cluster[c]["L0"], reverse=True):
     v = by_cluster[cl]

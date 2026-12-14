@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-12T16:29:19.583589",
+ "generated": "2026-12-14T10:27:59.967646",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -11,7 +11,7 @@
  "totals": {
   "L0": 0,
   "L1": 213,
-  "L2": 261,
+  "L2": 262,
   "L3": 36,
   "L4": 33
  },
@@ -11862,14 +11862,7 @@
     "gap: formula/trace-dependents has no live pairing",
     "gap: formula/calculate-automatic has no live pairing",
     "gap: formula/calculate-manual has no live pairing",
-    "L2 effect-probe re-score (effect-probe.py over sheet-leptos gate/effect-results.json): 75/82 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 7 controls assert their honest refusal instead (verdict gap, reasons below)",
-    "gap (effect-probe) Edit:cmd-align-objects: GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
-    "gap (effect-probe) Edit:cmd-bring-forward: GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
-    "gap (effect-probe) Edit:cmd-bring-front: GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
-    "gap (effect-probe) Edit:cmd-group: GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
-    "gap (effect-probe) Edit:cmd-send-back: GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
-    "gap (effect-probe) Edit:cmd-send-backward: GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
-    "gap (effect-probe) Edit:cmd-ungroup: GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)"
+    "L2 effect-probe re-score (effect-probe.py over sheet-leptos gate/effect-results.json): 82/82 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 0 controls assert their honest refusal instead (verdict gap, reasons below)"
    ]
   },
   {
@@ -11924,9 +11917,7 @@
    "evidence": [
     "ribbon census below the presence/ack bar (presence 9/57 (15.8%) ok-acks 9/19 (47.4%) refusals 10 missing 48 extra-live 12 placement 8 shared 1) — measured, honestly thin; re-run pdf-ribbon-leptos.test.mjs after implementing the missing spec controls",
     "missing spec tabs (no live counterpart): insert/redact/forms",
-    "L2 effect-probe re-score (effect-probe.py over pdf-leptos gate/effect-results.json): 18/20 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 2 controls assert their honest refusal instead (verdict gap, reasons below)",
-    "gap (effect-probe) File:cmd-export-png: GAP (the server's own answer): the LIVE docserver has no pdf→png conversion — POST /api/conversion/convert answers \"status UnsupportedFormat — Conversion from pdf to png is not supported\"; the prob…",
-    "gap (effect-probe) File:cmd-save: GAP (measured against the LIVE docserver): the save itself is real — the app boots the docserver document via ?doc_id=, a highlight is placed, one click runs the app's pdf → wo-pdf-document → merge…"
+    "L2 effect-probe re-score (effect-probe.py over pdf-leptos gate/effect-results.json): 20/20 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 0 controls assert their honest refusal instead (verdict gap, reasons below)"
    ]
   },
   {
@@ -11956,6 +11947,31 @@
     "L2 effect-probe re-score (effect-probe.py over visio-leptos gate/effect-results.json): 28/30 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 2 controls assert their honest refusal instead (verdict gap, reasons below)",
     "gap (effect-probe) File:cmd-export-png: GAP (the server's own answer): the LIVE docserver has no vsdx→png conversion — POST /api/conversion/convert answers \"status UnsupportedFormat — Conversion from vsdx to png is not supported\", and no…",
     "gap (effect-probe) File:cmd-export-svg: GAP (the server's own answer): the LIVE docserver has no vsdx→svg conversion — POST /api/conversion/convert answers \"status UnsupportedFormat — Conversion from vsdx to svg is not supported\", and no…"
+   ]
+  },
+  {
+   "feature": "word-dom.flows.gate",
+   "cluster": "word-dom",
+   "kind": "conformance",
+   "oo": [
+    {
+     "surface": "spec:apps/web/apps/word-dom/gate/<flow>.labels (the app's own committed check manifests — word-dom has no OO ribbon census; its parity contract is its browser flows)",
+     "fields": [
+      "gui 16/16 checks PASS",
+      "table 19/19 checks PASS"
+     ]
+    }
+   ],
+   "wo": {
+    "match": "word-dom live gate flows (gate/common.sh → gate/<flow>.cjs, judged like gate/accept.sh)",
+    "where": "live wasm app (trunk dist served on 127.0.0.1:<free port 8700-8799>), leptos-port e8ab37768"
+   },
+   "level": 2,
+   "evidence": [
+    "L2 gate-flows re-score (word-dom-flows.py over word-dom gate/<flow>.labels, measured at leptos-port e8ab37768): parity flows gui+table — manifest checks 35/35 (100.0%) PASS, err 0 dead 0 (parity-report.sh arithmetic: PARITY word-dom controls=35 ok=35 err=0 dead=0 gaps=0); every flow judged like gate/accept.sh — each required check PASS, no FAIL unless ~-tolerated, exit < 2 (a check the flow failed to execute is dead, never a silent zero)",
+    "suite — the 22 flows CI runs (.github/workflows/word-dom-gate.yml, gate/accept.sh --all): 22/22 flows accepted, 0 could not run, 0 rejected; 183 manifest checks required, 242 PASS lines, 0 FAIL lines, 0 ~-tolerated",
+    "bundle (common.sh gate: line): wasm 2056619 B (805671 B gzip), js 64410 B — inside the per-kind ceilings (wasm 7.28 MB, js 0.18 MB; scripts/bundle-size-check.js lists word-dom since W-PARITY, no budget raised)",
+    "NOT L3: the table flow's closing checks assert save → reopen persistence through the app's own docx writer, but the ledger's L3 contract is the flatHtml → docx → reload roundtrip probe (roundtrip.cjs), which has not run on word-dom; NOT L4: no OnlyOffice comparison was made"
    ]
   }
  ]

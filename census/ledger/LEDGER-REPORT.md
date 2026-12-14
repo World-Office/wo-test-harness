@@ -18,18 +18,25 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - re-pointed onto live census-wo-leptos controls: 55 (of which 32 dropped to L1: their L2/L3 evidence probed the retired editor — contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the current editor until re-probed)
 - leptos-contract L4 rows re-pointed, level kept: 2
 - unresolved on the current editor (level kept, written reason in the row): 1 — statusbar.status-btn-multiple-pages
-- level counts before → after: L0 0→0 · L1 209→241 · L2 255→223 · L3 35→35 · L4 44→44.
+- level counts before → after: L0 0→0 · L1 209→241 · L2 256→224 · L3 35→35 · L4 44→44.
 - rows still citing a retired React selector in wo.match: 1
 
 ## Effect-probe re-score (B-LEDGER, multi-editor truth 5/5)
 
 Re-scored from BROWSER-LEVEL acts evidence: ledger/effect-probe.py vendors the four non-docx editors' effect cohorts (166 command-bar controls) from the server repo's gate/effect-results.json files and build.py merges them into the four <app>.ribbon.leptos rows. Per control the probe arms the state through window.woSetup, drives the control through the REAL bus (click/selectOption) and reads the RESULT out of the engine with window.woProbe — verdict proved = the effect was asserted in the engine, verdict gap = the app's honest refusal is asserted instead (named in the row's evidence). Rows the cohorts did not measure keep their level.
 
-- sheet-leptos: **75/82** controls proved in the engine, 7 honest refusals → row sheet.ribbon.leptos keeps L2
+- sheet-leptos: **82/82** controls proved in the engine, 0 honest refusals → row sheet.ribbon.leptos keeps L2
 - presentation-leptos: **34/34** controls proved in the engine, 0 honest refusals → row presentation.ribbon.leptos re-scored L1→L2
 - visio-leptos: **28/30** controls proved in the engine, 2 honest refusals → row visio.ribbon.leptos keeps L2
-- pdf-leptos: **18/20** controls proved in the engine, 2 honest refusals → row pdf.ribbon.leptos re-scored L1→L2
-- 4 rows re-scored (only the rows actually measured); 155/166 controls across the four editors now carry browser-level acts proof; 11 controls assert honest refusals (docserver-conversion, unwired planes) — named per row in ledger.json.
+- pdf-leptos: **20/20** controls proved in the engine, 0 honest refusals → row pdf.ribbon.leptos re-scored L1→L2
+- 4 rows re-scored (only the rows actually measured); 164/166 controls across the four editors now carry browser-level acts proof; 2 controls assert honest refusals (docserver-conversion, unwired planes) — named per row in ledger.json.
+
+## word-dom gate-flows re-score (W-RESCORE, word-dom wiring 4/4)
+
+Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 committed gate/<flow>.labels flows through the app's gate/common.sh, judges each like gate/accept.sh and vendors the run as ledger/word-dom-flows-results.json (measured at leptos-port e8ab37768); build.py merges it into the word-dom.flows.gate row. Its parity number is tests/parity/parity-report.sh's `PARITY word-dom controls=35 ok=35 err=0 dead=0 gaps=0` (gui + table).
+
+- 22/22 flows accepted in the run (0 could not run, 0 rejected); 183 manifest checks required, 242 PASS lines, 0 FAIL lines, 0 ~-tolerated → row word-dom.flows.gate at L2; bundle wasm 2,056,619 B (805,671 B gzip), js 64,410 B.
+- word-dom was an orphan of the quality net until W-SERVER/W-CI/W-PARITY: its gate suite had never run (bare `python3` on legion is a broken shim), no CI file referenced it, parity/deploy/budget listed five apps. A gate that cannot START must fail loudly — see knowledge/GATES.md.
 
 ## file — 39 features (L0:0 L1:18 L3:0)
 - 🔲 L1 **file.file** [control] → WO: tab-file
@@ -611,3 +618,6 @@ Re-scored from BROWSER-LEVEL acts evidence: ledger/effect-probe.py vendors the f
 - ✅ L2 **presentation.ribbon.leptos** [conformance] → WO: presentation-leptos live ribbon census (presentation-ribbon-leptos.test.mjs)
 - ✅ L2 **pdf.ribbon.leptos** [conformance] → WO: pdf-leptos live ribbon census (pdf-ribbon-leptos.test.mjs)
 - ✅ L2 **visio.ribbon.leptos** [conformance] → WO: visio-leptos live ribbon census (visio-ribbon-leptos.test.mjs)
+
+## word-dom — 1 features (L0:0 L1:0 L3:0)
+- ✅ L2 **word-dom.flows.gate** [conformance] → WO: word-dom live gate flows (gate/common.sh → gate/<flow>.cjs, judged like gate/accept.sh)

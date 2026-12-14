@@ -48,16 +48,16 @@
      "verdict": "proved"
     },
     "File:cmd-export-png": {
-     "effect": "GAP (the server's own answer): the LIVE docserver has no pdf→png conversion — POST /api/conversion/convert answers \"status UnsupportedFormat — Conversion from pdf to png is not supported\"; the probe drives the export through the live server, asserts that refusal and an untouched model",
-     "verdict": "gap"
+     "effect": "docserver-backed png export (G-RASTER): the LIVE conversion service now serves pdf→png (a pdfium raster of page 1 registered by the docserver) — one click converts and downloads page.png; the probe asserts the PNG signature, a real rendered-raster size and an untouched model",
+     "verdict": "proved"
     },
     "File:cmd-new": {
      "effect": "the 2-page fixture + an annotation — one click — the engine holds a fresh blank one-page pdf (0 annotations), honestly reported as a LOCAL unsaved blank",
      "verdict": "proved"
     },
     "File:cmd-save": {
-     "effect": "GAP (measured against the LIVE docserver): the save itself is real — the app boots the docserver document via ?doc_id=, a highlight is placed, one click runs the app's pdf → wo-pdf-document → merge → pdf round-trip on the live conversion service and PUTs real annotated pdf bytes (%PDF-, differing from the boot snapshot) through the docserver — but the saved document re-opens EMPTY (\"ready — docserver document: 0 page(s), 0 annotation(s)\"): the conversion service's pdf output carries no pages this app's parser can read, so the save round-trip is lossy and the control stays an honest gap",
-     "verdict": "gap"
+     "effect": "docserver-backed save (G-PDFSAVE): the app boots the docserver document via ?doc_id=, places a highlight, and one click runs its pdf → wo-pdf-document → merge → pdf round-trip on the LIVE conversion service and PUTs the annotated pdf through the docserver; the probe then RE-OPENS the persisted bytes off the docserver and asserts the round trip is lossless — 2 pages and both annotations (the fixture's + the placed highlight) come back out of the engine",
+     "verdict": "proved"
     },
     "View:cmd-next-page": {
      "effect": "a 2-page document on page 1 — one click — the engine current page is 2 (0-based 1); at the last page the refusal is honest",
@@ -84,8 +84,8 @@
      "verdict": "proved"
     }
    },
-   "gap": 2,
-   "proved": 18
+   "gap": 0,
+   "proved": 20
   },
   "presentation": {
    "controls": 34,
@@ -310,16 +310,16 @@
      "verdict": "proved"
     },
     "Edit:cmd-align-objects": {
-     "effect": "GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
-     "verdict": "gap"
+     "effect": "charts at A1 and E5 (different rows), both selected — one click — both anchors land in column A (E5 folds left to A5), rows stay; a same-row pair would fold onto one anchor and the command refuses (one chart per anchor)",
+     "verdict": "proved"
     },
     "Edit:cmd-bring-forward": {
-     "effect": "GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
-     "verdict": "gap"
+     "effect": "A1,E1 charts, A1 selected — one click — the draw order flips to E1,A1 (z(A1) 0→1); the pixel claim behind it (the later entry paints over the earlier one, a z-move flips the overlap ink) is host-test-pinned in raster.rs",
+     "verdict": "proved"
     },
     "Edit:cmd-bring-front": {
-     "effect": "GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
-     "verdict": "gap"
+     "effect": "A1,E1,I1 charts, A1 selected — one click — A1 jumps the whole stack to the front: draw order E1,I1,A1 (with two charts indistinguishable from one step; three pins the whole-stack semantics)",
+     "verdict": "proved"
     },
     "Edit:cmd-chart-area": {
      "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds an Area chart (ChartKind \"area\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
@@ -358,8 +358,8 @@
      "verdict": "proved"
     },
     "Edit:cmd-group": {
-     "effect": "GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
-     "verdict": "gap"
+     "effect": "A1,E1 grouped into g1 (members read back through the probe), then a pie in front and ONE bring-forward click on a member moves the group as one unit: draw order I1,A1,E1 with member order preserved",
+     "verdict": "proved"
     },
     "Edit:cmd-paste": {
      "effect": "copy A1:A2 (9,8), active B5 — one paste click — B5=9 and B6=8 in the engine",
@@ -374,12 +374,12 @@
      "verdict": "proved"
     },
     "Edit:cmd-send-back": {
-     "effect": "GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
-     "verdict": "gap"
+     "effect": "A1,E1,I1 charts, I1 selected — one click — I1 jumps to the back: draw order I1,A1,E1",
+     "verdict": "proved"
     },
     "Edit:cmd-send-backward": {
-     "effect": "GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
-     "verdict": "gap"
+     "effect": "A1,E1 charts, E1 selected (z1) — one click — E1 steps over A1 toward the back: draw order E1,A1 (z(E1) 1→0)",
+     "verdict": "proved"
     },
     "Edit:cmd-spark-col": {
      "effect": "A1:A3 = 1,2,3 — one click — the engine holds a Column sparkline at A1 over A1:A3",
@@ -398,8 +398,8 @@
      "verdict": "proved"
     },
     "Edit:cmd-ungroup": {
-     "effect": "GAP: arrange verbs target floating objects — a spreadsheet grid has none (honest refusal asserted, engine untouched)",
-     "verdict": "gap"
+     "effect": "A1,E1 grouped into g1 — one ungroup click on a member dissolves g1 (the probe reads groups = []), the charts keep their anchors and their draw order",
+     "verdict": "proved"
     },
     "Edit:cmd-wrap": {
      "effect": "long A1 — one click puts 0!A1 in the wrapped set, a second click removes it",
@@ -562,8 +562,8 @@
      "verdict": "proved"
     }
    },
-   "gap": 7,
-   "proved": 75
+   "gap": 0,
+   "proved": 82
   },
   "visio": {
    "controls": 30,
@@ -707,7 +707,7 @@
    "file": "apps/web/apps/pdf-leptos/gate/effect-results.json",
    "generated_by": "gate/effect.sh — the pdf-leptos effect cohort (gate/effects.cjs)",
    "note": "pdf-leptos EFFECT results — one probe per command-bar control (20). Each probe sets the state the control needs through window.woSetup (the fixture the boot opened, page moves, placements through the click handler's own path), drives the control through the REAL bus (a click / selectOption / the armed page-canvas click), and reads the RESULT out of the engine with window.woProbe (doc / page / annot: p:i / selection / layout / render). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist without the docserver (save / annotated-pdf export / png export are conversion round-trips) — the probe asserts the honest refusal and an untouched model instead. With WO_DOCSERVER_URL set save and the annotated-pdf export drive the LIVE docserver (proved through the real conversion round-trip) and the png export quotes the server's own UnsupportedFormat answer (no pdf→png pair); without the URL they assert the honest refusal.",
-   "sha256": "078080d13b2d24b423bae04e3687b21324c3a6e83bbb67cb66a8af5573f28be5"
+   "sha256": "4030c69ddbbdf3f13094201e783005d818037c795a17de9cba1bf22055cf7e7b"
   },
   "presentation": {
    "file": "apps/web/apps/presentation-leptos/gate/effect-results.json",
@@ -718,8 +718,8 @@
   "sheet": {
    "file": "apps/web/apps/sheet-leptos/gate/effect-results.json",
    "generated_by": "gate/effect.sh — the sheet-leptos effect cohort (gate/effects.cjs)",
-   "note": "sheet-leptos EFFECT results — one probe per command-bar control. Each probe sets the state the control needs through window.woSetup (the app's own op path), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (model / sheet / selected / cell:<ref> / render / layout). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist in this app and the probe asserts the honest refusal instead (arrange verbs have no floating objects; the six chart inserts are real session-held wo-chart models with the xlsx drawing leg DECLARED deferred — the save/reload loss is host-test-pinned; save/pdf need the docserver). With WO_DOCSERVER_URL set the file-path controls drive the LIVE docserver — save is proved through the real save/reload round-trip, and the pdf export is proved by its RESULT: the app serialises the workbook to ODS (wo-sheet's own writer) and sends source_format=ods (xlsx→pdf has no chain), the server's chain finder (ods → wo-spreadsheet → pdf) answers, and the sheet.pdf download's bytes carry the %PDF- magic; without the URL they assert the honest refusal.",
-   "sha256": "a2dc32a9d764ce60b3161358016f481707e6190a0eff3cdd5debff64e5256c86"
+   "note": "sheet-leptos EFFECT results — one probe per command-bar control. Each probe sets the state the control needs through window.woSetup (the app's own op path), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (model / sheet / selected / cell:<ref> / render / layout / charts). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist in this app and the probe asserts the honest refusal instead (the six chart inserts are real session-held wo-chart models with the xlsx drawing leg DECLARED deferred — the save/reload loss is host-test-pinned; the seven arrange verbs are REAL since G-SHEET-ARRANGE: they move the sheet's chart-object layer (draw order = list order, read back through woProbe(\"charts\")); save/pdf need the docserver). With WO_DOCSERVER_URL set the file-path controls drive the LIVE docserver — save is proved through the real save/reload round-trip, and the pdf export is proved by its RESULT: the app serialises the workbook to ODS (wo-sheet's own writer) and sends source_format=ods (xlsx→pdf has no chain), the server's chain finder (ods → wo-spreadsheet → pdf) answers, and the sheet.pdf download's bytes carry the %PDF- magic; without the URL they assert the honest refusal.",
+   "sha256": "1a65500353e9a680211d41df57f72706731652a09abc512f63ba9f86e2379796"
   },
   "visio": {
    "file": "apps/web/apps/visio-leptos/gate/effect-results.json",

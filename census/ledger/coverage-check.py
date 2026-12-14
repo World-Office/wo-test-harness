@@ -16,7 +16,11 @@
 //      controls actually driven, per-tab rows present;
 //   2. the rebuilt ledger carries the app-scoped row (<app>.ribbon.leptos) at
 //      a scored level (L1/L2/L4), and its evidence presence numbers EQUAL the
-//      artifact's summary (ledger and census can never drift apart silently).
+//      artifact's summary (ledger and census can never drift apart silently);
+//   plus word-dom (W-RESCORE): its gate-flow artifact (ledger/word-dom-flows-
+//      results.json) is a real run — every parity flow STARTED — and the
+//      word-dom.flows.gate row carries the artifact's parity numbers at the
+//      level the artifact dictates (parity_roles).
 // Prints one coverage line per app plus a final "coverage: ok" line; exits 1
 // listing the reasons if a census is blind/missing or the ledger disagrees.
 // --self-test exercises the reconcile logic on synthetic artifacts (offline).
@@ -54,6 +58,69 @@ APPS = [
     ("visio", "visio-ribbon-leptos.json", "visio.ribbon.leptos"),
 ]
 EVIDENCE_RE = re.compile(r"presence (\d+)/(\d+) \(([\d.]+)%\)")
+# word-dom's own gate flows (W-RESCORE): artifact, ledger feature id, and the
+# evidence phrase build.py writes for the row.
+FLOWS = ("word-dom", "word-dom-flows-results.json", "word-dom.flows.gate")
+FLOWS_RE = re.compile(r"manifest checks (\d+)/(\d+) \(([\d.]+)%\) PASS, err (\d+) dead (\d+)")
+
+
+def dict_level(artifact):
+    """The level the gate-flow artifact dictates: the highest parity role whose
+    flow accept.sh would accept (parity_roles: gui 1 = surface, table 2 = acts)."""
+    flows = artifact.get("flows") or {}
+    want = 0
+    for f in artifact.get("parity_flows") or []:
+        if (flows.get(f) or {}).get("accept_ok"):
+            want = max(want, int((artifact.get("parity_roles") or {}).get(f, 1)))
+    return want
+
+
+def check_flows_app(key, artifact_name, fid, artifact, ledger_rows):
+    """Pure reconcile of word-dom's gate-flow run vs its ledger row."""
+    errors = []
+    if artifact is None:
+        return ["%s: %s missing — run census/ledger/word-dom-flows.py (vendor mode) first" %
+                (key, artifact_name)]
+    flows = artifact.get("flows") or {}
+    p = artifact.get("parity") or {}
+    if not flows or not p:
+        return ["%s: %s carries no flows/parity — the run measured nothing" % (key, artifact_name)]
+    pf = artifact.get("parity_flows") or []
+    dead = [f for f in pf if (flows.get(f) or {}).get("cannot_run")]
+    if dead:
+        errors.append("%s: parity flow(s) %s could not START in the vendored run — a gate "
+                      "that cannot start is not a measurement; re-run word-dom-flows.py"
+                      % (key, ",".join(dead)))
+    row = ledger_rows.get(fid)
+    if row is None:
+        errors.append("%s: ledger row %s missing — rebuild via census/ledger/build.py" % (key, fid))
+    else:
+        lvl, want = row.get("level", 0), dict_level(artifact)
+        if lvl != want:
+            errors.append("%s: ledger row %s at L%d but the artifact dictates L%d — rebuild "
+                          "(or re-vendor: the run and the row disagree)" % (key, fid, lvl, want))
+        m = FLOWS_RE.search(" ".join(row.get("evidence") or []))
+        if not m:
+            errors.append("%s: ledger row %s evidence carries no manifest-check numbers" % (key, fid))
+        else:
+            lok, lctl, lpct, lerr, ldead = (int(m.group(1)), int(m.group(2)), float(m.group(3)),
+                                            int(m.group(4)), int(m.group(5)))
+            pct = 100.0 * p.get("ok", 0) / max(p.get("controls", 1), 1)
+            if (lok, lctl, lerr, ldead) != (p.get("ok"), p.get("controls"), p.get("err"), p.get("dead")):
+                errors.append("%s: ledger row %s says manifest checks %d/%d err %d dead %d but "
+                              "artifact says %s/%s err %s dead %s" %
+                              (key, fid, lok, lctl, lerr, ldead, p.get("ok"), p.get("controls"),
+                               p.get("err"), p.get("dead")))
+            elif abs(lpct - pct) > 0.05:
+                errors.append("%s: ledger row %s PASS %% (%s) != artifact (%s)" % (key, fid, lpct, pct))
+    if not errors:
+        s = artifact.get("suite") or {}
+        print("  %s gate-flows coverage: PARITY %s controls=%s ok=%s err=%s dead=%s gaps=%s; "
+              "suite %s/%s flows accepted — ledger row %s at L%s" %
+              (key, "+".join(pf), p.get("controls"), p.get("ok"), p.get("err"), p.get("dead"),
+               p.get("gaps"), s.get("accepted"), s.get("flows"), fid,
+               (ledger_rows.get(fid) or {}).get("level", "?")))
+    return errors
 
 
 def check_app(key, artifact_name, fid, artifact, ledger_rows):
@@ -131,7 +198,37 @@ def main(argv):
         assert len(t4) == 1, t4
         assert len(t5) == 1 and "missing" in t5[0], t5
         assert EVIDENCE_RE.search("presence 20/111 (18.0%) x").groups() == ("20", "111", "18.0")
-        print("coverage-check --self-test: ok (5 reconcile cases)")
+        # word-dom gate-flow reconcile (W-RESCORE)
+        def wf(accept=(True, True), cannot=(False, False), ok=35, ctl=35, err=0, dead=0):
+            flows = {}
+            for i, f in enumerate(("gui", "table")):
+                flows[f] = {"accept_ok": accept[i], "cannot_run": cannot[i], "required": ctl if i else ctl}
+            return {"parity_flows": ["gui", "table"], "parity_roles": {"gui": 1, "table": 2},
+                    "parity": {"controls": ctl, "ok": ok, "err": err, "dead": dead,
+                               "gaps": err + dead, "accepted": all(accept)},
+                    "suite": {"flows": 22, "accepted": 22}, "flows": flows}
+        good_wf = wf()
+        wf_rows = {"word-dom.flows.gate": {"level": 2, "evidence": [
+            "L2 gate-flows re-score: parity flows gui+table — manifest checks 35/35 (100.0%) PASS, "
+            "err 0 dead 0 (parity-report.sh arithmetic: PARITY word-dom controls=35 ok=35 err=0 "
+            "dead=0 gaps=0); every flow judged like gate/accept.sh — x"]}}
+        f1 = check_flows_app("word-dom", "w.json", "word-dom.flows.gate", good_wf, wf_rows)
+        f2 = check_flows_app("word-dom", "w.json", "word-dom.flows.gate", None, wf_rows)
+        f3 = check_flows_app("word-dom", "w.json", "word-dom.flows.gate", good_wf, {})
+        f4 = check_flows_app("word-dom", "w.json", "word-dom.flows.gate",
+                             wf(cannot=(False, True)), wf_rows)          # table did not start
+        f5 = check_flows_app("word-dom", "w.json", "word-dom.flows.gate",
+                             wf(accept=(True, False)), wf_rows)          # row claims L2, acts flow rejected
+        f6 = check_flows_app("word-dom", "w.json", "word-dom.flows.gate",
+                             wf(ok=34, err=1), wf_rows)                  # ledger numbers drifted
+        assert f1 == [], f1
+        assert len(f2) == 1 and "missing" in f2[0], f2
+        assert len(f3) == 1 and "missing" in f3[0], f3
+        assert len(f4) == 1 and "START" in f4[0], f4
+        assert len(f5) == 1 and "dictates L1" in f5[0], f5
+        assert len(f6) == 1 and "35/35" in f6[0], f6
+        assert dict_level(wf(accept=(True, False))) == 1 and dict_level(wf(accept=(False, False))) == 0
+        print("coverage-check --self-test: ok (5 ribbon reconcile cases + 6 gate-flow reconcile cases)")
         return 0
     artifact_paths = {
         name: (os.path.join(HERE, name) if os.path.exists(os.path.join(HERE, name)) else None)
@@ -152,13 +249,23 @@ def main(argv):
             except ValueError as e:
                 errors.append("%s: %s is not valid JSON (%s)" % (key, name, e))
         errors.extend(check_app(key, name, fid, artifact, ledger_rows))
+    _fk, _fname, _ffid = FLOWS
+    _fart = None
+    _fpath = os.path.join(HERE, _fname)
+    if os.path.exists(_fpath):
+        try:
+            with open(_fpath, encoding="utf-8") as f:
+                _fart = json.load(f)
+        except ValueError as e:
+            errors.append("%s: %s is not valid JSON (%s)" % (_fk, _fname, e))
+    errors.extend(check_flows_app(_fk, _fname, _ffid, _fart, ledger_rows))
     if errors:
         print("coverage: FAIL — %d error(s)" % len(errors))
         for e in errors:
             print("  - " + e)
         return 1
-    print("coverage: ok — %d app-ribbon censuses (%s) reconcile with their ledger rows" %
-          (len(APPS), " + ".join(k + "-leptos" for k, _, _ in APPS)))
+    print("coverage: ok — %d app-ribbon censuses (%s) + the %s gate-flow run reconcile with "
+          "their ledger rows" % (len(APPS), " + ".join(k + "-leptos" for k, _, _ in APPS), FLOWS[0]))
     return 0
 
 
