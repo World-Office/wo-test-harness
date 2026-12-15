@@ -294,27 +294,38 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
      loop stays healthy. The service has NO frame-size guard, NO rate limit — measured,
      documented, not "fixed" (any limit would be an invented product decision).
   3. identity spoofing / self-echo → `self_echo_service_rebroadcasts_sender_frame_with_user_id`,
-     `spoof_two_clients_claiming_same_user_id_frames_indistinguishable`,
-     `wrong_user_op_from_never_joined_user_is_applied_and_broadcast` → **covered + findings
-     #coa-spoof-same-user-id** (two sockets claiming one user_id receive byte-identical
-     frames — a client filtering self-echo by user_id swallows its twin's LEGIT ops too;
-     no per-connection identity exists on the wire) and **#coa-spoof-unjoined-author**
-     (an Edit claimed by a never-joined user_id is applied under that identity and
-     rebroadcast; zero roster enforcement). Self-echo itself is real: the sender's own
-     socket gets its frame back, always carrying `"user_id"` — the client-side
-     filter-by-user_id is provably sufficient exactly while user_ids are unique per
-     client (matches the CE-CLIENT per-page boot-<rand> design).
+     `same_user_id_two_sockets_get_distinct_conn_ids_per_connection_echo_filter`,
+     `wrong_user_op_from_unenrolled_author_is_refused_not_applied_not_broadcast` → **covered;
+     X-COA-TRUST (tf/X-COA-TRUST @ 86a05904c, gate PASS) FIXED #coa-spoof-unjoined-author**
+     (main.rs `handle_ws_text`: every op-carrying envelope runs through `frame_author` →
+     `author_enrolled` against the PERSISTED roster; refusal = `refuse_unenrolled_author`
+     sends `{"error":"unenrolled author",reason,...}` to the SENDER only, op NOT applied,
+     NOT broadcast; legacy bare-EditOperation fallback gets the same gate) and **FIXED
+     #coa-spoof-same-user-id ADDITIVE WIRE ONLY** (main.rs `stamp_conn_id` + `WS_CONN_SEQ`:
+     every outbound frame is stamped with a server-issued per-connection `conn_id`
+     ("conn-<n>") in the per-socket send pump; no field removed/renamed, old clients keep
+     parsing — twin frames are no longer byte-identical so self-echo filtering works
+     per-connection while user_id stays the roster identity). Self-echo itself is real: the
+     sender's own socket still gets its frame back, still carrying `"user_id"`.
+     #coa-spoof-same-user-id FIXED · #coa-spoof-unjoined-author FIXED
   4. session lifecycle/GC/disconnect → `disconnect_drop_socket_without_leave_frame_session_survives_fresh_join_catches_up`,
      `stale_session_has_no_gc_and_lives_forever_documented`,
      `double_join_same_user_id_duplicates_roster_entry`,
      `join_after_last_participant_left_session_survives_and_rejoins`,
-     `ws_connect_never_persists_roster_entry_to_session` → **covered + findings
-     #coa-no-gc** (socket drop fires ONLY the ephemeral presence Left; sessions, CRDTs,
-     broadcast channels and the SQLite row live forever — no TTL/cleanup anywhere), **#coa-ws-join-not-persisted**
-     (the WS path NEVER writes the persisted roster — `GET /sessions/{id}` reports an
-     empty participants list for a live session; roster is POST /join-only), and
-     **#coa-double-join-no-dedupe** (same user_id joins twice → two roster entries with
-     different colors; initial_state inherits the duplicates). Verified positive: after a
+     `ws_connect_persists_roster_entry_and_last_disconnect_cleans_up` → **covered;
+     X-COA-TRUST FIXED #coa-ws-join-not-persisted** (main.rs `enroll_ws_participant` called
+     from `handle_ws` right after the channel checks, BEFORE initial_state is built: the WS
+     upgrade writes user_id/username/color from the query into the PERSISTED roster exactly
+     like POST /join (same Participant shape, EDITOR_COLORS rotation, last_activity,
+     repo.update); `release_ws_participant` removes the entry on the LAST disconnect for the
+     user (per-connection refcount in AppState.ws_enrollments — a twin dropping never
+     unenrolls the survivor); repeat connects are idempotent — no duplicate entry;
+     POST /join unchanged for backward compat). Still open: **#coa-no-gc** (socket drop
+     fires ONLY the ephemeral presence Left; sessions, CRDTs, broadcast channels and the
+     SQLite row live forever — no TTL/cleanup anywhere) and **#coa-double-join-no-dedupe**
+     (same user_id joins twice via POST /join → two roster entries with different colors;
+     initial_state inherits the duplicates). #coa-ws-join-not-persisted FIXED.
+     Verified positive: after a
      hard drop (socket dropped, no Close frame) the session survives and a fresh joiner's
      `initial_state.crdt_bytes` decodes (ListCRDT::oplog.decode_and_add + branch.merge)
      to the exact pre-drop text — late-join catch-up on the LEGACY edit path is real.
