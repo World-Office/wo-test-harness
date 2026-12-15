@@ -346,3 +346,85 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
   follow-up: ops route + op-log persistence, same as the X-CO-E2E note);
   (c) behavior-identical extraction of `handle_ws_text` is the ONLY production-code edit
   (no fix was smuggled in — all findings remain unfixed, each pinned by a test).
+
+- **co-edit client behaviors (X-COA-CLIENT, 2026-12-15, worktree
+  tf/X-COA-CLIENT = /home/weiss/.local/state/agentflow/campaigns/wo-coauth-tests/worktrees/X-COA-CLIENT
+  on leptos-port@c9285cf69)**: `apps/web/apps/ribbon-leptos/gate/coedit-behav.cjs` (+ runner
+  `coedit-behav.sh` → common.sh) → `tests/parity/coedit-behav-results.json`. IDENTICAL BOOT to
+  gate/coedit-e2e.cjs (shim + target/debug wo-docserver + coauthoring-service copied verbatim;
+  deviations inherited: the shim's late-joiner TAP replay, mock WOPI host without UserId →
+  per-page boot-<rand> ids). Three Chromium contexts A / B / B2 on one wopi_-minted doc; the
+  probe takes ~55 s; run `PLAYWRIGHT_BROWSERS_PATH=/home/weiss/.cache/ms-playwright
+  NODE_PATH=/tmp/wo-pw/node_modules node apps/web/apps/ribbon-leptos/gate/coedit-behav.cjs`
+  after common.sh's trunk build (or `bash gate/coedit-behav.sh`). Leg order is forced by the
+  machine: presence (2) ends with B's page close = the rejoin premise (5); the concurrent leg
+  (4) runs with the rejoined B2; the service kill (3) is last. VERDICT 9/10 asserts, **4 of the
+  5 floors PASS — `concurrent-same-position` FAILS honestly (gate RED; lib tests 357 ok, service
+  206+39+3 ok, clippy --workspace --all-targets 0 errors on the committed state)**:
+  1. self-echo-filter → **PASS**: A typed 18 chars; the service echoed 18/18 of A's own
+     `document_op` frames back into A's socket (counted on the relay tap, `src=s2c conn=<aUid>
+     user=<aUid>`); `woProbe("model")` paragraph diff = exactly one insert (every marker char
+     +1, nothing else), marker occurrences 1; A's own id in A's own `woProbe("cursors")`:
+     **NEITHER** (shell `handle_message` swallows own `cursor_update` as `Incoming::SelfEcho`);
+     B got the marker 1×.
+  2. presence-ui-renders → **PASS + finding #coa-stale-flag-after-left**: SELECTORS — remote
+     flag `.wo-remote-cursor` > `.rc-caret` (inline `--rc-c:<roster color>`) + `.rc-flag`
+     (text = name); pill `#cloud-collab-count .caption` (the pill's textContent is "Users2" =
+     icon span + caption; the pill mounts only while `[role=tab]#tab-cloud` is active). With
+     A+B joined each page renders the OTHER peer (A shows B in #3498DB, B shows A in #E74C3C —
+     the service's EDITOR_COLORS by join order; both labels "Admin" = the host's
+     UserFriendlyName, so flags are told apart by COLOR), pill "2"/"2", rosters 2/2. B's page
+     close (hard close, no leave frame) → the service broadcasts `participant_update left` →
+     A's roster 1 in 6–22 ms, `woProbe("cursors")` [], pill "1", status "co-edit: Admin left —
+     1 in session" — BUT the `.wo-remote-cursor` flag STAYS MOUNTED: `ops/coedit.rs on_frame()`
+     `ParticipantEvent::Left` removes the cursor from the state machine but never calls
+     `sync_cursors()`, so the `RemoteCursor` signal is not refreshed until the next cursor
+     event or degrade (the module doc promises "a stale peer flag must never outlive its
+     session"). FIX (out of the gate task's scope, ~3 lines): re-sync the cursor store in the
+     Left arm.
+  3. degrade-once-stays-solo → **PASS**: `SIGKILL` on the coauthoring-service → relay drops →
+     `#status` "co-edit offline — solo (socket closed)" entered EXACTLY ONCE (100 ms sampler:
+     1 run over 50 samples / 5 s; in-page MutationObserver on #status: 1; first 3–10 ms after
+     the kill; same on B2); `woProbe("coedit")` = "degraded: co-edit offline — solo (socket
+     closed)"; NO retry spin — 0 new /ws relays, 0 /sessions requests, 0 document_op frames
+     after the kill (shim counters); typing after the kill → "insert ok", marker once, the
+     sentence count still 1× 1.2 s later.
+  4. concurrent-same-position → **FAIL, finding #coa-same-position-diverges**: same caret
+     path confirmed from the probe (`{"char":4,"kind":"text","para":1,"run":0}` — each side's
+     `woProbe("cursors")` carries the OTHER side's anchor; compare with JSON.stringify, the
+     anchor is a Json VALUE, not a string). Both type 15 chars at 40 ms (`Promise.all` of
+     `keyboard.type`), 30 ops, first pair serialized (7 ms apart, each op landed at the peer
+     before the peer's next key), and BOTH SIDES PUBLISHED THE IDENTICAL PATH SEQUENCE
+     p1/c4…c18 — yet DIVERGENT (A=B2=37342 chars): A's paragraph "FirsCCB…BBBBAAAAlqbx7pAxmCC…"
+     vs B2's "FirsCCB…BBBBAAAAlbxq7pxmACC…" (A's own marker scrambled into reversed chunks,
+     differently on each side). MECHANISM: each side computes its next keystroke's path against
+     ITS OWN document (its own chars sit first at that path) and `wo_renderer_wasm::apply_op`
+     neither transforms the remote path against the local state nor shifts the local caret
+     (it drops the selection-store entry; the caret used by `cursor_path_json` keeps advancing
+     by 1 per own keystroke, ignoring remote inserts) → interleaved same-position typing
+     diverges even with a fully serialized wire order. The client's DECLARED contract (shell
+     coedit.rs doc: "clients that apply the ops in the SAME order converge") holds only when
+     the streams do not interleave — which is exactly why the late-joiner/rejoin replay (one
+     apply order) converges byte-identically. A fix is a client/engine design change (OT or
+     CRDT, or caret-transform + a same-position tie-break) in
+     apps/web/apps/ribbon-leptos/src/ribbon/ops/coedit.rs `apply_remote_op` +
+     core/crates/wo-renderer-wasm `apply_op` — outside the task's file scope (gate/,
+     tests/parity/, docs/), so the floor stays RED rather than "fixed". A caret-preserving
+     `apply_remote_op` (shift the collapsed local caret by a remote insert at/before it) would
+     make the SERIALIZED interleaving converge; truly simultaneous first keystrokes still need
+     a tie-break.
+  5. rejoin-catches-up → **PASS**: B closed, A typed 18 chars alone, B2 = fresh context on the
+     same editorUrl (new boot id) → model byte-identical to A's in 1.5–2.3 s (37312 chars; the
+     relay replayed 54 captured envelopes from 2 users [A, old B] — the X-CO-E2E deviation;
+     `GET /sessions/{id}/ops?since=0` 54 ops from the same log); B2 `woProbe("coedit")`
+     "joined (socket open: true)", #status 55–56 transitions, 0 solo/offline, final
+     "co-edit: applied <A>'s edit (rev 36)"; B2's roster from the service = 3 while A sees 2
+     (the departed B stays in the persisted roster, #coa-no-gc).
+  TRAPS: (a) the isolated task HOME has an EMPTY rustup — the first cargo/rustup call
+  auto-installs nightly and two parallel first calls race ("could not rename downloaded file"
+  for clippy); fix with `rustup component add clippy` + `rustup target add wasm32-unknown-unknown`
+  (trunk needs the wasm std); (b) clicking a ribbon tab moves focus to the tab BUTTON — click
+  the canvas again before `keyboard.type`; (c) `#cloud-collab-count` textContent includes the
+  icon span — read `.caption`; (d) a transition counter must take the sample OBJECTS, not the
+  pre-mapped strings (cost one run: 0× sampled vs 1× observed); (e) switch A's ribbon back to
+  `#tab-home` before comparing caret paths across pages.
