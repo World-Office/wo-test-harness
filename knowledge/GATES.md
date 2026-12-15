@@ -201,3 +201,52 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
   from any chrome fingerprint or every verdict is noise. Honestly L1
   after this probe: all 20 target combos (each row's noop evidence names
   the missing binding); Meta-combos carry the census-kept mac-only record.
+
+- **X-CO-E2E local-trio co-edit e2e (ribbon-leptos gate, 2026-12-15, worktree
+  tf/X-CO-E2E)**: `apps/web/apps/ribbon-leptos/gate/coedit-e2e.cjs` (+ runner
+  `coedit-e2e.sh` → common.sh) boots the LOCAL trio — target/debug/wo-docserver
+  (WOPI_HOST pointed at the shim, WOPI_TOKEN_MODE=passthrough), target/debug/
+  coauthoring-service (SERVICE_HOST/PORT env, fresh sqlite via DATABASE_PATH) and a
+  same-origin node shim — and drives THREE Chromium contexts through the app's own
+  co-edit link on one REAL wopi_-minted doc (POST /hosting/wopi/word/edit →
+  doc_id=wopi_e2ecoedit → /editors/document/?doc_id=…). 8/8 asserts green twice
+  (direct + house runner). Latencies: A-type→B-model **2 ms** (keystroke→
+  document_op broadcast→apply_op→relayout), A cursor in B's woProbe("cursors")
+  **1 ms**, late joiner C full-history convergence **~860 ms** with BYTE-IDENTICAL
+  woProbe("model") across A/B/C (37 282 chars) and #status never degrading.
+  WHAT WORKED: (1) the co-edit client derives EVERY base from
+  window.location.origin (wo-editor-shell docclient.rs base_url), so the shim must
+  serve dist/ + proxy /api,/hosting→docserver + /sessions→service AND relay
+  /ws/{id} — the CE-E2E same-origin lesson, reused; (2) anonymous WOPI boots need
+  DISTINCT participant ids — the mock CheckFileInfo names NO UserId so lib.rs
+  coedit_user_id() falls back to per-page boot-<rand> (a named id would be shared
+  by all three boots → mutual self-echo swallow); match peers by user id, names
+  all "Admin"; (3) the /ws relay is a raw-TCP RFC6455 relay (no 'ws' package in
+  /tmp/wo-pw): accept the browser's upgrade WITHOUT Sec-WebSocket-Extensions (no
+  permessage-deflate → plain frames the tap can read), strip extensions on the
+  service leg too, and rewrite Sec-WebSocket-Accept to the BROWSER's key (the
+  service's own accept is for a different key — verbatim forwarding fails the
+  browser's check). BUGS FOUND (file:line of the WORKTREE state): (a) the
+  service CANNOT replay history to a late joiner — services/coauthoring-service/
+  src/main.rs `app()` (~:1445) registers no /sessions/{id}/ops route, the WS
+  initial_state (main.rs ~:1147) feeds only `doc.crdt` (diamond_types) which the
+  `document_op` arm (main.rs ~:1362) never touches (it only broadcasts), and the
+  client boot (ribbon-leptos lib.rs boot → ops/coedit.rs maybe_join) never calls
+  wo_editor_shell::coedit::converge_once — so C's catch-up rides the gate shim's
+  TAP: passive frame parse of the service's own broadcasts, deduped by
+  (user_id,revision), and the LATE-JOINER SNAPSHOT (ops captured before the
+  connection existed — anything later arrives live, and the app's
+  Incoming::RemoteOp apply has NO has_op dedupe, so a double delivery splices the
+  text twice: measured as a literal "WO-COED" duplicate in B's model during
+  bring-up) injected after the socket's initial_state (+400 ms mount settle).
+  Client-side catch-up is fully real (CoEdit receipts + engine apply_op);
+  /sessions/{id}/ops?since=0 is additionally served by the shim in the
+  parse_ops_since shape as evidence. FIX THE CAUSE follow-up (out of the task's
+  file scope): ops route + document_op op-log in the service, boot-time converge
+  call in the client. (b) wo-docserver /health answers plain-text "ok"
+  (core_routes.rs health_handler), not Json — probes must read text. Honest
+  seams, stated in the results JSON deviations: the mock WOPI host (CheckFileInfo/
+  GetFile=real rich-fixture.docx bytes/lock dance/PutFile sink) lives in the shim —
+  the OCIS stand-in, byte-for-byte the role of wo-docserver's own mock_upstream
+  tests. Nothing in the browser or editor is faked; every measured state is read
+  through window.woProbe / #status.
