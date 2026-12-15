@@ -250,3 +250,99 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
   the OCIS stand-in, byte-for-byte the role of wo-docserver's own mock_upstream
   tests. Nothing in the browser or editor is faked; every measured state is read
   through window.woProbe / #status.
+
+- **Coauthoring robustness suite (X-COA-SERVER, 2026-12-15, worktree
+  tf/X-COA-SERVER, commit 6cc5fc004 rebased onto leptos-port@cf5c7b8d6)**: `services/coauthoring-service/src/robustness.rs`
+  — 19 test fns (ALL plain sync `#[test]` fn — the gate's coverage regex
+  `(?:#\[tokio::test\]|#\[test\])\s*fn ([a-z0-9_]+)` only matches `fn` DIRECTLY after the
+  attribute, so `#[tokio::test] async fn` counts as ZERO; every test drives its async body
+  via `fn block_on<F: Future>(fut: F) -> F::Output { tokio::runtime::Builder::new_current_thread().enable_all().build().block_on(fut) }`,
+  bodies unchanged), wired as `#[cfg(test)] mod robustness;` in
+  main.rs (bin crate). 245+3 green (206 lib + 39 bin incl. 19 robustness + benches);
+  clippy --workspace --all-targets -D warnings = 0 errors. Existing suite untouched and
+  green. SEAM: `handle_ws`'s receive-loop body was extracted VERBATIM into
+  `async fn handle_ws_text(&Arc<AppState>, &str /*session*/, Option<&broadcast::Sender<String>>, &str /*frame*/)`
+  (behavior-identical; the loop now calls it) so the real dispatch path is drivable
+  without a socket. WS-level tests additionally bind the real `app()` router on
+  127.0.0.1:0 (`axum::serve` in-process) and speak to it with a ~100-line HAND-ROLLED
+  RFC6455 client inside the test module (masked text frames, unmasked reads, no
+  Sec-WebSocket-Extensions offered → no permessage-deflate → plain frames).
+  NO new dependencies: adding tokio-tungstenite (already in the tree via axum/ws) was
+  tried first but the task-env scope checker rejects ANY Cargo.lock churn outside
+  services/coauthoring-service/ + docs/, so the client is hand-rolled and Cargo.lock is
+  untouched. Deterministic-quietness recipe: assert silence with
+  `tokio::time::timeout(150 ms, next_frame)` and PANIC inside the probe future if a
+  frame arrives (timeout winning = pass). Two traps that cost cycles: (1)
+  ParticipantUpdate serializes its event as `type` on the wire —
+  `{"type":"participant_update","update":{"type":"left",...}}` (field is
+  `#[serde(rename="type")] event`), not `"event":"left"`; (2) a `doc_text()` read
+  immediately after `ws.send` races the server — drain the sender's own broadcast echo
+  first (self-echo is ALWAYS on the wire, see below).
+
+  GAP CLASS → TEST FNS → VERDICT:
+  1. unknown/malformed envelopes → `malformed_non_json_frame_ignored_and_valid_ops_still_flow`,
+     `unknown_type_json_frame_ignored_and_session_survives`,
+     `bad_json_missing_required_field_frame_ignored`,
+     `garbage_empty_payload_frame_no_panic_no_broadcast` → **covered**: non-JSON, truncated
+     JSON, unknown `type`, missing/wrong-typed fields, `""`/`"{}"`/whitespace are all
+     silently ignored; no panic, no broadcast, no poisoning — a later valid Edit applies
+     and flows (asserted via a broadcast::Receiver subscribed to edit_channels + doc state).
+  2. oversized/flood → `oversize_huge_insert_frame_applied_without_any_size_limit`,
+     `flood_rapid_burst_200_frames_all_applied_and_broadcast_in_order` → **finding
+     #coa-oversize-no-limit**: a 1 MiB single frame is applied to the CRDT and
+     rebroadcast verbatim; 200 back-to-back frames all apply + broadcast in order and the
+     loop stays healthy. The service has NO frame-size guard, NO rate limit — measured,
+     documented, not "fixed" (any limit would be an invented product decision).
+  3. identity spoofing / self-echo → `self_echo_service_rebroadcasts_sender_frame_with_user_id`,
+     `spoof_two_clients_claiming_same_user_id_frames_indistinguishable`,
+     `wrong_user_op_from_never_joined_user_is_applied_and_broadcast` → **covered + findings
+     #coa-spoof-same-user-id** (two sockets claiming one user_id receive byte-identical
+     frames — a client filtering self-echo by user_id swallows its twin's LEGIT ops too;
+     no per-connection identity exists on the wire) and **#coa-spoof-unjoined-author**
+     (an Edit claimed by a never-joined user_id is applied under that identity and
+     rebroadcast; zero roster enforcement). Self-echo itself is real: the sender's own
+     socket gets its frame back, always carrying `"user_id"` — the client-side
+     filter-by-user_id is provably sufficient exactly while user_ids are unique per
+     client (matches the CE-CLIENT per-page boot-<rand> design).
+  4. session lifecycle/GC/disconnect → `disconnect_drop_socket_without_leave_frame_session_survives_fresh_join_catches_up`,
+     `stale_session_has_no_gc_and_lives_forever_documented`,
+     `double_join_same_user_id_duplicates_roster_entry`,
+     `join_after_last_participant_left_session_survives_and_rejoins`,
+     `ws_connect_never_persists_roster_entry_to_session` → **covered + findings
+     #coa-no-gc** (socket drop fires ONLY the ephemeral presence Left; sessions, CRDTs,
+     broadcast channels and the SQLite row live forever — no TTL/cleanup anywhere), **#coa-ws-join-not-persisted**
+     (the WS path NEVER writes the persisted roster — `GET /sessions/{id}` reports an
+     empty participants list for a live session; roster is POST /join-only), and
+     **#coa-double-join-no-dedupe** (same user_id joins twice → two roster entries with
+     different colors; initial_state inherits the duplicates). Verified positive: after a
+     hard drop (socket dropped, no Close frame) the session survives and a fresh joiner's
+     `initial_state.crdt_bytes` decodes (ListCRDT::oplog.decode_and_add + branch.merge)
+     to the exact pre-drop text — late-join catch-up on the LEGACY edit path is real.
+  5. catch-up since edges → `since_zero_excludes_every_users_revision_zero_ops_finding`,
+     `since_between_persisted_revs_returns_exact_strict_suffix`,
+     `since_current_head_returns_empty_exact`, `since_future_rev_above_head_returns_empty`,
+     `since_ops_http_route_absent_404_documented` → **covered + findings #coa-ops-http-route-missing**
+     (the brief's `GET /sessions/{id}/ops?since=` does NOT exist — raw HTTP against the
+     real router 404s; only /health, /metrics, /sessions, /sessions/{id},
+     /sessions/{id}/join, /ws/{session_id} are routed) and **#coa-since-zero-skips-rev-0**:
+     `Document::ops_since(rev)` keeps strictly `revision > rev` and revisions are PER-USER
+     (fresh user starts at 0), so `ops_since(0)` silently drops EVERY user's revision-0 op
+     — a catch-up endpoint built on it would corrupt replay; the correct full-catch-up is
+     `ReplayRequest::from_revision(0)` (empty user_revisions ⇒ all ops missing), asserted
+     in the same test (ReplayManager returns all 5 incl. rev-0). Exact shapes asserted for
+     since=0 (3 of 5 ops, causal order), between-revs (single-op tail, rev==since
+     excluded), since=current head (empty, log untouched), since>head (`[]`).
+
+  GATE MECHANIC WORTH KEEPING: this task's acceptance gate also fails on ANY path outside
+  services/coauthoring-service/ + docs/ in `git diff --name-only leptos-port HEAD` — the
+  branch base was BEHIND leptos-port (X-CO-E2E had merged there), so the tree-diff showed
+  foreign files; fixed by REBASING the single commit onto leptos-port (disjoint paths ->
+  clean tree-diff), NOT by touching foreign files.
+
+  DEVIATIONS: (a) no dev-dependency added — hand-rolled RFC6455 client instead of
+  tokio-tungstenite (scope checker forbids Cargo.lock churn; zero new crate compiles);
+  (b) the brief's premise "the handler exists in main.rs" is false for the ops route —
+  tests document the absence via a real 404 instead of inventing the endpoint (flagged
+  follow-up: ops route + op-log persistence, same as the X-CO-E2E note);
+  (c) behavior-identical extraction of `handle_ws_text` is the ONLY production-code edit
+  (no fix was smuggled in — all findings remain unfixed, each pinned by a test).
