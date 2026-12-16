@@ -485,7 +485,9 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
      closed)"; NO retry spin — 0 new /ws relays, 0 /sessions requests, 0 document_op frames
      after the kill (shim counters); typing after the kill → "insert ok", marker once, the
      sentence count still 1× 1.2 s later.
-  4. concurrent-same-position → **FAIL, finding #coa-same-position-diverges**: same caret
+  4. concurrent-same-position → **FAIL at first measure (finding
+     #coa-same-position-diverges), FIXED GREEN by X-COA-CONV 2026-12-16 — UPDATE block at
+     the end of this section**: same caret
      path confirmed from the probe (`{"char":4,"kind":"text","para":1,"run":0}` — each side's
      `woProbe("cursors")` carries the OTHER side's anchor; compare with JSON.stringify, the
      anchor is a Json VALUE, not a string). Both type 15 chars at 40 ms (`Promise.all` of
@@ -516,6 +518,71 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
      "joined (socket open: true)", #status 55–56 transitions, 0 solo/offline, final
      "co-edit: applied <A>'s edit (rev 36)"; B2's roster from the service = 3 while A sees 2
      (the departed B stays in the persisted roster, #coa-no-gc).
+  **UPDATE (X-COA-CONV, 2026-12-16, leptos-port worktree tf/X-COA-CONV): the floor is
+  GREEN — `concurrent-same-position` now converges BYTE-IDENTICALLY, deterministically (two
+  independent suite runs: 10/10 asserts each, merged paragraph "FirsCCA…AAAACCB…BBBB" = A's
+  block then B's block on both sides, A=B2=37342 chars; quiesce ~1 s). The fix mechanism,
+  measured and then implemented (all file:line of the committed state):**
+
+  - **MEASURED MECHANISM (confirmed the first session's reading)**: each op's path is in its
+    AUTHOR's coordinate space (own chars first at that path); the peer applied it literally
+    after its own concurrent typing, and the engine neither transformed the remote path nor
+    moved the local caret — position-based ops are order-dependent for same-position inserts,
+    and each site applies its own ops at generation, out of relay order.
+  - **THE FIX — vector-stamped OT, smallest seam**: (1) every envelope carries `seen`
+    (core/crates/wo-editor-shell/src/coedit.rs, `ModelOpEnvelope.seen`): the author's per-user
+    receive heads (`CoEdit::heads`) at generation — an additive wire field the service ignores
+    and relays verbatim (its own typed envelope drops it only in the `/ops` replay, where it
+    is not needed: a fresh joiner has no history, so replay stays literal and converges).
+    (2) `core/crates/wo-editor-shell/src/transform.rs` (`TransformLog`): every site keeps a
+    history of applied ops (own at `CoEdit::note_local_op`, remotes at
+    `CoEdit::note_remote_applied`, in application order); an incoming op is transformed
+    against every entry CONCURRENT with it — exact vector-clock test `covers(stamp, author,
+    rev)` both directions; causally-ordered entries are skipped (their effect is already in
+    the path). Concurrent same-position inserts are ordered by the deterministic comparator
+    `(author user id, revision)` — timing cannot change the merged order. Entry spans are
+    REBASED against every applied op (own and remote) so they always carry
+    current-document coordinates (without the rebase the transforms drift — that exact bug
+    was caught by the sim: bob rebasing alice's a4 against his stale b4 span shifted it +8).
+    (3) `ops/coedit.rs apply_converged_op`: transform → `apply_op_ordered` → record.
+    (4) `core/crates/wo-renderer-wasm/src/lib.rs move_cursor_for_remote_op` (via the new
+    `apply_op_ordered(handle, op_json, caret_after_remote)`; plain `apply_op` delegates with
+    the neutral rule — every other caller and existing test unchanged): the DOCX caret moves
+    with the applied text (insert before the caret pushes it; delete subtracts its overlap;
+    `==` shifts iff `(self, next_gen)` merges after the remote key —
+    `CoEdit::self_merges_after`), so the next local keystroke ships a path naming the same
+    logical spot (the suite's B2 now types p1/c4,c6,c8… — the caret tracking A's chars).
+  - **PROOF**: `transform.rs` hosts a two-site simulation (`Site` = CoEdit + TransformLog +
+    the engine caret rule; relay = ship-order delivery with randomized lag, self-echo
+    filtered) — 300+ randomized schedules in `two_sites_converge_over_random_interleavings`
+    + uneven-run shapes in `two_sites_converge_with_uneven_runs`, all asserting
+    byte-identical convergence, order preservation and no duplication; plus deterministic
+    unit tests for the causal skip, the tie-break mirror, shift/clamp and format-range
+    rules. Lib tests: shell 100 ok, ribbon 357 ok, renderer-wasm 552+6+5+4 ok, service
+    206+39+3 ok, clippy --workspace --all-targets -D warnings 0 errors.
+  - **FIXED ALONGSIDE — #coa-stale-flag-after-left**: `ops/coedit.rs` `ParticipantEvent::Left`
+    now calls `sync_cursors()` (the suite's presence leg measures "rendered flags still []"
+    on roster drop).
+  - **DEVIATIONS / LIMITS (all honest)**: (a) concurrency detection via one stamp map is
+    exact for the seeing-definition modulo a 3+-user cross-stream edge (author's global head
+    raised by a third user while missing a specific op of mine → one missed transform →
+    pre-fix behavior, i.e. possible divergence, never corruption; not exercised by the suite).
+    (b) Concurrent DELETE/insert overlap uses deterministic delete-wins expansion; concurrent
+    delete pairs use overlap-merge — deterministic but NOT proven convergent by the sim (the
+    randomized legs ship inserts only, like the suite; the deterministic unit tests pin the
+    shift rules). (c) Paragraph-splitting keystrokes (Enter) are engine-local and still not
+    shipped as ops — unchanged pre-existing gap. (d) The service's `/ops` HTTP replay loses
+    the stamp (its own envelope type re-serializes) — harmless: a late joiner has an empty
+    history and must apply literally anyway. (e) Cursor events (presence paths) are not
+    transformed against concurrent ops — presence flags may be a few chars off during heavy
+    concurrent typing; not asserted by any floor. (f) The catch-up path for mid-session gaps
+    (missed old ops replayed over a doc that already has later ops) is unchanged — heals via
+    the ops log, positions best-effort as before.
+  - **SCOPE NOTE**: the whole fix lives in apps/web/apps/ribbon-leptos/src/,
+    core/crates/wo-editor-shell/src/, core/crates/wo-renderer-wasm/src/ — the coauthoring
+    service is untouched (it relays `document_op` frames verbatim, which is what makes the
+    additive envelope field possible).
+
   TRAPS: (a) the isolated task HOME has an EMPTY rustup — the first cargo/rustup call
   auto-installs nightly and two parallel first calls race ("could not rename downloaded file"
   for clippy); fix with `rustup component add clippy` + `rustup target add wasm32-unknown-unknown`
