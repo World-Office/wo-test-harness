@@ -293,6 +293,9 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
      rebroadcast verbatim; 200 back-to-back frames all apply + broadcast in order and the
      loop stays healthy. The service has NO frame-size guard, NO rate limit — measured,
      documented, not "fixed" (any limit would be an invented product decision).
+     **X-COA-HYGIENE (tf/X-COA-HYGIENE @ cc6cb8c8a, gate PASS) FIXED
+     #coa-oversize-no-limit** — app-layer cap in `handle_ws_text`, see the X-COA-HYGIENE
+     entry below. #coa-oversize-no-limit FIXED (rate limit still open, untouched).
   3. identity spoofing / self-echo → `self_echo_service_rebroadcasts_sender_frame_with_user_id`,
      `same_user_id_two_sockets_get_distinct_conn_ids_per_connection_echo_filter`,
      `wrong_user_op_from_unenrolled_author_is_refused_not_applied_not_broadcast` → **covered;
@@ -322,7 +325,9 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
      unenrolls the survivor); repeat connects are idempotent — no duplicate entry;
      POST /join unchanged for backward compat). Still open: **#coa-no-gc** (socket drop
      fires ONLY the ephemeral presence Left; sessions, CRDTs, broadcast channels and the
-     SQLite row live forever — no TTL/cleanup anywhere) and **#coa-double-join-no-dedupe**
+     SQLite row live forever — no TTL/cleanup anywhere → **X-COA-HYGIENE FIXED
+     #coa-no-gc**: `sweep_idle_sessions`, see the X-COA-HYGIENE entry below) and
+     **#coa-double-join-no-dedupe**
      (same user_id joins twice via POST /join → two roster entries with different colors;
      initial_state inherits the duplicates). #coa-ws-join-not-persisted FIXED.
      Verified positive: after a
@@ -332,7 +337,9 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
   5. catch-up since edges → `since_zero_excludes_every_users_revision_zero_ops_finding`,
      `since_between_persisted_revs_returns_exact_strict_suffix`,
      `since_current_head_returns_empty_exact`, `since_future_rev_above_head_returns_empty`,
-     `since_ops_http_route_absent_404_documented` → **covered + findings #coa-ops-http-route-missing**
+     `since_ops_http_route_absent_404_documented` (renamed by X-COA-HYGIENE to
+     `ops_http_route_returns_strict_suffix_of_document_op_log`) → **covered + findings #coa-ops-http-route-missing**
+     (**X-COA-HYGIENE FIXED — route IMPLEMENTED, not doc-fixed**, see the entry below)
      (the brief's `GET /sessions/{id}/ops?since=` does NOT exist — raw HTTP against the
      real router 404s; only /health, /metrics, /sessions, /sessions/{id},
      /sessions/{id}/join, /ws/{session_id} are routed) and **#coa-since-zero-skips-rev-0**:
@@ -357,6 +364,84 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
   follow-up: ops route + op-log persistence, same as the X-CO-E2E note);
   (c) behavior-identical extraction of `handle_ws_text` is the ONLY production-code edit
   (no fix was smuggled in — all findings remain unfixed, each pinned by a test).
+
+- **Coauthoring hygiene (X-COA-HYGIENE, 2026-12-16, worktree tf/X-COA-HYGIENE, commit
+  cc6cb8c8a on leptos-port = a6fc225e4 (X-COA-TRUST already merged), gate PASS)**: the three
+  HYGIENE findings of the X-COA-SERVER suite, FIXED in `services/coauthoring-service/src/main.rs`
+  and asserted by flipped/new tests in `robustness.rs` (all plain `#[test]` + `block_on`).
+  cargo test 206 lib + 41 bin (was 39: 3 flipped, 5 added) + 3 doctests green; clippy
+  --workspace --all-targets -D warnings = 0; NO new dependencies; Cargo.lock untouched.
+  Diff = 3 files (main.rs, robustness.rs, + a doc-comment-only tweak in
+  core/crates/wo-editor-shell/src/coedit.rs).
+  1. **#coa-oversize-no-limit FIXED** — `ServiceConfig::max_frame_bytes` (main.rs:699;
+     default `DEFAULT_MAX_FRAME_BYTES` = 256 KiB :688; env `COAUTHORING_MAX_FRAME_BYTES` :693,
+     read by `from_env` :722, invalid → default + warn). Enforced APP-LAYER at the top of
+     `handle_ws_text` (:1920-1924, `text.len() > max_frame_bytes` → `refuse_oversize_frame`
+     :1377 BEFORE any serde parse): sender gets `{"error":"frame too large",reason,session_id,
+     size_bytes,max_frame_bytes}` (`OversizeFrame` :1364) via try_send; nothing applied, nothing
+     broadcast, socket stays open, other participants see nothing. Metric `oversize_frames_total`.
+     Deliberately NOT axum `WebSocketUpgrade::max_frame_size` — that closes the connection on an
+     oversize frame (contradicts "connection survives"); tungstenite's 16 MiB/32 MiB transport
+     defaults remain as the memory backstop. Tests: `oversize_frame_refused_by_cap_not_applied_
+     not_broadcast_connection_survives` (robustness.rs:566, the finding's 1 MiB frame, default
+     cap, second participant asserted silent, next op flows to both) and
+     `frame_size_cap_boundary_exact_cap_applied_one_byte_over_refused` (:610, injected 1 KiB cap
+     via `test_state_with` :78 + `edit_frame_with_len`: == cap applied/broadcast, cap+1 refused).
+  2. **#coa-no-gc FIXED** — `ServiceConfig::session_idle_ttl` (default 24h :691, env
+     `COAUTHORING_SESSION_IDLE_TTL_SECS` :695). `sweep_idle_sessions` (main.rs:1173) = one pass:
+     candidates = persisted sessions NOT in `ws_enrollments` (the X-COA-TRUST per-(session,user)
+     connection refcount = LIVENESS, so a session with any open socket is never a candidate) whose
+     rfc3339 `last_activity` is older than the TTL (`session_is_idle` :1219; unparsable → never
+     idle, fail-safe). `reap_session` (:1235) holds the `ws_enrollments` lock across the delete so
+     a connector arriving mid-reap waits, then finds no row → the SAME clean "Session not found"
+     error frame as an unknown session; deletes the SQLite row (`SessionRepository::delete`,
+     previously dead code) + every map create_session fills (edit/presence/spreadsheet/pdf/visio/
+     document_op/cursor channels, documents, presentation_state+channels, cursor_trackers,
+     document_op_logs). DB delete error → nothing touched. `sessions_reaped_total` counter;
+     `sessions_active` gauge reset to the live count after a reap. `main()` spawns the loop every
+     `sweep_interval` (:761 = TTL/4, min 1s; :2142-2146). MEASURED late-join semantics (matched,
+     not invented): GET /sessions/{id} → 404 Json {"error":"Session X not found","code":404};
+     POST /join → 404 same body; WS upgrade → 101 then `{"error":"Session X not found"}` frame;
+     the shell's resolve (list → no document_id match → create) yields a FRESH session.
+     Side fix: `enroll_ws_participant` (:1472/:1496) now calls `release_ws_participant` when the
+     roster write fails, so a refused enrollment leaves no phantom "live" session (the bump stays
+     FIRST so a mid-enrollment session is already live for the reaper). Tests:
+     `stale_session_without_live_connections_is_reaped_by_idle_sweep` (robustness.rs:909: 60s TTL
+     injected, `backdate_last_activity` by 48h — NO sleeping; asserts row + all 13 maps gone, a
+     fresh session untouched, idempotent second sweep = 0, the four late-join failures) and
+     `idle_sweep_never_reaps_a_session_with_live_connections` (:987: twin drops, alice open,
+     backdated 48h → 0 reaped and her op still flows; after her drop + re-backdate → 1).
+  3. **#coa-ops-http-route-missing FIXED — ROUTE IMPLEMENTED (not DOC-FIXED)**. MEASUREMENT that
+     decided it: `grep -rn "sessions/{id}/ops\|/ops?since"` → the path is built by REAL pub code,
+     `fetch_ops_since` (coedit.rs:711-720) called by `converge_once` (:724), itself called only
+     from converge.rs's `#[cfg(test)] mod tests` (:122+) over a mock transport; no app
+     (ribbon-leptos) wires it in production, and the gate regex on the shell finds :707/:716.
+     Code, not docstring → implemented. Mechanism: `AppState.document_op_logs` (main.rs:678,
+     `coauthoring_service::document::Document` per session, created in create_session, reaped
+     with it); the `WsMessage::DocumentOp` arm of `handle_ws_text` (:2032) appends via `push_op`
+     (validates wire version, skips a repeated (user_id,revision)) — broadcast UNCHANGED (as-is,
+     always, so a dup is still rebroadcast). Route `.route("/sessions/{id}/ops", get(get_session_ops))`
+     (:2092), handler :1076: `since` REQUIRED (missing/malformed → 400 Json ErrorResponse);
+     unknown/reaped session → the get_session 404 body; **since=0 → the WHOLE log** (`log.ops()`,
+     parity with `ReplayRequest::from_revision(0)` — deliberately NOT `Document::ops_since(0)`,
+     which the #coa-since-zero-skips-rev-0 finding shows drops every rev-0 op);
+     **since>=1 → strict suffix `revision > since`** via `Document::ops_since`, any user, arrival
+     (causal) order; body = bare Json array of flattened envelopes (the exact `document_op` wire
+     shape the shell's `parse_ops_since` accepts; round-trips into the service's `ModelOpEnvelope`).
+     Test `ops_http_route_returns_strict_suffix_of_document_op_log` (robustness.rs:1288): log
+     alice@1, alice@2, bob@1 + an alice@2 dup through the REAL WS path (sender echo = sync point);
+     since=0 → 3 in arrival order; since=1 → [alice@2] only; since=2/999 → `[]`; missing/abc → 400;
+     /sessions/nope → 404. coedit.rs docstring (:707) now states these semantics (doc-only).
+  DEVIATIONS / FOLLOW-UPS: (a) the route's `since` is the shell's GLOBAL watermark
+  (`CoEdit::last_rev` = max revision over ALL users) while revisions are PER-USER — a user whose
+  revisions are all below the watermark is excluded from a `since>=1` fetch (pre-existing client
+  design, `missed()` + `converge_once` in coedit.rs; fixing it = per-user since or a ReplayToken,
+  a client-contract change, out of scope). (b) The op-log is EPHEMERAL like every other
+  per-session map: a restarted process has no channels/logs for persisted rows (pre-existing —
+  such sessions then age out via the reaper). (c) `metrics::gauge!("sessions_active").set(1.0)`
+  in create_session is still the pre-existing oddity (the reaper now corrects it to the live
+  count after a reap). (d) No rate limit added (not a finding). (e) GATES.md lives outside the
+  worktree, so this edit does not show in the task's tree-diff.
 
 - **co-edit client behaviors (X-COA-CLIENT, 2026-12-15, worktree
   tf/X-COA-CLIENT = /home/weiss/.local/state/agentflow/campaigns/wo-coauth-tests/worktrees/X-COA-CLIENT
@@ -434,7 +519,13 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
   TRAPS: (a) the isolated task HOME has an EMPTY rustup — the first cargo/rustup call
   auto-installs nightly and two parallel first calls race ("could not rename downloaded file"
   for clippy); fix with `rustup component add clippy` + `rustup target add wasm32-unknown-unknown`
-  (trunk needs the wasm std); (b) clicking a ribbon tab moves focus to the tab BUTTON — click
+  (trunk needs the wasm std). X-COA-HYGIENE variant (2026-12-16): a backgrounded `cargo test
+  --no-run` + a foreground `cargo --version` as the FIRST two calls left a half-installed
+  toolchain ("missing manifest in toolchain 'nightly…'", "could not rename 'component' file …
+  Directory not empty") — recovery that worked: `rustup toolchain uninstall nightly && rustup
+  toolchain install nightly`, strictly one cargo/rustup call at a time; and NEVER clean up with
+  `pkill -f "cargo|rustup"` from the same shell (its own command line matches → kills itself,
+  exit "?"); (b) clicking a ribbon tab moves focus to the tab BUTTON — click
   the canvas again before `keyboard.type`; (c) `#cloud-collab-count` textContent includes the
   icon span — read `.caption`; (d) a transition counter must take the sample OBJECTS, not the
   pre-mapped strings (cost one run: 0× sampled vs 1× observed); (e) switch A's ribbon back to
