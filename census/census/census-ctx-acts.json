@@ -1,0 +1,171 @@
+{
+ "results": {
+  "variant:ctx:cut": {
+   "mutated": false,
+   "dialog": false,
+   "evidence": "wo-ctx-menus ctx acts phase (prod ribbon-leptos) selection-preserved variant (contextmenu-event opener, no mousedown): menu opened, Ctrl+A selection kept: true, [data-ctx=cut] -> status 'key a ok', mutated false, threw TypeError: Cannot read properties of undefined (reading 'writeText')",
+   "via": "wo-ctx-menus ctx acts phase (prod ribbon-leptos) variant"
+  },
+  "ctx:cut": {
+   "mutated": false,
+   "dialog": false,
+   "evidence": "wo-ctx-menus ctx acts phase (prod ribbon-leptos): [data-ctx=cut] honest noop — status 'cut: nothing selected', model byte-unchanged, chrome unchanged; selection 'Ctx acts probe alpha bra...' survived the right-click: NO — the opener's mousedown collapsed it",
+   "via": "wo-ctx-menus ctx acts phase (prod ribbon-leptos)"
+  },
+  "variant:ctx:copy": {
+   "mutated": false,
+   "dialog": false,
+   "evidence": "wo-ctx-menus ctx acts phase (prod ribbon-leptos) selection-preserved variant (contextmenu-event opener, no mousedown): menu opened, Ctrl+A selection kept: true, [data-ctx=copy] -> status 'key a ok', mutated false, threw TypeError: Cannot read properties of undefined (reading 'writeText')",
+   "via": "wo-ctx-menus ctx acts phase (prod ribbon-leptos) variant"
+  },
+  "ctx:copy": {
+   "mutated": false,
+   "dialog": false,
+   "evidence": "wo-ctx-menus ctx acts phase (prod ribbon-leptos): [data-ctx=copy] honest noop — status 'copy: nothing selected', model byte-unchanged, chrome unchanged; selection 'Ctx acts probe alpha bra...' survived the right-click: NO — the opener's mousedown collapsed it",
+   "via": "wo-ctx-menus ctx acts phase (prod ribbon-leptos)"
+  },
+  "variant:ctx:paste": {
+   "mutated": false,
+   "dialog": false,
+   "evidence": "wo-ctx-menus ctx acts phase (prod ribbon-leptos) selection-preserved variant (contextmenu-event opener, no mousedown): menu opened, Ctrl+A selection kept: true, [data-ctx=paste] -> status 'key a ok', mutated false, threw RuntimeError: unreachable",
+   "via": "wo-ctx-menus ctx acts phase (prod ribbon-leptos) variant"
+  },
+  "ctx:paste": {
+   "mutated": false,
+   "dialog": false,
+   "evidence": "wo-ctx-menus ctx acts phase (prod ribbon-leptos): [data-ctx=paste] dispatch THREW, no status change (stayed 'click ok'), model byte-unchanged: TypeError: Cannot read properties of undefined (reading 'readText'); selection 'Ctx acts probe alpha bra...' survived the right-click: NO — the opener's mous",
+   "via": "wo-ctx-menus ctx acts phase (prod ribbon-leptos)"
+  },
+  "ctx:printSelection": {
+   "mutated": false,
+   "dialog": false,
+   "evidence": "wo-ctx-menus ctx acts phase (prod ribbon-leptos): [data-ctx=printSelection] honest noop — status 'printSelection (not available — the engine has no print op)', model byte-unchanged, chrome unchanged; selection 'Ctx acts probe alpha bra...' survived the right-click: NO — the opener's mousedown collap",
+   "via": "wo-ctx-menus ctx acts phase (prod ribbon-leptos)"
+  },
+  "ctx:pageBreak": {
+   "mutated": true,
+   "dialog": false,
+   "evidence": "wo-ctx-menus ctx acts phase (prod ribbon-leptos): right-click opened #ctx-menu; [data-ctx=pageBreak] mutated the model — status 'pageBreak ok', woProbe('model') changed",
+   "via": "wo-ctx-menus ctx acts phase (prod ribbon-leptos)"
+  },
+  "ctx:keepLines": {
+   "mutated": true,
+   "dialog": false,
+   "evidence": "wo-ctx-menus ctx acts phase (prod ribbon-leptos): right-click opened #ctx-menu; [data-ctx=keepLines] mutated the model — status 'keepLines ok (on)', woProbe('model') changed",
+   "via": "wo-ctx-menus ctx acts phase (prod ribbon-leptos)"
+  },
+  "ctx:paragraphSettings": {
+   "mutated": false,
+   "dialog": true,
+   "evidence": "wo-ctx-menus ctx acts phase (prod ribbon-leptos): right-click opened #ctx-menu; [data-ctx=paragraphSettings] opened a surface (no doc mutation): dialog-overlay, dialog-paragraph, dialog-title, dialog-paragraph-tab-0, dialog-paragraph-tab-1, para-align — status 'paragraphSettings ok (dialog open)'",
+   "via": "wo-ctx-menus ctx acts phase (prod ribbon-leptos)"
+  },
+  "ctx:addComment": {
+   "mutated": false,
+   "dialog": true,
+   "evidence": "wo-ctx-menus ctx acts phase (prod ribbon-leptos): right-click opened #ctx-menu; [data-ctx=addComment] opened a surface (no doc mutation): ops-comments, comment-title, comment-value, comment-add, comment-list, ime-bridge — status 'addComment ok (type the comment, then Enter)'; selection 'Ctx acts pro",
+   "via": "wo-ctx-menus ctx acts phase (prod ribbon-leptos)"
+  },
+  "ctx:link": {
+   "mutated": false,
+   "dialog": true,
+   "evidence": "wo-ctx-menus ctx acts phase (prod ribbon-leptos): right-click opened #ctx-menu; [data-ctx=link] opened a surface (no doc mutation): dialog-overlay, dialog-link, dialog-title, link-external, link-internal, link-address — status 'link ok (dialog open)'; selection 'Ctx acts probe alpha bra...' survived",
+   "via": "wo-ctx-menus ctx acts phase (prod ribbon-leptos)"
+  },
+  "ctx:formattingAsStyle": {
+   "mutated": false,
+   "dialog": false,
+   "evidence": "wo-ctx-menus ctx acts phase (prod ribbon-leptos): [data-ctx=formattingAsStyle] honest noop — status 'formattingAsStyle (not available — the engine has no create-style-from-formatting op)', model byte-unchanged, chrome unchanged; selection 'Ctx acts probe alpha bra...' survived the right-click: NO — ",
+   "via": "wo-ctx-menus ctx acts phase (prod ribbon-leptos)"
+  },
+  "ctx:ai-assistant": {
+   "mutated": false,
+   "dialog": true,
+   "evidence": "wo-ctx-menus ctx acts phase (prod ribbon-leptos): right-click opened #ctx-menu; [data-ctx=ai-assistant] opened a surface (no doc mutation): ops-ai-assistant, ops-panel ai-feature, ime-bridge — status 'ai-assistant-panel opened'",
+   "via": "wo-ctx-menus ctx acts phase (prod ribbon-leptos)"
+  }
+ },
+ "ctxMenuProbe": {
+  "at": "2026-12-16T21:40:06.946Z",
+  "url": "http://192.168.42.42:8082/word/",
+  "server": "server-leptos-port @ 2014f4984",
+  "surface": "leptos #ctx-menu[role=menu] > button.ctx-item[data-ctx] (ribbon context_menu.rs); dispatch = ops::exec -> engine Doc::exec -> honest UNAVAILABLE register; serialization = woProbe('model'); status = #status",
+  "shipped": [
+   "cut",
+   "copy",
+   "paste",
+   "printSelection",
+   "pageBreak",
+   "keepLines",
+   "paragraphSettings",
+   "addComment",
+   "link",
+   "formattingAsStyle",
+   "ai-assistant"
+  ],
+  "menu": [
+   {
+    "ctx": "cut",
+    "label": "Cut"
+   },
+   {
+    "ctx": "copy",
+    "label": "Copy"
+   },
+   {
+    "ctx": "paste",
+    "label": "Paste"
+   },
+   {
+    "ctx": "printSelection",
+    "label": "Print selection"
+   },
+   {
+    "ctx": "pageBreak",
+    "label": "Page break before"
+   },
+   {
+    "ctx": "keepLines",
+    "label": "Keep lines together"
+   },
+   {
+    "ctx": "paragraphSettings",
+    "label": "Paragraph advanced settings"
+   },
+   {
+    "ctx": "addComment",
+    "label": "Add comment"
+   },
+   {
+    "ctx": "link",
+    "label": "Link"
+   },
+   {
+    "ctx": "formattingAsStyle",
+    "label": "Formatting as style"
+   },
+   {
+    "ctx": "ai-assistant",
+    "label": "AI"
+   }
+  ],
+  "cleanup": {
+   "undoPerMutation": "at most ONE refocused Ctrl+Z per recorded mutation, early-stopped on disagreement",
+   "undoFinding": "Ctrl+Z after a ctx-menu engine mutation pops nothing and deletes one trailing seed character per press (S-PROBE empty-undo bug, re-measured after menu dispatch) — the mutations are NOT on the engine undo stack",
+   "reloadRestore": "final page reload, then woProbe('model') compared byte-identical to the pre-run boot model: true",
+   "surfacesClosed": "Escape closes #dialog-overlay/#dialog-link/#dialog-paragraph and #ops-comments (measured); #ops-ai-assistant has NO measured close affordance (Escape, outside click and re-dispatch all leave it open) — the reload closes it"
+  },
+  "findings": [
+   "the real right-click collapses the selection: the canvas mousedown handler places the caret on ANY button, so every selection-dependent ctx item (cut/copy/paste/printSelection/addComment/link/formattingAsStyle) acts on nothing — woProbe('selected') full text before the right-click, empty once the menu is open (X-CTX-WIRE: the opener must keep the selection)",
+   "navigator.clipboard is undefined on the insecure http origin (secure-contexts-only API): copy/cut throw TypeError writeText and paste throws readText BEFORE any status or mutation — the clipboard family is unreachable on this origin even with the selection preserved (variant entries)",
+   "pageBreak/keepLines DO mutate through the menu (engine ops); their mutations are not undoable (see undoFinding) — prod was restored by the verified reload",
+   "paragraphSettings/link open their dialogs (#dialog-paragraph/#dialog-link), addComment opens #ops-comments; printSelection/formattingAsStyle answer from the UNAVAILABLE register with their honest reasons; ai-assistant opens #ops-ai-assistant"
+  ]
+ },
+ "totals": {
+  "probed": 14,
+  "mutated": 2,
+  "dialog": 4,
+  "noop": 8
+ }
+}
