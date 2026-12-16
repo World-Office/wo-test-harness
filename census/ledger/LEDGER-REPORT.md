@@ -18,7 +18,7 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - re-pointed onto live census-wo-leptos controls: 55 (of which 32 dropped to L1: their L2/L3 evidence probed the retired editor — contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the current editor until re-probed)
 - leptos-contract L4 rows re-pointed, level kept: 2
 - unresolved on the current editor (written reason in the row; level per L-RESCORE's reconcile: statusbar.status-btn-multiple-pages L0): 1 — statusbar.status-btn-multiple-pages
-- level counts before → after: L0 0→0 · L1 210→242 · L2 256→224 · L3 34→34 · L4 44→44.
+- level counts before → after: L0 0→0 · L1 242→274 · L2 224→192 · L3 34→34 · L4 44→44.
 - rows still citing a retired React selector in wo.match: 1
 
 ## Dialog contract truth (L-CONTRACT, ledger truth 2/3)
@@ -216,11 +216,11 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ❌ L0 **table.convert-text-to-table** [menu-item] → WO: Convert Text to Table…
 - 🔲 L1 **table.draw-table** [menu-item] → WO: Draw table
 - 🔲 L1 **table.erase-table** [menu-item] → WO: Erase table
-- 🔲 L1 **ctx.merge-cells** [ctx-menu] → WO: ctx data-ctx=TableMergeCells
-- 🔲 L1 **ctx.split-cell** [ctx-menu] → WO: ctx data-ctx=TableSplitCell
-- 🔲 L1 **ctx.distribute-rows** [ctx-menu] → WO: ctx data-ctx=DistributeRows -> distributeTableRows (equalize row heights)
-- 🔲 L1 **ctx.distribute-columns** [ctx-menu] → WO: ctx data-ctx=DistributeColumns -> distributeTableColumns (equalize column widths)
-- 🔲 L1 **ctx.several-rows-columns** [ctx-menu] → WO: table-ops dialog Insert several rows/cols (op-apply-rows/op-apply-cols; insertTableRow/Col count)
+- 🔲 L1 **ctx.merge-cells** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableMergeCells
+- 🔲 L1 **ctx.split-cell** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableSplitCell
+- 🔲 L1 **ctx.distribute-rows** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=DistributeRows -> distributeTableRows (equalize row heights)
+- 🔲 L1 **ctx.distribute-columns** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=DistributeColumns -> distributeTableColumns (equalize column widths)
+- 🔲 L1 **ctx.several-rows-columns** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: table-ops dialog Insert several rows/cols (op-apply-rows/op-apply-cols; insertTableRow/Col
 - 🔲 L1 **dialog.table-dialog.l4** [dialog] (2 OO fields) → WO: insert-table
 - ✅ L2 **table.table-of-contents** [control] → WO: updatetoc-dialog
 - ✅ L2 **table.update-table** [control] → WO: updateToc
@@ -254,7 +254,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - 🔲 L1 **chart.legend** [menu-item] → WO: Legend
 - 🔲 L1 **chart.trendline** [menu-item] → WO: Trendline
 - 🔲 L1 **chart.up-down-bars** [menu-item] → WO: Up/Down Bars
-- 🔲 L1 **ctx.chart.datatable** [ctx-menu] → WO: chartElement dataTable toggle renders data table in chartSVG
+- 🔲 L1 **ctx.chart.datatable** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: chartElement dataTable toggle renders data table in chartSVG
 - ✅ L2 **chart.edit-data** [control] → WO: chartEditData
 - ✅ L2 **chart.advanced-settings** [control] → WO: chartSettings
 
@@ -480,81 +480,113 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **shortcut.nextfiletab** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L2 **shortcut.previousfiletab** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 
-## edit — 137 features (L0:0 L1:74 L3:1)
+## edit — 137 features (L0:0 L1:106 L3:1)
 - 🔲 L1 **shortcut.editselectall** [shortcut] → WO: Ctrl+A
 - 🔲 L1 **shortcut.selecttobeginpreviouspage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.selecttobeginnextpage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.editshape** [shortcut] → WO: Enter edits object
 - 🔲 L1 **shortcut.editchart** [shortcut] → WO: Enter edits object
-- 🔲 L1 **ctx.save-as-picture** [ctx-menu] → WO: ctx data-ctx=SaveAsPicture -> objectOp save-as-picture
-- 🔲 L1 **ctx.align-left** [ctx-menu] → WO: Layout tab objectOp align-left
-- 🔲 L1 **ctx.align-center** [ctx-menu] → WO: Layout tab objectOp align-center
-- 🔲 L1 **ctx.align-right** [ctx-menu] → WO: Layout tab objectOp align-right
-- 🔲 L1 **ctx.align-top** [ctx-menu] → WO: Layout tab objectOp align-top
-- 🔲 L1 **ctx.align-middle** [ctx-menu] → WO: Layout tab objectOp align-middle
-- 🔲 L1 **ctx.align-bottom** [ctx-menu] → WO: Layout tab objectOp align-bottom
-- 🔲 L1 **ctx.merge-shapes** [ctx-menu] → WO: Layout tab objectOp merge-union/intersect/subtract
-- 🔲 L1 **ctx.axis-titles** [ctx-menu] → WO: Chart Design Chart elements>Axis Titles (chartElement axisTitles)
-- 🔲 L1 **ctx.chart-title** [ctx-menu] → WO: Chart Design Chart elements>Chart title (chartElement title)
-- 🔲 L1 **ctx.data-labels** [ctx-menu] → WO: Chart Design Chart elements>Data labels (chartElement dataLabels)
-- 🔲 L1 **ctx.error-bars** [ctx-menu] → WO: Chart Design Chart elements>Error bars (chartElement errorBars)
-- 🔲 L1 **ctx.gridlines** [ctx-menu] → WO: Chart Design Chart elements>Gridlines (chartElement gridlines)
-- 🔲 L1 **ctx.legend** [ctx-menu] → WO: Chart Design Chart elements>Legend (chartElement legend)
-- 🔲 L1 **ctx.trendline** [ctx-menu] → WO: Chart Design Chart elements>Trendline (chartElement trendline)
-- 🔲 L1 **ctx.up-down-bars** [ctx-menu] → WO: Chart Design Chart elements>Up/Down bars (chartElement upDownBars)
-- 🔲 L1 **ctx.bring-to-foreground** [ctx-menu] → WO: Layout tab objectOp bring-to-foreground
-- 🔲 L1 **ctx.send-to-background** [ctx-menu] → WO: Layout tab objectOp send-to-background
-- 🔲 L1 **ctx.bring-forward** [ctx-menu] → WO: Layout tab objectOp bring-forward
-- 🔲 L1 **ctx.send-backward** [ctx-menu] → WO: Layout tab objectOp send-backward
-- 🔲 L1 **ctx.edit-wrap-boundary** [ctx-menu] → WO: ctx data-ctx=EditWrapBoundary — LOUD registered divergence (Phase 5/WO-22): no vector contour model; wo:edit-wrap-boundary marker + SetStatus NotAvailable ⏸ registered park
-- 🔲 L1 **ctx.top-and-bottom** [ctx-menu] → WO: obj-center block flow (top-and-bottom ≈ own-line block)
-- 🔲 L1 **ctx.edit-data** [ctx-menu] → WO: Chart Design tab chartEditData -> openVectorEditor(chart)
-- 🔲 L1 **ctx.actual-size** [ctx-menu] → WO: ctx data-ctx=ActualSize -> objectOp actual-size
-- 🔲 L1 **ctx.convert-to-shape** [ctx-menu] → WO: ctx data-ctx=ConvertToShape -> convert object placeholder to a drawing-shape placeholder via the shape picker
-- 🔲 L1 **ctx.replace-image** [ctx-menu] → WO: ctx data-ctx=ReplaceImage -> objectOp replace-image (image-dialog)
-- 🔲 L1 **ctx.copy** [ctx-menu] → WO: ctx data-ctx=Copy
-- 🔲 L1 **ctx.paste** [ctx-menu] → WO: ctx data-ctx=Paste
-- 🔲 L1 **ctx.cut** [ctx-menu] → WO: ctx data-ctx=Cut
-- 🔲 L1 **ctx.accept-change** [ctx-menu] → WO: ctx data-ctx=AcceptChange
-- 🔲 L1 **ctx.reject-change** [ctx-menu] → WO: ctx data-ctx=RejectChange
-- 🔲 L1 **ctx.print-selection** [ctx-menu] → WO: Print button / Ctrl+P (browser print; no ctx item)
-- 🔲 L1 **ctx.rotate** [ctx-menu] → WO: right panel rp-image-rotate (applyImageRotate90)
-- 🔲 L1 **ctx.crop** [ctx-menu] → WO: ctx data-ctx=Crop -> photo editor crop tool (drag + Apply)
-- 🔲 L1 **ctx.remove-content-control** [ctx-menu] → WO: ctx data-ctx=RemoveContentControl
-- 🔲 L1 **ctx.content-control-settings** [ctx-menu] → WO: ctx data-ctx=ContentControlSettings
-- 🔲 L1 **ctx.edit-points** [ctx-menu] → WO: ctx data-ctx=EditPoints — LOUD registered divergence (Phase 5/WO-22): no vector contour model; wo:edit-points marker + SetStatus NotAvailable ⏸ registered park
-- 🔲 L1 **ctx.edit-link** [ctx-menu] → WO: ctx data-ctx=EditLink
-- 🔲 L1 **ctx.copy-hyperlink-address** [ctx-menu] → WO: ctx data-ctx=CopyHyperlinkAddress (clipboard)
-- 🔲 L1 **ctx.remove-link** [ctx-menu] → WO: ctx data-ctx=RemoveLink
-- 🔲 L1 **ctx.resize-to-cell** [ctx-menu] → WO: ctx data-ctx=ResizeToCell -> resizeSelectedObjectToCell (objects in table cells)
-- 🔲 L1 **ctx.text-alignment** [ctx-menu] → WO: ctx data-ctx=TextAlignment
-- 🔲 L1 **ctx.justify** [ctx-menu] → WO: ribbon data-cmd=justifyFull (not in WO ctx)
-- 🔲 L1 **ctx.table-advanced-settings** [ctx-menu] → WO: table-ops-dialog (WO table settings surface)
-- 🔲 L1 **ctx.create-new-style** [ctx-menu] → WO: ctx data-ctx=FormattingAsStyle -> wo:style-from-format host channel (style-save owned by host shell)
-- 🔲 L1 **ctx.update-1-style** [ctx-menu] → WO: ctx data-ctx=FormattingAsStyle -> wo:style-from-format host channel (style-update owned by host shell)
-- 🔲 L1 **ctx.update-page-numbers-only** [ctx-menu] → WO: UpdateTOC dialog — toc-update select has 'Update page numbers only' option (refreshToc relinks; page numbers are live-preview links)
-- 🔲 L1 **ctx.follow-move** [ctx-menu] → WO: ctx data-ctx=FollowMove
-- 🔲 L1 **ctx.ignore** [ctx-menu] → WO: ctx data-ctx=Ignore
-- 🔲 L1 **ctx.ignore-all** [ctx-menu] → WO: ctx data-ctx=IgnoreAll
-- 🔲 L1 **ctx.add-to-dictionary** [ctx-menu] → WO: ctx data-ctx=AddToDictionary
-- 🔲 L1 **ctx.spellcheck** [ctx-menu] → WO: Review ribbon spellcheck / F7 (not in ctx)
-- 🔲 L1 **ctx.text-direction** [ctx-menu] → WO: ctx data-ctx=TextDirection
-- 🔲 L1 **ctx.horizontal** [ctx-menu] → WO: ctx data-ctx=TextDirHorizontal
-- 🔲 L1 **ctx.set-numbering-value** [ctx-menu] → WO: ctx data-ctx=SetNumberingValue -> NumberingValueDialog + applyNumberingValue (native ol split, restart at N)
-- 🔲 L1 **ctx.continue-numbering** [ctx-menu] → WO: ctx data-ctx=ContinueNumbering -> continueNumbering (native ol merge)
-- 🔲 L1 **ctx.adjust-list-indents** [ctx-menu] → WO: ctx data-ctx=AdjustListIndents -> ListIndentsDialog + applyListIndents (margin-left/text-indent, round-trips as w:ind left/hanging)
-- 🔲 L1 **ctx.bullets-and-numbering** [ctx-menu] → WO: ctx data-ctx=BulletsAndNumbering -> BulletsNumberingDialog (list-style-type + start; round-trips as w:numFmt)
-- 🔲 L1 **ctx.update-field** [ctx-menu] → WO: ctx data-ctx=UpdateField
-- 🔲 L1 **ctx.edit-field** [ctx-menu] → WO: ctx data-ctx=EditField
-- 🔲 L1 **ctx.toggle-field-codes** [ctx-menu] → WO: ctx data-ctx=ToggleFieldCodes
-- 🔲 L1 **ctx.equation-settings** [ctx-menu] → WO: ctx data-ctx=EquationSettings
-- 🔲 L1 **ctx.select** [ctx-menu] → WO: browser native selection
-- 🔲 L1 **ctx.frame-advanced-settings** [ctx-menu] → WO: ctx data-ctx=FrameSettings
-- 🔲 L1 **ctx.drop-cap-settings** [ctx-menu] → WO: dropcap-dialog (btn/ctx)
-- 🔲 L1 **ctx.edit-header** [ctx-menu] → WO: Insert ribbon header/footer + headerfooter-dialog (not in ctx)
-- 🔲 L1 **ctx.clear-field** [ctx-menu] → WO: ctx data-ctx=ClearField (empties page-number/[data-field])
-- 🔲 L1 **ctx.group** [ctx-menu] → WO: Layout tab objectOp group (groupSelectedObjects)
-- 🔲 L1 **ctx.ungroup** [ctx-menu] → WO: Layout tab objectOp ungroup (ungroupSelectedObjects)
+- 🔲 L1 **ctx.insert-caption** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Caption + Home tab caption (table/text figcaption; object binding differs)
+- 🔲 L1 **ctx.save-as-picture** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=SaveAsPicture -> objectOp save-as-picture
+- 🔲 L1 **ctx.align-left** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp align-left
+- 🔲 L1 **ctx.align-center** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp align-center
+- 🔲 L1 **ctx.align-right** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp align-right
+- 🔲 L1 **ctx.align-top** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp align-top
+- 🔲 L1 **ctx.align-middle** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp align-middle
+- 🔲 L1 **ctx.align-bottom** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp align-bottom
+- 🔲 L1 **ctx.distribute-horizontally** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=DistributeHorizontally -> distributeObjectsHorizontally (shift-click multi-se
+- 🔲 L1 **ctx.distribute-vertically** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=DistributeVertically -> distributeObjectsVertically (shift-click multi-select
+- 🔲 L1 **ctx.merge-shapes** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp merge-union/intersect/subtract
+- 🔲 L1 **ctx.axis-titles** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design Chart elements>Axis Titles (chartElement axisTitles)
+- 🔲 L1 **ctx.chart-title** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design Chart elements>Chart title (chartElement title)
+- 🔲 L1 **ctx.data-labels** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design Chart elements>Data labels (chartElement dataLabels)
+- 🔲 L1 **ctx.error-bars** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design Chart elements>Error bars (chartElement errorBars)
+- 🔲 L1 **ctx.gridlines** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design Chart elements>Gridlines (chartElement gridlines)
+- 🔲 L1 **ctx.legend** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design Chart elements>Legend (chartElement legend)
+- 🔲 L1 **ctx.trendline** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design Chart elements>Trendline (chartElement trendline)
+- 🔲 L1 **ctx.up-down-bars** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design Chart elements>Up/Down bars (chartElement upDownBars)
+- 🔲 L1 **ctx.bring-to-foreground** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp bring-to-foreground
+- 🔲 L1 **ctx.send-to-background** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp send-to-background
+- 🔲 L1 **ctx.bring-forward** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp bring-forward
+- 🔲 L1 **ctx.send-backward** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp send-backward
+- 🔲 L1 **ctx.edit-wrap-boundary** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=EditWrapBoundary — LOUD registered divergence (Phase 5/WO-22): no vector cont ⏸ registered park
+- 🔲 L1 **ctx.in-line-with-text** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=WrapInline
+- 🔲 L1 **ctx.square** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=WrapSquare
+- 🔲 L1 **ctx.tight** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=WrapTight (rect placeholder: aliases obj-square + data-wrap=tight; documentd 
+- 🔲 L1 **ctx.through** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=WrapThrough -> wrap-through = above-text transparent layer (obj-through)
+- 🔲 L1 **ctx.top-and-bottom** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: obj-center block flow (top-and-bottom ≈ own-line block)
+- 🔲 L1 **ctx.in-front-of-text** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=WrapFront -> wrap-front = absolute float above the text (obj-front)
+- 🔲 L1 **ctx.behind-text** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=WrapBehind
+- 🔲 L1 **ctx.edit-data** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design tab chartEditData -> openVectorEditor(chart)
+- 🔲 L1 **ctx.actual-size** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ActualSize -> objectOp actual-size
+- 🔲 L1 **ctx.convert-to-shape** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ConvertToShape -> convert object placeholder to a drawing-shape placeholder v
+- 🔲 L1 **ctx.replace-image** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ReplaceImage -> objectOp replace-image (image-dialog)
+- 🔲 L1 **ctx.copy** [ctx-menu] → WO: ctx data-ctx=copy (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:copy)
+- 🔲 L1 **ctx.paste** [ctx-menu] → WO: ctx data-ctx=paste (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:paste)
+- 🔲 L1 **ctx.cut** [ctx-menu] → WO: ctx data-ctx=cut (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:cut)
+- 🔲 L1 **ctx.accept-change** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=AcceptChange
+- 🔲 L1 **ctx.reject-change** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=RejectChange
+- 🔲 L1 **ctx.print-selection** [ctx-menu] → WO: ctx data-ctx=printSelection (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:printSelection)
+- 🔲 L1 **ctx.rotate** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: right panel rp-image-rotate (applyImageRotate90)
+- 🔲 L1 **ctx.crop** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Crop -> photo editor crop tool (drag + Apply)
+- 🔲 L1 **ctx.remove-content-control** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=RemoveContentControl
+- 🔲 L1 **ctx.content-control-settings** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ContentControlSettings
+- 🔲 L1 **ctx.edit-points** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=EditPoints — LOUD registered divergence (Phase 5/WO-22): no vector contour mo ⏸ registered park
+- 🔲 L1 **ctx.edit-object** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=EditObject -> editSelectedObject (object-dialog prefilled from the placeholde
+- 🔲 L1 **ctx.edit-link** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=EditLink
+- 🔲 L1 **ctx.copy-hyperlink-address** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=CopyHyperlinkAddress (clipboard)
+- 🔲 L1 **ctx.remove-link** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=RemoveLink
+- 🔲 L1 **ctx.resize-to-cell** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ResizeToCell -> resizeSelectedObjectToCell (objects in table cells)
+- 🔲 L1 **ctx.text-alignment** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextAlignment
+- 🔲 L1 **ctx.top** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextAlignTop
+- 🔲 L1 **ctx.middle** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextAlignMiddle
+- 🔲 L1 **ctx.bottom** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextAlignBottom
+- 🔲 L1 **ctx.left** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextAlignLeft
+- 🔲 L1 **ctx.center** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextAlignCenter
+- 🔲 L1 **ctx.right** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextAlignRight
+- 🔲 L1 **ctx.justify** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ribbon data-cmd=justifyFull (not in WO ctx)
+- 🔲 L1 **ctx.table-advanced-settings** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: table-ops-dialog (WO table settings surface)
+- 🔲 L1 **ctx.create-new-style** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=FormattingAsStyle -> wo:style-from-format host channel (style-save owned by h
+- 🔲 L1 **ctx.update-1-style** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=FormattingAsStyle -> wo:style-from-format host channel (style-update owned by
+- 🔲 L1 **ctx.update-entire-table** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=UpdateTOC / openUpdateTocDialog (whole-TOC update)
+- 🔲 L1 **ctx.update-page-numbers-only** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: UpdateTOC dialog — toc-update select has 'Update page numbers only' option (refreshToc rel
+- 🔲 L1 **ctx.follow-move** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=FollowMove
+- 🔲 L1 **ctx.ignore** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Ignore
+- 🔲 L1 **ctx.ignore-all** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=IgnoreAll
+- 🔲 L1 **ctx.add-to-dictionary** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=AddToDictionary
+- 🔲 L1 **ctx.spellcheck** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Review ribbon spellcheck / F7 (not in ctx)
+- 🔲 L1 **ctx.text-direction** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextDirection
+- 🔲 L1 **ctx.horizontal** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextDirHorizontal
+- 🔲 L1 **ctx.rotate-text-down** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextDirRotateDown
+- 🔲 L1 **ctx.rotate-text-up** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextDirRotateUp
+- 🔲 L1 **ctx.start-new-list** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=StartNewList
+- 🔲 L1 **ctx.set-numbering-value** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=SetNumberingValue -> NumberingValueDialog + applyNumberingValue (native ol sp
+- 🔲 L1 **ctx.continue-numbering** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ContinueNumbering -> continueNumbering (native ol merge)
+- 🔲 L1 **ctx.adjust-list-indents** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=AdjustListIndents -> ListIndentsDialog + applyListIndents (margin-left/text-i
+- 🔲 L1 **ctx.bullets-and-numbering** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=BulletsAndNumbering -> BulletsNumberingDialog (list-style-type + start; round
+- 🔲 L1 **ctx.update-field** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=UpdateField
+- 🔲 L1 **ctx.edit-field** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=EditField
+- 🔲 L1 **ctx.toggle-field-codes** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ToggleFieldCodes
+- 🔲 L1 **ctx.equation-settings** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=EquationSettings
+- 🔲 L1 **ctx.select** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: browser native selection
+- 🔲 L1 **ctx.row** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableDeleteRow
+- 🔲 L1 **ctx.column** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableDeleteCol
+- 🔲 L1 **ctx.cell** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableDeleteCell -> deleteTableCell (shift left + row cleanup)
+- 🔲 L1 **ctx.column-left** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableColLeft
+- 🔲 L1 **ctx.column-right** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableColRight
+- 🔲 L1 **ctx.row-above** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableRowAbove
+- 🔲 L1 **ctx.row-below** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableRowBelow
+- 🔲 L1 **ctx.cells** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableDeleteCell -> deleteTableCell (single-cell surface; OO multi-cell select
+- 🔲 L1 **ctx.frame-advanced-settings** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=FrameSettings
+- 🔲 L1 **ctx.drop-cap-settings** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: dropcap-dialog (btn/ctx)
+- 🔲 L1 **ctx.table-of-contents-settings** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TocSettings
+- 🔲 L1 **ctx.update-table-of-contents** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=UpdateTOC
+- 🔲 L1 **ctx.edit-header** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Insert ribbon header/footer + headerfooter-dialog (not in ctx)
+- 🔲 L1 **ctx.undo** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Undo
+- 🔲 L1 **ctx.redo** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Redo
+- 🔲 L1 **ctx.clear-field** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ClearField (empties page-number/[data-field])
+- 🔲 L1 **ctx.group** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp group (groupSelectedObjects)
+- 🔲 L1 **ctx.ungroup** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp ungroup (ungroupSelectedObjects)
 - ✅ L2 **shortcut.deleteleftchar** [shortcut] → WO: Backspace
 - ✅ L2 **shortcut.deleterightchar** [shortcut] → WO: Delete
 - ✅ L2 **shortcut.editundo** [shortcut] → WO: Ctrl+Z
@@ -577,46 +609,14 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **shortcut.pastetextwithoutformat** [shortcut] → WO: Ctrl+Shift+V
 - ✅ L2 **shortcut.selectrightword** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L2 **shortcut.selectleftword** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- ✅ L2 **ctx.insert-caption** [ctx-menu] → WO: ctx data-ctx=Caption + Home tab caption (table/text figcaption; object binding differs)
-- ✅ L2 **ctx.distribute-horizontally** [ctx-menu] → WO: ctx data-ctx=DistributeHorizontally -> distributeObjectsHorizontally (shift-click multi-select + equal gaps)
-- ✅ L2 **ctx.distribute-vertically** [ctx-menu] → WO: ctx data-ctx=DistributeVertically -> distributeObjectsVertically (shift-click multi-select + equal gaps)
-- ✅ L2 **ctx.in-line-with-text** [ctx-menu] → WO: ctx data-ctx=WrapInline
-- ✅ L2 **ctx.square** [ctx-menu] → WO: ctx data-ctx=WrapSquare
-- ✅ L2 **ctx.tight** [ctx-menu] → WO: ctx data-ctx=WrapTight (rect placeholder: aliases obj-square + data-wrap=tight; documentd divergence until a vector contour exists)
-- ✅ L2 **ctx.through** [ctx-menu] → WO: ctx data-ctx=WrapThrough -> wrap-through = above-text transparent layer (obj-through)
-- ✅ L2 **ctx.in-front-of-text** [ctx-menu] → WO: ctx data-ctx=WrapFront -> wrap-front = absolute float above the text (obj-front)
-- ✅ L2 **ctx.behind-text** [ctx-menu] → WO: ctx data-ctx=WrapBehind
-- ✅ L2 **ctx.edit-object** [ctx-menu] → WO: ctx data-ctx=EditObject -> editSelectedObject (object-dialog prefilled from the placeholder; updates in place)
-- ✅ L2 **ctx.link** [ctx-menu] → WO: ctx data-ctx=Link
-- ✅ L2 **ctx.top** [ctx-menu] → WO: ctx data-ctx=TextAlignTop
-- ✅ L2 **ctx.middle** [ctx-menu] → WO: ctx data-ctx=TextAlignMiddle
-- ✅ L2 **ctx.bottom** [ctx-menu] → WO: ctx data-ctx=TextAlignBottom
-- ✅ L2 **ctx.left** [ctx-menu] → WO: ctx data-ctx=TextAlignLeft
-- ✅ L2 **ctx.center** [ctx-menu] → WO: ctx data-ctx=TextAlignCenter
-- ✅ L2 **ctx.right** [ctx-menu] → WO: ctx data-ctx=TextAlignRight
-- ✅ L2 **ctx.paragraph-advanced-settings** [ctx-menu] → WO: ctx data-ctx=ParagraphSettings
-- ✅ L2 **ctx.formatting-as-style** [ctx-menu] → WO: ctx data-ctx=FormattingAsStyle
-- ✅ L2 **ctx.update-entire-table** [ctx-menu] → WO: ctx data-ctx=UpdateTOC / openUpdateTocDialog (whole-TOC update)
-- ✅ L2 **ctx.add-comment** [ctx-menu] → WO: ctx data-ctx=AddComment
-- ✅ L2 **ctx.select-language** [ctx-menu] → WO: ctx data-ctx=SelectLanguage
-- ✅ L2 **ctx.rotate-text-down** [ctx-menu] → WO: ctx data-ctx=TextDirRotateDown
-- ✅ L2 **ctx.rotate-text-up** [ctx-menu] → WO: ctx data-ctx=TextDirRotateUp
-- ✅ L2 **ctx.start-new-list** [ctx-menu] → WO: ctx data-ctx=StartNewList
-- ✅ L2 **ctx.row** [ctx-menu] → WO: ctx data-ctx=TableDeleteRow
-- ✅ L2 **ctx.column** [ctx-menu] → WO: ctx data-ctx=TableDeleteCol
-- ✅ L2 **ctx.cell** [ctx-menu] → WO: ctx data-ctx=TableDeleteCell -> deleteTableCell (shift left + row cleanup)
-- ✅ L2 **ctx.column-left** [ctx-menu] → WO: ctx data-ctx=TableColLeft
-- ✅ L2 **ctx.column-right** [ctx-menu] → WO: ctx data-ctx=TableColRight
-- ✅ L2 **ctx.row-above** [ctx-menu] → WO: ctx data-ctx=TableRowAbove
-- ✅ L2 **ctx.row-below** [ctx-menu] → WO: ctx data-ctx=TableRowBelow
-- ✅ L2 **ctx.cells** [ctx-menu] → WO: ctx data-ctx=TableDeleteCell -> deleteTableCell (single-cell surface; OO multi-cell selection collapses to one)
-- ✅ L2 **ctx.page-break-before** [ctx-menu] → WO: ctx data-ctx=PageBreakBefore
-- ✅ L2 **ctx.keep-lines-together** [ctx-menu] → WO: ctx data-ctx=KeepLines
-- ✅ L2 **ctx.table-of-contents-settings** [ctx-menu] → WO: ctx data-ctx=TocSettings
-- ✅ L2 **ctx.update-table-of-contents** [ctx-menu] → WO: ctx data-ctx=UpdateTOC
-- ✅ L2 **ctx.undo** [ctx-menu] → WO: ctx data-ctx=Undo
-- ✅ L2 **ctx.redo** [ctx-menu] → WO: ctx data-ctx=Redo
-- ✅ L3 **ctx.horizontal-line-settings** [ctx-menu] → WO: ctx data-ctx=HorizontalLineSettings -> hr-settings-dialog (style insert/edit)
+- ✅ L2 **ctx.link** [ctx-menu] → WO: ctx data-ctx=link (leptos #ctx-menu item; acts — opens a surface — census-ctx-acts.json ctx:link)
+- ✅ L2 **ctx.paragraph-advanced-settings** [ctx-menu] → WO: ctx data-ctx=paragraphSettings (leptos #ctx-menu item; acts — opens a surface — census-ctx-acts.json ctx:paragraphSettings)
+- ✅ L2 **ctx.formatting-as-style** [ctx-menu] → WO: ctx data-ctx=formattingAsStyle (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:formattingAsStyle)
+- ✅ L2 **ctx.add-comment** [ctx-menu] → WO: ctx data-ctx=addComment (leptos #ctx-menu item; acts — opens a surface — census-ctx-acts.json ctx:addComment)
+- ✅ L2 **ctx.select-language** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=SelectLanguage
+- ✅ L2 **ctx.page-break-before** [ctx-menu] → WO: ctx data-ctx=pageBreak (leptos #ctx-menu item; acts — mutates the model — census-ctx-acts.json ctx:pageBreak)
+- ✅ L2 **ctx.keep-lines-together** [ctx-menu] → WO: ctx data-ctx=keepLines (leptos #ctx-menu item; acts — mutates the model — census-ctx-acts.json ctx:keepLines)
+- ✅ L3 **ctx.horizontal-line-settings** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=HorizontalLineSettings -> hr-settings-dialog (style insert/edit)
 - ✅ L4 **dialog.find-dialog.l4** [dialog] (3 OO fields) → WO: find-l4 (find-dialog-l4.test.mjs)
 
 ## nondocx — 6 features (L0:0 L1:0 L3:0)

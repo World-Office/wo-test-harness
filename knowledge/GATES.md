@@ -107,6 +107,66 @@ cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
 - **Merged-HEAD scoring** — capture and score from the merge result; a
   worktree alone can be green while the merged tree regresses (this has happened).
 
+## Right-click ctx acts — what acts and what does not (wo-ctx-menus, 2026-12-15)
+
+The prod word editor's OWN context menu (ribbon-leptos
+`apps/web/apps/ribbon-leptos/src/ribbon/context_menu.rs`:
+`#ctx-menu[role=menu]` → `button.ctx-item[data-ctx=<command>]`, 11
+`CtxItem::Cmd` entries in OO textMenu order) was never measured until
+X-CTX-PROBE. Probe: `PLAYWRIGHT_BROWSERS_PATH=/home/weiss/.cache/ms-playwright
+NODE_PATH=/home/weiss/node_modules node census/census-ctx-acts.cjs` (prod
+`http://192.168.42.42:8082/word/`, server-leptos-port @ `2014f4984`); results
+`census/census/census-ctx-acts.json` under `ctx:<command>`, census WO side
+rebuilt into `census/census/census-ctx.json`'s rows (OO captions/verdicts
+untouched). Dispatch goes through the SAME bus as the ribbon
+(`ops::exec` → engine `Doc::exec` → the honest UNAVAILABLE register), so an
+item that cannot act says so in `#status` — measured, never a fake Ok.
+
+ACTS (real effects, measured live):
+- **`pageBreak`** mutates the model — status `pageBreak ok`
+  (`ctx:pageBreak`, L2 in the ledger).
+- **`keepLines`** mutates the model — status `keepLines ok (on)`
+  (`ctx:keepLines`, L2).
+- **`paragraphSettings`** opens `#dialog-overlay` + `#dialog-paragraph`
+  (Escape closes; model untouched).
+- **`link`** opens `#dialog-link`; **`addComment`** opens the `#ops-comments`
+  panel; **`ai-assistant`** opens `#ops-ai-assistant`.
+
+DOES NOT ACT (honest noops, each with its measured reason — this is the
+X-CTX-WIRE backlog, not a failure):
+- **`cut` / `copy`**: the real right-click COLLAPSES the selection — the
+  canvas mousedown handler places the caret on ANY button, so
+  `woProbe("selected")` goes from the full seed text to `""` across the
+  right-click and the item answers `cut: nothing selected` /
+  `copy: nothing selected`. With the selection PRESERVED (contextmenu-event
+  opener, no mousedown — the `variant:ctx:*` entries) dispatch still dies:
+  `navigator.clipboard` is undefined on the insecure http origin
+  (secure-contexts-only API) → `TypeError … writeText`. Fix needs BOTH the
+  opener keeping the selection AND a secure origin (or a fallback path).
+- **`paste`**: precondition unseedable — there is no clipboard API on plain
+  http; the item click throws `TypeError … readText` and the status never
+  changes (measured; also `RuntimeError: unreachable` wasm trap in the
+  variant).
+- **`printSelection`** → `printSelection (not available — the engine has no
+  print op)`; **`formattingAsStyle`** → `… (not available — the engine has
+  no create-style-from-formatting op)` — the UNAVAILABLE register answering
+  honestly, by design.
+
+TWO ENGINE TRAPS the probe proved while cleaning up (do not re-derive):
+- **Ctrl+Z after a ctx-menu engine mutation is destructive**: it pops
+  NOTHING (the mutation is not on the engine undo stack) and deletes one
+  trailing seed character per press — the S-PROBE empty-undo bug, re-armed
+  by menu dispatch. Never "undo" a ctx-menu mutation blindly.
+- **`#ops-ai-assistant` has no measured close affordance**: Escape, an
+  outside click and a re-dispatch all leave it open. Session-only — a page
+  reload closes it.
+- Exact restore: typed text does NOT persist a reload (no autosave of
+  typed content on the probe doc) — the phase ends with a reload verified
+  byte-identical to the pre-run `woProbe("model")` boot baseline.
+- `ai-assistant` has no row in the OO ctx census (the OO textMenu has no AI
+  item) — its measurement lives only in census-ctx-acts.json; no OO row was
+  invented for it.
+
 ## When a gate is red — triage order
 
 0. exit 2 / a `gate:` line / no `PARITY` line at all → the gate did not

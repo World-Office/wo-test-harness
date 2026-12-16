@@ -1,5 +1,5 @@
 {
- "source": "OO web-apps/.../view/DocumentHolderExt.js (6 scenario menus — textMenu 51 / tableMenu 45 / pictureMenu 37 / viewModeMenu 12 + hdrMenu, viewPDFModeMenu dynamic; 237 MenuItem ctors, 48 separators — see census/oo-source/oo-ctx-manifest.json) vs WO #ctx-menu (75 data-ctx actions)",
+ "source": "OO web-apps/.../view/DocumentHolderExt.js (6 scenario menus — textMenu 51 / tableMenu 45 / pictureMenu 37 / viewModeMenu 12 + hdrMenu, viewPDFModeMenu dynamic; 237 MenuItem ctors, 48 separators — see census/oo-source/oo-ctx-manifest.json) vs WO leptos #ctx-menu (11 CtxItem::Cmd: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant — measured live 2026-12-15, acts in census/census/census-ctx-acts.json)",
  "totals": {
   "rows": 166,
   "matched": 81,
@@ -16,7 +16,7 @@
    "oo": "Insert caption",
    "oo_var": "txtInsertCaption",
    "verdict": "diverged",
-   "wo": "ctx data-ctx=Caption + Home tab caption (table/text figcaption; object binding differs)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Caption + Home tab caption (table/text figcaption; object binding differs)",
    "group": null,
    "lead": false
   },
@@ -32,7 +32,7 @@
    "oo": "Save as picture",
    "oo_var": "textSaveAsPicture",
    "verdict": "matched",
-   "wo": "ctx data-ctx=SaveAsPicture -> objectOp save-as-picture",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=SaveAsPicture -> objectOp save-as-picture",
    "group": null,
    "lead": false
   },
@@ -48,7 +48,7 @@
    "oo": "Align left",
    "oo_var": "textShapeAlignLeft",
    "verdict": "diverged",
-   "wo": "Layout tab objectOp align-left",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp align-left",
    "group": null,
    "lead": false
   },
@@ -56,7 +56,7 @@
    "oo": "Align center",
    "oo_var": "textShapeAlignCenter",
    "verdict": "diverged",
-   "wo": "Layout tab objectOp align-center",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp align-center",
    "group": null,
    "lead": false
   },
@@ -64,7 +64,7 @@
    "oo": "Align right",
    "oo_var": "textShapeAlignRight",
    "verdict": "diverged",
-   "wo": "Layout tab objectOp align-right",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp align-right",
    "group": null,
    "lead": false
   },
@@ -72,7 +72,7 @@
    "oo": "Align top",
    "oo_var": "textShapeAlignTop",
    "verdict": "diverged",
-   "wo": "Layout tab objectOp align-top",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp align-top",
    "group": null,
    "lead": false
   },
@@ -80,7 +80,7 @@
    "oo": "Align middle",
    "oo_var": "textShapeAlignMiddle",
    "verdict": "diverged",
-   "wo": "Layout tab objectOp align-middle",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp align-middle",
    "group": null,
    "lead": false
   },
@@ -88,7 +88,7 @@
    "oo": "Align bottom",
    "oo_var": "textShapeAlignBottom",
    "verdict": "diverged",
-   "wo": "Layout tab objectOp align-bottom",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp align-bottom",
    "group": null,
    "lead": false
   },
@@ -96,7 +96,7 @@
    "oo": "Distribute horizontally",
    "oo_var": "txtDistribHor",
    "verdict": "matched",
-   "wo": "ctx data-ctx=DistributeHorizontally -> distributeObjectsHorizontally (shift-click multi-select + equal gaps)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=DistributeHorizontally -> distributeObjectsHorizontally (shift-click multi-se",
    "group": null,
    "lead": false
   },
@@ -104,7 +104,7 @@
    "oo": "Distribute vertically",
    "oo_var": "txtDistribVert",
    "verdict": "matched",
-   "wo": "ctx data-ctx=DistributeVertically -> distributeObjectsVertically (shift-click multi-select + equal gaps)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=DistributeVertically -> distributeObjectsVertically (shift-click multi-select",
    "group": null,
    "lead": false
   },
@@ -112,7 +112,7 @@
    "oo": "Merge shapes",
    "oo_var": "textShapesMerge",
    "verdict": "diverged",
-   "wo": "Layout tab objectOp merge-union/intersect/subtract",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp merge-union/intersect/subtract",
    "group": null,
    "lead": false
   },
@@ -120,7 +120,7 @@
    "oo": "Axes",
    "oo_var": "textAxes",
    "verdict": "diverged",
-   "wo": "Chart Design Chart elements>Axes (chartElement axes)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design Chart elements>Axes (chartElement axes)",
    "group": "chart.axes",
    "lead": false
   },
@@ -168,7 +168,7 @@
    "oo": "Axis Titles",
    "oo_var": "textAxisTitles",
    "verdict": "diverged",
-   "wo": "Chart Design Chart elements>Axis Titles (chartElement axisTitles)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design Chart elements>Axis Titles (chartElement axisTitles)",
    "group": null,
    "lead": false
   },
@@ -176,7 +176,7 @@
    "oo": "Chart Title",
    "oo_var": "textChartTitle",
    "verdict": "diverged",
-   "wo": "Chart Design Chart elements>Chart title (chartElement title)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design Chart elements>Chart title (chartElement title)",
    "group": null,
    "lead": false
   },
@@ -208,7 +208,7 @@
    "oo": "Data labels",
    "oo_var": "textDataLabels",
    "verdict": "diverged",
-   "wo": "Chart Design Chart elements>Data labels (chartElement dataLabels)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design Chart elements>Data labels (chartElement dataLabels)",
    "group": null,
    "lead": false
   },
@@ -288,7 +288,7 @@
    "oo": "Data Table",
    "oo_var": "textDataTable",
    "verdict": "matched",
-   "wo": "chartElement dataTable toggle renders data table in chartSVG",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: chartElement dataTable toggle renders data table in chartSVG",
    "group": "chart.datatable",
    "lead": true
   },
@@ -312,7 +312,7 @@
    "oo": "Error Bars",
    "oo_var": "textErrorBars",
    "verdict": "diverged",
-   "wo": "Chart Design Chart elements>Error bars (chartElement errorBars)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design Chart elements>Error bars (chartElement errorBars)",
    "group": null,
    "lead": false
   },
@@ -344,7 +344,7 @@
    "oo": "Gridlines",
    "oo_var": "textGridLines",
    "verdict": "diverged",
-   "wo": "Chart Design Chart elements>Gridlines (chartElement gridlines)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design Chart elements>Gridlines (chartElement gridlines)",
    "group": null,
    "lead": false
   },
@@ -384,7 +384,7 @@
    "oo": "Legend",
    "oo_var": "textLegendPos",
    "verdict": "diverged",
-   "wo": "Chart Design Chart elements>Legend (chartElement legend)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design Chart elements>Legend (chartElement legend)",
    "group": null,
    "lead": false
   },
@@ -408,7 +408,7 @@
    "oo": "Trendline",
    "oo_var": "textTrendline",
    "verdict": "diverged",
-   "wo": "Chart Design Chart elements>Trendline (chartElement trendline)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design Chart elements>Trendline (chartElement trendline)",
    "group": null,
    "lead": false
   },
@@ -448,7 +448,7 @@
    "oo": " Up/Down Bars",
    "oo_var": "textUpDownBars",
    "verdict": "diverged",
-   "wo": "Chart Design Chart elements>Up/Down bars (chartElement upDownBars)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design Chart elements>Up/Down bars (chartElement upDownBars)",
    "group": null,
    "lead": false
   },
@@ -472,7 +472,7 @@
    "oo": "Bring to foreground",
    "oo_var": "textArrangeFront",
    "verdict": "matched",
-   "wo": "Layout tab objectOp bring-to-foreground",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp bring-to-foreground",
    "group": null,
    "lead": false
   },
@@ -480,7 +480,7 @@
    "oo": "Send to background",
    "oo_var": "textArrangeBack",
    "verdict": "matched",
-   "wo": "Layout tab objectOp send-to-background",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp send-to-background",
    "group": null,
    "lead": false
   },
@@ -488,7 +488,7 @@
    "oo": "Bring forward",
    "oo_var": "textArrangeForward",
    "verdict": "diverged",
-   "wo": "Layout tab objectOp bring-forward",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp bring-forward",
    "group": null,
    "lead": false
   },
@@ -496,7 +496,7 @@
    "oo": "Send backward",
    "oo_var": "textArrangeBackward",
    "verdict": "diverged",
-   "wo": "Layout tab objectOp send-backward",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp send-backward",
    "group": null,
    "lead": false
   },
@@ -504,7 +504,7 @@
    "oo": "Edit wrap boundary",
    "oo_var": "textEditWrapBoundary",
    "verdict": "diverged",
-   "wo": "ctx data-ctx=EditWrapBoundary — LOUD registered divergence (Phase 5/WO-22): no vector contour model; wo:edit-wrap-boundary marker + SetStatus NotAvailable",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=EditWrapBoundary — LOUD registered divergence (Phase 5/WO-22): no vector cont",
    "group": null,
    "lead": false
   },
@@ -520,7 +520,7 @@
    "oo": "In line with text",
    "oo_var": "txtInline",
    "verdict": "matched",
-   "wo": "ctx data-ctx=WrapInline",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=WrapInline",
    "group": null,
    "lead": false
   },
@@ -528,7 +528,7 @@
    "oo": "Square",
    "oo_var": "txtSquare",
    "verdict": "matched",
-   "wo": "ctx data-ctx=WrapSquare",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=WrapSquare",
    "group": null,
    "lead": false
   },
@@ -536,7 +536,7 @@
    "oo": "Tight",
    "oo_var": "txtTight",
    "verdict": "matched",
-   "wo": "ctx data-ctx=WrapTight (rect placeholder: aliases obj-square + data-wrap=tight; documentd divergence until a vector contour exists)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=WrapTight (rect placeholder: aliases obj-square + data-wrap=tight; documentd ",
    "group": null,
    "lead": false
   },
@@ -544,7 +544,7 @@
    "oo": "Through",
    "oo_var": "txtThrough",
    "verdict": "matched",
-   "wo": "ctx data-ctx=WrapThrough -> wrap-through = above-text transparent layer (obj-through)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=WrapThrough -> wrap-through = above-text transparent layer (obj-through)",
    "group": null,
    "lead": false
   },
@@ -552,7 +552,7 @@
    "oo": "Top and bottom",
    "oo_var": "txtTopAndBottom",
    "verdict": "diverged",
-   "wo": "obj-center block flow (top-and-bottom ≈ own-line block)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: obj-center block flow (top-and-bottom ≈ own-line block)",
    "group": null,
    "lead": false
   },
@@ -560,7 +560,7 @@
    "oo": "In front of text",
    "oo_var": "txtInFront",
    "verdict": "matched",
-   "wo": "ctx data-ctx=WrapFront -> wrap-front = absolute float above the text (obj-front)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=WrapFront -> wrap-front = absolute float above the text (obj-front)",
    "group": null,
    "lead": false
   },
@@ -568,7 +568,7 @@
    "oo": "Behind text",
    "oo_var": "txtBehind",
    "verdict": "matched",
-   "wo": "ctx data-ctx=WrapBehind",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=WrapBehind",
    "group": null,
    "lead": false
   },
@@ -584,7 +584,7 @@
    "oo": "Edit data",
    "oo_var": "editChartText",
    "verdict": "diverged",
-   "wo": "Chart Design tab chartEditData -> openVectorEditor(chart)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Chart Design tab chartEditData -> openVectorEditor(chart)",
    "group": null,
    "lead": false
   },
@@ -592,7 +592,7 @@
    "oo": "Actual size",
    "oo_var": "originalSizeText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=ActualSize -> objectOp actual-size",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ActualSize -> objectOp actual-size",
    "group": null,
    "lead": false
   },
@@ -600,7 +600,7 @@
    "oo": "Convert to shape",
    "oo_var": "textConvertToShape",
    "verdict": "matched",
-   "wo": "ctx data-ctx=ConvertToShape -> convert object placeholder to a drawing-shape placeholder via the shape picker",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ConvertToShape -> convert object placeholder to a drawing-shape placeholder v",
    "group": null,
    "lead": false
   },
@@ -608,7 +608,7 @@
    "oo": "Replace image",
    "oo_var": "textReplace",
    "verdict": "matched",
-   "wo": "ctx data-ctx=ReplaceImage -> objectOp replace-image (image-dialog)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ReplaceImage -> objectOp replace-image (image-dialog)",
    "group": null,
    "lead": false
   },
@@ -616,7 +616,7 @@
    "oo": "Copy",
    "oo_var": "textCopy",
    "verdict": "matched",
-   "wo": "ctx data-ctx=Copy",
+   "wo": "ctx data-ctx=copy (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:copy)",
    "group": null,
    "lead": false
   },
@@ -624,7 +624,7 @@
    "oo": "Paste",
    "oo_var": "textPaste",
    "verdict": "matched",
-   "wo": "ctx data-ctx=Paste",
+   "wo": "ctx data-ctx=paste (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:paste)",
    "group": null,
    "lead": false
   },
@@ -632,7 +632,7 @@
    "oo": "Cut",
    "oo_var": "textCut",
    "verdict": "matched",
-   "wo": "ctx data-ctx=Cut",
+   "wo": "ctx data-ctx=cut (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:cut)",
    "group": null,
    "lead": false
   },
@@ -640,7 +640,7 @@
    "oo": "Accept change",
    "oo_var": "textAccept",
    "verdict": "matched",
-   "wo": "ctx data-ctx=AcceptChange",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=AcceptChange",
    "group": null,
    "lead": false
   },
@@ -648,7 +648,7 @@
    "oo": "Reject change",
    "oo_var": "textReject",
    "verdict": "matched",
-   "wo": "ctx data-ctx=RejectChange",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=RejectChange",
    "group": null,
    "lead": false
   },
@@ -656,7 +656,7 @@
    "oo": "Print selection",
    "oo_var": "txtPrintSelection",
    "verdict": "diverged",
-   "wo": "Print button / Ctrl+P (browser print; no ctx item)",
+   "wo": "ctx data-ctx=printSelection (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:printSelection)",
    "group": null,
    "lead": false
   },
@@ -664,7 +664,7 @@
    "oo": "Rotate",
    "oo_var": "textRotate",
    "verdict": "diverged",
-   "wo": "right panel rp-image-rotate (applyImageRotate90)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: right panel rp-image-rotate (applyImageRotate90)",
    "group": null,
    "lead": false
   },
@@ -672,7 +672,7 @@
    "oo": "Crop",
    "oo_var": "textCrop",
    "verdict": "matched",
-   "wo": "ctx data-ctx=Crop -> photo editor crop tool (drag + Apply)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Crop -> photo editor crop tool (drag + Apply)",
    "group": null,
    "lead": false
   },
@@ -704,7 +704,7 @@
    "oo": "Remove content control",
    "oo_var": "textRemoveControl",
    "verdict": "matched",
-   "wo": "ctx data-ctx=RemoveContentControl",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=RemoveContentControl",
    "group": null,
    "lead": false
   },
@@ -712,7 +712,7 @@
    "oo": "Content control settings",
    "oo_var": "textEditControls",
    "verdict": "matched",
-   "wo": "ctx data-ctx=ContentControlSettings",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ContentControlSettings",
    "group": null,
    "lead": false
   },
@@ -720,7 +720,7 @@
    "oo": "Edit points",
    "oo_var": "textEditPoints",
    "verdict": "diverged",
-   "wo": "ctx data-ctx=EditPoints — LOUD registered divergence (Phase 5/WO-22): no vector contour model; wo:edit-points marker + SetStatus NotAvailable",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=EditPoints — LOUD registered divergence (Phase 5/WO-22): no vector contour mo",
    "group": null,
    "lead": false
   },
@@ -728,7 +728,7 @@
    "oo": "Edit object",
    "oo_var": "textEditObject",
    "verdict": "matched",
-   "wo": "ctx data-ctx=EditObject -> editSelectedObject (object-dialog prefilled from the placeholder; updates in place)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=EditObject -> editSelectedObject (object-dialog prefilled from the placeholde",
    "group": null,
    "lead": false
   },
@@ -736,7 +736,7 @@
    "oo": "Link",
    "oo_var": "hyperlinkText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=Link",
+   "wo": "ctx data-ctx=link (leptos #ctx-menu item; acts — opens a surface — census-ctx-acts.json ctx:link)",
    "group": null,
    "lead": false
   },
@@ -744,7 +744,7 @@
    "oo": "Edit link",
    "oo_var": "editHyperlinkText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=EditLink",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=EditLink",
    "group": null,
    "lead": false
   },
@@ -752,7 +752,7 @@
    "oo": "Copy hyperlink address",
    "oo_var": "copyHyperlinkText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=CopyHyperlinkAddress (clipboard)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=CopyHyperlinkAddress (clipboard)",
    "group": null,
    "lead": false
   },
@@ -760,7 +760,7 @@
    "oo": "Remove link",
    "oo_var": "removeHyperlinkText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=RemoveLink",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=RemoveLink",
    "group": null,
    "lead": false
   },
@@ -768,7 +768,7 @@
    "oo": "Resize to cell",
    "oo_var": "textStretchControl",
    "verdict": "matched",
-   "wo": "ctx data-ctx=ResizeToCell -> resizeSelectedObjectToCell (objects in table cells)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ResizeToCell -> resizeSelectedObjectToCell (objects in table cells)",
    "group": null,
    "lead": false
   },
@@ -776,7 +776,7 @@
    "oo": "Horizontal line settings",
    "oo_var": "textHorizontalLineSettings",
    "verdict": "matched",
-   "wo": "ctx data-ctx=HorizontalLineSettings -> hr-settings-dialog (style insert/edit)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=HorizontalLineSettings -> hr-settings-dialog (style insert/edit)",
    "group": null,
    "lead": false
   },
@@ -784,7 +784,7 @@
    "oo": "Merge cells",
    "oo_var": "mergeCellsText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TableMergeCells",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableMergeCells",
    "group": null,
    "lead": false
   },
@@ -792,7 +792,7 @@
    "oo": "Split cell...",
    "oo_var": "splitCellsText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TableSplitCell",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableSplitCell",
    "group": null,
    "lead": false
   },
@@ -800,7 +800,7 @@
    "oo": "Text alignment",
    "oo_var": "AlignText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TextAlignment",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextAlignment",
    "group": null,
    "lead": false
   },
@@ -808,7 +808,7 @@
    "oo": "Top",
    "oo_var": "AlignTop",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TextAlignTop",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextAlignTop",
    "group": null,
    "lead": false
   },
@@ -816,7 +816,7 @@
    "oo": "Middle",
    "oo_var": "AlignMiddle",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TextAlignMiddle",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextAlignMiddle",
    "group": null,
    "lead": false
   },
@@ -824,7 +824,7 @@
    "oo": "Bottom",
    "oo_var": "AlignBottom",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TextAlignBottom",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextAlignBottom",
    "group": null,
    "lead": false
   },
@@ -832,7 +832,7 @@
    "oo": "Left",
    "oo_var": "AlignLeft",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TextAlignLeft",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextAlignLeft",
    "group": null,
    "lead": false
   },
@@ -840,7 +840,7 @@
    "oo": "Center",
    "oo_var": "AlignCenter",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TextAlignCenter",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextAlignCenter",
    "group": null,
    "lead": false
   },
@@ -848,7 +848,7 @@
    "oo": "Right",
    "oo_var": "AlignRight",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TextAlignRight",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextAlignRight",
    "group": null,
    "lead": false
   },
@@ -856,7 +856,7 @@
    "oo": "Justify",
    "oo_var": "AlignJust",
    "verdict": "diverged",
-   "wo": "ribbon data-cmd=justifyFull (not in WO ctx)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ribbon data-cmd=justifyFull (not in WO ctx)",
    "group": null,
    "lead": false
   },
@@ -864,7 +864,7 @@
    "oo": "Table advanced settings",
    "oo_var": "advancedTableText",
    "verdict": "diverged",
-   "wo": "table-ops-dialog (WO table settings surface)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: table-ops-dialog (WO table settings surface)",
    "group": null,
    "lead": false
   },
@@ -872,7 +872,7 @@
    "oo": "Paragraph advanced settings",
    "oo_var": "advancedParagraphText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=ParagraphSettings",
+   "wo": "ctx data-ctx=paragraphSettings (leptos #ctx-menu item; acts — opens a surface — census-ctx-acts.json ctx:paragraphSettings)",
    "group": null,
    "lead": false
   },
@@ -880,7 +880,7 @@
    "oo": "Formatting as Style",
    "oo_var": "styleText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=FormattingAsStyle",
+   "wo": "ctx data-ctx=formattingAsStyle (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:formattingAsStyle)",
    "group": null,
    "lead": false
   },
@@ -888,7 +888,7 @@
    "oo": "Create new style",
    "oo_var": "saveStyleText",
    "verdict": "diverged",
-   "wo": "ctx data-ctx=FormattingAsStyle -> wo:style-from-format host channel (style-save owned by host shell)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=FormattingAsStyle -> wo:style-from-format host channel (style-save owned by h",
    "group": null,
    "lead": false
   },
@@ -896,7 +896,7 @@
    "oo": "Update %1 style",
    "oo_var": "updateStyleText",
    "verdict": "diverged",
-   "wo": "ctx data-ctx=FormattingAsStyle -> wo:style-from-format host channel (style-update owned by host shell)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=FormattingAsStyle -> wo:style-from-format host channel (style-update owned by",
    "group": null,
    "lead": false
   },
@@ -936,7 +936,7 @@
    "oo": "Update entire table",
    "oo_var": "textUpdateAll",
    "verdict": "diverged",
-   "wo": "ctx data-ctx=UpdateTOC / openUpdateTocDialog (whole-TOC update)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=UpdateTOC / openUpdateTocDialog (whole-TOC update)",
    "group": null,
    "lead": false
   },
@@ -944,7 +944,7 @@
    "oo": "Update page numbers only",
    "oo_var": "textUpdatePages",
    "verdict": "diverged",
-   "wo": "UpdateTOC dialog — toc-update select has 'Update page numbers only' option (refreshToc relinks; page numbers are live-preview links)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: UpdateTOC dialog — toc-update select has 'Update page numbers only' option (refreshToc rel",
    "group": null,
    "lead": false
   },
@@ -952,7 +952,7 @@
    "oo": "Add comment",
    "oo_var": "addCommentText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=AddComment",
+   "wo": "ctx data-ctx=addComment (leptos #ctx-menu item; acts — opens a surface — census-ctx-acts.json ctx:addComment)",
    "group": null,
    "lead": false
   },
@@ -960,7 +960,7 @@
    "oo": "Follow move",
    "oo_var": "textFollow",
    "verdict": "matched",
-   "wo": "ctx data-ctx=FollowMove",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=FollowMove",
    "group": null,
    "lead": false
   },
@@ -984,7 +984,7 @@
    "oo": "Select language",
    "oo_var": "langText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=SelectLanguage",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=SelectLanguage",
    "group": null,
    "lead": false
   },
@@ -992,7 +992,7 @@
    "oo": "Ignore",
    "oo_var": "ignoreSpellText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=Ignore",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Ignore",
    "group": null,
    "lead": false
   },
@@ -1000,7 +1000,7 @@
    "oo": "Ignore all",
    "oo_var": "ignoreAllSpellText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=IgnoreAll",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=IgnoreAll",
    "group": null,
    "lead": false
   },
@@ -1008,7 +1008,7 @@
    "oo": "Add to dictionary",
    "oo_var": "toDictionaryText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=AddToDictionary",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=AddToDictionary",
    "group": null,
    "lead": false
   },
@@ -1016,7 +1016,7 @@
    "oo": "Spellcheck",
    "oo_var": "spellcheckText",
    "verdict": "diverged",
-   "wo": "Review ribbon spellcheck / F7 (not in ctx)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Review ribbon spellcheck / F7 (not in ctx)",
    "group": null,
    "lead": false
   },
@@ -1024,7 +1024,7 @@
    "oo": "Distribute rows",
    "oo_var": "textDistributeRows",
    "verdict": "matched",
-   "wo": "ctx data-ctx=DistributeRows -> distributeTableRows (equalize row heights)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=DistributeRows -> distributeTableRows (equalize row heights)",
    "group": null,
    "lead": false
   },
@@ -1032,7 +1032,7 @@
    "oo": "Distribute columns",
    "oo_var": "textDistributeCols",
    "verdict": "matched",
-   "wo": "ctx data-ctx=DistributeColumns -> distributeTableColumns (equalize column widths)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=DistributeColumns -> distributeTableColumns (equalize column widths)",
    "group": null,
    "lead": false
   },
@@ -1040,7 +1040,7 @@
    "oo": "Text direction",
    "oo_var": "directionText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TextDirection",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextDirection",
    "group": null,
    "lead": false
   },
@@ -1048,7 +1048,7 @@
    "oo": "Horizontal",
    "oo_var": "directHText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TextDirHorizontal",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextDirHorizontal",
    "group": null,
    "lead": false
   },
@@ -1056,7 +1056,7 @@
    "oo": "Rotate text down",
    "oo_var": "direct90Text",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TextDirRotateDown",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextDirRotateDown",
    "group": null,
    "lead": false
   },
@@ -1064,7 +1064,7 @@
    "oo": "Rotate text up",
    "oo_var": "direct270Text",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TextDirRotateUp",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextDirRotateUp",
    "group": null,
    "lead": false
   },
@@ -1072,7 +1072,7 @@
    "oo": "Start new list",
    "oo_var": "textStartNewList",
    "verdict": "matched",
-   "wo": "ctx data-ctx=StartNewList",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=StartNewList",
    "group": null,
    "lead": false
   },
@@ -1080,7 +1080,7 @@
    "oo": "Set numbering value",
    "oo_var": "textStartNumberingFrom",
    "verdict": "matched",
-   "wo": "ctx data-ctx=SetNumberingValue -> NumberingValueDialog + applyNumberingValue (native ol split, restart at N)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=SetNumberingValue -> NumberingValueDialog + applyNumberingValue (native ol sp",
    "group": null,
    "lead": false
   },
@@ -1088,7 +1088,7 @@
    "oo": "Continue numbering",
    "oo_var": "textContinueNumbering",
    "verdict": "matched",
-   "wo": "ctx data-ctx=ContinueNumbering -> continueNumbering (native ol merge)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ContinueNumbering -> continueNumbering (native ol merge)",
    "group": null,
    "lead": false
   },
@@ -1096,7 +1096,7 @@
    "oo": "Adjust list indents",
    "oo_var": "textIndents",
    "verdict": "matched",
-   "wo": "ctx data-ctx=AdjustListIndents -> ListIndentsDialog + applyListIndents (margin-left/text-indent, round-trips as w:ind left/hanging)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=AdjustListIndents -> ListIndentsDialog + applyListIndents (margin-left/text-i",
    "group": null,
    "lead": false
   },
@@ -1104,7 +1104,7 @@
    "oo": "Bullets and numbering",
    "oo_var": "bulletsText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=BulletsAndNumbering -> BulletsNumberingDialog (list-style-type + start; round-trips as w:numFmt)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=BulletsAndNumbering -> BulletsNumberingDialog (list-style-type + start; round",
    "group": null,
    "lead": false
   },
@@ -1112,7 +1112,7 @@
    "oo": "Update field",
    "oo_var": "textRefreshField",
    "verdict": "matched",
-   "wo": "ctx data-ctx=UpdateField",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=UpdateField",
    "group": null,
    "lead": false
   },
@@ -1120,7 +1120,7 @@
    "oo": "Edit field",
    "oo_var": "textEditField",
    "verdict": "matched",
-   "wo": "ctx data-ctx=EditField",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=EditField",
    "group": null,
    "lead": false
   },
@@ -1128,7 +1128,7 @@
    "oo": "Toggle field codes",
    "oo_var": "textFieldCodes",
    "verdict": "matched",
-   "wo": "ctx data-ctx=ToggleFieldCodes",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ToggleFieldCodes",
    "group": null,
    "lead": false
   },
@@ -1136,7 +1136,7 @@
    "oo": "Equation settings",
    "oo_var": "advancedEquationText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=EquationSettings",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=EquationSettings",
    "group": null,
    "lead": false
   },
@@ -1144,7 +1144,7 @@
    "oo": "Select",
    "oo_var": "selectText",
    "verdict": "nav",
-   "wo": "browser native selection",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: browser native selection",
    "group": null,
    "lead": false
   },
@@ -1152,7 +1152,7 @@
    "oo": "Row",
    "oo_var": "rowText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TableDeleteRow",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableDeleteRow",
    "group": null,
    "lead": false
   },
@@ -1160,7 +1160,7 @@
    "oo": "Column",
    "oo_var": "columnText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TableDeleteCol",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableDeleteCol",
    "group": null,
    "lead": false
   },
@@ -1168,7 +1168,7 @@
    "oo": "Cell",
    "oo_var": "cellText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TableDeleteCell -> deleteTableCell (shift left + row cleanup)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableDeleteCell -> deleteTableCell (shift left + row cleanup)",
    "group": null,
    "lead": false
   },
@@ -1192,7 +1192,7 @@
    "oo": "Column left",
    "oo_var": "insertColumnLeftText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TableColLeft",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableColLeft",
    "group": null,
    "lead": false
   },
@@ -1200,7 +1200,7 @@
    "oo": "Column right",
    "oo_var": "insertColumnRightText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TableColRight",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableColRight",
    "group": null,
    "lead": false
   },
@@ -1208,7 +1208,7 @@
    "oo": "Row above",
    "oo_var": "insertRowAboveText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TableRowAbove",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableRowAbove",
    "group": null,
    "lead": false
   },
@@ -1216,7 +1216,7 @@
    "oo": "Row below",
    "oo_var": "insertRowBelowText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TableRowBelow",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableRowBelow",
    "group": null,
    "lead": false
   },
@@ -1224,7 +1224,7 @@
    "oo": "Several rows/columns",
    "oo_var": "textSeveral",
    "verdict": "matched",
-   "wo": "table-ops dialog Insert several rows/cols (op-apply-rows/op-apply-cols; insertTableRow/Col count)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: table-ops dialog Insert several rows/cols (op-apply-rows/op-apply-cols; insertTableRow/Col",
    "group": null,
    "lead": false
   },
@@ -1240,7 +1240,7 @@
    "oo": "Cells",
    "oo_var": "textCells",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TableDeleteCell -> deleteTableCell (single-cell surface; OO multi-cell selection collapses to one)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableDeleteCell -> deleteTableCell (single-cell surface; OO multi-cell select",
    "group": null,
    "lead": false
   },
@@ -1248,7 +1248,7 @@
    "oo": "Page break before",
    "oo_var": "breakBeforeText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=PageBreakBefore",
+   "wo": "ctx data-ctx=pageBreak (leptos #ctx-menu item; acts — mutates the model — census-ctx-acts.json ctx:pageBreak)",
    "group": null,
    "lead": false
   },
@@ -1256,7 +1256,7 @@
    "oo": "Keep lines together",
    "oo_var": "keepLinesText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=KeepLines",
+   "wo": "ctx data-ctx=keepLines (leptos #ctx-menu item; acts — mutates the model — census-ctx-acts.json ctx:keepLines)",
    "group": null,
    "lead": false
   },
@@ -1264,7 +1264,7 @@
    "oo": "Frame advanced settings",
    "oo_var": "advancedFrameText",
    "verdict": "matched",
-   "wo": "ctx data-ctx=FrameSettings",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=FrameSettings",
    "group": null,
    "lead": false
   },
@@ -1272,7 +1272,7 @@
    "oo": "Drop cap settings",
    "oo_var": "advancedDropCapText",
    "verdict": "matched",
-   "wo": "dropcap-dialog (btn/ctx)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: dropcap-dialog (btn/ctx)",
    "group": null,
    "lead": false
   },
@@ -1280,7 +1280,7 @@
    "oo": "Table of contents settings",
    "oo_var": "textTOCSettings",
    "verdict": "matched",
-   "wo": "ctx data-ctx=TocSettings",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TocSettings",
    "group": null,
    "lead": false
   },
@@ -1288,7 +1288,7 @@
    "oo": "Update table of contents",
    "oo_var": "textUpdateTOC",
    "verdict": "matched",
-   "wo": "ctx data-ctx=UpdateTOC",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=UpdateTOC",
    "group": null,
    "lead": false
   },
@@ -1296,7 +1296,7 @@
    "oo": "Edit header",
    "oo_var": "editHeaderText",
    "verdict": "diverged",
-   "wo": "Insert ribbon header/footer + headerfooter-dialog (not in ctx)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Insert ribbon header/footer + headerfooter-dialog (not in ctx)",
    "group": null,
    "lead": false
   },
@@ -1304,7 +1304,7 @@
    "oo": "Undo",
    "oo_var": "textUndo",
    "verdict": "matched",
-   "wo": "ctx data-ctx=Undo",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Undo",
    "group": null,
    "lead": false
   },
@@ -1312,7 +1312,7 @@
    "oo": "Redo",
    "oo_var": "textRedo",
    "verdict": "matched",
-   "wo": "ctx data-ctx=Redo",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Redo",
    "group": null,
    "lead": false
   },
@@ -1320,7 +1320,7 @@
    "oo": "Clear field",
    "oo_var": "textClearField",
    "verdict": "matched",
-   "wo": "ctx data-ctx=ClearField (empties page-number/[data-field])",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ClearField (empties page-number/[data-field])",
    "group": null,
    "lead": false
   },
@@ -1328,7 +1328,7 @@
    "oo": "Group",
    "oo_var": "txtGroup",
    "verdict": "diverged",
-   "wo": "Layout tab objectOp group (groupSelectedObjects)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp group (groupSelectedObjects)",
    "group": null,
    "lead": false
   },
@@ -1336,9 +1336,71 @@
    "oo": "Ungroup",
    "oo_var": "txtUngroup",
    "verdict": "matched",
-   "wo": "Layout tab objectOp ungroup (ungroupSelectedObjects)",
+   "wo": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp ungroup (ungroupSelectedObjects)",
    "group": null,
    "lead": false
   }
- ]
+ ],
+ "woCtx": {
+  "measuredAt": "2026-12-16T21:40:06.946Z",
+  "url": "http://192.168.42.42:8082/word/",
+  "server": "server-leptos-port @ 2014f4984",
+  "menu": [
+   {
+    "ctx": "cut",
+    "label": "Cut"
+   },
+   {
+    "ctx": "copy",
+    "label": "Copy"
+   },
+   {
+    "ctx": "paste",
+    "label": "Paste"
+   },
+   {
+    "ctx": "printSelection",
+    "label": "Print selection"
+   },
+   {
+    "ctx": "pageBreak",
+    "label": "Page break before"
+   },
+   {
+    "ctx": "keepLines",
+    "label": "Keep lines together"
+   },
+   {
+    "ctx": "paragraphSettings",
+    "label": "Paragraph advanced settings"
+   },
+   {
+    "ctx": "addComment",
+    "label": "Add comment"
+   },
+   {
+    "ctx": "link",
+    "label": "Link"
+   },
+   {
+    "ctx": "formattingAsStyle",
+    "label": "Formatting as style"
+   },
+   {
+    "ctx": "ai-assistant",
+    "label": "AI"
+   }
+  ],
+  "actsFile": "census/census/census-ctx-acts.json",
+  "woSideRebuilt": {
+   "rows": 10,
+   "markedAbsent": 0
+  },
+  "notes": [
+   "the live leptos menu ships exactly the 11 items above (OO textMenu order); nothing else from the 166-row OO ctx census is on it — the rows marked absent are the X-CTX-WIRE backlog",
+   "ai-assistant has NO row in this OO census (the OO textMenu has no AI item) — its live measurement lives in census-ctx-acts.json (ctx:ai-assistant), no OO row was invented",
+   "verdicts/OO captions untouched: they are measured from the OO source (oo-ctx-manifest.json)"
+  ],
+  "undoFinding": "Ctrl+Z after a ctx-menu engine mutation pops nothing and deletes one trailing seed character per press (S-PROBE empty-undo bug, re-measured after menu dispatch) — the mutations are NOT on the engine undo stack"
+ }
 }

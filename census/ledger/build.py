@@ -471,6 +471,20 @@ if acts_path.exists():
                 _acts[_k] = _v
     except Exception:
         pass
+    # X-CTX-PROBE (wo-ctx-menus): the ctx acts phase (census/census-ctx-acts.cjs)
+    # measures the LIVE leptos #ctx-menu (11 CtxItem::Cmd, ribbon/context_menu.rs)
+    # through the same bus; its ctx: keys are the current editor's truth and win
+    # over census-wo-acts.json's untagged React-era ctx: entries — the ledger is
+    # a claim about the CURRENT editor (L-DETECT), so a stale surface's entry
+    # never outvotes a fresh tagged measurement (same rule as the S-PROBE merge).
+    try:
+        _ctxacts = json.load(open(HERE / "../census/census-ctx-acts.json")).get("results") or {}
+        _acts = dict(_acts or {})
+        for _k, _v in _ctxacts.items():
+            if str(_k).startswith("ctx:"):
+                _acts[_k] = _v
+    except Exception:
+        pass
     if _acts:
         import re as _re
         def _canon_combo(c):
