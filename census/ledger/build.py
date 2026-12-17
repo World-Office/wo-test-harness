@@ -527,6 +527,32 @@ if acts_path.exists():
             if _m:
                 _dlg_cmd[_d["id"]] = _m.group(1) or _m.group(2)
 
+        # X-CTX-WIRE (wo-ctx-menus): the wire artifact is the CURRENT editor's
+        # own re-probe of the newly wired context-menu items (server repo
+        # tests/parity/ctx-wire-results.json, produced by gate/ctx-wire-probe.cjs
+        # against a local build of the wired worktree). Map each proven command
+        # to the ledger feature id its kebab spelling names — the row's own text
+        # says "does not ship this" by construction (the census predates the
+        # wiring), so the artifact is the fresh measurement and wins on
+        # provenance, exactly like the S-PROBE / X-CTX-PROBE merges.
+        _wire_by_feature = {}
+        try:
+            import json as _wj
+            import os as _os
+            _wp = _os.environ.get("WO_CTX_WIRE_RESULTS") or (
+                "/home/weiss/git/World-Office/server-leptos-port"
+                "/tests/parity/ctx-wire-results.json")
+            if _os.path.exists(_wp):
+                for _w in (_wj.load(open(_wp)) or []):
+                    _cmd = (_w or {}).get("command") or ""
+                    if not _cmd or not (_w.get("wired") and (_w.get("acted") or _w.get("dialog"))):
+                        continue
+                    _kebab = _re.sub(r"(?<=[a-z0-9])([A-Z])",
+                                     lambda m: "-" + m.group(1).lower(), _cmd)
+                    _wire_by_feature["ctx." + _kebab] = _w
+        except Exception:
+            _wire_by_feature = {}
+
         def _acts_key(match, kind):
             "map a ledger wo.match to a probe key (cmd:/ctx:/btn:/shortcut:)"
             if kind == "shortcut":
@@ -553,6 +579,14 @@ if acts_path.exists():
                     "control", "menu-item", "ctx-menu", "shortcut") and _row.get("wo"):
                 _k = _acts_key(_row["wo"].get("match", ""), _row.get("kind"))
                 _hit = _acts.get(_k) if _k else None
+                # X-CTX-WIRE: a ctx row whose command the wire artifact proves
+                # wired AND acting on the current build.
+                if not (_hit and _hit.get("mutated")) and _row.get("kind") == "ctx-menu":
+                    _wv = _wire_by_feature.get(_row.get("feature") or "")
+                    if _wv:
+                        _hit = {"mutated": True,
+                                "evidence": _wv.get("effect") or _wv.get("evidence"),
+                                "via": "X-CTX-WIRE wire artifact (local build re-probe)"}
                 # dialog-borrowed evidence must itself prove a dialog opened
                 # (acts dialog:false means the cmd mutated without one —
                 # wrong evidence for a dialog-matched row)
@@ -579,9 +613,17 @@ if acts_path.exists():
                         _kdlg = False
                 if _hit and _hit.get("mutated"):
                     _row["level"] = 2
-                    _row.setdefault("evidence", []).append(
-                        "L2 acts (live probe %s): %s mutated #editor DOM: %s" % (
-                            _row.get("where", "?"), _src, str(_hit.get("evidence"))[:90]))
+                    _ev = str(_hit.get("evidence"))[:90]
+                    if "X-CTX-WIRE" in str(_hit.get("via") or ""):
+                        # the wire artifact names the command and the measured
+                        # effect; the row's stale census text says nothing
+                        _row["evidence"].append(
+                            "L2 acts (X-CTX-WIRE wire artifact, local build "
+                            "re-probe): %s" % _ev)
+                    else:
+                        _row["evidence"].append(
+                            "L2 acts (live probe %s): %s mutated #editor DOM: %s" % (
+                                _row.get("where", "?"), _src, _ev))
                     _l2_promoted += 1
                 elif _kdlg:
                     _row["level"] = 2
