@@ -201,20 +201,116 @@
    "backToBaseline": true
   },
   "table.convert-text-to-table": {
-   "mutated": false,
-   "dialog": false,
-   "unreachable": true,
-   "acked": false,
-   "evidence": "wo-l0-gaps L0 acts phase (local build) unreachable-with-reason: enumerated 206 live controls over 11 tabs (ids+labels) + 16 #ctx-menu items — /convert/i DOM hits: controls=0 ctx=0; wasm string search: 'convertTextToTable'=0 hits, 'Convert Text to Table'=0 hits; no control to click and no JS command ",
-   "via": "wo-l0-gaps L0 acts phase (local build)"
+   "mutated": true,
+   "dialog": true,
+   "acked": true,
+   "wired": true,
+   "backToBaseline": true,
+   "via": "wo-l0-gaps L0 wire phase (local build)",
+   "evidence": "wo-l0-gaps L0 wire phase (local build): #convert-text-to-table (tab:insert, convert-text-to-table:Convert Text to Table ...) opens #dialog-text-to-table — prefill semicolons, columns 2, rows 1; OK → status 'convertTextToTable ok (1×2 table from 1 paragraph(s), semicolons)', the model MUTATED to T[1×2]{alpha|beta} P(\"\"); ONE Ctrl+Z restored 'P(\"alpha;beta\")'; 'Autofit to contents' → OK: status 'convertTextToTable failed — the engine's table layout sizes every column equally — autofit to contents is not available', dialog stays open, model byte-unchanged (the engine's honest Err); Other ';' + Columns 1 → OK: T[1×1]{alpha;beta} P(\"\") (the tail folds, separator restored); undo restored",
+   "acts": [
+    {
+     "act": "selected semicolon paragraph → #convert-text-to-table → OK",
+     "control": [
+      "convert-text-to-table:Convert Text to Table ..."
+     ],
+     "dialog": true,
+     "prefill": {
+      "columns": "2",
+      "rows": "1",
+      "sep": "semicolons",
+      "note": "1 paragraph(s) will convert"
+     },
+     "mutated": true,
+     "model": "T[1×2]{alpha|beta} P(\"\")",
+     "status": "convertTextToTable ok (1×2 table from 1 paragraph(s), semicolons)",
+     "dialogClosed": true,
+     "undo": {
+      "presses": 1,
+      "body": "P(\"alpha;beta\")",
+      "restored": true
+     }
+    },
+    {
+     "act": "bare caret → #convert-text-to-table → \"Autofit to contents\" → OK",
+     "dialog": true,
+     "note": "1 paragraph(s) will convert — nothing is selected, so the caret's paragraph",
+     "mutated": false,
+     "status": "convertTextToTable failed — the engine's table layout sizes every column equally — autofit to contents is not available",
+     "dialogStaysOpen": true
+    },
+    {
+     "act": "bare caret → Other \";\" + Columns 1 → OK",
+     "fields": {
+      "columns": "1",
+      "rows": "1",
+      "custom": ";"
+     },
+     "mutated": true,
+     "model": "T[1×1]{alpha;beta} P(\"\")",
+     "status": "convertTextToTable ok (1×1 table from 1 paragraph(s), other)",
+     "undo": {
+      "presses": 1,
+      "body": "P(\"alpha;beta\")",
+      "restored": true
+     }
+    }
+   ],
+   "preWireEvidence": "wo-l0-gaps L0 acts phase (local build) unreachable-with-reason: enumerated 206 live controls over 11 tabs (ids+labels) + 16 #ctx-menu items — /convert/i DOM hits: controls=0 ctx=0; wasm string search: 'convertTextToTable'=0 hits, 'Convert Text to Table'=0 hits; no control to click and no JS command ",
+   "preWireVia": "wo-l0-gaps L0 acts phase (local build)"
   },
   "statusbar.status-btn-multiple-pages": {
    "mutated": false,
    "dialog": false,
-   "unreachable": true,
-   "acked": false,
-   "evidence": "wo-l0-gaps L0 acts phase (local build) unreachable-with-reason: #statusbar ships 9 items [status-page:Seite 1 von 1, status-words[btn]:Wörter zählen, status:click ok, :, status-fit-page[btn]:Seite einpassen, status-fit-width[btn]:An Breite anpassen, status-zoom-out[btn]:Verkleinern, status-zoom:100%",
-   "via": "wo-l0-gaps L0 acts phase (local build)"
+   "acked": true,
+   "wired": true,
+   "backToBaseline": true,
+   "via": "wo-l0-gaps L0 wire phase (local build)",
+   "evidence": "wo-l0-gaps L0 wire phase (local build): #statusbar ships 10 items [status-page:Seite 1 von 1, status-words[btn]:Wörter zählen, status:key z ok, :, status-btn-multiple-pages[btn]:Mehrere Seiten, status-fit-page[btn]:Seite einpassen, status-fit-width[btn]:An Breite anpassen, status-zoom-out[btn]:Verkleinern, status-zoom:100%, status-zoom-in[btn]:Vergrößern] — #status-btn-multiple-pages[btn] (Mehrere Seiten) clicked: status 'toggleMultiplePages ok (2 columns — the document has one page)', aria-pressed false→true, .pages.multi=true; clicked again: 'toggleMultiplePages ok (1 column)', aria-pressed false, .pages.multi=false; model byte-unchanged",
+   "view": {
+    "on": {
+     "ariaBefore": "false",
+     "ariaAfter": "true",
+     "pagesClassMulti": true,
+     "zoomBefore": "100%",
+     "zoomAfter": "100%"
+    },
+    "off": {
+     "ariaBefore": "true",
+     "ariaAfter": "false",
+     "pagesClassMulti": false,
+     "zoomAfter": "100%"
+    }
+   },
+   "acts": [
+    {
+     "act": "click #status-btn-multiple-pages (on)",
+     "mutated": false,
+     "acked": true,
+     "status": "toggleMultiplePages ok (2 columns — the document has one page)",
+     "view": {
+      "ariaBefore": "false",
+      "ariaAfter": "true",
+      "pagesClassMulti": true,
+      "zoomBefore": "100%",
+      "zoomAfter": "100%"
+     }
+    },
+    {
+     "act": "click #status-btn-multiple-pages again (off)",
+     "mutated": false,
+     "acked": true,
+     "status": "toggleMultiplePages ok (1 column)",
+     "view": {
+      "ariaBefore": "true",
+      "ariaAfter": "false",
+      "pagesClassMulti": false,
+      "zoomAfter": "100%"
+     }
+    }
+   ],
+   "preWireEvidence": "wo-l0-gaps L0 acts phase (local build) unreachable-with-reason: #statusbar ships 9 items [status-page:Seite 1 von 1, status-words[btn]:Wörter zählen, status:click ok, :, status-fit-page[btn]:Seite einpassen, status-fit-width[btn]:An Breite anpassen, status-zoom-out[btn]:Verkleinern, status-zoom:100%",
+   "preWireVia": "wo-l0-gaps L0 acts phase (local build)"
   }
  },
  "l0ActsProbe": {
@@ -400,6 +496,13 @@
    "finalReloadModelIdentical": true,
    "note": "reload model byte-identical to the pre-run boot model"
   },
-  "pageErrors": []
+  "pageErrors": [],
+  "postWire": {
+   "via": "wo-l0-gaps L0 wire phase (local build)",
+   "server_head": "v1.0.0-376-g7ebc9fee1",
+   "wasm_bytes": 7800843,
+   "js_bytes": 188978,
+   "artifact": "tests/parity/l0-wire-results.json"
+  }
  }
 }
