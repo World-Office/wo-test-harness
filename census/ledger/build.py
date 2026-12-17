@@ -2879,6 +2879,80 @@ print("  L-RESCORE level reconcile: %d dialog rows L4→L1 (NOT SHIPPED on the "
       % (_lr_l4, _lr_l0))
 
 
+# ------------- L0 acts merge (wo-l0-gaps, census-l0-acts.json, 2026-12-17) --
+# X-L0-PROBE + X-L0-WIRE measured the ledger's two L0 rows and the 18
+# view/statusbar/formatting L1 rows on a LOCAL leptos build (never prod,
+# which serves an older bundle): census/census/census-l0-acts.json, results
+# keyed by the exact ledger feature id, every entry provenance-tagged
+# "wo-l0-gaps …". Same rule as the S-PROBE / X-CTX-PROBE / X-CTX-WIRE merges:
+# a fresh, provenance-tagged measurement beats a stale census claim, and an
+# older capture's claim never outvotes it. Promotion is EARNED only: the
+# entry must prove the control MUTATED the doc model or OPENED a dialog/pane
+# (the S-PROBE rule: the dialog is the act). Everything else the probe
+# recorded — acked no-ops, view-only toggles, honest refusals, the OO
+# affordance that does not ship — keeps its level and carries the measured
+# reason on the row: a gap that is a product decision is documented truth,
+# not a promotion and not a deletion. The wire-phase entries (the two
+# controls X-L0-WIRE built and re-probed on server @ 7ebc9fee1, pre-wire
+# absence kept as preWireEvidence) are tagged "wo-l0-gaps" too and judge by
+# the same rule.
+_l0acts_path = HERE / "../census/census-l0-acts.json"
+if not _l0acts_path.exists():
+    raise SystemExit("ledger: %s is missing — the wo-l0-gaps probe artifact is "
+                     "a committed measurement the ledger re-score is built "
+                     "from; restore it (git checkout census/census/"
+                     "census-l0-acts.json) or re-run census/census/"
+                     "census-l0-acts.cjs" % _l0acts_path)
+_l0acts = json.load(open(_l0acts_path)).get("results") or {}
+_l0_promoted = _l0_doc = _l0_covered = 0
+for _fid, _hit in sorted(_l0acts.items()):
+    if "wo-l0-gaps" not in str(_hit.get("via") or ""):
+        continue  # provenance gate: an untagged entry is not this probe's
+    _row = ledger.get(_fid)
+    _eff = str(_hit.get("evidence") or "").strip()
+    if _eff.startswith("wo-l0-gaps"):
+        _eff = _eff.split(": ", 1)[-1]  # the line's own tag is repeated below
+    if len(_eff) > 240:
+        _cut = min((i for i in (_eff.find("clicked"), _eff.find("OPENED"),
+                                _eff.find("opens "), _eff.find("seeded"))
+                    if i >= 0), default=-1)
+        _eff = (_eff[_cut:] if _cut > 0 else _eff).rstrip()
+        if len(_eff) > 240:
+            _eff = _eff[:240].rstrip() + "…"
+    _tag = "wo-l0-gaps census-l0-acts artifact, local leptos build"
+    if _row is None:
+        # variant:<feature> entries measure a SEEDED variant of a row that
+        # exists under its bare id — they refine that row's documentation
+        # (the seeded act is real) but never promote it: the ledger row is
+        # the claim about the bare control, and the bare control refused.
+        if _fid.startswith("variant:") and ledger.get(_fid[len("variant:"):]):
+            _vrow = ledger[_fid[len("variant:"):]]
+            _vrow.setdefault("evidence", []).append(
+                "documented gap (level kept; %s, seeded variant): %s"
+                % (_tag, _eff))
+            _l0_doc += 1
+        continue
+    if _hit.get("mutated") or _hit.get("dialog"):
+        if _row.get("level", 0) >= 2:
+            _l0_covered += 1  # already at/above the level the probe proves
+            continue
+        _prev = _row.get("level")
+        _row["level"] = 2
+        _row.setdefault("evidence", []).append(
+            "L2 acts (%s): %s" % (_tag, _eff))
+        print("  L0 acts merge: %s promoted L%d→L2 (mutated=%s dialog=%s)"
+              % (_fid, _prev, bool(_hit.get("mutated")),
+                 bool(_hit.get("dialog"))))
+        _l0_promoted += 1
+    else:
+        _row.setdefault("evidence", []).append(
+            "documented gap (level kept; %s): %s" % (_tag, _eff))
+        _l0_doc += 1
+print("  L0 acts merge (wo-l0-gaps): %d rows promoted, %d documented gaps "
+      "(level kept), %d already covered; the probe's no-ops and unreachables "
+      "stay at their level with the measured reason on the row"
+      % (_l0_promoted, _l0_doc, _l0_covered))
+
 out = HERE / "ledger.json"
 new_ledger = {"version": 1, "generated": __import__("datetime").datetime.now().isoformat(),
               "levels": ["L0 missing", "L1 surface", "L2 acts", "L3 persists", "L4 fidelity"],

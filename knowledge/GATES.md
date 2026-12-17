@@ -256,6 +256,68 @@ settings (the only mutating row) — re-toggle does NOT restore the exact boot
 bytes, only the reload does; never press undo on it (the engine undo-stack
 miscount, see the ctx section).
 
+### Ledger outcome (X-L0-LEDGER, 2026-12-17) — build.py now consumes census-l0-acts.json
+
+`census/ledger/build.py` gained an **L0 acts merge** (placed after the
+L-RESCORE reconcile, just before the ledger write, so nothing re-demotes a
+promotion). Contract: entries whose `via` carries `wo-l0-gaps` promote their
+row when the entry proves the control **MUTATED the model or OPENED a
+dialog/pane** (the S-PROBE rule: the dialog is the act); every other measured
+row KEEPS its level and carries the measured reason —
+`documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos
+build): …`. The merged line becomes the row's LATEST evidence (the claim), so
+an older capture's "L2 acts (contract PASS)" line is history, never a vote
+(same rule as S-PROBE / X-CTX-PROBE / X-CTX-WIRE). The artifact is
+hard-required: a missing census-l0-acts.json fails the build loudly instead of
+silently skipping the re-score. The ledger stays at **544 rows** — this
+campaign re-scores truth, it adds no features.
+
+**PROMOTED (5)** — the probe earned exactly these:
+- `table.convert-text-to-table` **L0→L2** — the wire phase (X-L0-WIRE's
+  control, server @ 7ebc9fee1) proved the act on the wired local build:
+  `#convert-text-to-table` opens `#dialog-text-to-table` (prefill
+  semicolons/columns 2/rows 1), OK → `convertTextToTable ok (1×2 table from 1
+  paragraph(s), semicolons)`, model MUTATED; the pre-wire absence is kept as
+  `preWireEvidence` in the artifact.
+- `statusbar.btn-doc-review` **L1→L2** — `#track-changes` MUTATES the model
+  (`settings.track_changes` in the DocxBody), the probe's only mutating row.
+- `formatting.replace-ctrl-h` **L1→L2** — `#replace` opens the find/replace
+  dialog (`find-what`/`replace-with`) — the dialog is the act.
+- `statusbar.btn-doc-lang` **L1→L2** — `#set-document-language` opens the
+  `#doc-lang` dialog (title/value/ok/cancel).
+- `view.headings` **L1→L2** — `#navigation` opens the `#ops-navigation` pane
+  + list (the fixture supplies 2 headings).
+
+**DOCUMENTED GAPS, LEVEL KEPT (15 rows)** — a gap that is a product decision
+is documented truth, not a promotion and not a deletion:
+- `statusbar.status-btn-multiple-pages` stays **L0**: pre-wire the statusbar
+  shipped 9 items (no multipage); the wire phase ships it (10 items) and the
+  click acks `toggleMultiplePages ok (2 columns — the document has one page)`
+  with `aria-pressed`/`.pages.multi` flipping both ways — but NO model
+  mutation and NO dialog, so the promotion rule is not met; the measured wire
+  facts sit on the row.
+- `view.multiple-pages` stays L1: acks with a view-fingerprint move, and NO
+  OFF dispatch ships (only `toggleMultiplePages` sets false; no button sends
+  it) — the row's claim would still overstate.
+- `formatting.dlg-menu-item-more-colors` stays L1: the `#ops-font` swatch
+  panel opens (12 swatches + native color input) but the OO colors-dialog
+  (R/G/B/#) does NOT ship.
+- `view.pause-recording` stays L1: the bare click refuses (`no macro is
+  recording`); the seeded variant entry (`variant:view.pause-recording` — no
+  ledger row of its own, none invented) rides on the same row: record → pause
+  → stop all ack once a capture window is open.
+- the zoom/fit/dark/nonprinting/select-all/spell rows stay L1: acked,
+  view/selection-only, model byte-unchanged (each row carries its probe line).
+
+**ALREADY COVERED: none** — no probe row was already at L2 or above.
+
+Post-merge counts: 544 rows, L0 2→1, L1 274→270, L2 193→198, L3/L4
+untouched. Rebuild note: build.py reads the prior on-disk ledger.json (the
+roundtrip stale pass), so the FIRST build after a ledger-shape change can
+differ in the (pre-existing, partial) `totals` header and converges on the
+next run — commit the CONVERGED output; verified byte-stable run≡run after
+convergence, and the features are identical from the first run.
+
 ## When a gate is red — triage order
 
 0. exit 2 / a `gate:` line / no `PARITY` line at all → the gate did not

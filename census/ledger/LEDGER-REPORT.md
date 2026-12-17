@@ -18,7 +18,7 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - re-pointed onto live census-wo-leptos controls: 55 (of which 32 dropped to L1: their L2/L3 evidence probed the retired editor — contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the current editor until re-probed)
 - leptos-contract L4 rows re-pointed, level kept: 2
 - unresolved on the current editor (written reason in the row; level per L-RESCORE's reconcile: statusbar.status-btn-multiple-pages L0): 1 — statusbar.status-btn-multiple-pages
-- level counts before → after: L0 0→0 · L1 237→269 · L2 229→197 · L3 34→34 · L4 44→44.
+- level counts before → after: L0 0→0 · L1 236→268 · L2 230→198 · L3 34→34 · L4 44→44.
 - rows still citing a retired React selector in wo.match: 1
 
 ## Dialog contract truth (L-CONTRACT, ledger truth 2/3)
@@ -89,7 +89,6 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 
 ## formatting — 62 features (L0:0 L1:6 L3:21)
 - 🔲 L1 **formatting.nonprinting-characters-ctrl-shift-8** [control] → WO: nonprinting
-- 🔲 L1 **formatting.replace-ctrl-h** [control] → WO: replace
 - 🔲 L1 **formatting.select-all-ctrl-a** [control] → WO: selectAll
 - 🔲 L1 **formatting.dlg-menu-item-more-colors** [dialog] (4 OO fields) → WO: colors-dialog
 - 🔲 L1 **shortcut.copyformat** [shortcut] → WO: Ctrl+Alt+C (format painter — captures inline + semantic char formatting)
@@ -106,6 +105,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **formatting.text-direction** [control] → WO: directionRtl
 - ✅ L2 **formatting.shading** [control] → WO: Shading
 - ✅ L2 **formatting.borders** [control] → WO: openBorders
+- ✅ L2 **formatting.replace-ctrl-h** [control] → WO: replace
 - ✅ L2 **shortcut.bold** [shortcut] → WO: Ctrl+B
 - ✅ L2 **shortcut.italic** [shortcut] → WO: Ctrl+I
 - ✅ L2 **shortcut.underline** [shortcut] → WO: Ctrl+U
@@ -212,8 +212,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **dialog.symbol-dialog.l4** [dialog] (5 OO fields) → WO: symbol-dialog (symbol-dialog-l4.test.mjs)
 - ✅ L4 **dialog.hr-settings-dialog.l4** [dialog] (4 OO fields) → WO: hr-settings-l4 (hr-settings-dialog-l4.test.mjs)
 
-## table — 17 features (L0:0 L1:8 L3:2)
-- ❌ L0 **table.convert-text-to-table** [menu-item] → WO: Convert Text to Table…
+## table — 17 features (L0:0 L1:7 L3:2)
 - 🔲 L1 **table.draw-table** [menu-item] → WO: Draw table
 - 🔲 L1 **table.erase-table** [menu-item] → WO: Erase table
 - 🔲 L1 **ctx.merge-cells** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableMergeCells
@@ -225,6 +224,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **table.table-of-contents** [control] → WO: updatetoc-dialog
 - ✅ L2 **table.update-table** [control] → WO: updateToc
 - ✅ L2 **table.table-of-figures** [control] → WO: tableoffigures-dialog
+- ✅ L2 **table.convert-text-to-table** [menu-item] → WO: Convert Text to Table…
 - ✅ L3 **table.table** [control] → WO: Table ▾
 - ✅ L3 **table.insert-custom-table** [menu-item] → WO: insert-table
 - ✅ L4 **table.dlg-table-of-figures** [dialog] (7 OO fields) → WO: tableoffigures-dialog
@@ -362,13 +362,13 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **protect.protect-document** [control] → WO: restrictEditing
 
 ## view — 8 features (L0:0 L1:5 L3:0)
-- 🔲 L1 **view.headings** [control] → WO: navigation
 - 🔲 L1 **view.fit-to-page** [control] → WO: view-fit-to-page
 - 🔲 L1 **view.fit-to-width** [control] → WO: view-fit-to-width
 - 🔲 L1 **view.zoom-to-100** [control] → WO: zoom-100
 - 🔲 L1 **view.multiple-pages** [control] → WO: view-multiple-pages
 - 🔲 L1 **view.dark-document** [control] → WO: dark-document
 - 🔲 L1 **view.pause-recording** [control] → WO: Pause recording
+- ✅ L2 **view.headings** [control] → WO: navigation
 - ✅ L2 **view.interface-theme** [control] → WO: view-theme-select
 
 ## macros — 3 features (L0:0 L1:0 L3:0)
@@ -406,15 +406,15 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 
 ## statusbar — 10 features (L0:0 L1:0 L3:0)
 - ❌ L0 **statusbar.status-btn-multiple-pages** [statusbar-item] → WO: btn-multipage
-- 🔲 L1 **statusbar.btn-doc-lang** [statusbar-item] → WO: set-document-language
 - 🔲 L1 **statusbar.btn-doc-spell** [statusbar-item] → WO: spell-checking
-- 🔲 L1 **statusbar.btn-doc-review** [statusbar-item] → WO: track-changes
 - 🔲 L1 **statusbar.btn-zoom-topage** [statusbar-item] → WO: status-fit-page
 - 🔲 L1 **statusbar.btn-zoom-towidth** [statusbar-item] → WO: status-fit-width
 - 🔲 L1 **statusbar.btn-zoom-down** [statusbar-item] → WO: status-zoom-out
 - 🔲 L1 **statusbar.btn-zoom-up** [statusbar-item] → WO: status-zoom-in
 - ✅ L2 **statusbar.word-count** [statusbar-item] → WO: sb-word-count
 - ✅ L2 **statusbar.english-united-states** [statusbar-item] → WO: sb-lang
+- ✅ L2 **statusbar.btn-doc-lang** [statusbar-item] → WO: set-document-language
+- ✅ L2 **statusbar.btn-doc-review** [statusbar-item] → WO: track-changes
 
 ## shortcuts — 62 features (L0:0 L1:25 L3:0)
 - 🔲 L1 **shortcut.zoom100** [shortcut] → WO: Ctrl+0

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-17T14:09:28.133766",
+ "generated": "2026-12-17T23:23:42.630619",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -10,8 +10,8 @@
  ],
  "totals": {
   "L0": 0,
-  "L1": 241,
-  "L2": 235,
+  "L1": 240,
+  "L2": 236,
   "L3": 35,
   "L4": 33
  },
@@ -921,7 +921,8 @@
    "level": 1,
    "evidence": [
     "L2 acts (contract PASS): formatting.nonprinting-characters-ctrl-shift-8 asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='nonprinting' (label 'Nonprinting characters') on tab:home replaces retired React selector 'btn-home-formatmarks' — the prior evidence ('L2 acts (contract PASS): formatting.nonprinting-characters-ctrl-shift-…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='nonprinting' (label 'Nonprinting characters') on tab:home replaces retired React selector 'btn-home-formatmarks' — the prior evidence ('L2 acts (contract PASS): formatting.nonprinting-characters-ctrl-shift-…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #nonprinting — status 'toggleNonprinting ok (shown)', aria-pressed null→null, model byte-unchanged"
    ]
   },
   {
@@ -989,10 +990,11 @@
     "match": "replace",
     "where": "tab:home"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
     "L2 acts (contract PASS): formatting.replace-ctrl-h asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='replace' (label 'Replace') on tab:home replaces retired React selector 'btn-replace' — the prior evidence ('L2 acts (contract PASS): formatting.replace-ctrl-h asserted via parity…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='replace' (label 'Replace') on tab:home replaces retired React selector 'btn-replace' — the prior evidence ('L2 acts (contract PASS): formatting.replace-ctrl-h asserted via parity…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "L2 acts (wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #replace — status 'find ok (0 of 0)', model byte-unchanged; OPENED: dialog-overlay, dialog-search, dialog-title, find-what, find-count, find-prev — dialog fields find-what=true replace-with=true"
    ]
   },
   {
@@ -1011,7 +1013,9 @@
     "where": "tab:home"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #select-all — status 'selectAll ok', woProbe('selected') now 248 chars (was 0), model byte-unchanged"
+   ]
   },
   {
    "feature": "insert.blank-page",
@@ -2312,9 +2316,10 @@
     "match": "navigation",
     "where": "tab:view"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='navigation' (label 'Headings') on tab:view replaces retired React selector 'btn-view-headings'"
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='navigation' (label 'Headings') on tab:view replaces retired React selector 'btn-view-headings'",
+    "L2 acts (wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #navigation — status 'toggleNavigation ok (shown — 2 headings)', model byte-unchanged; OPENED: ops-navigation, ops-navigation-list"
    ]
   },
   {
@@ -2335,7 +2340,8 @@
    "level": 1,
    "evidence": [
     "L2 acts (contract PASS): view.fit-to-page asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-fit-to-page' (label 'Fit to page') on tab:view replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): view.fit-to-page asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-fit-to-page' (label 'Fit to page') on tab:view replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): view.fit-to-page asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #view-fit-to-page — status 'zoom 69% (fit to page)', #status-zoom 100%→69%, view fingerprint moved, model byte-unchanged; fresh surfaces: ops-view"
    ]
   },
   {
@@ -2355,7 +2361,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-fit-to-width' (label 'Fit to width') on tab:view replaces retired React selector 'btn-view-fit-width'"
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-fit-to-width' (label 'Fit to width') on tab:view replaces retired React selector 'btn-view-fit-width'",
+    "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #view-fit-to-width — status 'zoom 181% (fit to width)', #status-zoom 100%→181%, view fingerprint moved, model byte-unchanged"
    ]
   },
   {
@@ -2375,7 +2382,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='zoom-100' (label 'Zoom to 100%') on tab:view replaces retired React selector 'btn-zoom-reset'"
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='zoom-100' (label 'Zoom to 100%') on tab:view replaces retired React selector 'btn-zoom-reset'",
+    "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): seeded #status-zoom-out 100%→90%, clicked #zoom-100 — status 'zoom 100%', #status-zoom 90%→100%, model byte-unchanged"
    ]
   },
   {
@@ -2396,7 +2404,8 @@
    "level": 1,
    "evidence": [
     "L2 acts (contract PASS): view.multiple-pages asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-multiple-pages' (label 'Multiple pages') on tab:view replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): view.multiple-pages asserted via parity runne…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-multiple-pages' (label 'Multiple pages') on tab:view replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): view.multiple-pages asserted via parity runne…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #view-multiple-pages — status 'multiplePages ok (2 columns — the document has one page)', #status-zoom 100%→100%, view fingerprint moved, model byte-unchanged; no OFF dispatch ships (only toggleMultiplePages sets false and no button…"
    ]
   },
   {
@@ -2436,7 +2445,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='dark-document' (label 'Dark Document') on tab:view replaces retired React selector 'btn-view-darkdoc'"
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='dark-document' (label 'Dark Document') on tab:view replaces retired React selector 'btn-view-darkdoc'",
+    "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #dark-document — status 'dark document on', body class 'dark-document', aria-pressed false→true, woProbe('dark') dark-pixel count now 6203 (unchanged from boot 6203 — the repaint does not flip page-0 pixels), model byte-unchanged"
    ]
   },
   {
@@ -2500,7 +2510,10 @@
     "where": "menu:btn-macro-menu"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build, seeded variant): clicked #record-macro (status 'recording macro'), then #pause-recording (status 'macro recording paused'), then #record-macro again (status 'macro recorded (0 ops)') — the OO Pause-recording act WITH a capture window open",
+    "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): bare click #pause-recording with NO recording — status 'pauseMacroRecording failed — no macro is recording', model byte-unchanged"
+   ]
   },
   {
    "feature": "plugins.plugin-manager",
@@ -3225,10 +3238,11 @@
     "match": "Convert Text to Table…",
     "where": "menu:Table ▾"
    },
-   "level": 0,
+   "level": 2,
    "evidence": [
     "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['convertTextToTable'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no Convert-Text-to-Table control on the Leptos ribbon (the React probe clicked cmd convertTextToTable + #ttt-sep dialog)); level kept pending a drivable probe",
-    "level reconcile (L-RESCORE, ledger truth 3/3): L3→L0: the LATEST evidence is the claim and it declares the roundtrip evidence STALE — probes ['convertTextToTable'] were never re-driven on the Leptos editor, and no Convert-Text-to-Table control exists on the current ribbon (measured: zero hits in ribbon-leptos/src; the sweep drives all 206 live controls). 'persists through the roundtrip' was measured only on the retired React editor (cmd convertTextToTable + the #ttt-sep dialog); claiming it today would overstate the engine — L0 missing pending a drivable probe (from L1)"
+    "level reconcile (L-RESCORE, ledger truth 3/3): L3→L0: the LATEST evidence is the claim and it declares the roundtrip evidence STALE — probes ['convertTextToTable'] were never re-driven on the Leptos editor, and no Convert-Text-to-Table control exists on the current ribbon (measured: zero hits in ribbon-leptos/src; the sweep drives all 206 live controls). 'persists through the roundtrip' was measured only on the retired React editor (cmd convertTextToTable + the #ttt-sep dialog); claiming it today would overstate the engine — L0 missing pending a drivable probe (from L2)",
+    "L2 acts (wo-l0-gaps census-l0-acts artifact, local leptos build): opens #dialog-text-to-table — prefill semicolons, columns 2, rows 1; OK → status 'convertTextToTable ok (1×2 table from 1 paragraph(s), semicolons)', the model MUTATED to T[1×2]{alpha|beta} P(\"\"); ONE Ctrl+Z restored 'P(\"alpha;beta\")'; 'Aut…"
    ]
   },
   {
@@ -4807,7 +4821,8 @@
    },
    "level": 1,
    "evidence": [
-    "4 OO fields: R, G, B, #"
+    "4 OO fields: R, G, B, #",
+    "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #text-color — status 'pick a text color', model byte-unchanged; OPENED: ops-font — panel: 12 swatches, native input.color-input=true, 'more colors' item in panel: no (the OO colors-dialog with R/G/B/# fields does NOT ship — the cust…"
    ]
   },
   {
@@ -5057,10 +5072,11 @@
     "match": "set-document-language",
     "where": "tab:home"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
     "L2 acts (contract PASS): statusbar.btn-doc-lang asserted via parity runner",
-    "level re-score L2→L1 (word ribbon sweep 2026-12-14, gate/gaps.sh rc=0, GAPS 0 of 206 controls): the current Leptos status bar has no such item (ribbon/statusbar.rs) — the capability lives on the ribbon: live control id='set-document-language' (label 'English – United States') on the home tab, sweep PASS, answer ok (real bus ack) — the ack reads 'setDocumentLanguage ok (en-US — a display value only — the engine has no language model)' and the dialog carries that wording (ribbon/ops/lang.rs); the Draw tab carries draw-language-select / draw-set-language; only SURFACE + bus ack proven, behaviour not re-proven by a document-effect probe"
+    "level re-score L2→L1 (word ribbon sweep 2026-12-14, gate/gaps.sh rc=0, GAPS 0 of 206 controls): the current Leptos status bar has no such item (ribbon/statusbar.rs) — the capability lives on the ribbon: live control id='set-document-language' (label 'English – United States') on the home tab, sweep PASS, answer ok (real bus ack) — the ack reads 'setDocumentLanguage ok (en-US — a display value only — the engine has no language model)' and the dialog carries that wording (ribbon/ops/lang.rs); the Draw tab carries draw-language-select / draw-set-language; only SURFACE + bus ack proven, behaviour not re-proven by a document-effect probe",
+    "L2 acts (wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #set-document-language — status 'setDocumentLanguage ok (en-US — a display value only — the engine has no language model)', model byte-unchanged; OPENED: ops-lang, doc-lang-title, doc-lang, doc-lang-ok, doc-lang-cancel, doc-lang-val…"
    ]
   },
   {
@@ -5080,7 +5096,8 @@
    "level": 1,
    "evidence": [
     "L2 acts (contract PASS): statusbar.btn-doc-spell asserted via parity runner",
-    "level re-score L2→L1 (word ribbon sweep 2026-12-14, gate/gaps.sh rc=0, GAPS 0 of 206 controls): the current Leptos status bar has no such item (ribbon/statusbar.rs) — the capability lives on the ribbon: live control id='spell-checking' (label 'Spell checking') on the home tab, sweep PASS, answer ok (real bus ack) — host-only toggle — no dictionaries are embedded, so no actual spelling is checked (ribbon/ops/spell.rs); the Draw tab carries draw-spell-checking; only SURFACE + bus ack proven, behaviour not re-proven by a document-effect probe"
+    "level re-score L2→L1 (word ribbon sweep 2026-12-14, gate/gaps.sh rc=0, GAPS 0 of 206 controls): the current Leptos status bar has no such item (ribbon/statusbar.rs) — the capability lives on the ribbon: live control id='spell-checking' (label 'Spell checking') on the home tab, sweep PASS, answer ok (real bus ack) — host-only toggle — no dictionaries are embedded, so no actual spelling is checked (ribbon/ops/spell.rs); the Draw tab carries draw-spell-checking; only SURFACE + bus ack proven, behaviour not re-proven by a document-effect probe",
+    "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #spell-checking — status 'toggleSpellCheck ok', aria-pressed true→false, model byte-unchanged"
    ]
   },
   {
@@ -5097,10 +5114,11 @@
     "match": "track-changes",
     "where": "tab:home"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
     "L2 acts (contract PASS): statusbar.btn-doc-review asserted via parity runner",
-    "level re-score L2→L1 (word ribbon sweep 2026-12-14, gate/gaps.sh rc=0, GAPS 0 of 206 controls): the current Leptos status bar has no such item (ribbon/statusbar.rs) — the capability lives on the ribbon: live control id='track-changes' (label 'Track changes') on the home tab, sweep PASS, answer ok (real bus ack) — toggle-track-changes flips w:trackRevisions in the engine (ribbon/ops/revisions.rs); the Collaboration tab carries the same control; only SURFACE + bus ack proven, behaviour not re-proven by a document-effect probe"
+    "level re-score L2→L1 (word ribbon sweep 2026-12-14, gate/gaps.sh rc=0, GAPS 0 of 206 controls): the current Leptos status bar has no such item (ribbon/statusbar.rs) — the capability lives on the ribbon: live control id='track-changes' (label 'Track changes') on the home tab, sweep PASS, answer ok (real bus ack) — toggle-track-changes flips w:trackRevisions in the engine (ribbon/ops/revisions.rs); the Collaboration tab carries the same control; only SURFACE + bus ack proven, behaviour not re-proven by a document-effect probe",
+    "L2 acts (wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #track-changes — the model MUTATED, status 'toggleTrackChanges ok (tracking on)'; diff: 'settings\":{\"protection\":null,\"raw_xml\":\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\" standalon' -> 'settings\":{\"protection\":null,\"track_changes\":tr…"
    ]
   },
   {
@@ -5121,7 +5139,8 @@
    "evidence": [
     "L2 acts (contract PASS): statusbar.status-btn-multiple-pages asserted via parity runner",
     "surface re-score UNRESOLVED (census-wo-leptos 2026-12-11T10:50:01.021Z: 11 tabs / 211 live ribbon+statusbar controls): retired React selector 'btn-multipage' has no counterpart in the current editor — surface unproven, level kept with the retired selector for traceability",
-    "level reconcile (L-RESCORE, ledger truth 3/3): L2→L0: the LATEST evidence is the claim and it is the P-LEDGER UNRESOLVED verdict — the retired React statusbar selector has no counterpart on the current Leptos editor (statusbar.rs ships status/statusbar/status-fit-page/status-fit-width/status-page/status-words/status-zoom/status-zoom-in/status-zoom-out only; the word ribbon sweep GAPS 0 of 206 confirms no multiple-pages item). The capability lives on the VIEW tab (view-multiple-pages, spec.rs) and the view.multiple-pages row claims it — this row claimed the statusbar item, which is gone; L0 missing is the honest level, the retired match kept only for traceability (from L2)"
+    "level reconcile (L-RESCORE, ledger truth 3/3): L2→L0: the LATEST evidence is the claim and it is the P-LEDGER UNRESOLVED verdict — the retired React statusbar selector has no counterpart on the current Leptos editor (statusbar.rs ships status/statusbar/status-fit-page/status-fit-width/status-page/status-words/status-zoom/status-zoom-in/status-zoom-out only; the word ribbon sweep GAPS 0 of 206 confirms no multiple-pages item). The capability lives on the VIEW tab (view-multiple-pages, spec.rs) and the view.multiple-pages row claims it — this row claimed the statusbar item, which is gone; L0 missing is the honest level, the retired match kept only for traceability (from L2)",
+    "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked: status 'toggleMultiplePages ok (2 columns — the document has one page)', aria-pressed false→true, .pages.multi=true; clicked again: 'toggleMultiplePages ok (1 column)', aria-pressed false, .pages.multi=false; model byte-unchanged"
    ]
   },
   {
@@ -5141,7 +5160,8 @@
    "level": 1,
    "evidence": [
     "L2 acts (contract PASS): statusbar.btn-zoom-topage asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-fit-page' (label 'Seite einpassen') on statusbar replaces retired React selector 'btn-zoom-fit' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-topage asserted via parity…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-fit-page' (label 'Seite einpassen') on statusbar replaces retired React selector 'btn-zoom-fit' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-topage asserted via parity…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #status-fit-page — status 'zoom 69% (fit to page)', #status-zoom 100%→69%, view fingerprint moved, model byte-unchanged; fresh surfaces: ops-view"
    ]
   },
   {
@@ -5161,7 +5181,8 @@
    "level": 1,
    "evidence": [
     "L2 acts (contract PASS): statusbar.btn-zoom-towidth asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-fit-width' (label 'An Breite anpassen') on statusbar replaces retired React selector 'btn-zoom-fit' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-towidth asserted via parit…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-fit-width' (label 'An Breite anpassen') on statusbar replaces retired React selector 'btn-zoom-fit' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-towidth asserted via parit…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #status-fit-width — status 'zoom 181% (fit to width)', #status-zoom 100%→181%, view fingerprint moved, model byte-unchanged"
    ]
   },
   {
@@ -5181,7 +5202,8 @@
    "level": 1,
    "evidence": [
     "L2 acts (contract PASS): statusbar.btn-zoom-down asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-zoom-out' (label 'Verkleinern') on statusbar replaces retired React selector 'btn-zoom-out' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-down asserted via parity r…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-zoom-out' (label 'Verkleinern') on statusbar replaces retired React selector 'btn-zoom-out' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-down asserted via parity r…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #status-zoom-out — status 'zoom 90%', #status-zoom 100%→90%, view fingerprint moved, model byte-unchanged; fresh surfaces: ops-view"
    ]
   },
   {
@@ -5201,7 +5223,8 @@
    "level": 1,
    "evidence": [
     "L2 acts (contract PASS): statusbar.btn-zoom-up asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-zoom-in' (label 'Vergrößern') on statusbar replaces retired React selector 'btn-zoom-in' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-up asserted via parity run…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-zoom-in' (label 'Vergrößern') on statusbar replaces retired React selector 'btn-zoom-in' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-up asserted via parity run…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #status-zoom-in — status 'zoom 110%', #status-zoom 100%→110%, view fingerprint moved, model byte-unchanged; fresh surfaces: ops-view"
    ]
   },
   {
