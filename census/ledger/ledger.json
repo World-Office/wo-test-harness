@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-17T23:23:42.630619",
+ "generated": "2026-12-17T23:30:57.827141",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -5135,12 +5135,12 @@
     "match": "btn-multipage",
     "where": "statusbar"
    },
-   "level": 0,
+   "level": 1,
    "evidence": [
     "L2 acts (contract PASS): statusbar.status-btn-multiple-pages asserted via parity runner",
     "surface re-score UNRESOLVED (census-wo-leptos 2026-12-11T10:50:01.021Z: 11 tabs / 211 live ribbon+statusbar controls): retired React selector 'btn-multipage' has no counterpart in the current editor — surface unproven, level kept with the retired selector for traceability",
     "level reconcile (L-RESCORE, ledger truth 3/3): L2→L0: the LATEST evidence is the claim and it is the P-LEDGER UNRESOLVED verdict — the retired React statusbar selector has no counterpart on the current Leptos editor (statusbar.rs ships status/statusbar/status-fit-page/status-fit-width/status-page/status-words/status-zoom/status-zoom-in/status-zoom-out only; the word ribbon sweep GAPS 0 of 206 confirms no multiple-pages item). The capability lives on the VIEW tab (view-multiple-pages, spec.rs) and the view.multiple-pages row claims it — this row claimed the statusbar item, which is gone; L0 missing is the honest level, the retired match kept only for traceability (from L2)",
-    "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked: status 'toggleMultiplePages ok (2 columns — the document has one page)', aria-pressed false→true, .pages.multi=true; clicked again: 'toggleMultiplePages ok (1 column)', aria-pressed false, .pages.multi=false; model byte-unchanged"
+    "L1 surface (wo-l0-gaps census-l0-acts artifact, local leptos build): clicked: status 'toggleMultiplePages ok (2 columns — the document has one page)', aria-pressed false→true, .pages.multi=true; clicked again: 'toggleMultiplePages ok (1 column)', aria-pressed false, .pages.multi=false; model byte-unchanged"
    ]
   },
   {

@@ -2944,6 +2944,21 @@ for _fid, _hit in sorted(_l0acts.items()):
               % (_fid, _prev, bool(_hit.get("mutated")),
                  bool(_hit.get("dialog"))))
         _l0_promoted += 1
+    elif _row.get("level") == 0 and (_hit.get("wired") or _hit.get("acked")):
+        # L0 means the control has NO counterpart in the current editor. A
+        # wired+acked entry proves the opposite: the control exists and
+        # responds (a view-only toggle / status button acts on the VIEW, not
+        # the model or a dialog, so it earns the surface level L1 without
+        # claiming L2 acts). Leaving it at L0 would keep a false "missing"
+        # claim alive.
+        _row["level"] = 1
+        _row.setdefault("evidence", []).append(
+            "L1 surface (wo-l0-gaps census-l0-acts artifact, local leptos "
+            "build): %s" % _eff)
+        print("  L0 acts merge: %s promoted L0→L1 (wired=%s acked=%s — "
+              "view/surface control, no model or dialog act)"
+              % (_fid, bool(_hit.get("wired")), bool(_hit.get("acked"))))
+        _l0_promoted += 1
     else:
         _row.setdefault("evidence", []).append(
             "documented gap (level kept; %s): %s" % (_tag, _eff))

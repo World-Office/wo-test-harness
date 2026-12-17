@@ -17,7 +17,7 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - retired-selector rows found: 58
 - re-pointed onto live census-wo-leptos controls: 55 (of which 32 dropped to L1: their L2/L3 evidence probed the retired editor — contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the current editor until re-probed)
 - leptos-contract L4 rows re-pointed, level kept: 2
-- unresolved on the current editor (written reason in the row; level per L-RESCORE's reconcile: statusbar.status-btn-multiple-pages L0): 1 — statusbar.status-btn-multiple-pages
+- unresolved on the current editor (written reason in the row; level per L-RESCORE's reconcile: statusbar.status-btn-multiple-pages L1): 1 — statusbar.status-btn-multiple-pages
 - level counts before → after: L0 0→0 · L1 236→268 · L2 230→198 · L3 34→34 · L4 44→44.
 - rows still citing a retired React selector in wo.match: 1
 
@@ -405,8 +405,8 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **dialog.speech-dialog.l4** [dialog] (3 OO fields) → WO: speech-l4 (speech-dialog-l4.test.mjs)
 
 ## statusbar — 10 features (L0:0 L1:0 L3:0)
-- ❌ L0 **statusbar.status-btn-multiple-pages** [statusbar-item] → WO: btn-multipage
 - 🔲 L1 **statusbar.btn-doc-spell** [statusbar-item] → WO: spell-checking
+- 🔲 L1 **statusbar.status-btn-multiple-pages** [statusbar-item] → WO: btn-multipage
 - 🔲 L1 **statusbar.btn-zoom-topage** [statusbar-item] → WO: status-fit-page
 - 🔲 L1 **statusbar.btn-zoom-towidth** [statusbar-item] → WO: status-fit-width
 - 🔲 L1 **statusbar.btn-zoom-down** [statusbar-item] → WO: status-zoom-out
