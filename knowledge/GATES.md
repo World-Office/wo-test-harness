@@ -167,6 +167,95 @@ TWO ENGINE TRAPS the probe proved while cleaning up (do not re-derive):
   item) — its measurement lives only in census-ctx-acts.json; no OO row was
   invented for it.
 
+## L0 gap probe — the ledger's worst claims, measured on a local build (wo-l0-gaps, 2026-12-17)
+
+Probe: `census/census/census-l0-acts.cjs` (sibling of census-wo-shortcuts /
+census-ctx-acts, same discipline: two byte-equal `woProbe("model")` baselines +
+chrome/view fingerprints, ONE real user action per row, honest noop with a
+stated reason, verified cleanup). It boots the LOCAL build — never prod, which
+serves an older bundle — with the ribbon gate's common.sh pattern:
+`trunk build --release` in `$WO_SERVER_REPO/apps/web/apps/ribbon-leptos`
+(default `/home/weiss/git/World-Office/server-leptos-port`), the fixture docx
+copied into `dist/`, dist served statically on a free port, booted as
+`?doc=rich-fixture.docx`. Artifact: `census/census/census-l0-acts.json`
+(`results` keyed by the ledger feature name, provenance `via: "wo-l0-gaps L0
+acts phase (local build)"`, plus `l0ActsProbe` = server HEAD, wasm/js sizes,
+per-row meta, final-reload byte-identity). Measured on server-leptos-port
+@ `bb85ff66a` (wasm 7,736,276 B). Nothing is typed into the page — the
+fixture doc supplies the body, so the model never leaves its boot bytes; the
+run ends with a reload verified byte-identical to the boot model.
+
+THE TWO L0 ROWS — both confirmed missing, by exhaustive probe (the wire
+backlog is to BUILD them, not to find them):
+- **table.convert-text-to-table**: unreachable-with-reason. Enumerated 206
+  live controls over 11 tabs + all 16 `#ctx-menu` items — `/convert/i` hits:
+  controls=0, ctx=0; byte-level search of the built wasm:
+  `convertTextToTable`=0 hits, `Convert Text to Table`=0 hits. No control to
+  click and no JS command bus (`ops::exec` is reachable only via DOM controls)
+  — the OO act cannot be driven on this build at all.
+- **statusbar.status-btn-multiple-pages**: unreachable-with-reason.
+  `#statusbar` ships exactly 9 items (`status-page`, `status-words`,
+  `#status`, spacer, `status-fit-page`, `status-fit-width`, `status-zoom-out`,
+  `status-zoom`, `status-zoom-in`) — no btn-multipage counterpart; the
+  capability lives on the View tab (`#view-multiple-pages`, measured acting
+  under view.multiple-pages).
+
+THE 18 CLUSTER L1 ROWS — every live control clicked on the local build
+(status line verbatim; model stayed byte-clean on ALL of them):
+- ACT WITH A REAL EFFECT (acked): `formatting.nonprinting…` `#nonprinting` →
+  `toggleNonprinting ok (shown)`; `formatting.select-all-ctrl-a`
+  `#select-all` → `selectAll ok`, `woProbe('selected')` 0→248 chars;
+  `statusbar.btn-doc-spell` `#spell-checking` → `toggleSpellCheck ok`,
+  aria-pressed true→false; `statusbar.btn-doc-review` `#track-changes` →
+  `toggleTrackChanges ok (tracking on)` AND THE MODEL MUTATES
+  (`settings.track_changes` in the DocxBody — a settings byte, session-only,
+  restored by the verified reload); `statusbar.btn-zoom-topage`
+  `#status-fit-page` → `zoom 69% (fit to page)`; `…-towidth`
+  `#status-fit-width` → fit-to-width zoom; `…-zoom-down` `#status-zoom-out`
+  100→90%; `…-zoom-up` `#status-zoom-in` 100→110%; `view.fit-to-page`
+  `#view-fit-to-page` / `view.fit-to-width` `#view-fit-to-width` (same view
+  ops as the statusbar twins); `view.zoom-to-100` `#zoom-100` seeded
+  100→90% lands back on 100% (`zoom 100%` — note: NO "ok" token); `view.
+  dark-document` `#dark-document` → `dark document on`, body class
+  `dark-document`, aria-pressed false→true (page-0 pixel probe unchanged);
+  `view.multiple-pages` `#view-multiple-pages` → `multiplePages ok (2
+  columns — the document has one page)` — and NO OFF dispatch ships (only
+  `toggleMultiplePages` sets false; no button sends it).
+- OPENS THE CLAIMED SURFACE (dialog): `formatting.replace-ctrl-h` `#replace`
+  → `#dialog-overlay` + `#dialog-search` (`find-what`/`replace-with`),
+  status `find ok (0 of 0)`; `statusbar.btn-doc-lang`
+  `#set-document-language` → `#doc-lang` dialog (title/value/ok/cancel),
+  status `setDocumentLanguage ok (en-US — a display value only — the engine
+  has no language model)`; `view.headings` `#navigation` → the
+  `#ops-navigation` pane + list, status `toggleNavigation ok (shown — 2
+  headings)` (fixture supplies the headings).
+- HONEST REFUSAL / NOT THE CLAIMED DIALOG: `view.pause-recording`
+  `#pause-recording` bare click → `pauseMacroRecording failed — no macro is
+  recording`; seeded variant (`variant:view.pause-recording`):
+  `#record-macro` → `recording macro`, pause → `macro recording paused`,
+  stop → `macro recorded (0 ops)` — the control acts WITH a capture window.
+  `formatting.dlg-menu-item-more-colors` `#text-color` → the `#ops-font`
+  swatch PANEL opens (12 swatches + a native `input.color-input`) but the OO
+  colors-dialog ("More Colors…" with R/G/B/# fields) does NOT ship — no
+  more-colors item, no such dialog anywhere (dialog:false on purpose; the
+  panel is not the claimed surface).
+
+TRAPS the probe proved (do not re-derive): (a) the isolated task HOME has an
+EMPTY rustup (nightly, no wasm32) — `trunk build --release` fails with
+"can't find crate for core/std/alloc" unless the build runs with
+`RUSTUP_HOME=/home/weiss/.rustup CARGO_HOME=/home/weiss/.cargo` (the probe
+pins them; override with WO_RUSTUP_HOME/WO_CARGO_HOME); (b) `#zoom-100` only
+mounts on tab:view — a "restore 100%" id-click while tab:home is active is a
+silent no-op and the NEXT row inherits the stale zoom (restore =
+ensureTab('view') + click); (c) `#ime-bridge`/`#ime-out` gain a rect when
+`focus_input()` runs after EVERY ribbon click — a naive fresh-surfaces diff
+reports them as a "dialog"; the probe skips both ids; (d) view ops' zoom
+status is `zoom <n>%` — no "ok" token, so an ok-grep alone misreads
+fit/zoom rows as noops; (e) `toggleTrackChanges` writes into the model
+settings (the only mutating row) — re-toggle does NOT restore the exact boot
+bytes, only the reload does; never press undo on it (the engine undo-stack
+miscount, see the ctx section).
+
 ## When a gate is red — triage order
 
 0. exit 2 / a `gate:` line / no `PARITY` line at all → the gate did not

@@ -1,0 +1,405 @@
+{
+ "results": {
+  "formatting.nonprinting-characters-ctrl-shift-8": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": "unchanged",
+   "evidence": "wo-l0-gaps L0 acts phase (local build): clicked #nonprinting — status 'toggleNonprinting ok (shown)', aria-pressed null→null, model byte-unchanged",
+   "via": "wo-l0-gaps L0 acts phase (local build)",
+   "backToBaseline": true
+  },
+  "formatting.replace-ctrl-h": {
+   "mutated": false,
+   "dialog": true,
+   "acked": true,
+   "evidence": "wo-l0-gaps L0 acts phase (local build): clicked #replace — status 'find ok (0 of 0)', model byte-unchanged; OPENED: dialog-overlay, dialog-search, dialog-title, find-what, find-count, find-prev — dialog fields find-what=true replace-with=true",
+   "via": "wo-l0-gaps L0 acts phase (local build)",
+   "backToBaseline": true
+  },
+  "formatting.select-all-ctrl-a": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "selected": 248,
+   "evidence": "wo-l0-gaps L0 acts phase (local build): clicked #select-all — status 'selectAll ok', woProbe('selected') now 248 chars (was 0), model byte-unchanged",
+   "via": "wo-l0-gaps L0 acts phase (local build)",
+   "backToBaseline": true
+  },
+  "formatting.dlg-menu-item-more-colors": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "evidence": "wo-l0-gaps L0 acts phase (local build): clicked #text-color — status 'pick a text color', model byte-unchanged; OPENED: ops-font — panel: 12 swatches, native input.color-input=true, 'more colors' item in panel: no (the OO colors-dialog with R/G/B/# fields does NOT ship — the custom-color affordance ",
+   "via": "wo-l0-gaps L0 acts phase (local build)",
+   "backToBaseline": true
+  },
+  "statusbar.btn-doc-lang": {
+   "mutated": false,
+   "dialog": true,
+   "acked": true,
+   "evidence": "wo-l0-gaps L0 acts phase (local build): clicked #set-document-language — status 'setDocumentLanguage ok (en-US — a display value only — the engine has no language model)', model byte-unchanged; OPENED: ops-lang, doc-lang-title, doc-lang, doc-lang-ok, doc-lang-cancel, doc-lang-value — #doc-lang dialo",
+   "via": "wo-l0-gaps L0 acts phase (local build)",
+   "backToBaseline": true
+  },
+  "statusbar.btn-doc-spell": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": "unchanged",
+   "evidence": "wo-l0-gaps L0 acts phase (local build): clicked #spell-checking — status 'toggleSpellCheck ok', aria-pressed true→false, model byte-unchanged",
+   "via": "wo-l0-gaps L0 acts phase (local build)",
+   "backToBaseline": true
+  },
+  "statusbar.btn-doc-review": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "modelDiff": "'settings\":{\"protection\":null,\"raw_xml\":\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\" standalon' -> 'settings\":{\"protection\":null,\"track_changes\":true},\"shapes\":[],\"theme\":null,\"unmanaged_par'",
+   "evidence": "wo-l0-gaps L0 acts phase (local build): clicked #track-changes — the model MUTATED, status 'toggleTrackChanges ok (tracking on)'; diff: 'settings\":{\"protection\":null,\"raw_xml\":\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\" standalon' -> 'settings\":{\"protection\":null,\"track_changes\":true},\"shapes\":[],\"the",
+   "via": "wo-l0-gaps L0 acts phase (local build)",
+   "backToBaseline": false,
+   "postCleanupModelDiff": "'settings\":{\"protection\":null,\"raw_xml\":\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\" standalon' -> 'settings\":{\"protection\":null,\"track_changes\":false},\"shapes\":[],\"theme\":null,\"unmanaged_pa'"
+  },
+  "statusbar.btn-zoom-topage": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "zoomBefore": "100%",
+    "zoomAfter": "69%"
+   },
+   "evidence": "wo-l0-gaps L0 acts phase (local build): clicked #status-fit-page — status 'zoom 69% (fit to page)', #status-zoom 100%→69%, view fingerprint moved, model byte-unchanged; fresh surfaces: ops-view",
+   "via": "wo-l0-gaps L0 acts phase (local build)",
+   "backToBaseline": true
+  },
+  "statusbar.btn-zoom-towidth": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "zoomBefore": "100%",
+    "zoomAfter": "181%"
+   },
+   "evidence": "wo-l0-gaps L0 acts phase (local build): clicked #status-fit-width — status 'zoom 181% (fit to width)', #status-zoom 100%→181%, view fingerprint moved, model byte-unchanged",
+   "via": "wo-l0-gaps L0 acts phase (local build)",
+   "backToBaseline": true
+  },
+  "statusbar.btn-zoom-down": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "zoomBefore": "100%",
+    "zoomAfter": "90%"
+   },
+   "evidence": "wo-l0-gaps L0 acts phase (local build): clicked #status-zoom-out — status 'zoom 90%', #status-zoom 100%→90%, view fingerprint moved, model byte-unchanged; fresh surfaces: ops-view",
+   "via": "wo-l0-gaps L0 acts phase (local build)",
+   "backToBaseline": true
+  },
+  "statusbar.btn-zoom-up": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "zoomBefore": "100%",
+    "zoomAfter": "110%"
+   },
+   "evidence": "wo-l0-gaps L0 acts phase (local build): clicked #status-zoom-in — status 'zoom 110%', #status-zoom 100%→110%, view fingerprint moved, model byte-unchanged; fresh surfaces: ops-view",
+   "via": "wo-l0-gaps L0 acts phase (local build)",
+   "backToBaseline": true
+  },
+  "view.headings": {
+   "mutated": false,
+   "dialog": true,
+   "acked": true,
+   "evidence": "wo-l0-gaps L0 acts phase (local build): clicked #navigation — status 'toggleNavigation ok (shown — 2 headings)', model byte-unchanged; OPENED: ops-navigation, ops-navigation-list",
+   "via": "wo-l0-gaps L0 acts phase (local build)",
+   "backToBaseline": true
+  },
+  "view.fit-to-page": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "zoomBefore": "100%",
+    "zoomAfter": "69%"
+   },
+   "evidence": "wo-l0-gaps L0 acts phase (local build): clicked #view-fit-to-page — status 'zoom 69% (fit to page)', #status-zoom 100%→69%, view fingerprint moved, model byte-unchanged; fresh surfaces: ops-view",
+   "via": "wo-l0-gaps L0 acts phase (local build)",
+   "backToBaseline": true
+  },
+  "view.fit-to-width": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "zoomBefore": "100%",
+    "zoomAfter": "181%"
+   },
+   "evidence": "wo-l0-gaps L0 acts phase (local build): clicked #view-fit-to-width — status 'zoom 181% (fit to width)', #status-zoom 100%→181%, view fingerprint moved, model byte-unchanged",
+   "via": "wo-l0-gaps L0 acts phase (local build)",
+   "backToBaseline": true
+  },
+  "view.zoom-to-100": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "backToBaseline": true,
+   "view": {
+    "before": "100%",
+    "seeded": "90%",
+    "after": "100%"
+   },
+   "evidence": "wo-l0-gaps L0 acts phase (local build): seeded #status-zoom-out 100%→90%, clicked #zoom-100 — status 'zoom 100%', #status-zoom 90%→100%, model byte-unchanged",
+   "via": "wo-l0-gaps L0 acts phase (local build)"
+  },
+  "view.dark-document": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "ariaBefore": "false",
+    "ariaAfter": "true",
+    "bodyClass": "dark-document",
+    "darkPixels": "6203"
+   },
+   "evidence": "wo-l0-gaps L0 acts phase (local build): clicked #dark-document — status 'dark document on', body class 'dark-document', aria-pressed false→true, woProbe('dark') dark-pixel count now 6203 (unchanged from boot 6203 — the repaint does not flip page-0 pixels), model byte-unchanged",
+   "via": "wo-l0-gaps L0 acts phase (local build)",
+   "backToBaseline": true
+  },
+  "variant:view.pause-recording": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "record": "recording macro",
+    "pause": "macro recording paused",
+    "stop": "macro recorded (0 ops)"
+   },
+   "evidence": "wo-l0-gaps L0 acts phase (local build) seeded variant: clicked #record-macro (status 'recording macro'), then #pause-recording (status 'macro recording paused'), then #record-macro again (status 'macro recorded (0 ops)') — the OO Pause-recording act WITH a capture window open",
+   "via": "wo-l0-gaps L0 acts phase (local build)"
+  },
+  "view.pause-recording": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "evidence": "wo-l0-gaps L0 acts phase (local build): bare click #pause-recording with NO recording — status 'pauseMacroRecording failed — no macro is recording', model byte-unchanged",
+   "via": "wo-l0-gaps L0 acts phase (local build)",
+   "backToBaseline": true
+  },
+  "view.multiple-pages": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "zoomBefore": "100%",
+    "zoomAfter": "100%"
+   },
+   "evidence": "wo-l0-gaps L0 acts phase (local build): clicked #view-multiple-pages — status 'multiplePages ok (2 columns — the document has one page)', #status-zoom 100%→100%, view fingerprint moved, model byte-unchanged; no OFF dispatch ships (only toggleMultiplePages sets false and no button sends it) — the pag",
+   "via": "wo-l0-gaps L0 acts phase (local build)",
+   "backToBaseline": true
+  },
+  "table.convert-text-to-table": {
+   "mutated": false,
+   "dialog": false,
+   "unreachable": true,
+   "acked": false,
+   "evidence": "wo-l0-gaps L0 acts phase (local build) unreachable-with-reason: enumerated 206 live controls over 11 tabs (ids+labels) + 16 #ctx-menu items — /convert/i DOM hits: controls=0 ctx=0; wasm string search: 'convertTextToTable'=0 hits, 'Convert Text to Table'=0 hits; no control to click and no JS command ",
+   "via": "wo-l0-gaps L0 acts phase (local build)"
+  },
+  "statusbar.status-btn-multiple-pages": {
+   "mutated": false,
+   "dialog": false,
+   "unreachable": true,
+   "acked": false,
+   "evidence": "wo-l0-gaps L0 acts phase (local build) unreachable-with-reason: #statusbar ships 9 items [status-page:Seite 1 von 1, status-words[btn]:Wörter zählen, status:click ok, :, status-fit-page[btn]:Seite einpassen, status-fit-width[btn]:An Breite anpassen, status-zoom-out[btn]:Verkleinern, status-zoom:100%",
+   "via": "wo-l0-gaps L0 acts phase (local build)"
+  }
+ },
+ "l0ActsProbe": {
+  "at": "2026-12-17T13:36:57.476Z",
+  "via": "wo-l0-gaps L0 acts phase (local build)",
+  "url": "http://127.0.0.1:39103/",
+  "serverRepo": "/home/weiss/git/World-Office/server-leptos-port",
+  "serverHead": "bb85ff66a523af864543b7e7add390b8a0f54bbf",
+  "build": {
+   "skipped": false,
+   "head": "bb85ff66a523af864543b7e7add390b8a0f54bbf",
+   "ok": true,
+   "wasm": "wo-ribbon-leptos-5cda6fb1455bd752_bg.wasm",
+   "wasmBytes": 7736276,
+   "js": "wo-ribbon-leptos-5c28df0ed0c77440.js",
+   "jsBytes": 187941
+  },
+  "fixture": "rich-fixture.docx",
+  "bootView": "{\"zoom\":\"100%\",\"body\":\"\",\"pages\":\"pages\",\"dark\":\"6203\",\"sel\":0}",
+  "rows": [
+   {
+    "row": "formatting.nonprinting-characters-ctrl-shift-8",
+    "kind": "toggle-click",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "ms": 2565
+   },
+   {
+    "row": "formatting.replace-ctrl-h",
+    "kind": "dialog-click",
+    "mutated": false,
+    "dialog": true,
+    "acked": true,
+    "ms": 2376
+   },
+   {
+    "row": "formatting.select-all-ctrl-a",
+    "kind": "selection-click",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "ms": 2498
+   },
+   {
+    "row": "formatting.dlg-menu-item-more-colors",
+    "kind": "panel-click",
+    "mutated": false,
+    "dialog": false,
+    "acked": null,
+    "ms": 2668
+   },
+   {
+    "row": "statusbar.btn-doc-lang",
+    "kind": "dialog-click",
+    "mutated": false,
+    "dialog": true,
+    "acked": true,
+    "ms": 2379
+   },
+   {
+    "row": "statusbar.btn-doc-spell",
+    "kind": "toggle-click",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "ms": 2468
+   },
+   {
+    "row": "statusbar.btn-doc-review",
+    "kind": "toggle-click",
+    "mutated": true,
+    "dialog": false,
+    "acked": true,
+    "ms": 2529
+   },
+   {
+    "row": "statusbar.btn-zoom-topage",
+    "kind": "zoom-click",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "ms": 5324
+   },
+   {
+    "row": "statusbar.btn-zoom-towidth",
+    "kind": "zoom-click",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "ms": 4845
+   },
+   {
+    "row": "statusbar.btn-zoom-down",
+    "kind": "zoom-click",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "ms": 4848
+   },
+   {
+    "row": "statusbar.btn-zoom-up",
+    "kind": "zoom-click",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "ms": 4866
+   },
+   {
+    "row": "view.headings",
+    "kind": "pane-click",
+    "mutated": false,
+    "dialog": true,
+    "acked": true,
+    "ms": 2470
+   },
+   {
+    "row": "view.fit-to-page",
+    "kind": "zoom-click",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "ms": 4811
+   },
+   {
+    "row": "view.fit-to-width",
+    "kind": "zoom-click",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "ms": 4833
+   },
+   {
+    "row": "view.zoom-to-100",
+    "kind": "zoom-100",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "ms": 2503
+   },
+   {
+    "row": "view.dark-document",
+    "kind": "dark-click",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "ms": 2981
+   },
+   {
+    "row": "view.pause-recording",
+    "kind": "macro",
+    "mutated": false,
+    "dialog": false,
+    "acked": null,
+    "ms": 4950
+   },
+   {
+    "row": "view.multiple-pages",
+    "kind": "zoom-click",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "ms": 4197
+   },
+   {
+    "row": "table.convert-text-to-table",
+    "kind": "absent-convert",
+    "mutated": false,
+    "dialog": false,
+    "acked": null,
+    "ms": 6262
+   },
+   {
+    "row": "statusbar.status-btn-multiple-pages",
+    "kind": "absent-statusbar",
+    "mutated": false,
+    "dialog": false,
+    "acked": null,
+    "ms": 1
+   }
+  ],
+  "restore": {
+   "finalReloadModelIdentical": true,
+   "note": "reload model byte-identical to the pre-run boot model"
+  },
+  "pageErrors": []
+ }
+}
