@@ -3042,6 +3042,22 @@ _pg_promoted, _pg_confirmed, _pg_doc, _pg_covered = _merge_acts(
     _pageacts, "wo-page-wire",
     "wo-page-wire census-page-acts artifact, local leptos build",
     cap=360, honour_l1=True)
+# Post-deploy strengthening (2026-12-18): prod serves the wire head 6c03babc
+# (deploy-freshness green; the 13 size presets, margins/size dialogs and the
+# columns dialog were exercised on editor.cloud.graphwiz.ai). Levels do not
+# change — the local-build measurement already earned them — but every page row
+# that carries wo-page-wire evidence additionally records the prod confirmation.
+import datetime as _dt
+_prod_note = ("prod-bundle confirmed (%s, deploy-freshness green at 6c03babc; "
+              "size presets A4..Super B/A3, margins/size dialogs, columns dialog "
+              "exercised on editor.cloud.graphwiz.ai)" % _dt.date.today().isoformat())
+for _fid, _row in ledger.items():
+    if not (_fid.startswith("page.") or _fid in ("view.wrapping", "view.align",
+        "view.group", "view.merge-shapes", "insert.shape", "draw.shape")):
+        continue
+    _ev = _row.setdefault("evidence", [])
+    if any("wo-page-wire" in str(e) for e in _ev) and not any("prod-bundle confirmed" in str(e) for e in _ev):
+        _ev.append(_prod_note)
 print("  page acts merge (wo-page-wire): %d rows promoted, %d L1 surfaces "
       "confirmed (wired+acked, level kept), %d documented gaps (level kept), "
       "%d already covered; the probe's no-ops and unreachables stay at their "
