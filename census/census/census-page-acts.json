@@ -1,0 +1,203 @@
+{
+ "results": {
+  "page.size": {
+   "mutated": false,
+   "dialog": true,
+   "acked": true,
+   "view": {
+    "panel": {
+     "sizes": [
+      "A4",
+      "A3",
+      "Letter",
+      "Legal"
+     ],
+     "margins": [
+      "0.5 in",
+      "1 in",
+      "1.25 in",
+      "2 in"
+     ],
+     "orients": [
+      "portrait",
+      "landscape"
+     ]
+    }
+   },
+   "evidence": "wo-page-wire acts phase (local build): clicked #page-size — status 'pick a page size', model byte-unchanged; OPENED: ops-page-setup (sizes A4/A3/Letter/Legal; margins 0.5 in/1 in/1.25 in/2 in; orientations portrait/landscape); panel closed after, chrome baseline restored: true",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.margins": {
+   "mutated": false,
+   "dialog": true,
+   "acked": true,
+   "view": {
+    "panel": {
+     "sizes": [
+      "A4",
+      "A3",
+      "Letter",
+      "Legal"
+     ],
+     "margins": [
+      "0.5 in",
+      "1 in",
+      "1.25 in",
+      "2 in"
+     ],
+     "orients": [
+      "portrait",
+      "landscape"
+     ]
+    }
+   },
+   "evidence": "wo-page-wire acts phase (local build): clicked #page-margins — status 'pick a page margin', model byte-unchanged; OPENED: ops-page-setup (sizes A4/A3/Letter/Legal; margins 0.5 in/1 in/1.25 in/2 in; orientations portrait/landscape); panel closed after, chrome baseline restored: true",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.columns": {
+   "mutated": false,
+   "dialog": true,
+   "acked": true,
+   "view": {
+    "dialogFields": {
+     "count": true,
+     "options": [
+      "1",
+      "2",
+      "3"
+     ],
+     "equal": true,
+     "width": true,
+     "spacing": true,
+     "divider": true
+    }
+   },
+   "modelBackToBaseline": true,
+   "evidence": "wo-page-wire acts phase (local build): clicked #columns — status 'columnsDialog ok (dialog open)', model byte-unchanged; OPENED dialog #dialog-columns (count options 1/2/3, equal=true, width=true, spacing=true, divider=true); Cancel'd after, model back to baseline: true",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.orientation": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "geometry": {
+     "before": "no page geometry for document handle 1000",
+     "after": {
+      "b": 72,
+      "h": 595,
+      "l": 72,
+      "orient": "landscape",
+      "r": 72,
+      "t": 72,
+      "w": 842
+     }
+    }
+   },
+   "modelDiff": "'=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"15840\\\"/><w:pgMar w:top=\\\"1440\\\" w:right=\\\"1440' -> '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"16840\\\" w:h=\\\"11900\\\" w:orient=\\\"landscape\\\"/><w:pgMar w:top='",
+   "backToBaseline": false,
+   "evidence": "wo-page-wire acts phase (local build): clicked #page-orientation — status 'pageOrientation ok (landscape)', geometry no page geometry for document handle 100 → 842×595pt t/b/l/r 72/72/72/72, MODEL MUTATED (diff: '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"15840\\\"/><w:pgMar w:top=\\\"1440\\\" w:right=\\\"1440' -> '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"16840\\\" w:h=\\\"11900\\\" w:orient=\\\"landscape\\\"/><w:pgMar w:top='); second click (the",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.breaks": {
+   "mutated": false,
+   "dialog": true,
+   "acked": true,
+   "view": {
+    "panel": null
+   },
+   "evidence": "wo-page-wire acts phase (local build): clicked #breaks — status 'openBreaksPanel ok (pick a break)', model byte-unchanged; OPENED: ops-page-decor, br-page, br-section, br-continuous; panel closed after, chrome baseline restored: true",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.line-numbers": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "aria": "false",
+   "modelDiff": "",
+   "backToBaseline": true,
+   "evidence": "wo-page-wire acts phase (local build): clicked #line-numbers — status 'lineNumbers ok (pending: the engine has no line numbering)', aria-pressed false, model byte-unchanged",
+   "via": "wo-page-wire acts phase (local build)"
+  }
+ },
+ "pageActsProbe": {
+  "at": "2026-12-18T15:06:05.001Z",
+  "via": "wo-page-wire acts phase (local build)",
+  "url": "http://127.0.0.1:36855/",
+  "serverRepo": "/home/weiss/git/World-Office/server-leptos-port",
+  "serverHead": "ce2d035e2c92c9fa1cd8cea8a70eae479b0e5246",
+  "build": {
+   "skipped": true,
+   "head": "ce2d035e2c92c9fa1cd8cea8a70eae479b0e5246",
+   "wasm": "wo-ribbon-leptos-fa503454de8e96d6_bg.wasm",
+   "wasmBytes": 7800653,
+   "js": "wo-ribbon-leptos-3743e1bd2cf2702d.js",
+   "jsBytes": 188978
+  },
+  "fixture": "rich-fixture.docx",
+  "bootGeometry": "no page geometry for document handle 1000",
+  "ranKeys": [
+   "page.size",
+   "page.margins",
+   "page.columns",
+   "page.orientation",
+   "page.breaks",
+   "page.line-numbers"
+  ],
+  "rows": [
+   {
+    "row": "page.size",
+    "kind": "panel-open",
+    "mutated": false,
+    "dialog": true,
+    "acked": true,
+    "ms": 4271
+   },
+   {
+    "row": "page.margins",
+    "kind": "panel-open",
+    "mutated": false,
+    "dialog": true,
+    "acked": true,
+    "ms": 3783
+   },
+   {
+    "row": "page.columns",
+    "kind": "dialog-open",
+    "mutated": false,
+    "dialog": true,
+    "acked": true,
+    "ms": 3979
+   },
+   {
+    "row": "page.orientation",
+    "kind": "orient-toggle",
+    "mutated": true,
+    "dialog": false,
+    "acked": true,
+    "ms": 3010
+   },
+   {
+    "row": "page.breaks",
+    "kind": "panel-open",
+    "mutated": false,
+    "dialog": true,
+    "acked": true,
+    "ms": 5555
+   },
+   {
+    "row": "page.line-numbers",
+    "kind": "toggle-click",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "ms": 1837
+   }
+  ],
+  "restore": {
+   "finalReloadModelIdentical": true,
+   "note": "reload model byte-identical to the pre-run boot model"
+  },
+  "pageErrors": []
+ }
+}
