@@ -583,42 +583,59 @@ let page;
         const seed = await seedMargin(row.preset);
         const { m1: sm1, g1: sg1 } = await settle();
         const st1s = await statusLine();
-        const btn = await panelPresetBtn("[data-margin]", row.preset);
+        const btn = await panelPresetBtn("data-margin", row.preset);
         if (!btn)
           return entry({ evidence: cut(PROBE_TAG + ": #ops-page-setup carries NO [data-margin='" +
-            row.preset + "'] preset — enumerated: " + (await panelPresets("[data-margin]")).join(", ") +
+            row.preset + "'] preset — enumerated: " + (await panelPresets("data-margin")).join(", ") +
             " (status stayed '" + st1s + "')") });
-        await btn.click();
-        await sleep(750);
+        const inches = ({ "0.5 in": 36, "1 in": 72, "1.25 in": 90, "2 in": 144 })[row.preset] || 72;
+        const act = await clickMarginVerified(row.preset, inches);
+        await sleep(400);
         const s2 = await statusSettled();
         const m2 = await model(); const g2 = await geom();
         const mutated = m2 !== sm1;
         const res = await restoreMargins();
         await closePanels();
+        // an equal-value write is a measured engine no-op (the boot sectPr's pgMar
+        // already carries this preset's value — dbg: "pageMargins ok (1 in)" with
+        // the model byte-identical)
+        const equalBoot = !seed.applied && seed.why && /already differs/.test(seed.why);
         return entry({
           mutated, acked: / ok/.test(s2), dialog: false,
           view: { geometry: { before: safeJson(sg1), after: safeJson(g2) } },
           backToBaseline: res.ok,
           evidence: cut(PROBE_TAG + ": OO's Margins ▸ " + row.preset.replace(" in", '"') +
             " caption — the leptos panel labels the SAME preset by its inches: opened #page-margins (the " +
-            "panel's only margins surface), clicked .ps-btn[data-margin='" + row.preset + "'] — status '" +
+            "panel's only margins surface), clicked .ps-btn[data-margin='" + row.preset + "']" +
+            (act.applied ? "" : " (the click did not move the geometry after 3 attempts)") + " — status '" +
             s2 + "', geometry " + shortGeom(sg1) + " → " + shortGeom(g2) +
             (mutated ? ", MODEL MUTATED (pageMargins record: " + firstDiff(sm1, m2) + ")" : ", model byte-unchanged") +
+            (equalBoot
+              ? " — the document's own margins already ARE this preset (the boot sectPr's w:pgMar carries " +
+                "the same value; an equal-value write is a measured engine no-op: the status answers ok " +
+                "but no byte moves)"
+              : "") +
+            (mutated && sg1 && sg1.w && near(sg1.w, 595)
+              ? "; MEASURED DIVERGENCE: the margin-only preset write carries the engine's default A4 page dims " +
+                "(595×842) — the document's own sectPr is Letter (612×792); OO's narrow/normal/moderate/wide " +
+                "presets move the margins only"
+              : "") +
             "; boot margin (" + res.label + ") clicked back, geometry values == the boot sectPr: " + res.ok +
-            (res.ok ? "" : " (now " + shortGeom(await geom()) + ")")),
+            (res.ok ? "" : " (now " + shortGeom(await geom()) + ")") +
+            (seed.alt ? " (seeded off " + seed.alt + " first: " + (seed.applied ? "applied" : seed.why) + ")" : "")),
         });
       }
       // ── the size presets (the panel's four engine sizes) ────────────────
       case "size-preset": {
-        const seed = await seedSize(row.preset);
+        await seedSize(row.preset);
         const { m1: sm1, g1: sg1 } = await settle();
         const st1s = await statusLine();
-        const btn = await panelPresetBtn("[data-size]", row.preset);
+        const btn = await panelPresetBtn("data-size", row.preset);
         if (!btn)
           return entry({ evidence: cut(PROBE_TAG + ": #ops-page-setup carries NO [data-size='" +
-            row.preset + "'] preset — enumerated: " + (await panelPresets("[data-size]")).join(", ")) });
-        await btn.click();
-        await sleep(900);
+            row.preset + "'] preset — enumerated: " + (await panelPresets("data-size")).join(", ")) });
+        const act = await clickSizeVerified(row.preset);
+        await sleep(300);
         const s2 = await statusSettled();
         const m2 = await model(); const g2 = await geom();
         const mutated = m2 !== sm1;
@@ -629,8 +646,9 @@ let page;
           view: { geometry: { before: safeJson(sg1), after: safeJson(g2) } },
           backToBaseline: res.ok,
           evidence: cut(PROBE_TAG + ": opened #page-size (the panel's only size surface), clicked " +
-            ".ps-btn[data-size='" + row.preset + "'] — status '" + s2 + "', geometry " + shortGeom(sg1) +
-            " → " + shortGeom(g2) +
+            ".ps-btn[data-size='" + row.preset + "']" +
+            (act.applied ? "" : " (the click did not move the geometry after 3 attempts)") + " — status '" +
+            s2 + "', geometry " + shortGeom(sg1) + " → " + shortGeom(g2) +
             (mutated ? ", MODEL MUTATED (pageSize record: " + firstDiff(sm1, m2) + ")" : ", model byte-unchanged") +
             "; boot size (" + res.name + ") clicked back, geometry values == the boot sectPr: " + res.ok +
             (res.ok ? "" : " (now " + shortGeom(await geom()) + ")")),
@@ -1008,7 +1026,7 @@ let page;
   // ── absence probes ───────────────────────────────────────────────────────
   async function probeAbsentSize(row) {
     await ensureTab("layout");
-    const panel = await panelPresets("[data-size]");
+    const panel = await panelPresets("data-size");
     const dlgPresets = await dlgPresetOptions();
     // byte-level string search of the built wasm (is there a paper-table entry?)
     const wasmBuf = fs.readFileSync(path.join(DIST, wasmFile));
@@ -1046,6 +1064,37 @@ let page;
     });
   }
 
+  // click a panel margin preset and VERIFY the geometry moved (leptos applies
+  // async; a click swallowed by a mid-close panel must not pass silently) —
+  // retry up to 3 times, re-opening the panel between attempts
+  async function clickMarginVerified(label, inches) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (!(await openSetupPanel())) return { applied: false, label };
+      const loc = page.locator("#ops-page-setup [data-margin='" + label + "']");
+      if (!(await loc.count())) return { applied: false, label };
+      try { await loc.click({ timeout: 4000 }); } catch (e) { continue; }
+      await sleep(800);
+      const g = geomVals(await geom());
+      if (g && near(g.t, inches) && near(g.b, inches) && near(g.l, inches) && near(g.r, inches))
+        return { applied: true, label, attempts: attempt + 1 };
+    }
+    return { applied: false, label };
+  }
+  async function clickSizeVerified(name) {
+    const table = { A4: [595, 842], A3: [842, 1191], Letter: [612, 792], Legal: [612, 1008] };
+    const [w, h] = table[name] || [0, 0];
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (!(await openSetupPanel())) return { applied: false, name };
+      const loc = page.locator("#ops-page-setup [data-size='" + name + "']");
+      if (!(await loc.count())) return { applied: false, name };
+      try { await loc.click({ timeout: 4000 }); } catch (e) { continue; }
+      await sleep(900);
+      const g = geomVals(await geom());
+      if (g && ((near(g.w, w) && near(g.h, h)) || (near(g.w, h) && near(g.h, w))))
+        return { applied: true, name, attempts: attempt + 1 };
+    }
+    return { applied: false, name };
+  }
   // ── seeding (real clicks only) ───────────────────────────────────────────
   // the boot sectPr's own values (w:pgSz / w:pgMar, twips → pt ÷ 20) — the one
   // boot-state source that cannot lie (woProbe("geometry") answers an error
@@ -1053,10 +1102,13 @@ let page;
   function bootValsFromModel(m) {
     const out = {};
     try {
-      const sz = /<w:pgSz[^>]*w:w="(\d+)"[^>]*w:h="(\d+)"/.exec(m)
-        || /<w:pgSz[^>]*w:h="(\d+)"[^>]*w:w="(\d+)"/.exec(m);
+      // the model JSON embeds the document XML with escaped quotes — de-escape
+      // before matching attributes
+      const s = String(m || "").replace(/\\"/g, '"');
+      const sz = /<w:pgSz[^>]*w:w="(\d+)"[^>]*w:h="(\d+)"/.exec(s)
+        || /<w:pgSz[^>]*w:h="(\d+)"[^>]*w:w="(\d+)"/.exec(s);
       if (sz) { out.w = parseInt(sz[1], 10) / 20; out.h = parseInt(sz[2], 10) / 20; }
-      const num = (s) => { const r = new RegExp('w:' + s + '="(\\d+)"').exec(m); return r ? parseInt(r[1], 10) / 20 : null; };
+      const num = (k) => { const r = new RegExp('w:' + k + '="(\\d+)"').exec(s); return r ? parseInt(r[1], 10) / 20 : null; };
       for (const k of ["top", "bottom", "left", "right"]) out[k] = num(k);
     } catch (e) { /* keep partial */ }
     return out;
@@ -1085,18 +1137,18 @@ let page;
     await sleep(500);
     return (await panelOpen()) === "ops-page-setup";
   }
-  async function panelPresetBtn(attr, value) {
+  async function panelPresetBtn(attrName, value) {
     if (!(await openSetupPanel())) return null;
-    const sel = "#ops-page-setup " + attr + "='" + value + "']";
+    const sel = "#ops-page-setup [" + attrName + "='" + value + "']";
     const loc = page.locator(sel);
     if (!(await loc.count())) return null;
     return loc;
   }
-  async function panelPresets(attr) {
+  async function panelPresets(attrName) {
     if (!(await openSetupPanel())) return [];
-    const vals = await page.evaluate((a) =>
-      [...document.querySelectorAll("#ops-page-setup " + a)].map((b) => b.getAttribute(a.replace(/\[|\]/g, "").split("=")[0]) || b.textContent.trim()), attr);
-    return vals;
+    return page.evaluate((a) =>
+      [...document.querySelectorAll("#ops-page-setup [" + a + "]")].map((b) =>
+        b.getAttribute(a) || b.textContent.trim()), attrName);
   }
   async function dlgPresetOptions() {
     if (!(await clickId("#page-size-dialog", 3000))) return [];
@@ -1118,17 +1170,20 @@ let page;
   // IS the target (or the current state cannot be read) — so the row's click has
   // something to move (the zoom-100 seed pattern). Real preset clicks only.
   async function seedMargin(target) {
-    if (!(await openSetupPanel())) return null;
+    if (!(await openSetupPanel())) return { applied: false, alt: null, why: "panel did not open" };
     const cur = geomVals(await geom());
     const g = cur || bootVals;
     const targetInches = ({ "0.5 in": 36, "1 in": 72, "1.25 in": 90, "2 in": 144 })[target] || 72;
     const isUniform = near(g.top, g.bottom) && near(g.top, g.left) && near(g.top, g.right);
     const alreadyTarget = isUniform && near(g.top, targetInches);
-    if (!alreadyTarget && cur) return cur; // current state differs — no seed needed
+    if (!alreadyTarget && cur)
+      return { applied: false, alt: null, why: "current state already differs from the target — no seed needed" };
     const alt = target === "1 in" ? "0.5 in" : "1 in";
-    const loc = page.locator("#ops-page-setup [data-margin='" + alt + "']");
-    if (await loc.count()) { await loc.click(); await sleep(750); }
-    return cur;
+    const altInches = ({ "0.5 in": 36, "1 in": 72, "1.25 in": 90, "2 in": 144 })[alt] || 72;
+    const seedOk = await clickMarginVerified(alt, altInches);
+    console.log("    seed " + alt + ": panel=" + (await panelOpen()) + " applied=" + seedOk.applied +
+      " geom now " + shortGeom(await geom()));
+    return { applied: seedOk.applied, alt, why: seedOk.applied ? "" : "seed click did not verify after 3 attempts" };
   }
   async function seedSize(target) {
     if (!(await openSetupPanel())) return null;
@@ -1147,27 +1202,20 @@ let page;
   // verified final reload restores the boot bytes)
   async function restoreMargins() {
     const label = bootMarginLabel();
-    if (!(await openSetupPanel())) return { ok: false, label };
-    const loc = page.locator("#ops-page-setup [data-margin='" + label + "']");
-    if (!(await loc.count())) return { ok: false, label };
-    await loc.click();
-    await sleep(800);
+    const inches = ({ "0.5 in": 36, "1 in": 72, "1.25 in": 90, "2 in": 144 })[label] || 72;
+    const r = await clickMarginVerified(label, inches);
     const g = geomVals(await geom());
     const b = bootVals;
     const ok = !!g && near(g.t, b.top) && near(g.b, b.bottom) && near(g.l, b.left) && near(g.r, b.right);
-    return { ok, label };
+    return { ok, label: r.label };
   }
   async function restoreSize() {
     const name = bootPresetName();
-    if (!(await openSetupPanel())) return { ok: false, name };
-    const loc = page.locator("#ops-page-setup [data-size='" + name + "']");
-    if (!(await loc.count())) return { ok: false, name };
-    await loc.click();
-    await sleep(900);
+    const r = await clickSizeVerified(name);
     const g = geomVals(await geom());
     const b = bootVals;
-    const ok = !!g && (near(g.w, b.w) && near(g.h, b.h)) || !!g && (near(g.w, b.h) && near(g.h, b.w));
-    return { ok, name };
+    const ok = !!g && ((near(g.w, b.w) && near(g.h, b.h)) || (near(g.w, b.h) && near(g.h, b.w)));
+    return { ok, name: r.name };
   }
   async function seedColumns(count) {
     // the boot document has NO w:cols record; a count-'1' row would still write

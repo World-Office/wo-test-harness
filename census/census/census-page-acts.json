@@ -118,12 +118,244 @@
    "backToBaseline": true,
    "evidence": "wo-page-wire acts phase (local build): clicked #line-numbers — status 'lineNumbers ok (pending: the engine has no line numbering)', aria-pressed false, model byte-unchanged",
    "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.narrow": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "geometry": {
+     "before": "no page geometry for document handle 1000",
+     "after": {
+      "b": 36,
+      "h": 842,
+      "l": 36,
+      "orient": "portrait",
+      "r": 36,
+      "t": 36,
+      "w": 595
+     }
+    }
+   },
+   "backToBaseline": true,
+   "evidence": "wo-page-wire acts phase (local build): OO's Margins ▸ 0.5\" caption — the leptos panel labels the SAME preset by its inches: opened #page-margins (the panel's only margins surface), clicked .ps-btn[data-margin='0.5 in'] — status 'pageMargins ok (0.5 in)', geometry no page geometry for document handle 100 → 595×842pt t/b/l/r 36/36/36/36, MODEL MUTATED (pageMargins record: '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"158",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.normal": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "geometry": {
+     "before": {
+      "b": 72,
+      "h": 842,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 595
+     },
+     "after": {
+      "b": 72,
+      "h": 842,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 595
+     }
+    }
+   },
+   "backToBaseline": true,
+   "evidence": "wo-page-wire acts phase (local build): OO's Margins ▸ 1\" caption — the leptos panel labels the SAME preset by its inches: opened #page-margins (the panel's only margins surface), clicked .ps-btn[data-margin='1 in'] — status 'pageMargins ok (1 in)', geometry 595×842pt t/b/l/r 72/72/72/72 → 595×842pt t/b/l/r 72/72/72/72, model byte-unchanged; boot margin (1 in) clicked back, geometry values == the boot sectPr: true",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.moderate": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "geometry": {
+     "before": {
+      "b": 72,
+      "h": 842,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 595
+     },
+     "after": {
+      "b": 90,
+      "h": 842,
+      "l": 90,
+      "orient": "portrait",
+      "r": 90,
+      "t": 90,
+      "w": 595
+     }
+    }
+   },
+   "backToBaseline": true,
+   "evidence": "wo-page-wire acts phase (local build): OO's Margins ▸ 1.25\" caption — the leptos panel labels the SAME preset by its inches: opened #page-margins (the panel's only margins surface), clicked .ps-btn[data-margin='1.25 in'] — status 'pageMargins ok (1.25 in)', geometry 595×842pt t/b/l/r 72/72/72/72 → 595×842pt t/b/l/r 90/90/90/90, MODEL MUTATED (pageMargins record: 'portrait\\\"/><w:pgMar w:top=\\\"1440\\\" w:right=\\\"1440\\\" w",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.wide": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "geometry": {
+     "before": {
+      "b": 72,
+      "h": 842,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 595
+     },
+     "after": {
+      "b": 144,
+      "h": 842,
+      "l": 144,
+      "orient": "portrait",
+      "r": 144,
+      "t": 144,
+      "w": 595
+     }
+    }
+   },
+   "backToBaseline": true,
+   "evidence": "wo-page-wire acts phase (local build): OO's Margins ▸ 2\" caption — the leptos panel labels the SAME preset by its inches: opened #page-margins (the panel's only margins surface), clicked .ps-btn[data-margin='2 in'] — status 'pageMargins ok (2 in)', geometry 595×842pt t/b/l/r 72/72/72/72 → 595×842pt t/b/l/r 144/144/144/144, MODEL MUTATED (pageMargins record: '\"portrait\\\"/><w:pgMar w:top=\\\"1440\\\" w:right=\\\"1440\\\" w:bot",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.us-letter": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "geometry": {
+     "before": {
+      "b": 72,
+      "h": 842,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 595
+     },
+     "after": {
+      "b": 72,
+      "h": 792,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 612
+     }
+    }
+   },
+   "backToBaseline": true,
+   "evidence": "wo-page-wire acts phase (local build): opened #page-size (the panel's only size surface), clicked .ps-btn[data-size='Letter'] — status 'pageSize ok (Letter)', geometry 595×842pt t/b/l/r 72/72/72/72 → 612×792pt t/b/l/r 72/72/72/72, MODEL MUTATED (pageSize record: '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"11900\\\" w:h=\\\"16840\\\" w:orient=\\\"portrait\\\"/><w:pgMar w:top=\\' -> '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"15840\\\" w:orient=",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.us-legal": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "geometry": {
+     "before": {
+      "b": 72,
+      "h": 792,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 612
+     },
+     "after": {
+      "b": 72,
+      "h": 1008,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 612
+     }
+    }
+   },
+   "backToBaseline": true,
+   "evidence": "wo-page-wire acts phase (local build): opened #page-size (the panel's only size surface), clicked .ps-btn[data-size='Legal'] — status 'pageSize ok (Legal)', geometry 612×792pt t/b/l/r 72/72/72/72 → 612×1008pt t/b/l/r 72/72/72/72, MODEL MUTATED (pageSize record: '/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"15840\\\" w:orient=\\\"portrait\\\"/><w:pgMar w:top=\\\"1440\\\" w:rig' -> '/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"20160\\\" w:orient=\\\"portrait\\\"/>",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.a4": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "geometry": {
+     "before": {
+      "b": 72,
+      "h": 792,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 612
+     },
+     "after": {
+      "b": 72,
+      "h": 842,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 595
+     }
+    }
+   },
+   "backToBaseline": true,
+   "evidence": "wo-page-wire acts phase (local build): opened #page-size (the panel's only size surface), clicked .ps-btn[data-size='A4'] — status 'pageSize ok (A4)', geometry 612×792pt t/b/l/r 72/72/72/72 → 595×842pt t/b/l/r 72/72/72/72, MODEL MUTATED (pageSize record: '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"15840\\\" w:orient=\\\"portrait\\\"/><w:pgMar w:top=\\' -> '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"11900\\\" w:h=\\\"16840\\\" w:orient=\\\"portra",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.a3": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "geometry": {
+     "before": {
+      "b": 72,
+      "h": 792,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 612
+     },
+     "after": {
+      "b": 72,
+      "h": 1191,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 842
+     }
+    }
+   },
+   "backToBaseline": true,
+   "evidence": "wo-page-wire acts phase (local build): opened #page-size (the panel's only size surface), clicked .ps-btn[data-size='A3'] — status 'pageSize ok (A3)', geometry 612×792pt t/b/l/r 72/72/72/72 → 842×1191pt t/b/l/r 72/72/72/72, MODEL MUTATED (pageSize record: '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"15840\\\" w:orient=\\\"portrait\\\"/><w:pgMar w:top=\\' -> '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"16840\\\" w:h=\\\"23820\\\" w:orient=\\\"portr",
+   "via": "wo-page-wire acts phase (local build)"
   }
  },
  "pageActsProbe": {
-  "at": "2026-12-18T15:06:05.001Z",
+  "at": "2026-12-18T15:12:08.073Z",
   "via": "wo-page-wire acts phase (local build)",
-  "url": "http://127.0.0.1:36855/",
+  "url": "http://127.0.0.1:42285/",
   "serverRepo": "/home/weiss/git/World-Office/server-leptos-port",
   "serverHead": "ce2d035e2c92c9fa1cd8cea8a70eae479b0e5246",
   "build": {
@@ -137,61 +369,79 @@
   "fixture": "rich-fixture.docx",
   "bootGeometry": "no page geometry for document handle 1000",
   "ranKeys": [
-   "page.size",
-   "page.margins",
-   "page.columns",
-   "page.orientation",
-   "page.breaks",
-   "page.line-numbers"
+   "page.narrow",
+   "page.normal",
+   "page.moderate",
+   "page.wide",
+   "page.us-letter",
+   "page.us-legal",
+   "page.a4",
+   "page.a3"
   ],
   "rows": [
    {
-    "row": "page.size",
-    "kind": "panel-open",
-    "mutated": false,
-    "dialog": true,
-    "acked": true,
-    "ms": 4271
-   },
-   {
-    "row": "page.margins",
-    "kind": "panel-open",
-    "mutated": false,
-    "dialog": true,
-    "acked": true,
-    "ms": 3783
-   },
-   {
-    "row": "page.columns",
-    "kind": "dialog-open",
-    "mutated": false,
-    "dialog": true,
-    "acked": true,
-    "ms": 3979
-   },
-   {
-    "row": "page.orientation",
-    "kind": "orient-toggle",
+    "row": "page.narrow",
+    "kind": "margin-preset",
     "mutated": true,
     "dialog": false,
     "acked": true,
-    "ms": 3010
+    "ms": 9444
    },
    {
-    "row": "page.breaks",
-    "kind": "panel-open",
-    "mutated": false,
-    "dialog": true,
-    "acked": true,
-    "ms": 5555
-   },
-   {
-    "row": "page.line-numbers",
-    "kind": "toggle-click",
+    "row": "page.normal",
+    "kind": "margin-preset",
     "mutated": false,
     "dialog": false,
     "acked": true,
-    "ms": 1837
+    "ms": 6413
+   },
+   {
+    "row": "page.moderate",
+    "kind": "margin-preset",
+    "mutated": true,
+    "dialog": false,
+    "acked": true,
+    "ms": 6396
+   },
+   {
+    "row": "page.wide",
+    "kind": "margin-preset",
+    "mutated": true,
+    "dialog": false,
+    "acked": true,
+    "ms": 6399
+   },
+   {
+    "row": "page.us-letter",
+    "kind": "size-preset",
+    "mutated": true,
+    "dialog": false,
+    "acked": true,
+    "ms": 6501
+   },
+   {
+    "row": "page.us-legal",
+    "kind": "size-preset",
+    "mutated": true,
+    "dialog": false,
+    "acked": true,
+    "ms": 6501
+   },
+   {
+    "row": "page.a4",
+    "kind": "size-preset",
+    "mutated": true,
+    "dialog": false,
+    "acked": true,
+    "ms": 6498
+   },
+   {
+    "row": "page.a3",
+    "kind": "size-preset",
+    "mutated": true,
+    "dialog": false,
+    "acked": true,
+    "ms": 6516
    }
   ],
   "restore": {
