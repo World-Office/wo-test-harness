@@ -285,38 +285,14 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **headerfooter.dlg-date-time** [dialog] (1 OO fields) → WO: date-time-dialog
 
 ## page — 54 features (L0:0 L1:31 L3:0)
-- 🔲 L1 **page.wrapping** [control] → WO: Wrapping
 - 🔲 L1 **page.bring-forward** [control] → WO: bring-forward
 - 🔲 L1 **page.send-backward** [control] → WO: send-backward
 - 🔲 L1 **page.align** [control] → WO: Align
 - 🔲 L1 **page.group** [control] → WO: group
 - 🔲 L1 **page.merge-shapes** [control] → WO: merge-shapes
-- 🔲 L1 **page.page-color** [control] → WO: page-color
 - 🔲 L1 **page.normal** [menu-item] → WO: Normal
-- 🔲 L1 **page.narrow** [menu-item] → WO: Narrow
-- 🔲 L1 **page.moderate** [menu-item] → WO: Moderate
-- 🔲 L1 **page.wide** [menu-item] → WO: Wide
-- 🔲 L1 **page.custom-margins** [menu-item] → WO: Custom margins
-- 🔲 L1 **page.us-letter** [menu-item] → WO: Letter
-- 🔲 L1 **page.us-legal** [menu-item] → WO: Legal
-- 🔲 L1 **page.a4** [menu-item] → WO: A4
-- 🔲 L1 **page.a5** [menu-item] → WO: A5
-- 🔲 L1 **page.b5** [menu-item] → WO: B5
-- 🔲 L1 **page.envelope-10** [menu-item] → WO: Envelope #10
-- 🔲 L1 **page.envelope-dl** [menu-item] → WO: Envelope DL
-- 🔲 L1 **page.tabloid** [menu-item] → WO: Tabloid
-- 🔲 L1 **page.a3** [menu-item] → WO: A3
-- 🔲 L1 **page.tabloid-oversize** [menu-item] → WO: Tabloid Oversize
-- 🔲 L1 **page.roc-16k** [menu-item] → WO: ROC 16K
-- 🔲 L1 **page.envelope-choukei-3** [menu-item] → WO: Envelope Choukei 3
-- 🔲 L1 **page.super-b-a3** [menu-item] → WO: Super B/A3
-- 🔲 L1 **page.custom-page-size** [menu-item] → WO: page-size
-- 🔲 L1 **page.one** [menu-item] → WO: One
-- 🔲 L1 **page.two** [menu-item] → WO: Two
-- 🔲 L1 **page.three** [menu-item] → WO: Three
 - 🔲 L1 **page.left** [menu-item] → WO: Left
 - 🔲 L1 **page.right** [menu-item] → WO: Right
-- 🔲 L1 **page.custom-columns** [menu-item] → WO: Custom columns
 - ✅ L2 **page.margins** [control] → WO: Margins
 - ✅ L2 **page.orientation** [control] → WO: Orientation
 - ✅ L2 **page.size** [control] → WO: Size
@@ -324,9 +300,33 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **page.breaks** [control] → WO: Breaks
 - ✅ L2 **page.line-numbers** [control] → WO: toggleLineNumbers
 - ✅ L2 **page.hyphenation** [control] → WO: toggleHyphenation
+- ✅ L2 **page.wrapping** [control] → WO: Wrapping
 - ✅ L2 **page.watermark** [control] → WO: toggleWatermark
+- ✅ L2 **page.page-color** [control] → WO: page-color
 - ✅ L2 **page.colors** [control] → WO: themecolors
 - ✅ L2 **page.last-custom** [menu-item] → WO: Last Custom
+- ✅ L2 **page.narrow** [menu-item] → WO: Narrow
+- ✅ L2 **page.moderate** [menu-item] → WO: Moderate
+- ✅ L2 **page.wide** [menu-item] → WO: Wide
+- ✅ L2 **page.custom-margins** [menu-item] → WO: Custom margins
+- ✅ L2 **page.us-letter** [menu-item] → WO: Letter
+- ✅ L2 **page.us-legal** [menu-item] → WO: Legal
+- ✅ L2 **page.a4** [menu-item] → WO: A4
+- ✅ L2 **page.a5** [menu-item] → WO: A5
+- ✅ L2 **page.b5** [menu-item] → WO: B5
+- ✅ L2 **page.envelope-10** [menu-item] → WO: Envelope #10
+- ✅ L2 **page.envelope-dl** [menu-item] → WO: Envelope DL
+- ✅ L2 **page.tabloid** [menu-item] → WO: Tabloid
+- ✅ L2 **page.a3** [menu-item] → WO: A3
+- ✅ L2 **page.tabloid-oversize** [menu-item] → WO: Tabloid Oversize
+- ✅ L2 **page.roc-16k** [menu-item] → WO: ROC 16K
+- ✅ L2 **page.envelope-choukei-3** [menu-item] → WO: Envelope Choukei 3
+- ✅ L2 **page.super-b-a3** [menu-item] → WO: Super B/A3
+- ✅ L2 **page.custom-page-size** [menu-item] → WO: page-size
+- ✅ L2 **page.one** [menu-item] → WO: One
+- ✅ L2 **page.two** [menu-item] → WO: Two
+- ✅ L2 **page.three** [menu-item] → WO: Three
+- ✅ L2 **page.custom-columns** [menu-item] → WO: Custom columns
 - ✅ L2 **page.none** [menu-item] → WO: toggleHyphenation
 - ✅ L2 **page.automatic** [menu-item] → WO: toggleHyphenation
 - ✅ L2 **page.hyphenation-options** [menu-item] → WO: toggleHyphenation

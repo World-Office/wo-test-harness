@@ -2879,7 +2879,8 @@ print("  L-RESCORE level reconcile: %d dialog rows L4→L1 (NOT SHIPPED on the "
       % (_lr_l4, _lr_l0))
 
 
-# ------------- L0 acts merge (wo-l0-gaps, census-l0-acts.json, 2026-12-17) --
+# ------------- acts merges (wo-l0-gaps / wo-page-wire; census-l0-acts.json
+# 2026-12-17, census-page-acts.json 2026-12-18) --
 # X-L0-PROBE + X-L0-WIRE measured the ledger's two L0 rows and the 18
 # view/statusbar/formatting L1 rows on a LOCAL leptos build (never prod,
 # which serves an older bundle): census/census/census-l0-acts.json, results
@@ -2896,77 +2897,157 @@ print("  L-RESCORE level reconcile: %d dialog rows L4→L1 (NOT SHIPPED on the "
 # controls X-L0-WIRE built and re-probed on server @ 7ebc9fee1, pre-wire
 # absence kept as preWireEvidence) are tagged "wo-l0-gaps" too and judge by
 # the same rule.
-_l0acts_path = HERE / "../census/census-l0-acts.json"
-if not _l0acts_path.exists():
-    raise SystemExit("ledger: %s is missing — the wo-l0-gaps probe artifact is "
-                     "a committed measurement the ledger re-score is built "
-                     "from; restore it (git checkout census/census/"
-                     "census-l0-acts.json) or re-run census/census/"
-                     "census-l0-acts.cjs" % _l0acts_path)
-_l0acts = json.load(open(_l0acts_path)).get("results") or {}
-_l0_promoted = _l0_doc = _l0_covered = 0
-for _fid, _hit in sorted(_l0acts.items()):
-    if "wo-l0-gaps" not in str(_hit.get("via") or ""):
-        continue  # provenance gate: an untagged entry is not this probe's
-    _row = ledger.get(_fid)
-    _eff = str(_hit.get("evidence") or "").strip()
-    if _eff.startswith("wo-l0-gaps"):
-        _eff = _eff.split(": ", 1)[-1]  # the line's own tag is repeated below
-    if len(_eff) > 240:
-        _cut = min((i for i in (_eff.find("clicked"), _eff.find("OPENED"),
-                                _eff.find("opens "), _eff.find("seeded"))
+#
+# X-PAGE-PROBE + X-PAGE-WIRE measured the 38 page.* rows the same way
+# (census/census/census-page-acts.json, every entry provenance-tagged
+# "wo-page-wire …"; the 13 size presets X-PAGE-WIRE built are the wire-phase
+# entries, pre-wire absence kept as preWireEvidence). Page rows are SURFACE
+# controls, so the L0→L1 wrinkle below is honoured for them at L1 too: a
+# wired+acked entry that mutated nothing and opened nothing CONFIRMS the
+# surface level (level kept L1, measured reason on the row) — a row already
+# at L2 whose fresh measurement earns no act is a documented gap instead,
+# never a silent keep. Both merges run through the SAME helper.
+
+_ACT_MARKERS = ("opened", "clicked", "OPENED", "opens ", "seeded")
+
+
+def _acts_effect(hit, tag, cap=240):
+    """The ledger line's effect: the probe's own evidence minus its repeated
+    tag, capped. A long line is sliced from the first act marker so the
+    control and the measured effect stay in the line (the artifact keeps the
+    whole capture — the line names it)."""
+    eff = str(hit.get("evidence") or "").strip()
+    if eff.startswith(tag):
+        eff = eff.split(": ", 1)[-1]  # the line's own tag is repeated below
+    if len(eff) > cap:
+        _cut = min((i for i in (eff.find(m) for m in _ACT_MARKERS)
                     if i >= 0), default=-1)
-        _eff = (_eff[_cut:] if _cut > 0 else _eff).rstrip()
-        if len(_eff) > 240:
-            _eff = _eff[:240].rstrip() + "…"
-    _tag = "wo-l0-gaps census-l0-acts artifact, local leptos build"
-    if _row is None:
-        # variant:<feature> entries measure a SEEDED variant of a row that
-        # exists under its bare id — they refine that row's documentation
-        # (the seeded act is real) but never promote it: the ledger row is
-        # the claim about the bare control, and the bare control refused.
-        if _fid.startswith("variant:") and ledger.get(_fid[len("variant:"):]):
-            _vrow = ledger[_fid[len("variant:"):]]
-            _vrow.setdefault("evidence", []).append(
-                "documented gap (level kept; %s, seeded variant): %s"
-                % (_tag, _eff))
-            _l0_doc += 1
-        continue
-    if _hit.get("mutated") or _hit.get("dialog"):
-        if _row.get("level", 0) >= 2:
-            _l0_covered += 1  # already at/above the level the probe proves
+        eff = (eff[_cut:] if _cut > 0 else eff).rstrip()
+        if len(eff) > cap:
+            eff = eff[:cap].rstrip() + "…"
+    return eff
+
+
+def _load_acts(path, tag, script):
+    """A committed probe artifact is HARD-required: a missing one fails the
+    build loudly instead of silently skipping the re-score it feeds."""
+    if not path.exists():
+        raise SystemExit("ledger: %s is missing — the %s probe artifact is "
+                         "a committed measurement the ledger re-score is built "
+                         "from; restore it (git checkout census/census/"
+                         "%s) or re-run census/census/%s"
+                         % (path, tag, path.name, script))
+    return json.load(open(path)).get("results") or {}
+
+
+def _merge_acts(results, tag, label, cap=240, honour_l1=False):
+    """Fold one provenance-tagged acts artifact into the ledger rows.
+
+    Returns (promoted, confirmed, documented, covered):
+      promoted   — L2 (mutated OR dialog/pane opened) or L0→L1 (wired/acked
+                   surface control: it exists and responds, so it is not
+                   'missing' — no L2 acts claimed)
+      confirmed  — honour_l1 only: an L1 row whose entry is wired+acked but
+                   mutated nothing / opened nothing keeps L1 and carries the
+                   L1-surface line (the measured reason rides on it)
+      documented — level kept, measured reason recorded (no-op, refusal,
+                   unreachable, or an L2+ row whose fresh measurement earned
+                   no act)
+      covered    — already at/above the level the entry earns; the fresh
+                   measurement is still written on the row
+    """
+    promoted = confirmed = documented = covered = 0
+    for fid, hit in sorted(results.items()):
+        if tag not in str(hit.get("via") or ""):
+            continue  # provenance gate: an untagged entry is not this probe's
+        row = ledger.get(fid)
+        eff = _acts_effect(hit, tag, cap)
+        if row is None:
+            # variant:<feature> entries measure a SEEDED variant of a row that
+            # exists under its bare id — they refine that row's documentation
+            # (the seeded act is real) but never promote it: the ledger row is
+            # the claim about the bare control, and the bare control refused.
+            if fid.startswith("variant:") and ledger.get(fid[len("variant:"):]):
+                ledger[fid[len("variant:"):]].setdefault("evidence", []).append(
+                    "documented gap (level kept; %s, seeded variant): %s"
+                    % (label, eff))
+                documented += 1
             continue
-        _prev = _row.get("level")
-        _row["level"] = 2
-        _row.setdefault("evidence", []).append(
-            "L2 acts (%s): %s" % (_tag, _eff))
-        print("  L0 acts merge: %s promoted L%d→L2 (mutated=%s dialog=%s)"
-              % (_fid, _prev, bool(_hit.get("mutated")),
-                 bool(_hit.get("dialog"))))
-        _l0_promoted += 1
-    elif _row.get("level") == 0 and (_hit.get("wired") or _hit.get("acked")):
-        # L0 means the control has NO counterpart in the current editor. A
-        # wired+acked entry proves the opposite: the control exists and
-        # responds (a view-only toggle / status button acts on the VIEW, not
-        # the model or a dialog, so it earns the surface level L1 without
-        # claiming L2 acts). Leaving it at L0 would keep a false "missing"
-        # claim alive.
-        _row["level"] = 1
-        _row.setdefault("evidence", []).append(
-            "L1 surface (wo-l0-gaps census-l0-acts artifact, local leptos "
-            "build): %s" % _eff)
-        print("  L0 acts merge: %s promoted L0→L1 (wired=%s acked=%s — "
-              "view/surface control, no model or dialog act)"
-              % (_fid, bool(_hit.get("wired")), bool(_hit.get("acked"))))
-        _l0_promoted += 1
-    else:
-        _row.setdefault("evidence", []).append(
-            "documented gap (level kept; %s): %s" % (_tag, _eff))
-        _l0_doc += 1
+        if hit.get("mutated") or hit.get("dialog"):
+            if row.get("level", 0) >= 2:
+                # already covered: the level stands on its own evidence; the
+                # fresh measurement is recorded so the row is never left
+                # looking unmeasured by this probe
+                row.setdefault("evidence", []).append(
+                    "already covered (%s; level L%d kept — the fresh "
+                    "measurement earns the level the row already has): %s"
+                    % (label, row.get("level"), eff))
+                covered += 1
+                continue
+            _prev = row.get("level")
+            row["level"] = 2
+            row.setdefault("evidence", []).append(
+                "L2 acts (%s): %s" % (label, eff))
+            print("  %s acts merge: %s promoted L%d→L2 (mutated=%s dialog=%s)"
+                  % (tag, fid, _prev, bool(hit.get("mutated")),
+                     bool(hit.get("dialog"))))
+            promoted += 1
+        elif ((row.get("level") or 0) <= (1 if honour_l1 else 0)
+              and (hit.get("wired") or hit.get("acked"))):
+            # The L0 wrinkle: L0 means the control has NO counterpart in the
+            # current editor. A wired+acked entry proves the opposite: the
+            # control exists and responds (a view-only toggle / status button
+            # / page surface acts on the VIEW, not the model or a dialog, so
+            # it earns the surface level L1 without claiming L2 acts). Leaving
+            # it at L0 would keep a false "missing" claim alive. honour_l1
+            # extends the same honour to a row already at L1: the level is
+            # kept and the surface is CONFIRMED by the fresh measurement.
+            _prev = row.get("level") or 0
+            row["level"] = 1
+            row.setdefault("evidence", []).append(
+                "L1 surface (%s%s): %s"
+                % (label, "" if _prev == 0 else
+                   "; wired/acked surface control — no model or dialog act, level kept L1",
+                   eff))
+            if _prev == 0:
+                print("  %s acts merge: %s promoted L0→L1 (wired=%s acked=%s — "
+                      "view/surface control, no model or dialog act)"
+                      % (tag, fid, bool(hit.get("wired")), bool(hit.get("acked"))))
+                promoted += 1
+            else:
+                print("  %s acts merge: %s L1 surface confirmed (wired=%s "
+                      "acked=%s — no model or dialog act, level kept)"
+                      % (tag, fid, bool(hit.get("wired")), bool(hit.get("acked"))))
+                confirmed += 1
+        else:
+            row.setdefault("evidence", []).append(
+                "documented gap (level kept; %s): %s" % (label, eff))
+            documented += 1
+    return promoted, confirmed, documented, covered
+
+
+_l0acts = _load_acts(HERE / "../census/census-l0-acts.json", "wo-l0-gaps",
+                     "census-l0-acts.cjs")
+_l0_promoted, _l0_confirmed, _l0_doc, _l0_covered = _merge_acts(
+    _l0acts, "wo-l0-gaps",
+    "wo-l0-gaps census-l0-acts artifact, local leptos build")
 print("  L0 acts merge (wo-l0-gaps): %d rows promoted, %d documented gaps "
       "(level kept), %d already covered; the probe's no-ops and unreachables "
       "stay at their level with the measured reason on the row"
       % (_l0_promoted, _l0_doc, _l0_covered))
+
+_pageacts = _load_acts(HERE / "../census/census-page-acts.json", "wo-page-wire",
+                       "census-page-acts.cjs")
+_pg_promoted, _pg_confirmed, _pg_doc, _pg_covered = _merge_acts(
+    _pageacts, "wo-page-wire",
+    "wo-page-wire census-page-acts artifact, local leptos build",
+    cap=360, honour_l1=True)
+print("  page acts merge (wo-page-wire): %d rows promoted, %d L1 surfaces "
+      "confirmed (wired+acked, level kept), %d documented gaps (level kept), "
+      "%d already covered; the probe's no-ops and unreachables stay at their "
+      "level with the measured reason on the row"
+      % (_pg_promoted, _pg_confirmed, _pg_doc, _pg_covered))
+
 
 out = HERE / "ledger.json"
 new_ledger = {"version": 1, "generated": __import__("datetime").datetime.now().isoformat(),
