@@ -382,34 +382,66 @@
    "mutated": true,
    "dialog": true,
    "acked": true,
-   "view": {
-    "prefill": {
-     "preset": "Letter",
-     "width": "21.59",
-     "height": "27.94",
-     "presets": [
+   "wired": true,
+   "via": "wo-page-wire wire phase (local build)",
+   "evidence": "wo-page-wire wire phase (local build): opened #dialog-size via #page-size-dialog — #size-preset offers [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3, custom] (built FROM the engine's paper table), selected 'Tabloid' → the fields prefill 27.94 × 43.18 cm, OK → status 'sizeDialog ok (792 × 1224 pt)', geometry 792×1224pt, MODEL MUTATED; restored",
+   "dialogFields": {
+    "presets": [
+     "A4",
+     "A3",
+     "Letter",
+     "Legal",
+     "A5",
+     "B5",
+     "Envelope #10",
+     "Envelope DL",
+     "Tabloid",
+     "Tabloid Oversize",
+     "ROC 16K",
+     "Envelope Choukei 3",
+     "Super B/A3",
+     "custom"
+    ],
+    "widthCm": "27.94",
+    "heightCm": "43.18"
+   },
+   "acts": [
+    {
+     "preset": "Size dialog (Tabloid via #size-preset)",
+     "key": "page.custom-page-size",
+     "dialogPresetOptions": [
       "A4",
       "A3",
       "Letter",
       "Legal",
+      "A5",
+      "B5",
+      "Envelope #10",
+      "Envelope DL",
+      "Tabloid",
+      "Tabloid Oversize",
+      "ROC 16K",
+      "Envelope Choukei 3",
+      "Super B/A3",
       "custom"
-     ]
-    },
-    "presetAfterTyping": "custom",
-    "geometry": {
-     "b": 72,
-     "h": 708.66,
-     "l": 72,
-     "orient": "portrait",
-     "r": 72,
-     "t": 72,
-     "w": 510.24
+     ],
+     "widthCm": "27.94",
+     "heightCm": "43.18",
+     "status": "sizeDialog ok (792 × 1224 pt)",
+     "geometry": {
+      "b": 72,
+      "h": 1224,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 792
+     },
+     "mutated": true
     }
-   },
-   "modelDiff": "'=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"15840\\\"/><w:pgMar w:top=\\\"1440\\\" w:right=\\\"1440' -> '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"10205\\\" w:h=\\\"14173\\\" w:orient=\\\"portrait\\\"/><w:pgMar w:top=\\'",
-   "backToBaseline": false,
-   "evidence": "wo-page-wire acts phase (local build): seeded a geometry record first (clicked the boot preset Letter — the dialogs refuse on a record-less document: 'sizeDialog failed — the document has no page geometry', measured); clicked #page-size-dialog — OPENED #dialog-size (preset select options A4/A3/Letter/Legal/custom, prefill 21.59×27.94 cm = 'Letter'), typed 18×25 into #size-width/#size-height (preset re-derived to 'cus",
-   "via": "wo-page-wire acts phase (local build)"
+   ],
+   "preWireEvidence": "wo-page-wire acts phase (local build): seeded a geometry record first (clicked the boot preset Letter — the dialogs refuse on a record-less document: 'sizeDialog failed — the document has no page geometry', measured); clicked #page-size-dialog — OPENED #dialog-size (preset select options A4/A3/Letter/Legal/custom, prefill 21.59×27.94 cm = 'Letter'), typed 18×25 into #size-width/#size-height (preset re-derived to 'cus",
+   "preWireVia": "wo-page-wire acts phase (local build)"
   },
   "page.custom-columns": {
    "mutated": true,
@@ -463,76 +495,622 @@
    "via": "wo-page-wire acts phase (local build)"
   },
   "page.a5": {
-   "mutated": false,
+   "mutated": true,
    "dialog": false,
-   "unreachable": true,
-   "acked": false,
-   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'a5' has NO leptos control — wasm string search (A5): A5=99; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknown name falls back to A4, a size the engine does not have is ne",
-   "via": "wo-page-wire acts phase (local build)"
+   "acked": true,
+   "wired": true,
+   "via": "wo-page-wire wire phase (local build)",
+   "evidence": "wo-page-wire wire phase (local build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='A5'] — status 'pageSize ok (A5)', geometry 612×792pt → 419.55×595.3pt t/b/l/r 72/72/72/72 (margins unmoved), canvas 559×794px, MODEL MUTATED (sectPr w:pgSz); restored to Letter after, reload byte-identical: true",
+   "geometry": {
+    "from": {
+     "b": 72,
+     "h": 792,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 612
+    },
+    "to": {
+     "b": 72,
+     "h": 595.3,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 419.55
+    }
+   },
+   "canvas": {
+    "w": 559,
+    "h": 794
+   },
+   "acts": [
+    {
+     "preset": "A5",
+     "key": "page.a5",
+     "from": {
+      "b": 72,
+      "h": 792,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 612
+     },
+     "baselineBytes": 23104,
+     "statusBefore": "ready",
+     "panelOpened": true,
+     "panelSizeButtons": [
+      "A4",
+      "A3",
+      "Letter",
+      "Legal",
+      "A5",
+      "B5",
+      "Envelope #10",
+      "Envelope DL",
+      "Tabloid",
+      "Tabloid Oversize",
+      "ROC 16K",
+      "Envelope Choukei 3",
+      "Super B/A3"
+     ],
+     "status": "pageSize ok (A5)",
+     "geometry": {
+      "b": 72,
+      "h": 595.3,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 419.55
+     },
+     "mutated": true,
+     "canvas": {
+      "w": 559,
+      "h": 794
+     }
+    }
+   ],
+   "preWireEvidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'a5' has NO leptos control — wasm string search (A5): A5=99; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknown name falls back to A4, a size the engine does not have is ne",
+   "preWireVia": "wo-page-wire acts phase (local build)"
   },
   "page.b5": {
-   "mutated": false,
+   "mutated": true,
    "dialog": false,
-   "unreachable": true,
-   "acked": false,
-   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'b5' has NO leptos control — wasm string search (B5): B5=9; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknown name falls back to A4, a size the engine does not have is nev",
-   "via": "wo-page-wire acts phase (local build)"
+   "acked": true,
+   "wired": true,
+   "via": "wo-page-wire wire phase (local build)",
+   "evidence": "wo-page-wire wire phase (local build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='B5'] — status 'pageSize ok (B5)', geometry 419.55×595.3pt → 515.9×728.5pt t/b/l/r 72/72/72/72 (margins unmoved), canvas 688×971px, MODEL MUTATED (sectPr w:pgSz); restored to Letter after, reload byte-identical: true",
+   "geometry": {
+    "from": {
+     "b": 72,
+     "h": 595.3,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 419.55
+    },
+    "to": {
+     "b": 72,
+     "h": 728.5,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 515.9
+    }
+   },
+   "canvas": {
+    "w": 688,
+    "h": 971
+   },
+   "acts": [
+    {
+     "preset": "B5",
+     "key": "page.b5",
+     "from": {
+      "b": 72,
+      "h": 595.3,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 419.55
+     },
+     "baselineBytes": 23125,
+     "statusBefore": "pageSize ok (A5)",
+     "panelOpened": true,
+     "status": "pageSize ok (B5)",
+     "geometry": {
+      "b": 72,
+      "h": 728.5,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 515.9
+     },
+     "mutated": true,
+     "canvas": {
+      "w": 688,
+      "h": 971
+     }
+    }
+   ],
+   "preWireEvidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'b5' has NO leptos control — wasm string search (B5): B5=9; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknown name falls back to A4, a size the engine does not have is nev",
+   "preWireVia": "wo-page-wire acts phase (local build)"
   },
   "page.envelope-10": {
-   "mutated": false,
+   "mutated": true,
    "dialog": false,
-   "unreachable": true,
-   "acked": false,
-   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'envelope-10' has NO leptos control — wasm string search (Envelope 10/Envelope/#10): Envelope 10=0, Envelope=2, #10=2; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknown na",
-   "via": "wo-page-wire acts phase (local build)"
+   "acked": true,
+   "wired": true,
+   "via": "wo-page-wire wire phase (local build)",
+   "evidence": "wo-page-wire wire phase (local build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='Envelope #10'] — status 'pageSize ok (Envelope #10)', geometry 515.9×728.5pt → 297×684pt t/b/l/r 72/72/72/72 (margins unmoved), canvas 396×912px, MODEL MUTATED (sectPr w:pgSz); restored to Letter after, reload byte-identical: true",
+   "geometry": {
+    "from": {
+     "b": 72,
+     "h": 728.5,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 515.9
+    },
+    "to": {
+     "b": 72,
+     "h": 684,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 297
+    }
+   },
+   "canvas": {
+    "w": 396,
+    "h": 912
+   },
+   "acts": [
+    {
+     "preset": "Envelope #10",
+     "key": "page.envelope-10",
+     "from": {
+      "b": 72,
+      "h": 728.5,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 515.9
+     },
+     "baselineBytes": 23126,
+     "statusBefore": "pageSize ok (B5)",
+     "panelOpened": true,
+     "status": "pageSize ok (Envelope #10)",
+     "geometry": {
+      "b": 72,
+      "h": 684,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 297
+     },
+     "mutated": true,
+     "canvas": {
+      "w": 396,
+      "h": 912
+     }
+    }
+   ],
+   "preWireEvidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'envelope-10' has NO leptos control — wasm string search (Envelope 10/Envelope/#10): Envelope 10=0, Envelope=2, #10=2; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknown na",
+   "preWireVia": "wo-page-wire acts phase (local build)"
   },
   "page.envelope-dl": {
-   "mutated": false,
+   "mutated": true,
    "dialog": false,
-   "unreachable": true,
-   "acked": false,
-   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'envelope-dl' has NO leptos control — wasm string search (Envelope DL/DL): Envelope DL=0, DL=9; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknown name falls back to A4, a ",
-   "via": "wo-page-wire acts phase (local build)"
+   "acked": true,
+   "wired": true,
+   "via": "wo-page-wire wire phase (local build)",
+   "evidence": "wo-page-wire wire phase (local build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='Envelope DL'] — status 'pageSize ok (Envelope DL)', geometry 297×684pt → 311.8×623.6pt t/b/l/r 72/72/72/72 (margins unmoved), canvas 416×831px, MODEL MUTATED (sectPr w:pgSz); restored to Letter after, reload byte-identical: true",
+   "geometry": {
+    "from": {
+     "b": 72,
+     "h": 684,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 297
+    },
+    "to": {
+     "b": 72,
+     "h": 623.6,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 311.8
+    }
+   },
+   "canvas": {
+    "w": 416,
+    "h": 831
+   },
+   "acts": [
+    {
+     "preset": "Envelope DL",
+     "key": "page.envelope-dl",
+     "from": {
+      "b": 72,
+      "h": 684,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 297
+     },
+     "baselineBytes": 23125,
+     "statusBefore": "pageSize ok (Envelope #10)",
+     "panelOpened": true,
+     "status": "pageSize ok (Envelope DL)",
+     "geometry": {
+      "b": 72,
+      "h": 623.6,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 311.8
+     },
+     "mutated": true,
+     "canvas": {
+      "w": 416,
+      "h": 831
+     }
+    }
+   ],
+   "preWireEvidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'envelope-dl' has NO leptos control — wasm string search (Envelope DL/DL): Envelope DL=0, DL=9; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknown name falls back to A4, a ",
+   "preWireVia": "wo-page-wire acts phase (local build)"
   },
   "page.tabloid": {
-   "mutated": false,
+   "mutated": true,
    "dialog": false,
-   "unreachable": true,
-   "acked": false,
-   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'tabloid' has NO leptos control — wasm string search (Tabloid): Tabloid=0; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknown name falls back to A4, a size the engine does ",
-   "via": "wo-page-wire acts phase (local build)"
+   "acked": true,
+   "wired": true,
+   "via": "wo-page-wire wire phase (local build)",
+   "evidence": "wo-page-wire wire phase (local build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='Tabloid'] — status 'pageSize ok (Tabloid)', geometry 311.8×623.6pt → 792×1224pt t/b/l/r 72/72/72/72 (margins unmoved), canvas 1056×1632px, MODEL MUTATED (sectPr w:pgSz); restored to Letter after, reload byte-identical: true",
+   "geometry": {
+    "from": {
+     "b": 72,
+     "h": 623.6,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 311.8
+    },
+    "to": {
+     "b": 72,
+     "h": 1224,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 792
+    }
+   },
+   "canvas": {
+    "w": 1056,
+    "h": 1632
+   },
+   "acts": [
+    {
+     "preset": "Tabloid",
+     "key": "page.tabloid",
+     "from": {
+      "b": 72,
+      "h": 623.6,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 311.8
+     },
+     "baselineBytes": 23125,
+     "statusBefore": "pageSize ok (Envelope DL)",
+     "panelOpened": true,
+     "status": "pageSize ok (Tabloid)",
+     "geometry": {
+      "b": 72,
+      "h": 1224,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 792
+     },
+     "mutated": true,
+     "canvas": {
+      "w": 1056,
+      "h": 1632
+     }
+    }
+   ],
+   "preWireEvidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'tabloid' has NO leptos control — wasm string search (Tabloid): Tabloid=0; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknown name falls back to A4, a size the engine does ",
+   "preWireVia": "wo-page-wire acts phase (local build)"
   },
   "page.tabloid-oversize": {
-   "mutated": false,
+   "mutated": true,
    "dialog": false,
-   "unreachable": true,
-   "acked": false,
-   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'tabloid-oversize' has NO leptos control — wasm string search (Tabloid oversize/Oversize): Tabloid oversize=0, Oversize=3; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknow",
-   "via": "wo-page-wire acts phase (local build)"
+   "acked": true,
+   "wired": true,
+   "via": "wo-page-wire wire phase (local build)",
+   "evidence": "wo-page-wire wire phase (local build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='Tabloid Oversize'] — status 'pageSize ok (Tabloid Oversize)', geometry 792×1224pt → 792×1296pt t/b/l/r 72/72/72/72 (margins unmoved), canvas 1056×1728px, MODEL MUTATED (sectPr w:pgSz); restored to Letter after, reload byte-identical: true",
+   "geometry": {
+    "from": {
+     "b": 72,
+     "h": 1224,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 792
+    },
+    "to": {
+     "b": 72,
+     "h": 1296,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 792
+    }
+   },
+   "canvas": {
+    "w": 1056,
+    "h": 1728
+   },
+   "acts": [
+    {
+     "preset": "Tabloid Oversize",
+     "key": "page.tabloid-oversize",
+     "from": {
+      "b": 72,
+      "h": 1224,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 792
+     },
+     "baselineBytes": 23126,
+     "statusBefore": "pageSize ok (Tabloid)",
+     "panelOpened": true,
+     "status": "pageSize ok (Tabloid Oversize)",
+     "geometry": {
+      "b": 72,
+      "h": 1296,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 792
+     },
+     "mutated": true,
+     "canvas": {
+      "w": 1056,
+      "h": 1728
+     }
+    }
+   ],
+   "preWireEvidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'tabloid-oversize' has NO leptos control — wasm string search (Tabloid oversize/Oversize): Tabloid oversize=0, Oversize=3; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknow",
+   "preWireVia": "wo-page-wire acts phase (local build)"
   },
   "page.roc-16k": {
-   "mutated": false,
+   "mutated": true,
    "dialog": false,
-   "unreachable": true,
-   "acked": false,
-   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'roc-16k' has NO leptos control — wasm string search (16K/ROC): 16K=0, ROC=1; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknown name falls back to A4, a size the engine do",
-   "via": "wo-page-wire acts phase (local build)"
+   "acked": true,
+   "wired": true,
+   "via": "wo-page-wire wire phase (local build)",
+   "evidence": "wo-page-wire wire phase (local build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='ROC 16K'] — status 'pageSize ok (ROC 16K)', geometry 792×1296pt → 558.5×779.55pt t/b/l/r 72/72/72/72 (margins unmoved), canvas 745×1039px, MODEL MUTATED (sectPr w:pgSz); restored to Letter after, reload byte-identical: true",
+   "geometry": {
+    "from": {
+     "b": 72,
+     "h": 1296,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 792
+    },
+    "to": {
+     "b": 72,
+     "h": 779.55,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 558.5
+    }
+   },
+   "canvas": {
+    "w": 745,
+    "h": 1039
+   },
+   "acts": [
+    {
+     "preset": "ROC 16K",
+     "key": "page.roc-16k",
+     "from": {
+      "b": 72,
+      "h": 1296,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 792
+     },
+     "baselineBytes": 23126,
+     "statusBefore": "pageSize ok (Tabloid Oversize)",
+     "panelOpened": true,
+     "status": "pageSize ok (ROC 16K)",
+     "geometry": {
+      "b": 72,
+      "h": 779.55,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 558.5
+     },
+     "mutated": true,
+     "canvas": {
+      "w": 745,
+      "h": 1039
+     }
+    }
+   ],
+   "preWireEvidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'roc-16k' has NO leptos control — wasm string search (16K/ROC): 16K=0, ROC=1; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknown name falls back to A4, a size the engine do",
+   "preWireVia": "wo-page-wire acts phase (local build)"
   },
   "page.envelope-choukei-3": {
-   "mutated": false,
+   "mutated": true,
    "dialog": false,
-   "unreachable": true,
-   "acked": false,
-   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'envelope-choukei-3' has NO leptos control — wasm string search (Choukei/Chou): Choukei=0, Chou=0; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknown name falls back to A4,",
-   "via": "wo-page-wire acts phase (local build)"
+   "acked": true,
+   "wired": true,
+   "via": "wo-page-wire wire phase (local build)",
+   "evidence": "wo-page-wire wire phase (local build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='Envelope Choukei 3'] — status 'pageSize ok (Envelope Choukei 3)', geometry 558.5×779.55pt → 340.15×666.15pt t/b/l/r 72/72/72/72 (margins unmoved), canvas 454×888px, MODEL MUTATED (sectPr w:pgSz); restored to Letter after, reload byte-identical: true",
+   "geometry": {
+    "from": {
+     "b": 72,
+     "h": 779.55,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 558.5
+    },
+    "to": {
+     "b": 72,
+     "h": 666.15,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 340.15
+    }
+   },
+   "canvas": {
+    "w": 454,
+    "h": 888
+   },
+   "acts": [
+    {
+     "preset": "Envelope Choukei 3",
+     "key": "page.envelope-choukei-3",
+     "from": {
+      "b": 72,
+      "h": 779.55,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 558.5
+     },
+     "baselineBytes": 23126,
+     "statusBefore": "pageSize ok (ROC 16K)",
+     "panelOpened": true,
+     "status": "pageSize ok (Envelope Choukei 3)",
+     "geometry": {
+      "b": 72,
+      "h": 666.15,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 340.15
+     },
+     "mutated": true,
+     "canvas": {
+      "w": 454,
+      "h": 888
+     }
+    }
+   ],
+   "preWireEvidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'envelope-choukei-3' has NO leptos control — wasm string search (Choukei/Chou): Choukei=0, Chou=0; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknown name falls back to A4,",
+   "preWireVia": "wo-page-wire acts phase (local build)"
   },
   "page.super-b-a3": {
-   "mutated": false,
+   "mutated": true,
    "dialog": false,
-   "unreachable": true,
-   "acked": false,
-   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'super-b-a3' has NO leptos control — wasm string search (Super B/Super): Super B=0, Super=5; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknown name falls back to A4, a siz",
-   "via": "wo-page-wire acts phase (local build)"
+   "acked": true,
+   "wired": true,
+   "via": "wo-page-wire wire phase (local build)",
+   "evidence": "wo-page-wire wire phase (local build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='Super B/A3'] — status 'pageSize ok (Super B/A3)', geometry 340.15×666.15pt → 936×1368pt t/b/l/r 72/72/72/72 (margins unmoved), canvas 1248×1824px, MODEL MUTATED (sectPr w:pgSz); restored to Letter after, reload byte-identical: true",
+   "geometry": {
+    "from": {
+     "b": 72,
+     "h": 666.15,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 340.15
+    },
+    "to": {
+     "b": 72,
+     "h": 1368,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 936
+    }
+   },
+   "canvas": {
+    "w": 1248,
+    "h": 1824
+   },
+   "acts": [
+    {
+     "preset": "Super B/A3",
+     "key": "page.super-b-a3",
+     "from": {
+      "b": 72,
+      "h": 666.15,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 340.15
+     },
+     "baselineBytes": 23125,
+     "statusBefore": "pageSize ok (Envelope Choukei 3)",
+     "panelOpened": true,
+     "status": "pageSize ok (Super B/A3)",
+     "geometry": {
+      "b": 72,
+      "h": 1368,
+      "l": 72,
+      "orient": "portrait",
+      "r": 72,
+      "t": 72,
+      "w": 936
+     },
+     "mutated": true,
+     "canvas": {
+      "w": 1248,
+      "h": 1824
+     }
+    }
+   ],
+   "preWireEvidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'super-b-a3' has NO leptos control — wasm string search (Super B/Super): Super B=0, Super=5; the panel's size presets are exactly [A4, A3, Letter, Legal], the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom] (page_setup.rs SIZES: the engine's paper table is A4/A3/Letter/Legal only — an unknown name falls back to A4, a siz",
+   "preWireVia": "wo-page-wire acts phase (local build)"
   },
   "page.left": {
    "mutated": false,
@@ -760,6 +1338,13 @@
    "finalReloadModelIdentical": true,
    "note": "reload model byte-identical to the pre-run boot model"
   },
-  "pageErrors": []
+  "pageErrors": [],
+  "postWire": {
+   "via": "wo-page-wire wire phase (local build)",
+   "server_head": "v1.0.0-379-g14e46a1db",
+   "wasm_bytes": 7803719,
+   "js_bytes": 188978,
+   "artifact": "tests/parity/page-wire-results.json"
+  }
  }
 }
