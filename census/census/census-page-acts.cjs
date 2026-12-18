@@ -656,6 +656,21 @@ let page;
       }
       // ── the DD-PAGE margins dialog ──────────────────────────────────────
       case "margins-dialog": {
+        // MEASURED: the DD-PAGE dialogs refuse on a record-less document
+        // ("marginsDialog failed — the document has no page geometry" — the
+        // boot fixture carries no page-setup record). Seed one the only honest
+        // way — a real preset click that writes the boot values — then the act.
+        let seeded = "";
+        if (!geomVals(await geom())) {
+          // a click equal to the boot margin is a measured no-op (it composes
+          // the same geometry and no record lands) — seed with a DIFFERENT
+          // real preset click, one that verifiably creates the record
+          const r = await clickMarginVerified("0.5 in", 36);
+          seeded = "seeded a geometry record first (clicked the 0.5 in preset: " +
+            (r.applied ? "record applied" : "DID NOT APPLY") +
+            " — the dialogs refuse on a record-less document: 'marginsDialog failed — the document has " +
+            "no page geometry', measured); ";
+        }
         if (!(await clickId("#" + row.id)))
           return entry({ evidence: cut(PROBE_TAG + ": #" + row.id + " NOT in the DOM (status '" + st1 + "')") });
         await sleep(650);
@@ -700,7 +715,7 @@ let page;
           view: { prefill, geometry: safeJson(g2) },
           modelDiff: mutated ? firstDiff(m1, m2) : "",
           backToBaseline: (await model()) === m1,
-          evidence: cut(PROBE_TAG + ": clicked #" + row.id + " — OPENED #dialog-margins (prefill t/b/l/r " +
+          evidence: cut(PROBE_TAG + ": " + seeded + "clicked #" + row.id + " — OPENED #dialog-margins (prefill t/b/l/r " +
             prefill.top + "/" + prefill.bottom + "/" + prefill.left + "/" + prefill.right + " cm, orientation " +
             prefill.orient + "), typed 3 cm into #margins-top, clicked #dialog-ok — status '" + s2 +
             "', geometry " + shortGeom(g1) + " → " + shortGeom(g2) +
@@ -710,6 +725,13 @@ let page;
       }
       // ── the DD-PAGE size dialog ─────────────────────────────────────────
       case "size-dialog": {
+        let seeded = "";
+        if (!geomVals(await geom())) {
+          const r = await restoreSize();
+          seeded = "seeded a geometry record first (clicked the boot preset " + r.name +
+            " — the dialogs refuse on a record-less document: 'sizeDialog failed — the document has no " +
+            "page geometry', measured); ";
+        }
         if (!(await clickId("#" + row.id)))
           return entry({ evidence: cut(PROBE_TAG + ": #" + row.id + " NOT in the DOM (status '" + st1 + "')") });
         await sleep(650);
@@ -754,7 +776,7 @@ let page;
           view: { prefill, presetAfterTyping: presetNow, geometry: safeJson(g2) },
           modelDiff: mutated ? firstDiff(m1, m2) : "",
           backToBaseline: (await model()) === m1,
-          evidence: cut(PROBE_TAG + ": clicked #" + row.id + " — OPENED #dialog-size (preset select options " +
+          evidence: cut(PROBE_TAG + ": " + seeded + "clicked #" + row.id + " — OPENED #dialog-size (preset select options " +
             prefill.presets.join("/") + ", prefill " + prefill.width + "×" + prefill.height + " cm = '" +
             prefill.preset + "'), typed 18×25 into #size-width/#size-height (preset re-derived to '" +
             presetNow + "'), clicked #dialog-ok — status '" + s2 + "', geometry " + shortGeom(g1) + " → " +

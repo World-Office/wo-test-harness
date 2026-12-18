@@ -350,12 +350,123 @@
    "backToBaseline": true,
    "evidence": "wo-page-wire acts phase (local build): opened #page-size (the panel's only size surface), clicked .ps-btn[data-size='A3'] — status 'pageSize ok (A3)', geometry 612×792pt t/b/l/r 72/72/72/72 → 842×1191pt t/b/l/r 72/72/72/72, MODEL MUTATED (pageSize record: '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"15840\\\" w:orient=\\\"portrait\\\"/><w:pgMar w:top=\\' -> '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"16840\\\" w:h=\\\"23820\\\" w:orient=\\\"portr",
    "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.custom-margins": {
+   "mutated": true,
+   "dialog": true,
+   "acked": true,
+   "view": {
+    "prefill": {
+     "top": "1.27",
+     "bottom": "1.27",
+     "left": "1.27",
+     "right": "1.27",
+     "orient": "portrait"
+    },
+    "geometry": {
+     "b": 36,
+     "h": 842,
+     "l": 36,
+     "orient": "portrait",
+     "r": 36,
+     "t": 85.04,
+     "w": 595
+    }
+   },
+   "modelDiff": "'=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"15840\\\"/><w:pgMar w:top=\\\"1440\\\" w:right=\\\"1440' -> '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"11900\\\" w:h=\\\"16840\\\" w:orient=\\\"portrait\\\"/><w:pgMar w:top=\\'",
+   "backToBaseline": false,
+   "evidence": "wo-page-wire acts phase (local build): seeded a geometry record first (clicked the 0.5 in preset: record applied — the dialogs refuse on a record-less document: 'marginsDialog failed — the document has no page geometry', measured); clicked #page-margins-dialog — OPENED #dialog-margins (prefill t/b/l/r 1.27/1.27/1.27/1.27 cm, orientation portrait), typed 3 cm into #margins-top, clicked #dialog-ok — status 'marginsDial",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.custom-page-size": {
+   "mutated": true,
+   "dialog": true,
+   "acked": true,
+   "view": {
+    "prefill": {
+     "preset": "Letter",
+     "width": "21.59",
+     "height": "27.94",
+     "presets": [
+      "A4",
+      "A3",
+      "Letter",
+      "Legal",
+      "custom"
+     ]
+    },
+    "presetAfterTyping": "custom",
+    "geometry": {
+     "b": 72,
+     "h": 708.66,
+     "l": 72,
+     "orient": "portrait",
+     "r": 72,
+     "t": 72,
+     "w": 510.24
+    }
+   },
+   "modelDiff": "'=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"15840\\\"/><w:pgMar w:top=\\\"1440\\\" w:right=\\\"1440' -> '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"10205\\\" w:h=\\\"14173\\\" w:orient=\\\"portrait\\\"/><w:pgMar w:top=\\'",
+   "backToBaseline": false,
+   "evidence": "wo-page-wire acts phase (local build): seeded a geometry record first (clicked the boot preset Letter — the dialogs refuse on a record-less document: 'sizeDialog failed — the document has no page geometry', measured); clicked #page-size-dialog — OPENED #dialog-size (preset select options A4/A3/Letter/Legal/custom, prefill 21.59×27.94 cm = 'Letter'), typed 18×25 into #size-width/#size-height (preset re-derived to 'cus",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.custom-columns": {
+   "mutated": true,
+   "dialog": true,
+   "acked": true,
+   "view": {
+    "prefill": {
+     "count": "1",
+     "equal": true,
+     "spacing": "1.27",
+     "divider": false
+    },
+    "geometryAfter": "no page geometry for document handle 1000"
+   },
+   "modelDiff": "'tter=\\\"0\\\"/><w:cols w:space=\\\"720\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sectPr>\",\"sdt_wra' -> 'tter=\\\"0\\\"/><w:cols w:space=\\\"851\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sectPr>\",\"sdt_wra'",
+   "backToBaseline": false,
+   "evidence": "wo-page-wire acts phase (local build): clicked #columns — OPENED #dialog-columns (prefill count 1, equal=true, spacing 1.27 cm, divider=false), unchecked Equal-column-width, typed 1.5 cm into #columns-spacing, clicked #dialog-ok — status 'columnsDialog ok (1 columns)', geometry no page geometry for document handle 100 → no page geometry for document handle 100, MODEL MUTATED ('tter=\\\"0\\\"/><w:cols w:space=\\\"720\\\"/><w:",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.one": {
+   "mutated": true,
+   "dialog": true,
+   "acked": true,
+   "view": {
+    "geometryAfter": "no page geometry for document handle 1000"
+   },
+   "modelDiff": "'tter=\\\"0\\\"/><w:cols w:space=\\\"851\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sectPr>\",\"sdt_wra' -> 'tter=\\\"0\\\"/><w:cols w:space=\\\"720\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sectPr>\",\"sdt_wra'",
+   "evidence": "wo-page-wire acts phase (local build): opened #columns (the dialog is the menu:Columns surface), selected '1' in #columns-count (options 1/2/3), clicked #dialog-ok — status 'columnsDialog ok (1 columns)', geometry no page geometry for document handle 100 → no page geometry for document handle 100, MODEL MUTATED ('tter=\\\"0\\\"/><w:cols w:space=\\\"851\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sectPr>\",\"sdt_wra' -> 'tter=\\\"0\\",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.two": {
+   "mutated": true,
+   "dialog": true,
+   "acked": true,
+   "view": {
+    "geometryAfter": "no page geometry for document handle 1000"
+   },
+   "modelDiff": "'0\\\" w:gutter=\\\"0\\\"/><w:cols w:space=\\\"720\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sectPr>\",' -> '0\\\" w:gutter=\\\"0\\\"/><w:cols w:num=\\\"2\\\" w:space=\\\"720\\\"/><w:docGrid w:linePitch=\\\"360\\\"/><'",
+   "evidence": "wo-page-wire acts phase (local build): opened #columns (the dialog is the menu:Columns surface), selected '2' in #columns-count (options 1/2/3), clicked #dialog-ok — status 'columnsDialog ok (2 columns)', geometry no page geometry for document handle 100 → no page geometry for document handle 100, MODEL MUTATED ('0\\\" w:gutter=\\\"0\\\"/><w:cols w:space=\\\"720\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sectPr>\",' -> '0\\\" w:gut",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.three": {
+   "mutated": true,
+   "dialog": true,
+   "acked": true,
+   "view": {
+    "geometryAfter": "no page geometry for document handle 1000"
+   },
+   "modelDiff": "'gutter=\\\"0\\\"/><w:cols w:num=\\\"2\\\" w:space=\\\"720\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sec' -> 'gutter=\\\"0\\\"/><w:cols w:num=\\\"3\\\" w:space=\\\"720\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sec'",
+   "evidence": "wo-page-wire acts phase (local build): opened #columns (the dialog is the menu:Columns surface), selected '3' in #columns-count (options 1/2/3), clicked #dialog-ok — status 'columnsDialog ok (3 columns)', geometry no page geometry for document handle 100 → no page geometry for document handle 100, MODEL MUTATED ('gutter=\\\"0\\\"/><w:cols w:num=\\\"2\\\" w:space=\\\"720\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sec' -> 'gutter=\\\"",
+   "via": "wo-page-wire acts phase (local build)"
   }
  },
  "pageActsProbe": {
-  "at": "2026-12-18T15:12:08.073Z",
+  "at": "2026-12-18T15:16:24.124Z",
   "via": "wo-page-wire acts phase (local build)",
-  "url": "http://127.0.0.1:42285/",
+  "url": "http://127.0.0.1:35247/",
   "serverRepo": "/home/weiss/git/World-Office/server-leptos-port",
   "serverHead": "ce2d035e2c92c9fa1cd8cea8a70eae479b0e5246",
   "build": {
@@ -369,79 +480,16 @@
   "fixture": "rich-fixture.docx",
   "bootGeometry": "no page geometry for document handle 1000",
   "ranKeys": [
-   "page.narrow",
-   "page.normal",
-   "page.moderate",
-   "page.wide",
-   "page.us-letter",
-   "page.us-legal",
-   "page.a4",
-   "page.a3"
+   "page.custom-margins"
   ],
   "rows": [
    {
-    "row": "page.narrow",
-    "kind": "margin-preset",
+    "row": "page.custom-margins",
+    "kind": "margins-dialog",
     "mutated": true,
-    "dialog": false,
+    "dialog": true,
     "acked": true,
-    "ms": 9444
-   },
-   {
-    "row": "page.normal",
-    "kind": "margin-preset",
-    "mutated": false,
-    "dialog": false,
-    "acked": true,
-    "ms": 6413
-   },
-   {
-    "row": "page.moderate",
-    "kind": "margin-preset",
-    "mutated": true,
-    "dialog": false,
-    "acked": true,
-    "ms": 6396
-   },
-   {
-    "row": "page.wide",
-    "kind": "margin-preset",
-    "mutated": true,
-    "dialog": false,
-    "acked": true,
-    "ms": 6399
-   },
-   {
-    "row": "page.us-letter",
-    "kind": "size-preset",
-    "mutated": true,
-    "dialog": false,
-    "acked": true,
-    "ms": 6501
-   },
-   {
-    "row": "page.us-legal",
-    "kind": "size-preset",
-    "mutated": true,
-    "dialog": false,
-    "acked": true,
-    "ms": 6501
-   },
-   {
-    "row": "page.a4",
-    "kind": "size-preset",
-    "mutated": true,
-    "dialog": false,
-    "acked": true,
-    "ms": 6498
-   },
-   {
-    "row": "page.a3",
-    "kind": "size-preset",
-    "mutated": true,
-    "dialog": false,
-    "acked": true,
-    "ms": 6516
+    "ms": 8611
    }
   ],
   "restore": {
