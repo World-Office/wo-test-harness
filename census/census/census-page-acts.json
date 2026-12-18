@@ -461,12 +461,100 @@
    "modelDiff": "'gutter=\\\"0\\\"/><w:cols w:num=\\\"2\\\" w:space=\\\"720\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sec' -> 'gutter=\\\"0\\\"/><w:cols w:num=\\\"3\\\" w:space=\\\"720\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sec'",
    "evidence": "wo-page-wire acts phase (local build): opened #columns (the dialog is the menu:Columns surface), selected '3' in #columns-count (options 1/2/3), clicked #dialog-ok — status 'columnsDialog ok (3 columns)', geometry no page geometry for document handle 100 → no page geometry for document handle 100, MODEL MUTATED ('gutter=\\\"0\\\"/><w:cols w:num=\\\"2\\\" w:space=\\\"720\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sec' -> 'gutter=\\\"",
    "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.a5": {
+   "mutated": false,
+   "dialog": false,
+   "unreachable": true,
+   "acked": false,
+   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'a5' has NO leptos control — the panel's size presets are exactly [A4, A3, Letter, Legal] (page_setup.rs SIZES: 'the engine's PAGE_SIZES_PT table — A4, A3, Letter, Legal; an unknown name falls back to A4, so a size the engine does not have is never offered'), the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom]; DOM name ",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.b5": {
+   "mutated": false,
+   "dialog": false,
+   "unreachable": true,
+   "acked": false,
+   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'b5' has NO leptos control — the panel's size presets are exactly [A4, A3, Letter, Legal] (page_setup.rs SIZES: 'the engine's PAGE_SIZES_PT table — A4, A3, Letter, Legal; an unknown name falls back to A4, so a size the engine does not have is never offered'), the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom]; DOM name ",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.envelope-10": {
+   "mutated": false,
+   "dialog": false,
+   "unreachable": true,
+   "acked": false,
+   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'envelope-10' has NO leptos control — the panel's size presets are exactly [A4, A3, Letter, Legal] (page_setup.rs SIZES: 'the engine's PAGE_SIZES_PT table — A4, A3, Letter, Legal; an unknown name falls back to A4, so a size the engine does not have is never offered'), the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom]; ",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.envelope-dl": {
+   "mutated": false,
+   "dialog": false,
+   "unreachable": true,
+   "acked": false,
+   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'envelope-dl' has NO leptos control — the panel's size presets are exactly [A4, A3, Letter, Legal] (page_setup.rs SIZES: 'the engine's PAGE_SIZES_PT table — A4, A3, Letter, Legal; an unknown name falls back to A4, so a size the engine does not have is never offered'), the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom]; ",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.tabloid": {
+   "mutated": false,
+   "dialog": false,
+   "unreachable": true,
+   "acked": false,
+   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'tabloid' has NO leptos control — the panel's size presets are exactly [A4, A3, Letter, Legal] (page_setup.rs SIZES: 'the engine's PAGE_SIZES_PT table — A4, A3, Letter, Legal; an unknown name falls back to A4, so a size the engine does not have is never offered'), the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom]; DOM ",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.tabloid-oversize": {
+   "mutated": false,
+   "dialog": false,
+   "unreachable": true,
+   "acked": false,
+   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'tabloid-oversize' has NO leptos control — the panel's size presets are exactly [A4, A3, Letter, Legal] (page_setup.rs SIZES: 'the engine's PAGE_SIZES_PT table — A4, A3, Letter, Legal; an unknown name falls back to A4, so a size the engine does not have is never offered'), the size dialog's #size-preset select offers [A4, A3, Letter, Legal, cust",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.roc-16k": {
+   "mutated": false,
+   "dialog": false,
+   "unreachable": true,
+   "acked": false,
+   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'roc-16k' has NO leptos control — the panel's size presets are exactly [A4, A3, Letter, Legal] (page_setup.rs SIZES: 'the engine's PAGE_SIZES_PT table — A4, A3, Letter, Legal; an unknown name falls back to A4, so a size the engine does not have is never offered'), the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom]; DOM ",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.envelope-choukei-3": {
+   "mutated": false,
+   "dialog": false,
+   "unreachable": true,
+   "acked": false,
+   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'envelope-choukei-3' has NO leptos control — the panel's size presets are exactly [A4, A3, Letter, Legal] (page_setup.rs SIZES: 'the engine's PAGE_SIZES_PT table — A4, A3, Letter, Legal; an unknown name falls back to A4, so a size the engine does not have is never offered'), the size dialog's #size-preset select offers [A4, A3, Letter, Legal, cu",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.super-b-a3": {
+   "mutated": false,
+   "dialog": false,
+   "unreachable": true,
+   "acked": false,
+   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Size menu item 'super-b-a3' has NO leptos control — the panel's size presets are exactly [A4, A3, Letter, Legal] (page_setup.rs SIZES: 'the engine's PAGE_SIZES_PT table — A4, A3, Letter, Legal; an unknown name falls back to A4, so a size the engine does not have is never offered'), the size dialog's #size-preset select offers [A4, A3, Letter, Legal, custom]; D",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.left": {
+   "mutated": false,
+   "dialog": false,
+   "unreachable": true,
+   "acked": false,
+   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Columns ▸ 'left' (the one-wide-column-left/right layout) has NO leptos control — #dialog-columns' #columns-count select offers exactly [1, 2, 3] (columns.rs COUNTS = 1/2/3; no left/right variant), and the dialog's other fields (width/spacing/divider) carry no one-side layout either; wasm string search 'left column'=0 hits — nothing to click: the OO one-side co",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.right": {
+   "mutated": false,
+   "dialog": false,
+   "unreachable": true,
+   "acked": false,
+   "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Columns ▸ 'right' (the one-wide-column-left/right layout) has NO leptos control — #dialog-columns' #columns-count select offers exactly [1, 2, 3] (columns.rs COUNTS = 1/2/3; no left/right variant), and the dialog's other fields (width/spacing/divider) carry no one-side layout either; wasm string search 'left column'=0 hits — nothing to click: the OO one-side c",
+   "via": "wo-page-wire acts phase (local build)"
   }
  },
  "pageActsProbe": {
-  "at": "2026-12-18T15:16:24.124Z",
+  "at": "2026-12-18T15:17:59.150Z",
   "via": "wo-page-wire acts phase (local build)",
-  "url": "http://127.0.0.1:35247/",
+  "url": "http://127.0.0.1:34579/",
   "serverRepo": "/home/weiss/git/World-Office/server-leptos-port",
   "serverHead": "ce2d035e2c92c9fa1cd8cea8a70eae479b0e5246",
   "build": {
@@ -480,16 +568,61 @@
   "fixture": "rich-fixture.docx",
   "bootGeometry": "no page geometry for document handle 1000",
   "ranKeys": [
-   "page.custom-margins"
+   "page.b5",
+   "page.envelope-10",
+   "page.envelope-dl",
+   "page.tabloid-oversize",
+   "page.roc-16k",
+   "page.super-b-a3"
   ],
   "rows": [
    {
-    "row": "page.custom-margins",
-    "kind": "margins-dialog",
-    "mutated": true,
-    "dialog": true,
-    "acked": true,
-    "ms": 8611
+    "row": "page.b5",
+    "kind": "absent-size",
+    "mutated": false,
+    "dialog": false,
+    "acked": null,
+    "ms": 4643
+   },
+   {
+    "row": "page.envelope-10",
+    "kind": "absent-size",
+    "mutated": false,
+    "dialog": false,
+    "acked": null,
+    "ms": 3272
+   },
+   {
+    "row": "page.envelope-dl",
+    "kind": "absent-size",
+    "mutated": false,
+    "dialog": false,
+    "acked": null,
+    "ms": 3260
+   },
+   {
+    "row": "page.tabloid-oversize",
+    "kind": "absent-size",
+    "mutated": false,
+    "dialog": false,
+    "acked": null,
+    "ms": 3285
+   },
+   {
+    "row": "page.roc-16k",
+    "kind": "absent-size",
+    "mutated": false,
+    "dialog": false,
+    "acked": null,
+    "ms": 3261
+   },
+   {
+    "row": "page.super-b-a3",
+    "kind": "absent-size",
+    "mutated": false,
+    "dialog": false,
+    "acked": null,
+    "ms": 3283
    }
   ],
   "restore": {

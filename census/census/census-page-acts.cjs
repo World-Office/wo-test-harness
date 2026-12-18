@@ -1173,6 +1173,9 @@ let page;
         b.getAttribute(a) || b.textContent.trim()), attrName);
   }
   async function dlgPresetOptions() {
+    // MEASURED: the size dialog refuses to open on a record-less document —
+    // seed the record with one real margin-preset click before enumerating
+    if (!geomVals(await geom())) await clickMarginVerified("0.5 in", 36);
     if (!(await clickId("#page-size-dialog", 3000))) return [];
     await sleep(500);
     const opts = await page.evaluate(() =>
