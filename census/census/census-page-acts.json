@@ -549,12 +549,134 @@
    "acked": false,
    "evidence": "wo-page-wire acts phase (local build) absence probe: OO's Columns ▸ 'right' (the one-wide-column-left/right layout) has NO leptos control — #dialog-columns' #columns-count select offers exactly [1, 2, 3] (columns.rs COUNTS = 1/2/3; no left/right variant), and the dialog's other fields (width/spacing/divider) carry no one-side layout either; wasm string search 'left column'=0 hits — nothing to click: the OO one-side c",
    "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.wrapping": {
+   "mutated": false,
+   "dialog": true,
+   "acked": true,
+   "view": {
+    "shapesBefore": {
+     "n": 0,
+     "sel": [],
+     "rects": []
+    },
+    "shapesAfter": {
+     "n": 0,
+     "sel": [],
+     "rects": []
+    }
+   },
+   "modelDiff": "",
+   "backToBaseline": true,
+   "evidence": "wo-page-wire acts phase (local build): seeded 1 shape (0 in tree, selected , wrap []), clicked #wrapping — OPENED #ops-shapes (placeholder 'square, tight, through, top-and-bottom, none or inline'), typed 'tight' into #shapes-value, clicked #shapes-apply — status 'wrapping ok (text tight-wraps the selected shape or floating image)', model byte-unchanged; 'square' applied back, model restored: true",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.bring-forward": {
+   "mutated": false,
+   "dialog": false,
+   "evidence": "wo-page-wire acts phase (local build): seeded a shape but NONE is selected (info {\"n\":0,\"sel\":[],\"rects\":[]}) — the op target is the selection",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.send-backward": {
+   "mutated": false,
+   "dialog": false,
+   "evidence": "wo-page-wire acts phase (local build): seeded a shape but NONE is selected (info {\"n\":0,\"sel\":[],\"rects\":[]}) — the op target is the selection",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.align": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "shapesBefore": {
+     "n": 0,
+     "sel": [],
+     "rects": []
+    },
+    "shapesAfter": {
+     "n": 0,
+     "sel": [],
+     "rects": []
+    }
+   },
+   "modelDiff": "",
+   "evidence": "wo-page-wire acts phase (local build): seeded 2 shapes (tree 0, selected , offsets x [] — the insert convention puts every shape at offset_x 0), clicked #align (a bare click carries the op's 'left' default) — status 'alignObjects ok (aligned the selected shapes to the left edge)', model byte-unchanged — the selected shape already sits on the left edge the bare 'left' align shares (offset_x 0 for every insert), so the",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.group": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "twoSelected": false,
+    "shapesBefore": {
+     "n": 0,
+     "sel": [],
+     "rects": []
+    },
+    "shapesAfter": {
+     "n": 0,
+     "sel": [],
+     "rects": []
+    },
+    "shiftClick": {
+     "ok": false,
+     "how": "no shapes in the tree"
+    }
+   },
+   "modelDiff": "",
+   "evidence": "wo-page-wire acts phase (local build): seeded 2 shapes; selection  of 0 (Shift-click FAILED: no shapes in the tree — the one-insert selection stands), clicked #group — status 'groupObjects ok (grouped the selected shapes into one unit)', model byte-unchanged — the engine's group op is a documented no-op below two selected shapes (shapes.rs: 'One selected shape is a no-op Ok')",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.merge-shapes": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "twoSelected": false,
+    "shapesBefore": {
+     "n": 0,
+     "sel": [],
+     "rects": []
+    },
+    "shapesAfter": {
+     "n": 0,
+     "sel": [],
+     "rects": []
+    },
+    "shiftClick": {
+     "ok": false,
+     "how": "no shapes in the tree"
+    }
+   },
+   "modelDiff": "",
+   "evidence": "wo-page-wire acts phase (local build): seeded 2 shapes; selection  of 0 (Shift-click FAILED: no shapes in the tree — the one-insert selection stands), clicked #merge-shapes — status 'mergeShapes ok (merged the selected shapes into one shape)', model byte-unchanged — the engine's merge-shapes op is a documented no-op below two selected shapes (shapes.rs: 'One selected shape is a no-op Ok')",
+   "via": "wo-page-wire acts phase (local build)"
+  },
+  "page.page-color": {
+   "mutated": false,
+   "dialog": true,
+   "acked": false,
+   "view": {
+    "swatches": [
+     "C00000",
+     "ED7D31",
+     "FFC000",
+     "70AD47",
+     "4472C4",
+     "7030A0",
+     "A5A5A5",
+     "000000"
+    ]
+   },
+   "evidence": "wo-page-wire acts phase (local build): clicked #page-color — OPENED #ops-page-decor (8+ .pd-sw swatches: C00000, ED7D31, FFC000, 70AD47, 4472C4, 7030A0…), clicked the first swatch — status 'pageColor failed — the engine has no page background — a page color is <w:background> in document.xml, which the model does not keep yet', model byte-unchanged — the engine's set-page-color refuses (page-decor.rs: the swatches rep",
+   "via": "wo-page-wire acts phase (local build)"
   }
  },
  "pageActsProbe": {
-  "at": "2026-12-18T15:19:37.480Z",
+  "at": "2026-12-18T15:20:19.291Z",
   "via": "wo-page-wire acts phase (local build)",
-  "url": "http://127.0.0.1:37131/",
+  "url": "http://127.0.0.1:41355/",
   "serverRepo": "/home/weiss/git/World-Office/server-leptos-port",
   "serverHead": "ce2d035e2c92c9fa1cd8cea8a70eae479b0e5246",
   "build": {
@@ -568,88 +690,70 @@
   "fixture": "rich-fixture.docx",
   "bootGeometry": "no page geometry for document handle 1000",
   "ranKeys": [
-   "page.a5",
-   "page.b5",
-   "page.envelope-10",
-   "page.envelope-dl",
-   "page.tabloid",
-   "page.tabloid-oversize",
-   "page.roc-16k",
-   "page.envelope-choukei-3",
-   "page.super-b-a3"
+   "page.wrapping",
+   "page.bring-forward",
+   "page.send-backward",
+   "page.align",
+   "page.group",
+   "page.merge-shapes",
+   "page.page-color"
   ],
   "rows": [
    {
-    "row": "page.a5",
-    "kind": "absent-size",
+    "row": "page.wrapping",
+    "kind": "wrapping",
     "mutated": false,
-    "dialog": false,
-    "acked": null,
-    "ms": 4608
+    "dialog": true,
+    "acked": true,
+    "ms": 7543
    },
    {
-    "row": "page.b5",
-    "kind": "absent-size",
+    "row": "page.bring-forward",
+    "kind": "shape-zorder",
     "mutated": false,
     "dialog": false,
     "acked": null,
-    "ms": 3302
+    "ms": 3077
    },
    {
-    "row": "page.envelope-10",
-    "kind": "absent-size",
+    "row": "page.send-backward",
+    "kind": "shape-zorder",
     "mutated": false,
     "dialog": false,
     "acked": null,
-    "ms": 3268
+    "ms": 3067
    },
    {
-    "row": "page.envelope-dl",
-    "kind": "absent-size",
+    "row": "page.align",
+    "kind": "shape-align",
     "mutated": false,
     "dialog": false,
-    "acked": null,
-    "ms": 3262
+    "acked": true,
+    "ms": 5044
    },
    {
-    "row": "page.tabloid",
-    "kind": "absent-size",
+    "row": "page.group",
+    "kind": "shape-pair",
     "mutated": false,
     "dialog": false,
-    "acked": null,
-    "ms": 3262
+    "acked": true,
+    "ms": 5073
    },
    {
-    "row": "page.tabloid-oversize",
-    "kind": "absent-size",
+    "row": "page.merge-shapes",
+    "kind": "shape-pair",
     "mutated": false,
     "dialog": false,
-    "acked": null,
-    "ms": 3271
+    "acked": true,
+    "ms": 5050
    },
    {
-    "row": "page.roc-16k",
-    "kind": "absent-size",
+    "row": "page.page-color",
+    "kind": "page-color",
     "mutated": false,
-    "dialog": false,
+    "dialog": true,
     "acked": null,
-    "ms": 3261
-   },
-   {
-    "row": "page.envelope-choukei-3",
-    "kind": "absent-size",
-    "mutated": false,
-    "dialog": false,
-    "acked": null,
-    "ms": 3266
-   },
-   {
-    "row": "page.super-b-a3",
-    "kind": "absent-size",
-    "mutated": false,
-    "dialog": false,
-    "acked": null,
-    "ms": 3265
+    "ms": 4569
    }
   ],
   "restore": {

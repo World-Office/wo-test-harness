@@ -1248,9 +1248,11 @@ let page;
     return null;
   }
   async function seedShapes(n) {
-    // #insert-shape lives on the Draw tab; each click inserts one rect and (the
-    // engine's insert convention) selects it — the Draw panel's one op target
-    await ensureTab("draw");
+    // #insert-shape lives on the INSERT tab (spec.rs puts it in the insert tab's
+    // shapes group; the Draw tab carries the select/eraser tools); each click
+    // inserts one rect and (the engine's insert convention) selects it — the
+    // Draw panel's one op target
+    await ensureTab("insert");
     for (let i = 0; i < n; i++) {
       await clickId("#insert-shape", 4000);
       await sleep(700);
