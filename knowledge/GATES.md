@@ -318,6 +318,98 @@ differ in the (pre-existing, partial) `totals` header and converges on the
 next run — commit the CONVERGED output; verified byte-stable run≡run after
 convergence, and the features are identical from the first run.
 
+## Page acts → ledger truth (wo-page-wire, X-PAGE-LEDGER 2026-12-18)
+
+Artifact: `census/census/census-page-acts.json` (X-PAGE-PROBE's acts phase +
+X-PAGE-WIRE's post-wire re-probe, `results` keyed by the ledger feature id,
+provenance `via: "wo-page-wire acts phase (local build)"` /
+`"wo-page-wire wire phase (local build)"`, `pageActsProbe` = server HEAD
+@ ce2d035e2, wasm 7,800,653 B, final-reload byte-identity). 38 `page.*` rows
+probed — every one now carries a `wo-page-wire` line; the ledger stays at
+**544 rows**, L0 stays 0.
+
+`census/ledger/build.py` now runs BOTH acts artifacts through ONE helper
+(`_acts_effect` / `_load_acts` / `_merge_acts`, the wo-l0-gaps L0 merge
+refactored into it — its output is byte-identical, no non-page row moved):
+provenance gate on the `via` tag; **L2** only when the entry proves the model
+MUTATED or a dialog/pane OPENED; **L1 surface** for a wired/acked entry that
+did neither (the L0→L1 wrinkle, honoured for page rows at L1 too: level
+KEPT, surface confirmed, measured reason on the line); **documented gap
+(level kept)** for honest no-ops and unreachables; **already covered** for a
+row already at L2 whose fresh measurement earns that level (the measurement
+is still written on the row). A missing artifact fails the build loudly.
+Effects are capped at 360 chars for page rows (240 for the L0 rows) and
+sliced from the first act marker (opened/clicked/OPENED/opens/seeded) so the
+control and the measured effect stay in the line. Run: `cd census &&
+/usr/bin/python3 ledger/build.py` until the output is byte-stable (the
+`totals` header is the pre-existing partial mid-build snapshot — unchanged by
+this merge, as for the L0 merge).
+
+**PROMOTED L1→L2 (24)** — the probe earned exactly these:
+- Size presets (13, `.ps-btn[data-size=…]` on `#page-size`, `pageSize ok
+  (…)`, MODEL MUTATED `w:pgSz`, restored to Letter after): `page.us-letter`,
+  `page.us-legal`, `page.a4` (acts phase: 612×792 → 595×842pt),
+  `page.a3`, and the wire phase X-PAGE-WIRE built from the engine's paper
+  table — `page.a5`, `page.b5`, `page.envelope-10`, `page.envelope-dl`,
+  `page.tabloid`, `page.tabloid-oversize`, `page.roc-16k`,
+  `page.envelope-choukei-3`, `page.super-b-a3` (pre-wire absence kept as
+  `preWireEvidence`); `page.custom-page-size` — `#page-size-dialog` opens
+  `#dialog-size`, `#size-preset` now offers all 13 + custom, Tabloid → OK →
+  `sizeDialog ok (792 × 1224 pt)`, MUTATED.
+- Margins presets (3, `.ps-btn[data-margin=…]` on `#page-margins`, `pageMargins
+  ok (…)`, MODEL MUTATED `w:pgMar`): `page.narrow` (0.5 in, 36pt),
+  `page.moderate` (1.25 in, 90pt), `page.wide` (2 in, 144pt);
+  `page.custom-margins` — `#dialog-margins` opened (prefill 1.27 cm), 3 cm
+  into `#margins-top`, OK → MUTATED.
+- Columns (3, `#dialog-columns` → count 1/2/3 → OK → `columnsDialog ok (N
+  columns)`, MUTATED `w:cols`): `page.one`, `page.two`, `page.three`;
+  `page.custom-columns` — spacing 1.5 cm → MUTATED.
+- `page.orientation` — `#page-orientation` → `pageOrientation ok (landscape)`,
+  842×595pt, MUTATED.
+- Dialog-rule promotions (the pane the control opens IS the act; the line
+  also records what the apply did): `page.wrapping` — `#ops-shapes` opened,
+  'tight' applied → `wrapping ok (…)`, model byte-unchanged (the seeded shape
+  is not in the tree); `page.page-color` — `#ops-page-decor` opened (swatch
+  panel), but the swatch click is REFUSED: `pageColor failed — the engine has
+  no page background` (no `<w:background>` in the model). L2 here claims "the
+  control opens its surface", NOT "the colour applies" — the colour act is an
+  engine gap, named on the row.
+
+**L1 SURFACE CONFIRMED, LEVEL KEPT (4)** — acked, no model or dialog act:
+`page.align` (`alignObjects ok (…)`, byte-unchanged — every insert sits at
+offset_x 0, already on the left edge); `page.group` / `page.merge-shapes`
+(`groupObjects ok` / `mergeShapes ok`, byte-unchanged — the engine's op is a
+documented no-op below two SELECTED shapes; the probe could not get a second
+shape selected); `page.normal` (`pageMargins ok (1 in)`, byte-unchanged — the
+boot margin clicked back, geometry == boot sectPr).
+
+**DOCUMENTED GAPS, LEVEL KEPT (5)**:
+- `page.left` / `page.right` stay L1 — UNREACHABLE: OO's one-wide-column
+  left/right layout has no leptos control (`#columns-count` offers exactly
+  1/2/3; no left/right variant anywhere in the dialog; wasm string search 0
+  hits). A product decision until the layout ships.
+- `page.bring-forward` / `page.send-backward` stay L1 — the op targets the
+  SELECTION and the probe's seeded shape is never selected (`info
+  {"n":0,"sel":[],"rects":[]}`): unmeasured, not missing. Needs a real
+  selection route (not a wire task).
+- `page.line-numbers` stays **L2** — the fresh click acks `lineNumbers ok
+  (pending: the engine has no line numbering)`, `aria-pressed` false, model
+  byte-unchanged. Its L2 rests on the OLDER `L2 acts (live probe ?):
+  cmd:toggleLineNumbers …` line; the merge never demotes, so the latest
+  evidence now says the act is pending — the demotion is the next
+  L-RESCORE's call (ledger truth 3/3 rule).
+
+**ALREADY COVERED (5, L2 kept, fresh measurement written)**: `page.margins`,
+`page.size`, `page.breaks` (panel opened, model byte-unchanged),
+`page.columns` (`#dialog-columns` opened, Cancel'd), `page.orientation` —
+see above.
+
+Post-merge counts: 544 rows, L0 0, L1 271→247, L2 198→222, L3 34 / L4 41
+untouched. The three ledger checks stay green: `coverage-check.py`,
+`test-no-parked.py`, `stale-evidence.check.py` (every merged line names
+"leptos", so the btn- rule never reads a `.ps-btn` citation as a stale
+selector).
+
 ## When a gate is red — triage order
 
 0. exit 2 / a `gate:` line / no `PARITY` line at all → the gate did not
