@@ -1062,11 +1062,11 @@ let page;
     return entry({
       unreachable: true, acked: false, dialog: false,
       evidence: cut(PROBE_TAG + " absence probe: OO's Size menu item '" + row.key.replace("page.", "") +
-        "' has NO leptos control — the panel's size presets are exactly [" + panel.join(", ") +
-        "] (page_setup.rs SIZES: 'the engine's PAGE_SIZES_PT table — A4, A3, Letter, Legal; an unknown " +
-        "name falls back to A4, so a size the engine does not have is never offered'), the size dialog's " +
-        "#size-preset select offers [" + dlgPresets.join(", ") + "]; DOM name hits: " + domHit +
-        "; wasm string search (" + row.names.join("/") + "): " + wasmHits +
+        "' has NO leptos control — wasm string search (" + row.names.join("/") + "): " + wasmHits +
+        "; the panel's size presets are exactly [" + panel.join(", ") + "], the size dialog's " +
+        "#size-preset select offers [" + dlgPresets.join(", ") + "] (page_setup.rs SIZES: the engine's " +
+        "paper table is A4/A3/Letter/Legal only — an unknown name falls back to A4, a size the engine " +
+        "does not have is never offered); DOM name hits: " + domHit +
         " — nothing to click, and dispatching the op with the name is the JS bus, not a user act"),
     });
   }
