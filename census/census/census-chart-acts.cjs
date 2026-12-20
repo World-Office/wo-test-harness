@@ -244,6 +244,24 @@ const setSelect = async (id, value, ms) => {
   return { ok: false, matches: n, which: -1 };
 };
 const canvasPng = () => page.locator(".page canvas").first().screenshot();
+// Blink-controlled paint evidence: the editor paints a blinking caret onto the
+// canvas, so ONE before/after pair can differ by blink phase alone. Two
+// before-frames ~420ms apart bracket the blink; a REAL repaint differs from
+// BOTH. The flag is wording-honest either way — the model delta is the verdict.
+const paintFrames = async () => {
+  const a = await canvasPng();
+  await sleep(420);
+  const b = await canvasPng();
+  return { a, b, blink: !a.equals(b) };
+};
+const paintedVs = (frames, after) =>
+  !after.equals(frames.a) && !after.equals(frames.b);
+// the honest wording for the paint flag (a blinking caret can fake a repaint;
+// two pre-frames bracket it — the verdict is the model delta, never this flag)
+const blinkWording = (frames) =>
+  frames.blink
+    ? "differ from one pre-frame only — a blinking caret, no repaint proven)"
+    : "unchanged)";
 const refocus = async () => {
   await page.locator(".page canvas").first().click({ position: { x: 40, y: 20 } });
   await sleep(300);
@@ -272,7 +290,7 @@ const chartsOfModel = (m) => {
       show_title: c.show_title, show_legend: c.show_legend, show_axes: c.show_axes,
       show_data_labels: c.show_data_labels, legend_position: c.legend_position,
       axis_title: c.axis_title || "", rotation: c.rotation,
-      width_emu: c.width_emu, height_emu: c.height_emu, wrapping: c.wrapping,
+      width_emu: c.width_emu, height_emu: c.height_emu, wrap_mode: c.wrap_mode,
       selected: c.selected,
     }));
   } catch (e) { return null; }
@@ -530,7 +548,7 @@ const chartsOfModel = (m) => {
       const seed = await freshChart();
       const { m1, c1, v1 } = await settle();
       const st1 = await statusLine();
-      const png1 = await canvasPng();
+      const frames = await paintFrames();
       const aria1 = await page.evaluate((i) => {
         const els = document.querySelectorAll("#" + i.replace(/(:|\.)/g, "\\$1"));
         return els.length + " match(es)" + (els[0] ? ", label '" + (els[0].getAttribute("aria-label") || els[0].textContent || "").trim() + "'" : "");
@@ -547,7 +565,7 @@ const chartsOfModel = (m) => {
       const st2 = await statusSettled();
       const { m2, c2 } = await settle();
       const png2 = await canvasPng();
-      const painted = !png1.equals(png2);
+      const painted = paintedVs(frames, png2);
       const fresh = c2 !== c1 ? await surfaces(c1) : "";
       const before = chartsOfModel(m1), after = chartsOfModel(m2);
       const mutated = m2 !== m1;
@@ -560,7 +578,7 @@ const chartsOfModel = (m) => {
         evidence: cut(PROBE_TAG + ": seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #" +
           row.id + which + " — status '" + st2 + "'; chart " +
           (mutated ? "MUTATED: " + JSON.stringify((after || []).slice(-1)) + " (was " + JSON.stringify((before || []).slice(-1)) + ")" : "byte-unchanged") +
-          ", pixels " + (painted ? "repainted" : "unchanged") +
+          ", canvas pixels " + (painted ? "REPAINTED (differ from both pre-frames" : blinkWording(frames)) +
           (fresh ? "; OPENED: " + fresh : "; no surface opened") +
           "; session-only — the NEXT row's verified reload is this row's exact restore"),
       });
@@ -573,7 +591,7 @@ const chartsOfModel = (m) => {
       const seed = await freshChart();
       const { m1, c1, v1 } = await settle();
       const st1 = await statusLine();
-      const png1 = await canvasPng();
+      const frames = await paintFrames();
       const opts = await page.evaluate((i) => {
         const s = document.querySelector("select#" + i.replace(/(:|\.)/g, "\\$1"));
         return s ? { n: document.querySelectorAll("select#" + i.replace(/(:|\.)/g, "\\$1")).length,
@@ -598,7 +616,7 @@ const chartsOfModel = (m) => {
       const st2 = await statusSettled();
       const { m2, c2 } = await settle();
       const png2 = await canvasPng();
-      const painted = !png1.equals(png2);
+      const painted = paintedVs(frames, png2);
       const fresh = c2 !== c1 ? await surfaces(c1) : "";
       const before = chartsOfModel(m1), after = chartsOfModel(m2);
       const mutated = m2 !== m1;
@@ -611,7 +629,7 @@ const chartsOfModel = (m) => {
           row.value + "' on select#" + row.id + which + " (options " + JSON.stringify(opts.options) +
           ", was '" + opts.before + "') — status '" + st2 + "'; chart " +
           (mutated ? "MUTATED: " + JSON.stringify((after || []).slice(-1)) + " (was " + JSON.stringify((before || []).slice(-1)) + ")" : "byte-unchanged") +
-          ", pixels " + (painted ? "repainted" : "unchanged") +
+          ", canvas pixels " + (painted ? "REPAINTED (differ from both pre-frames" : blinkWording(frames)) +
           (fresh ? "; OPENED: " + fresh : "; no surface opened") +
           "; session-only — the NEXT row's verified reload is this row's exact restore"),
       });
@@ -755,7 +773,8 @@ const chartsOfModel = (m) => {
             stEdit + ") — the update variant cannot run"),
         });
       }
-      const png1 = await canvasPng();
+      const png1 = null; // (paint evidence comes from the blink-controlled frames below)
+      const frames = await paintFrames();
       const clicked = await clickId("update-chart-data");
       if (!clicked.ok) {
         return entry({
@@ -766,7 +785,7 @@ const chartsOfModel = (m) => {
       const st2 = await statusSettled();
       const { m2 } = await settle();
       const png2 = await canvasPng();
-      const painted = !png1.equals(png2);
+      const painted = paintedVs(frames, png2);
       const before = chartsOfModel(m1), after = chartsOfModel(m2);
       const mutated = m2 !== m1;
       return entry({
@@ -778,7 +797,7 @@ const chartsOfModel = (m) => {
           stEdit + "', the table now has categories Q1/Q2), then clicked #update-chart-data — status '" +
           st2 + "'; chart " + (mutated ? "MUTATED: " + JSON.stringify(Array.isArray(after) ? after.slice(-1) : after) +
           " (was " + JSON.stringify(Array.isArray(before) ? before.slice(-1) : before) + ")" : "byte-unchanged") +
-          ", pixels " + (painted ? "repainted" : "unchanged") +
+          ", canvas pixels " + (painted ? "REPAINTED (differ from both pre-frames" : blinkWording(frames)) +
           "; the BARE click on a fresh chart refuses (measured under chart.update-data: the default update table's categories never match) — with the table first edited the update goes through" +
           "; session-only — the run's final verified reload is the exact restore"),
       });
@@ -813,7 +832,8 @@ const chartsOfModel = (m) => {
         evidence: cut(PROBE_TAG + " working-value variant: picked 'square' on select#chart-wrapping (options " +
           JSON.stringify(opts) + ") — status '" + st2 + "'; chart " +
           (mutated ? "MUTATED: " + JSON.stringify(Array.isArray(after) ? after.slice(-1) : after) +
-          " (was " + JSON.stringify(Array.isArray(before) ? before.slice(-1) : before) + ")" : "byte-unchanged") +
+          " (was " + JSON.stringify(Array.isArray(before) ? before.slice(-1) : before) + ")" :
+          "byte-unchanged — 'square' is already the fresh carrier's wrap_mode, so the ok wrote no delta") +
           "; the bare 'tight' pick refuses (chart.wrapping): the control ships inline/tight the engine's list does not take"),
       });
     }
