@@ -1,0 +1,601 @@
+{
+ "results": {
+  "chart.chart": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "chartTabAppeared": true,
+    "painted": true,
+    "chartsBefore": 0,
+    "chartsAfter": 0
+   },
+   "chartBefore": [],
+   "chartAfter": null,
+   "evidence": "wo-chart-wire acts phase (local build): clicked #insert-chart (tab:insert, 'Chart') — status 'insertChart ok (inserted the document's chart — a default column chart)'; 0→0 charts in woProbe('model'), pixels PAINTED, Chart Design tab APPEARED (the fresh-insert selection); model MUTATED: '{\"blocks\":[{\"fields\":[],\"kind\":\"",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.chart-elements": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "painted": true,
+    "chartTab": true,
+    "chartsBefore": 1,
+    "chartsAfter": 0
+   },
+   "chartBefore": [
+    {
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "rotation": {
+      "perspective": 0,
+      "rot_x": 0,
+      "rot_y": 0,
+      "rot_z": 0
+     },
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "selected": true
+    }
+   ],
+   "chartAfter": null,
+   "evidence": "wo-chart-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements — status 'chartElements ok (switched every chart element on: title, legend, axes, data labels)'; chart MUTATED: [] (was [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.edit-data": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "painted": true,
+    "chartTab": true,
+    "chartsBefore": 1,
+    "chartsAfter": 0
+   },
+   "chartBefore": [
+    {
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "rotation": {
+      "perspective": 0,
+      "rot_x": 0,
+      "rot_y": 0,
+      "rot_z": 0
+     },
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "selected": true
+    }
+   ],
+   "chartAfter": null,
+   "evidence": "wo-chart-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #edit-chart-data — status 'editChartData ok (replaced the data table — categories Q1, Q2 over the Sales series)'; chart MUTATED: [] (was [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"sho",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.update-data": {
+   "mutated": true,
+   "dialog": false,
+   "acked": false,
+   "view": {
+    "painted": true,
+    "chartTab": true,
+    "chartsBefore": 1,
+    "chartsAfter": 0
+   },
+   "chartBefore": [
+    {
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "rotation": {
+      "perspective": 0,
+      "rot_x": 0,
+      "rot_y": 0,
+      "rot_z": 0
+     },
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "selected": true
+    }
+   ],
+   "chartAfter": null,
+   "evidence": "wo-chart-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #update-chart-data — status 'updateChartData failed — the update's categories (2: Q1, Q2) don't match the chart's (Category 1, Category 2, Category 3) — edit-chart-data replaces the axis, update-chart-data o",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.chart-type": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "painted": true,
+    "chartTab": true,
+    "selectBefore": "bar",
+    "selectAfter": "bar"
+   },
+   "chartBefore": [
+    {
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "rotation": {
+      "perspective": 0,
+      "rot_x": 0,
+      "rot_y": 0,
+      "rot_z": 0
+     },
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "selected": true
+    }
+   ],
+   "chartAfter": null,
+   "evidence": "wo-chart-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked 'bar' on select#chart-type (options [\"bar\",\"line\",\"pie\",\"area\"], was 'bar') — status 'chartType ok (the chart is now a bar chart)'; chart MUTATED: [] (was [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"c",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.wrapping": {
+   "mutated": true,
+   "dialog": false,
+   "acked": false,
+   "view": {
+    "painted": true,
+    "chartTab": true,
+    "selectBefore": "inline",
+    "selectAfter": "tight"
+   },
+   "chartBefore": [
+    {
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "rotation": {
+      "perspective": 0,
+      "rot_x": 0,
+      "rot_y": 0,
+      "rot_z": 0
+     },
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "selected": true
+    }
+   ],
+   "chartAfter": null,
+   "evidence": "wo-chart-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked 'tight' on select#chart-wrapping (options [\"inline\",\"square\",\"tight\",\"top-and-bottom\"], was 'inline') — status 'chartWrapping failed — name the wrap mode from the chart-wrapping list: square, top-and-bottom o",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.width": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "painted": true,
+    "chartTab": true,
+    "selectBefore": "",
+    "selectAfter": "600"
+   },
+   "chartBefore": [
+    {
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "rotation": {
+      "perspective": 0,
+      "rot_x": 0,
+      "rot_y": 0,
+      "rot_z": 0
+     },
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "selected": true
+    }
+   ],
+   "chartAfter": null,
+   "evidence": "wo-chart-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked '600' on select#chart-width (options [\"(empty)\",\"400\",\"600\",\"800\"], was '') — status 'chartWidth ok (the chart is 600 EMU wide)'; chart MUTATED: [] (was [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"cat",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.height": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "painted": true,
+    "chartTab": true,
+    "selectBefore": "",
+    "selectAfter": "500"
+   },
+   "chartBefore": [
+    {
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "rotation": {
+      "perspective": 0,
+      "rot_x": 0,
+      "rot_y": 0,
+      "rot_z": 0
+     },
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "selected": true
+    }
+   ],
+   "chartAfter": null,
+   "evidence": "wo-chart-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked '500' on select#chart-height (options [\"(empty)\",\"300\",\"500\",\"700\"], was '') — status 'chartHeight ok (the chart is 500 EMU tall)'; chart MUTATED: [] (was [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"c",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.3d-rotation": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "painted": true,
+    "chartTab": true,
+    "chartsBefore": 1,
+    "chartsAfter": 0
+   },
+   "chartBefore": [
+    {
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "rotation": {
+      "perspective": 0,
+      "rot_x": 0,
+      "rot_y": 0,
+      "rot_z": 0
+     },
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "selected": true
+    }
+   ],
+   "chartAfter": null,
+   "evidence": "wo-chart-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-3d-rotation — status 'chart3DRotation ok (projected the 3-D view at rot-x/rot-y 30 20°)'; chart MUTATED: [] (was [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"s",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.advanced-settings": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "painted": true,
+    "chartTab": true,
+    "chartsBefore": 1,
+    "chartsAfter": 0
+   },
+   "chartBefore": [
+    {
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "rotation": {
+      "perspective": 0,
+      "rot_x": 0,
+      "rot_y": 0,
+      "rot_z": 0
+     },
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "selected": true
+    }
+   ],
+   "chartAfter": null,
+   "evidence": "wo-chart-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-advanced-settings (of 2 same-id twins, clicked #0) — status 'chartAdvancedSettings ok (applied the advanced settings: legend at the right)'; chart MUTATED: [] (was [{\"chart_type\":\"column\",\"title\":\"Cha",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.gridlines": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "evidence": "wo-chart-wire acts phase (local build): probe THREW for chart.gridlines — SyntaxError: \"undefined\" is not valid JSON",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.axes": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "evidence": "wo-chart-wire acts phase (local build): probe THREW for chart.axes — TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#tab-chart-design')\n",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.axis-titles": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "evidence": "wo-chart-wire acts phase (local build): probe THREW for chart.axis-titles — TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#tab-chart-design')\n",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.chart-title": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "evidence": "wo-chart-wire acts phase (local build): probe THREW for chart.chart-title — TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#tab-chart-design')\n",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.data-labels": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "evidence": "wo-chart-wire acts phase (local build): probe THREW for chart.data-labels — TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#tab-chart-design')\n",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.error-bars": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "evidence": "wo-chart-wire acts phase (local build): probe THREW for chart.error-bars — TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#tab-chart-design')\n",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.legend": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "evidence": "wo-chart-wire acts phase (local build): probe THREW for chart.legend — TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#tab-chart-design')\n",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.trendline": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "evidence": "wo-chart-wire acts phase (local build): probe THREW for chart.trendline — TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#tab-chart-design')\n",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "chart.up-down-bars": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "evidence": "wo-chart-wire acts phase (local build): probe THREW for chart.up-down-bars — TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#tab-chart-design')\n",
+   "via": "wo-chart-wire acts phase (local build)"
+  },
+  "variant:chart.wrapping": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "evidence": "wo-chart-wire acts phase (local build) ledger-pointer probe: clicked #wrapping on tab:layout (command 'wrapping' — the IMAGE wrap control, not chart-specific) with the chart selected but no image — status 'wrapping ok (type the wrap mode: square, tight, through, top-and-bottom, none or inline)', model MUTATED: '{\"block",
+   "via": "wo-chart-wire acts phase (local build)"
+  }
+ },
+ "chartActsProbe": {
+  "at": "2026-12-20T07:13:41.603Z",
+  "via": "wo-chart-wire acts phase (local build)",
+  "url": "http://127.0.0.1:40397/",
+  "serverRepo": "/home/weiss/git/World-Office/server-leptos-port",
+  "serverHead": "3d68d223582ad897c856d0b11ff6fec05a11bc80",
+  "build": {
+   "skipped": true,
+   "head": "3d68d223582ad897c856d0b11ff6fec05a11bc80",
+   "wasm": "wo-ribbon-leptos-2d11e2dabf77102f_bg.wasm",
+   "wasmBytes": 7838110,
+   "js": "wo-ribbon-leptos-791671941e743c1b.js",
+   "jsBytes": 191204
+  },
+  "fixture": "rich-fixture.docx",
+  "rows": [
+   {
+    "row": "chart.chart",
+    "kind": "insert",
+    "mutated": true,
+    "dialog": false,
+    "acked": true,
+    "ms": 3307
+   },
+   {
+    "row": "chart.chart-elements",
+    "kind": "chart-button",
+    "mutated": true,
+    "dialog": false,
+    "acked": true,
+    "ms": 5801
+   },
+   {
+    "row": "chart.edit-data",
+    "kind": "chart-button",
+    "mutated": true,
+    "dialog": false,
+    "acked": true,
+    "ms": 5828
+   },
+   {
+    "row": "chart.update-data",
+    "kind": "chart-button",
+    "mutated": true,
+    "dialog": false,
+    "acked": false,
+    "ms": 5716
+   },
+   {
+    "row": "chart.chart-type",
+    "kind": "chart-select",
+    "mutated": true,
+    "dialog": false,
+    "acked": true,
+    "ms": 5741
+   },
+   {
+    "row": "chart.wrapping",
+    "kind": "chart-select",
+    "mutated": true,
+    "dialog": false,
+    "acked": false,
+    "ms": 5694
+   },
+   {
+    "row": "chart.width",
+    "kind": "chart-select",
+    "mutated": true,
+    "dialog": false,
+    "acked": true,
+    "ms": 5681
+   },
+   {
+    "row": "chart.height",
+    "kind": "chart-select",
+    "mutated": true,
+    "dialog": false,
+    "acked": true,
+    "ms": 5700
+   },
+   {
+    "row": "chart.3d-rotation",
+    "kind": "chart-button",
+    "mutated": true,
+    "dialog": false,
+    "acked": true,
+    "ms": 5783
+   },
+   {
+    "row": "chart.advanced-settings",
+    "kind": "chart-button",
+    "mutated": true,
+    "dialog": false,
+    "acked": true,
+    "ms": 5765
+   },
+   {
+    "row": "chart.gridlines",
+    "kind": "toggle-click",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "ms": 3713
+   },
+   {
+    "row": "chart.axes",
+    "kind": "absent-element",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "ms": 30002
+   },
+   {
+    "row": "chart.axis-titles",
+    "kind": "absent-element",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "ms": 30000
+   },
+   {
+    "row": "chart.chart-title",
+    "kind": "absent-element",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "ms": 30001
+   },
+   {
+    "row": "chart.data-labels",
+    "kind": "absent-element",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "ms": 30001
+   },
+   {
+    "row": "chart.error-bars",
+    "kind": "absent-element",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "ms": 30000
+   },
+   {
+    "row": "chart.legend",
+    "kind": "absent-element",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "ms": 30001
+   },
+   {
+    "row": "chart.trendline",
+    "kind": "absent-element",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "ms": 30001
+   },
+   {
+    "row": "chart.up-down-bars",
+    "kind": "absent-element",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "ms": 30000
+   }
+  ],
+  "reloadIdentityControl": {
+   "identical": true
+  },
+  "restore": {
+   "finalReloadModelIdentical": true,
+   "finalReloadPixelsIdentical": true,
+   "note": "the chart ops are session state (the serializer does not write DocxBody::charts): every mutating row re-seeded from a verified reload, and the final reload is byte-identical to the pre-run boot model"
+  },
+  "pageErrors": []
+ }
+}
