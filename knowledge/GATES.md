@@ -410,6 +410,79 @@ untouched. The three ledger checks stay green: `coverage-check.py`,
 "leptos", so the btn- rule never reads a `.ps-btn` citation as a stale
 selector).
 
+## Chart wire probe — the 19 chart rows measured on the object plane (wo-chart-plane, X-CHART-PROBE 2026-12-20)
+
+PROBE: `census/census/census-chart-acts.cjs` — the l0/page-acts house discipline
+(two byte-equal `woProbe("model")` baselines + chrome fingerprint before every
+action, ONE real user action per row, honest noop WITH REASON, exact cleanup)
+run against the LOCAL build the X-CHART-WIRE merge built (server-leptos-port
+@ 3d68d2235, `trunk build --release`, wasm 7,838,110 B, `?doc=rich-fixture.docx`).
+Artifact `census/census/census-chart-acts.json` (22 entries: 19 ledger rows +
+3 variants), via `wo-chart-wire acts phase (local build)`. Re-run recipe:
+`PLAYWRIGHT_BROWSERS_PATH=/home/weiss/.cache/ms-playwright NODE_PATH=/tmp/wo-pw/node_modules
+node census/census/census-chart-acts.cjs` (`WO_CHART_ACTS_SKIP_BUILD=1` reuses
+dist; `WO_CHART_ACTS_COPY` mirrors the artifact into the server repo's
+`tests/parity/chart-acts-results.json`).
+
+VERDICTS (7 mutations, 2 honest refusals, 1 ack-no-delta, 8 unreachable-with-reason, 1 view ack):
+
+| row | selector / probe | verdict |
+|---|---|---|
+| chart.chart | `#insert-chart` (tab:insert) | **MUTATES**: `DocxBody::charts[0]` appears (column, 5486400×3200400 EMU, selected), pixels painted, Chart Design tab APPEARS (fresh-insert selection). Status verbatim `insertChart ok (…)`. |
+| chart.chart-elements | `#chart-elements` (chart-design, chartElements) | **MUTATES**: show_title/legend/axes/data_labels all flip true — the direct button dispatches `all`. NOT the OO dropdown. |
+| chart.edit-data | `#edit-chart-data` | **MUTATES**: data table → categories Q1/Q2 over Sales. |
+| chart.update-data | `#update-chart-data` | **HONEST REFUSAL** on a fresh chart: `updateChartData failed — the update's categories (2: Q1, Q2) don't match the chart's (Category 1, Category 2, Category 3) — edit-chart-data replaces the axis, update-chart-data only refreshes values`; model byte-unchanged. Variant (`variant:chart.update-data`) proves the act: edit first, then update → `updateChartData ok`, real delta. |
+| chart.chart-type | `select#chart-type` → bar | **MUTATES**: chart_type column→bar (options bar/line/pie/area; no "column" back — session-only). |
+| chart.wrapping | `select#chart-wrapping` → tight | **HONEST REFUSAL**: `chartWrapping failed — name the wrap mode from the chart-wrapping list: square, top-and-bottom or none` — the SHIPPED select offers inline/tight the engine refuses (control/engine list mismatch, an in-plane divergence). Variant picks `square` (already the carrier default → ok, no delta). The ledger's `wo.where` pointer (tab:layout `#wrapping`, the IMAGE wrap command) answers `wrapping ok (type the wrap mode: …)` with the chart selected — different plane, recorded as `variant:chart.wrapping--ledger-pointer`. |
+| chart.width / chart.height | `select#chart-width`→600 / `select#chart-height`→500 | **MUTATE**: width_emu/height_emu (engine treats the plain number as EMU, as the control intends). |
+| chart.3d-rotation | `#chart-3d-rotation` | **MUTATES**: rotation rot_x/rot_y → 30/20; canvas repainted (both pre-frames). |
+| chart.advanced-settings | `#chart-advanced-settings` (id ships TWICE — arrange + size groups; probe walks the twins and clicks the first visible) | **ack, NO DELTA**: `chartAdvancedSettings ok (applied the advanced settings: legend at the right)` — legend_position already "right", so the ok writes the same bytes. The OO advanced-settings DIALOG does not open (`ops::chart::Panel` mounts empty — no surface). |
+| chart.gridlines | tab:view `#gridlines` (the ledger's wo.where pointer; ctx gridlinesVisible) | **view ack**: `gridlines on`, aria-pressed false→true, model byte-unchanged, toggled back verified (backToBaseline true). NOT a chart-object control — the OO row lives on the chart tab's elements menu. |
+| chart.axes / .axis-titles / .chart-title / .data-labels / .error-bars / .legend / .trendline / .up-down-bars | exhaustive absence probe: 217 live controls over 12 tabs + 61 select options + 16 `#ctx-menu` items, per-row regex, 0 hits | **unreachable-with-reason**: the OO "Chart elements ▾" dropdown does not ship — `#chart-elements` is a direct chartElements button (see above). The engine op DOES take per-element tokens (`title legend axes data-labels`, `=off`) but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe). |
+
+EXACT CLEANUP (measured, not assumed): the chart ops are SESSION state — the
+serializer does not write `DocxBody::charts` — so every mutating row re-seeds
+from a verified reload (fresh boot → `#insert-chart` → fresh-chart baseline;
+the previous row's edits are abandoned, never un-done: no undo press, house
+rule) and the run's FINAL reload is verified byte-identical to the pre-run
+boot model (model AND pixels). A pure-reload identity control runs BEFORE any
+action (boot → reload → compare: identical on this build) so the byte-identity
+claim is anchored.
+
+TRAPS the next worker must not re-derive:
+1. **THE SETTLE SHAPE**: `settle()` must return BOTH readings (`{m1,m2,…}`) —
+   destructuring `{m2}` from an `{m1,c1,v1}` return yields `undefined`, and
+   `undefined !== m1` reads as a MUTATION on every row (the first run's
+   fake-pass — caught because `chartAfter` came back `null`/`parseError`).
+   `chartsOfModel` now returns `{parseError}` for a non-JSON model read so a
+   broken read can never dress up as a measurement.
+2. **CARET-BLINK PAINT EVIDENCE**: the canvas paints a blinking caret — one
+   before/after screenshot pair can differ by phase alone. The probe takes two
+   pre-frames ~420 ms apart; a real repaint differs from BOTH; otherwise the
+   evidence says so ("differ from one pre-frame only — a blinking caret, no
+   repaint proven"). The verdict is the model delta, never this flag.
+3. The four chart-design SELECTs render as `<select class=btn data-command>`
+   (NOT buttons — the wire probe's button-only enumeration reported them
+   "missing" in `tests/parity/chart-wire-results.json`, which also ran PRE-merge
+   @ 6c16ce7a1 and records `ok:false` — do not cite it as a pass).
+4. `#chart-advanced-settings` id ships in TWO groups — `page.locator('#x')`
+   strict-mode throws; walk the matches and click the first VISIBLE one
+   (the probe records which twin served).
+5. The eight absence rows must run while a chart is STILL selected (the
+   contextual chart-design tab only mounts then) — they run directly after
+   chart.advanced-settings' seed; chart.gridlines runs LAST (its probe reloads).
+6. The Chart Design tab is contextual (`ctx.chartSelected`): no selected chart
+   → no tab → none of its controls exist. Seeding is `#insert-chart`, whose
+   fresh-insert selection opens the tab — no canvas hit-test needed.
+
+DEVIATIONS: (a) `tests/parity/chart-acts-results.json` lives in the SERVER
+repo (the harness repo has no tests/ dir) — the gate's truth is the harness
+artifact `census/census/census-chart-acts.json`; the server copy is written by
+the same live run via `WO_CHART_ACTS_COPY`. (b) chart.wrapping/chart.gridlines
+measure the ledger's `wo.where` pointers as named (tab:layout image-wrap /
+tab:view gridlines toggle) PLUS the live chart-plane controls — all recorded
+under the row key or a `variant:` key, never a substitution.
+
 ## When a gate is red — triage order
 
 0. exit 2 / a `gate:` line / no `PARITY` line at all → the gate did not
