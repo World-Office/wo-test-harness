@@ -483,6 +483,97 @@ measure the ledger's `wo.where` pointers as named (tab:layout image-wrap /
 tab:view gridlines toggle) PLUS the live chart-plane controls — all recorded
 under the row key or a `variant:` key, never a substitution.
 
+## Chart acts → ledger truth (wo-chart-wire, X-CHART-LEDGER 2026-12-20)
+
+Artifact: `census/census/census-chart-acts.json` (X-CHART-PROBE, 22 entries =
+19 ledger rows + 3 `variant:` keys, `results` keyed by the ledger feature id,
+provenance `via: "wo-chart-wire acts phase (local build)"`, `chartActsProbe`
+= server HEAD @ 3d68d2235, wasm 7,838,110 B, final-reload byte-identity). The
+19 `chart.*` rows went from 15 unmeasured to **19/19 carrying a `wo-chart-wire`
+line**; the ledger stays at **544 rows**, L0 stays 0.
+
+`census/ledger/build.py` runs ALL THREE acts artifacts (l0 / page / chart)
+through the ONE helper — the chart merge is a third `_merge_acts(…,
+"wo-chart-wire", cap=360, honour_l1=True)` call after the page merge, not a
+copy. Same rule: **L2** only when the entry proves the model MUTATED or a
+dialog OPENED; **L1 surface** for a wired/acked entry that did neither (level
+kept, surface confirmed); **documented gap (level kept)** for honest refusals,
+ack-no-delta and absence rows; **already covered** for a row already at L2
+whose fresh measurement earns that level; `variant:` entries ride onto their
+bare row and NEVER promote it. Two helper extensions, both inert for the
+l0/page artifacts (every non-chart row is identical to HEAD): (1) an ABSENCE
+entry (`unreachable: true` — nothing was clicked, so no act marker) that
+exceeds the cap is sliced from its first VERDICT token (`_ACT_VERDICTS`), so
+the line keeps `NO match for /…/i (controls=0 options=0 ctx=0)` instead of the
+shared preamble; (2) a `variant:<fid>--<probe>` key rides onto `<fid>` (was
+dropped silently). Effects capped at 360 chars.
+
+**PROMOTED (6, L1→L2, model MUTATED on the local chart-plane build)**
+- `chart.chart` — `#insert-chart` (tab:insert): 0→1 charts in
+  `woProbe('model')`, pixels PAINTED, Chart Design tab APPEARS (fresh-insert
+  selection). The row the chart plane was built for.
+- `chart.chart-elements` — `#chart-elements` on tab:chart-design dispatches
+  "all" (title, legend, axes, data labels on) — a direct button, NOT the OO
+  dropdown (the eight absence rows below are that dropdown's items).
+- `chart.chart-type` — select#chart-type → bar (options bar/line/pie/area;
+  column→bar, no "column" back).
+- `chart.width` / `chart.height` — select#chart-width → 600 EMU /
+  select#chart-height → 500 EMU (options 400/600/800 and 300/500/700).
+- `chart.3d-rotation` — `#chart-3d-rotation`: rotation rot_x 30 / rot_y 20.
+
+**ALREADY COVERED (1, L2 kept, fresh measurement written)**: `chart.edit-data`
+— `#edit-chart-data` replaces the data table (categories 3→2); its L2 already
+stood on the `L2 acts (contract PASS)` line.
+
+**L1 SURFACE CONFIRMED (1, L1 kept)**: `chart.gridlines` — `#gridlines` on
+tab:view (the ledger's `wo.where`; ctx gridlinesVisible, NOT the chart
+object): status 'gridlines on', aria-pressed flip, model byte-unchanged,
+toggled back.
+
+**DOCUMENTED GAPS (level kept, measured reason on the row)**
+- `chart.update-data` (L1) — the bare click REFUSES: the fixture update's
+  categories (Q1, Q2) don't match the chart's (Category 1..3) — "edit-chart-data
+  replaces the axis, update-chart-data only refreshes values". The seeded
+  variant (edit → update) acks 'refreshed the chart's series values in place'
+  — recorded as a seeded-variant line on the row, never a promotion.
+- `chart.wrapping` (L1) — 'tight' REFUSES: the engine's list is square /
+  top-and-bottom / none while the shipped select offers inline / tight /
+  top-and-bottom (control↔engine mismatch); variant 'square' acks but is the
+  fresh carrier's default (no delta). The ledger-pointer variant proves the
+  row's `wo.where` (tab:layout `#wrapping`) is the IMAGE wrap control — it
+  acks a usage prompt with the chart selected; the chart row's LIVE control is
+  select#chart-wrapping on tab:chart-design. Repointing the `wo` pointer is a
+  follow-up (this task records evidence only).
+- `chart.advanced-settings` (L2 kept) — acks 'applied the advanced settings:
+  legend at the right' but the chart is byte-unchanged (legend already right);
+  the OO dialog does NOT open (the Panel mounts empty) and the id ships TWICE
+  across groups. Its L2 rests on the OLDER contract line; the merge never
+  demotes — the next L-RESCORE's call (same shape as `page.line-numbers`).
+- 8 absence rows (L1 kept): `chart.axes`, `chart.axis-titles`,
+  `chart.chart-title`, `chart.data-labels`, `chart.error-bars`, `chart.legend`,
+  `chart.trendline`, `chart.up-down-bars` — OO 'Chart elements ▾' menu items;
+  this build's `#chart-elements` is a direct button, and 217 controls + 61
+  select options + 16 ctx items give 0 regex hits per row; the engine op
+  chart-elements DOES take per-element tokens but no DOM control sends them.
+  A product decision, documented — not a promotion, not a deletion.
+
+Post-merge counts: 544 rows, L0 0, L1 247→241, L2 222→228, L3 34 / L4 41
+untouched. `coverage-check.py`, `test-no-parked.py`, `stale-evidence.check.py`
+stay green (every merged line names "leptos"). Build byte-stable from run 2.
+
+DEVIATIONS: (a) the 38 `page.*` rows' `prod-bundle confirmed (<date>)` line
+re-stamped 2026-12-18→2026-12-20 — the page block's pre-existing
+`date.today()`, not a measurement change (any rebuild re-stamps it). (b) The
+acceptance gate's floor block has a typo independent of the work: `tagged =
+sum(...)` is an int, then `if len(tagged) < 1:` raises TypeError for ANY
+ledger, so the literal script cannot print PASS; with the intended
+`tagged < 1` it prints "ledger: 544 rows, 19 chart rows with evidence, 22 rows
+carry wo-chart-wire evidence" (22 = 19 rows + 3 seeded-variant lines). The
+gate also `cd`s to the main checkout, where `git diff --name-only main HEAD` is
+empty pre-merge — the honest local equivalent runs the same steps from the
+task branch. (c) No `tests/parity/chart-acts-results.json` in the harness (no
+tests/ dir, scope census/ + knowledge/) — the server copy is X-CHART-PROBE's.
+
 ## When a gate is red — triage order
 
 0. exit 2 / a `gate:` line / no `PARITY` line at all → the gate did not
