@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-18T20:22:25.060163",
+ "generated": "2026-12-20T08:30:25.386001",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -1161,10 +1161,11 @@
     "match": "insert-chart",
     "where": "tab:insert"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
     "L2 acts (contract PASS): chart.chart asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-chart' (label 'Chart') on tab:insert replaces retired React selector 'insertObject' — the prior evidence ('L2 acts (contract PASS): chart.chart asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven"
+    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-chart' (label 'Chart') on tab:insert replaces retired React selector 'insertObject' — the prior evidence ('L2 acts (contract PASS): chart.chart asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): clicked #insert-chart (tab:insert, 'Chart') — status 'insertChart ok (inserted the document's chart — a default column chart)'; 0→1 charts in woProbe('model'), charts[0] {\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":false,\"legend_position\":\"right\",\"axis_title\":\"\",\"ro…"
    ]
   },
   {
@@ -1498,7 +1499,7 @@
    "evidence": [
     "L2 acts (contract PASS): page.margins asserted via parity runner",
     "already covered (wo-page-wire census-page-acts artifact, local leptos build; level L2 kept — the fresh measurement earns the level the row already has): clicked #page-margins — status 'pick a page margin', model byte-unchanged; OPENED: ops-page-setup (sizes A4/A3/Letter/Legal; margins 0.5 in/1 in/1.25 in/2 in; orientations portrait/landscape); panel closed after, chrome baseline restored: true",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -1520,7 +1521,7 @@
    "evidence": [
     "L2 acts (contract PASS): page.orientation asserted via parity runner",
     "already covered (wo-page-wire census-page-acts artifact, local leptos build; level L2 kept — the fresh measurement earns the level the row already has): clicked #page-orientation — status 'pageOrientation ok (landscape)', geometry no page geometry for document handle 100 → 842×595pt t/b/l/r 72/72/72/72, MODEL MUTATED (diff: '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"15840\\\"/><w:pgMar w:top=\\\"1440\\\" w:right=\\\"1440' -> '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"16840\\\" w:h=\\\"11900\\\" w:orient=\\\"landscape\\\"/><w:pgMar w:top=…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -1542,7 +1543,7 @@
    "evidence": [
     "L2 acts (contract PASS): page.size asserted via parity runner",
     "already covered (wo-page-wire census-page-acts artifact, local leptos build; level L2 kept — the fresh measurement earns the level the row already has): clicked #page-size — status 'pick a page size', model byte-unchanged; OPENED: ops-page-setup (sizes A4/A3/Letter/Legal; margins 0.5 in/1 in/1.25 in/2 in; orientations portrait/landscape); panel closed after, chrome baseline restored: true",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -1564,7 +1565,7 @@
    "evidence": [
     "L2 acts (contract PASS): page.columns asserted via parity runner",
     "already covered (wo-page-wire census-page-acts artifact, local leptos build; level L2 kept — the fresh measurement earns the level the row already has): clicked #columns — status 'columnsDialog ok (dialog open)', model byte-unchanged; OPENED dialog #dialog-columns (count options 1/2/3, equal=true, width=true, spacing=true, divider=true); Cancel'd after, model back to baseline: true",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -1586,7 +1587,7 @@
    "evidence": [
     "L2 acts (contract PASS): page.breaks asserted via parity runner",
     "already covered (wo-page-wire census-page-acts artifact, local leptos build; level L2 kept — the fresh measurement earns the level the row already has): clicked #breaks — status 'openBreaksPanel ok (pick a break)', model byte-unchanged; OPENED: ops-page-decor, br-page, br-section, br-continuous; panel closed after, chrome baseline restored: true",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -1608,7 +1609,7 @@
    "evidence": [
     "L2 acts (live probe ?): cmd:toggleLineNumbers mutated #editor DOM: DIV:+DIV",
     "documented gap (level kept; wo-page-wire census-page-acts artifact, local leptos build): clicked #line-numbers — status 'lineNumbers ok (pending: the engine has no line numbering)', aria-pressed false, model byte-unchanged",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -1649,7 +1650,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): seeded 1 shape (0 in tree, selected , wrap []), clicked #wrapping — OPENED #ops-shapes (placeholder 'square, tight, through, top-and-bottom, none or inline'), typed 'tight' into #shapes-value, clicked #shapes-apply — status 'wrapping ok (text tight-wraps the selected shape or floating image)', model byte-unchanged; 'square' applied back, model restored: true",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -1671,7 +1672,7 @@
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='bring-forward' (label 'Bring Forward') on tab:layout replaces retired React selector 'objectOp'",
     "documented gap (level kept; wo-page-wire census-page-acts artifact, local leptos build): seeded a shape but NONE is selected (info {\"n\":0,\"sel\":[],\"rects\":[]}) — the op target is the selection",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -1693,7 +1694,7 @@
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='send-backward' (label 'Send Backward') on tab:layout replaces retired React selector 'objectOp'",
     "documented gap (level kept; wo-page-wire census-page-acts artifact, local leptos build): seeded a shape but NONE is selected (info {\"n\":0,\"sel\":[],\"rects\":[]}) — the op target is the selection",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -1714,7 +1715,7 @@
    "level": 1,
    "evidence": [
     "L1 surface (wo-page-wire census-page-acts artifact, local leptos build; wired/acked surface control — no model or dialog act, level kept L1): seeded 2 shapes (tree 0, selected , offsets x [] — the insert convention puts every shape at offset_x 0), clicked #align (a bare click carries the op's 'left' default) — status 'alignObjects ok (aligned the selected shapes to the left edge)', model byte-unchanged — the selected shape already sits on the left edge the bare 'left' align shares (offset_x 0 for…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -1736,7 +1737,7 @@
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='group' (label 'Group') on tab:layout replaces retired React selector 'objectOp'",
     "L1 surface (wo-page-wire census-page-acts artifact, local leptos build; wired/acked surface control — no model or dialog act, level kept L1): seeded 2 shapes; selection  of 0 (Shift-click FAILED: no shapes in the tree — the one-insert selection stands), clicked #group — status 'groupObjects ok (grouped the selected shapes into one unit)', model byte-unchanged — the engine's group op is a documented no-op below two selected shapes (shapes.rs: 'One selected shape is a no-op Ok')",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -1758,7 +1759,7 @@
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='merge-shapes' (label 'Merge Shapes') on tab:layout replaces retired React selector 'btn-mergeshapes'",
     "L1 surface (wo-page-wire census-page-acts artifact, local leptos build; wired/acked surface control — no model or dialog act, level kept L1): seeded 2 shapes; selection  of 0 (Shift-click FAILED: no shapes in the tree — the one-insert selection stands), clicked #merge-shapes — status 'mergeShapes ok (merged the selected shapes into one shape)', model byte-unchanged — the engine's merge-shapes op is a documented no-op below two selected shapes (shapes.rs: 'One selected shape is a no-op Ok')",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -1801,7 +1802,7 @@
     "L2 acts (contract PASS): page.page-color asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='page-color' (label 'Page Color') on tab:layout replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): page.page-color asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): clicked #page-color — OPENED #ops-page-decor (8+ .pd-sw swatches: C00000, ED7D31, FFC000, 70AD47, 4472C4, 7030A0…), clicked the first swatch — status 'pageColor failed — the engine has no page background — a page color is <w:background> in document.xml, which the model does not keep yet', model byte-unchanged — the engine's set-page-color refuses (page-decor…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -2981,8 +2982,10 @@
     "match": "Chart elements ▾",
     "where": "tab:chart-design"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements — status 'chartElements ok (switched every chart element on: title, legend, axes, data labels)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":true,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":true,\"legend_positio…"
+   ]
   },
   {
    "feature": "chart.edit-data",
@@ -3006,7 +3009,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts (contract PASS): chart.edit-data asserted via parity runner"
+    "L2 acts (contract PASS): chart.edit-data asserted via parity runner",
+    "already covered (wo-chart-wire census-chart-acts artifact, local leptos build; level L2 kept — the fresh measurement earns the level the row already has): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #edit-chart-data — status 'editChartData ok (replaced the data table — categories Q1, Q2 over the Sales series)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":2,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":false,\"legend_posi…"
    ]
   },
   {
@@ -3025,7 +3029,10 @@
     "where": "tab:chart-design"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #update-chart-data — status 'updateChartData failed — the update's categories (2: Q1, Q2) don't match the chart's (Category 1, Category 2, Category 3) — edit-chart-data replaces the axis, update-chart-data only refreshes values'; chart byte-unchanged, canvas pixels REPAINTED (differ fro…",
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build, seeded variant): seeded a fresh chart, clicked #edit-chart-data ('editChartData ok (replaced the data table — categories Q1, Q2 over the Sales series)', the table now has categories Q1/Q2), then clicked #update-chart-data — status 'updateChartData ok (refreshed the chart's series values in place)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories…"
+   ]
   },
   {
    "feature": "chart.chart-type",
@@ -3042,8 +3049,10 @@
     "match": "Chart type ▾",
     "where": "tab:chart-design"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked 'bar' on select#chart-type (options [\"bar\",\"line\",\"pie\",\"area\"], was 'bar') — status 'chartType ok (the chart is now a bar chart)'; chart MUTATED: [{\"chart_type\":\"bar\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":fals…"
+   ]
   },
   {
    "feature": "chart.advanced-settings",
@@ -3062,7 +3071,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts (contract PASS): chart.advanced-settings asserted via parity runner"
+    "L2 acts (contract PASS): chart.advanced-settings asserted via parity runner",
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-advanced-settings (of 2 same-id twins, clicked #0) — status 'chartAdvancedSettings ok (applied the advanced settings: legend at the right)'; chart byte-unchanged, canvas pixels REPAINTED (differ from both pre-frames; no surface opened; session-only — the NEXT row's verified reloa…"
    ]
   },
   {
@@ -3081,7 +3091,11 @@
     "where": "tab:layout"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked 'tight' on select#chart-wrapping (options [\"inline\",\"square\",\"tight\",\"top-and-bottom\"], was 'inline') — status 'chartWrapping failed — name the wrap mode from the chart-wrapping list: square, top-and-bottom or none'; chart byte-unchanged, canvas pixels REPAINTED (differ from both pre-fra…",
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build, seeded variant): picked 'square' on select#chart-wrapping (options [\"inline\",\"square\",\"tight\",\"top-and-bottom\"]) — status 'chartWrapping ok (text square wraps the chart)'; chart byte-unchanged — 'square' is already the fresh carrier's wrap_mode, so the ok wrote no delta; the bare 'tight' pick refuses (chart.wrapping): the control ships inline/tight the engine's list does not…",
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build, seeded variant): clicked #wrapping on tab:layout (command 'wrapping' — the IMAGE wrap control, not chart-specific) with the chart selected but no image — status 'wrapping ok (type the wrap mode: square, tight, through, top-and-bottom, none or inline)', model byte-unchanged; the chart row's LIVE control on this build is select#chart-wrapping on tab:chart-design (measured unde…"
+   ]
   },
   {
    "feature": "chart.width",
@@ -3098,8 +3112,10 @@
     "match": "chart-width-input",
     "where": "tab:chart-design"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked '600' on select#chart-width (options [\"(empty)\",\"400\",\"600\",\"800\"], was '') — status 'chartWidth ok (the chart is 600 EMU wide)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":fal…"
+   ]
   },
   {
    "feature": "chart.height",
@@ -3116,8 +3132,10 @@
     "match": "chart-height-input",
     "where": "tab:chart-design"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked '500' on select#chart-height (options [\"(empty)\",\"300\",\"500\",\"700\"], was '') — status 'chartHeight ok (the chart is 500 EMU tall)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":f…"
+   ]
   },
   {
    "feature": "chart.3d-rotation",
@@ -3134,8 +3152,10 @@
     "match": "chart3d",
     "where": "tab:chart-design"
    },
-   "level": 1,
-   "evidence": []
+   "level": 2,
+   "evidence": [
+    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-3d-rotation — status 'chart3DRotation ok (projected the 3-D view at rot-x/rot-y 30 20°)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":false,\"legend_position\":\"right\",\"ax…"
+   ]
   },
   {
    "feature": "insert.insert-page-break",
@@ -3591,7 +3611,7 @@
    "level": 1,
    "evidence": [
     "L1 surface (wo-page-wire census-page-acts artifact, local leptos build; wired/acked surface control — no model or dialog act, level kept L1): opened #page-margins (the panel's only margins surface), clicked .ps-btn[data-margin='1 in'] — status 'pageMargins ok (1 in)', geometry 595×842pt t/b/l/r 72/72/72/72 → 595×842pt t/b/l/r 72/72/72/72, model byte-unchanged; boot margin (1 in) clicked back, geometry values == the boot sectPr: true",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3612,7 +3632,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-margins (the panel's only margins surface), clicked .ps-btn[data-margin='0.5 in'] — status 'pageMargins ok (0.5 in)', geometry no page geometry for document handle 100 → 595×842pt t/b/l/r 36/36/36/36, MODEL MUTATED (pageMargins record: '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"158",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3633,7 +3653,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-margins (the panel's only margins surface), clicked .ps-btn[data-margin='1.25 in'] — status 'pageMargins ok (1.25 in)', geometry 595×842pt t/b/l/r 72/72/72/72 → 595×842pt t/b/l/r 90/90/90/90, MODEL MUTATED (pageMargins record: 'portrait\\\"/><w:pgMar w:top=\\\"1440\\\" w:right=\\\"1440\\\" w",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3654,7 +3674,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-margins (the panel's only margins surface), clicked .ps-btn[data-margin='2 in'] — status 'pageMargins ok (2 in)', geometry 595×842pt t/b/l/r 72/72/72/72 → 595×842pt t/b/l/r 144/144/144/144, MODEL MUTATED (pageMargins record: '\"portrait\\\"/><w:pgMar w:top=\\\"1440\\\" w:right=\\\"1440\\\" w:bot",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3675,7 +3695,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): seeded a geometry record first (clicked the 0.5 in preset: record applied — the dialogs refuse on a record-less document: 'marginsDialog failed — the document has no page geometry', measured); clicked #page-margins-dialog — OPENED #dialog-margins (prefill t/b/l/r 1.27/1.27/1.27/1.27 cm, orientation portrait), typed 3 cm into #margins-top, clicked #dialog-ok…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3696,7 +3716,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-size (the panel's only size surface), clicked .ps-btn[data-size='Letter'] — status 'pageSize ok (Letter)', geometry 595×842pt t/b/l/r 72/72/72/72 → 612×792pt t/b/l/r 72/72/72/72, MODEL MUTATED (pageSize record: '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"11900\\\" w:h=\\\"16840\\\" w:orient=\\\"portrait\\\"/><w:pgMar w:top=\\' -> '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3717,7 +3737,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-size (the panel's only size surface), clicked .ps-btn[data-size='Legal'] — status 'pageSize ok (Legal)', geometry 612×792pt t/b/l/r 72/72/72/72 → 612×1008pt t/b/l/r 72/72/72/72, MODEL MUTATED (pageSize record: '/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"15840\\\" w:orient=\\\"portrait\\\"/><w:pgMar w:top=\\\"1440\\\" w:rig' -> '/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"20160\\\" w:…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3738,7 +3758,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-size (the panel's only size surface), clicked .ps-btn[data-size='A4'] — status 'pageSize ok (A4)', geometry 612×792pt t/b/l/r 72/72/72/72 → 595×842pt t/b/l/r 72/72/72/72, MODEL MUTATED (pageSize record: '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"15840\\\" w:orient=\\\"portrait\\\"/><w:pgMar w:top=\\' -> '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"11900\\\" w:h=\\\"1684…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3759,7 +3779,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='A5'] — status 'pageSize ok (A5)', geometry 612×792pt → 419.55×595.3pt t/b/l/r 72/72/72/72 (margins unmoved), canvas 559×794px, MODEL MUTATED (sectPr…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3780,7 +3800,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='B5'] — status 'pageSize ok (B5)', geometry 419.55×595.3pt → 515.9×728.5pt t/b/l/r 72/72/72/72 (margins unmoved), canvas 688×971px, MODEL MUTATED (se…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3801,7 +3821,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='Envelope #10'] — status 'pageSize ok (Envelope #10)', geometry 515.9×728.5pt → 297×684pt t/b/l/r 72/72/72/72 (margins unmoved), canvas 396×912px, MO…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3822,7 +3842,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='Envelope DL'] — status 'pageSize ok (Envelope DL)', geometry 297×684pt → 311.8×623.6pt t/b/l/r 72/72/72/72 (margins unmoved), canvas 416×831px, MODE…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3843,7 +3863,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='Tabloid'] — status 'pageSize ok (Tabloid)', geometry 311.8×623.6pt → 792×1224pt t/b/l/r 72/72/72/72 (margins unmoved), canvas 1056×1632px, MODEL MUT…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3864,7 +3884,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-size (the panel's only size surface), clicked .ps-btn[data-size='A3'] — status 'pageSize ok (A3)', geometry 612×792pt t/b/l/r 72/72/72/72 → 842×1191pt t/b/l/r 72/72/72/72, MODEL MUTATED (pageSize record: '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"15840\\\" w:orient=\\\"portrait\\\"/><w:pgMar w:top=\\' -> '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"16840\\\" w:h=\\\"238…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3885,7 +3905,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='Tabloid Oversize'] — status 'pageSize ok (Tabloid Oversize)', geometry 792×1224pt → 792×1296pt t/b/l/r 72/72/72/72 (margins unmoved), canvas 1056×17…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3906,7 +3926,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='ROC 16K'] — status 'pageSize ok (ROC 16K)', geometry 792×1296pt → 558.5×779.55pt t/b/l/r 72/72/72/72 (margins unmoved), canvas 745×1039px, MODEL MUT…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3927,7 +3947,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='Envelope Choukei 3'] — status 'pageSize ok (Envelope Choukei 3)', geometry 558.5×779.55pt → 340.15×666.15pt t/b/l/r 72/72/72/72 (margins unmoved), c…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3948,7 +3968,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-size (the panel's size buttons are exactly [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3]), clicked .ps-btn[data-size='Super B/A3'] — status 'pageSize ok (Super B/A3)', geometry 340.15×666.15pt → 936×1368pt t/b/l/r 72/72/72/72 (margins unmoved), canvas 1248×1824px, M…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3971,7 +3991,7 @@
     "L2 acts (contract PASS): page.custom-page-size asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='page-size' (label 'Größe (Size)') on tab:layout replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): page.custom-page-size asserted via parity run…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #dialog-size via #page-size-dialog — #size-preset offers [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3, custom] (built FROM the engine's paper table), selected 'Tabloid' → the fields prefill 27.94 × 43.18 cm, OK → status 'sizeDialog ok (792 × 1224 pt)', geometry 792×1224pt…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3992,7 +4012,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #columns (the dialog is the menu:Columns surface), selected '1' in #columns-count (options 1/2/3), clicked #dialog-ok — status 'columnsDialog ok (1 columns)', geometry no page geometry for document handle 100 → no page geometry for document handle 100, MODEL MUTATED ('tter=\\\"0\\\"/><w:cols w:space=\\\"851\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sectPr>\",\"s…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -4013,7 +4033,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #columns (the dialog is the menu:Columns surface), selected '2' in #columns-count (options 1/2/3), clicked #dialog-ok — status 'columnsDialog ok (2 columns)', geometry no page geometry for document handle 100 → no page geometry for document handle 100, MODEL MUTATED ('0\\\" w:gutter=\\\"0\\\"/><w:cols w:space=\\\"720\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sec…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -4034,7 +4054,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #columns (the dialog is the menu:Columns surface), selected '3' in #columns-count (options 1/2/3), clicked #dialog-ok — status 'columnsDialog ok (3 columns)', geometry no page geometry for document handle 100 → no page geometry for document handle 100, MODEL MUTATED ('gutter=\\\"0\\\"/><w:cols w:num=\\\"2\\\" w:space=\\\"720\\\"/><w:docGrid w:linePitch=\\\"360\\\"/><…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -4055,7 +4075,7 @@
    "level": 1,
    "evidence": [
     "documented gap (level kept; wo-page-wire census-page-acts artifact, local leptos build): OO's Columns ▸ 'left' (the one-wide-column-left/right layout) has NO leptos control — #dialog-columns' #columns-count select offers exactly [1, 2, 3] (columns.rs COUNTS = 1/2/3; no left/right variant), and the dialog's other fields (width/spacing/divider) carry no one-side layout either; wasm string search 'left column'=0 hits — nothing to click: the OO one-…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -4076,7 +4096,7 @@
    "level": 1,
    "evidence": [
     "documented gap (level kept; wo-page-wire census-page-acts artifact, local leptos build): OO's Columns ▸ 'right' (the one-wide-column-left/right layout) has NO leptos control — #dialog-columns' #columns-count select offers exactly [1, 2, 3] (columns.rs COUNTS = 1/2/3; no left/right variant), and the dialog's other fields (width/spacing/divider) carry no one-side layout either; wasm string search 'left column'=0 hits — nothing to click: the OO one…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -4097,7 +4117,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): clicked #columns — OPENED #dialog-columns (prefill count 1, equal=true, spacing 1.27 cm, divider=false), unchecked Equal-column-width, typed 1.5 cm into #columns-spacing, clicked #dialog-ok — status 'columnsDialog ok (1 columns)', geometry no page geometry for document handle 100 → no page geometry for document handle 100, MODEL MUTATED ('tter=\\\"0\\\"/><w:cols…",
-    "prod-bundle confirmed (2026-12-18, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-20, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -4176,7 +4196,9 @@
     "where": "menu:Chart elements ▾"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /\\baxes\\b/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)"
+   ]
   },
   {
    "feature": "chart.axis-titles",
@@ -4194,7 +4216,9 @@
     "where": "menu:Chart elements ▾"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /axis[\\s_-]*titles?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)"
+   ]
   },
   {
    "feature": "chart.chart-title",
@@ -4212,7 +4236,9 @@
     "where": "menu:Chart elements ▾"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /chart[\\s_-]*title/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)"
+   ]
   },
   {
    "feature": "chart.data-labels",
@@ -4230,7 +4256,9 @@
     "where": "menu:Chart elements ▾"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /data[\\s_-]*labels?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)"
+   ]
   },
   {
    "feature": "chart.error-bars",
@@ -4248,7 +4276,9 @@
     "where": "menu:Chart elements ▾"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /error[\\s_-]*bars?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)"
+   ]
   },
   {
    "feature": "chart.gridlines",
@@ -4267,7 +4297,8 @@
    },
    "level": 1,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='gridlines' (label 'Gridlines') on tab:view replaces retired React selector 'btn-gridlines'"
+    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='gridlines' (label 'Gridlines') on tab:view replaces retired React selector 'btn-gridlines'",
+    "L1 surface (wo-chart-wire census-chart-acts artifact, local leptos build; wired/acked surface control — no model or dialog act, level kept L1): clicked #gridlines (tab:view — the ledger's wo.where; ctx gridlinesVisible, NOT the chart object) — status 'gridlines on', aria-pressed false→true, model byte-unchanged; no surface opened; note: the OO row lives on the chart tab's elements menu — this View-tab toggle is the surface the ledger's pointer names on this build"
    ]
   },
   {
@@ -4286,7 +4317,9 @@
     "where": "menu:Chart elements ▾"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /\\blegend\\b/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)"
+   ]
   },
   {
    "feature": "chart.trendline",
@@ -4304,7 +4337,9 @@
     "where": "menu:Chart elements ▾"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /trend[\\s_-]*lines?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)"
+   ]
   },
   {
    "feature": "chart.up-down-bars",
@@ -4322,7 +4357,9 @@
     "where": "menu:Chart elements ▾"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /up[\\s/_-]*down[\\s_-]*bars?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)"
+   ]
   },
   {
    "feature": "insert.dlg-date-time",

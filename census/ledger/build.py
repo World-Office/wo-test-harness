@@ -2907,21 +2907,38 @@ print("  L-RESCORE level reconcile: %d dialog rows L4→L1 (NOT SHIPPED on the "
 # surface level (level kept L1, measured reason on the row) — a row already
 # at L2 whose fresh measurement earns no act is a documented gap instead,
 # never a silent keep. Both merges run through the SAME helper.
+#
+# X-CHART-PROBE measured the 19 chart.* rows on the LOCAL chart-plane build
+# the same way (census/census/census-chart-acts.json, every entry
+# provenance-tagged "wo-chart-wire …", the three variant: entries included).
+# Chart rows are SURFACE controls too, so the same wrinkle is honoured at L1
+# (the tab:view gridlines toggle is the ledger's pointer). The eight absence
+# rows (the OO 'Chart elements ▾' menu items this build has no control for)
+# clicked nothing, so their line is sliced from the probe's VERDICT clause
+# (_ACT_VERDICTS) — the per-row reason, not the shared preamble.
 
 _ACT_MARKERS = ("opened", "clicked", "OPENED", "opens ", "seeded")
+_ACT_VERDICTS = ("MUTATED", "byte-unchanged", "NO match", "UNREACHABLE")
 
 
 def _acts_effect(hit, tag, cap=240):
     """The ledger line's effect: the probe's own evidence minus its repeated
     tag, capped. A long line is sliced from the first act marker so the
     control and the measured effect stay in the line (the artifact keeps the
-    whole capture — the line names it)."""
+    whole capture — the line names it). An ABSENCE probe (the entry is flagged
+    unreachable: the control does not ship, nothing was clicked) has no act
+    to mark, so its line is sliced from the first verdict token instead: the
+    measured effect of an absence probe IS the verdict clause."""
     eff = str(hit.get("evidence") or "").strip()
     if eff.startswith(tag):
         eff = eff.split(": ", 1)[-1]  # the line's own tag is repeated below
     if len(eff) > cap:
-        _cut = min((i for i in (eff.find(m) for m in _ACT_MARKERS)
-                    if i >= 0), default=-1)
+        def _first(markers):
+            return min((i for i in (eff.find(m) for m in markers)
+                        if i >= 0), default=-1)
+        _cut = _first(_ACT_MARKERS)
+        if _cut < 0 and hit.get("unreachable"):
+            _cut = _first(_ACT_VERDICTS)
         eff = (eff[_cut:] if _cut > 0 else eff).rstrip()
         if len(eff) > cap:
             eff = eff[:cap].rstrip() + "…"
@@ -2967,11 +2984,15 @@ def _merge_acts(results, tag, label, cap=240, honour_l1=False):
             # exists under its bare id — they refine that row's documentation
             # (the seeded act is real) but never promote it: the ledger row is
             # the claim about the bare control, and the bare control refused.
-            if fid.startswith("variant:") and ledger.get(fid[len("variant:"):]):
-                ledger[fid[len("variant:"):]].setdefault("evidence", []).append(
-                    "documented gap (level kept; %s, seeded variant): %s"
-                    % (label, eff))
-                documented += 1
+            # A "variant:<feature>--<probe>" key is a second seeded probe of
+            # the SAME row (e.g. its ledger-pointer probe) and rides onto it.
+            if fid.startswith("variant:"):
+                _bare = fid[len("variant:"):].split("--", 1)[0]
+                if ledger.get(_bare):
+                    ledger[_bare].setdefault("evidence", []).append(
+                        "documented gap (level kept; %s, seeded variant): %s"
+                        % (label, eff))
+                    documented += 1
             continue
         if hit.get("mutated") or hit.get("dialog"):
             if row.get("level", 0) >= 2:
@@ -3063,6 +3084,19 @@ print("  page acts merge (wo-page-wire): %d rows promoted, %d L1 surfaces "
       "%d already covered; the probe's no-ops and unreachables stay at their "
       "level with the measured reason on the row"
       % (_pg_promoted, _pg_confirmed, _pg_doc, _pg_covered))
+
+_chartacts = _load_acts(HERE / "../census/census-chart-acts.json", "wo-chart-wire",
+                        "census-chart-acts.cjs")
+_ch_promoted, _ch_confirmed, _ch_doc, _ch_covered = _merge_acts(
+    _chartacts, "wo-chart-wire",
+    "wo-chart-wire census-chart-acts artifact, local leptos build",
+    cap=360, honour_l1=True)
+print("  chart acts merge (wo-chart-wire): %d rows promoted, %d L1 surfaces "
+      "confirmed (wired+acked, level kept), %d documented gaps (level kept; "
+      "honest refusals, the ack-no-delta, the absence rows and the seeded "
+      "variants), %d already covered; the probe's refusals and unreachables "
+      "stay at their level with the measured reason on the row"
+      % (_ch_promoted, _ch_confirmed, _ch_doc, _ch_covered))
 
 
 out = HERE / "ledger.json"
