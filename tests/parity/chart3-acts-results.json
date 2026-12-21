@@ -187,11 +187,11 @@
    "lost": {
     "chart_type": {
      "pre": "column",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "title": {
      "pre": "Chart",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "series": {
      "pre": [
@@ -204,7 +204,7 @@
        ]
       }
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "categories": {
      "pre": [
@@ -212,33 +212,63 @@
       "Category 2",
       "Category 3"
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "width_emu": {
      "pre": 5486400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "height_emu": {
      "pre": 3200400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "wrap_mode": {
      "pre": "square",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-chart.docx",
    "saveSeam": {
-    "ms": 12,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 18,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-chart.docx",
+    "bytes": 7650,
+    "sha256": "e795e93644c70061",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-chart.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-insert, ok=true) — live model byte-unchanged; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 12 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys chart_type/title/series/categories/width_emu/height_emu/wrap_mode: LOST: {\"chart_type\":{\"pre\":\"column\",\"saved\":\"«absent»\"},\"title\":{\"pre\":\"Chart\",\"saved\":\"«absent»\"},\"series\":{\"pre\":[{\"name\":\"Series 1\",\"values\":[10,20,30]}],\"saved\":\"«absent»\"},\"categories\":{\"pre\":[\"Category 1\",\"Category 2\",\"Category 3\"],\"saved\":\"«absent»\"},\"width_emu\":{\"pre\":5486400,\"saved\":\"«absent»\"},\" — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels only adds a rel whose target already exists in the original) and its drawingml.chart+xml Override are all dropped; the parse leg then hon",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-insert, ok=true) — live model byte-unchanged; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 18 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-chart.docx (7650 B, sha e795e93644c70061, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-chart.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/width_emu/height_emu/wrap_mode: LOST chart_type/title/series/categories/width_emu/height_emu/wrap_mode — the save→reload does NOT keep this row's subject — the chart part is ABSENT from the saved package: the wasm save layer's package merge (serialize_document → merge_document_xml) bridges gained numbering parts only, so the part, its rel and its Override are dropped and the boot's parse leg skips the drawing (see chart3ActsP",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.chart-type": {
@@ -355,21 +385,51 @@
    "lost": {
     "chart_type": {
      "pre": "line",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-chart-type.docx",
    "saveSeam": {
-    "ms": 3,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-chart-type.docx",
+    "bytes": 7650,
+    "sha256": "e795e93644c70061",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-chart-type.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-select, status 'chartType ok (the chart is now a line chart)', ok=true) — live model MUTATED; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 3 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys chart_type: LOST: {\"chart_type\":{\"pre\":\"line\",\"saved\":\"«absent»\"}} — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels only adds a rel whose target already exists in the original) and its drawingml.chart+xml Override are all dropped; the parse leg then honestly skips the drawing whose part is missing. The wire's 12 cargo tests pass because they ride OoxmlSerializer/OoxmlParser directly, without the original-bytes merge the app's real save adds — see chart3ActsProbe.wireGap)",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-select, status 'chartType ok (the chart is now a line chart)', ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-chart-type.docx (7650 B, sha e795e93644c70061, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-chart-type.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type: LOST chart_type — the save→reload does NOT keep this row's subject — the chart part is ABSENT from the saved package: the wasm save layer's package merge (serialize_document → merge_document_xml) bridges gained numbering parts only, so the part, its rel and its Override are dropped and the boot's parse leg skips the drawing (see chart3ActsProbe.wireGap) (per-key pre→reloaded: {\"chart_type\":{\"",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.width": {
@@ -486,21 +546,51 @@
    "lost": {
     "width_emu": {
      "pre": 600,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-width.docx",
    "saveSeam": {
-    "ms": 4,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-width.docx",
+    "bytes": 7647,
+    "sha256": "2cd3c49115a32aaa",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-width.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-select, status 'chartWidth ok (the chart is 600 EMU wide)', ok=true) — live model MUTATED; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 4 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys width_emu: LOST: {\"width_emu\":{\"pre\":600,\"saved\":\"«absent»\"}} — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels only adds a rel whose target already exists in the original) and its drawingml.chart+xml Override are all dropped; the parse leg then honestly skips the drawing whose part is missing. The wire's 12 cargo tests pass because they ride OoxmlSerializer/OoxmlParser directly, without the original-bytes merge the app's real save adds — see chart3ActsProbe.wireGap)",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-select, status 'chartWidth ok (the chart is 600 EMU wide)', ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-width.docx (7647 B, sha 2cd3c49115a32aaa, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-width.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys width_emu: LOST width_emu — the save→reload does NOT keep this row's subject — the chart part is ABSENT from the saved package: the wasm save layer's package merge (serialize_document → merge_document_xml) bridges gained numbering parts only, so the part, its rel and its Override are dropped and the boot's parse leg skips the drawing (see chart3ActsProbe.wireGap) (per-key pre→reloaded: {\"width_emu\":{\"pre\":600,\"reload",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.height": {
@@ -617,21 +707,51 @@
    "lost": {
     "height_emu": {
      "pre": 500,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-height.docx",
    "saveSeam": {
-    "ms": 3,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-height.docx",
+    "bytes": 7648,
+    "sha256": "590f2bc651b3ecc9",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-height.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-select, status 'chartHeight ok (the chart is 500 EMU tall)', ok=true) — live model MUTATED; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 3 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys height_emu: LOST: {\"height_emu\":{\"pre\":500,\"saved\":\"«absent»\"}} — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels only adds a rel whose target already exists in the original) and its drawingml.chart+xml Override are all dropped; the parse leg then honestly skips the drawing whose part is missing. The wire's 12 cargo tests pass because they ride OoxmlSerializer/OoxmlParser directly, without the original-bytes merge the app's real save adds — see chart3ActsProbe.wireGap)",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-select, status 'chartHeight ok (the chart is 500 EMU tall)', ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-height.docx (7648 B, sha 590f2bc651b3ecc9, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-height.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys height_emu: LOST height_emu — the save→reload does NOT keep this row's subject — the chart part is ABSENT from the saved package: the wasm save layer's package merge (serialize_document → merge_document_xml) bridges gained numbering parts only, so the part, its rel and its Override are dropped and the boot's parse leg skips the drawing (see chart3ActsProbe.wireGap) (per-key pre→reloaded: {\"height_emu\":{\"pre\":500,\"",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.3d-rotation": {
@@ -747,21 +867,51 @@
       "rot_y": 20,
       "rot_z": 0
      },
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-3d-rotation.docx",
    "saveSeam": {
-    "ms": 3,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-3d-rotation.docx",
+    "bytes": 7650,
+    "sha256": "e795e93644c70061",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-3d-rotation.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-button, status 'chart3DRotation ok (projected the 3-D view at rot-x/rot-y 30 20°)', ok=true) — live model MUTATED; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 3 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys rotation: LOST: {\"rotation\":{\"pre\":{\"perspective\":0,\"rot_x\":30,\"rot_y\":20,\"rot_z\":0},\"saved\":\"«absent»\"}} — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels only adds a rel whose target already exists in the original) and its drawingml.chart+xml Override are all dropped; the parse leg then honestly skips the drawing whose part is missing. The wire's 12 cargo tests pass because they ride OoxmlSerializer/OoxmlParser directly, without the original-bytes merge the app's real save adds — see ch",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-button, status 'chart3DRotation ok (projected the 3-D view at rot-x/rot-y 30 20°)', ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-3d-rotation.docx (7650 B, sha e795e93644c70061, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-3d-rotation.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys rotation: LOST rotation — the save→reload does NOT keep this row's subject — the chart part is ABSENT from the saved package: the wasm save layer's package merge (serialize_document → merge_document_xml) bridges gained numbering parts only, so the part, its rel and its Override are dropped and the boot's parse leg skips the drawing (see chart3ActsProbe.wireGap) (per-key pre→reloade",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.wrapping": {
@@ -878,21 +1028,51 @@
    "lost": {
     "wrap_mode": {
      "pre": "none",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-wrapping.docx",
    "saveSeam": {
-    "ms": 3,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-wrapping.docx",
+    "bytes": 7636,
+    "sha256": "9d4cc674b359d7be",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-wrapping.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-select, status 'chartWrapping ok (text does not wrap the chart — it floats in flow)', ok=true) — live model MUTATED; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 3 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys wrap_mode: LOST: {\"wrap_mode\":{\"pre\":\"none\",\"saved\":\"«absent»\"}} — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels only adds a rel whose target already exists in the original) and its drawingml.chart+xml Override are all dropped; the parse leg then honestly skips the drawing whose part is missing. The wire's 12 cargo tests pass because they ride OoxmlSerializer/OoxmlParser directly, without the original-bytes merge the app's real save adds — see chart3ActsProbe.wireGap)",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-select, status 'chartWrapping ok (text does not wrap the chart — it floats in flow)', ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-wrapping.docx (7636 B, sha 9d4cc674b359d7be, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-wrapping.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys wrap_mode: LOST wrap_mode — the save→reload does NOT keep this row's subject — the chart part is ABSENT from the saved package: the wasm save layer's package merge (serialize_document → merge_document_xml) bridges gained numbering parts only, so the part, its rel and its Override are dropped and the boot's parse leg skips the drawing (see chart3ActsProbe.wireGap) (per-key pre→reloaded:",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.update-data": {
@@ -1013,7 +1193,7 @@
        ]
       }
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "categories": {
      "pre": [
@@ -1021,21 +1201,51 @@
       "Category 2",
       "Category 3"
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-update-data.docx",
    "saveSeam": {
-    "ms": 3,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-update-data.docx",
+    "bytes": 7650,
+    "sha256": "e795e93644c70061",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-update-data.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-button, status 'updateChartData ok (refreshed the chart's series values in place from its own table: categories Category 1, Category 2, Category 3 over Series 1)', ok=true) — live model byte-unchanged; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 3 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys series/categories: LOST: {\"series\":{\"pre\":[{\"name\":\"Series 1\",\"values\":[10,20,30]}],\"saved\":\"«absent»\"},\"categories\":{\"pre\":[\"Category 1\",\"Category 2\",\"Category 3\"],\"saved\":\"«absent»\"}} — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels only adds a rel whose target already exists in the original) and its drawingml.chart+xml Override are all dropped; the parse leg then honestly skips the drawing whose par",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-button, status 'updateChartData ok (refreshed the chart's series values in place from its own table: categories Category 1, Category 2, Category 3 over Series 1)', ok=true) — live model byte-unchanged; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-update-data.docx (7650 B, sha e795e93644c70061, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-update-data.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys series/categories: LOST series/categories — the save→reload does NOT keep this row's subject — the chart part is ABSENT from the saved package: the wasm save layer's package merge (serialize_document → merge_document_xml) bridges gained numbering parts only, so the part, its rel and its Override ",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.edit-data": {
@@ -1156,7 +1366,7 @@
        ]
       }
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "categories": {
      "pre": [
@@ -1164,21 +1374,51 @@
       "Category 2",
       "Category 3"
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-edit-data.docx",
    "saveSeam": {
-    "ms": 4,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 2,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-edit-data.docx",
+    "bytes": 7650,
+    "sha256": "e795e93644c70061",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-edit-data.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-button, status 'editChartData ok (the data table holds categories Category 1, Category 2, Category 3 over Series 1 — the chart's own, read back)', ok=true) — live model byte-unchanged; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 4 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys series/categories: LOST: {\"series\":{\"pre\":[{\"name\":\"Series 1\",\"values\":[10,20,30]}],\"saved\":\"«absent»\"},\"categories\":{\"pre\":[\"Category 1\",\"Category 2\",\"Category 3\"],\"saved\":\"«absent»\"}} — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels only adds a rel whose target already exists in the original) and its drawingml.chart+xml Override are all dropped; the parse leg then honestly skips the drawing whose part is missing. The",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-button, status 'editChartData ok (the data table holds categories Category 1, Category 2, Category 3 over Series 1 — the chart's own, read back)', ok=true) — live model byte-unchanged; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 2 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-edit-data.docx (7650 B, sha e795e93644c70061, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-edit-data.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys series/categories: LOST series/categories — the save→reload does NOT keep this row's subject — the chart part is ABSENT from the saved package: the wasm save layer's package merge (serialize_document → merge_document_xml) bridges gained numbering parts only, so the part, its rel and its Override are dropped and the b",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.advanced-settings": {
@@ -1289,21 +1529,51 @@
    "lost": {
     "legend_position": {
      "pre": "right",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-advanced-settings.docx",
    "saveSeam": {
-    "ms": 3,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-advanced-settings.docx",
+    "bytes": 7650,
+    "sha256": "e795e93644c70061",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-advanced-settings.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-button, status 'chartAdvancedSettings ok (applied the advanced settings: legend at the right)', ok=true) — live model byte-unchanged; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 3 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys legend_position: LOST: {\"legend_position\":{\"pre\":\"right\",\"saved\":\"«absent»\"}} — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels only adds a rel whose target already exists in the original) and its drawingml.chart+xml Override are all dropped; the parse leg then honestly skips the drawing whose part is missing. The wire's 12 cargo tests pass because they ride OoxmlSerializer/OoxmlParser directly, without the original-bytes merge the app's real save adds — see chart3ActsP",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-button, status 'chartAdvancedSettings ok (applied the advanced settings: legend at the right)', ok=true) — live model byte-unchanged; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-advanced-settings.docx (7650 B, sha e795e93644c70061, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-advanced-settings.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys legend_position: LOST legend_position — the save→reload does NOT keep this row's subject — the chart part is ABSENT from the saved package: the wasm save layer's package merge (serialize_document → merge_document_xml) bridges gained numbering parts only, so the part, its rel and its Override are dropped and the boot's parse leg skips the drawing (see ",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.chart-elements": {
@@ -1440,25 +1710,55 @@
    "lost": {
     "show_axes": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_legend": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-chart-elements.docx",
    "saveSeam": {
-    "ms": 4,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-chart-elements.docx",
+    "bytes": 7650,
+    "sha256": "e795e93644c70061",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-chart-elements.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (elements-pair, ok=true) — live model MUTATED; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 4 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys show_axes/show_legend: LOST: {\"show_axes\":{\"pre\":false,\"saved\":\"«absent»\"},\"show_legend\":{\"pre\":false,\"saved\":\"«absent»\"}} — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels only adds a rel whose target already exists in the original) and its drawingml.chart+xml Override are all dropped; the parse leg then honestly skips the drawing whose part is missing. The wire's 12 cargo tests pass because they ride OoxmlSerializer/OoxmlParser directly, without the original-bytes merge the app's real save adds — see chart3ActsProbe.wireGap)",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (elements-pair, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-chart-elements.docx (7650 B, sha e795e93644c70061, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-chart-elements.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys show_axes/show_legend: LOST show_axes/show_legend — the save→reload does NOT keep this row's subject — the chart part is ABSENT from the saved package: the wasm save layer's package merge (serialize_document → merge_document_xml) bridges gained numbering parts only, so the part, its rel and its Override are dropped and the boot's parse leg skips the drawing (see chart3ActsProbe.wireGap) (per-key pre→reloaded: {\"show_axes\":{\"pre\":false,\"reloaded\":\"«a",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.axes": {
@@ -1597,11 +1897,11 @@
    "lost": {
     "chart_type": {
      "pre": "column",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "title": {
      "pre": "Chart",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "series": {
      "pre": [
@@ -1614,7 +1914,7 @@
        ]
       }
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "categories": {
      "pre": [
@@ -1622,73 +1922,103 @@
       "Category 2",
       "Category 3"
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_title": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_legend": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_axes": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_data_labels": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_axis_titles": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_error_bars": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_trendline": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_up_down_bars": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "legend_position": {
      "pre": "right",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "axis_title": {
      "pre": "",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "wrap_mode": {
      "pre": "square",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "width_emu": {
      "pre": 5486400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "height_emu": {
      "pre": 3200400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-axes.docx",
    "saveSeam": {
-    "ms": 3,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-axes.docx",
+    "bytes": 7650,
+    "sha256": "e795e93644c70061",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-axes.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 3 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: LOST: {\"chart_type\":{\"pre\":\"column\",\"saved\":\"«absent»\"},\"title\":{\"pre\":\"Chart\",\"saved\":\"«absent»\"},\"series\":{\"pre\":[{\"name\":\"Series 1\",\"values\":[10,20,30]}],\"saved\":\"«absent»\"},\"categories\":{\"pre\":[\"Category 1\",\"Category 2\",\"Category 3\"],\"saved\":\"«absent»\"},\"show_title\":{\"pre\":false,\"saved\":\"«absent»\"},\"s — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels ",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-axes.docx (7650 B, sha e795e93644c70061, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-axes.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: LOST chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu — the save→reload does NOT keep this row's subje",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.axis-titles": {
@@ -1827,11 +2157,11 @@
    "lost": {
     "chart_type": {
      "pre": "column",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "title": {
      "pre": "Chart",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "series": {
      "pre": [
@@ -1844,7 +2174,7 @@
        ]
       }
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "categories": {
      "pre": [
@@ -1852,73 +2182,103 @@
       "Category 2",
       "Category 3"
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_title": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_legend": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_axes": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_data_labels": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_axis_titles": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_error_bars": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_trendline": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_up_down_bars": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "legend_position": {
      "pre": "right",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "axis_title": {
      "pre": "",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "wrap_mode": {
      "pre": "square",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "width_emu": {
      "pre": 5486400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "height_emu": {
      "pre": 3200400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-axis-titles.docx",
    "saveSeam": {
-    "ms": 3,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-axis-titles.docx",
+    "bytes": 7650,
+    "sha256": "e795e93644c70061",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-axis-titles.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 3 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: LOST: {\"chart_type\":{\"pre\":\"column\",\"saved\":\"«absent»\"},\"title\":{\"pre\":\"Chart\",\"saved\":\"«absent»\"},\"series\":{\"pre\":[{\"name\":\"Series 1\",\"values\":[10,20,30]}],\"saved\":\"«absent»\"},\"categories\":{\"pre\":[\"Category 1\",\"Category 2\",\"Category 3\"],\"saved\":\"«absent»\"},\"show_title\":{\"pre\":false,\"saved\":\"«absent»\"},\"s — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels ",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-axis-titles.docx (7650 B, sha e795e93644c70061, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-axis-titles.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: LOST chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu — the save→reload does NOT keep th",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.chart-title": {
@@ -2057,11 +2417,11 @@
    "lost": {
     "chart_type": {
      "pre": "column",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "title": {
      "pre": "Chart",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "series": {
      "pre": [
@@ -2074,7 +2434,7 @@
        ]
       }
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "categories": {
      "pre": [
@@ -2082,73 +2442,103 @@
       "Category 2",
       "Category 3"
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_title": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_legend": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_axes": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_data_labels": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_axis_titles": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_error_bars": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_trendline": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_up_down_bars": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "legend_position": {
      "pre": "right",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "axis_title": {
      "pre": "",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "wrap_mode": {
      "pre": "square",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "width_emu": {
      "pre": 5486400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "height_emu": {
      "pre": 3200400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-chart-title.docx",
    "saveSeam": {
-    "ms": 3,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-chart-title.docx",
+    "bytes": 7650,
+    "sha256": "e795e93644c70061",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-chart-title.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 3 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: LOST: {\"chart_type\":{\"pre\":\"column\",\"saved\":\"«absent»\"},\"title\":{\"pre\":\"Chart\",\"saved\":\"«absent»\"},\"series\":{\"pre\":[{\"name\":\"Series 1\",\"values\":[10,20,30]}],\"saved\":\"«absent»\"},\"categories\":{\"pre\":[\"Category 1\",\"Category 2\",\"Category 3\"],\"saved\":\"«absent»\"},\"show_title\":{\"pre\":true,\"saved\":\"«absent»\"},\"sh — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels ",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-chart-title.docx (7650 B, sha e795e93644c70061, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-chart-title.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: LOST chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu — the save→reload does NOT keep th",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.data-labels": {
@@ -2287,11 +2677,11 @@
    "lost": {
     "chart_type": {
      "pre": "column",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "title": {
      "pre": "Chart",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "series": {
      "pre": [
@@ -2304,7 +2694,7 @@
        ]
       }
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "categories": {
      "pre": [
@@ -2312,73 +2702,103 @@
       "Category 2",
       "Category 3"
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_title": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_legend": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_axes": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_data_labels": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_axis_titles": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_error_bars": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_trendline": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_up_down_bars": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "legend_position": {
      "pre": "right",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "axis_title": {
      "pre": "",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "wrap_mode": {
      "pre": "square",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "width_emu": {
      "pre": 5486400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "height_emu": {
      "pre": 3200400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-data-labels.docx",
    "saveSeam": {
-    "ms": 3,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-data-labels.docx",
+    "bytes": 7650,
+    "sha256": "e795e93644c70061",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-data-labels.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 3 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: LOST: {\"chart_type\":{\"pre\":\"column\",\"saved\":\"«absent»\"},\"title\":{\"pre\":\"Chart\",\"saved\":\"«absent»\"},\"series\":{\"pre\":[{\"name\":\"Series 1\",\"values\":[10,20,30]}],\"saved\":\"«absent»\"},\"categories\":{\"pre\":[\"Category 1\",\"Category 2\",\"Category 3\"],\"saved\":\"«absent»\"},\"show_title\":{\"pre\":false,\"saved\":\"«absent»\"},\"s — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels ",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-data-labels.docx (7650 B, sha e795e93644c70061, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-data-labels.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: LOST chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu — the save→reload does NOT keep th",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.error-bars": {
@@ -2517,11 +2937,11 @@
    "lost": {
     "chart_type": {
      "pre": "column",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "title": {
      "pre": "Chart",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "series": {
      "pre": [
@@ -2534,7 +2954,7 @@
        ]
       }
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "categories": {
      "pre": [
@@ -2542,73 +2962,103 @@
       "Category 2",
       "Category 3"
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_title": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_legend": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_axes": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_data_labels": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_axis_titles": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_error_bars": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_trendline": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_up_down_bars": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "legend_position": {
      "pre": "right",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "axis_title": {
      "pre": "",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "wrap_mode": {
      "pre": "square",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "width_emu": {
      "pre": 5486400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "height_emu": {
      "pre": 3200400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-error-bars.docx",
    "saveSeam": {
-    "ms": 3,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 2,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-error-bars.docx",
+    "bytes": 7650,
+    "sha256": "e795e93644c70061",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-error-bars.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 3 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: LOST: {\"chart_type\":{\"pre\":\"column\",\"saved\":\"«absent»\"},\"title\":{\"pre\":\"Chart\",\"saved\":\"«absent»\"},\"series\":{\"pre\":[{\"name\":\"Series 1\",\"values\":[10,20,30]}],\"saved\":\"«absent»\"},\"categories\":{\"pre\":[\"Category 1\",\"Category 2\",\"Category 3\"],\"saved\":\"«absent»\"},\"show_title\":{\"pre\":false,\"saved\":\"«absent»\"},\"s — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels ",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 2 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-error-bars.docx (7650 B, sha e795e93644c70061, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-error-bars.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: LOST chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu — the save→reload does NOT keep this",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.legend": {
@@ -2747,11 +3197,11 @@
    "lost": {
     "chart_type": {
      "pre": "column",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "title": {
      "pre": "Chart",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "series": {
      "pre": [
@@ -2764,7 +3214,7 @@
        ]
       }
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "categories": {
      "pre": [
@@ -2772,73 +3222,103 @@
       "Category 2",
       "Category 3"
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_title": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_legend": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_axes": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_data_labels": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_axis_titles": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_error_bars": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_trendline": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_up_down_bars": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "legend_position": {
      "pre": "right",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "axis_title": {
      "pre": "",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "wrap_mode": {
      "pre": "square",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "width_emu": {
      "pre": 5486400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "height_emu": {
      "pre": 3200400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-legend.docx",
    "saveSeam": {
-    "ms": 3,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-legend.docx",
+    "bytes": 7650,
+    "sha256": "e795e93644c70061",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-legend.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 3 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: LOST: {\"chart_type\":{\"pre\":\"column\",\"saved\":\"«absent»\"},\"title\":{\"pre\":\"Chart\",\"saved\":\"«absent»\"},\"series\":{\"pre\":[{\"name\":\"Series 1\",\"values\":[10,20,30]}],\"saved\":\"«absent»\"},\"categories\":{\"pre\":[\"Category 1\",\"Category 2\",\"Category 3\"],\"saved\":\"«absent»\"},\"show_title\":{\"pre\":false,\"saved\":\"«absent»\"},\"s — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels ",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-legend.docx (7650 B, sha e795e93644c70061, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-legend.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: LOST chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu — the save→reload does NOT keep this row's s",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.trendline": {
@@ -2977,11 +3457,11 @@
    "lost": {
     "chart_type": {
      "pre": "column",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "title": {
      "pre": "Chart",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "series": {
      "pre": [
@@ -2994,7 +3474,7 @@
        ]
       }
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "categories": {
      "pre": [
@@ -3002,73 +3482,103 @@
       "Category 2",
       "Category 3"
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_title": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_legend": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_axes": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_data_labels": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_axis_titles": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_error_bars": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_trendline": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_up_down_bars": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "legend_position": {
      "pre": "right",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "axis_title": {
      "pre": "",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "wrap_mode": {
      "pre": "square",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "width_emu": {
      "pre": 5486400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "height_emu": {
      "pre": 3200400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-trendline.docx",
    "saveSeam": {
-    "ms": 3,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-trendline.docx",
+    "bytes": 7650,
+    "sha256": "e795e93644c70061",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-trendline.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 3 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: LOST: {\"chart_type\":{\"pre\":\"column\",\"saved\":\"«absent»\"},\"title\":{\"pre\":\"Chart\",\"saved\":\"«absent»\"},\"series\":{\"pre\":[{\"name\":\"Series 1\",\"values\":[10,20,30]}],\"saved\":\"«absent»\"},\"categories\":{\"pre\":[\"Category 1\",\"Category 2\",\"Category 3\"],\"saved\":\"«absent»\"},\"show_title\":{\"pre\":false,\"saved\":\"«absent»\"},\"s — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels ",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-trendline.docx (7650 B, sha e795e93644c70061, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-trendline.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: LOST chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu — the save→reload does NOT keep this r",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.up-down-bars": {
@@ -3207,11 +3717,11 @@
    "lost": {
     "chart_type": {
      "pre": "column",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "title": {
      "pre": "Chart",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "series": {
      "pre": [
@@ -3224,7 +3734,7 @@
        ]
       }
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "categories": {
      "pre": [
@@ -3232,73 +3742,103 @@
       "Category 2",
       "Category 3"
      ],
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_title": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_legend": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_axes": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_data_labels": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_axis_titles": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_error_bars": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_trendline": {
      "pre": false,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "show_up_down_bars": {
      "pre": true,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "legend_position": {
      "pre": "right",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "axis_title": {
      "pre": "",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "wrap_mode": {
      "pre": "square",
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "width_emu": {
      "pre": 5486400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     },
     "height_emu": {
      "pre": 3200400,
-     "saved": "«absent»"
+     "reloaded": "«absent»"
     }
    },
+   "savedName": "wo-chart3-saved-up-down-bars.docx",
    "saveSeam": {
-    "ms": 3,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-up-down-bars.docx",
+    "bytes": 7650,
+    "sha256": "e795e93644c70061",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-up-down-bars.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
-    "chartTab": true
+    "paintedAfterReload": false,
+    "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (roundtrip 3 ms; the seam left the canvas bitmap-identical — a pure read); the saved→reparse model carries 0 chart(s) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: LOST: {\"chart_type\":{\"pre\":\"column\",\"saved\":\"«absent»\"},\"title\":{\"pre\":\"Chart\",\"saved\":\"«absent»\"},\"series\":{\"pre\":[{\"name\":\"Series 1\",\"values\":[10,20,30]}],\"saved\":\"«absent»\"},\"categories\":{\"pre\":[\"Category 1\",\"Category 2\",\"Category 3\"],\"saved\":\"«absent»\"},\"show_title\":{\"pre\":false,\"saved\":\"«absent»\"},\"s — the save→reparse does NOT keep this row's subject (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels ",
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-up-down-bars.docx (7650 B, sha e795e93644c70061, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-up-down-bars.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: LOST chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu — the save→reload does NOT keep ",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "chart.gridlines": {
@@ -3408,18 +3948,48 @@
     "gridlinesVisible"
    ],
    "lost": {},
+   "savedName": "wo-chart3-saved-gridlines.docx",
    "saveSeam": {
-    "ms": 3,
-    "readProof": "canvas bitmap identical across the seam",
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-gridlines.docx",
+    "bytes": 7650,
+    "sha256": "e795e93644c70061",
+    "package": {
+     "parts": 13,
+     "chartParts": [],
+     "hasChartPart": false,
+     "cSer": 0,
+     "cVal": 0,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": false,
+     "typesHasChartOverride": false,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
     "savedCharts": 0
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-gridlines.docx",
+    "status": "ready",
+    "charts": [],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": true,
+    "chartTab": false
    },
    "view": {
     "paintedAtSeed": true,
     "paintStable": true,
-    "paintedAfterSeam": true,
+    "paintedAfterReload": false,
     "chartTab": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build) (the ledger's tab:view pointer, judged as what it is — a VIEW preference, not chart model state): seeded a fresh chart, clicked #gridlines on tab:view (aria → \"true\", status 'gridlines on', ok=true); the chart model itself stayed byte-unchanged; THEN save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read (3 ms — the seam serializes the DOCUMENT, which carries no gridlines field); then a REAL page.reload() of ?doc=rich-fixture.docx: the toggle boots OFF again; woProbe('model') carries NO gridlines key at all — a view preference, not document state — VERDICT survives=false: nothing serializes the toggle: it is session UI state, and the row's persistence claim would be a lie; the chart CARRIER's own persistence is measured by the element rows",
+   "evidence": "wo-chart3-wire acts phase (local build) (the ledger's tab:view pointer, judged as what it is — a VIEW preference, not chart model state): seeded a fresh chart, clicked #gridlines on tab:view (aria → \"true\", status 'gridlines on', ok=true); the chart model itself stayed byte-unchanged; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (1 ms — the save serializes the DOCUMENT, which carries no gridlines field); saved package wo-chart3-saved-gridlines.docx (7650 B, sha e795e93644c70061, 13 parts): word/charts/chart1.xml ABSENT, document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry NO chart rel, [Content_Types] has NO chart Override; RELOAD: the app booted ?doc=wo-chart3-saved-gridlines.docx (status 'ready') — the reloaded model carries 0 chart(s), canvas DIFFERS from the pre-save live bitmap — it IS the chart-less fixture boot bitmap, Chart Design tab after reload closed (nothing selects a chart on boot); then a REAL reload of ?doc=rich-fixture.docx: the toggle boots OFF again; woProbe('model') carries NO gridlines key at all — a view preference, not document state — VERDICT survives=false: nothing serializes the toggle: it is session UI state, and the row's persistence claim would be a lie; the chart CARRIER's own persistence is measured by the element rows",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "control.chart-docx-boot": {
@@ -3595,16 +4165,34 @@
    ],
    "lost": {},
    "saveSeam": {
-    "seam": "save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read",
-    "savedCharts": 1
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "handle": 1000,
+    "ms": 1,
+    "savedName": "wo-chart3-saved-carrier.docx",
+    "bytes": 2225,
+    "sha256": "71b3084129b039f1",
+    "package": {
+     "parts": 4,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": []
+    }
    },
-   "evidence": "wo-chart3-wire acts phase (local build) BOOT CONTROL (which leg acts, isolated): the probe wrote a chart-bearing package into dist/ as wo-chart3-boot.docx (the wire's own chart3_fixture_docx shape: one anchored c:barChart, title 'Sales', series North [1.5,2,3.5], cats Q1–Q3, legend right — hand-built by the probe, NOT a save product; the app cannot hand saved bytes out on this build) and booted ?doc=wo-chart3-boot.docx — the PARSE LEG ACTS IN THE BROWSER: woProbe('model') carries charts[0] {\"z\":0,\"chart_type\":\"column\",\"title\":\"Sales\",\"series\":[{\"name\":\"North\",\"values\":[1.5,2,3.5]}],\"categories\":[\"Q1\",\"Q2\",\"Q3\"],\"show_title\":true,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":false,\"show_axis_titles, and the canvas REPAINTED vs the chart-less fixture boot: the chart is PAINTED; THEN the save seam on THIS document (whose ORIGINAL package carries word/charts/chart1.xml) keeps the carrier: all subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/legend_position/axis_title/wrap_mode/width_emu/height_emu kept across the save→reparse — exactly as the merge predicts: the ORIGINAL part is kept verbatim (so the carrier's part-level fields ride the ORIGINAL's bytes) and the edited anchor (document.xml, replaced wholesale by the merge) carries wrap/extent; THEN a REAL page.reload() of the same ?doc boot re-seeds byte-identical (model AND",
+   "evidence": "wo-chart3-wire acts phase (local build) BOOT CONTROL (which leg acts, isolated): the probe wrote a chart-bearing package into dist/ as wo-chart3-boot.docx (the wire's own chart3_fixture_docx shape: one anchored c:barChart, title 'Sales', series North [1.5,2,3.5], cats Q1–Q3, legend right — hand-built by the probe, NOT a save product) and booted ?doc=wo-chart3-boot.docx — the PARSE LEG ACTS IN THE BROWSER: woProbe('model') carries charts[0] {\"z\":0,\"chart_type\":\"column\",\"title\":\"Sales\",\"series\":[{\"name\":\"North\",\"values\":[1.5,2,3.5]}],\"categories\":[\"Q1\",\"Q2\",\"Q3\"],\"show_title\":true,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":fal, and the canvas REPAINTED vs the chart-less fixture boot: the chart is PAINTED; a REAL page.reload() of the same ?doc boot re-seeds byte-identical (model AND pixels); THEN SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path on THIS document (whose ORIGINAL package carries word/charts/chart1.xml) → wo-chart3-saved-carrier.docx (2225 B; unzip: word/charts/chart1.xml PRESENT c:ser 1/c:val 1, chart rel yes, Override yes) → booted ?doc=wo-chart3",
    "via": "wo-chart3-wire acts phase (local build)"
   },
   "control.chart-docx-edit-loss": {
    "mutated": true,
    "survives": false,
-   "control": "the EDIT half on the chart-bearing boot: a real axes toggle is lost by the save→reparse (the merge keeps the ORIGINAL part's bytes)",
+   "control": "the EDIT half on a chart-bearing boot (the saved carrier): the axes toggle (chart PART) and the wrapping select (ANCHOR) through SAVE → REAL reload of the saved package — which edits persist?",
    "pre": {
     "z": 0,
     "chart_type": "column",
@@ -3689,14 +4277,52 @@
     "wrap_mode": "top-and-bottom",
     "selected": false
    },
-   "evidence": "wo-chart3-wire acts phase (local build) EDIT-LOSS CONTROL (on the wo-chart3-boot.docx boot, chart part carried by the ORIGINAL package): opened the checklist (open) and clicked [data-item=axes] — status 'chartElements ok (the chart's axes switched off — repainted)'; the LIVE model flipped show_axes false→true (MUTATED), but the save→reparse reads show_axes true — the EDIT IS LOST: the merge kept the ORIGINAL word/charts/chart1.xml verbatim, so the model's flipped flag never reaches the saved package; the wire's serialize leg never gets to write this chart (for the app's real save the carrier chart is not the model's chart). This is the row-level story in isolation: carrier survives (boot control), edits do not (every chart.* row) — until merge_document_xml gains the chart-parts bridge.",
+   "perKey": {
+    "chart_type": "kept",
+    "title": "kept",
+    "series": "kept",
+    "categories": "kept",
+    "show_title": "kept",
+    "show_legend": "kept",
+    "show_axes": {
+     "live": false,
+     "reloaded": true
+    },
+    "show_data_labels": "kept",
+    "legend_position": "kept",
+    "axis_title": "kept",
+    "wrap_mode": "kept",
+    "width_emu": "kept",
+    "height_emu": "kept"
+   },
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "savedName": "wo-chart3-saved-carrier-edit.docx",
+    "bytes": 2221,
+    "sha256": "83426c834b79bfd4",
+    "package": {
+     "parts": 4,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": []
+    }
+   },
+   "evidence": "wo-chart3-wire acts phase (local build) EDIT-LOSS CONTROL (on the wo-chart3-saved-carrier.docx boot — the save product of a chart-bearing original; the chart part carried by the ORIGINAL package): opened the checklist and clicked [data-item=axes] — status 'chartElements ok (the chart's axes switched off — repainted)'; the LIVE model after the edits: show_axes=false, wrap_mode=\"top-and-bottom\"; THEN SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path → wo-chart3-saved-carrier-edit.docx (2221 B; unzip: chart1.xml c:ser 1/c:val 1) → booted ?doc=wo-chart3-saved-carrier-edit.docx: show_axes=true, wrap_mode=\"top-and-bottom\" — per key {\"chart_type\":\"kept\",\"title\":\"kept\",\"series\":\"kept\",\"categories\":\"kept\",\"show_title\":\"kept\",\"show_legend\":\"kept\",\"show_axes\":{\"live\":false,\"reloaded\":true},\"show_data_labels\":\"kept\",\"legend_position\":\"kept\",\"axis_title\":\"kept\",\"wrap_mode\":\"kept\",\"width_emu\":\"k — the chart-PART edit IS LOST: the merge kept the ORIGINAL word/charts/chart1.xml verbatim, so the model's flipped flag never reaches the saved package (the wire's serialize leg DID write it —",
    "via": "wo-chart3-wire acts phase (local build)"
   }
  },
  "chart3ActsProbe": {
-  "at": "2026-12-21T19:46:15.013Z",
+  "at": "2026-12-21T20:03:59.421Z",
   "via": "wo-chart3-wire acts phase (local build)",
-  "url": "http://127.0.0.1:37397/",
+  "url": "http://127.0.0.1:39693/",
   "serverRepo": "/home/weiss/git/World-Office/server-leptos-port",
   "serverHead": "b0c1a74b806e1b512be9385afb26e89b89f851ec",
   "build": {
@@ -3717,139 +4343,139 @@
     "kind": "chart-insert",
     "mutated": false,
     "survives": false,
-    "ms": 5280
+    "ms": 7329
    },
    {
     "row": "chart.chart-type",
     "kind": "chart-select",
     "mutated": true,
     "survives": false,
-    "ms": 6636
+    "ms": 8462
    },
    {
     "row": "chart.width",
     "kind": "chart-select",
     "mutated": true,
     "survives": false,
-    "ms": 6489
+    "ms": 8483
    },
    {
     "row": "chart.height",
     "kind": "chart-select",
     "mutated": true,
     "survives": false,
-    "ms": 6506
+    "ms": 8410
    },
    {
     "row": "chart.3d-rotation",
     "kind": "chart-button",
     "mutated": true,
     "survives": false,
-    "ms": 6563
+    "ms": 8476
    },
    {
     "row": "chart.wrapping",
     "kind": "chart-select",
     "mutated": true,
     "survives": false,
-    "ms": 6523
+    "ms": 8440
    },
    {
     "row": "chart.update-data",
     "kind": "chart-button",
     "mutated": false,
     "survives": false,
-    "ms": 6539
+    "ms": 8456
    },
    {
     "row": "chart.edit-data",
     "kind": "chart-button",
     "mutated": false,
     "survives": false,
-    "ms": 6519
+    "ms": 8576
    },
    {
     "row": "chart.advanced-settings",
     "kind": "chart-button",
     "mutated": false,
     "survives": false,
-    "ms": 6547
+    "ms": 8454
    },
    {
     "row": "chart.chart-elements",
     "kind": "elements-pair",
     "mutated": true,
     "survives": false,
-    "ms": 8444
+    "ms": 10336
    },
    {
     "row": "chart.axes",
     "kind": "element-toggle",
     "mutated": true,
     "survives": false,
-    "ms": 6987
+    "ms": 8793
    },
    {
     "row": "chart.axis-titles",
     "kind": "element-toggle",
     "mutated": true,
     "survives": false,
-    "ms": 6886
+    "ms": 8776
    },
    {
     "row": "chart.chart-title",
     "kind": "element-toggle",
     "mutated": true,
     "survives": false,
-    "ms": 6847
+    "ms": 8810
    },
    {
     "row": "chart.data-labels",
     "kind": "element-toggle",
     "mutated": true,
     "survives": false,
-    "ms": 6875
+    "ms": 8793
    },
    {
     "row": "chart.error-bars",
     "kind": "element-toggle",
     "mutated": true,
     "survives": false,
-    "ms": 6872
+    "ms": 9609
    },
    {
     "row": "chart.legend",
     "kind": "element-toggle",
     "mutated": true,
     "survives": false,
-    "ms": 6843
+    "ms": 8797
    },
    {
     "row": "chart.trendline",
     "kind": "element-toggle",
     "mutated": true,
     "survives": false,
-    "ms": 6841
+    "ms": 8750
    },
    {
     "row": "chart.up-down-bars",
     "kind": "element-toggle",
     "mutated": true,
     "survives": false,
-    "ms": 6859
+    "ms": 8742
    },
    {
     "row": "chart.gridlines",
     "kind": "view-toggle",
     "mutated": false,
     "survives": false,
-    "ms": 8225
+    "ms": 10098
    }
   ],
   "wireGap": {
-   "measured": "fixture boot carries 0 charts; the rows seed live charts and the save→reparse reads them back",
+   "measured": "fixture boot carries 0 charts; the rows seed live charts, SAVE through the app's own serialize_document binding (real bytes → dist/wo-chart3-saved-<row>.docx, unzip-checked) and RELOAD ?doc=<saved> through the app's own boot path; each row records the package's chart facts and the reloaded model",
    "rowsSurvived": [],
-   "cause": "the app's real DOCX save (Doc::to_docx → wo_renderer_wasm::serialize_document) MERGES the freshly serialized minimal package into the ORIGINAL upload's package (merge_document_xml). That merge keeps the original's parts verbatim and bridges exactly ONE gained part — word/numbering.xml (the DD-LIST case). A chart part gained this session is dropped: no word/charts/chartN.xml copied, the chart rel refused by merge_rels (it only adds a rel whose Target already exists in the original package), no drawingml.chart+xml Override patched. The edited document.xml keeps the chart DRAWING, so the parse leg — honest by design (chart3_parse_skips_a_chart_drawing_without_its_part) — skips it: charts [] come back from every save→reparse.",
+   "cause": "MEASURED on the saved packages' bytes and their ?doc=<saved> boots this run: the app's real DOCX save (Doc::to_docx → wo_renderer_wasm::serialize_document) MERGES the freshly serialized minimal package into the ORIGINAL upload's package (merge_document_xml). That merge keeps the original's parts verbatim and bridges exactly ONE gained part — word/numbering.xml (the DD-LIST case). A chart part gained this session is dropped: no word/charts/chartN.xml copied, the chart rel refused by merge_rels (it only adds a rel whose Target already exists in the original package), no drawingml.chart+xml Override patched. The edited document.xml keeps the chart DRAWING, so the parse leg — honest by design (chart3_parse_skips_a_chart_drawing_without_its_part) — skips it: charts [] come back from every save→reparse.",
    "wireTestsWhyGreen": "the wire's 12 chart3 cargo tests ride OoxmlSerializer/OoxmlParser directly (no original-bytes merge), so they cannot see the wasm layer's merge gap — the X-CHART2 lesson one layer up: green cargo, dead browser path",
    "remedy": "a wire-fix task: teach merge_document_xml the gained-chart-parts bridge (copy every word/charts/* part the minimal package gained, add their rels unconditionally when the part is gained, patch the [Content_Types] Overrides — the numbering bridge is the in-file template), then re-run THIS probe: every row here re-measures through the same cycle and the survives floors become satisfiable honestly"
   },
@@ -3857,8 +4483,9 @@
    "domControls": 277,
    "domControlsDispatchingSaveFileDocx": [],
    "specFact": "the ribbon spec (src/ribbon/spec.rs) carries 228 commands; the only save command on a control is saveFile (the ODT lane — the wire's named deferral); saveFileDocx is an OWNED name with NO page gesture, and standalone its arm hands the bytes to no download (file.rs save_file: 'saveFile ok (local — no docserver session)')",
-   "seam": "save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the app's own in-page save→reopen seam, a pure read",
-   "honestNote": "the saved BYTES cannot leave the page on this build, so no ?doc=<saved> boot and no unzip of the saved package is claimable from the browser; the roundtrip the rows ride IS the app's own documented save→reopen seam (lib.rs geometry-roundtrip/list-roundtrip notes) and the wire's own cargo tests cover the bytes (cargo test -p wo-ooxml --lib chart3: 12 passed)"
+   "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+   "bindingsUrl": "/wo-ribbon-leptos-61a99a0dec383792.js",
+   "note": "the bytes DO leave the page — through the app's own module (the SAME cached trunk bundle index.html imports; its exported serialize_document(handle) is the exact wasm export saveFileDocx's arm calls; the live handle is discovered by matching dump_model(h) against woProbe('model'), never assumed). The download event the task names does not exist for saveFileDocx on this build (no gesture; standalone the arm hands its bytes to no download — a docserver-session PUT is the only app path that carries them, same bytes). Every saved package is written under a probe-owned name in dist/, unzip-checked, and booted ?doc=<saved> through the app's own path."
   },
   "reloadIdentityControl": {
    "identical": true,
@@ -3867,8 +4494,31 @@
   "restore": {
    "finalReloadModelIdentical": true,
    "finalReloadPixelsIdentical": true,
-   "note": "every row re-seeded from a verified reload; the chart edits are session state BETWEEN rows (the save seam is a read of the live document), so the final reload must be byte-identical to the pre-run boot model"
+   "note": "every row re-seeded from the fixture boot (by URL — the previous row ends on ?doc=<saved>); the chart edits are session state BETWEEN rows (the save is a read of the live document), so the final fixture boot must be byte-identical to the pre-run boot model"
   },
-  "pageErrors": []
+  "pageErrors": [],
+  "savedPackages": [
+   "wo-chart3-saved-3d-rotation.docx",
+   "wo-chart3-saved-advanced-settings.docx",
+   "wo-chart3-saved-axes.docx",
+   "wo-chart3-saved-axis-titles.docx",
+   "wo-chart3-saved-carrier-edit.docx",
+   "wo-chart3-saved-carrier.docx",
+   "wo-chart3-saved-chart-elements.docx",
+   "wo-chart3-saved-chart-title.docx",
+   "wo-chart3-saved-chart-type.docx",
+   "wo-chart3-saved-chart.docx",
+   "wo-chart3-saved-data-labels.docx",
+   "wo-chart3-saved-edit-data.docx",
+   "wo-chart3-saved-error-bars.docx",
+   "wo-chart3-saved-gridlines.docx",
+   "wo-chart3-saved-height.docx",
+   "wo-chart3-saved-legend.docx",
+   "wo-chart3-saved-trendline.docx",
+   "wo-chart3-saved-up-down-bars.docx",
+   "wo-chart3-saved-update-data.docx",
+   "wo-chart3-saved-width.docx",
+   "wo-chart3-saved-wrapping.docx"
+  ]
  }
 }

@@ -736,14 +736,22 @@ Probe `census/census/census-chart3-acts.cjs` (interface = chart2's: env
 WO_SERVER_REPO / OUT / WO_CHART3_ACTS_COPY / WO_CHART3_ACTS_SKIP_BUILD=1 /
 WO_CHART3_ACTS_PORT; distNewerThanHead is ENFORCED — a stale dist refuses to
 run, rebuild first). Debug knob `WO_CHART3_ACTS_ONLY="key,…"`. All 19 chart
-ledger rows + 2 controls measured on the LOCAL X-CHART3-WIRE build
+ledger rows + 4 controls measured on the LOCAL X-CHART3-WIRE build
 (server-leptos-port @ b0c1a74b8, trunk wasm 7,983,327 B).
 
-THE HEADLINE FINDING (measured, in-browser): **no chart row survives the
-save→reload on this build.** 14 of 19 rows really mutate (the gestures act:
-chart-type/width/height/wrapping selects, 3d-rotation + advanced-settings +
-edit/update-data buttons, the 8-checklist toggles), but EVERY save→reparse
-comes back `charts: []`. Cause: the app's real DOCX save is
+THE HEADLINE FINDING (measured, in-browser, on the SAVED BYTES): **no chart row
+survives the save→reload on this build.** 14 of 19 rows really mutate (the
+gestures act: chart-type/width/height/wrapping selects, 3d-rotation +
+advanced-settings + edit/update-data buttons, the 8-checklist toggles), but
+EVERY saved package boots `charts: []`. Unzip of every row's saved package:
+`word/charts/chart1.xml` ABSENT, `document.xml` still carries the
+`<c:chart r:id="rIdChart1">` drawing, no chart rel, no
+`drawingml.chart+xml` Override. Every chart-PART mutation (chart-type,
+3d-rotation, the 8 flags) saves the IDENTICAL package (7,650 B, sha
+e795e93644c70061) — the edit never reaches the bytes; the three ANCHOR rows
+(width 7,647 B, height 7,648 B, wrapping 7,636 B) differ — their edit reaches
+`document.xml`, the one part the merge replaces — but with the chart part
+dropped there is no chart to carry them on boot. Cause: the app's real DOCX save is
 `Doc::to_docx → wo_renderer_wasm::serialize_document`, which MERGES the fresh
 minimal package into the ORIGINAL upload's package
 (`merge_document_xml`) — and that merge bridges exactly ONE gained part,
@@ -759,18 +767,32 @@ browser path). Remedy (a wire-fix task): teach `merge_document_xml` the
 gained-chart-parts bridge (copy gained `word/charts/*`, add their rels
 unconditionally when the part is gained, patch the Overrides — the numbering
 bridge in the same function is the template); then RE-RUN this probe — every
-row re-measures through the same cycle.
+row re-measures through the same cycle. GATE REALITY (plain sentence): the
+acceptance gate's floor "≥8 rows survive" is NOT satisfiable honestly on
+server b0c1a74b8 — the artifact records 0/19 and names the cause; the probe
+is the verification tool for the fix, not a pass to be forced.
 
-THE SAVE SEAM (probed, not assumed): `saveFileDocx` has NO page gesture (the
-ribbon spec carries 228 commands; only `saveFile` = the ODT lane sits on a
-control) and standalone its owned arm hands the bytes to no download
-(`save_file`: "saveFile ok (local — no docserver session)"). The bytes cannot
-leave the page, so the rows ride the app's own in-page save→reopen seam,
-`woProbe("list-roundtrip")` = `Doc::to_docx` (the exact call saveFileDocx
-makes) → `create_document(bytes,"docx")` (the parse leg) → `dump_model` — a
-pure READ (bitmap proven identical across the seam per row). No
-`?doc=<saved>` boot and no unzip of saved bytes is claimable from the browser
-on this build (recorded in `chart3ActsProbe.saveDispatch.honestNote`).
+THE SAVE SEAM (probed, not assumed — attempt 2 corrected attempt 1's): the
+task's "dispatch saveFileDocx; capture the download" does not exist on this
+build — `saveFileDocx` has NO page gesture (277 DOM controls, 0 dispatch it;
+the ribbon spec carries 228 commands; only `saveFile` = the ODT lane sits on
+a control) and standalone its owned arm hands the bytes to no download
+(`save_file`: "saveFile ok (local — no docserver session)"). But the bytes DO
+leave the page: `index.html` does `import init, * as bindings from
+'/wo-ribbon-leptos-<hash>.js'` — the probe `import()`s that SAME cached
+module from `page.evaluate` and calls its exported
+`serialize_document(handle)`, the exact wasm export `Doc::to_docx` runs inside
+saveFileDocx's arm (wasm-bindgen exports all 133 engine fns; the glue returns
+a `Uint8Array`). The live handle is DISCOVERED (`dump_model(h)` byte-identical
+to `woProbe("model")`; it is 1000 on every boot here), never assumed; the
+read is proven per row (bitmap identical across it). Cycle per row: bytes →
+`dist/wo-chart3-saved-<row>.docx` (probe-owned name) → unzip (minimal ZIP
+reader: EOCD → central dir → `inflateRawSync`, no deps) → `page.goto(?doc=
+<saved>)` = the app's own boot path (the parse leg) → `woProbe("model")`
+`charts[0]` + canvas vs pre-save. Nothing is written into the page; every
+mutation rides the app's controls. (Attempt 1 used `woProbe("list-roundtrip")`
+— an in-page reopen — because it concluded the bytes could not leave the
+page; that was wrong, and no unzip/`?doc=<saved>` proof came with it.)
 
 CONTROLS: `control.pure-reload` (insert → bare `page.reload()` with NO save →
 charts 0, canvas back to the chart-less boot bitmap — the session-state drop
@@ -778,7 +800,18 @@ that makes every row's save-cycle meaningful) and
 `control.boot-byte-identity` (fixture boot → reload → byte-identical model +
 pixels). `chart.gridlines` is judged as what it is — a VIEW preference
 (`gridlinesVisible`, absent from `woProbe("model")`), off again after a REAL
-reload; its survives:false is the honest verdict, not a wire failure.
+reload; its survives:false is the honest verdict, not a wire failure. Two more
+controls ride the REAL cycle: `control.chart-docx-boot` (a probe-built
+chart-bearing package booted `?doc=` → the PARSE leg acts in the browser,
+charts[0] = Sales/North, canvas painted, pure reload byte-identical; then SAVE
+→ `wo-chart3-saved-carrier.docx` (2,225 B; chart1.xml PRESENT c:ser 1/c:val 1,
+rel + Override kept) → boot → the carrier SURVIVES: the merge keeps the
+ORIGINAL part verbatim) and `control.chart-docx-edit-loss` (on that saved
+carrier: axes toggle → live `show_axes:false` → SAVE → boot → `show_axes:true`
+— the chart-PART edit is LOST because the original part is kept, not the
+model's; the wrapping select made no live delta on the carrier — recorded as
+not claimable). So TWO gaps, both in `merge_document_xml`: gained chart parts
+are dropped, and an existing chart part is never refreshed from the model.
 
 MECHANICS: the checklist opens and reflects the fresh carrier
 (axes:true, legend:true, rest:false — still not re-synced from the model);
@@ -787,9 +820,12 @@ MECHANICS: the checklist opens and reflects the fresh carrier
 `chartType ok` lands `chart_type: "line"`;
 `chart3DRotation ok (projected the 3-D view at rot-x/rot-y 30 20°)` mutates
 the carrier rotation on a 2-D chart; update/edit-data ack from the chart's
-own table with NO delta (as chart2 measured). The `list-roundtrip` seam takes
-~3–13 ms in-page. Final reload byte-identical (model + pixels) after all 19
-rows.
+own table with NO delta (as chart2 measured). Serialize takes 1–18 ms
+in-page; each row is two boots (~20 s). Final reload byte-identical (model +
+pixels) after all 19 rows. TRAP: `freshChart` must `goto(?doc=rich-fixture)`
+by URL, never `page.reload()` — the previous row ends on `?doc=<saved>`. The
+saved packages stay in `dist/wo-chart3-saved-*.docx` (names in
+`chart3ActsProbe.savedPackages`) for the fix task to diff.
 
 ## When a gate is red — triage order
 

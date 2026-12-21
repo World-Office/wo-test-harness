@@ -22,33 +22,42 @@
  * select#chart-wrapping, the type/size selects, the 3-D rotation and advanced-settings
  * buttons, update/edit-data through the chart's own table) → SAVE → judge.
  *
- * THE SAVE SEAM (probed, not assumed): `saveFileDocx` has NO page gesture on this build —
- * the ribbon spec carries 228 commands and none of them is saveFileDocx (only saveFile =
- * the ODT lane, the wire's named deferral), and standalone (no docserver session) the
- * owned arm hands the bytes to no download (file.rs `save_file`: "saveFile ok (local — no
- * docserver session)"). The bytes cannot leave the page. The app's own in-page
- * save→reopen seam IS the app's documented save/reload proof (lib.rs, the geometry-roundtrip
- * note): `woProbe("list-roundtrip")` = `Doc::to_docx()` (the serialize leg, the SAME call
- * saveFileDocx makes) → `create_document(bytes,"docx")` (the parse leg) → `dump_model`.
- * A pure READ: the live handle is untouched (bitmap proven unchanged per row).
+ * THE SAVE (probed, not assumed — two facts this build measures about the gesture the task
+ * names): `saveFileDocx` has NO page gesture — the ribbon spec's command register carries no
+ * saveFileDocx on any control (only saveFile = the ODT lane, the wire's named deferral), and
+ * standalone (no docserver session) the owned arm hands its bytes to no download (file.rs
+ * `save_file`: "saveFile ok (local — no docserver session)"). So the probe takes the bytes out
+ * through the app's OWN module: index.html does `import init, * as bindings from '/<js>'`; the
+ * probe imports that SAME (cached) module and calls its exported `serialize_document(handle)` —
+ * the exact wasm export `Doc::to_docx` runs inside saveFileDocx's arm. A pure READ of the live
+ * handle (proven per row: the canvas bitmap is identical across it); the handle is DISCOVERED
+ * (dump_model(h) matched byte-identical against woProbe('model')), never assumed.
+ *
+ * THE CYCLE per row: SAVE → the bytes land in dist/wo-chart3-saved-<row>.docx (a name the probe
+ * controls) → UNZIP check of the saved package (word/charts/chart1.xml present? its c:ser /
+ * c:val counts vs the live model; the chart rel; the drawingml.chart+xml Override; the
+ * <c:chart r:id> drawing in document.xml) → RELOAD = the app boots ?doc=<saved> through its
+ * own ?doc= path (the parse leg) → woProbe('model') charts[0] + the canvas bitmap compared to
+ * the pre-save state. No write into the page anywhere: every mutation rides the app's controls.
  *
  * SURVIVES: the row's subject keys of charts[0] (the flat show_* flags, series, categories,
  * wrap_mode, the EMU size, chart_type, title, axis_title, legend_position, gap_width,
- * rotation) compared PRE-SAVE (live model, post-mutation) vs SAVED→REPARSED (list-roundtrip
- * model). `selected` is excluded — the click gesture's view state (chart3_tests.rs says so).
+ * rotation) compared PRE-SAVE (live model, post-mutation) vs AFTER THE RELOAD of the saved
+ * package. `selected` is excluded — the click gesture's view state (chart3_tests.rs says so).
  *
- * THE MEASURED TRUTH (this build, server b0c1a74b8): NO row survives. The app's real save
- * merges the fresh minimal package into the ORIGINAL upload's package
- * (serialize_document → merge_document_xml), and that merge bridges exactly ONE gained part
- * — word/numbering.xml. A chart part gained this session is dropped (part, rel and
- * Content_Types Override all lost; merge_rels only adds a rel whose Target already exists
- * in the original), the edited document.xml keeps the chart DRAWING, and the parse leg —
- * honest by design — skips the drawing whose part is missing: charts [] come back from
- * every save→reparse. The wire's 12 chart3 cargo tests ride OoxmlSerializer/OoxmlParser
- * directly and cannot see the wasm merge — the X-CHART2 lesson one layer up (green cargo,
- * dead browser path). The artifact records every row's honest loss with this cause, plus
- * chart3ActsProbe.wireGap.remedy for the wire-fix task; re-running THIS probe after that
- * fix is the verification.
+ * THE MEASURED TRUTH (this build, server b0c1a74b8 — the artifact re-measures it every run):
+ * the app's real save merges the fresh minimal package into the ORIGINAL upload's package
+ * (serialize_document → merge_document_xml), and that merge bridges exactly ONE gained part —
+ * word/numbering.xml. A chart part gained this session is dropped (part, rel and Content_Types
+ * Override all lost; merge_rels only adds a rel whose Target already exists in the original),
+ * the edited document.xml keeps the chart DRAWING, and the parse leg — honest by design — skips
+ * the drawing whose part is missing: the saved package boots with charts []. On a chart-bearing
+ * ORIGINAL the merge keeps the ORIGINAL chart part verbatim, so chart-part edits are lost while
+ * the edited anchor (document.xml, the one part the merge replaces) rides. The wire's 12 chart3
+ * cargo tests ride OoxmlSerializer/OoxmlParser directly and cannot see the wasm merge — the
+ * X-CHART2 lesson one layer up (green cargo, dead browser path). Every row's loss carries its
+ * measured package facts; chart3ActsProbe.wireGap.remedy names the wire-fix, and re-running
+ * THIS probe after it is the verification.
  *
  * CONTROLS:
  *   control.pure-reload        — chart inserted, then a bare page.reload() with NO save: the
@@ -93,9 +102,13 @@ const PINNED_PORT = parseInt(process.env.WO_CHART3_ACTS_PORT || "0", 10);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const PROBE_TAG = "wo-chart3-wire acts phase (local build)";
 const SAVE_SEAM =
-  "save seam = woProbe('list-roundtrip') = Doc::to_docx (the serialize leg, the exact call " +
-  "saveFileDocx makes) → create_document(bytes,'docx') (the parse leg) → dump_model — the " +
-  "app's own in-page save→reopen seam, a pure read";
+  "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding " +
+  "(the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page " +
+  "gesture and, standalone, hands its bytes to no download — measured) → the bytes written to " +
+  "dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path";
+// the same seam in evidence-length (the row evidence carries the facts; the artifact's
+// saveDispatch.seam carries the long form)
+const SEAM_SHORT = "SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path)";
 
 // ── the 19 chart ledger rows, in run order (census/ledger/ledger.json `chart.*`) ──────
 // Each names its mutation (through the app's own controls) and the SUBJECT keys the
@@ -297,6 +310,56 @@ const chartsOfModel = (m) => {
   } catch (e) { return { parseError: "shape: " + String(e).slice(0, 120) }; }
 };
 const lastChart = (arr) => (Array.isArray(arr) ? arr[arr.length - 1] : arr);
+// ── the saved package, read back off the bytes (UNZIP CHECK) ─────────────────────────────
+// A minimal ZIP reader — EOCD scan → central directory → inflateRaw — so the probe needs no
+// new dependency (the BEH-COHORT-4 pattern). Returns {name → {method, csize, usize, data}}.
+const { inflateRawSync } = require("zlib");
+const { createHash } = require("crypto");
+const sha256 = (buf) => createHash("sha256").update(buf).digest("hex").slice(0, 16);
+function zipEntries(buf) {
+  const u16 = (o) => buf.readUInt16LE(o), u32 = (o) => buf.readUInt32LE(o);
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--)
+    if (u32(i) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error("no EOCD — not a zip");
+  const count = u16(eocd + 10), cdOff = u32(eocd + 16);
+  const out = {};
+  let p = cdOff;
+  for (let i = 0; i < count; i++) {
+    if (u32(p) !== 0x02014b50) break;
+    const method = u16(p + 10), csize = u32(p + 20);
+    const nlen = u16(p + 28), xlen = u16(p + 30), clen = u16(p + 32), loff = u32(p + 42);
+    const name = buf.toString("utf8", p + 46, p + 46 + nlen);
+    p += 46 + nlen + xlen + clen;
+    const start = loff + 30 + u16(loff + 26) + u16(loff + 28);
+    const raw = buf.subarray(start, start + csize);
+    let data = null;
+    try { data = method === 0 ? raw : method === 8 ? inflateRawSync(raw) : null; } catch (e) { data = null; }
+    out[name] = { method, csize, data };
+  }
+  return out;
+}
+// The chart facts of a saved DOCX package: the chart part(s), their c:ser / c:val counts, the
+// chart rel, the drawingml.chart+xml Override, the <c:chart r:id> drawing in document.xml.
+const chartFacts = (buf) => {
+  const z = zipEntries(buf);
+  const txt = (n) => ((z[n] || {}).data ? z[n].data.toString("utf8") : "");
+  const part = z["word/charts/chart1.xml"];
+  const xml = part && part.data ? part.data.toString("utf8") : "";
+  const doc = txt("word/document.xml"), rels = txt("word/_rels/document.xml.rels"), types = txt("[Content_Types].xml");
+  return {
+    parts: Object.keys(z).length,
+    chartParts: Object.keys(z).filter((n) => /^word\/charts\/chart\d+\.xml$/.test(n)),
+    hasChartPart: !!(part && part.data),
+    cSer: (xml.match(/<c:ser[ >]/g) || []).length,
+    cVal: (xml.match(/<c:val[ >]/g) || []).length,
+    chartRid: (doc.match(/<c:chart[^>]*r:id="([^"]+)"/) || [])[1] || null,
+    documentHasChartDrawing: /<c:chart[ >]/.test(doc),
+    relHasChart: /relationships\/chart"/.test(rels),
+    typesHasChartOverride: /drawingml\.chart\+xml/.test(types),
+    keptFixtureParts: ["word/styles.xml", "word/numbering.xml", "word/settings.xml", "word/theme/theme1.xml"].filter((n) => !!z[n]),
+  };
+};
 
 (async () => {
   // ── 1. the LOCAL build (never prod) ──────────────────────────────────────
@@ -346,6 +409,7 @@ const lastChart = (arr) => (Array.isArray(arr) ? arr[arr.length - 1] : arr);
   const srv = spawn("/usr/bin/python3", ["-m", "http.server", String(port),
     "--bind", "127.0.0.1", "--directory", DIST], { stdio: "ignore" });
   const BASE = "http://127.0.0.1:" + port + "/";
+  const FIX_URL = BASE + (fixtureName ? "?doc=" + fixtureName : "");
   for (let i = 0; i < 40; i++) {
     await sleep(250);
     if (await new Promise((res) => {
@@ -453,11 +517,9 @@ const lastChart = (arr) => (Array.isArray(arr) ? arr[arr.length - 1] : arr);
     // ── 4. the 19 rows ─────────────────────────────────────────────────────
     const meta = [];
 
-    // THE SAVE SEAM, probed where it stands: the ribbon spec's command register has NO
-    // saveFileDocx gesture (only saveFile = the ODT lane), and the owned arm hands the
-    // bytes to no download standalone. Recorded once; every row rides the app's own
-    // in-page seam (list-roundtrip), with the seam's read-only-ness proven per row
-    // (the bitmap after the seam equals the bitmap before it).
+    // THE GESTURE, probed where it stands: the ribbon spec's command register has NO
+    // saveFileDocx on any control, and standalone the owned arm hands the bytes to no
+    // download. Recorded once; the bytes leave the page through the app's OWN module below.
     const saveDispatch = await page.evaluate(() => {
       const dom = [];
       for (const el of document.querySelectorAll("[data-command], button, select")) {
@@ -471,17 +533,62 @@ const lastChart = (arr) => (Array.isArray(arr) ? arr[arr.length - 1] : arr);
       "show_trendline", "show_up_down_bars", "legend_position", "axis_title", "wrap_mode",
       "width_emu", "height_emu"];
 
-    // the SAVE: the app's own in-page seam (a READ — proven by the bitmap pair)
+    // THE SAVE — real bytes out of the page through the app's OWN module: index.html does
+    // `import init, * as bindings from '/<js>'`; importing that SAME (cached) module and
+    // calling its exported serialize_document(handle) is the exact wasm export `Doc::to_docx`
+    // runs inside saveFileDocx's arm (file.rs). A pure READ; the handle is DISCOVERED
+    // (dump_model(h) byte-identical to woProbe('model')), never assumed.
+    const bindingsUrl = "/" + jsFile;
+    const discoverHandle = () => page.evaluate(async (url) => {
+      const live = window.woProbe ? window.woProbe("model") : null;
+      const m = await import(url);
+      if (typeof m.serialize_document !== "function" || typeof m.dump_model !== "function")
+        return { error: "bindings missing (module exports " + Object.keys(m).length + ")" };
+      for (let h = 1000; h < 1200; h++) {
+        try { if (m.dump_model(h) === live) return { handle: h, exports: Object.keys(m).length }; }
+        catch (e) { /* not a live handle */ }
+      }
+      return { error: "no live handle matched woProbe('model')" };
+    }, bindingsUrl);
+    const saveBytes = (handle) => page.evaluate(async ({ url, h }) => {
+      const m = await import(url);
+      const t0 = performance.now();
+      const bytes = m.serialize_document(h);
+      const ms = Math.round(performance.now() - t0);
+      const b = new Uint8Array(bytes);
+      let s = "";
+      for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+      return { b64: btoa(s), ms, n: b.length };
+    }, { url: bindingsUrl, h: handle });
+
+    // the RELOAD: the app boots the saved package through its own ?doc= path (the parse leg)
+    const bootSaved = async (name) => {
+      await page.goto(BASE + "?doc=" + name, { waitUntil: "domcontentloaded", timeout: 45000 });
+      await waitReady();
+      await page.evaluate(() => window.woSetEditMode(true));
+      await sleep(800);
+    };
+    // SAVE → saved PACKAGE → REAL reload: bytes into dist/<saved>.docx → unzip facts →
+    // boot ?doc=<saved> → the boot sequence → the reloaded model's charts[0] + the canvas
     const saveAndJudge = async (row, postSubject, ctx) => {
-      // the read-proof pair: a STABLE frame taken immediately before the seam (the
-      // mutation's own repaint must not be charged to the seam) vs after it
+      // the read-proof pair: a STABLE frame immediately before the save (the mutation's own
+      // repaint must not be charged to it) vs after it
       const pngBefore = await bitmapStable(ctx.pageIndex);
-      const t0 = Date.now();
-      const savedRaw = await page.evaluate(() =>
-        window.woProbe ? window.woProbe("list-roundtrip") : "no woProbe");
-      const ms = Date.now() - t0;
-      const savedCharts = chartsOfModel(savedRaw);
-      const saved = Array.isArray(savedCharts) ? savedCharts[0] : undefined;
+      const hd = await discoverHandle();
+      if (hd.error) throw new Error("handle discovery: " + hd.error);
+      const sb = await saveBytes(hd.handle);
+      const ms = sb.ms;
+      const bytes = Buffer.from(sb.b64, "base64");
+      if (bytes.length !== sb.n || bytes.length < 100) throw new Error("save produced " + sb.n + " bytes");
+      const savedName = "wo-chart3-saved-" + row.key.replace(/^chart\./, "") + ".docx";
+      fs.writeFileSync(path.join(DIST, savedName), bytes);
+      const pkg = chartFacts(bytes);
+      const pngAfter = await bitmapStable(ctx.pageIndex);
+      const seamIsRead = pngAfter.png === pngBefore.png;
+      await bootSaved(savedName);
+      const s = await settle();
+      const reloadedCharts = chartsOfModel(s.m2);
+      const saved = Array.isArray(reloadedCharts) ? reloadedCharts[0] : undefined;
       const keys = row.subject || SUBJECT_DEFAULT;
       const kept = {}, lost = {};
       for (const k of keys) {
@@ -490,13 +597,15 @@ const lastChart = (arr) => (Array.isArray(arr) ? arr[arr.length - 1] : arr);
         // can compare (and never feed JSON.parse a non-JSON string)
         const a = JSON.stringify(va) ?? "«absent»";
         const b = JSON.stringify(vb) ?? "«absent»";
-        if (a === b) kept[k] = true; else lost[k] = { pre: va === undefined ? "«absent»" : va, saved: vb === undefined ? "«absent»" : vb };
+        if (a === b) kept[k] = true; else lost[k] = { pre: va === undefined ? "«absent»" : va, reloaded: vb === undefined ? "«absent»" : vb };
       }
-      const survived = Object.keys(lost).length === 0 && saved !== undefined;
-      const pngAfter = await bitmapStable(ctx.pageIndex);
-      const seamIsRead = pngAfter.png === pngBefore.png;
-      return { savedRaw, savedCharts, saved, keys, kept, lost, survived, ms, seamIsRead,
-        pngAfter: { png: pngAfter.png, stable: pngAfter.stable } };
+      const survived = saved !== undefined && Object.keys(lost).length === 0;
+      const rIdx = saved === undefined ? 0 : await chartPageIndex();
+      const reloadPng = await bitmapStable(rIdx);
+      return { savedRaw: s.m2, savedCharts: reloadedCharts, saved, keys, kept, lost, survived, ms,
+        seamIsRead, pngAfter: { png: pngAfter.png, stable: pngAfter.stable }, bytes: bytes.length,
+        sha256: sha256(bytes), savedName, pkg, handle: hd.handle, reloadPng, reloadPageIndex: rIdx,
+        reloadStatus: await statusLine(), chartTabAfterReload: await tabPresent() };
     };
 
     // the fresh-chart seed every row starts from (chart2's, minus the cleanup pressure:
@@ -510,7 +619,9 @@ const lastChart = (arr) => (Array.isArray(arr) ? arr[arr.length - 1] : arr);
       } catch (e) { return null; }
     });
     const freshChart = async (n) => {
-      await page.reload({ waitUntil: "domcontentloaded" });
+      // by URL, not page.reload(): the previous row ended on ?doc=<saved>, and this seed must
+      // be the FIXTURE boot (0 charts in the original package) every time
+      await page.goto(FIX_URL, { waitUntil: "domcontentloaded", timeout: 45000 });
       await waitReady();
       await page.evaluate(() => window.woSetEditMode(true));
       await sleep(600);
@@ -652,7 +763,7 @@ const lastChart = (arr) => (Array.isArray(arr) ? arr[arr.length - 1] : arr);
         // the honest question is whether anything serializes it (the chart-subject keys
         // are meaningless here).
         if (row.kind === "view-toggle") {
-          await page.reload({ waitUntil: "domcontentloaded" });
+          await page.goto(FIX_URL, { waitUntil: "domcontentloaded", timeout: 45000 });
           await waitReady();
           await page.evaluate(() => window.woSetEditMode(true));
           await sleep(800);
@@ -666,33 +777,40 @@ const lastChart = (arr) => (Array.isArray(arr) ? arr[arr.length - 1] : arr);
           judge = { ...judge, survived: ariaAfter === "true" };
           subjKeys = ["gridlinesVisible (spec view field; aria " + JSON.stringify(act.aria) +
             " live → after the REAL reload " + JSON.stringify(ariaAfter) + ")"];
-          reloadNote = "; then a REAL page.reload() of ?doc=" + fixtureName +
+          reloadNote = "; then a REAL reload of ?doc=" + fixtureName +
             ": the toggle boots " + (ariaAfter === "true" ? "ON (unexpected — something serialized it)" : "OFF again") +
             "; woProbe('model') carries " + (hadInModel ? "a gridlines key (unexpected)" : "NO gridlines key at all") +
             " — a view preference, not document state";
         }
 
 
-        const seamWords = judge.seamIsRead === null ? "seam read-proof n/a (view row)"
-          : judge.seamIsRead ? "bitmap-identical — a pure read" : "bitmap CHANGED?!";
+        const seamWords = judge.seamIsRead ? "bitmap-identical — a pure read" : "bitmap CHANGED?!";
+        const pkgWords = "saved package " + judge.savedName + " (" + judge.bytes + " B, sha " + judge.sha256 + ", " +
+          judge.pkg.parts + " parts): word/charts/chart1.xml " + (judge.pkg.hasChartPart ? "PRESENT (c:ser " + judge.pkg.cSer + ", c:val " + judge.pkg.cVal + ")" : "ABSENT") +
+          ", document.xml " + (judge.pkg.documentHasChartDrawing ? "carries the <c:chart r:id=\"" + judge.pkg.chartRid + "\"> drawing" : "carries NO chart drawing") +
+          ", rels " + (judge.pkg.relHasChart ? "carry the chart rel" : "carry NO chart rel") +
+          ", [Content_Types] " + (judge.pkg.typesHasChartOverride ? "has the drawingml.chart+xml Override" : "has NO chart Override");
+        const reloadWords = "RELOAD: the app booted ?doc=" + judge.savedName + " (status '" + judge.reloadStatus + "') — the reloaded model carries " +
+          (Array.isArray(judge.savedCharts) ? judge.savedCharts.length + " chart(s)" : JSON.stringify(judge.savedCharts)) +
+          ", canvas " + (judge.reloadPng.png === judge.pngAfter.png ? "identical to the pre-save live bitmap (the chart is painted after the reload)" :
+            "DIFFERS from the pre-save live bitmap" + (judge.reloadPng.png === bootPng ? " — it IS the chart-less fixture boot bitmap" : "")) +
+          ", Chart Design tab after reload " + (judge.chartTabAfterReload ? "open" : "closed (nothing selects a chart on boot)");
+        const causeShort = " — the chart part is ABSENT from the saved package: the wasm save layer's package merge (serialize_document → merge_document_xml) bridges gained numbering parts only, so the part, its rel and its Override are dropped and the boot's parse leg skips the drawing (see chart3ActsProbe.wireGap)";
         const chartEvidence = cutLong(PROBE_TAG + ": seeded a fresh chart via #insert-chart (Chart Design tab " +
           (seed.tab ? "open" : "FAILED to open") + ", selected=" + seed.selected + "); applied the row's action (" +
           act.kind + (act.status ? ", status '" + act.status + "'" : "") + ", ok=" + !!act.ok + ") — live model " +
-          (liveMutated ? "MUTATED" : "byte-unchanged") + "; THEN " + SAVE_SEAM +
-          " (roundtrip " + judge.ms + " ms; the seam left the canvas " + seamWords +
-          "); the saved→reparse model carries " +
-          (Array.isArray(judge.savedCharts) ? judge.savedCharts.length + " chart(s)" : JSON.stringify(judge.savedCharts)) +
+          (liveMutated ? "MUTATED" : "byte-unchanged") + "; THEN " + SEAM_SHORT + " (serialize " + judge.ms +
+          " ms, handle " + judge.handle + "; the save left the canvas " + seamWords + "); " + pkgWords + "; " + reloadWords +
           " — subject keys " + subjKeys.join("/") + ": " +
           (judge.survived
-            ? "ALL KEPT across the save→reparse" + (liveMutated ? " (the row's mutation persists — the wire's serialize+parse legs act in the browser)" : " (the row's action wrote no delta" + (act.status && / ok/.test(act.status) ? " — its ok answered from the chart's own state" : "") + ", so the persistence fact is the carrier's: the whole chart, " + (act.note || "including this row's subject keys") + ", rides the save→reparse byte-stable)")
-            : "LOST: " + JSON.stringify(judge.lost).slice(0, 300) + " — the save→reparse does NOT keep this row's subject" +
-              (Array.isArray(judge.savedCharts) && judge.savedCharts.length === 0
-                ? " (CAUSE, measured: the wasm save layer's package merge — serialize_document → merge_document_xml in wo-renderer-wasm — keeps only the ORIGINAL package's parts plus a numbering-only gained-part bridge, so a chart part GAINED this session, its document.xml.rels entry (merge_rels only adds a rel whose target already exists in the original) and its drawingml.chart+xml Override are all dropped; the parse leg then honestly skips the drawing whose part is missing. The wire's 12 cargo tests pass because they ride OoxmlSerializer/OoxmlParser directly, without the original-bytes merge the app's real save adds — see chart3ActsProbe.wireGap)"
-                : "")));
+            ? "ALL KEPT across the save→reload" + (liveMutated ? " (the row's mutation persists — the wire's serialize+parse legs act in the browser)" : " (the row's action wrote no delta" + (act.status && / ok/.test(act.status) ? " — its ok answered from the chart's own state" : "") + ", so the persistence fact is the carrier's: the whole chart, " + (act.note || "including this row's subject keys") + ", rides the save→reload)")
+            : "LOST " + Object.keys(judge.lost).join("/") + " — the save→reload does NOT keep this row's subject" +
+              (Array.isArray(judge.savedCharts) && judge.savedCharts.length === 0 ? causeShort : "") +
+              " (per-key pre→reloaded: " + JSON.stringify(judge.lost).slice(0, 140) + ")"));
         const viewEvidence = cutLong(PROBE_TAG + " (the ledger's tab:view pointer, judged as what it is — a VIEW preference, not chart model state): seeded a fresh chart, clicked #" +
           row.id + " on tab:view (aria → " + JSON.stringify(act.aria) + ", status '" + act.status + "', ok=" + !!act.ok +
-          "); the chart model itself stayed " + (liveMutated ? "MUTATED" : "byte-unchanged") + "; THEN " + SAVE_SEAM +
-          " (" + judge.ms + " ms — the seam serializes the DOCUMENT, which carries no gridlines field)" + reloadNote +
+          "); the chart model itself stayed " + (liveMutated ? "MUTATED" : "byte-unchanged") + "; THEN " + SEAM_SHORT +
+          " (" + judge.ms + " ms — the save serializes the DOCUMENT, which carries no gridlines field); " + pkgWords + "; " + reloadWords + reloadNote +
           " — VERDICT survives=" + judge.survived + ": " + (judge.survived
             ? "the toggle state came back from the reload (unexpected for a view field — recorded as measured)"
             : "nothing serializes the toggle: it is session UI state, and the row's persistence claim would be a lie; the chart CARRIER's own persistence is measured by the element rows"));
@@ -705,11 +823,16 @@ const lastChart = (arr) => (Array.isArray(arr) ? arr[arr.length - 1] : arr);
           statusPre: st1, statusPost: stPost,
           pre: pre, post: post, saved: judge.saved,
           subjectKeys: subjKeys, kept: Object.keys(judge.kept), lost: judge.lost,
-          saveSeam: { ms: judge.ms, readProof: judge.seamIsRead === null ? "n/a (view row)"
-              : judge.seamIsRead ? "canvas bitmap identical across the seam" : "canvas bitmap CHANGED across the seam",
+          savedName: judge.savedName,
+          saveSeam: { seam: SAVE_SEAM, ms: judge.ms, handle: judge.handle,
+            readProof: judge.seamIsRead ? "canvas bitmap identical across the save" : "canvas bitmap CHANGED across the save",
+            savedName: judge.savedName, bytes: judge.bytes, sha256: judge.sha256, package: judge.pkg,
             savedCharts: Array.isArray(judge.savedCharts) ? judge.savedCharts.length : judge.savedCharts },
+          reload: { booted: "?doc=" + judge.savedName, status: judge.reloadStatus, charts: judge.savedCharts,
+            canvasIdenticalToPreSave: judge.reloadPng.png === judge.pngAfter.png,
+            canvasIsChartlessBootBitmap: judge.reloadPng.png === bootPng, chartTab: judge.chartTabAfterReload },
           view: { paintedAtSeed: prePng.png !== bootPng, paintStable: prePng.stable,
-            paintedAfterSeam: judge.pngAfter.png !== bootPng, chartTab: await tabPresent() },
+            paintedAfterReload: judge.reloadPng.png !== bootPng, chartTab: await tabPresent() },
           evidence,
         });
         if (!judge.survived && Array.isArray(judge.savedCharts) === false)
@@ -814,21 +937,6 @@ with zipfile.ZipFile(${JSON.stringify(path.join(DIST, bootDocName))}, "w", zipfi
       const carrier = Array.isArray(bootChartCharts) ? bootChartCharts[0] : undefined;
       const bootChartPng = await bitmapStable(0);
       const painted = bootChartPng.png !== bootPng; // vs the fixture boot's chart-less page 0
-      // the save seam on THIS document (its original package carries the chart part)
-      const savedCarrierRaw = await page.evaluate(() =>
-        window.woProbe ? window.woProbe("list-roundtrip") : "no woProbe");
-      const savedCarrier = chartsOfModel(savedCarrierRaw);
-      const savedC = Array.isArray(savedCarrier) ? savedCarrier[0] : undefined;
-      const carrierKeys = ["chart_type", "title", "series", "categories", "show_title",
-        "show_legend", "show_axes", "show_data_labels", "legend_position", "axis_title",
-        "wrap_mode", "width_emu", "height_emu"];
-      const keptCarrier = {}, lostCarrier = {};
-      for (const k of carrierKeys) {
-        const a = JSON.stringify((carrier || {})[k]) ?? "«absent»";
-        const b = JSON.stringify((savedC || {})[k]) ?? "«absent»";
-        if (a === b) keptCarrier[k] = true; else lostCarrier[k] = { boot: (carrier || {})[k], saved: (savedC || {})[k] };
-      }
-      const carrierSurvives = savedC !== undefined && Object.keys(lostCarrier).length === 0;
       // a REAL reload of the same boot doc: byte-identical re-seed?
       await page.reload({ waitUntil: "domcontentloaded" });
       await waitReady();
@@ -837,35 +945,63 @@ with zipfile.ZipFile(${JSON.stringify(path.join(DIST, bootDocName))}, "w", zipfi
       const reloadChartModel = await model();
       const reloadChartPng = await bitmap(0);
       const reseeds = reloadChartModel === bootChartModel && reloadChartPng === bootChartPng.png;
+      // the SAVE on THIS document (its original package carries the chart part) → the REAL
+      // reload of the saved package, through the same cycle the rows ride
+      const hdC = await discoverHandle();
+      if (hdC.error) throw new Error("handle discovery (carrier): " + hdC.error);
+      const sbC = await saveBytes(hdC.handle);
+      const bytesC = Buffer.from(sbC.b64, "base64");
+      const savedCarrierName = "wo-chart3-saved-carrier.docx";
+      fs.writeFileSync(path.join(DIST, savedCarrierName), bytesC);
+      const pkgC = chartFacts(bytesC);
+      await bootSaved(savedCarrierName);
+      const sC = await settle();
+      const savedCarrier = chartsOfModel(sC.m2);
+      const savedC = Array.isArray(savedCarrier) ? savedCarrier[0] : undefined;
+      const carrierKeys = ["chart_type", "title", "series", "categories", "show_title",
+        "show_legend", "show_axes", "show_data_labels", "legend_position", "axis_title",
+        "wrap_mode", "width_emu", "height_emu"];
+      const keptCarrier = {}, lostCarrier = {};
+      for (const k of carrierKeys) {
+        const a = JSON.stringify((carrier || {})[k]) ?? "«absent»";
+        const b = JSON.stringify((savedC || {})[k]) ?? "«absent»";
+        if (a === b) keptCarrier[k] = true; else lostCarrier[k] = { boot: (carrier || {})[k], reloaded: (savedC || {})[k] };
+      }
+      const carrierSurvives = savedC !== undefined && Object.keys(lostCarrier).length === 0;
+      const savedCPng = await bitmapStable(await chartPageIndex());
       results["control.chart-docx-boot"] = entry({
         mutated: !!(carrier && Array.isArray(bootChartCharts) && bootChartCharts.length > 0),
         survives: carrierSurvives && reseeds,
         control: "the PARSE leg + boot half, isolated: a chart-bearing package (probe-built, the wire's chart3_fixture_docx shape) booted ?doc=" +
           bootDocName + " — the ONLY way a chart's part can be 'saved' on this build is one the ORIGINAL package already carries",
         pre: { charts: bootChartCharts, painted },
-        post: { charts: chartsOfModel(reloadChartModel), reloadByteIdentical: reloadChartModel === bootChartModel,
+        post: { charts: savedCarrier, reloadByteIdentical: reloadChartModel === bootChartModel,
           pixelsIdentical: reloadChartPng === bootChartPng.png },
         saved: savedC || undefined,
         subjectKeys: carrierKeys, kept: Object.keys(keptCarrier), lost: lostCarrier,
-        saveSeam: { seam: SAVE_SEAM, savedCharts: Array.isArray(savedCarrier) ? savedCarrier.length : savedCarrier },
+        saveSeam: { seam: SAVE_SEAM, handle: hdC.handle, ms: sbC.ms, savedName: savedCarrierName,
+          bytes: bytesC.length, sha256: sha256(bytesC), package: pkgC },
         evidence: cutLong(PROBE_TAG + " BOOT CONTROL (which leg acts, isolated): the probe wrote a chart-bearing package into dist/ as " + bootDocName +
-          " (the wire's own chart3_fixture_docx shape: one anchored c:barChart, title 'Sales', series North [1.5,2,3.5], cats Q1–Q3, legend right — hand-built by the probe, NOT a save product; the app cannot hand saved bytes out on this build) and booted ?doc=" + bootDocName +
-          " — the PARSE LEG ACTS IN THE BROWSER: woProbe('model') carries charts[0] " + JSON.stringify(carrier).slice(0, 220) +
+          " (the wire's own chart3_fixture_docx shape: one anchored c:barChart, title 'Sales', series North [1.5,2,3.5], cats Q1–Q3, legend right — hand-built by the probe, NOT a save product) and booted ?doc=" + bootDocName +
+          " — the PARSE LEG ACTS IN THE BROWSER: woProbe('model') carries charts[0] " + JSON.stringify(carrier).slice(0, 200) +
           ", and the canvas " + (painted ? "REPAINTED vs the chart-less fixture boot: the chart is PAINTED" : "did NOT change vs the fixture boot?!") +
-          "; THEN the save seam on THIS document (whose ORIGINAL package carries word/charts/chart1.xml) keeps the carrier: " +
-          (carrierSurvives ? "all subject keys " + carrierKeys.join("/") + " kept across the save→reparse" : "LOST: " + JSON.stringify(lostCarrier).slice(0, 260)) +
+          "; a REAL page.reload() of the same ?doc boot re-seeds " + (reseeds ? "byte-identical (model AND pixels)" : "a DIFFERENT model/pixels: " + firstDiff(bootChartModel, reloadChartModel)) +
+          "; THEN " + SAVE_SEAM + " on THIS document (whose ORIGINAL package carries word/charts/chart1.xml) → " + savedCarrierName +
+          " (" + bytesC.length + " B; unzip: word/charts/chart1.xml " + (pkgC.hasChartPart ? "PRESENT c:ser " + pkgC.cSer + "/c:val " + pkgC.cVal : "ABSENT") +
+          ", chart rel " + (pkgC.relHasChart ? "yes" : "no") + ", Override " + (pkgC.typesHasChartOverride ? "yes" : "no") + ") → booted ?doc=" + savedCarrierName +
+          ": charts " + (Array.isArray(savedCarrier) ? savedCarrier.length : JSON.stringify(savedCarrier)) +
+          " — the carrier " + (carrierSurvives ? "SURVIVES: all subject keys " + carrierKeys.join("/") + " kept across the save→reload" : "is LOST: " + JSON.stringify(lostCarrier).slice(0, 260)) +
           " — exactly as the merge predicts: the ORIGINAL part is kept verbatim (so the carrier's part-level fields ride the ORIGINAL's bytes) and the edited anchor (document.xml, replaced wholesale by the merge) carries wrap/extent" +
-          "; THEN a REAL page.reload() of the same ?doc boot re-seeds " + (reseeds ? "byte-identical (model AND pixels) — the boot→load cycle is stable" : "a DIFFERENT model/pixels: " + firstDiff(bootChartModel, reloadChartModel)) +
           ". READ WITH the rows: the parse leg and the boot half are PROVEN; what the rows lost is only the merge's GAINED-part bridge (a chart part the session created)."),
       });
       console.log("  [C] control.chart-docx-boot  carrier survives=" + carrierSurvives + " reseeds=" + reseeds +
         " painted=" + painted);
 
-      // the EDIT half on the same boot doc: select the chart (the host hook — the boot
-      // path selects nothing, unlike #insert-chart's fresh-insert selection; the
-      // canvas click on the chart's rect is the recorded fallback) and toggle axes —
-      // the merge keeps the ORIGINAL part, so the flip must be lost even though the
-      // carrier survives.
+      // the EDIT half on the SAVED carrier boot (a chart-bearing original): select the chart
+      // (the host hook — the boot path selects nothing, unlike #insert-chart's fresh-insert
+      // selection; the canvas click on the chart's rect is the recorded fallback), then an
+      // edit MATRIX — one chart-PART field (the axes toggle) and one ANCHOR field (the
+      // wrapping select) — SAVE → REAL reload of the saved package → which edits persist?
       await page.evaluate(() => window.woSetChartSelected ? window.woSetChartSelected(true) : null);
       await sleep(400);
       await ensureTab("chart-design").catch(() => {});
@@ -876,33 +1012,60 @@ with zipfile.ZipFile(${JSON.stringify(path.join(DIST, bootDocName))}, "w", zipfi
       }
       await sleep(300);
       const menu = await openChecklist();
-      let editLost = null, editStatus = null, editPre = null, editSaved = null;
+      let editLost = null, editStatus = null, editPre = null, editSaved = null, wrapStatus = null,
+        wrapPicked = null, editKeys = null, wrapDelta = null, savedEditName = null, bytesE = null, pkgE = null;
       if (menu.visible && (menu.items || []).some((x) => x.token === "axes")) {
         const flip = await checklistClick("axes");
         await sleep(800);
         editStatus = await statusSettled();
+        const wOpts = await selectInfo("chart-wrapping");
+        wrapPicked = (wOpts && wOpts.options || []).find((v) => v !== "(empty)" && v !== wOpts.before) || null;
+        if (wrapPicked) { await setSelect("chart-wrapping", wrapPicked); await sleep(800); wrapStatus = await statusSettled(); }
         const liveCharts = chartsOfModel(await model());
         editPre = Array.isArray(liveCharts) ? liveCharts[0] : liveCharts;
-        const savedAfterEditRaw = await page.evaluate(() =>
-          window.woProbe ? window.woProbe("list-roundtrip") : "no woProbe");
-        const savedAfterEdit = chartsOfModel(savedAfterEditRaw);
+        wrapDelta = !!(editPre && carrier && editPre.wrap_mode !== (savedC || carrier).wrap_mode);
+        const hdE = await discoverHandle();
+        if (hdE.error) throw new Error("handle discovery (edit): " + hdE.error);
+        const sbE = await saveBytes(hdE.handle);
+        bytesE = Buffer.from(sbE.b64, "base64");
+        savedEditName = "wo-chart3-saved-carrier-edit.docx";
+        fs.writeFileSync(path.join(DIST, savedEditName), bytesE);
+        pkgE = chartFacts(bytesE);
+        await bootSaved(savedEditName);
+        const sE = await settle();
+        const savedAfterEdit = chartsOfModel(sE.m2);
         editSaved = Array.isArray(savedAfterEdit) ? savedAfterEdit[0] : savedAfterEdit;
         editLost = !!(editPre && editSaved && editPre.show_axes !== editSaved.show_axes);
+        editKeys = {};
+        for (const k of carrierKeys) {
+          const a = JSON.stringify((editPre || {})[k]) ?? "«absent»", b = JSON.stringify((editSaved || {})[k]) ?? "«absent»";
+          editKeys[k] = a === b ? "kept" : { live: (editPre || {})[k], reloaded: (editSaved || {})[k] };
+        }
       }
+      const wrapWords = !wrapDelta ? "the ANCHOR edit (wrap_mode) made no live delta (the select did not move the model) — not claimable either way"
+        : (editPre && editSaved && editPre.wrap_mode === editSaved.wrap_mode
+          ? "the ANCHOR edit (wrap_mode " + JSON.stringify(editPre.wrap_mode) + ") PERSISTS — document.xml is the ONE part the merge replaces wholesale"
+          : "the ANCHOR edit (wrap_mode " + JSON.stringify(editPre && editPre.wrap_mode) + " → reload " + JSON.stringify(editSaved && editSaved.wrap_mode) + ") is LOST too");
       results["control.chart-docx-edit-loss"] = entry({
-        mutated: !!(editPre && editSaved && editPre.show_axes !== editSaved.show_axes),
-        survives: false, // the claim under test: the EDIT persists — it does not
-        control: "the EDIT half on the chart-bearing boot: a real axes toggle is lost by the save→reparse (the merge keeps the ORIGINAL part's bytes)",
-        pre: editPre, post: editSaved,
-        evidence: cutLong(PROBE_TAG + " EDIT-LOSS CONTROL (on the " + bootDocName + " boot, chart part carried by the ORIGINAL package): opened the checklist (" +
-          (menu.visible ? "open" : "DID NOT OPEN") + ") and clicked [data-item=axes] — status '" + editStatus + "'; the LIVE model flipped show_axes " +
-          (editPre && editPre.show_axes) + "→" + (editSaved && editSaved.show_axes) + " (MUTATED), but the save→reparse reads show_axes " +
-          (editSaved && editSaved.show_axes) + " — " + (editLost
-            ? "the EDIT IS LOST: the merge kept the ORIGINAL word/charts/chart1.xml verbatim, so the model's flipped flag never reaches the saved package; the wire's serialize leg never gets to write this chart (for the app's real save the carrier chart is not the model's chart)"
+        mutated: !!(editPre && editPre.show_axes !== ((savedC || {}).show_axes)),
+        survives: false, // the claim under test: the chart-part EDIT persists — it does not
+        control: "the EDIT half on a chart-bearing boot (the saved carrier): the axes toggle (chart PART) and the wrapping select (ANCHOR) through SAVE → REAL reload of the saved package — which edits persist?",
+        pre: editPre, post: editSaved, perKey: editKeys,
+        saveSeam: savedEditName ? { seam: SAVE_SEAM, savedName: savedEditName, bytes: bytesE.length,
+          sha256: sha256(bytesE), package: pkgE } : { seam: SAVE_SEAM, note: "checklist did not open — no edit, no save" },
+        evidence: cutLong(PROBE_TAG + " EDIT-LOSS CONTROL (on the " + savedCarrierName + " boot — the save product of a chart-bearing original; the chart part carried by the ORIGINAL package): " +
+          (menu.visible ? "opened the checklist and clicked [data-item=axes] — status '" + editStatus + "'" : "the checklist DID NOT OPEN — no edit") +
+          (wrapPicked ? "; picked select#chart-wrapping → '" + wrapPicked + "' — status '" + wrapStatus + "'" : "") +
+          "; the LIVE model after the edits: show_axes=" + (editPre && editPre.show_axes) + ", wrap_mode=" + JSON.stringify(editPre && editPre.wrap_mode) +
+          "; THEN " + SAVE_SEAM + " → " + savedEditName + " (" + (bytesE || []).length + " B; unzip: chart1.xml c:ser " + (pkgE && pkgE.cSer) + "/c:val " + (pkgE && pkgE.cVal) + ") → booted ?doc=" + savedEditName +
+          ": show_axes=" + (editSaved && editSaved.show_axes) + ", wrap_mode=" + JSON.stringify(editSaved && editSaved.wrap_mode) + " — per key " + JSON.stringify(editKeys).slice(0, 260) +
+          " — " + (editLost
+            ? "the chart-PART edit IS LOST: the merge kept the ORIGINAL word/charts/chart1.xml verbatim, so the model's flipped flag never reaches the saved package (the wire's serialize leg DID write it — into the minimal package, whose chart part the merge discards)"
             : "UNEXPECTED: the flip survived — the merge carried the edited part?!") +
-          ". This is the row-level story in isolation: carrier survives (boot control), edits do not (every chart.* row) — until merge_document_xml gains the chart-parts bridge."),
+          "; " + wrapWords +
+          ". This is the row-level story in isolation: the carrier survives (boot control), chart-part edits do not — until merge_document_xml gains the chart-parts bridge."),
       });
-      console.log("  [C] control.chart-docx-edit-loss  edit lost=" + editLost);
+      console.log("  [C] control.chart-docx-edit-loss  edit lost=" + editLost + " wrapDelta=" + wrapDelta);
     } catch (bootErr) {
       results["control.chart-docx-boot"] = entry({
         evidence: cutLong(PROBE_TAG + " BOOT CONTROL: THREW — " + String(bootErr).slice(0, 240)),
@@ -942,9 +1105,9 @@ with zipfile.ZipFile(${JSON.stringify(path.join(DIST, bootDocName))}, "w", zipfi
         fixture: fixtureName,
         rows: meta,
         wireGap: {
-          measured: Array.isArray(bootCharts) ? "fixture boot carries " + bootCharts.length + " charts; the rows seed live charts and the save→reparse reads them back" : "see rows",
+          measured: (Array.isArray(bootCharts) ? "fixture boot carries " + bootCharts.length + " charts; " : "") + "the rows seed live charts, SAVE through the app's own serialize_document binding (real bytes → dist/wo-chart3-saved-<row>.docx, unzip-checked) and RELOAD ?doc=<saved> through the app's own boot path; each row records the package's chart facts and the reloaded model",
           rowsSurvived: survRows,
-          cause: "the app's real DOCX save (Doc::to_docx → wo_renderer_wasm::serialize_document) MERGES the freshly serialized minimal package into the ORIGINAL upload's package (merge_document_xml). That merge keeps the original's parts verbatim and bridges exactly ONE gained part — word/numbering.xml (the DD-LIST case). A chart part gained this session is dropped: no word/charts/chartN.xml copied, the chart rel refused by merge_rels (it only adds a rel whose Target already exists in the original package), no drawingml.chart+xml Override patched. The edited document.xml keeps the chart DRAWING, so the parse leg — honest by design (chart3_parse_skips_a_chart_drawing_without_its_part) — skips it: charts [] come back from every save→reparse.",
+          cause: "MEASURED on the saved packages' bytes and their ?doc=<saved> boots this run: the app's real DOCX save (Doc::to_docx → wo_renderer_wasm::serialize_document) MERGES the freshly serialized minimal package into the ORIGINAL upload's package (merge_document_xml). That merge keeps the original's parts verbatim and bridges exactly ONE gained part — word/numbering.xml (the DD-LIST case). A chart part gained this session is dropped: no word/charts/chartN.xml copied, the chart rel refused by merge_rels (it only adds a rel whose Target already exists in the original package), no drawingml.chart+xml Override patched. The edited document.xml keeps the chart DRAWING, so the parse leg — honest by design (chart3_parse_skips_a_chart_drawing_without_its_part) — skips it: charts [] come back from every save→reparse.",
           wireTestsWhyGreen: "the wire's 12 chart3 cargo tests ride OoxmlSerializer/OoxmlParser directly (no original-bytes merge), so they cannot see the wasm layer's merge gap — the X-CHART2 lesson one layer up: green cargo, dead browser path",
           remedy: "a wire-fix task: teach merge_document_xml the gained-chart-parts bridge (copy every word/charts/* part the minimal package gained, add their rels unconditionally when the part is gained, patch the [Content_Types] Overrides — the numbering bridge is the in-file template), then re-run THIS probe: every row here re-measures through the same cycle and the survives floors become satisfiable honestly",
         },
@@ -953,17 +1116,20 @@ with zipfile.ZipFile(${JSON.stringify(path.join(DIST, bootDocName))}, "w", zipfi
           domControlsDispatchingSaveFileDocx: saveDispatch.domHits,
           specFact: "the ribbon spec (src/ribbon/spec.rs) carries 228 commands; the only save command on a control is saveFile (the ODT lane — the wire's named deferral); saveFileDocx is an OWNED name with NO page gesture, and standalone its arm hands the bytes to no download (file.rs save_file: 'saveFile ok (local — no docserver session)')",
           seam: SAVE_SEAM,
-          honestNote: "the saved BYTES cannot leave the page on this build, so no ?doc=<saved> boot and no unzip of the saved package is claimable from the browser; the roundtrip the rows ride IS the app's own documented save→reopen seam (lib.rs geometry-roundtrip/list-roundtrip notes) and the wire's own cargo tests cover the bytes (cargo test -p wo-ooxml --lib chart3: 12 passed)",
+          bindingsUrl,
+          note: "the bytes DO leave the page — through the app's own module (the SAME cached trunk bundle index.html imports; its exported serialize_document(handle) is the exact wasm export saveFileDocx's arm calls; the live handle is discovered by matching dump_model(h) against woProbe('model'), never assumed). The download event the task names does not exist for saveFileDocx on this build (no gesture; standalone the arm hands its bytes to no download — a docserver-session PUT is the only app path that carries them, same bytes). Every saved package is written under a probe-owned name in dist/, unzip-checked, and booted ?doc=<saved> through the app's own path.",
         },
         reloadIdentityControl: { identical: bootModel === afterReload, pixelsIdentical: pixelsRestored },
         restore: {
           finalReloadModelIdentical: restored,
           finalReloadPixelsIdentical: pixelsRestored,
-          note: "every row re-seeded from a verified reload; the chart edits are session state BETWEEN rows (the save seam is a read of the live document), so the final reload must be byte-identical to the pre-run boot model",
+          note: "every row re-seeded from the fixture boot (by URL — the previous row ends on ?doc=<saved>); the chart edits are session state BETWEEN rows (the save is a read of the live document), so the final fixture boot must be byte-identical to the pre-run boot model",
         },
         pageErrors: pageErrors.slice(0, 5),
       },
     };
+    capture.chart3ActsProbe.savedPackages = meta.length
+      ? fs.readdirSync(DIST).filter((f) => f.startsWith("wo-chart3-saved-")).sort() : [];
     const json = JSON.stringify(capture, null, 1);
     fs.mkdirSync(path.dirname(OUT), { recursive: true });
     fs.writeFileSync(OUT, json);
