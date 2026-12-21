@@ -670,6 +670,79 @@ UNCOMMITTED there (outside the worktree's scope) — the harness copy is tracked
 (c) `chart.wrapping`/`chart.update-data` land WITHOUT a delta on a fresh chart —
 honest ack-no-delta rows; their real writes are the variants'.
 
+### Ledger outcome (X-CHART2-LEDGER 2026-12-21) — the chart2 acts merged; NO chart row promoted, and that is the finding
+
+build.py's chart acts section gained a SECOND merge on the SAME `_merge_acts`
+helper (extended, not duplicated): census-chart2-acts.json, provenance tag
+"wo-chart2-wire", `cap=640` (the ctx rows' verdict clauses sit at offsets
+479–612; the chart family's 360 would cut every ctx reason off — the reason
+IS the measurement for an honest Err), honour_l1, and the new
+`replace_tag="wo-chart-wire"` — THE RE-JUDGE RULE: every row the chart2
+artifact re-measures LOSES its first-probe lines before the fresh line is
+written ("#chart-elements is NOT a dropdown", "tight not accepted",
+"categories don't match" are the FIRST build's truth; a stale reason next to
+a live fix is a lie). Variant keys sort after their bare row, so one drop at
+the bare entry clears the row's old variant lines in the same pass. Build is
+byte-stable from run 1; 544 rows, L0 0, chart unmeasured 0; 22 evidence
+lines carry wo-chart2-wire (17 rows measured + 5 seeded-variant lines riding
+on their rows).
+
+Per row (promoted / documented-gap / already covered / first evidence):
+- documented gap (level kept L1) — the 8 Chart elements rows (axes,
+  axis-titles, chart-title, data-labels, error-bars, legend, trendline,
+  up-down-bars): the checklist IS X-CHART2-WIRE's now (data-kind=dropdown,
+  aria-haspopup=menu, 8 rows in the DOM) but its click does NOT open it
+  (aria-expanded=false at +150/+850 ms, second click, Enter, tab re-mount;
+  window closers register 17→18 — the handler runs, the view never re-reads
+  the signal; trap 1 above). Replaces the first probe's "NOT a dropdown"
+  absence lines. NOT promoted: an unreachable control earns no act.
+- documented gap (level kept L1) — ctx.distribute-horizontally/vertically/
+  rows/columns, FIRST evidence on previously-unmeasured rows: honest Err,
+  disabled-with-reason ("distribute needs at least two selected objects —
+  1 selected (one chart)") — the wired row refuses rather than no-op ok'ing.
+- L1 surface confirmed (level kept L1) — chart.update-data: the first
+  probe's refusal reason is GONE ("updateChartData ok … refreshed … from its
+  own table: categories Category 1..3 over Series 1") but the ok writes the
+  series values that were already there — byte-unchanged, no dialog, no act,
+  so the level is kept and the NEW reason rides the fresh line.
+- L1 surface confirmed (level kept L1) — chart.wrapping: tight parses now
+  ("chartWrapping ok (text wraps the chart tightly (the square wrap))"),
+  byte-unchanged on the fresh carrier (already square; the select SHOWS
+  inline — trap 5). The three variants are recorded on the row: inline →
+  wrap_mode square→none MUTATED, tight-after-inline → back to square
+  byte-identical (the undo through the same control), and the tab:layout
+  ledger-pointer probe re-confirming #wrapping is the IMAGE wrap control.
+- L1 surface confirmed (level kept L1, FIRST evidence) —
+  ctx.bring-to-foreground, ctx.send-to-background (ok — nothing to move past
+  on one chart), ctx.chart.datatable (ok, a READ from the model, no table
+  surface ships). The two-chart variants — the z-order pair's real acts,
+  MUTATED with bitmap repaint, each undone byte-identical
+  (backToBaseline) — ride onto their rows as documented-gap seeded-variant
+  lines: the unchanged rules never promote a variant.
+- already covered / untouched (NOT re-measured by this artifact):
+  chart.chart, .chart-elements, .chart-type, .width, .height, .3d-rotation,
+  .edit-data, .advanced-settings keep their wo-chart-wire L2 evidence, and
+  chart.gridlines keeps its measured wo-chart-wire L1-surface line.
+
+THE PLAIN SENTENCE: the probe earned NO promotion — the floors' premise
+("the 8 elements + wrapping + update-data promote") is not what the
+committed artifact measures. All ten re-probed chart rows have mutated=false
+and dialog=false on their OWN entries; the only mutations live in seeded
+VARIANTS (wrapping's select, the two-chart z-order pair), and the unchanged
+promotion rules never promote a variant. chart L1 stays 11 (gridlines +
+update-data + wrapping + the 8 elements), not ≤4. The floors were written
+from the wire task's claims; the acts phase found the checklist
+dead-on-arrival in the browser and the server repo has had NO commit since
+the probe's build (HEAD == a8baca10b — the lazy `OPEN_MENU`
+`get_or_insert_with` in control.rs::toggle_menu:210 is still there). To
+honestly earn the floor's promotions: a wire task creates the signal eagerly
+inside `dropdown()` (trap 1 has the exact fix), re-runs
+census-chart2-acts.cjs, and the 8 rows measure their model flips and
+promote — chart L1 then lands at 3 (gridlines + update-data + wrapping) ≤ 4;
+or the floor is re-cut to match the committed artifact. Nothing was
+fabricated to force the floor: an unreachable control scored L2 would be a
+bigger lie than the stale reasons this merge removes.
+
 ## When a gate is red — triage order
 
 0. exit 2 / a `gate:` line / no `PARITY` line at all → the gate did not

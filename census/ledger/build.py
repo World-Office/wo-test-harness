@@ -2957,7 +2957,8 @@ def _load_acts(path, tag, script):
     return json.load(open(path)).get("results") or {}
 
 
-def _merge_acts(results, tag, label, cap=240, honour_l1=False):
+def _merge_acts(results, tag, label, cap=240, honour_l1=False,
+                replace_tag=None):
     """Fold one provenance-tagged acts artifact into the ledger rows.
 
     Returns (promoted, confirmed, documented, covered):
@@ -2972,12 +2973,29 @@ def _merge_acts(results, tag, label, cap=240, honour_l1=False):
                    no act)
       covered    — already at/above the level the entry earns; the fresh
                    measurement is still written on the row
+      replace_tag — the RE-JUDGE rule: when set, a row this artifact
+                   re-measures first LOSES its evidence lines carrying that
+                   older probe's tag — the fresh line replaces them, it does
+                   not sit beside them (a stale reason next to a live fix is
+                   a lie). Variant keys ride onto their bare row AFTER it,
+                   so dropping at the bare entry clears the old row and its
+                   old variant lines in one pass. None (default) keeps every
+                   merge that worked before byte-identical.
     """
     promoted = confirmed = documented = covered = 0
     for fid, hit in sorted(results.items()):
         if tag not in str(hit.get("via") or ""):
             continue  # provenance gate: an untagged entry is not this probe's
         row = ledger.get(fid)
+        if replace_tag and row is not None and row.get("evidence"):
+            _keep = [e for e in row["evidence"]
+                     if replace_tag not in str(e)]
+            if len(_keep) != len(row["evidence"]):
+                print("  %s re-judge: %s — %d stale %s line(s) replaced by "
+                      "the fresh measurement"
+                      % (tag, fid, len(row["evidence"]) - len(_keep),
+                         replace_tag))
+                row["evidence"] = _keep
         eff = _acts_effect(hit, tag, cap)
         if row is None:
             # variant:<feature> entries measure a SEEDED variant of a row that
@@ -3118,6 +3136,33 @@ for _fid, _row in ledger.items():
             "prod-bundle confirmed" in str(e) for e in _ev):
         _ev.append(_prod_note_ch)
 
+# X-CHART2-PROBE re-measured the 10 chart rows X-CHART2-WIRE's fixes touched
+# (update-data, wrapping and the 8 Chart elements checklist rows) plus the 7
+# ctx object rows, on the LOCAL build of the X-CHART2-WIRE merge
+# (census/census/census-chart2-acts.json, provenance tag "wo-chart2-wire",
+# the five variant: entries included; the artifact records dist mtime vs HEAD
+# commit time so a stale dist cannot pose as the merge's build). Chart rows
+# are SURFACE controls, so honour_l1 applies here too. THE RE-JUDGE RULE:
+# the fresh measurement REPLACES the first probe's lines on every row it
+# re-measures (replace_tag="wo-chart-wire") — the first probe's reasons
+# ("#chart-elements is NOT a dropdown", "tight not accepted", "categories
+# don't match") were true of the FIRST build and are false of this one; a
+# stale reason next to a live fix is a lie. The line cap is 640, not the
+# chart family's 360: the ctx rows' verdict clauses sit at offsets 479-612
+# and the cap must keep the disabled-with-reason verdict (the reason IS the
+# measurement for an honest Err).
+_chart2acts = _load_acts(HERE / "../census/census-chart2-acts.json",
+                         "wo-chart2-wire", "census-chart2-acts.cjs")
+_c2_promoted, _c2_confirmed, _c2_doc, _c2_covered = _merge_acts(
+    _chart2acts, "wo-chart2-wire",
+    "wo-chart2-wire census-chart2-acts artifact, local leptos build",
+    cap=640, honour_l1=True, replace_tag="wo-chart-wire")
+print("  chart2 acts merge (wo-chart2-wire): %d rows promoted, %d L1 surfaces "
+      "confirmed (wired+acked, level kept), %d documented gaps (level kept; "
+      "the honest no-ops, the unreachable checklist rows, the first ctx "
+      "evidence and the seeded variants), %d already covered; every "
+      "re-measured chart row's first-probe lines are REPLACED by the fresh "
+      "measurement" % (_c2_promoted, _c2_confirmed, _c2_doc, _c2_covered))
 
 out = HERE / "ledger.json"
 new_ledger = {"version": 1, "generated": __import__("datetime").datetime.now().isoformat(),
