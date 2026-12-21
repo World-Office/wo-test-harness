@@ -574,6 +574,102 @@ empty pre-merge — the honest local equivalent runs the same steps from the
 task branch. (c) No `tests/parity/chart-acts-results.json` in the harness (no
 tests/ dir, scope census/ + knowledge/) — the server copy is X-CHART-PROBE's.
 
+## Chart2 wire probe — the 10 remaining chart L1 rows + the 7 ctx object rows (wo-chart-plane-2, X-CHART2-PROBE 2026-12-21)
+
+PROBE: `census/census/census-chart2-acts.cjs` — the chart-acts house discipline
+(two byte-equal `woProbe("model")` baselines + chrome fingerprint before every
+action, ONE real user action per row, honest noop WITH REASON, exact cleanup) run
+against the LOCAL build of the X-CHART2-WIRE merge (server-leptos-port
+leptos-port @ a8baca10b, `trunk build --release`, wasm 7,883,375 B,
+`?doc=rich-fixture.docx`; the artifact records dist mtime vs HEAD commit time —
+`distNewerThanHead: true` — so a stale dist cannot pose as the merge's build).
+Artifact `census/census/census-chart2-acts.json` (22 entries: 17 ledger rows + 5
+variants), via `wo-chart2-wire acts phase (local build)`. Re-run recipe:
+`PLAYWRIGHT_BROWSERS_PATH=/home/weiss/.cache/ms-playwright NODE_PATH=/tmp/wo-pw/node_modules
+node census/census/census-chart2-acts.cjs` (`WO_CHART2_ACTS_SKIP_BUILD=1` reuses
+dist). The same live artifact is written to `tests/parity/chart2-acts-results.json`
+in the harness AND the server repo (`WO_CHART2_ACTS_COPY_SERVER=0` skips the latter).
+
+VERDICTS — 5 ack-no-delta, 4 honest refusals, 8 unreachable-with-reason on the 17
+rows; the variants carry the 4 real mutations (each undone and verified):
+
+| row | selector / probe | verdict |
+|---|---|---|
+| chart.update-data | `#update-chart-data` (tab:chart-design), fresh chart | **LANDS, no delta**: `updateChartData ok (refreshed the chart's series values in place from its own table: categories Category 1, Category 2, Category 3 over Series 1)` — the control now sends the chart's ACTUAL table (X-CHART2-WIRE's fix for the first phase's refusal); the values refreshed are the ones already there, so the ok writes the same bytes. Bitmap unchanged. |
+| chart.wrapping | `select#chart-wrapping` → `tight` | **LANDS, no delta**: `chartWrapping ok (text wraps the chart tightly (the square wrap))` — `tight` now parses (the first phase's refusal is gone); the fresh carrier's `wrap_mode` is already `square` (tight maps onto it), so no delta. NOTE the select SHOWS `inline` while the carrier is `square` (not synced from the model). Variants prove the write: `inline` → `wrap_mode` square→**none** (MUTATED, "floats in flow"), then `tight` on that state → back to `square`, **byte-identical to the fresh baseline** (`backToBaseline`). Ledger-pointer variant: tab:layout `#wrapping` opens the `#ops-shapes` panel (shapes-value input + Apply) with the chart selected — the IMAGE wrap control, as before. |
+| chart.axes / .axis-titles / .chart-title / .data-labels / .error-bars / .legend / .trendline / .up-down-bars | `#chart-elements` (data-kind=dropdown, aria-haspopup=menu) → `.dd-menu button.dd-item[data-item=<token>]` | **UNREACHABLE on this build — the checklist never opens.** The 8 rows ARE in the DOM (hidden, all ☐) but the button's click leaves `aria-expanded=false` / `.dd-menu.hidden` at +150 ms, +850 ms, after a second click, Enter and a tab re-mount of the dropdown. The handler RUNS (window `click`/`keydown` closers 17→18 on the first click — `ensure_menu_closers`; the status line stays the SEED's `insertChart ok`, i.e. the checklist branch, which dispatches nothing) but the open state never reaches the view. Model byte-unchanged (`show_axes`/`show_legend` stay true). The hidden rows are NOT force-clicked (house rule). |
+| ctx.distribute-horizontally / .vertically (edit) / .distribute-rows / .columns (table) | right-click the SELECTED chart's rect centre (layout px 384,264) → `#ctx-menu[data-menu=object] button.ctx-item[data-ctx=distribute…]` | **honest Err** (acked false): `distribute… failed — distribute needs at least two selected objects — 1 selected (one chart)`. One chart is the engine's whole selection (no multi-select of charts by DOM); the row is wired to the bus and refuses rather than no-op ok'ing. Model + bitmap unchanged. |
+| ctx.bring-to-foreground / ctx.send-to-background | same menu, `[data-ctx=bringToForeground]` / `[data-ctx=sendToBackground]` | **ok, no delta** on a single chart: `… ok (the selected object is at the front/back of its z-order)` — nothing to move past. The two-chart variants prove the pair is REAL: with 2 charts (the 2nd insert is the selected, FRONT one) send-to-background flips the model's charts order `0 1*` → `0* 1` (**MUTATED**, bitmap repainted — the selection ring moves slot) and bring-to-foreground on that state flips it back, **byte-identical to the original baseline** (the exact undo through the opposite row). |
+| ctx.chart.datatable | `[data-ctx=chartDataTable]` | **ok, a READ**: `chartDataTable ok (the chart's data table, read from the model — categories Category 1, Category 2, Category 3; Series 1: 10, 20, 30)`. No table surface ships (dialog false), model + bitmap unchanged. |
+
+THE OBJECT MENU (measured, 7 rows + 2 seps): `distributeHorizontally`,
+`distributeVertically`, `distributeRows`, `distributeColumns`, `bringToForeground`,
+`sendToBackground`, `chartDataTable` — it opens as `data-menu=object` when the
+model's `charts[selected]` flag is set (the fresh `#insert-chart` selection
+already sets it; the probe verifies the flag and falls back to a canvas click on
+the chart's layout rect, which never had to run). The right-click itself leaves
+the model byte-unchanged (its mousedown runs the engine's `select_chart_at`
+hit-test → already selected → the text-caret path; the caret is not in the model).
+
+EXACT CLEANUP (measured): no row mutated, so nothing was undone on the 17 rows;
+every real mutation lives in a variant and each was undone by the row's own
+inverse USER action and verified byte-identical to its baseline
+(`backToBaseline: true` on the inverse entries: tight-after-inline,
+bring-to-foreground-two-charts). The chart ops are session state (the
+serializer does not write `DocxBody::charts`): each row re-seeds from a verified
+reload, the pure-reload identity control is identical, and the FINAL reload is
+byte-identical to the pre-run boot model (model AND bitmap). No undo press.
+
+TRAPS the next worker must not re-derive:
+1. **THE CHECKLIST'S OPEN STATE IS DEAD IN THE BROWSER.** `control.rs::dropdown`
+   creates `OPEN_MENU`'s `RwSignal` lazily in `toggle_menu` (first click), i.e.
+   AFTER the view's `open()` closures (`aria-expanded`, `class:hidden`) ran with
+   `None` — they never subscribed to it and never re-run; the host tests read
+   the state directly and cannot see this. Symptom set: closers register
+   (handler ran), status silent, menu hidden, and a tab re-mount (fresh view
+   elements) still reads closed. A fix creates the signal eagerly inside the
+   view's owner (a `let open = RwSignal::new(None)` in `dropdown()` before
+   `view!`) — then the probe's `openChecklist` path runs as written and the 8
+   rows measure their model flips (the engine path `chartElements token=on/off`
+   is already there: `element_toggle` + `sync_elements`). Until then the 8 rows
+   stay unreachable-with-reason.
+2. **PAINT EVIDENCE = the canvas BITMAP (`toDataURL`), not an element
+   screenshot.** The caret is a DOM overlay blinked every 530 ms, and so are the
+   selection rects, the open ctx menu and the dropdown; a Playwright screenshot
+   of the canvas region captures them all. The first dry run of this probe read
+   "REPAINTED (differ from both pre-frames)" on EVERY row — including the pure
+   read `chartDataTable` — on that noise (two pre-frames 420 ms apart can sit in
+   the same blink phase). The bitmap is what the engine's `putImageData` last
+   wrote; DOM state cannot move it. The first phase's no-delta rows
+   (`chart.advanced-settings` painted:true) carry that noise — cite their model
+   verdicts, not their paint flags.
+3. **The chart's rect is readable**: `woProbe("layout")[page].charts[]` carries
+   `x/y/width/height` (page px, the engine's own placement — the same list
+   `hit_test_chart` reads) and `selected`; the canvas bitmap is 1:1 with page px
+   (`.page` is w×h px, the canvas inside it the same), so screen = canvasRect.left
+   + px·rect.width/canvas.width. Right-click OFF the chart = a miss = "chart
+   deselected" → the TEXT menu (the object rows vanish).
+4. **The ☑/☐ reflection is stale on a fresh chart**: every row reads ☐ while the
+   model's fresh chart has `show_legend`/`show_axes` true (title false). The
+   pressed set is chained by `editor::PageView::sync_overlay` on the next
+   caret-formatting sync only. A click would still be model-true (`element_toggle`
+   re-reads via `sync_elements` first).
+5. `select#chart-wrapping` SHOWS `inline` while the carrier is `square`, and
+   `inline` lands as `wrap_mode: "none"` (Word's In line = no wrap) — the select
+   is not model-synced; `selectOption` on the already-shown value still fires
+   the change (the inline variant mutated from the shown value).
+6. Two stacked charts: the 2nd sits 12 px (`CHART_GAP_PX`) under the 1st (page px
+   96..432 and 444..780 on the fixture) — both fit page 1; `freshChart(2)` seeds
+   them with two `#insert-chart` clicks, the LAST insert is the selected one.
+
+DEVIATIONS: (a) the server repo's `tests/parity/chart2-acts-results.json` is the
+same live artifact (the task's "if the server repo is reachable" copy); it is
+UNCOMMITTED there (outside the worktree's scope) — the harness copy is tracked.
+(b) The 8 element rows could not measure a model flip: the control is dead (trap
+1) — recorded unreachable-with-reason with the diagnostic, never a forced click.
+(c) `chart.wrapping`/`chart.update-data` land WITHOUT a delta on a fresh chart —
+honest ack-no-delta rows; their real writes are the variants'.
+
 ## When a gate is red — triage order
 
 0. exit 2 / a `gate:` line / no `PARITY` line at all → the gate did not
