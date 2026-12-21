@@ -127,33 +127,27 @@
    "via": "wo-chart2-wire acts phase (local build)"
   },
   "chart.axes": {
-   "mutated": false,
+   "mutated": true,
    "dialog": false,
-   "acked": false,
-   "unreachable": true,
+   "acked": true,
    "view": {
-    "painted": false,
+    "painted": true,
+    "paintStable": true,
     "flag": "show_axes",
     "flagBefore": true,
-    "openReads": "+150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden",
-    "remountAriaExpanded": "false",
-    "windowListeners": {
-     "before": {
-      "click": 17,
-      "keydown": 17
-     },
-     "afterFirstClick": {
-      "click": 18,
-      "keydown": 18
-     }
-    },
-    "dropdownRows": [
+    "flagAfter": false,
+    "flipped": true,
+    "ariaCheckedBefore": "true",
+    "ariaCheckedAfter": "false",
+    "menuClosedAfterClick": true,
+    "chartTab": true,
+    "dropdown": [
      "axes☐",
      "axis-titles☐",
      "title☐",
      "data-labels☐",
      "error-bars☐",
-     "legend☐",
+     "legend☑",
      "trendline☐",
      "up-down-bars☐"
     ]
@@ -181,37 +175,55 @@
      "selected": true
     }
    ],
-   "evidence": "wo-chart2-wire acts phase (local build) unreachable-with-reason: fresh chart seeded (Chart Design open); #chart-elements IS the X-CHART2-WIRE checklist (data-kind=dropdown, aria-haspopup=menu; 8 rows in the DOM, HIDDEN: axes☐ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☐ trendline☐ up-down-bars☐) but its click does NOT open it — aria-expanded=false/.dd-menu hidden at +150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden, and after a tab re-mount aria-expanded=false; the handler RUNS (window click/keydown listeners 17/17→18/18 — the page-lifetime closers; the status line stays the SEED's 'insertChart ok (inserted the document's chart — a default column chart)': the checklist branch dispatches nothing) but the open state never reaches the view; the row [data-item=axe",
-   "via": "wo-chart2-wire acts phase (local build)"
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": false,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=axes] '☑Axes' (aria-checked true→false, menu closed) — status 'chartElements ok (the chart's axes switched off — repainted)'; model show_axes true→false (MUTATED: '10.0,20.0,30.0]}],\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show' -> '10.0,20.0,30.0]}],\"show_axes\":false,\"show_axis_titles\":false,\"show_data_labels\":false,\"sho'), canvas bitmap REPAINTED; no surface opened; the MODEL flipp",
+   "via": "wo-chart2-wire acts phase (local build)",
+   "backToBaseline": true
   },
   "chart.axis-titles": {
-   "mutated": false,
+   "mutated": true,
    "dialog": false,
-   "acked": false,
-   "unreachable": true,
+   "acked": true,
    "view": {
     "painted": false,
+    "paintStable": true,
     "flag": "show_axis_titles",
     "flagBefore": false,
-    "openReads": "+150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden",
-    "remountAriaExpanded": "false",
-    "windowListeners": {
-     "before": {
-      "click": 17,
-      "keydown": 17
-     },
-     "afterFirstClick": {
-      "click": 18,
-      "keydown": 18
-     }
-    },
-    "dropdownRows": [
-     "axes☐",
-     "axis-titles☐",
+    "flagAfter": true,
+    "flipped": true,
+    "ariaCheckedBefore": "false",
+    "ariaCheckedAfter": "true",
+    "menuClosedAfterClick": true,
+    "chartTab": true,
+    "dropdown": [
+     "axes☑",
+     "axis-titles☑",
      "title☐",
      "data-labels☐",
      "error-bars☐",
-     "legend☐",
+     "legend☑",
      "trendline☐",
      "up-down-bars☐"
     ]
@@ -239,37 +251,55 @@
      "selected": true
     }
    ],
-   "evidence": "wo-chart2-wire acts phase (local build) unreachable-with-reason: fresh chart seeded (Chart Design open); #chart-elements IS the X-CHART2-WIRE checklist (data-kind=dropdown, aria-haspopup=menu; 8 rows in the DOM, HIDDEN: axes☐ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☐ trendline☐ up-down-bars☐) but its click does NOT open it — aria-expanded=false/.dd-menu hidden at +150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden, and after a tab re-mount aria-expanded=false; the handler RUNS (window click/keydown listeners 17/17→18/18 — the page-lifetime closers; the status line stays the SEED's 'insertChart ok (inserted the document's chart — a default column chart)': the checklist branch dispatches nothing) but the open state never reaches the view; the row [data-item=axi",
-   "via": "wo-chart2-wire acts phase (local build)"
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": true,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=axis-titles] '☐Axis Titles' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's axis titles switched on — carried by the chart model; the renderer paints no axis titles yet)'; model show_axis_titles false→true (MUTATED: 'axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show' -> 'axes\":true,\"show_axis_titles\":true,\"show_data_labels\":false,\"show_err",
+   "via": "wo-chart2-wire acts phase (local build)",
+   "backToBaseline": true
   },
   "chart.chart-title": {
-   "mutated": false,
+   "mutated": true,
    "dialog": false,
-   "acked": false,
-   "unreachable": true,
+   "acked": true,
    "view": {
-    "painted": false,
+    "painted": true,
+    "paintStable": true,
     "flag": "show_title",
     "flagBefore": false,
-    "openReads": "+150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden",
-    "remountAriaExpanded": "false",
-    "windowListeners": {
-     "before": {
-      "click": 17,
-      "keydown": 17
-     },
-     "afterFirstClick": {
-      "click": 18,
-      "keydown": 18
-     }
-    },
-    "dropdownRows": [
-     "axes☐",
+    "flagAfter": true,
+    "flipped": true,
+    "ariaCheckedBefore": "false",
+    "ariaCheckedAfter": "true",
+    "menuClosedAfterClick": true,
+    "chartTab": true,
+    "dropdown": [
+     "axes☑",
      "axis-titles☐",
-     "title☐",
+     "title☑",
      "data-labels☐",
      "error-bars☐",
-     "legend☐",
+     "legend☑",
      "trendline☐",
      "up-down-bars☐"
     ]
@@ -297,37 +327,55 @@
      "selected": true
     }
    ],
-   "evidence": "wo-chart2-wire acts phase (local build) unreachable-with-reason: fresh chart seeded (Chart Design open); #chart-elements IS the X-CHART2-WIRE checklist (data-kind=dropdown, aria-haspopup=menu; 8 rows in the DOM, HIDDEN: axes☐ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☐ trendline☐ up-down-bars☐) but its click does NOT open it — aria-expanded=false/.dd-menu hidden at +150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden, and after a tab re-mount aria-expanded=false; the handler RUNS (window click/keydown listeners 17/17→18/18 — the page-lifetime closers; the status line stays the SEED's 'insertChart ok (inserted the document's chart — a default column chart)': the checklist branch dispatches nothing) but the open state never reaches the view; the row [data-item=tit",
-   "via": "wo-chart2-wire acts phase (local build)"
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": true,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=title] '☐Chart Title' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's title switched on — repainted)'; model show_title false→true (MUTATED: 'w_percent\":false,\"show_title\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"titl' -> 'w_percent\":false,\"show_title\":true,\"show_trendline\":false,\"show_up_down_bars\":false,\"title'), canvas bitmap REPAINTED; no surface opened; the MO",
+   "via": "wo-chart2-wire acts phase (local build)",
+   "backToBaseline": true
   },
   "chart.data-labels": {
-   "mutated": false,
+   "mutated": true,
    "dialog": false,
-   "acked": false,
-   "unreachable": true,
+   "acked": true,
    "view": {
     "painted": false,
+    "paintStable": true,
     "flag": "show_data_labels",
     "flagBefore": false,
-    "openReads": "+150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden",
-    "remountAriaExpanded": "false",
-    "windowListeners": {
-     "before": {
-      "click": 17,
-      "keydown": 17
-     },
-     "afterFirstClick": {
-      "click": 18,
-      "keydown": 18
-     }
-    },
-    "dropdownRows": [
-     "axes☐",
+    "flagAfter": true,
+    "flipped": true,
+    "ariaCheckedBefore": "false",
+    "ariaCheckedAfter": "true",
+    "menuClosedAfterClick": true,
+    "chartTab": true,
+    "dropdown": [
+     "axes☑",
      "axis-titles☐",
      "title☐",
-     "data-labels☐",
+     "data-labels☑",
      "error-bars☐",
-     "legend☐",
+     "legend☑",
      "trendline☐",
      "up-down-bars☐"
     ]
@@ -355,37 +403,55 @@
      "selected": true
     }
    ],
-   "evidence": "wo-chart2-wire acts phase (local build) unreachable-with-reason: fresh chart seeded (Chart Design open); #chart-elements IS the X-CHART2-WIRE checklist (data-kind=dropdown, aria-haspopup=menu; 8 rows in the DOM, HIDDEN: axes☐ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☐ trendline☐ up-down-bars☐) but its click does NOT open it — aria-expanded=false/.dd-menu hidden at +150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden, and after a tab re-mount aria-expanded=false; the handler RUNS (window click/keydown listeners 17/17→18/18 — the page-lifetime closers; the status line stays the SEED's 'insertChart ok (inserted the document's chart — a default column chart)': the checklist branch dispatches nothing) but the open state never reaches the view; the row [data-item=dat",
-   "via": "wo-chart2-wire acts phase (local build)"
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": true,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=data-labels] '☐Data Labels' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's data labels switched on — carried by the chart model; the renderer paints no data labels yet)'; model show_data_labels false→true (MUTATED: 'les\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_legend\":true,\"show_perce' -> 'les\":false,\"show_data_labels\":true,\"show_error_bars\":false,\"show_lege",
+   "via": "wo-chart2-wire acts phase (local build)",
+   "backToBaseline": true
   },
   "chart.error-bars": {
-   "mutated": false,
+   "mutated": true,
    "dialog": false,
-   "acked": false,
-   "unreachable": true,
+   "acked": true,
    "view": {
     "painted": false,
+    "paintStable": true,
     "flag": "show_error_bars",
     "flagBefore": false,
-    "openReads": "+150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden",
-    "remountAriaExpanded": "false",
-    "windowListeners": {
-     "before": {
-      "click": 17,
-      "keydown": 17
-     },
-     "afterFirstClick": {
-      "click": 18,
-      "keydown": 18
-     }
-    },
-    "dropdownRows": [
-     "axes☐",
+    "flagAfter": true,
+    "flipped": true,
+    "ariaCheckedBefore": "false",
+    "ariaCheckedAfter": "true",
+    "menuClosedAfterClick": true,
+    "chartTab": true,
+    "dropdown": [
+     "axes☑",
      "axis-titles☐",
      "title☐",
      "data-labels☐",
-     "error-bars☐",
-     "legend☐",
+     "error-bars☑",
+     "legend☑",
      "trendline☐",
      "up-down-bars☐"
     ]
@@ -413,32 +479,50 @@
      "selected": true
     }
    ],
-   "evidence": "wo-chart2-wire acts phase (local build) unreachable-with-reason: fresh chart seeded (Chart Design open); #chart-elements IS the X-CHART2-WIRE checklist (data-kind=dropdown, aria-haspopup=menu; 8 rows in the DOM, HIDDEN: axes☐ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☐ trendline☐ up-down-bars☐) but its click does NOT open it — aria-expanded=false/.dd-menu hidden at +150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden, and after a tab re-mount aria-expanded=false; the handler RUNS (window click/keydown listeners 17/17→18/18 — the page-lifetime closers; the status line stays the SEED's 'insertChart ok (inserted the document's chart — a default column chart)': the checklist branch dispatches nothing) but the open state never reaches the view; the row [data-item=err",
-   "via": "wo-chart2-wire acts phase (local build)"
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": true,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=error-bars] '☐Error Bars' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's error bars switched on — carried by the chart model; the renderer paints no error bars yet)'; model show_error_bars false→true (MUTATED: 'bels\":false,\"show_error_bars\":false,\"show_legend\":true,\"show_percent\":false,\"show_title\":f' -> 'bels\":false,\"show_error_bars\":true,\"show_legend\":true,\"show_percent\":false",
+   "via": "wo-chart2-wire acts phase (local build)",
+   "backToBaseline": true
   },
   "chart.legend": {
-   "mutated": false,
+   "mutated": true,
    "dialog": false,
-   "acked": false,
-   "unreachable": true,
+   "acked": true,
    "view": {
-    "painted": false,
+    "painted": true,
+    "paintStable": true,
     "flag": "show_legend",
     "flagBefore": true,
-    "openReads": "+150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden",
-    "remountAriaExpanded": "false",
-    "windowListeners": {
-     "before": {
-      "click": 17,
-      "keydown": 17
-     },
-     "afterFirstClick": {
-      "click": 18,
-      "keydown": 18
-     }
-    },
-    "dropdownRows": [
-     "axes☐",
+    "flagAfter": false,
+    "flipped": true,
+    "ariaCheckedBefore": "true",
+    "ariaCheckedAfter": "false",
+    "menuClosedAfterClick": true,
+    "chartTab": true,
+    "dropdown": [
+     "axes☑",
      "axis-titles☐",
      "title☐",
      "data-labels☐",
@@ -471,38 +555,56 @@
      "selected": true
     }
    ],
-   "evidence": "wo-chart2-wire acts phase (local build) unreachable-with-reason: fresh chart seeded (Chart Design open); #chart-elements IS the X-CHART2-WIRE checklist (data-kind=dropdown, aria-haspopup=menu; 8 rows in the DOM, HIDDEN: axes☐ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☐ trendline☐ up-down-bars☐) but its click does NOT open it — aria-expanded=false/.dd-menu hidden at +150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden, and after a tab re-mount aria-expanded=false; the handler RUNS (window click/keydown listeners 17/17→18/18 — the page-lifetime closers; the status line stays the SEED's 'insertChart ok (inserted the document's chart — a default column chart)': the checklist branch dispatches nothing) but the open state never reaches the view; the row [data-item=leg",
-   "via": "wo-chart2-wire acts phase (local build)"
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": false,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=legend] '☑Legend' (aria-checked true→false, menu closed) — status 'chartElements ok (the chart's legend switched off — repainted)'; model show_legend true→false (MUTATED: 'ror_bars\":false,\"show_legend\":true,\"show_percent\":false,\"show_title\":false,\"show_trendline' -> 'ror_bars\":false,\"show_legend\":false,\"show_percent\":false,\"show_title\":false,\"show_trendlin'), canvas bitmap REPAINTED; no surface opened; the MOD",
+   "via": "wo-chart2-wire acts phase (local build)",
+   "backToBaseline": true
   },
   "chart.trendline": {
-   "mutated": false,
+   "mutated": true,
    "dialog": false,
-   "acked": false,
-   "unreachable": true,
+   "acked": true,
    "view": {
     "painted": false,
+    "paintStable": true,
     "flag": "show_trendline",
     "flagBefore": false,
-    "openReads": "+150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden",
-    "remountAriaExpanded": "false",
-    "windowListeners": {
-     "before": {
-      "click": 17,
-      "keydown": 17
-     },
-     "afterFirstClick": {
-      "click": 18,
-      "keydown": 18
-     }
-    },
-    "dropdownRows": [
-     "axes☐",
+    "flagAfter": true,
+    "flipped": true,
+    "ariaCheckedBefore": "false",
+    "ariaCheckedAfter": "true",
+    "menuClosedAfterClick": true,
+    "chartTab": true,
+    "dropdown": [
+     "axes☑",
      "axis-titles☐",
      "title☐",
      "data-labels☐",
      "error-bars☐",
-     "legend☐",
-     "trendline☐",
+     "legend☑",
+     "trendline☑",
      "up-down-bars☐"
     ]
    },
@@ -529,39 +631,57 @@
      "selected": true
     }
    ],
-   "evidence": "wo-chart2-wire acts phase (local build) unreachable-with-reason: fresh chart seeded (Chart Design open); #chart-elements IS the X-CHART2-WIRE checklist (data-kind=dropdown, aria-haspopup=menu; 8 rows in the DOM, HIDDEN: axes☐ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☐ trendline☐ up-down-bars☐) but its click does NOT open it — aria-expanded=false/.dd-menu hidden at +150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden, and after a tab re-mount aria-expanded=false; the handler RUNS (window click/keydown listeners 17/17→18/18 — the page-lifetime closers; the status line stays the SEED's 'insertChart ok (inserted the document's chart — a default column chart)': the checklist branch dispatches nothing) but the open state never reaches the view; the row [data-item=tre",
-   "via": "wo-chart2-wire acts phase (local build)"
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": true,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=trendline] '☐Trendline' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's trendline switched on — carried by the chart model; the renderer paints no trendline yet)'; model show_trendline false→true (MUTATED: 'title\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"title\":\"Chart\",\"width_emu\":' -> 'title\":false,\"show_trendline\":true,\"show_up_down_bars\":false,\"title\":\"Chart\",\"w",
+   "via": "wo-chart2-wire acts phase (local build)",
+   "backToBaseline": true
   },
   "chart.up-down-bars": {
-   "mutated": false,
+   "mutated": true,
    "dialog": false,
-   "acked": false,
-   "unreachable": true,
+   "acked": true,
    "view": {
     "painted": false,
+    "paintStable": true,
     "flag": "show_up_down_bars",
     "flagBefore": false,
-    "openReads": "+150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden",
-    "remountAriaExpanded": "false",
-    "windowListeners": {
-     "before": {
-      "click": 17,
-      "keydown": 17
-     },
-     "afterFirstClick": {
-      "click": 18,
-      "keydown": 18
-     }
-    },
-    "dropdownRows": [
-     "axes☐",
+    "flagAfter": true,
+    "flipped": true,
+    "ariaCheckedBefore": "false",
+    "ariaCheckedAfter": "true",
+    "menuClosedAfterClick": true,
+    "chartTab": true,
+    "dropdown": [
+     "axes☑",
      "axis-titles☐",
      "title☐",
      "data-labels☐",
      "error-bars☐",
-     "legend☐",
+     "legend☑",
      "trendline☐",
-     "up-down-bars☐"
+     "up-down-bars☑"
     ]
    },
    "chartBefore": [
@@ -587,8 +707,32 @@
      "selected": true
     }
    ],
-   "evidence": "wo-chart2-wire acts phase (local build) unreachable-with-reason: fresh chart seeded (Chart Design open); #chart-elements IS the X-CHART2-WIRE checklist (data-kind=dropdown, aria-haspopup=menu; 8 rows in the DOM, HIDDEN: axes☐ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☐ trendline☐ up-down-bars☐) but its click does NOT open it — aria-expanded=false/.dd-menu hidden at +150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden, and after a tab re-mount aria-expanded=false; the handler RUNS (window click/keydown listeners 17/17→18/18 — the page-lifetime closers; the status line stays the SEED's 'insertChart ok (inserted the document's chart — a default column chart)': the checklist branch dispatches nothing) but the open state never reaches the view; the row [data-item=up-",
-   "via": "wo-chart2-wire acts phase (local build)"
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": true,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=up-down-bars] '☐Up/Down Bars' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's up down bars switched on — carried by the chart model; the renderer paints no up down bars yet)'; model show_up_down_bars false→true (MUTATED: 'ne\":false,\"show_up_down_bars\":false,\"title\":\"Chart\",\"width_emu\":5486400,\"wrap_mode\":\"squar' -> 'ne\":false,\"show_up_down_bars\":true,\"title\":\"Chart\",\"width_emu\":5",
+   "via": "wo-chart2-wire acts phase (local build)",
+   "backToBaseline": true
   },
   "ctx.distribute-horizontally": {
    "mutated": false,
@@ -1470,19 +1614,20 @@
   }
  },
  "chart2ActsProbe": {
-  "at": "2026-12-21T10:24:11.623Z",
+  "at": "2026-12-21T10:43:48.911Z",
   "via": "wo-chart2-wire acts phase (local build)",
-  "url": "http://127.0.0.1:8761/",
+  "url": "http://127.0.0.1:33441/",
   "serverRepo": "/home/weiss/git/World-Office/server-leptos-port",
   "serverHead": "a8baca10b9154c0828ddcd551b68732f12184a37",
   "build": {
-   "skipped": true,
+   "skipped": false,
    "head": "a8baca10b9154c0828ddcd551b68732f12184a37",
-   "wasm": "wo-ribbon-leptos-4126123778023f28_bg.wasm",
-   "wasmBytes": 7883375,
+   "ok": true,
+   "wasm": "wo-ribbon-leptos-960b35a0ae5fbf80_bg.wasm",
+   "wasmBytes": 7883637,
    "js": "wo-ribbon-leptos-61a99a0dec383792.js",
    "jsBytes": 191201,
-   "distMtime": "2026-12-21T09:50:51.000Z",
+   "distMtime": "2026-12-21T10:41:09.000Z",
    "headCommitTime": "2026-12-21T09:46:57.000Z",
    "distNewerThanHead": true
   },
@@ -1495,7 +1640,7 @@
     "dialog": false,
     "acked": true,
     "backToBaseline": null,
-    "ms": 5991
+    "ms": 6117
    },
    {
     "row": "chart.wrapping",
@@ -1504,79 +1649,79 @@
     "dialog": false,
     "acked": true,
     "backToBaseline": null,
-    "ms": 5974
+    "ms": 6603
    },
    {
     "row": "chart.axes",
     "kind": "element-toggle",
-    "mutated": false,
+    "mutated": true,
     "dialog": false,
-    "acked": false,
-    "backToBaseline": null,
-    "ms": 6592
+    "acked": true,
+    "backToBaseline": true,
+    "ms": 8417
    },
    {
     "row": "chart.axis-titles",
     "kind": "element-toggle",
-    "mutated": false,
+    "mutated": true,
     "dialog": false,
-    "acked": false,
-    "backToBaseline": null,
-    "ms": 6530
+    "acked": true,
+    "backToBaseline": true,
+    "ms": 8465
    },
    {
     "row": "chart.chart-title",
     "kind": "element-toggle",
-    "mutated": false,
+    "mutated": true,
     "dialog": false,
-    "acked": false,
-    "backToBaseline": null,
-    "ms": 6532
+    "acked": true,
+    "backToBaseline": true,
+    "ms": 8544
    },
    {
     "row": "chart.data-labels",
     "kind": "element-toggle",
-    "mutated": false,
+    "mutated": true,
     "dialog": false,
-    "acked": false,
-    "backToBaseline": null,
-    "ms": 6551
+    "acked": true,
+    "backToBaseline": true,
+    "ms": 8523
    },
    {
     "row": "chart.error-bars",
     "kind": "element-toggle",
-    "mutated": false,
+    "mutated": true,
     "dialog": false,
-    "acked": false,
-    "backToBaseline": null,
-    "ms": 6534
+    "acked": true,
+    "backToBaseline": true,
+    "ms": 8430
    },
    {
     "row": "chart.legend",
     "kind": "element-toggle",
-    "mutated": false,
+    "mutated": true,
     "dialog": false,
-    "acked": false,
-    "backToBaseline": null,
-    "ms": 6533
+    "acked": true,
+    "backToBaseline": true,
+    "ms": 8401
    },
    {
     "row": "chart.trendline",
     "kind": "element-toggle",
-    "mutated": false,
+    "mutated": true,
     "dialog": false,
-    "acked": false,
-    "backToBaseline": null,
-    "ms": 6533
+    "acked": true,
+    "backToBaseline": true,
+    "ms": 8364
    },
    {
     "row": "chart.up-down-bars",
     "kind": "element-toggle",
-    "mutated": false,
+    "mutated": true,
     "dialog": false,
-    "acked": false,
-    "backToBaseline": null,
-    "ms": 6539
+    "acked": true,
+    "backToBaseline": true,
+    "ms": 8347
    },
    {
     "row": "ctx.distribute-horizontally",
@@ -1585,7 +1730,7 @@
     "dialog": false,
     "acked": false,
     "backToBaseline": null,
-    "ms": 6688
+    "ms": 6603
    },
    {
     "row": "ctx.distribute-vertically",
@@ -1594,7 +1739,7 @@
     "dialog": false,
     "acked": false,
     "backToBaseline": null,
-    "ms": 6598
+    "ms": 6564
    },
    {
     "row": "ctx.distribute-rows",
@@ -1603,7 +1748,7 @@
     "dialog": false,
     "acked": false,
     "backToBaseline": null,
-    "ms": 6600
+    "ms": 6596
    },
    {
     "row": "ctx.distribute-columns",
@@ -1612,7 +1757,7 @@
     "dialog": false,
     "acked": false,
     "backToBaseline": null,
-    "ms": 6597
+    "ms": 6624
    },
    {
     "row": "ctx.bring-to-foreground",
@@ -1621,7 +1766,7 @@
     "dialog": false,
     "acked": true,
     "backToBaseline": null,
-    "ms": 6631
+    "ms": 6652
    },
    {
     "row": "ctx.send-to-background",
@@ -1630,7 +1775,7 @@
     "dialog": false,
     "acked": true,
     "backToBaseline": null,
-    "ms": 6627
+    "ms": 6630
    },
    {
     "row": "ctx.chart.datatable",
@@ -1639,7 +1784,7 @@
     "dialog": false,
     "acked": true,
     "backToBaseline": null,
-    "ms": 6590
+    "ms": 6593
    }
   ],
   "reloadIdentityControl": {
