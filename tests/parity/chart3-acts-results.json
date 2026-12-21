@@ -1,0 +1,5582 @@
+{
+ "results": {
+  "control.pure-reload": {
+   "mutated": true,
+   "survives": false,
+   "control": "pure page.reload() with NO save — the pre-WIRE session-state truth",
+   "pre": {
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": true
+     }
+    ],
+    "painted": true
+   },
+   "post": {
+    "charts": [],
+    "painted": true
+   },
+   "evidence": "wo-chart3-wire acts phase (local build) CONTROL pure-reload: booted ?doc=rich-fixture.docx (model carries 0 charts), clicked #insert-chart (ok=true) — the chart went LIVE (model charts 1, canvas REPAINTED: the chart is painted) — then a bare page.reload() with NO save: the model carries 0 charts and the canvas is back to the chart-less boot bitmap. The chart is SESSION state: without the save leg nothing persists, which is exactly why every row below is judged THROUGH its save — a survives:true there is only meaningful against THIS drop.",
+   "whyItMatters": "the pure reload must keep showing the drop, or the rows' survives:true proves nothing",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "control.boot-byte-identity": {
+   "mutated": false,
+   "survives": true,
+   "control": "boot → pure reload → the boot model is byte-stable",
+   "pre": {
+    "modelBytes": 37270,
+    "charts": 0
+   },
+   "post": {
+    "modelIdentical": true,
+    "pixelsIdentical": true,
+    "diff": ""
+   },
+   "evidence": "wo-chart3-wire acts phase (local build) CONTROL boot-byte-identity: the ?doc=rich-fixture.docx boot reloaded with no action in between reads back a byte-identical woProbe('model') (37270 B) and a pixel-identical page-0 bitmap — byte-identity on this boot path means THIS pair",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.chart": {
+   "mutated": false,
+   "survives": true,
+   "action": {
+    "kind": "chart-insert",
+    "ok": true,
+    "note": "the row's action IS the insert (the seed's #insert-chart click)",
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "insertChart ok (inserted the document's chart — a default column chart)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "width_emu",
+    "height_emu",
+    "wrap_mode"
+   ],
+   "kept": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "width_emu",
+    "height_emu",
+    "wrap_mode"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-chart.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 10,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-chart.docx",
+    "bytes": 8532,
+    "sha256": "d76e2b310b195303",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-chart.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-insert, ok=true) — live model byte-unchanged; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 10 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-chart.docx (8532 B, sha d76e2b310b195303, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-chart.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/width_emu/height_emu/wrap_mode: ALL KEPT across the save→reload (the row's action wrote no delta, so the persistence fact is the carrier's: the whole chart, the row's action IS the insert (the seed's #insert-chart click), rides the save→reload)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.chart-type": {
+   "mutated": true,
+   "survives": true,
+   "action": {
+    "kind": "chart-select",
+    "ok": true,
+    "options": [
+     "bar",
+     "line",
+     "pie",
+     "area"
+    ],
+    "before": "bar",
+    "picked": "line",
+    "status": "chartType ok (the chart is now a line chart)",
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "chartType ok (the chart is now a line chart)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "line",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "line",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "chart_type"
+   ],
+   "kept": [
+    "chart_type"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-chart-type.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-chart-type.docx",
+    "bytes": 8519,
+    "sha256": "58499ee5e4e757ec",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-chart-type.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "line",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-select, status 'chartType ok (the chart is now a line chart)', ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-chart-type.docx (8519 B, sha 58499ee5e4e757ec, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-chart-type.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.width": {
+   "mutated": true,
+   "survives": true,
+   "action": {
+    "kind": "chart-select",
+    "ok": true,
+    "options": [
+     "(empty)",
+     "400",
+     "600",
+     "800"
+    ],
+    "before": "",
+    "picked": "600",
+    "status": "chartWidth ok (the chart is 600 EMU wide)",
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "chartWidth ok (the chart is 600 EMU wide)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 600,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 600,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "width_emu"
+   ],
+   "kept": [
+    "width_emu"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-width.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-width.docx",
+    "bytes": 8529,
+    "sha256": "ee7a23eb071a1a4d",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-width.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 600,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": true,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-select, status 'chartWidth ok (the chart is 600 EMU wide)', ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-width.docx (8529 B, sha ee7a23eb071a1a4d, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-width.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas identical to the pre-save live bitmap (the chart is painted after the reload), Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys width_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.height": {
+   "mutated": true,
+   "survives": true,
+   "action": {
+    "kind": "chart-select",
+    "ok": true,
+    "options": [
+     "(empty)",
+     "300",
+     "500",
+     "700"
+    ],
+    "before": "",
+    "picked": "500",
+    "status": "chartHeight ok (the chart is 500 EMU tall)",
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "chartHeight ok (the chart is 500 EMU tall)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 500,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 500,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "height_emu"
+   ],
+   "kept": [
+    "height_emu"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-height.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-height.docx",
+    "bytes": 8530,
+    "sha256": "6ca2edd7cc247033",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-height.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 500,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": true,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-select, status 'chartHeight ok (the chart is 500 EMU tall)', ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-height.docx (8530 B, sha 6ca2edd7cc247033, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-height.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas identical to the pre-save live bitmap (the chart is painted after the reload), Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.3d-rotation": {
+   "mutated": true,
+   "survives": true,
+   "action": {
+    "kind": "chart-button",
+    "ok": true,
+    "matches": 1,
+    "which": 0,
+    "status": "chart3DRotation ok (projected the 3-D view at rot-x/rot-y 30 20°)",
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "chart3DRotation ok (projected the 3-D view at rot-x/rot-y 30 20°)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 30,
+     "rot_y": 20,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 30,
+     "rot_y": 20,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "rotation"
+   ],
+   "kept": [
+    "rotation"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-3d-rotation.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-3d-rotation.docx",
+    "bytes": 8577,
+    "sha256": "46f5ea45f4f43be3",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-3d-rotation.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 30,
+       "rot_y": 20,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-button, status 'chart3DRotation ok (projected the 3-D view at rot-x/rot-y 30 20°)', ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-3d-rotation.docx (8577 B, sha 46f5ea45f4f43be3, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-3d-rotation.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys rotation: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.wrapping": {
+   "mutated": true,
+   "survives": true,
+   "action": {
+    "kind": "chart-select",
+    "ok": true,
+    "options": [
+     "inline",
+     "square",
+     "tight",
+     "top-and-bottom"
+    ],
+    "before": "inline",
+    "picked": "inline",
+    "status": "chartWrapping ok (text does not wrap the chart — it floats in flow)",
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "chartWrapping ok (text does not wrap the chart — it floats in flow)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "none",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "none",
+    "selected": false
+   },
+   "subjectKeys": [
+    "wrap_mode"
+   ],
+   "kept": [
+    "wrap_mode"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-wrapping.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-wrapping.docx",
+    "bytes": 8518,
+    "sha256": "a8dc00e72def16c4",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-wrapping.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "none",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-select, status 'chartWrapping ok (text does not wrap the chart — it floats in flow)', ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-wrapping.docx (8518 B, sha a8dc00e72def16c4, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-wrapping.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys wrap_mode: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.update-data": {
+   "mutated": false,
+   "survives": true,
+   "action": {
+    "kind": "chart-button",
+    "ok": true,
+    "matches": 1,
+    "which": 0,
+    "status": "updateChartData ok (refreshed the chart's series values in place from its own table: categories Category 1, Category 2, Category 3 over Series 1)",
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "updateChartData ok (refreshed the chart's series values in place from its own table: categories Category 1, Category 2, Category 3 over Series 1)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "series",
+    "categories"
+   ],
+   "kept": [
+    "series",
+    "categories"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-update-data.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-update-data.docx",
+    "bytes": 8532,
+    "sha256": "d76e2b310b195303",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-update-data.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-button, status 'updateChartData ok (refreshed the chart's series values in place from its own table: categories Category 1, Category 2, Category 3 over Series 1)', ok=true) — live model byte-unchanged; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-update-data.docx (8532 B, sha d76e2b310b195303, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-update-data.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys series/categories: ALL KEPT across the save→reload (the row's action wrote no delta — its ok answered from the chart's own state, so the persistence fact is the carrier's: the whole chart, including this row's subject keys, rides the save→reload)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.edit-data": {
+   "mutated": false,
+   "survives": true,
+   "action": {
+    "kind": "chart-button",
+    "ok": true,
+    "matches": 1,
+    "which": 0,
+    "status": "editChartData ok (the data table holds categories Category 1, Category 2, Category 3 over Series 1 — the chart's own, read back)",
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "editChartData ok (the data table holds categories Category 1, Category 2, Category 3 over Series 1 — the chart's own, read back)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "series",
+    "categories"
+   ],
+   "kept": [
+    "series",
+    "categories"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-edit-data.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-edit-data.docx",
+    "bytes": 8532,
+    "sha256": "d76e2b310b195303",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-edit-data.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-button, status 'editChartData ok (the data table holds categories Category 1, Category 2, Category 3 over Series 1 — the chart's own, read back)', ok=true) — live model byte-unchanged; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-edit-data.docx (8532 B, sha d76e2b310b195303, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-edit-data.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys series/categories: ALL KEPT across the save→reload (the row's action wrote no delta — its ok answered from the chart's own state, so the persistence fact is the carrier's: the whole chart, including this row's subject keys, rides the save→reload)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.advanced-settings": {
+   "mutated": false,
+   "survives": true,
+   "action": {
+    "kind": "chart-button",
+    "ok": true,
+    "matches": 2,
+    "which": 0,
+    "status": "chartAdvancedSettings ok (applied the advanced settings: legend at the right)",
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "chartAdvancedSettings ok (applied the advanced settings: legend at the right)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "legend_position"
+   ],
+   "kept": [
+    "legend_position"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-advanced-settings.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-advanced-settings.docx",
+    "bytes": 8532,
+    "sha256": "d76e2b310b195303",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-advanced-settings.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-button, status 'chartAdvancedSettings ok (applied the advanced settings: legend at the right)', ok=true) — live model byte-unchanged; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-advanced-settings.docx (8532 B, sha d76e2b310b195303, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-advanced-settings.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys legend_position: ALL KEPT across the save→reload (the row's action wrote no delta — its ok answered from the chart's own state, so the persistence fact is the carrier's: the whole chart, including this row's subject keys, rides the save→reload)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.chart-elements": {
+   "mutated": true,
+   "survives": true,
+   "action": {
+    "kind": "elements-pair",
+    "ok": true,
+    "reads": [
+     {
+      "token": "axes",
+      "menuOpen": true,
+      "item": {
+       "token": "axes",
+       "checked": "true"
+      },
+      "hit": {
+       "ok": true,
+       "matches": 1
+      },
+      "status": "chartElements ok (the chart's axes switched off — repainted)"
+     },
+     {
+      "token": "legend",
+      "menuOpen": true,
+      "item": {
+       "token": "legend",
+       "checked": "true"
+      },
+      "hit": {
+       "ok": true,
+       "matches": 1
+      },
+      "status": "chartElements ok (the chart's legend switched off — repainted)"
+     }
+    ],
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "chartElements ok (the chart's legend switched off — repainted)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": false,
+    "show_axes": false,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": false,
+    "show_axes": false,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "show_axes",
+    "show_legend"
+   ],
+   "kept": [
+    "show_axes",
+    "show_legend"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-chart-elements.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-chart-elements.docx",
+    "bytes": 8505,
+    "sha256": "6d8acec1c15f8ebb",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-chart-elements.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": false,
+      "show_axes": false,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (elements-pair, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-chart-elements.docx (8505 B, sha 6d8acec1c15f8ebb, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-chart-elements.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys show_axes/show_legend: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.axes": {
+   "mutated": true,
+   "survives": true,
+   "action": {
+    "kind": "element-toggle",
+    "ok": true,
+    "reads": [
+     {
+      "token": "axes",
+      "menuOpen": true,
+      "item": {
+       "token": "axes",
+       "checked": "true"
+      },
+      "hit": {
+       "ok": true,
+       "matches": 1
+      },
+      "status": "chartElements ok (the chart's axes switched off — repainted)"
+     }
+    ],
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "chartElements ok (the chart's axes switched off — repainted)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": false,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": false,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "show_axis_titles",
+    "show_error_bars",
+    "show_trendline",
+    "show_up_down_bars",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "kept": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "show_axis_titles",
+    "show_error_bars",
+    "show_trendline",
+    "show_up_down_bars",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-axes.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-axes.docx",
+    "bytes": 8529,
+    "sha256": "5de370c613b9859f",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-axes.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": true,
+      "show_axes": false,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-axes.docx (8529 B, sha 5de370c613b9859f, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-axes.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.axis-titles": {
+   "mutated": true,
+   "survives": true,
+   "action": {
+    "kind": "element-toggle",
+    "ok": true,
+    "reads": [
+     {
+      "token": "axis-titles",
+      "menuOpen": true,
+      "item": {
+       "token": "axis-titles",
+       "checked": "false"
+      },
+      "hit": {
+       "ok": true,
+       "matches": 1
+      },
+      "status": "chartElements ok (the chart's axis titles switched on — carried by the chart model; the renderer paints no axis titles yet)"
+     }
+    ],
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "chartElements ok (the chart's axis titles switched on — carried by the chart model; the renderer paints no axis titles yet)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": true,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": true,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "show_axis_titles",
+    "show_error_bars",
+    "show_trendline",
+    "show_up_down_bars",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "kept": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "show_axis_titles",
+    "show_error_bars",
+    "show_trendline",
+    "show_up_down_bars",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-axis-titles.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-axis-titles.docx",
+    "bytes": 8609,
+    "sha256": "096ed4b6087e6d1d",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-axis-titles.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": true,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-axis-titles.docx (8609 B, sha 096ed4b6087e6d1d, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-axis-titles.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.chart-title": {
+   "mutated": true,
+   "survives": true,
+   "action": {
+    "kind": "element-toggle",
+    "ok": true,
+    "reads": [
+     {
+      "token": "title",
+      "menuOpen": true,
+      "item": {
+       "token": "title",
+       "checked": "false"
+      },
+      "hit": {
+       "ok": true,
+       "matches": 1
+      },
+      "status": "chartElements ok (the chart's title switched on — repainted)"
+     }
+    ],
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "chartElements ok (the chart's title switched on — repainted)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": true,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": true,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "show_axis_titles",
+    "show_error_bars",
+    "show_trendline",
+    "show_up_down_bars",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "kept": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "show_axis_titles",
+    "show_error_bars",
+    "show_trendline",
+    "show_up_down_bars",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-chart-title.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-chart-title.docx",
+    "bytes": 8580,
+    "sha256": "3bd2ebb600e90ac7",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-chart-title.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": true,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-chart-title.docx (8580 B, sha 3bd2ebb600e90ac7, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-chart-title.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.data-labels": {
+   "mutated": true,
+   "survives": true,
+   "action": {
+    "kind": "element-toggle",
+    "ok": true,
+    "reads": [
+     {
+      "token": "data-labels",
+      "menuOpen": true,
+      "item": {
+       "token": "data-labels",
+       "checked": "false"
+      },
+      "hit": {
+       "ok": true,
+       "matches": 1
+      },
+      "status": "chartElements ok (the chart's data labels switched on — carried by the chart model; the renderer paints no data labels yet)"
+     }
+    ],
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "chartElements ok (the chart's data labels switched on — carried by the chart model; the renderer paints no data labels yet)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": true,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": true,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "show_axis_titles",
+    "show_error_bars",
+    "show_trendline",
+    "show_up_down_bars",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "kept": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "show_axis_titles",
+    "show_error_bars",
+    "show_trendline",
+    "show_up_down_bars",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-data-labels.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-data-labels.docx",
+    "bytes": 8585,
+    "sha256": "e96c632b964e0673",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-data-labels.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": true,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-data-labels.docx (8585 B, sha e96c632b964e0673, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-data-labels.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.error-bars": {
+   "mutated": true,
+   "survives": true,
+   "action": {
+    "kind": "element-toggle",
+    "ok": true,
+    "reads": [
+     {
+      "token": "error-bars",
+      "menuOpen": true,
+      "item": {
+       "token": "error-bars",
+       "checked": "false"
+      },
+      "hit": {
+       "ok": true,
+       "matches": 1
+      },
+      "status": "chartElements ok (the chart's error bars switched on — carried by the chart model; the renderer paints no error bars yet)"
+     }
+    ],
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "chartElements ok (the chart's error bars switched on — carried by the chart model; the renderer paints no error bars yet)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": true,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": true,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "show_axis_titles",
+    "show_error_bars",
+    "show_trendline",
+    "show_up_down_bars",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "kept": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "show_axis_titles",
+    "show_error_bars",
+    "show_trendline",
+    "show_up_down_bars",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-error-bars.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-error-bars.docx",
+    "bytes": 8576,
+    "sha256": "6f0c3071b985dc4c",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-error-bars.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": true,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-error-bars.docx (8576 B, sha 6f0c3071b985dc4c, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-error-bars.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.legend": {
+   "mutated": true,
+   "survives": true,
+   "action": {
+    "kind": "element-toggle",
+    "ok": true,
+    "reads": [
+     {
+      "token": "legend",
+      "menuOpen": true,
+      "item": {
+       "token": "legend",
+       "checked": "true"
+      },
+      "hit": {
+       "ok": true,
+       "matches": 1
+      },
+      "status": "chartElements ok (the chart's legend switched off — repainted)"
+     }
+    ],
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "chartElements ok (the chart's legend switched off — repainted)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": false,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": false,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "show_axis_titles",
+    "show_error_bars",
+    "show_trendline",
+    "show_up_down_bars",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "kept": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "show_axis_titles",
+    "show_error_bars",
+    "show_trendline",
+    "show_up_down_bars",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-legend.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-legend.docx",
+    "bytes": 8507,
+    "sha256": "06d34adeeb27c5a4",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-legend.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": false,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-legend.docx (8507 B, sha 06d34adeeb27c5a4, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-legend.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.trendline": {
+   "mutated": true,
+   "survives": true,
+   "action": {
+    "kind": "element-toggle",
+    "ok": true,
+    "reads": [
+     {
+      "token": "trendline",
+      "menuOpen": true,
+      "item": {
+       "token": "trendline",
+       "checked": "false"
+      },
+      "hit": {
+       "ok": true,
+       "matches": 1
+      },
+      "status": "chartElements ok (the chart's trendline switched on — carried by the chart model; the renderer paints no trendline yet)"
+     }
+    ],
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "chartElements ok (the chart's trendline switched on — carried by the chart model; the renderer paints no trendline yet)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": true,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": true,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "show_axis_titles",
+    "show_error_bars",
+    "show_trendline",
+    "show_up_down_bars",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "kept": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "show_axis_titles",
+    "show_error_bars",
+    "show_trendline",
+    "show_up_down_bars",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-trendline.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-trendline.docx",
+    "bytes": 8557,
+    "sha256": "c2bc72d08e1f0a89",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-trendline.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": true,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-trendline.docx (8557 B, sha c2bc72d08e1f0a89, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-trendline.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.up-down-bars": {
+   "mutated": true,
+   "survives": true,
+   "action": {
+    "kind": "element-toggle",
+    "ok": true,
+    "reads": [
+     {
+      "token": "up-down-bars",
+      "menuOpen": true,
+      "item": {
+       "token": "up-down-bars",
+       "checked": "false"
+      },
+      "hit": {
+       "ok": true,
+       "matches": 1
+      },
+      "status": "chartElements ok (the chart's up down bars switched on — carried by the chart model; the renderer paints no up down bars yet)"
+     }
+    ],
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "chartElements ok (the chart's up down bars switched on — carried by the chart model; the renderer paints no up down bars yet)",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": true,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": true,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "show_axis_titles",
+    "show_error_bars",
+    "show_trendline",
+    "show_up_down_bars",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "kept": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "show_axis_titles",
+    "show_error_bars",
+    "show_trendline",
+    "show_up_down_bars",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-up-down-bars.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-up-down-bars.docx",
+    "bytes": 8532,
+    "sha256": "c78b9e8251cf4d27",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-up-down-bars.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": true,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-up-down-bars.docx (8532 B, sha c78b9e8251cf4d27, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-up-down-bars.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "chart.gridlines": {
+   "mutated": false,
+   "survives": false,
+   "action": {
+    "kind": "view-toggle",
+    "ok": true,
+    "aria": "true",
+    "status": "gridlines on",
+    "seed": {
+     "tab": true,
+     "selected": true,
+     "ins": true
+    }
+   },
+   "statusPre": "insertChart ok (inserted the document's chart — a default column chart)",
+   "statusPost": "gridlines on",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": [
+     {
+      "name": "Series 1",
+      "values": [
+       10,
+       20,
+       30
+      ]
+     }
+    ],
+    "categories": [
+     "Category 1",
+     "Category 2",
+     "Category 3"
+    ],
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": false
+   },
+   "subjectKeys": [
+    "gridlinesVisible (spec view field; aria \"true\" live → after the REAL reload null)"
+   ],
+   "kept": [
+    "gridlinesVisible"
+   ],
+   "lost": {},
+   "savedName": "wo-chart3-saved-gridlines.docx",
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "ms": 1,
+    "handle": 1000,
+    "readProof": "canvas bitmap identical across the save",
+    "savedName": "wo-chart3-saved-gridlines.docx",
+    "bytes": 8532,
+    "sha256": "d76e2b310b195303",
+    "package": {
+     "parts": 14,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": [
+      "word/styles.xml",
+      "word/settings.xml",
+      "word/theme/theme1.xml"
+     ]
+    },
+    "savedCharts": 1
+   },
+   "reload": {
+    "booted": "?doc=wo-chart3-saved-gridlines.docx",
+    "status": "ready",
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Chart",
+      "series": [
+       {
+        "name": "Series 1",
+        "values": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "categories": [
+       "Category 1",
+       "Category 2",
+       "Category 3"
+      ],
+      "show_title": false,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": false,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "square",
+      "selected": false
+     }
+    ],
+    "canvasIdenticalToPreSave": false,
+    "canvasIsChartlessBootBitmap": false,
+    "chartTab": false
+   },
+   "view": {
+    "paintedAtSeed": true,
+    "paintStable": true,
+    "paintedAfterReload": true,
+    "chartTab": false
+   },
+   "evidence": "wo-chart3-wire acts phase (local build) (the ledger's tab:view pointer, judged as what it is — a VIEW preference, not chart model state): seeded a fresh chart, clicked #gridlines on tab:view (aria → \"true\", status 'gridlines on', ok=true); the chart model itself stayed byte-unchanged; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (1 ms — the save serializes the DOCUMENT, which carries no gridlines field); saved package wo-chart3-saved-gridlines.docx (8532 B, sha d76e2b310b195303, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-gridlines.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot); then a REAL reload of ?doc=rich-fixture.docx: the toggle boots OFF again; woProbe('model') carries NO gridlines key at all — a view preference, not document state — VERDICT survives=false: nothing serializes the toggle: it is session UI state, and the row's persistence claim would be a lie; the chart CARRIER's own persistence is measured by the element rows",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "control.chart-docx-boot": {
+   "mutated": true,
+   "survives": true,
+   "control": "the PARSE leg + boot half, isolated: a chart-bearing package (probe-built, the wire's chart3_fixture_docx shape) booted ?doc=wo-chart3-boot.docx — the ONLY way a chart's part can be 'saved' on this build is one the ORIGINAL package already carries",
+   "pre": {
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Sales",
+      "series": [
+       {
+        "name": "North",
+        "values": [
+         1.5,
+         2,
+         3.5
+        ]
+       }
+      ],
+      "categories": [
+       "Q1",
+       "Q2",
+       "Q3"
+      ],
+      "show_title": true,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": true,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "Quarter",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "top-and-bottom",
+      "selected": false
+     }
+    ],
+    "painted": true
+   },
+   "post": {
+    "charts": [
+     {
+      "z": 0,
+      "chart_type": "column",
+      "title": "Sales",
+      "series": [
+       {
+        "name": "North",
+        "values": [
+         1.5,
+         2,
+         3.5
+        ]
+       }
+      ],
+      "categories": [
+       "Q1",
+       "Q2",
+       "Q3"
+      ],
+      "show_title": true,
+      "show_legend": true,
+      "show_axes": true,
+      "show_data_labels": false,
+      "show_axis_titles": true,
+      "show_error_bars": false,
+      "show_trendline": false,
+      "show_up_down_bars": false,
+      "legend_position": "right",
+      "axis_title": "Quarter",
+      "show_percent": false,
+      "gap_width": 150,
+      "rotation": {
+       "perspective": 0,
+       "rot_x": 0,
+       "rot_y": 0,
+       "rot_z": 0
+      },
+      "width_emu": 5486400,
+      "height_emu": 3200400,
+      "wrap_mode": "top-and-bottom",
+      "selected": false
+     }
+    ],
+    "reloadByteIdentical": true,
+    "pixelsIdentical": true
+   },
+   "saved": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Sales",
+    "series": [
+     {
+      "name": "North",
+      "values": [
+       1.5,
+       2,
+       3.5
+      ]
+     }
+    ],
+    "categories": [
+     "Q1",
+     "Q2",
+     "Q3"
+    ],
+    "show_title": true,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": true,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "Quarter",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "top-and-bottom",
+    "selected": false
+   },
+   "subjectKeys": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "kept": [
+    "chart_type",
+    "title",
+    "series",
+    "categories",
+    "show_title",
+    "show_legend",
+    "show_axes",
+    "show_data_labels",
+    "legend_position",
+    "axis_title",
+    "wrap_mode",
+    "width_emu",
+    "height_emu"
+   ],
+   "lost": {},
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "handle": 1000,
+    "ms": 1,
+    "savedName": "wo-chart3-saved-carrier.docx",
+    "bytes": 2386,
+    "sha256": "9c21217e6e85a94c",
+    "package": {
+     "parts": 4,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": []
+    }
+   },
+   "evidence": "wo-chart3-wire acts phase (local build) BOOT CONTROL (which leg acts, isolated): the probe wrote a chart-bearing package into dist/ as wo-chart3-boot.docx (the wire's own chart3_fixture_docx shape: one anchored c:barChart, title 'Sales', series North [1.5,2,3.5], cats Q1–Q3, legend right — hand-built by the probe, NOT a save product) and booted ?doc=wo-chart3-boot.docx — the PARSE LEG ACTS IN THE BROWSER: woProbe('model') carries charts[0] {\"z\":0,\"chart_type\":\"column\",\"title\":\"Sales\",\"series\":[{\"name\":\"North\",\"values\":[1.5,2,3.5]}],\"categories\":[\"Q1\",\"Q2\",\"Q3\"],\"show_title\":true,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":fal, and the canvas REPAINTED vs the chart-less fixture boot: the chart is PAINTED; a REAL page.reload() of the same ?doc boot re-seeds byte-identical (model AND pixels); THEN SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path on THIS document (whose ORIGINAL package carries word/charts/chart1.xml) → wo-chart3-saved-carrier.docx (2386 B; unzip: word/charts/chart1.xml PRESENT c:ser 1/c:val 1, chart rel yes, Override yes) → booted ?doc=wo-chart3",
+   "via": "wo-chart3-wire acts phase (local build)"
+  },
+  "control.chart-docx-edit-loss": {
+   "mutated": true,
+   "survives": true,
+   "control": "the EDIT half on a chart-bearing boot (the saved carrier): the axes toggle (chart PART) and the wrapping select (ANCHOR) through SAVE → REAL reload of the saved package — which edits persist?",
+   "pre": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Sales",
+    "series": [
+     {
+      "name": "North",
+      "values": [
+       1.5,
+       2,
+       3.5
+      ]
+     }
+    ],
+    "categories": [
+     "Q1",
+     "Q2",
+     "Q3"
+    ],
+    "show_title": true,
+    "show_legend": true,
+    "show_axes": false,
+    "show_data_labels": false,
+    "show_axis_titles": true,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "Quarter",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "top-and-bottom",
+    "selected": false
+   },
+   "post": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Sales",
+    "series": [
+     {
+      "name": "North",
+      "values": [
+       1.5,
+       2,
+       3.5
+      ]
+     }
+    ],
+    "categories": [
+     "Q1",
+     "Q2",
+     "Q3"
+    ],
+    "show_title": true,
+    "show_legend": true,
+    "show_axes": false,
+    "show_data_labels": false,
+    "show_axis_titles": true,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "Quarter",
+    "show_percent": false,
+    "gap_width": 150,
+    "rotation": {
+     "perspective": 0,
+     "rot_x": 0,
+     "rot_y": 0,
+     "rot_z": 0
+    },
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "top-and-bottom",
+    "selected": false
+   },
+   "perKey": {
+    "chart_type": "kept",
+    "title": "kept",
+    "series": "kept",
+    "categories": "kept",
+    "show_title": "kept",
+    "show_legend": "kept",
+    "show_axes": "kept",
+    "show_data_labels": "kept",
+    "legend_position": "kept",
+    "axis_title": "kept",
+    "wrap_mode": "kept",
+    "width_emu": "kept",
+    "height_emu": "kept"
+   },
+   "saveSeam": {
+    "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+    "savedName": "wo-chart3-saved-carrier-edit.docx",
+    "bytes": 2381,
+    "sha256": "ecfa49ba4d5d6dc5",
+    "package": {
+     "parts": 4,
+     "chartParts": [
+      "word/charts/chart1.xml"
+     ],
+     "hasChartPart": true,
+     "cSer": 1,
+     "cVal": 1,
+     "chartRid": "rIdChart1",
+     "documentHasChartDrawing": true,
+     "relHasChart": true,
+     "typesHasChartOverride": true,
+     "keptFixtureParts": []
+    }
+   },
+   "evidence": "wo-chart3-wire acts phase (local build) EDIT-LOSS CONTROL (on the wo-chart3-saved-carrier.docx boot — the save product of a chart-bearing original; the chart part carried by the ORIGINAL package): opened the checklist and clicked [data-item=axes] — status 'chartElements ok (the chart's axes switched off — repainted)'; the LIVE model after the edits: show_axes=false, wrap_mode=\"top-and-bottom\"; THEN SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path → wo-chart3-saved-carrier-edit.docx (2381 B; unzip: chart1.xml c:ser 1/c:val 1) → booted ?doc=wo-chart3-saved-carrier-edit.docx: show_axes=false, wrap_mode=\"top-and-bottom\" — per key {\"chart_type\":\"kept\",\"title\":\"kept\",\"series\":\"kept\",\"categories\":\"kept\",\"show_title\":\"kept\",\"show_legend\":\"kept\",\"show_axes\":\"kept\",\"show_data_labels\":\"kept\",\"legend_position\":\"kept\",\"axis_title\":\"kept\",\"wrap_mode\":\"kept\",\"width_emu\":\"kept\",\"height_emu\":\"kept\" — the chart-PART edit PERSISTS: the saved part is the model's bytes (the merge's chart-parts bridge carried the flip — word/charts/chart1.xml PRESENT, axes state re-read); the ANCHOR edit (wr",
+   "via": "wo-chart3-wire acts phase (local build)"
+  }
+ },
+ "chart3ActsProbe": {
+  "at": "2026-12-21T20:36:30.514Z",
+  "via": "wo-chart3-wire acts phase (local build)",
+  "url": "http://127.0.0.1:33185/",
+  "serverRepo": "/home/weiss/git/World-Office/server-leptos-port",
+  "serverHead": "53c3b5a946337807b0eafdc06f0a69eacea828d6",
+  "build": {
+   "skipped": true,
+   "head": "53c3b5a946337807b0eafdc06f0a69eacea828d6",
+   "wasm": "wo-ribbon-leptos-a7b2035d0d3ab8f9_bg.wasm",
+   "wasmBytes": 7987318,
+   "js": "wo-ribbon-leptos-61a99a0dec383792.js",
+   "jsBytes": 191201,
+   "distMtime": "2026-12-21T20:27:08.000Z",
+   "headCommitTime": "2026-12-21T20:24:43.000Z",
+   "distNewerThanHead": true
+  },
+  "fixture": "rich-fixture.docx",
+  "rows": [
+   {
+    "row": "chart.chart",
+    "kind": "chart-insert",
+    "mutated": false,
+    "survives": true,
+    "ms": 7273
+   },
+   {
+    "row": "chart.chart-type",
+    "kind": "chart-select",
+    "mutated": true,
+    "survives": true,
+    "ms": 8510
+   },
+   {
+    "row": "chart.width",
+    "kind": "chart-select",
+    "mutated": true,
+    "survives": true,
+    "ms": 8418
+   },
+   {
+    "row": "chart.height",
+    "kind": "chart-select",
+    "mutated": true,
+    "survives": true,
+    "ms": 8437
+   },
+   {
+    "row": "chart.3d-rotation",
+    "kind": "chart-button",
+    "mutated": true,
+    "survives": true,
+    "ms": 8689
+   },
+   {
+    "row": "chart.wrapping",
+    "kind": "chart-select",
+    "mutated": true,
+    "survives": true,
+    "ms": 8516
+   },
+   {
+    "row": "chart.update-data",
+    "kind": "chart-button",
+    "mutated": false,
+    "survives": true,
+    "ms": 8522
+   },
+   {
+    "row": "chart.edit-data",
+    "kind": "chart-button",
+    "mutated": false,
+    "survives": true,
+    "ms": 8493
+   },
+   {
+    "row": "chart.advanced-settings",
+    "kind": "chart-button",
+    "mutated": false,
+    "survives": true,
+    "ms": 8497
+   },
+   {
+    "row": "chart.chart-elements",
+    "kind": "elements-pair",
+    "mutated": true,
+    "survives": true,
+    "ms": 10404
+   },
+   {
+    "row": "chart.axes",
+    "kind": "element-toggle",
+    "mutated": true,
+    "survives": true,
+    "ms": 8994
+   },
+   {
+    "row": "chart.axis-titles",
+    "kind": "element-toggle",
+    "mutated": true,
+    "survives": true,
+    "ms": 8879
+   },
+   {
+    "row": "chart.chart-title",
+    "kind": "element-toggle",
+    "mutated": true,
+    "survives": true,
+    "ms": 8831
+   },
+   {
+    "row": "chart.data-labels",
+    "kind": "element-toggle",
+    "mutated": true,
+    "survives": true,
+    "ms": 8788
+   },
+   {
+    "row": "chart.error-bars",
+    "kind": "element-toggle",
+    "mutated": true,
+    "survives": true,
+    "ms": 8830
+   },
+   {
+    "row": "chart.legend",
+    "kind": "element-toggle",
+    "mutated": true,
+    "survives": true,
+    "ms": 8824
+   },
+   {
+    "row": "chart.trendline",
+    "kind": "element-toggle",
+    "mutated": true,
+    "survives": true,
+    "ms": 8854
+   },
+   {
+    "row": "chart.up-down-bars",
+    "kind": "element-toggle",
+    "mutated": true,
+    "survives": true,
+    "ms": 9058
+   },
+   {
+    "row": "chart.gridlines",
+    "kind": "view-toggle",
+    "mutated": false,
+    "survives": false,
+    "ms": 10131
+   }
+  ],
+  "wireGap": {
+   "measured": "fixture boot carries 0 charts; the rows seed live charts, SAVE through the app's own serialize_document binding (real bytes → dist/wo-chart3-saved-<row>.docx, unzip-checked) and RELOAD ?doc=<saved> through the app's own boot path; each row records the package's chart facts and the reloaded model",
+   "rowsSurvived": [
+    "chart.chart",
+    "chart.chart-type",
+    "chart.width",
+    "chart.height",
+    "chart.3d-rotation",
+    "chart.wrapping",
+    "chart.update-data",
+    "chart.edit-data",
+    "chart.advanced-settings",
+    "chart.chart-elements",
+    "chart.axes",
+    "chart.axis-titles",
+    "chart.chart-title",
+    "chart.data-labels",
+    "chart.error-bars",
+    "chart.legend",
+    "chart.trendline",
+    "chart.up-down-bars"
+   ],
+   "history": "attempts 1-3 of THIS probe measured 0/19 rows surviving on server b0c1a74b8 (the merged X-CHART3-WIRE): the app's real DOCX save (Doc::to_docx → wo_renderer_wasm::serialize_document) MERGES the freshly serialized minimal package into the ORIGINAL upload's package (merge_document_xml), and that merge kept the original's parts verbatim and bridged exactly ONE gained part — word/numbering.xml (the DD-LIST case). A chart part gained this session was dropped: no word/charts/chartN.xml copied, the chart rel refused by merge_rels (it only added a rel whose Target already existed in the original package), no drawingml.chart+xml Override patched; a carrier's part stayed STALE. The edited document.xml kept the chart DRAWING, so the parse leg — honest by design (chart3_parse_skips_a_chart_drawing_without_its_part) — skipped it: charts [] from every save→reparse.",
+   "wireTestsWhyGreen": "the wire's 12 chart3 cargo tests ride OoxmlSerializer/OoxmlParser directly (no original-bytes merge), so they could not see the wasm layer's merge gap — the X-CHART2 lesson one layer up: green cargo, dead browser path",
+   "bridge": "the ENABLER this run measured (server branch leptos-port @ 53c3b5a94, commit 53c3b5a94, UNPUSHED): merge_document_xml now bridges the chart parts — every word/charts/chartN.xml the edited package carries reaches the saved package (gained parts appended with their rel and the [Content_Types] Override patched in; a part the original carries is REPLACED by the model's bytes — the model is the truth), and merge_rels admits a chart rel whose target is one of those saved parts. 2 new chart3-named merge tests in serialize_merge_tests.rs; wo-renderer-wasm 576 tests green.",
+   "thisRun": "MEASURED THIS RUN on the saved packages' bytes and their ?doc=<saved> boots: 19/19 rows' saved packages carry word/charts/chart1.xml (part + rel + Override re-read off the bytes), 18/19 rows' subject keys survive the save→reload, and the pure-reload control still drops the chart (the save leg is what carries it).",
+   "campaign": "the bridge commit rides the server's leptos-port branch UNPUSHED — the campaign merge must land it for the floors to hold beyond this local build; on a merged-wire build WITHOUT it the same cycle re-measures 0/19 surviving (history above), so the X-CHART2 lesson stays one layer up: green cargo, dead browser path."
+  },
+  "saveDispatch": {
+   "domControls": 277,
+   "domControlsDispatchingSaveFileDocx": [],
+   "specFact": "the ribbon spec (src/ribbon/spec.rs) carries 228 commands; the only save command on a control is saveFile (the ODT lane — the wire's named deferral); saveFileDocx is an OWNED name with NO page gesture, and standalone its arm hands the bytes to no download (file.rs save_file: 'saveFile ok (local — no docserver session)')",
+   "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's own exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx; saveFileDocx itself has no page gesture and, standalone, hands its bytes to no download — measured) → the bytes written to dist/<saved>.docx → unzip → RELOAD = the app boots ?doc=<saved> through its own ?doc= path",
+   "bindingsUrl": "/wo-ribbon-leptos-61a99a0dec383792.js",
+   "note": "the bytes DO leave the page — through the app's own module (the SAME cached trunk bundle index.html imports; its exported serialize_document(handle) is the exact wasm export saveFileDocx's arm calls; the live handle is discovered by matching dump_model(h) against woProbe('model'), never assumed). The download event the task names does not exist for saveFileDocx on this build (no gesture; standalone the arm hands its bytes to no download — a docserver-session PUT is the only app path that carries them, same bytes). Every saved package is written under a probe-owned name in dist/, unzip-checked, and booted ?doc=<saved> through the app's own path."
+  },
+  "reloadIdentityControl": {
+   "identical": true,
+   "pixelsIdentical": true
+  },
+  "restore": {
+   "finalReloadModelIdentical": true,
+   "finalReloadPixelsIdentical": true,
+   "note": "every row re-seeded from the fixture boot (by URL — the previous row ends on ?doc=<saved>); the chart edits are session state BETWEEN rows (the save is a read of the live document), so the final fixture boot must be byte-identical to the pre-run boot model"
+  },
+  "pageErrors": [],
+  "savedPackages": [
+   "wo-chart3-saved-3d-rotation.docx",
+   "wo-chart3-saved-advanced-settings.docx",
+   "wo-chart3-saved-axes.docx",
+   "wo-chart3-saved-axis-titles.docx",
+   "wo-chart3-saved-carrier-edit.docx",
+   "wo-chart3-saved-carrier.docx",
+   "wo-chart3-saved-chart-elements.docx",
+   "wo-chart3-saved-chart-title.docx",
+   "wo-chart3-saved-chart-type.docx",
+   "wo-chart3-saved-chart.docx",
+   "wo-chart3-saved-data-labels.docx",
+   "wo-chart3-saved-edit-data.docx",
+   "wo-chart3-saved-error-bars.docx",
+   "wo-chart3-saved-gridlines.docx",
+   "wo-chart3-saved-height.docx",
+   "wo-chart3-saved-legend.docx",
+   "wo-chart3-saved-trendline.docx",
+   "wo-chart3-saved-up-down-bars.docx",
+   "wo-chart3-saved-update-data.docx",
+   "wo-chart3-saved-width.docx",
+   "wo-chart3-saved-wrapping.docx"
+  ]
+ }
+}
