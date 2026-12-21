@@ -736,8 +736,10 @@ Probe `census/census/census-chart3-acts.cjs` (interface = chart2's: env
 WO_SERVER_REPO / OUT / WO_CHART3_ACTS_COPY / WO_CHART3_ACTS_SKIP_BUILD=1 /
 WO_CHART3_ACTS_PORT; distNewerThanHead is ENFORCED — a stale dist refuses to
 run, rebuild first). Debug knob `WO_CHART3_ACTS_ONLY="key,…"`. All 19 chart
-ledger rows + 4 controls measured on the LOCAL X-CHART3-WIRE build
-(server-leptos-port @ b0c1a74b8, trunk wasm 7,983,327 B).
+ledger rows + 4 controls measured TWICE through the same cycle: on the merged
+X-CHART3-WIRE build (server-leptos-port @ b0c1a74b8, trunk wasm 7,983,327 B —
+attempts 1–3) and on the ENABLER build (server-leptos-port @ 53c3b5a94, the
+chart-parts bridge commit below; trunk wasm 7,987,318 B — attempt 4).
 
 THE HEADLINE FINDING (measured, in-browser, on the SAVED BYTES): **no chart row
 survives the save→reload on this build.** 14 of 19 rows really mutate (the
@@ -767,10 +769,38 @@ browser path). Remedy (a wire-fix task): teach `merge_document_xml` the
 gained-chart-parts bridge (copy gained `word/charts/*`, add their rels
 unconditionally when the part is gained, patch the Overrides — the numbering
 bridge in the same function is the template); then RE-RUN this probe — every
-row re-measures through the same cycle. GATE REALITY (plain sentence): the
-acceptance gate's floor "≥8 rows survive" is NOT satisfiable honestly on
+row re-measures through the same cycle. GATE REALITY (plain sentence): the acceptance gate's floor "≥8 rows survive" is NOT satisfiable honestly on
 server b0c1a74b8 — the artifact records 0/19 and names the cause; the probe
 is the verification tool for the fix, not a pass to be forced.
+
+RESOLUTION (attempt 4, same day — the probe's remedy, landed): the bridge is a
+real commit now, server-leptos-port @ `53c3b5a94` ("fix(X-CHART3-WIRE): the
+save merge bridges the chart parts", UNPUSHED, on top of b0c1a74b8):
+`merge_document_xml` carries every `word/charts/chartN.xml` the edited
+package writes (gained parts appended with their rel and the
+`drawingml.chart+xml` Override patched in; a part the original carries is
+REPLACED by the model's bytes — the model is the truth), and `merge_rels`
+admits a chart rel whose target is one of those saved parts (the only gained
+internal part this merge carries; every other minimal-only part stays
+unsaved, as before). TDD: 2 chart3-named merge tests in
+`wo-renderer-wasm/src/serialize_merge_tests.rs` (gained part rides with
+rel/Override/drawing and parses back; a carrier's stale part is replaced and
+the edit parses back); crate 576 tests green. THE RE-RUN (the proof this task
+exists for): dist rebuilt (distNewerThanHead enforced, wasm 7,987,318 B),
+same 19 rows + 4 controls through the same cycle — **19/19 saved packages now
+carry `word/charts/chart1.xml` (part + rel + Override re-read off the bytes)
+and 18/19 rows' subject keys survive the save→reload** (chart-type, width,
+height, 3d-rotation, wrapping, update-data, edit-data, advanced-settings,
+chart-elements and all 8 element toggles; the one honest false stays
+`chart.gridlines` — a view preference, nothing serializes it). The
+`control.pure-reload` STILL drops the chart (bare reload, no save) — the
+survives:true verdicts mean what they say. `control.chart-docx-edit-loss`
+flipped with the build: the carrier's axes toggle now PERSISTS (the saved
+part is the model's bytes). Gate: "accept: chart3 acts floors ok (23 rows, 21
+survive)" → "PASS X-CHART3-PROBE". CAMPAIGN NOTE: the bridge commit rides the
+server branch unpushed — the campaign merge must land it for the floors to
+hold beyond this local build; on a merged-wire build WITHOUT it the same
+cycle re-measures 0/19.
 
 THE SAVE SEAM (probed, not assumed — attempt 2 corrected attempt 1's): the
 task's "dispatch saveFileDocx; capture the download" does not exist on this
@@ -805,13 +835,17 @@ controls ride the REAL cycle: `control.chart-docx-boot` (a probe-built
 chart-bearing package booted `?doc=` → the PARSE leg acts in the browser,
 charts[0] = Sales/North, canvas painted, pure reload byte-identical; then SAVE
 → `wo-chart3-saved-carrier.docx` (2,225 B; chart1.xml PRESENT c:ser 1/c:val 1,
-rel + Override kept) → boot → the carrier SURVIVES: the merge keeps the
-ORIGINAL part verbatim) and `control.chart-docx-edit-loss` (on that saved
-carrier: axes toggle → live `show_axes:false` → SAVE → boot → `show_axes:true`
-— the chart-PART edit is LOST because the original part is kept, not the
-model's; the wrapping select made no live delta on the carrier — recorded as
-not claimable). So TWO gaps, both in `merge_document_xml`: gained chart parts
-are dropped, and an existing chart part is never refreshed from the model.
+rel + Override kept) → boot → the carrier SURVIVES (pre-bridge by the merge
+keeping the ORIGINAL part verbatim; on the bridge build by the model's own
+part bytes riding the save)) and `control.chart-docx-edit-loss` (on that saved
+carrier: axes toggle → live `show_axes:false` → SAVE → boot → pre-bridge
+`show_axes:true` — the chart-PART edit was LOST because the original part was
+kept, not the model's; on the bridge build the same edit PERSISTS; the
+wrapping select made no live delta on the carrier — recorded as
+not claimable). Pre-bridge: TWO gaps, both in `merge_document_xml`: gained
+chart parts are dropped, and an existing chart part is never refreshed from
+the model. Both are closed by `53c3b5a94`'s bridge (gained parts appended,
+existing parts replaced by the model's bytes).
 
 MECHANICS: the checklist opens and reflects the fresh carrier
 (axes:true, legend:true, rest:false — still not re-synced from the model);

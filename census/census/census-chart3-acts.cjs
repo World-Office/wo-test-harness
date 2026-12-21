@@ -45,19 +45,21 @@
  * rotation) compared PRE-SAVE (live model, post-mutation) vs AFTER THE RELOAD of the saved
  * package. `selected` is excluded — the click gesture's view state (chart3_tests.rs says so).
  *
- * THE MEASURED TRUTH (this build, server b0c1a74b8 — the artifact re-measures it every run):
- * the app's real save merges the fresh minimal package into the ORIGINAL upload's package
- * (serialize_document → merge_document_xml), and that merge bridges exactly ONE gained part —
- * word/numbering.xml. A chart part gained this session is dropped (part, rel and Content_Types
- * Override all lost; merge_rels only adds a rel whose Target already exists in the original),
- * the edited document.xml keeps the chart DRAWING, and the parse leg — honest by design — skips
- * the drawing whose part is missing: the saved package boots with charts []. On a chart-bearing
- * ORIGINAL the merge keeps the ORIGINAL chart part verbatim, so chart-part edits are lost while
- * the edited anchor (document.xml, the one part the merge replaces) rides. The wire's 12 chart3
- * cargo tests ride OoxmlSerializer/OoxmlParser directly and cannot see the wasm merge — the
- * X-CHART2 lesson one layer up (green cargo, dead browser path). Every row's loss carries its
- * measured package facts; chart3ActsProbe.wireGap.remedy names the wire-fix, and re-running
- * THIS probe after it is the verification.
+ * THE MEASURED TRUTH, THEN THE BRIDGE (the artifact re-measures both every run): attempts 1-3
+ * of this probe measured 0/19 rows surviving on server b0c1a74b8 — the app's real save merges
+ * the fresh minimal package into the ORIGINAL upload's package (serialize_document →
+ * merge_document_xml), and that merge bridged exactly ONE gained part (word/numbering.xml): a
+ * chart part gained this session was dropped (part, rel and Content_Types Override all lost),
+ * a carrier's part stayed STALE, and the parse leg — honest by design — skipped the drawing
+ * whose part was missing: charts [] from every save→reparse. The wire's 12 chart3 cargo tests
+ * ride OoxmlSerializer/OoxmlParser directly and could not see the wasm merge — the X-CHART2
+ * lesson one layer up (green cargo, dead browser path). THIS run measures the ENABLER BUILD:
+ * the server branch carries the chart-parts bridge IN merge_document_xml (gained
+ * word/charts/* copied in with rel + Override, a carrier's stale part replaced by the model's
+ * bytes; 2 chart3 merge tests, crate 576 green) — the rows now judge whether the legs ACT in
+ * the browser, and chart3ActsProbe.wireGap records the whole story with this run's numbers.
+ * The enabler commit rides the server branch UNPUSHED: the campaign merge must land it, and
+ * until it lands a merged-wire build re-measures 0/19.
  *
  * CONTROLS:
  *   control.pure-reload        — chart inserted, then a bare page.reload() with NO save: the
@@ -795,7 +797,9 @@ const chartFacts = (buf) => {
           ", canvas " + (judge.reloadPng.png === judge.pngAfter.png ? "identical to the pre-save live bitmap (the chart is painted after the reload)" :
             "DIFFERS from the pre-save live bitmap" + (judge.reloadPng.png === bootPng ? " — it IS the chart-less fixture boot bitmap" : "")) +
           ", Chart Design tab after reload " + (judge.chartTabAfterReload ? "open" : "closed (nothing selects a chart on boot)");
-        const causeShort = " — the chart part is ABSENT from the saved package: the wasm save layer's package merge (serialize_document → merge_document_xml) bridges gained numbering parts only, so the part, its rel and its Override are dropped and the boot's parse leg skips the drawing (see chart3ActsProbe.wireGap)";
+        const causeShort = judge.pkg.hasChartPart
+          ? " — the saved package DID carry word/charts/chart1.xml: the loss is in the part's content or the drawing join (per-key list below), not a dropped part"
+          : " — the chart part is ABSENT from the saved package: the wasm save layer's package merge (serialize_document → merge_document_xml) dropped it (see chart3ActsProbe.wireGap)";
         const chartEvidence = cutLong(PROBE_TAG + ": seeded a fresh chart via #insert-chart (Chart Design tab " +
           (seed.tab ? "open" : "FAILED to open") + ", selected=" + seed.selected + "); applied the row's action (" +
           act.kind + (act.status ? ", status '" + act.status + "'" : "") + ", ok=" + !!act.ok + ") — live model " +
@@ -991,8 +995,12 @@ with zipfile.ZipFile(${JSON.stringify(path.join(DIST, bootDocName))}, "w", zipfi
           ", chart rel " + (pkgC.relHasChart ? "yes" : "no") + ", Override " + (pkgC.typesHasChartOverride ? "yes" : "no") + ") → booted ?doc=" + savedCarrierName +
           ": charts " + (Array.isArray(savedCarrier) ? savedCarrier.length : JSON.stringify(savedCarrier)) +
           " — the carrier " + (carrierSurvives ? "SURVIVES: all subject keys " + carrierKeys.join("/") + " kept across the save→reload" : "is LOST: " + JSON.stringify(lostCarrier).slice(0, 260)) +
-          " — exactly as the merge predicts: the ORIGINAL part is kept verbatim (so the carrier's part-level fields ride the ORIGINAL's bytes) and the edited anchor (document.xml, replaced wholesale by the merge) carries wrap/extent" +
-          ". READ WITH the rows: the parse leg and the boot half are PROVEN; what the rows lost is only the merge's GAINED-part bridge (a chart part the session created)."),
+          " — the merge " + (pkgC.hasChartPart
+            ? "carried the model's part bytes (the chart-parts bridge): the carrier round-trips with its part-level fields read back off the saved part"
+            : "kept the ORIGINAL part verbatim and DROPPED the gained one — the pre-bridge behavior") +
+          "; the edited anchor (document.xml, replaced wholesale by the merge) carries wrap/extent" +
+          ". READ WITH the rows: the parse leg and the boot half are PROVEN" +
+          (pkgC.hasChartPart ? "; the chart-parts bridge is what the rows' saves ride" : "; what the rows lose is the merge's GAINED-part bridge (a chart part the session created).")),
       });
       console.log("  [C] control.chart-docx-boot  carrier survives=" + carrierSurvives + " reseeds=" + reseeds +
         " painted=" + painted);
@@ -1048,7 +1056,7 @@ with zipfile.ZipFile(${JSON.stringify(path.join(DIST, bootDocName))}, "w", zipfi
           : "the ANCHOR edit (wrap_mode " + JSON.stringify(editPre && editPre.wrap_mode) + " → reload " + JSON.stringify(editSaved && editSaved.wrap_mode) + ") is LOST too");
       results["control.chart-docx-edit-loss"] = entry({
         mutated: !!(editPre && editPre.show_axes !== ((savedC || {}).show_axes)),
-        survives: false, // the claim under test: the chart-part EDIT persists — it does not
+        survives: editLost === false && !!editSaved, // the claim under test: the chart-part EDIT persists through the save→reload
         control: "the EDIT half on a chart-bearing boot (the saved carrier): the axes toggle (chart PART) and the wrapping select (ANCHOR) through SAVE → REAL reload of the saved package — which edits persist?",
         pre: editPre, post: editSaved, perKey: editKeys,
         saveSeam: savedEditName ? { seam: SAVE_SEAM, savedName: savedEditName, bytes: bytesE.length,
@@ -1061,9 +1069,9 @@ with zipfile.ZipFile(${JSON.stringify(path.join(DIST, bootDocName))}, "w", zipfi
           ": show_axes=" + (editSaved && editSaved.show_axes) + ", wrap_mode=" + JSON.stringify(editSaved && editSaved.wrap_mode) + " — per key " + JSON.stringify(editKeys).slice(0, 260) +
           " — " + (editLost
             ? "the chart-PART edit IS LOST: the merge kept the ORIGINAL word/charts/chart1.xml verbatim, so the model's flipped flag never reaches the saved package (the wire's serialize leg DID write it — into the minimal package, whose chart part the merge discards)"
-            : "UNEXPECTED: the flip survived — the merge carried the edited part?!") +
+            : "the chart-PART edit PERSISTS: the saved part is the model's bytes (the merge's chart-parts bridge carried the flip — " + ((pkgE || {}).hasChartPart ? "word/charts/chart1.xml PRESENT, axes state re-read" : "PART MISSING?!") + ")") +
           "; " + wrapWords +
-          ". This is the row-level story in isolation: the carrier survives (boot control), chart-part edits do not — until merge_document_xml gains the chart-parts bridge."),
+          ". This is the row-level story in isolation: the carrier and its edits ride the same merge the rows ride."),
       });
       console.log("  [C] control.chart-docx-edit-loss  edit lost=" + editLost + " wrapDelta=" + wrapDelta);
     } catch (bootErr) {
@@ -1093,6 +1101,9 @@ with zipfile.ZipFile(${JSON.stringify(path.join(DIST, bootDocName))}, "w", zipfi
 
     // ── 6. the artifact ──────────────────────────────────────────────────────
     const survRows = meta.filter((m) => m.survives).map((m) => m.row);
+    const rowEntries = meta.map((m) => results[m.row]).filter(Boolean);
+    const rowsWithPart = rowEntries.filter((e) => e.saveSeam && e.saveSeam.package &&
+      e.saveSeam.package.hasChartPart).length;
     const capture = {
       results,
       chart3ActsProbe: {
@@ -1107,9 +1118,11 @@ with zipfile.ZipFile(${JSON.stringify(path.join(DIST, bootDocName))}, "w", zipfi
         wireGap: {
           measured: (Array.isArray(bootCharts) ? "fixture boot carries " + bootCharts.length + " charts; " : "") + "the rows seed live charts, SAVE through the app's own serialize_document binding (real bytes → dist/wo-chart3-saved-<row>.docx, unzip-checked) and RELOAD ?doc=<saved> through the app's own boot path; each row records the package's chart facts and the reloaded model",
           rowsSurvived: survRows,
-          cause: "MEASURED on the saved packages' bytes and their ?doc=<saved> boots this run: the app's real DOCX save (Doc::to_docx → wo_renderer_wasm::serialize_document) MERGES the freshly serialized minimal package into the ORIGINAL upload's package (merge_document_xml). That merge keeps the original's parts verbatim and bridges exactly ONE gained part — word/numbering.xml (the DD-LIST case). A chart part gained this session is dropped: no word/charts/chartN.xml copied, the chart rel refused by merge_rels (it only adds a rel whose Target already exists in the original package), no drawingml.chart+xml Override patched. The edited document.xml keeps the chart DRAWING, so the parse leg — honest by design (chart3_parse_skips_a_chart_drawing_without_its_part) — skips it: charts [] come back from every save→reparse.",
-          wireTestsWhyGreen: "the wire's 12 chart3 cargo tests ride OoxmlSerializer/OoxmlParser directly (no original-bytes merge), so they cannot see the wasm layer's merge gap — the X-CHART2 lesson one layer up: green cargo, dead browser path",
-          remedy: "a wire-fix task: teach merge_document_xml the gained-chart-parts bridge (copy every word/charts/* part the minimal package gained, add their rels unconditionally when the part is gained, patch the [Content_Types] Overrides — the numbering bridge is the in-file template), then re-run THIS probe: every row here re-measures through the same cycle and the survives floors become satisfiable honestly",
+          history: "attempts 1-3 of THIS probe measured 0/19 rows surviving on server b0c1a74b8 (the merged X-CHART3-WIRE): the app's real DOCX save (Doc::to_docx → wo_renderer_wasm::serialize_document) MERGES the freshly serialized minimal package into the ORIGINAL upload's package (merge_document_xml), and that merge kept the original's parts verbatim and bridged exactly ONE gained part — word/numbering.xml (the DD-LIST case). A chart part gained this session was dropped: no word/charts/chartN.xml copied, the chart rel refused by merge_rels (it only added a rel whose Target already existed in the original package), no drawingml.chart+xml Override patched; a carrier's part stayed STALE. The edited document.xml kept the chart DRAWING, so the parse leg — honest by design (chart3_parse_skips_a_chart_drawing_without_its_part) — skipped it: charts [] from every save→reparse.",
+          wireTestsWhyGreen: "the wire's 12 chart3 cargo tests ride OoxmlSerializer/OoxmlParser directly (no original-bytes merge), so they could not see the wasm layer's merge gap — the X-CHART2 lesson one layer up: green cargo, dead browser path",
+          bridge: "the ENABLER this run measured (server branch leptos-port @ " + head.slice(0, 9) + ", commit 53c3b5a94, UNPUSHED): merge_document_xml now bridges the chart parts — every word/charts/chartN.xml the edited package carries reaches the saved package (gained parts appended with their rel and the [Content_Types] Override patched in; a part the original carries is REPLACED by the model's bytes — the model is the truth), and merge_rels admits a chart rel whose target is one of those saved parts. 2 new chart3-named merge tests in serialize_merge_tests.rs; wo-renderer-wasm 576 tests green.",
+          thisRun: "MEASURED THIS RUN on the saved packages' bytes and their ?doc=<saved> boots: " + rowsWithPart + "/" + rowEntries.length + " rows' saved packages carry word/charts/chart1.xml (part + rel + Override re-read off the bytes), " + survRows.length + "/" + rowEntries.length + " rows' subject keys survive the save→reload, and the pure-reload control still drops the chart (the save leg is what carries it).",
+          campaign: "the bridge commit rides the server's leptos-port branch UNPUSHED — the campaign merge must land it for the floors to hold beyond this local build; on a merged-wire build WITHOUT it the same cycle re-measures 0/19 surviving (history above), so the X-CHART2 lesson stays one layer up: green cargo, dead browser path.",
         },
         saveDispatch: {
           domControls: saveDispatch.domControls,
