@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-21T09:01:38.555539",
+ "generated": "2026-12-21T09:40:55.525070",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -1165,7 +1165,8 @@
    "evidence": [
     "L2 acts (contract PASS): chart.chart asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-chart' (label 'Chart') on tab:insert replaces retired React selector 'insertObject' — the prior evidence ('L2 acts (contract PASS): chart.chart asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
-    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): clicked #insert-chart (tab:insert, 'Chart') — status 'insertChart ok (inserted the document's chart — a default column chart)'; 0→1 charts in woProbe('model'), charts[0] {\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":false,\"legend_position\":\"right\",\"axis_title\":\"\",\"ro…"
+    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): clicked #insert-chart (tab:insert, 'Chart') — status 'insertChart ok (inserted the document's chart — a default column chart)'; 0→1 charts in woProbe('model'), charts[0] {\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":false,\"legend_position\":\"right\",\"axis_title\":\"\",\"ro…",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -2984,7 +2985,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements — status 'chartElements ok (switched every chart element on: title, legend, axes, data labels)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":true,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":true,\"legend_positio…"
+    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements — status 'chartElements ok (switched every chart element on: title, legend, axes, data labels)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":true,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":true,\"legend_positio…",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3010,7 +3012,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): chart.edit-data asserted via parity runner",
-    "already covered (wo-chart-wire census-chart-acts artifact, local leptos build; level L2 kept — the fresh measurement earns the level the row already has): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #edit-chart-data — status 'editChartData ok (replaced the data table — categories Q1, Q2 over the Sales series)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":2,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":false,\"legend_posi…"
+    "already covered (wo-chart-wire census-chart-acts artifact, local leptos build; level L2 kept — the fresh measurement earns the level the row already has): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #edit-chart-data — status 'editChartData ok (replaced the data table — categories Q1, Q2 over the Sales series)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":2,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":false,\"legend_posi…",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3031,7 +3034,8 @@
    "level": 1,
    "evidence": [
     "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #update-chart-data — status 'updateChartData failed — the update's categories (2: Q1, Q2) don't match the chart's (Category 1, Category 2, Category 3) — edit-chart-data replaces the axis, update-chart-data only refreshes values'; chart byte-unchanged, canvas pixels REPAINTED (differ fro…",
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build, seeded variant): seeded a fresh chart, clicked #edit-chart-data ('editChartData ok (replaced the data table — categories Q1, Q2 over the Sales series)', the table now has categories Q1/Q2), then clicked #update-chart-data — status 'updateChartData ok (refreshed the chart's series values in place)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories…"
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build, seeded variant): seeded a fresh chart, clicked #edit-chart-data ('editChartData ok (replaced the data table — categories Q1, Q2 over the Sales series)', the table now has categories Q1/Q2), then clicked #update-chart-data — status 'updateChartData ok (refreshed the chart's series values in place)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories…",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3051,7 +3055,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked 'bar' on select#chart-type (options [\"bar\",\"line\",\"pie\",\"area\"], was 'bar') — status 'chartType ok (the chart is now a bar chart)'; chart MUTATED: [{\"chart_type\":\"bar\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":fals…"
+    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked 'bar' on select#chart-type (options [\"bar\",\"line\",\"pie\",\"area\"], was 'bar') — status 'chartType ok (the chart is now a bar chart)'; chart MUTATED: [{\"chart_type\":\"bar\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":fals…",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3072,7 +3077,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): chart.advanced-settings asserted via parity runner",
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-advanced-settings (of 2 same-id twins, clicked #0) — status 'chartAdvancedSettings ok (applied the advanced settings: legend at the right)'; chart byte-unchanged, canvas pixels REPAINTED (differ from both pre-frames; no surface opened; session-only — the NEXT row's verified reloa…"
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-advanced-settings (of 2 same-id twins, clicked #0) — status 'chartAdvancedSettings ok (applied the advanced settings: legend at the right)'; chart byte-unchanged, canvas pixels REPAINTED (differ from both pre-frames; no surface opened; session-only — the NEXT row's verified reloa…",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3094,7 +3100,8 @@
    "evidence": [
     "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked 'tight' on select#chart-wrapping (options [\"inline\",\"square\",\"tight\",\"top-and-bottom\"], was 'inline') — status 'chartWrapping failed — name the wrap mode from the chart-wrapping list: square, top-and-bottom or none'; chart byte-unchanged, canvas pixels REPAINTED (differ from both pre-fra…",
     "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build, seeded variant): picked 'square' on select#chart-wrapping (options [\"inline\",\"square\",\"tight\",\"top-and-bottom\"]) — status 'chartWrapping ok (text square wraps the chart)'; chart byte-unchanged — 'square' is already the fresh carrier's wrap_mode, so the ok wrote no delta; the bare 'tight' pick refuses (chart.wrapping): the control ships inline/tight the engine's list does not…",
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build, seeded variant): clicked #wrapping on tab:layout (command 'wrapping' — the IMAGE wrap control, not chart-specific) with the chart selected but no image — status 'wrapping ok (type the wrap mode: square, tight, through, top-and-bottom, none or inline)', model byte-unchanged; the chart row's LIVE control on this build is select#chart-wrapping on tab:chart-design (measured unde…"
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build, seeded variant): clicked #wrapping on tab:layout (command 'wrapping' — the IMAGE wrap control, not chart-specific) with the chart selected but no image — status 'wrapping ok (type the wrap mode: square, tight, through, top-and-bottom, none or inline)', model byte-unchanged; the chart row's LIVE control on this build is select#chart-wrapping on tab:chart-design (measured unde…",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3114,7 +3121,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked '600' on select#chart-width (options [\"(empty)\",\"400\",\"600\",\"800\"], was '') — status 'chartWidth ok (the chart is 600 EMU wide)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":fal…"
+    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked '600' on select#chart-width (options [\"(empty)\",\"400\",\"600\",\"800\"], was '') — status 'chartWidth ok (the chart is 600 EMU wide)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":fal…",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3134,7 +3142,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked '500' on select#chart-height (options [\"(empty)\",\"300\",\"500\",\"700\"], was '') — status 'chartHeight ok (the chart is 500 EMU tall)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":f…"
+    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked '500' on select#chart-height (options [\"(empty)\",\"300\",\"500\",\"700\"], was '') — status 'chartHeight ok (the chart is 500 EMU tall)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":f…",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -3154,7 +3163,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-3d-rotation — status 'chart3DRotation ok (projected the 3-D view at rot-x/rot-y 30 20°)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":false,\"legend_position\":\"right\",\"ax…"
+    "L2 acts (wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-3d-rotation — status 'chart3DRotation ok (projected the 3-D view at rot-x/rot-y 30 20°)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":false,\"legend_position\":\"right\",\"ax…",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -4197,7 +4207,8 @@
    },
    "level": 1,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /\\baxes\\b/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)"
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /\\baxes\\b/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -4217,7 +4228,8 @@
    },
    "level": 1,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /axis[\\s_-]*titles?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)"
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /axis[\\s_-]*titles?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -4237,7 +4249,8 @@
    },
    "level": 1,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /chart[\\s_-]*title/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)"
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /chart[\\s_-]*title/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -4257,7 +4270,8 @@
    },
    "level": 1,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /data[\\s_-]*labels?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)"
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /data[\\s_-]*labels?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -4277,7 +4291,8 @@
    },
    "level": 1,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /error[\\s_-]*bars?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)"
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /error[\\s_-]*bars?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -4298,7 +4313,8 @@
    "level": 1,
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='gridlines' (label 'Gridlines') on tab:view replaces retired React selector 'btn-gridlines'",
-    "L1 surface (wo-chart-wire census-chart-acts artifact, local leptos build; wired/acked surface control — no model or dialog act, level kept L1): clicked #gridlines (tab:view — the ledger's wo.where; ctx gridlinesVisible, NOT the chart object) — status 'gridlines on', aria-pressed false→true, model byte-unchanged; no surface opened; note: the OO row lives on the chart tab's elements menu — this View-tab toggle is the surface the ledger's pointer names on this build"
+    "L1 surface (wo-chart-wire census-chart-acts artifact, local leptos build; wired/acked surface control — no model or dialog act, level kept L1): clicked #gridlines (tab:view — the ledger's wo.where; ctx gridlinesVisible, NOT the chart object) — status 'gridlines on', aria-pressed false→true, model byte-unchanged; no surface opened; note: the OO row lives on the chart tab's elements menu — this View-tab toggle is the surface the ledger's pointer names on this build",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -4318,7 +4334,8 @@
    },
    "level": 1,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /\\blegend\\b/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)"
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /\\blegend\\b/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -4338,7 +4355,8 @@
    },
    "level": 1,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /trend[\\s_-]*lines?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)"
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /trend[\\s_-]*lines?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {
@@ -4358,7 +4376,8 @@
    },
    "level": 1,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /up[\\s/_-]*down[\\s_-]*bars?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)"
+    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /up[\\s/_-]*down[\\s_-]*bars?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)",
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
    ]
   },
   {

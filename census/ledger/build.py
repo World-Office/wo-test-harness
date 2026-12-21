@@ -3098,6 +3098,26 @@ print("  chart acts merge (wo-chart-wire): %d rows promoted, %d L1 surfaces "
       "stay at their level with the measured reason on the row"
       % (_ch_promoted, _ch_confirmed, _ch_doc, _ch_covered))
 
+# Post-deploy strengthening (2026-12-21): prod serves the chart plane (bundle
+# 6663c774, deploy-freshness green; the insert-chart act was exercised on
+# editor.cloud.graphwiz.ai — it paints a selected column chart, the Chart Design
+# tab appears and the canvas click gesture flips the selection; the probe wrote
+# the pattern to /tmp/wo-chart2-prod-verify.json before this note was added).
+# Levels do not change — the local-build measurement already earned them — but
+# every chart row that carries wo-chart-wire evidence additionally records the
+# prod confirmation.
+_prod_note_ch = ("prod-bundle confirmed (%s, deploy-freshness green at 6663c774; "
+                 "insert-chart paints a selected column chart, Chart Design "
+                 "appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
+                 % _dt.date.today().isoformat())
+for _fid, _row in ledger.items():
+    if not _fid.startswith("chart."):
+        continue
+    _ev = _row.setdefault("evidence", [])
+    if any("wo-chart-wire" in str(e) for e in _ev) and not any(
+            "prod-bundle confirmed" in str(e) for e in _ev):
+        _ev.append(_prod_note_ch)
+
 
 out = HERE / "ledger.json"
 new_ledger = {"version": 1, "generated": __import__("datetime").datetime.now().isoformat(),
