@@ -1,0 +1,1655 @@
+{
+ "results": {
+  "chart.update-data": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "painted": false,
+    "paintStable": true,
+    "chartTab": true,
+    "chartsBefore": 1,
+    "chartsAfter": 1
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #update-chart-data — status 'updateChartData ok (refreshed the chart's series values in place from its own table: categories Category 1, Category 2, Category 3 over Series 1)'; chart byte-unchanged, canvas bitmap unchanged; no surface opened — the chart's own table round-trips: the update refreshes the series values that were already there (the status names the table it sent — categories Category 1..3 over Series 1 — read back from the model), so the ok writes the same bytes; the first phase's bare click was refused because the control sent a hardcoded Q1/Q2 table (X-CHART2-WIRE's fix); nothing to undo (no mutation) — the NEXT row's verified reload re-seeds",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "chart.wrapping": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "painted": false,
+    "paintStable": true,
+    "chartTab": true,
+    "selectBefore": "inline",
+    "selectAfter": "tight",
+    "options": [
+     "inline",
+     "square",
+     "tight",
+     "top-and-bottom"
+    ]
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked 'tight' on select#chart-wrapping (options [\"inline\",\"square\",\"tight\",\"top-and-bottom\"]; the select showed 'inline' while the fresh carrier's wrap_mode was 'square' — the select is not synced from the model) — status 'chartWrapping ok (text wraps the chart tightly (the square wrap))'; chart byte-unchanged, canvas bitmap unchanged; no surface opened — the pick LANDS (the first phase's 'tight' pick was refused: the control/engine list mismatch X-CHART2-WIRE fixed; tight parses onto the square wrap) and writes no delta: the fresh carrier's wrap_mode is already 'square'; that tight REALLY writes the carrier is the variant's measurement (inline first, then tight → back to the baseline",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "chart.axes": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "unreachable": true,
+   "view": {
+    "painted": false,
+    "flag": "show_axes",
+    "flagBefore": true,
+    "openReads": "+150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden",
+    "remountAriaExpanded": "false",
+    "windowListeners": {
+     "before": {
+      "click": 17,
+      "keydown": 17
+     },
+     "afterFirstClick": {
+      "click": 18,
+      "keydown": 18
+     }
+    },
+    "dropdownRows": [
+     "axes☐",
+     "axis-titles☐",
+     "title☐",
+     "data-labels☐",
+     "error-bars☐",
+     "legend☐",
+     "trendline☐",
+     "up-down-bars☐"
+    ]
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build) unreachable-with-reason: fresh chart seeded (Chart Design open); #chart-elements IS the X-CHART2-WIRE checklist (data-kind=dropdown, aria-haspopup=menu; 8 rows in the DOM, HIDDEN: axes☐ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☐ trendline☐ up-down-bars☐) but its click does NOT open it — aria-expanded=false/.dd-menu hidden at +150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden, and after a tab re-mount aria-expanded=false; the handler RUNS (window click/keydown listeners 17/17→18/18 — the page-lifetime closers; the status line stays the SEED's 'insertChart ok (inserted the document's chart — a default column chart)': the checklist branch dispatches nothing) but the open state never reaches the view; the row [data-item=axe",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "chart.axis-titles": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "unreachable": true,
+   "view": {
+    "painted": false,
+    "flag": "show_axis_titles",
+    "flagBefore": false,
+    "openReads": "+150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden",
+    "remountAriaExpanded": "false",
+    "windowListeners": {
+     "before": {
+      "click": 17,
+      "keydown": 17
+     },
+     "afterFirstClick": {
+      "click": 18,
+      "keydown": 18
+     }
+    },
+    "dropdownRows": [
+     "axes☐",
+     "axis-titles☐",
+     "title☐",
+     "data-labels☐",
+     "error-bars☐",
+     "legend☐",
+     "trendline☐",
+     "up-down-bars☐"
+    ]
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build) unreachable-with-reason: fresh chart seeded (Chart Design open); #chart-elements IS the X-CHART2-WIRE checklist (data-kind=dropdown, aria-haspopup=menu; 8 rows in the DOM, HIDDEN: axes☐ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☐ trendline☐ up-down-bars☐) but its click does NOT open it — aria-expanded=false/.dd-menu hidden at +150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden, and after a tab re-mount aria-expanded=false; the handler RUNS (window click/keydown listeners 17/17→18/18 — the page-lifetime closers; the status line stays the SEED's 'insertChart ok (inserted the document's chart — a default column chart)': the checklist branch dispatches nothing) but the open state never reaches the view; the row [data-item=axi",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "chart.chart-title": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "unreachable": true,
+   "view": {
+    "painted": false,
+    "flag": "show_title",
+    "flagBefore": false,
+    "openReads": "+150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden",
+    "remountAriaExpanded": "false",
+    "windowListeners": {
+     "before": {
+      "click": 17,
+      "keydown": 17
+     },
+     "afterFirstClick": {
+      "click": 18,
+      "keydown": 18
+     }
+    },
+    "dropdownRows": [
+     "axes☐",
+     "axis-titles☐",
+     "title☐",
+     "data-labels☐",
+     "error-bars☐",
+     "legend☐",
+     "trendline☐",
+     "up-down-bars☐"
+    ]
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build) unreachable-with-reason: fresh chart seeded (Chart Design open); #chart-elements IS the X-CHART2-WIRE checklist (data-kind=dropdown, aria-haspopup=menu; 8 rows in the DOM, HIDDEN: axes☐ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☐ trendline☐ up-down-bars☐) but its click does NOT open it — aria-expanded=false/.dd-menu hidden at +150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden, and after a tab re-mount aria-expanded=false; the handler RUNS (window click/keydown listeners 17/17→18/18 — the page-lifetime closers; the status line stays the SEED's 'insertChart ok (inserted the document's chart — a default column chart)': the checklist branch dispatches nothing) but the open state never reaches the view; the row [data-item=tit",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "chart.data-labels": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "unreachable": true,
+   "view": {
+    "painted": false,
+    "flag": "show_data_labels",
+    "flagBefore": false,
+    "openReads": "+150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden",
+    "remountAriaExpanded": "false",
+    "windowListeners": {
+     "before": {
+      "click": 17,
+      "keydown": 17
+     },
+     "afterFirstClick": {
+      "click": 18,
+      "keydown": 18
+     }
+    },
+    "dropdownRows": [
+     "axes☐",
+     "axis-titles☐",
+     "title☐",
+     "data-labels☐",
+     "error-bars☐",
+     "legend☐",
+     "trendline☐",
+     "up-down-bars☐"
+    ]
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build) unreachable-with-reason: fresh chart seeded (Chart Design open); #chart-elements IS the X-CHART2-WIRE checklist (data-kind=dropdown, aria-haspopup=menu; 8 rows in the DOM, HIDDEN: axes☐ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☐ trendline☐ up-down-bars☐) but its click does NOT open it — aria-expanded=false/.dd-menu hidden at +150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden, and after a tab re-mount aria-expanded=false; the handler RUNS (window click/keydown listeners 17/17→18/18 — the page-lifetime closers; the status line stays the SEED's 'insertChart ok (inserted the document's chart — a default column chart)': the checklist branch dispatches nothing) but the open state never reaches the view; the row [data-item=dat",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "chart.error-bars": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "unreachable": true,
+   "view": {
+    "painted": false,
+    "flag": "show_error_bars",
+    "flagBefore": false,
+    "openReads": "+150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden",
+    "remountAriaExpanded": "false",
+    "windowListeners": {
+     "before": {
+      "click": 17,
+      "keydown": 17
+     },
+     "afterFirstClick": {
+      "click": 18,
+      "keydown": 18
+     }
+    },
+    "dropdownRows": [
+     "axes☐",
+     "axis-titles☐",
+     "title☐",
+     "data-labels☐",
+     "error-bars☐",
+     "legend☐",
+     "trendline☐",
+     "up-down-bars☐"
+    ]
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build) unreachable-with-reason: fresh chart seeded (Chart Design open); #chart-elements IS the X-CHART2-WIRE checklist (data-kind=dropdown, aria-haspopup=menu; 8 rows in the DOM, HIDDEN: axes☐ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☐ trendline☐ up-down-bars☐) but its click does NOT open it — aria-expanded=false/.dd-menu hidden at +150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden, and after a tab re-mount aria-expanded=false; the handler RUNS (window click/keydown listeners 17/17→18/18 — the page-lifetime closers; the status line stays the SEED's 'insertChart ok (inserted the document's chart — a default column chart)': the checklist branch dispatches nothing) but the open state never reaches the view; the row [data-item=err",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "chart.legend": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "unreachable": true,
+   "view": {
+    "painted": false,
+    "flag": "show_legend",
+    "flagBefore": true,
+    "openReads": "+150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden",
+    "remountAriaExpanded": "false",
+    "windowListeners": {
+     "before": {
+      "click": 17,
+      "keydown": 17
+     },
+     "afterFirstClick": {
+      "click": 18,
+      "keydown": 18
+     }
+    },
+    "dropdownRows": [
+     "axes☐",
+     "axis-titles☐",
+     "title☐",
+     "data-labels☐",
+     "error-bars☐",
+     "legend☐",
+     "trendline☐",
+     "up-down-bars☐"
+    ]
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build) unreachable-with-reason: fresh chart seeded (Chart Design open); #chart-elements IS the X-CHART2-WIRE checklist (data-kind=dropdown, aria-haspopup=menu; 8 rows in the DOM, HIDDEN: axes☐ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☐ trendline☐ up-down-bars☐) but its click does NOT open it — aria-expanded=false/.dd-menu hidden at +150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden, and after a tab re-mount aria-expanded=false; the handler RUNS (window click/keydown listeners 17/17→18/18 — the page-lifetime closers; the status line stays the SEED's 'insertChart ok (inserted the document's chart — a default column chart)': the checklist branch dispatches nothing) but the open state never reaches the view; the row [data-item=leg",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "chart.trendline": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "unreachable": true,
+   "view": {
+    "painted": false,
+    "flag": "show_trendline",
+    "flagBefore": false,
+    "openReads": "+150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden",
+    "remountAriaExpanded": "false",
+    "windowListeners": {
+     "before": {
+      "click": 17,
+      "keydown": 17
+     },
+     "afterFirstClick": {
+      "click": 18,
+      "keydown": 18
+     }
+    },
+    "dropdownRows": [
+     "axes☐",
+     "axis-titles☐",
+     "title☐",
+     "data-labels☐",
+     "error-bars☐",
+     "legend☐",
+     "trendline☐",
+     "up-down-bars☐"
+    ]
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build) unreachable-with-reason: fresh chart seeded (Chart Design open); #chart-elements IS the X-CHART2-WIRE checklist (data-kind=dropdown, aria-haspopup=menu; 8 rows in the DOM, HIDDEN: axes☐ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☐ trendline☐ up-down-bars☐) but its click does NOT open it — aria-expanded=false/.dd-menu hidden at +150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden, and after a tab re-mount aria-expanded=false; the handler RUNS (window click/keydown listeners 17/17→18/18 — the page-lifetime closers; the status line stays the SEED's 'insertChart ok (inserted the document's chart — a default column chart)': the checklist branch dispatches nothing) but the open state never reaches the view; the row [data-item=tre",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "chart.up-down-bars": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "unreachable": true,
+   "view": {
+    "painted": false,
+    "flag": "show_up_down_bars",
+    "flagBefore": false,
+    "openReads": "+150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden",
+    "remountAriaExpanded": "false",
+    "windowListeners": {
+     "before": {
+      "click": 17,
+      "keydown": 17
+     },
+     "afterFirstClick": {
+      "click": 18,
+      "keydown": 18
+     }
+    },
+    "dropdownRows": [
+     "axes☐",
+     "axis-titles☐",
+     "title☐",
+     "data-labels☐",
+     "error-bars☐",
+     "legend☐",
+     "trendline☐",
+     "up-down-bars☐"
+    ]
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build) unreachable-with-reason: fresh chart seeded (Chart Design open); #chart-elements IS the X-CHART2-WIRE checklist (data-kind=dropdown, aria-haspopup=menu; 8 rows in the DOM, HIDDEN: axes☐ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☐ trendline☐ up-down-bars☐) but its click does NOT open it — aria-expanded=false/.dd-menu hidden at +150ms=hidden, +850ms=hidden, second click ok=true=hidden, Enter=hidden, and after a tab re-mount aria-expanded=false; the handler RUNS (window click/keydown listeners 17/17→18/18 — the page-lifetime closers; the status line stays the SEED's 'insertChart ok (inserted the document's chart — a default column chart)': the checklist branch dispatches nothing) but the open state never reaches the view; the row [data-item=up-",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "ctx.distribute-horizontally": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "view": {
+    "menuData": "object",
+    "menuItems": [
+     "distributeHorizontally:Distribute horizontally",
+     "distributeVertically:Distribute vertically",
+     "distributeRows:Distribute rows",
+     "distributeColumns:Distribute columns",
+     "bringToForeground:Bring to foreground",
+     "sendToBackground:Send to background",
+     "chartDataTable:Chart data table"
+    ],
+    "rightClickAt": {
+     "px": 384,
+     "py": 264,
+     "page": 0,
+     "chart": "0/96/96/576/336/true"
+    },
+    "selectedAfter": true,
+    "painted": false,
+    "paintStable": true,
+    "menuClosedAfterClick": true,
+    "layout": "unchanged"
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build): seeded a fresh chart via #insert-chart (selected=true), right-clicked the chart's rect centre (page px 384,264; chart index/x/y/w/h/selected 0/96/96/576/336/true) — #ctx-menu opened data-menu=object with 7 items + 2 seps [distributeHorizontally, distributeVertically, distributeRows, distributeColumns, bringToForeground, sendToBackground, chartDataTable] (the right-click itself left the model byte-unchanged), clicked 'distributeHorizontally' (Distribute horizontally; menu closed) — status 'distributeHorizontally failed — distribute needs at least two selected objects — 1 selected (one chart)'; model byte-unchanged, canvas bitmap unchanged, layout unchanged; no surface opened — honest Err: distribute needs at least two selected objects — 1 selected (o",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "ctx.distribute-vertically": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "view": {
+    "menuData": "object",
+    "menuItems": [
+     "distributeHorizontally:Distribute horizontally",
+     "distributeVertically:Distribute vertically",
+     "distributeRows:Distribute rows",
+     "distributeColumns:Distribute columns",
+     "bringToForeground:Bring to foreground",
+     "sendToBackground:Send to background",
+     "chartDataTable:Chart data table"
+    ],
+    "rightClickAt": {
+     "px": 384,
+     "py": 264,
+     "page": 0,
+     "chart": "0/96/96/576/336/true"
+    },
+    "selectedAfter": true,
+    "painted": false,
+    "paintStable": true,
+    "menuClosedAfterClick": true,
+    "layout": "unchanged"
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build): seeded a fresh chart via #insert-chart (selected=true), right-clicked the chart's rect centre (page px 384,264; chart index/x/y/w/h/selected 0/96/96/576/336/true) — #ctx-menu opened data-menu=object with 7 items + 2 seps [distributeHorizontally, distributeVertically, distributeRows, distributeColumns, bringToForeground, sendToBackground, chartDataTable] (the right-click itself left the model byte-unchanged), clicked 'distributeVertically' (Distribute vertically; menu closed) — status 'distributeVertically failed — distribute needs at least two selected objects — 1 selected (one chart)'; model byte-unchanged, canvas bitmap unchanged, layout unchanged; no surface opened — honest Err: distribute needs at least two selected objects — 1 selected (one cha",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "ctx.distribute-rows": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "view": {
+    "menuData": "object",
+    "menuItems": [
+     "distributeHorizontally:Distribute horizontally",
+     "distributeVertically:Distribute vertically",
+     "distributeRows:Distribute rows",
+     "distributeColumns:Distribute columns",
+     "bringToForeground:Bring to foreground",
+     "sendToBackground:Send to background",
+     "chartDataTable:Chart data table"
+    ],
+    "rightClickAt": {
+     "px": 384,
+     "py": 264,
+     "page": 0,
+     "chart": "0/96/96/576/336/true"
+    },
+    "selectedAfter": true,
+    "painted": false,
+    "paintStable": true,
+    "menuClosedAfterClick": true,
+    "layout": "unchanged"
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build): seeded a fresh chart via #insert-chart (selected=true), right-clicked the chart's rect centre (page px 384,264; chart index/x/y/w/h/selected 0/96/96/576/336/true) — #ctx-menu opened data-menu=object with 7 items + 2 seps [distributeHorizontally, distributeVertically, distributeRows, distributeColumns, bringToForeground, sendToBackground, chartDataTable] (the right-click itself left the model byte-unchanged), clicked 'distributeRows' (Distribute rows; menu closed) — status 'distributeRows failed — distribute needs at least two selected objects — 1 selected (one chart)'; model byte-unchanged, canvas bitmap unchanged, layout unchanged; no surface opened — honest Err: distribute needs at least two selected objects — 1 selected (one chart) (one chart is ",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "ctx.distribute-columns": {
+   "mutated": false,
+   "dialog": false,
+   "acked": false,
+   "view": {
+    "menuData": "object",
+    "menuItems": [
+     "distributeHorizontally:Distribute horizontally",
+     "distributeVertically:Distribute vertically",
+     "distributeRows:Distribute rows",
+     "distributeColumns:Distribute columns",
+     "bringToForeground:Bring to foreground",
+     "sendToBackground:Send to background",
+     "chartDataTable:Chart data table"
+    ],
+    "rightClickAt": {
+     "px": 384,
+     "py": 264,
+     "page": 0,
+     "chart": "0/96/96/576/336/true"
+    },
+    "selectedAfter": true,
+    "painted": false,
+    "paintStable": true,
+    "menuClosedAfterClick": true,
+    "layout": "unchanged"
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build): seeded a fresh chart via #insert-chart (selected=true), right-clicked the chart's rect centre (page px 384,264; chart index/x/y/w/h/selected 0/96/96/576/336/true) — #ctx-menu opened data-menu=object with 7 items + 2 seps [distributeHorizontally, distributeVertically, distributeRows, distributeColumns, bringToForeground, sendToBackground, chartDataTable] (the right-click itself left the model byte-unchanged), clicked 'distributeColumns' (Distribute columns; menu closed) — status 'distributeColumns failed — distribute needs at least two selected objects — 1 selected (one chart)'; model byte-unchanged, canvas bitmap unchanged, layout unchanged; no surface opened — honest Err: distribute needs at least two selected objects — 1 selected (one chart) (one ",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "ctx.bring-to-foreground": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "menuData": "object",
+    "menuItems": [
+     "distributeHorizontally:Distribute horizontally",
+     "distributeVertically:Distribute vertically",
+     "distributeRows:Distribute rows",
+     "distributeColumns:Distribute columns",
+     "bringToForeground:Bring to foreground",
+     "sendToBackground:Send to background",
+     "chartDataTable:Chart data table"
+    ],
+    "rightClickAt": {
+     "px": 384,
+     "py": 264,
+     "page": 0,
+     "chart": "0/96/96/576/336/true"
+    },
+    "selectedAfter": true,
+    "painted": false,
+    "paintStable": true,
+    "menuClosedAfterClick": true,
+    "layout": "unchanged"
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build): seeded a fresh chart via #insert-chart (selected=true), right-clicked the chart's rect centre (page px 384,264; chart index/x/y/w/h/selected 0/96/96/576/336/true) — #ctx-menu opened data-menu=object with 7 items + 2 seps [distributeHorizontally, distributeVertically, distributeRows, distributeColumns, bringToForeground, sendToBackground, chartDataTable] (the right-click itself left the model byte-unchanged), clicked 'bringToForeground' (Bring to foreground; menu closed) — status 'bringToForeground ok (the selected object is at the front of its z-order)'; model byte-unchanged, canvas bitmap unchanged, layout unchanged; no surface opened — ok with no delta: the single chart is already at that end of its z-order (nothing to move past); nothing to undo ",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "ctx.send-to-background": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "menuData": "object",
+    "menuItems": [
+     "distributeHorizontally:Distribute horizontally",
+     "distributeVertically:Distribute vertically",
+     "distributeRows:Distribute rows",
+     "distributeColumns:Distribute columns",
+     "bringToForeground:Bring to foreground",
+     "sendToBackground:Send to background",
+     "chartDataTable:Chart data table"
+    ],
+    "rightClickAt": {
+     "px": 384,
+     "py": 264,
+     "page": 0,
+     "chart": "0/96/96/576/336/true"
+    },
+    "selectedAfter": true,
+    "painted": false,
+    "paintStable": true,
+    "menuClosedAfterClick": true,
+    "layout": "unchanged"
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build): seeded a fresh chart via #insert-chart (selected=true), right-clicked the chart's rect centre (page px 384,264; chart index/x/y/w/h/selected 0/96/96/576/336/true) — #ctx-menu opened data-menu=object with 7 items + 2 seps [distributeHorizontally, distributeVertically, distributeRows, distributeColumns, bringToForeground, sendToBackground, chartDataTable] (the right-click itself left the model byte-unchanged), clicked 'sendToBackground' (Send to background; menu closed) — status 'sendToBackground ok (the selected object is at the back of its z-order)'; model byte-unchanged, canvas bitmap unchanged, layout unchanged; no surface opened — ok with no delta: the single chart is already at that end of its z-order (nothing to move past); nothing to undo (no ",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "ctx.chart.datatable": {
+   "mutated": false,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "menuData": "object",
+    "menuItems": [
+     "distributeHorizontally:Distribute horizontally",
+     "distributeVertically:Distribute vertically",
+     "distributeRows:Distribute rows",
+     "distributeColumns:Distribute columns",
+     "bringToForeground:Bring to foreground",
+     "sendToBackground:Send to background",
+     "chartDataTable:Chart data table"
+    ],
+    "rightClickAt": {
+     "px": 384,
+     "py": 264,
+     "page": 0,
+     "chart": "0/96/96/576/336/true"
+    },
+    "selectedAfter": true,
+    "painted": false,
+    "paintStable": true,
+    "menuClosedAfterClick": true,
+    "layout": "unchanged"
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build): seeded a fresh chart via #insert-chart (selected=true), right-clicked the chart's rect centre (page px 384,264; chart index/x/y/w/h/selected 0/96/96/576/336/true) — #ctx-menu opened data-menu=object with 7 items + 2 seps [distributeHorizontally, distributeVertically, distributeRows, distributeColumns, bringToForeground, sendToBackground, chartDataTable] (the right-click itself left the model byte-unchanged), clicked 'chartDataTable' (Chart data table; menu closed) — status 'chartDataTable ok (the chart's data table, read from the model — categories Category 1, Category 2, Category 3; Series 1: 10, 20, 30)'; model byte-unchanged, canvas bitmap unchanged, layout unchanged; no surface opened — ok with no delta: a READ of the chart's data table, answere",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "variant:ctx.send-to-background--two-charts": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "painted": true,
+    "paintStable": true,
+    "rightClickAt": {
+     "px": 384,
+     "py": 612,
+     "page": 0,
+     "chart": "1/96/444/576/336/true"
+    },
+    "orderBefore": "0 1*",
+    "orderAfter": "0* 1"
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": false
+    },
+    {
+     "z": 1,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    },
+    {
+     "z": 1,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": false
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build) two-chart variant: 2× #insert-chart (the second is the selected, FRONT chart; order 0 1*), right-clicked the selected chart's rect centre (page px 384,612), object menu open, clicked 'sendToBackground' (clicked; menu closed) — status 'sendToBackground ok (the selected object is at the back of its z-order)'; model MUTATED: 'ot_y\":0,\"rot_z\":0},\"selected\":false,\"series\":[{\"name\":\"Series 1\",\"values\":[10.0,20.0,30.0]' -> 'ot_y\":0,\"rot_z\":0},\"selected\":true,\"series\":[{\"name\":\"Series 1\",\"values\":[10.0,20.0,30.0]}', chart order 0 1* → 0* 1, canvas bitmap REPAINTED; the inverse row (bringToForeground) is the next entry — the exact undo of this move",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "variant:ctx.bring-to-foreground--two-charts": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "painted": true,
+    "paintStable": true,
+    "rightClickAt": {
+     "px": 384,
+     "py": 264,
+     "page": 0,
+     "chart": "0/96/96/576/336/true"
+    },
+    "orderBefore": "0* 1",
+    "orderAfter": "0 1*"
+   },
+   "chartBefore": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    },
+    {
+     "z": 1,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": false
+    }
+   ],
+   "chartAfter": [
+    {
+     "z": 0,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": false
+    },
+    {
+     "z": 1,
+     "chart_type": "column",
+     "title": "Chart",
+     "series": 1,
+     "categories": 3,
+     "show_title": false,
+     "show_legend": true,
+     "show_axes": true,
+     "show_data_labels": false,
+     "show_axis_titles": false,
+     "show_error_bars": false,
+     "show_trendline": false,
+     "show_up_down_bars": false,
+     "legend_position": "right",
+     "axis_title": "",
+     "width_emu": 5486400,
+     "height_emu": 3200400,
+     "wrap_mode": "square",
+     "selected": true
+    }
+   ],
+   "evidence": "wo-chart2-wire acts phase (local build) two-chart variant, the inverse on the post-send state (order 0* 1): right-clicked the selected chart's NEW rect centre (page px 384,264), object menu open, clicked 'bringToForeground' (clicked; menu closed) — status 'bringToForeground ok (the selected object is at the front of its z-order)'; model vs the post-send state MUTATED: 'ot_y\":0,\"rot_z\":0},\"selected\":true,\"series\":[{\"name\":\"Series 1\",\"values\":[10.0,20.0,30.0]}' -> 'ot_y\":0,\"rot_z\":0},\"selected\":false,\"series\":[{\"name\":\"Series 1\",\"values\":[10.0,20.0,30.0]', chart order 0* 1 → 0 1*, canvas bitmap REPAINTED; model vs the ORIGINAL two-chart baseline: byte-identical — the inverse row is the exact undo of the send",
+   "via": "wo-chart2-wire acts phase (local build)",
+   "backToBaseline": true
+  },
+  "variant:chart.wrapping--inline": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "selectBefore": "inline",
+    "selectAfter": "inline",
+    "options": [
+     "inline",
+     "square",
+     "tight",
+     "top-and-bottom"
+    ],
+    "wrapBefore": "square",
+    "wrapAfter": "none"
+   },
+   "chartBefore": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": 1,
+    "categories": 3,
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "chartAfter": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": 1,
+    "categories": 3,
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "none",
+    "selected": true
+   },
+   "evidence": "wo-chart2-wire acts phase (local build) wrapping variant: picked 'inline' on select#chart-wrapping (options [\"inline\",\"square\",\"tight\",\"top-and-bottom\"], the select showed 'inline' while the carrier was 'square') — status 'chartWrapping ok (text does not wrap the chart — it floats in flow)'; wrap_mode 'square'→'none', model MUTATED: 'dth_emu\":5486400,\"wrap_mode\":\"square\"}],\"comment_anchors\":[[\"1\",\"start\"],[\"1\",\"end\"],[\"1\",' -> 'dth_emu\":5486400,\"wrap_mode\":\"none\"}],\"comment_anchors\":[[\"1\",\"start\"],[\"1\",\"end\"],[\"1\",\"r'; the tight pick on THIS state is the next entry — the exact undo through the same select",
+   "via": "wo-chart2-wire acts phase (local build)"
+  },
+  "variant:chart.wrapping--tight-after-inline": {
+   "mutated": true,
+   "dialog": false,
+   "acked": true,
+   "view": {
+    "selectAfter": "tight",
+    "wrapBefore": "none",
+    "wrapAfter": "square"
+   },
+   "chartBefore": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": 1,
+    "categories": 3,
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "none",
+    "selected": true
+   },
+   "chartAfter": {
+    "z": 0,
+    "chart_type": "column",
+    "title": "Chart",
+    "series": 1,
+    "categories": 3,
+    "show_title": false,
+    "show_legend": true,
+    "show_axes": true,
+    "show_data_labels": false,
+    "show_axis_titles": false,
+    "show_error_bars": false,
+    "show_trendline": false,
+    "show_up_down_bars": false,
+    "legend_position": "right",
+    "axis_title": "",
+    "width_emu": 5486400,
+    "height_emu": 3200400,
+    "wrap_mode": "square",
+    "selected": true
+   },
+   "evidence": "wo-chart2-wire acts phase (local build) wrapping variant, tight on the post-inline state (wrap_mode 'none'): picked 'tight' — status 'chartWrapping ok (text wraps the chart tightly (the square wrap))'; wrap_mode 'none'→'square', model vs the post-inline state MUTATED: 'dth_emu\":5486400,\"wrap_mode\":\"none\"}],\"comment_anchors\":[[\"1\",\"start\"],[\"1\",\"end\"],[\"1\",\"r' -> 'dth_emu\":5486400,\"wrap_mode\":\"square\"}],\"comment_anchors\":[[\"1\",\"start\"],[\"1\",\"end\"],[\"1\",'; model vs the FRESH baseline: byte-identical — tight writes the carrier back to square, the exact undo of the inline pick",
+   "via": "wo-chart2-wire acts phase (local build)",
+   "backToBaseline": true
+  },
+  "variant:chart.wrapping--ledger-pointer": {
+   "mutated": false,
+   "dialog": true,
+   "acked": true,
+   "view": {
+    "opened": "ops-shapes, shapes-value, shapes-apply",
+    "panel": {
+     "id": "ops-shapes",
+     "hasInput": true,
+     "text": "Text wrappingApplyApplies to the selected shape — or, with no shape selected, to"
+    }
+   },
+   "evidence": "wo-chart2-wire acts phase (local build) ledger-pointer probe: clicked #wrapping on tab:layout (command 'wrapping' — the IMAGE wrap control, not chart-specific) with the chart selected but no image — status 'wrapping ok (type the wrap mode: square, tight, through, top-and-bottom, none or inline)', model byte-unchanged; OPENED: ops-shapes, shapes-value, shapes-apply ({\"id\":\"ops-shapes\",\"hasInput\":true,\"text\":\"Text wrappingApplyApplies to the selected shape — or, with no shape selected, to\"}) — closed again; the chart row's LIVE control on this build is select#chart-wrapping on tab:chart-design (measured under chart.wrapping)",
+   "via": "wo-chart2-wire acts phase (local build)"
+  }
+ },
+ "chart2ActsProbe": {
+  "at": "2026-12-21T10:24:11.623Z",
+  "via": "wo-chart2-wire acts phase (local build)",
+  "url": "http://127.0.0.1:8761/",
+  "serverRepo": "/home/weiss/git/World-Office/server-leptos-port",
+  "serverHead": "a8baca10b9154c0828ddcd551b68732f12184a37",
+  "build": {
+   "skipped": true,
+   "head": "a8baca10b9154c0828ddcd551b68732f12184a37",
+   "wasm": "wo-ribbon-leptos-4126123778023f28_bg.wasm",
+   "wasmBytes": 7883375,
+   "js": "wo-ribbon-leptos-61a99a0dec383792.js",
+   "jsBytes": 191201,
+   "distMtime": "2026-12-21T09:50:51.000Z",
+   "headCommitTime": "2026-12-21T09:46:57.000Z",
+   "distNewerThanHead": true
+  },
+  "fixture": "rich-fixture.docx",
+  "rows": [
+   {
+    "row": "chart.update-data",
+    "kind": "chart-button",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "backToBaseline": null,
+    "ms": 5991
+   },
+   {
+    "row": "chart.wrapping",
+    "kind": "chart-select",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "backToBaseline": null,
+    "ms": 5974
+   },
+   {
+    "row": "chart.axes",
+    "kind": "element-toggle",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "backToBaseline": null,
+    "ms": 6592
+   },
+   {
+    "row": "chart.axis-titles",
+    "kind": "element-toggle",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "backToBaseline": null,
+    "ms": 6530
+   },
+   {
+    "row": "chart.chart-title",
+    "kind": "element-toggle",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "backToBaseline": null,
+    "ms": 6532
+   },
+   {
+    "row": "chart.data-labels",
+    "kind": "element-toggle",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "backToBaseline": null,
+    "ms": 6551
+   },
+   {
+    "row": "chart.error-bars",
+    "kind": "element-toggle",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "backToBaseline": null,
+    "ms": 6534
+   },
+   {
+    "row": "chart.legend",
+    "kind": "element-toggle",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "backToBaseline": null,
+    "ms": 6533
+   },
+   {
+    "row": "chart.trendline",
+    "kind": "element-toggle",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "backToBaseline": null,
+    "ms": 6533
+   },
+   {
+    "row": "chart.up-down-bars",
+    "kind": "element-toggle",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "backToBaseline": null,
+    "ms": 6539
+   },
+   {
+    "row": "ctx.distribute-horizontally",
+    "kind": "ctx-object",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "backToBaseline": null,
+    "ms": 6688
+   },
+   {
+    "row": "ctx.distribute-vertically",
+    "kind": "ctx-object",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "backToBaseline": null,
+    "ms": 6598
+   },
+   {
+    "row": "ctx.distribute-rows",
+    "kind": "ctx-object",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "backToBaseline": null,
+    "ms": 6600
+   },
+   {
+    "row": "ctx.distribute-columns",
+    "kind": "ctx-object",
+    "mutated": false,
+    "dialog": false,
+    "acked": false,
+    "backToBaseline": null,
+    "ms": 6597
+   },
+   {
+    "row": "ctx.bring-to-foreground",
+    "kind": "ctx-object",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "backToBaseline": null,
+    "ms": 6631
+   },
+   {
+    "row": "ctx.send-to-background",
+    "kind": "ctx-object",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "backToBaseline": null,
+    "ms": 6627
+   },
+   {
+    "row": "ctx.chart.datatable",
+    "kind": "ctx-object",
+    "mutated": false,
+    "dialog": false,
+    "acked": true,
+    "backToBaseline": null,
+    "ms": 6590
+   }
+  ],
+  "reloadIdentityControl": {
+   "identical": true
+  },
+  "restore": {
+   "finalReloadModelIdentical": true,
+   "finalReloadPixelsIdentical": true,
+   "note": "every real mutation was first undone by its inverse user action and verified against the row's pre-action baseline where the entry says backToBaseline; the chart ops are session state (the serializer does not write DocxBody::charts), so each row re-seeded from a verified reload and the final reload is byte-identical to the pre-run boot model"
+  },
+  "pageErrors": []
+ }
+}
