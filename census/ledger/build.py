@@ -2957,8 +2957,18 @@ def _load_acts(path, tag, script):
     return json.load(open(path)).get("results") or {}
 
 
-def _merge_acts(results, tag, label, cap=240, honour_l1=False):
+def _merge_acts(results, tag, label, cap=240, honour_l1=False, replace_tag=None):
     """Fold one provenance-tagged acts artifact into the ledger rows.
+
+    replace_tag — RE-JUDGE (X-CHART2-LEDGER): when this probe re-measures a
+    row, the row's older evidence lines carrying replace_tag are DROPPED
+    before the fresh line is written, never appended next to. A stale reason
+    next to a live fix is a lie: the first probe's "documented gap
+    (unreachable-with-reason …)" for a row the new probe measured landing is
+    exactly that. Applied at the bare entry — which also clears the row's old
+    seeded-variant lines, because variant keys sort after their bare row and
+    are re-appended fresh below. Lines of other provenance (prod-bundle
+    confirmations, surface re-scores) are kept.
 
     Returns (promoted, confirmed, documented, covered):
       promoted   — L2 (mutated OR dialog/pane opened) or L0→L1 (wired/acked
@@ -2994,6 +3004,11 @@ def _merge_acts(results, tag, label, cap=240, honour_l1=False):
                         % (label, eff))
                     documented += 1
             continue
+        if replace_tag and row.get("evidence"):
+            _old_ev = row["evidence"]
+            _kept_ev = [e for e in _old_ev if replace_tag not in str(e)]
+            if len(_kept_ev) != len(_old_ev):
+                row["evidence"] = _kept_ev
         if hit.get("mutated") or hit.get("dialog"):
             if row.get("level", 0) >= 2:
                 # already covered: the level stands on its own evidence; the
@@ -3117,6 +3132,46 @@ for _fid, _row in ledger.items():
     if any("wo-chart-wire" in str(e) for e in _ev) and not any(
             "prod-bundle confirmed" in str(e) for e in _ev):
         _ev.append(_prod_note_ch)
+
+# X-CHART2-LEDGER — the SECOND chart acts phase, the RE-JUDGE. X-CHART2-PROBE's
+# first run measured the same 10 chart rows unreachable-with-reason: the
+# #chart-elements checklist's open state was dead in the browser (the OPEN_MENU
+# signal was created lazily at first click, AFTER the view's render-time reads
+# had run — they never subscribed, the menu could never open; GATES.md chart2
+# trap 1). The eager-signal fix (create the RwSignal inside dropdown()'s view
+# owner) is now in the served local build, and the re-probe
+# (census/census/census-chart2-acts.json, re-run of census-chart2-acts.cjs
+# against the fixed dist — wasm 960b35a0, 7,883,637 B, dist mtime
+# 2026-12-21T10:41Z, server head a8baca10b + that fix) measured for real:
+# all eight checklist rows OPEN the dropdown and FLIP their model flag
+# (mutated=true, each undone byte-identical through the same item), so they
+# promote L1→L2 under the unchanged rule (mutated OR dialog → L2). Their first
+# probe's "documented gap (unreachable-with-reason …)" lines — whose reason
+# ("the checklist never opens") is now FALSE — are REPLACED, not appended to:
+# replace_tag="wo-chart-wire". chart.update-data and chart.wrapping land
+# acked with no delta on a fresh carrier (the wire fixes made tight parse and
+# update-data send the chart's own table; the refreshed values are the ones
+# already there) — L1 surface confirmed with the fresh measured reason, their
+# old refusal reasons likewise replaced. The 7 ctx object rows carry their
+# FIRST evidence: the z-order pair + datatable acked on a single chart (the
+# two-chart seeded variants carry the real mutations), the distribute quartet
+# its honest Err (distribute needs at least two selected objects — the engine
+# has no chart multi-select), recorded level-kept with the reason.
+_c2acts = _load_acts(HERE / "../census/census-chart2-acts.json", "wo-chart2-wire",
+                     "census-chart2-acts.cjs")
+_c2_promoted, _c2_confirmed, _c2_doc, _c2_covered = _merge_acts(
+    _c2acts, "wo-chart2-wire",
+    "wo-chart2-wire census-chart2-acts artifact, fixed local leptos build "
+    "(eager OPEN_MENU signal)",
+    cap=640, honour_l1=True, replace_tag="wo-chart-wire")
+print("  chart2 acts merge (wo-chart2-wire, re-judge): %d rows promoted "
+      "(the 8 chart-elements checklist rows, mutated on the fixed build), "
+      "%d L1 surfaces confirmed (update-data + wrapping ack-no-delta, "
+      "z-order pair + datatable on one chart), %d documented gaps (level "
+      "kept; the distribute quartet's honest Err), %d already covered; the "
+      "re-measured rows' first-probe lines are REPLACED by the fresh "
+      "measurement, never appended next to a live fix"
+      % (_c2_promoted, _c2_confirmed, _c2_doc, _c2_covered))
 
 
 out = HERE / "ledger.json"

@@ -239,15 +239,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 ## chart — 20 features (L0:0 L1:17 L3:0)
 - 🔲 L1 **chart.update-data** [control] → WO: chartUpdateData
 - 🔲 L1 **chart.wrapping** [control] → WO: Wrapping
-- 🔲 L1 **chart.axes** [menu-item] → WO: Axes
-- 🔲 L1 **chart.axis-titles** [menu-item] → WO: Axis Titles
-- 🔲 L1 **chart.chart-title** [menu-item] → WO: Chart title
-- 🔲 L1 **chart.data-labels** [menu-item] → WO: Data labels
-- 🔲 L1 **chart.error-bars** [menu-item] → WO: Error Bars
 - 🔲 L1 **chart.gridlines** [menu-item] → WO: gridlines
-- 🔲 L1 **chart.legend** [menu-item] → WO: Legend
-- 🔲 L1 **chart.trendline** [menu-item] → WO: Trendline
-- 🔲 L1 **chart.up-down-bars** [menu-item] → WO: Up/Down Bars
 - 🔲 L1 **ctx.chart.datatable** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: chartElement dataTable toggle renders data table in chartSVG
 - ✅ L2 **chart.chart** [control] → WO: insert-chart
 - ✅ L2 **chart.chart-elements** [control] → WO: Chart elements ▾
@@ -257,6 +249,14 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **chart.width** [control] → WO: chart-width-input
 - ✅ L2 **chart.height** [control] → WO: chart-height-input
 - ✅ L2 **chart.3d-rotation** [control] → WO: chart3d
+- ✅ L2 **chart.axes** [menu-item] → WO: Axes
+- ✅ L2 **chart.axis-titles** [menu-item] → WO: Axis Titles
+- ✅ L2 **chart.chart-title** [menu-item] → WO: Chart title
+- ✅ L2 **chart.data-labels** [menu-item] → WO: Data labels
+- ✅ L2 **chart.error-bars** [menu-item] → WO: Error Bars
+- ✅ L2 **chart.legend** [menu-item] → WO: Legend
+- ✅ L2 **chart.trendline** [menu-item] → WO: Trendline
+- ✅ L2 **chart.up-down-bars** [menu-item] → WO: Up/Down Bars
 
 ## review — 16 features (L0:0 L1:3 L3:0)
 - 🔲 L1 **review.add-comment** [control] → WO: add-comment

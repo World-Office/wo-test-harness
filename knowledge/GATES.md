@@ -670,6 +670,65 @@ UNCOMMITTED there (outside the worktree's scope) — the harness copy is tracked
 (c) `chart.wrapping`/`chart.update-data` land WITHOUT a delta on a fresh chart —
 honest ack-no-delta rows; their real writes are the variants'.
 
+### Ledger outcome (X-CHART2-LEDGER, 2026-12-21) — the RE-JUDGE: trap 1 fixed, the 8 rows promote
+
+THE FIX FIRST (provenance): trap 1's prescribed eager-signal fix now sits in the
+server repo's `control.rs::dropdown` — `OPEN_MENU.with(|m| *m.borrow_mut() =
+Some(RwSignal::new(None)))` before `view!`, inside the view's owner, so the
+`aria-expanded`/`class:hidden` closures subscribe (comment in the diff spells the
+mechanism). It is **UNCOMMITTED** in server-leptos-port (HEAD still a8baca10b);
+the served dist (built 2026-12-21T10:41Z, wasm `960b35a0…` 7,883,637 B — the
++262 B over the probe's `41261237…` IS the fix) contains it, and the artifact
+honestly records `distNewerThanHead: true` + the new wasm hash. Re-run recipe
+unchanged (`node census/census/census-chart2-acts.cjs`; this ledger consumed
+exactly that re-run — build not skipped, cargo no-op over the 10:41 dist).
+Until the fix is committed server-side, a fresh checkout of the server repo
+reproduces the OLD unreachable verdicts, not these.
+
+THE PROBE EARNED REAL PROMOTIONS THIS TIME (not nothing): all eight
+`#chart-elements` checklist rows OPEN the dropdown and FLIP their model flag —
+`chartElements ok (…)` + `show_<element> false→true` (or true→false for the two
+seeded-on rows axes/legend), `mutated=true`, each toggled back through the same
+item and verified byte-identical (`back=true`). Per-row ledger fates
+(build.py prints the same counts):
+
+- **promoted L1→L2 (8, mutated)**: `chart.axes` (show_axes true→false),
+  `chart.axis-titles` (false→true, "no axis titles yet"), `chart.chart-title`
+  (false→true), `chart.data-labels` (false→true), `chart.error-bars`
+  (false→true, "no error bars yet"), `chart.legend` (true→false),
+  `chart.trendline` (false→true, "no trendline yet"), `chart.up-down-bars`
+  (false→true). First-probe "NO match … unreachable" lines REPLACED.
+- **L1 kept, fresh reason (confirmed, acked, no delta)**: `chart.update-data`
+  ("refreshed the chart's series values in place from its own table … writes
+  the same bytes; the first phase's bare click was refused because the control
+  sent a hardcoded Q1/Q2 table" — that refusal reason is now FALSE, replaced),
+  `chart.wrapping` ("tight parses onto the square wrap … writes no delta: the
+  fresh carrier's wrap_mode is already 'square'"; its 3 fresh variants ride on:
+  inline→none MUTATED, tight-after-inline back to the byte-identical baseline,
+  the tab:layout `#wrapping` ledger-pointer opens `#ops-shapes` — dialog, still
+  the IMAGE control). `chart.gridlines` is NOT re-measured by this artifact and
+  keeps its wo-chart-wire L1-surface line.
+- **first evidence, level kept L1 (ctx rows carried none)**:
+  `ctx.bring-to-foreground` / `ctx.send-to-background` / `ctx.chart.datatable`
+  acked on one chart ("at the front/back of its z-order", the data table read
+  from the model); the two-chart seeded variants carry the real z-order
+  mutations and ride on. `ctx.distribute-horizontally` / `.vertically` /
+  `.rows` / `.columns`: **documented gap with the honest Err** — "distribute
+  needs at least two selected objects — 1 selected (one chart)" — the row is
+  wired and refuses rather than no-op ok'ing; level kept until the engine has
+  a chart multi-select or a distribute op.
+- **already covered**: none (no re-measured row was already L2).
+
+MECHANISM: `_merge_acts` gained `replace_tag=` — a re-measured row DROPS its
+older same-family lines before the fresh one is written (applied at the bare
+entry, which also clears that row's old seeded-variant lines because variant
+keys sort after the bare row); other-provenance lines (prod-bundle
+confirmations) are kept. Consumed as a SECOND merge (`wo-chart2-wire`,
+cap=640 — the ctx verdict clauses sit past offset 470), never a duplicate.
+Numbers: ledger 544 rows, L0 0, chart L2 16 / L1 3 (gridlines + update-data +
+wrapping), wo-chart2-wire on 22 evidence lines across 17 rows (10 chart + 7
+ctx). LEDGER-REPORT.md re-stamped: the 8 menu-item rows moved 🔲→✅.
+
 ## When a gate is red — triage order
 
 0. exit 2 / a `gate:` line / no `PARITY` line at all → the gate did not

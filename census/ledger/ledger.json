@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-21T09:40:55.525070",
+ "generated": "2026-12-21T11:46:30.077391",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -3033,9 +3033,8 @@
    },
    "level": 1,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #update-chart-data — status 'updateChartData failed — the update's categories (2: Q1, Q2) don't match the chart's (Category 1, Category 2, Category 3) — edit-chart-data replaces the axis, update-chart-data only refreshes values'; chart byte-unchanged, canvas pixels REPAINTED (differ fro…",
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build, seeded variant): seeded a fresh chart, clicked #edit-chart-data ('editChartData ok (replaced the data table — categories Q1, Q2 over the Sales series)', the table now has categories Q1/Q2), then clicked #update-chart-data — status 'updateChartData ok (refreshed the chart's series values in place)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories…",
-    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
+    "L1 surface (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal); wired/acked surface control — no model or dialog act, level kept L1): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #update-chart-data — status 'updateChartData ok (refreshed the chart's series values in place from its own table: categories Category 1, Category 2, Category 3 over Series 1)'; chart byte-unchanged, canvas bitmap unchanged; no surface opened — the chart's own table round-trips: the update refreshes the series values that were already there (the status names the table it sent — categories Category 1..3 over Series 1 — read back from the model), so the ok writes the same bytes; the first phase's bare click was refused because the control sent a hardcoded Q1/Q2 ta…"
    ]
   },
   {
@@ -3098,10 +3097,11 @@
    },
    "level": 1,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked 'tight' on select#chart-wrapping (options [\"inline\",\"square\",\"tight\",\"top-and-bottom\"], was 'inline') — status 'chartWrapping failed — name the wrap mode from the chart-wrapping list: square, top-and-bottom or none'; chart byte-unchanged, canvas pixels REPAINTED (differ from both pre-fra…",
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build, seeded variant): picked 'square' on select#chart-wrapping (options [\"inline\",\"square\",\"tight\",\"top-and-bottom\"]) — status 'chartWrapping ok (text square wraps the chart)'; chart byte-unchanged — 'square' is already the fresh carrier's wrap_mode, so the ok wrote no delta; the bare 'tight' pick refuses (chart.wrapping): the control ships inline/tight the engine's list does not…",
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build, seeded variant): clicked #wrapping on tab:layout (command 'wrapping' — the IMAGE wrap control, not chart-specific) with the chart selected but no image — status 'wrapping ok (type the wrap mode: square, tight, through, top-and-bottom, none or inline)', model byte-unchanged; the chart row's LIVE control on this build is select#chart-wrapping on tab:chart-design (measured unde…",
-    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
+    "L1 surface (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal); wired/acked surface control — no model or dialog act, level kept L1): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked 'tight' on select#chart-wrapping (options [\"inline\",\"square\",\"tight\",\"top-and-bottom\"]; the select showed 'inline' while the fresh carrier's wrap_mode was 'square' — the select is not synced from the model) — status 'chartWrapping ok (text wraps the chart tightly (the square wrap))'; chart byte-unchanged, canvas bitmap unchanged; no surface opened — the pick LANDS (the first phase's 'tight' pick was refused: the control/engine list mismatch X-CHART2-WIRE fixed; tight parses onto the square wrap) and writes no delta: the fresh carrier's wrap_mode is already 'squa…",
+    "documented gap (level kept; wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal), seeded variant): picked 'inline' on select#chart-wrapping (options [\"inline\",\"square\",\"tight\",\"top-and-bottom\"], the select showed 'inline' while the carrier was 'square') — status 'chartWrapping ok (text does not wrap the chart — it floats in flow)'; wrap_mode 'square'→'none', model MUTATED: 'dth_emu\":5486400,\"wrap_mode\":\"square\"}],\"comment_anchors\":[[\"1\",\"start\"],[\"1\",\"end\"],[\"1\",' -> 'dth_emu\":5486400,\"wrap_mode\":\"none\"}],\"comment_anchors\":[[\"1\",\"start\"],[\"1\",\"end\"],[\"1\",\"r'; the tight pick on THIS state is the next entry — the exact undo through the same select",
+    "documented gap (level kept; wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal), seeded variant): clicked #wrapping on tab:layout (command 'wrapping' — the IMAGE wrap control, not chart-specific) with the chart selected but no image — status 'wrapping ok (type the wrap mode: square, tight, through, top-and-bottom, none or inline)', model byte-unchanged; OPENED: ops-shapes, shapes-value, shapes-apply ({\"id\":\"ops-shapes\",\"hasInput\":true,\"text\":\"Text wrappingApplyApplies to the selected shape — or, with no shape selected, to\"}) — closed again; the chart row's LIVE control on this build is select#chart-wrapping on tab:chart-design (measured under chart.wrapping)",
+    "documented gap (level kept; wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal), seeded variant): picked 'tight' — status 'chartWrapping ok (text wraps the chart tightly (the square wrap))'; wrap_mode 'none'→'square', model vs the post-inline state MUTATED: 'dth_emu\":5486400,\"wrap_mode\":\"none\"}],\"comment_anchors\":[[\"1\",\"start\"],[\"1\",\"end\"],[\"1\",\"r' -> 'dth_emu\":5486400,\"wrap_mode\":\"square\"}],\"comment_anchors\":[[\"1\",\"start\"],[\"1\",\"end\"],[\"1\",'; model vs the FRESH baseline: byte-identical — tight writes the carrier back to square, the exact undo of the inline pick"
    ]
   },
   {
@@ -4205,10 +4205,10 @@
     "match": "Axes",
     "where": "menu:Chart elements ▾"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /\\baxes\\b/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)",
-    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
+    "L2 acts (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal)): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=axes] '☑Axes' (aria-checked true→false, menu closed) — status 'chartElements ok (the chart's axes switched off — repainted)'; model show_axes true→false (MUTATED: '10.0,20.0,30.0]}],\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show' -> '10.0,20.0,30.0]}],\"show_axes\":fals…"
    ]
   },
   {
@@ -4226,10 +4226,10 @@
     "match": "Axis Titles",
     "where": "menu:Chart elements ▾"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /axis[\\s_-]*titles?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)",
-    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
+    "L2 acts (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal)): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=axis-titles] '☐Axis Titles' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's axis titles switched on — carried by the chart model; the renderer paints no axis titles yet)'; model show_axis_titles false→true (MUTATED: 'axes\":true,\"show_axis_titles\":false,\"show_data…"
    ]
   },
   {
@@ -4247,10 +4247,10 @@
     "match": "Chart title",
     "where": "menu:Chart elements ▾"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /chart[\\s_-]*title/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)",
-    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
+    "L2 acts (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal)): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=title] '☐Chart Title' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's title switched on — repainted)'; model show_title false→true (MUTATED: 'w_percent\":false,\"show_title\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"titl' -> 'w_percent\":false,\"show_ti…"
    ]
   },
   {
@@ -4268,10 +4268,10 @@
     "match": "Data labels",
     "where": "menu:Chart elements ▾"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /data[\\s_-]*labels?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)",
-    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
+    "L2 acts (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal)): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=data-labels] '☐Data Labels' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's data labels switched on — carried by the chart model; the renderer paints no data labels yet)'; model show_data_labels false→true (MUTATED: 'les\":false,\"show_data_labels\":false,\"show_erro…"
    ]
   },
   {
@@ -4289,10 +4289,10 @@
     "match": "Error Bars",
     "where": "menu:Chart elements ▾"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /error[\\s_-]*bars?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)",
-    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
+    "L2 acts (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal)): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=error-bars] '☐Error Bars' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's error bars switched on — carried by the chart model; the renderer paints no error bars yet)'; model show_error_bars false→true (MUTATED: 'bels\":false,\"show_error_bars\":false,\"show_legend\":t…"
    ]
   },
   {
@@ -4332,10 +4332,10 @@
     "match": "Legend",
     "where": "menu:Chart elements ▾"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /\\blegend\\b/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)",
-    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
+    "L2 acts (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal)): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=legend] '☑Legend' (aria-checked true→false, menu closed) — status 'chartElements ok (the chart's legend switched off — repainted)'; model show_legend true→false (MUTATED: 'ror_bars\":false,\"show_legend\":true,\"show_percent\":false,\"show_title\":false,\"show_trendline' -> 'ror_bars\":false,\"show_lege…"
    ]
   },
   {
@@ -4353,10 +4353,10 @@
     "match": "Trendline",
     "where": "menu:Chart elements ▾"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /trend[\\s_-]*lines?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)",
-    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
+    "L2 acts (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal)): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=trendline] '☐Trendline' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's trendline switched on — carried by the chart model; the renderer paints no trendline yet)'; model show_trendline false→true (MUTATED: 'title\":false,\"show_trendline\":false,\"show_up_down_bars\":…"
    ]
   },
   {
@@ -4374,10 +4374,10 @@
     "match": "Up/Down Bars",
     "where": "menu:Chart elements ▾"
    },
-   "level": 1,
+   "level": 2,
    "evidence": [
-    "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): NO match for /up[\\s/_-]*down[\\s_-]*bars?/i (controls=0 options=0 ctx=0); the engine op chart-elements DOES take per-element tokens ('title legend axes data-labels', '=off') but no DOM control sends them (ops are reachable only via DOM controls — never dispatched from the probe)",
-    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)"
+    "prod-bundle confirmed (2026-12-21, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
+    "L2 acts (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal)): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=up-down-bars] '☐Up/Down Bars' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's up down bars switched on — carried by the chart model; the renderer paints no up down bars yet)'; model show_up_down_bars false→true (MUTATED: 'ne\":false,\"show_up_down_bars\":false,\"titl…"
    ]
   },
   {
@@ -8760,7 +8760,9 @@
     "where": "ctx-menu"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "documented gap (level kept; wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal)): seeded a fresh chart via #insert-chart (selected=true), right-clicked the chart's rect centre (page px 384,264; chart index/x/y/w/h/selected 0/96/96/576/336/true) — #ctx-menu opened data-menu=object with 7 items + 2 seps [distributeHorizontally, distributeVertically, distributeRows, distributeColumns, bringToForeground, sendToBackground, chartDataTable] (the right-click itself left the model byte-unchanged), clicked 'distributeHorizontally' (Distribute horizontally; menu closed) — status 'distributeHorizontally failed — distribute needs at least two selected objects — 1 selected (one chart)'; model byte-unchanged, canvas bitmap unch…"
+   ]
   },
   {
    "feature": "ctx.distribute-vertically",
@@ -8779,7 +8781,9 @@
     "where": "ctx-menu"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "documented gap (level kept; wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal)): seeded a fresh chart via #insert-chart (selected=true), right-clicked the chart's rect centre (page px 384,264; chart index/x/y/w/h/selected 0/96/96/576/336/true) — #ctx-menu opened data-menu=object with 7 items + 2 seps [distributeHorizontally, distributeVertically, distributeRows, distributeColumns, bringToForeground, sendToBackground, chartDataTable] (the right-click itself left the model byte-unchanged), clicked 'distributeVertically' (Distribute vertically; menu closed) — status 'distributeVertically failed — distribute needs at least two selected objects — 1 selected (one chart)'; model byte-unchanged, canvas bitmap unchanged,…"
+   ]
   },
   {
    "feature": "ctx.merge-shapes",
@@ -8882,7 +8886,9 @@
     "where": "ctx-menu"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "L1 surface (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal); wired/acked surface control — no model or dialog act, level kept L1): seeded a fresh chart via #insert-chart (selected=true), right-clicked the chart's rect centre (page px 384,264; chart index/x/y/w/h/selected 0/96/96/576/336/true) — #ctx-menu opened data-menu=object with 7 items + 2 seps [distributeHorizontally, distributeVertically, distributeRows, distributeColumns, bringToForeground, sendToBackground, chartDataTable] (the right-click itself left the model byte-unchanged), clicked 'chartDataTable' (Chart data table; menu closed) — status 'chartDataTable ok (the chart's data table, read from the model — categories Category 1, Category 2, Category 3; Series 1: 10, 20, 30)'; model byte-unchanged, can…"
+   ]
   },
   {
    "feature": "ctx.error-bars",
@@ -9006,7 +9012,10 @@
     "where": "ctx-menu"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "L1 surface (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal); wired/acked surface control — no model or dialog act, level kept L1): seeded a fresh chart via #insert-chart (selected=true), right-clicked the chart's rect centre (page px 384,264; chart index/x/y/w/h/selected 0/96/96/576/336/true) — #ctx-menu opened data-menu=object with 7 items + 2 seps [distributeHorizontally, distributeVertically, distributeRows, distributeColumns, bringToForeground, sendToBackground, chartDataTable] (the right-click itself left the model byte-unchanged), clicked 'bringToForeground' (Bring to foreground; menu closed) — status 'bringToForeground ok (the selected object is at the front of its z-order)'; model byte-unchanged, canvas bitmap unchanged, layout unchanged; no surface ope…",
+    "documented gap (level kept; wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal), seeded variant): right-clicked the selected chart's NEW rect centre (page px 384,264), object menu open, clicked 'bringToForeground' (clicked; menu closed) — status 'bringToForeground ok (the selected object is at the front of its z-order)'; model vs the post-send state MUTATED: 'ot_y\":0,\"rot_z\":0},\"selected\":true,\"series\":[{\"name\":\"Series 1\",\"values\":[10.0,20.0,30.0]}' -> 'ot_y\":0,\"rot_z\":0},\"selected\":false,\"series\":[{\"name\":\"Series 1\",\"values\":[10.0,20.0,30.0]', chart order 0* 1 → 0 1*, canvas bitmap REPAINTED; model vs the ORIGINAL two-chart baseline: byte-identical — the inverse row is the exact undo of the send"
+   ]
   },
   {
    "feature": "ctx.send-to-background",
@@ -9025,7 +9034,10 @@
     "where": "ctx-menu"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "L1 surface (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal); wired/acked surface control — no model or dialog act, level kept L1): seeded a fresh chart via #insert-chart (selected=true), right-clicked the chart's rect centre (page px 384,264; chart index/x/y/w/h/selected 0/96/96/576/336/true) — #ctx-menu opened data-menu=object with 7 items + 2 seps [distributeHorizontally, distributeVertically, distributeRows, distributeColumns, bringToForeground, sendToBackground, chartDataTable] (the right-click itself left the model byte-unchanged), clicked 'sendToBackground' (Send to background; menu closed) — status 'sendToBackground ok (the selected object is at the back of its z-order)'; model byte-unchanged, canvas bitmap unchanged, layout unchanged; no surface opened…",
+    "documented gap (level kept; wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal), seeded variant): 2× #insert-chart (the second is the selected, FRONT chart; order 0 1*), right-clicked the selected chart's rect centre (page px 384,612), object menu open, clicked 'sendToBackground' (clicked; menu closed) — status 'sendToBackground ok (the selected object is at the back of its z-order)'; model MUTATED: 'ot_y\":0,\"rot_z\":0},\"selected\":false,\"series\":[{\"name\":\"Series 1\",\"values\":[10.0,20.0,30.0]' -> 'ot_y\":0,\"rot_z\":0},\"selected\":true,\"series\":[{\"name\":\"Series 1\",\"values\":[10.0,20.0,30.0]}', chart order 0 1* → 0* 1, canvas bitmap REPAINTED; the inverse row (bringToForeground) is the next entry — the exact undo of this move"
+   ]
   },
   {
    "feature": "ctx.bring-forward",
@@ -10156,7 +10168,9 @@
     "where": "ctx-menu"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "documented gap (level kept; wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal)): seeded a fresh chart via #insert-chart (selected=true), right-clicked the chart's rect centre (page px 384,264; chart index/x/y/w/h/selected 0/96/96/576/336/true) — #ctx-menu opened data-menu=object with 7 items + 2 seps [distributeHorizontally, distributeVertically, distributeRows, distributeColumns, bringToForeground, sendToBackground, chartDataTable] (the right-click itself left the model byte-unchanged), clicked 'distributeRows' (Distribute rows; menu closed) — status 'distributeRows failed — distribute needs at least two selected objects — 1 selected (one chart)'; model byte-unchanged, canvas bitmap unchanged, layout unchanged;…"
+   ]
   },
   {
    "feature": "ctx.distribute-columns",
@@ -10175,7 +10189,9 @@
     "where": "ctx-menu"
    },
    "level": 1,
-   "evidence": []
+   "evidence": [
+    "documented gap (level kept; wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal)): seeded a fresh chart via #insert-chart (selected=true), right-clicked the chart's rect centre (page px 384,264; chart index/x/y/w/h/selected 0/96/96/576/336/true) — #ctx-menu opened data-menu=object with 7 items + 2 seps [distributeHorizontally, distributeVertically, distributeRows, distributeColumns, bringToForeground, sendToBackground, chartDataTable] (the right-click itself left the model byte-unchanged), clicked 'distributeColumns' (Distribute columns; menu closed) — status 'distributeColumns failed — distribute needs at least two selected objects — 1 selected (one chart)'; model byte-unchanged, canvas bitmap unchanged, layout u…"
+   ]
   },
   {
    "feature": "ctx.text-direction",
