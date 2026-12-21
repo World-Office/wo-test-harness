@@ -729,6 +729,68 @@ Numbers: ledger 544 rows, L0 0, chart L2 16 / L1 3 (gridlines + update-data +
 wrapping), wo-chart2-wire on 22 evidence lines across 17 rows (10 chart + 7
 ctx). LEDGER-REPORT.md re-stamped: the 8 menu-item rows moved 🔲→✅.
 
+## Chart3 wire probe — the save→reload proof, and the merge gap it caught
+(wo-chart-plane-3, X-CHART3-PROBE 2026-12-21)
+
+Probe `census/census/census-chart3-acts.cjs` (interface = chart2's: env
+WO_SERVER_REPO / OUT / WO_CHART3_ACTS_COPY / WO_CHART3_ACTS_SKIP_BUILD=1 /
+WO_CHART3_ACTS_PORT; distNewerThanHead is ENFORCED — a stale dist refuses to
+run, rebuild first). Debug knob `WO_CHART3_ACTS_ONLY="key,…"`. All 19 chart
+ledger rows + 2 controls measured on the LOCAL X-CHART3-WIRE build
+(server-leptos-port @ b0c1a74b8, trunk wasm 7,983,327 B).
+
+THE HEADLINE FINDING (measured, in-browser): **no chart row survives the
+save→reload on this build.** 14 of 19 rows really mutate (the gestures act:
+chart-type/width/height/wrapping selects, 3d-rotation + advanced-settings +
+edit/update-data buttons, the 8-checklist toggles), but EVERY save→reparse
+comes back `charts: []`. Cause: the app's real DOCX save is
+`Doc::to_docx → wo_renderer_wasm::serialize_document`, which MERGES the fresh
+minimal package into the ORIGINAL upload's package
+(`merge_document_xml`) — and that merge bridges exactly ONE gained part,
+`word/numbering.xml` (the DD-LIST case). A chart part gained this session is
+dropped three ways: the part is not copied, `merge_rels` refuses the chart rel
+(it only adds a rel whose Target already exists in the ORIGINAL package), and
+no `drawingml.chart+xml` Override is patched. The edited `document.xml` keeps
+the chart DRAWING, so the parse leg — honest by design
+(`chart3_parse_skips_a_chart_drawing_without_its_part`) — skips it. The wire's
+12 chart3 cargo tests ride `OoxmlSerializer`/`OoxmlParser` directly and cannot
+see the wasm merge — the X-CHART2 lesson one layer up (green cargo, dead
+browser path). Remedy (a wire-fix task): teach `merge_document_xml` the
+gained-chart-parts bridge (copy gained `word/charts/*`, add their rels
+unconditionally when the part is gained, patch the Overrides — the numbering
+bridge in the same function is the template); then RE-RUN this probe — every
+row re-measures through the same cycle.
+
+THE SAVE SEAM (probed, not assumed): `saveFileDocx` has NO page gesture (the
+ribbon spec carries 228 commands; only `saveFile` = the ODT lane sits on a
+control) and standalone its owned arm hands the bytes to no download
+(`save_file`: "saveFile ok (local — no docserver session)"). The bytes cannot
+leave the page, so the rows ride the app's own in-page save→reopen seam,
+`woProbe("list-roundtrip")` = `Doc::to_docx` (the exact call saveFileDocx
+makes) → `create_document(bytes,"docx")` (the parse leg) → `dump_model` — a
+pure READ (bitmap proven identical across the seam per row). No
+`?doc=<saved>` boot and no unzip of saved bytes is claimable from the browser
+on this build (recorded in `chart3ActsProbe.saveDispatch.honestNote`).
+
+CONTROLS: `control.pure-reload` (insert → bare `page.reload()` with NO save →
+charts 0, canvas back to the chart-less boot bitmap — the session-state drop
+that makes every row's save-cycle meaningful) and
+`control.boot-byte-identity` (fixture boot → reload → byte-identical model +
+pixels). `chart.gridlines` is judged as what it is — a VIEW preference
+(`gridlinesVisible`, absent from `woProbe("model")`), off again after a REAL
+reload; its survives:false is the honest verdict, not a wire failure.
+
+MECHANICS: the checklist opens and reflects the fresh carrier
+(axes:true, legend:true, rest:false — still not re-synced from the model);
+`chartElements ok (… switched off — repainted)`; fresh carrier = column,
+5486400×3200400 EMU, wrap square, legend_position "right";
+`chartType ok` lands `chart_type: "line"`;
+`chart3DRotation ok (projected the 3-D view at rot-x/rot-y 30 20°)` mutates
+the carrier rotation on a 2-D chart; update/edit-data ack from the chart's
+own table with NO delta (as chart2 measured). The `list-roundtrip` seam takes
+~3–13 ms in-page. Final reload byte-identical (model + pixels) after all 19
+rows.
+
 ## When a gate is red — triage order
 
 0. exit 2 / a `gate:` line / no `PARITY` line at all → the gate did not
