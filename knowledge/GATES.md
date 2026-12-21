@@ -861,6 +861,107 @@ by URL, never `page.reload()` — the previous row ends on `?doc=<saved>`. The
 saved packages stay in `dist/wo-chart3-saved-*.docx` (names in
 `chart3ActsProbe.savedPackages`) for the fix task to diff.
 
+### Chart persistence — what survives the save (wo-chart-plane-3, 2026-12-21)
+
+The ledger outcome (X-CHART3-LEDGER): build.py's `_merge_chart3` consumes
+`census/census/census-chart3-acts.json` (via `wo-chart3-wire`, enabler build
+@ 53c3b5a94) and promotes on the round-trip proof. 17 chart rows are now L3
+with the lane's line — `L3 roundtrip ok [chart]: docx save→reload keeps the
+mutation`, the same words the existing L3 rows cite roundtrip.cjs's lane.
+
+**The two legs the wire built** (the chart lane's cycle, both in-browser,
+both the app's own code):
+
+1. **SAVE** — `bindings.serialize_document(<live handle>)`: the exact wasm
+   export `Doc::to_docx` runs for saveFileDocx. The bytes are written to
+   `dist/wo-chart3-saved-<row>.docx` and unzip-checked: every row's package
+   carries `word/charts/chart1.xml` (part + rel + the `drawingml.chart+xml`
+   Override re-read off the bytes). saveFileDocx itself has NO page gesture
+   (277 DOM controls, 0 dispatch it) — the probe holds the handle by
+   matching `dump_model(h)` against `woProbe('model')`, never assumed.
+2. **RELOAD** — the app boots `?doc=<saved>` through its own `?doc=` path;
+   the reloaded model is read back and the row's subject keys compared
+   pre→post→saved.
+
+The ENABLER: `merge_document_xml`'s chart-parts bridge (server-leptos-port @
+`53c3b5a94`) — gained `word/charts/*` ride the save with their rel +
+Override, and a part the original carries is REPLACED by the model's bytes.
+**UNPUSHED** — the campaign merge must land it; on a merged-wire build
+WITHOUT it the same cycle re-measures 0/19 surviving (attempts 1–3 proved
+it: the merge kept the original's parts verbatim and bridged exactly one
+gained part, `word/numbering.xml`).
+
+**The survives map** (18/19 measured surviving; the ledger's 17 L3 rows +
+the three acked identities):
+
+- Round-trip, chart PART: `chart_type` (column→line), the 8 element flags
+  (axes, axis-titles, title, data-labels, error-bars, legend, trendline,
+  up-down-bars — via the Chart elements ▾ checklist) and the checklist pair
+  (`chart.chart-elements`).
+- Round-trip, ANCHOR (document.xml drawing): `width_emu`/`height_emu`
+  (selects → 600/500 EMU), `wrap_mode` (square→none —
+  `chart.wrapping`, promoted L1→L3: the one L1 row the probe measured
+  mutating, `max(level, 3)` per roundtrip.cjs's own merge rule),
+  `rotation` (3-D 30/20°), and the insert itself (`chart.chart`: the
+  reloaded doc carries the chart — pre-WIRE it was session-only).
+- Acked identities — measured `mutated=false` THIS run, so the persistence
+  fact is the carrier's (the whole chart rides the save→reload):
+  `chart.edit-data`, `chart.advanced-settings` (promoted with their L2
+  mutations standing on their own evidence), `chart.update-data` (**kept
+  L1** — its act wrote no delta, so there is no mutation for the L3 claim
+  to keep; a trivial survival is not a persisted mutation).
+- The honest false: `chart.gridlines` (kept L1, reason RE-JUDGED) — the
+  tab:view toggle is real (aria flips, gridlines paint), the model carries
+  no gridlines key at all, and after the save→reload the toggle boots OFF
+  again: a view preference nothing serializes.
+- Named deferrals of the chart lane (NOT measured, NOT claimed by this
+  tier): **styling** (visual styling beyond the model's chart shape — the
+  model round-trips what the model carries, nothing more), **externalData**
+  (the embedded workbook behind the chart's `c:externalData` reference —
+  update/edit-data act on the model's own table copy, not that part), and
+  the **ODT lane** (`saveFile` — the only save command any control carries;
+  saveFileDocx is an owned name with no page gesture, and standalone its
+  arm hands the bytes to no download).
+
+**The control's session-state proof** (why the save leg is the claim):
+`control.pure-reload` — insert a chart, bare `page.reload()`, NO save — the
+model comes back with 0 charts: the chart is session state, exactly the
+pre-WIRE truth. `control.boot-byte-identity` proves the baseline (boot →
+pure reload → byte-identical model AND pixels, so a byte-diff on this boot
+path means the action). `control.chart-docx-boot` isolates the parse leg
+(a chart-bearing package boots, chart parsed), `control.chart-docx-edit-loss`
+isolates the edit leg on a saved carrier (pre-bridge the axes edit was
+lost — the original part was kept, not the model's; post-bridge it
+persists). `reloadIdentityControl` + the final reload are byte-identical
+(model + pixels) after all 19 rows.
+
+**Traps for the next campaign**:
+
+1. The bridge commit `53c3b5a94` is UNPUSHED on the server's leptos-port
+   branch — a fresh checkout re-measures 0/19. Until the campaign merge
+   lands it, do not re-run the probe expecting the 17 L3 rows to hold.
+2. The X-CHART2 lesson, one layer up: the wire's 12 chart3 cargo tests ride
+   OoxmlSerializer/OoxmlParser directly (no original-bytes merge), so green
+   cargo coexisted with a dead browser path. A merge-layer change needs a
+   merge-layer test — the 2 tests in `serialize_merge_tests.rs` are those.
+3. The wrapping select is NOT synced from the model (shows `inline` while
+   the carrier's `wrap_mode` is `square`); picking the displayed value
+   still writes `wrap_mode: none`. Never read the select's display as
+   state.
+4. `mutated=false` + `survives=true` is a TRIVIAL survival — there is no
+   mutation to persist. Never write the L3 mutation claim on such a row
+   (update-data stays L1 for exactly this reason).
+5. Probe mechanics that cost attempts: `freshChart` must `goto(?doc=…)` by
+   URL (the previous row ends on `?doc=<saved>`; `page.reload()` re-runs
+   the saved boot); a `pkill -f` pattern that appears anywhere in your own
+   bash wrapper's cmdline kills the wrapper — bracket the first character
+   in EVERY mention; a crashed run leaks its `http.server` (the catch never
+   runs) — pkill it before re-running; the Chart Design tab is contextual
+   (no selected chart → no tab), so seed order matters and the gridlines
+   row (a real reload) runs LAST; the canvas paints a blinking caret — one
+   before/after screenshot pair can differ by phase (the probe takes two
+   pre-frames 420 ms apart).
+
 ## When a gate is red — triage order
 
 0. exit 2 / a `gate:` line / no `PARITY` line at all → the gate did not

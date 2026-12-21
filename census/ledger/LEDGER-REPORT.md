@@ -15,10 +15,10 @@ LOUD as a divergence row (never a silent stub).
 Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (census-wo.cjs CENSUS_WO_URL capture of live prod, 11 tabs / 211 live ribbon+statusbar controls). The old join matched the retired React editor (census-wo-deep 2026-11-01), so rows cited btn-*/tab:*/toggleInk/insertObject/objectOp selectors that no longer exist.
 
 - retired-selector rows found: 58
-- re-pointed onto live census-wo-leptos controls: 55 (of which 32 dropped to L1: their L2/L3 evidence probed the retired editor — contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the current editor until re-probed)
+- re-pointed onto live census-wo-leptos controls: 55 (of which 31 dropped to L1: their L2/L3 evidence probed the retired editor — contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the current editor until re-probed)
 - leptos-contract L4 rows re-pointed, level kept: 2
 - unresolved on the current editor (written reason in the row; level per L-RESCORE's reconcile: statusbar.status-btn-multiple-pages L1): 1 — statusbar.status-btn-multiple-pages
-- level counts before → after: L0 0→0 · L1 236→268 · L2 230→198 · L3 34→34 · L4 44→44.
+- level counts before → after: L0 0→0 · L1 222→253 · L2 227→196 · L3 51→51 · L4 44→44.
 - rows still citing a retired React selector in wo.match: 1
 
 ## Dialog contract truth (L-CONTRACT, ledger truth 2/3)
@@ -236,27 +236,27 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - 🔲 L1 **dialog.image-dialog.l4** [dialog] (3 OO fields) → WO: insert-image
 - ✅ L2 **image.photo-editor** [control] → WO: photoEditor
 
-## chart — 20 features (L0:0 L1:17 L3:0)
+## chart — 20 features (L0:0 L1:3 L3:17)
 - 🔲 L1 **chart.update-data** [control] → WO: chartUpdateData
-- 🔲 L1 **chart.wrapping** [control] → WO: Wrapping
 - 🔲 L1 **chart.gridlines** [menu-item] → WO: gridlines
 - 🔲 L1 **ctx.chart.datatable** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: chartElement dataTable toggle renders data table in chartSVG
-- ✅ L2 **chart.chart** [control] → WO: insert-chart
-- ✅ L2 **chart.chart-elements** [control] → WO: Chart elements ▾
-- ✅ L2 **chart.edit-data** [control] → WO: chartEditData
-- ✅ L2 **chart.chart-type** [control] → WO: Chart type ▾
-- ✅ L2 **chart.advanced-settings** [control] → WO: chartSettings
-- ✅ L2 **chart.width** [control] → WO: chart-width-input
-- ✅ L2 **chart.height** [control] → WO: chart-height-input
-- ✅ L2 **chart.3d-rotation** [control] → WO: chart3d
-- ✅ L2 **chart.axes** [menu-item] → WO: Axes
-- ✅ L2 **chart.axis-titles** [menu-item] → WO: Axis Titles
-- ✅ L2 **chart.chart-title** [menu-item] → WO: Chart title
-- ✅ L2 **chart.data-labels** [menu-item] → WO: Data labels
-- ✅ L2 **chart.error-bars** [menu-item] → WO: Error Bars
-- ✅ L2 **chart.legend** [menu-item] → WO: Legend
-- ✅ L2 **chart.trendline** [menu-item] → WO: Trendline
-- ✅ L2 **chart.up-down-bars** [menu-item] → WO: Up/Down Bars
+- ✅ L3 **chart.chart** [control] → WO: insert-chart
+- ✅ L3 **chart.chart-elements** [control] → WO: Chart elements ▾
+- ✅ L3 **chart.edit-data** [control] → WO: chartEditData
+- ✅ L3 **chart.chart-type** [control] → WO: Chart type ▾
+- ✅ L3 **chart.advanced-settings** [control] → WO: chartSettings
+- ✅ L3 **chart.wrapping** [control] → WO: Wrapping
+- ✅ L3 **chart.width** [control] → WO: chart-width-input
+- ✅ L3 **chart.height** [control] → WO: chart-height-input
+- ✅ L3 **chart.3d-rotation** [control] → WO: chart3d
+- ✅ L3 **chart.axes** [menu-item] → WO: Axes
+- ✅ L3 **chart.axis-titles** [menu-item] → WO: Axis Titles
+- ✅ L3 **chart.chart-title** [menu-item] → WO: Chart title
+- ✅ L3 **chart.data-labels** [menu-item] → WO: Data labels
+- ✅ L3 **chart.error-bars** [menu-item] → WO: Error Bars
+- ✅ L3 **chart.legend** [menu-item] → WO: Legend
+- ✅ L3 **chart.trendline** [menu-item] → WO: Trendline
+- ✅ L3 **chart.up-down-bars** [menu-item] → WO: Up/Down Bars
 
 ## review — 16 features (L0:0 L1:3 L3:0)
 - 🔲 L1 **review.add-comment** [control] → WO: add-comment
