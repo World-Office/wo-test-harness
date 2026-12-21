@@ -727,8 +727,194 @@ const lastChart = (arr) => (Array.isArray(arr) ? arr[arr.length - 1] : arr);
       await sleep(300);
     }
 
-    // ── 5. exact restore: reload, verify the model is byte-identical ─────────
-    await page.reload({ waitUntil: "domcontentloaded" });
+    // ── 4b. the chart-bearing BOOT control — which leg acts, isolated ──────
+    // The rows' cycle boots rich-fixture.docx (no chart part in the original), so the
+    // merge drops the GAINED chart part wholesale. This control boots a chart-bearing
+    // package the probe builds into dist/ (the wire's own chart3_fixture_docx shape,
+    // chart A only) and proves, in the browser: (1) the PARSE leg seeds the engine
+    // model from word/charts/chart1.xml on ?doc= boot, (2) the canvas paints the chart,
+    // (3) a save→reparse KEEPS the carrier (the original's part is kept by the merge and
+    // the edited rels' chart rel target now EXISTS in the original), (4) a REAL reload
+    // re-seeds byte-identical — and (5) an EDIT to that chart (the axes toggle) is STILL
+    // lost, because the merge keeps the ORIGINAL part's bytes, not the model's. Together:
+    // the parse leg acts; the merge's gained-part bridge is the only missing piece.
+    const bootDocName = "wo-chart3-boot.docx";
+    const chartPart = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <c:chart>
+    <c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:r><a:t>Sales</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title>
+    <c:plotArea><c:layout/>
+      <c:barChart><c:barDir val="col"/><c:grouping val="clustered"/><c:varyColors val="0"/>
+        <c:ser><c:idx val="0"/><c:order val="0"/><c:tx><c:strRef><c:f>Sheet1!$B$1</c:f><c:strCache><c:ptCount val="1"/><c:pt idx="0"><c:v>North</c:v></c:pt></c:strCache></c:strRef></c:tx>
+          <c:cat><c:strRef><c:f>Sheet1!$A$2:$A$4</c:f><c:strCache><c:ptCount val="3"/><c:pt idx="0"><c:v>Q1</c:v></c:pt><c:pt idx="1"><c:v>Q2</c:v></c:pt><c:pt idx="2"><c:v>Q3</c:v></c:pt></c:strCache></c:strRef></c:cat>
+          <c:val><c:numRef><c:f>Sheet1!$B$2:$B$4</c:f><c:numCache><c:formatCode>General</c:formatCode><c:ptCount val="3"/><c:pt idx="0"><c:v>1.5</c:v></c:pt><c:pt idx="1"><c:v>2</c:v></c:pt><c:pt idx="2"><c:v>3.5</c:v></c:pt></c:numCache></c:numRef></c:val>
+        </c:ser>
+        <c:gapWidth val="150"/><c:axId val="111"/><c:axId val="222"/>
+      </c:barChart>
+      <c:catAx><c:axId val="111"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="b"/><c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:r><a:t>Quarter</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:crossAx val="222"/></c:catAx>
+      <c:valAx><c:axId val="222"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="l"/><c:crossAx val="111"/></c:valAx>
+    </c:plotArea>
+    <c:legend><c:legendPos val="r"/><c:overlay val="0"/></c:legend>
+    <c:plotVisOnly val="1"/>
+  </c:chart>
+</c:chartSpace>`;
+    const bootDocument = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart">
+  <w:body>
+    <w:p><w:r><w:t>Before the chart.</w:t></w:r></w:p>
+    <w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing>
+      <wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+        <wp:simplePos x="0" y="0"/>
+        <wp:positionH relativeFrom="column"><wp:align>right</wp:align></wp:positionH>
+        <wp:positionV relativeFrom="paragraph"><wp:posOffset>9525</wp:posOffset></wp:positionV>
+        <wp:extent cx="5486400" cy="3200400"/>
+        <wp:effectExtent l="0" t="0" r="0" b="0"/>
+        <wp:wrapTopAndBottom/>
+        <wp:docPr id="1" name="Chart 1"/>
+        <a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart r:id="rId4"/></a:graphicData></a:graphic>
+      </wp:anchor>
+    </w:drawing></w:r></w:p>
+    <w:p><w:r><w:t>After the chart.</w:t></w:r></w:p>
+    <w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr>
+  </w:body>
+</w:document>`;
+    const bootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+  <Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart" Target="charts/chart1.xml"/>
+</Relationships>`;
+    const bootTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+  <Override PartName="/word/charts/chart1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>
+</Types>`;
+    try {
+      // zip it with the box's python3 (stdlib zipfile — no new node deps)
+      execFileSync("/usr/bin/python3", ["-c", `
+import json, sys, zipfile
+parts = json.load(sys.stdin)
+with zipfile.ZipFile(${JSON.stringify(path.join(DIST, bootDocName))}, "w", zipfile.ZIP_DEFLATED) as z:
+    for name, data in parts:
+        z.writestr(name, data)
+`], { input: JSON.stringify([
+        ["[Content_Types].xml", bootTypes],
+        ["word/document.xml", bootDocument],
+        ["word/_rels/document.xml.rels", bootRels],
+        ["word/charts/chart1.xml", chartPart],
+      ]), stdio: ["pipe", "pipe", "pipe"] });
+      const bootUrl = BASE + "?doc=" + bootDocName;
+      await page.goto(bootUrl, { waitUntil: "domcontentloaded", timeout: 45000 });
+      await waitReady();
+      await page.evaluate(() => window.woSetEditMode(true));
+      await sleep(900);
+      const bootChartModel = await model();
+      const bootChartCharts = chartsOfModel(bootChartModel);
+      const carrier = Array.isArray(bootChartCharts) ? bootChartCharts[0] : undefined;
+      const bootChartPng = await bitmapStable(0);
+      const painted = bootChartPng.png !== bootPng; // vs the fixture boot's chart-less page 0
+      // the save seam on THIS document (its original package carries the chart part)
+      const savedCarrierRaw = await page.evaluate(() =>
+        window.woProbe ? window.woProbe("list-roundtrip") : "no woProbe");
+      const savedCarrier = chartsOfModel(savedCarrierRaw);
+      const savedC = Array.isArray(savedCarrier) ? savedCarrier[0] : undefined;
+      const carrierKeys = ["chart_type", "title", "series", "categories", "show_title",
+        "show_legend", "show_axes", "show_data_labels", "legend_position", "axis_title",
+        "wrap_mode", "width_emu", "height_emu"];
+      const keptCarrier = {}, lostCarrier = {};
+      for (const k of carrierKeys) {
+        const a = JSON.stringify((carrier || {})[k]) ?? "«absent»";
+        const b = JSON.stringify((savedC || {})[k]) ?? "«absent»";
+        if (a === b) keptCarrier[k] = true; else lostCarrier[k] = { boot: (carrier || {})[k], saved: (savedC || {})[k] };
+      }
+      const carrierSurvives = savedC !== undefined && Object.keys(lostCarrier).length === 0;
+      // a REAL reload of the same boot doc: byte-identical re-seed?
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await waitReady();
+      await page.evaluate(() => window.woSetEditMode(true));
+      await sleep(900);
+      const reloadChartModel = await model();
+      const reloadChartPng = await bitmap(0);
+      const reseeds = reloadChartModel === bootChartModel && reloadChartPng === bootChartPng.png;
+      results["control.chart-docx-boot"] = entry({
+        mutated: !!(carrier && Array.isArray(bootChartCharts) && bootChartCharts.length > 0),
+        survives: carrierSurvives && reseeds,
+        control: "the PARSE leg + boot half, isolated: a chart-bearing package (probe-built, the wire's chart3_fixture_docx shape) booted ?doc=" +
+          bootDocName + " — the ONLY way a chart's part can be 'saved' on this build is one the ORIGINAL package already carries",
+        pre: { charts: bootChartCharts, painted },
+        post: { charts: chartsOfModel(reloadChartModel), reloadByteIdentical: reloadChartModel === bootChartModel,
+          pixelsIdentical: reloadChartPng === bootChartPng.png },
+        saved: savedC || undefined,
+        subjectKeys: carrierKeys, kept: Object.keys(keptCarrier), lost: lostCarrier,
+        saveSeam: { seam: SAVE_SEAM, savedCharts: Array.isArray(savedCarrier) ? savedCarrier.length : savedCarrier },
+        evidence: cutLong(PROBE_TAG + " BOOT CONTROL (which leg acts, isolated): the probe wrote a chart-bearing package into dist/ as " + bootDocName +
+          " (the wire's own chart3_fixture_docx shape: one anchored c:barChart, title 'Sales', series North [1.5,2,3.5], cats Q1–Q3, legend right — hand-built by the probe, NOT a save product; the app cannot hand saved bytes out on this build) and booted ?doc=" + bootDocName +
+          " — the PARSE LEG ACTS IN THE BROWSER: woProbe('model') carries charts[0] " + JSON.stringify(carrier).slice(0, 220) +
+          ", and the canvas " + (painted ? "REPAINTED vs the chart-less fixture boot: the chart is PAINTED" : "did NOT change vs the fixture boot?!") +
+          "; THEN the save seam on THIS document (whose ORIGINAL package carries word/charts/chart1.xml) keeps the carrier: " +
+          (carrierSurvives ? "all subject keys " + carrierKeys.join("/") + " kept across the save→reparse" : "LOST: " + JSON.stringify(lostCarrier).slice(0, 260)) +
+          " — exactly as the merge predicts: the ORIGINAL part is kept verbatim (so the carrier's part-level fields ride the ORIGINAL's bytes) and the edited anchor (document.xml, replaced wholesale by the merge) carries wrap/extent" +
+          "; THEN a REAL page.reload() of the same ?doc boot re-seeds " + (reseeds ? "byte-identical (model AND pixels) — the boot→load cycle is stable" : "a DIFFERENT model/pixels: " + firstDiff(bootChartModel, reloadChartModel)) +
+          ". READ WITH the rows: the parse leg and the boot half are PROVEN; what the rows lost is only the merge's GAINED-part bridge (a chart part the session created)."),
+      });
+      console.log("  [C] control.chart-docx-boot  carrier survives=" + carrierSurvives + " reseeds=" + reseeds +
+        " painted=" + painted);
+
+      // the EDIT half on the same boot doc: select the chart (the host hook — the boot
+      // path selects nothing, unlike #insert-chart's fresh-insert selection; the
+      // canvas click on the chart's rect is the recorded fallback) and toggle axes —
+      // the merge keeps the ORIGINAL part, so the flip must be lost even though the
+      // carrier survives.
+      await page.evaluate(() => window.woSetChartSelected ? window.woSetChartSelected(true) : null);
+      await sleep(400);
+      await ensureTab("chart-design").catch(() => {});
+      if (!(await tabPresent())) {
+        const pt = await chartPoint();
+        if (pt) { await page.mouse.click(pt.x, pt.y); await sleep(500); }
+        await ensureTab("chart-design").catch(() => {});
+      }
+      await sleep(300);
+      const menu = await openChecklist();
+      let editLost = null, editStatus = null, editPre = null, editSaved = null;
+      if (menu.visible && (menu.items || []).some((x) => x.token === "axes")) {
+        const flip = await checklistClick("axes");
+        await sleep(800);
+        editStatus = await statusSettled();
+        const liveCharts = chartsOfModel(await model());
+        editPre = Array.isArray(liveCharts) ? liveCharts[0] : liveCharts;
+        const savedAfterEditRaw = await page.evaluate(() =>
+          window.woProbe ? window.woProbe("list-roundtrip") : "no woProbe");
+        const savedAfterEdit = chartsOfModel(savedAfterEditRaw);
+        editSaved = Array.isArray(savedAfterEdit) ? savedAfterEdit[0] : savedAfterEdit;
+        editLost = !!(editPre && editSaved && editPre.show_axes !== editSaved.show_axes);
+      }
+      results["control.chart-docx-edit-loss"] = entry({
+        mutated: !!(editPre && editSaved && editPre.show_axes !== editSaved.show_axes),
+        survives: false, // the claim under test: the EDIT persists — it does not
+        control: "the EDIT half on the chart-bearing boot: a real axes toggle is lost by the save→reparse (the merge keeps the ORIGINAL part's bytes)",
+        pre: editPre, post: editSaved,
+        evidence: cutLong(PROBE_TAG + " EDIT-LOSS CONTROL (on the " + bootDocName + " boot, chart part carried by the ORIGINAL package): opened the checklist (" +
+          (menu.visible ? "open" : "DID NOT OPEN") + ") and clicked [data-item=axes] — status '" + editStatus + "'; the LIVE model flipped show_axes " +
+          (editPre && editPre.show_axes) + "→" + (editSaved && editSaved.show_axes) + " (MUTATED), but the save→reparse reads show_axes " +
+          (editSaved && editSaved.show_axes) + " — " + (editLost
+            ? "the EDIT IS LOST: the merge kept the ORIGINAL word/charts/chart1.xml verbatim, so the model's flipped flag never reaches the saved package; the wire's serialize leg never gets to write this chart (for the app's real save the carrier chart is not the model's chart)"
+            : "UNEXPECTED: the flip survived — the merge carried the edited part?!") +
+          ". This is the row-level story in isolation: carrier survives (boot control), edits do not (every chart.* row) — until merge_document_xml gains the chart-parts bridge."),
+      });
+      console.log("  [C] control.chart-docx-edit-loss  edit lost=" + editLost);
+    } catch (bootErr) {
+      results["control.chart-docx-boot"] = entry({
+        evidence: cutLong(PROBE_TAG + " BOOT CONTROL: THREW — " + String(bootErr).slice(0, 240)),
+      });
+      console.log("  [C] control.chart-docx-boot THREW", String(bootErr).slice(0, 120));
+    }
+
+    // ── 5. exact restore: back to the fixture boot, verify byte-identity ────
+    // (the boot control left the page on ?doc=wo-chart3-boot.docx — navigate back)
+    await page.goto(BASE + (fixtureName ? "?doc=" + fixtureName : ""), {
+      waitUntil: "domcontentloaded", timeout: 45000,
+    });
     await waitReady();
     await page.evaluate(() => window.woSetEditMode(true));
     await sleep(800);
