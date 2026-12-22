@@ -962,6 +962,74 @@ persists). `reloadIdentityControl` + the final reload are byte-identical
    before/after screenshot pair can differ by phase (the probe takes two
    pre-frames 420 ms apart).
 
+## Ctx2 acts probe — all 115 ctx rows measured on the X-CTX2-WIRE build
+(wo-ctx-menus-2, X-CTX2-PROBE 2026-12-22)
+
+Probe `census/census/census-ctx2-acts.cjs` (chart2's env interface:
+WO_SERVER_REPO / OUT / WO_CTX2_ACTS_COPY / WO_CTX2_ACTS_SKIP_BUILD=1 / a
+picked port; fuser -k in the finally). Artifact
+`census/census/census-ctx2-acts.json` + harness copy
+`tests/parity/ctx2-acts-results.json`: 118 entries (115 ledger ctx rows + 3
+selection-preserved clipboard variants), every one `via: "wo-ctx2-wire acts
+phase (local build)"`, verdict mutated|dialog|noop|unshipped, ≥40-char
+evidence. Measured on the LOCAL build of the WIRE merge (server-leptos-port
+@ 13153f4ed, distNewerThanHead true) served on the box's LAN IP — NOT
+127.0.0.1: loopback is a secure context and would silently drop the
+clipboard honest-noop register (navigator.clipboard measured UNDEFINED on
+the insecure http origin).
+
+Verdicts (25 act): mutated 18 — the align quartet (alignLeft/Center/Right +
+alignJustify, quoted paragraph-properties deltas), pageBreak, keepLines,
+the 8 chartElements toggles (each flag flips, quoted; ctx.gridlines rides
+the Axes toggle — the engine has no gridlines flag, context_menu.rs names
+the row), sendToBackground + bringToForeground (2-chart z-order, the
+inverse restores baseline bytes), top-and-bottom (wrap_mode
+square→top-and-bottom), in-line-with-text (square→none);
+dialog 7 — paragraphSettings (#dialog-paragraph), link (#dialog-link),
+addComment (#ops-comments), insertCaption (the fields panel), editHeader
+(the headers panel), acceptChange/rejectChange (the #ops-revisions panel:
+"no change at the caret — the review panel lists 1 of them"; the
+track-changes seed put the revision off-caret — the op is the gate, the
+panel is the honest answer);
+noop 19 with the mechanism named — the clipboard trio (navigator.clipboard
+undefined on insecure http; the dispatch THROWS before any engine call;
+the selection-preserved variants prove the collapse is the real
+right-click's mousedown, not the menu), printSelection + formattingAsStyle
+(the UNAVAILABLE register, verbatim status), editChartData ("ok (the data
+table holds … the chart's own, read back)" — bare dispatch = a read, no
+delta), chartDataTable (a read, said to be one), square + tight (the
+carrier is already square; tight LANDS as the square wrap — ops::chart
+says so), mergeShapes + bringForward + sendBackward (the engine answers
+ok on one/no shape with no delta — honest ok-no-op), the distribute
+quartet (the engine's own Err: "needs at least two selected objects —
+1 selected");
+unshipped 74 — each with the live menu enumeration (22 text rows, 20
+object rows, captured this run), a run-time grep of the op token over the
+server src (files + first file:line), and the X-CTX2-WIRE deferral
+category.
+
+THE OCCLUSION FINDING: `#statusbar` is a fixed 32px bottom bar, and
+`clamp_to_viewport` reserves the viewport, not the chrome — at a 1000px
+viewport the OBJECT menu's LAST row (chartWrapping:top-and-bottom, centre
+[895,984]) sits UNDER the statusbar and no user can click it (hit-test
+named the covering element; the checked Playwright click times out). The
+probe re-seeds fresh at 1600x1400, where the same real checked click
+dispatches and mutates — that dispatch is the recorded measurement, the
+occlusion is IN the evidence. App-side fix (clamp should subtract the
+chrome height) is a WIRE backlog item, not a probe concern. The text
+menu's last row (ai-assistant, ~987) is likewise covered but has no
+ledger row.
+
+Traps for re-runs: the probe's per-row restore is the verified RELOAD (a
+menu mutation is NOT on the engine undo stack — the 2026-12-15 finding;
+undo presses delete seed characters); the final reload is verified
+byte-identical to the boot model AND pixels; one trunk build (~1 min
+incremental) with RUSTUP_HOME/CARGO_HOME pinned or the dist predates HEAD
+and distNewerThanHead flags it; ledger keys are asserted against
+census/ledger/ledger.json at run time (drift logged); do NOT force-click
+a covered row — the fallback dispatch lands on the canvas and the status
+reads 'click ok', polluting the measurement (measured once, removed).
+
 ## When a gate is red — triage order
 
 0. exit 2 / a `gate:` line / no `PARITY` line at all → the gate did not
