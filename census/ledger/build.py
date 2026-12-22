@@ -2049,15 +2049,14 @@ print("  word-dom gate-flows merge: %s at L%d (parity %s %d/%d, gaps %d; suite "
                                  _wf_s["flows"]))
 
 # ---------------------------------------------------------------- report
-by_cluster = defaultdict(lambda: {"L0": 0, "L1": 0, "L2": 0, "L3": 0, "L4": 0, "rows": []})
-for row in ledger.values():
-    c = by_cluster[row["cluster"]]
-    lvl = "L" + str(row["level"])
-    c[lvl] += 1
-    c["rows"].append(row)
-
-tot = {k: sum(v[k] for v in by_cluster.values()) for k in ["L0", "L1", "L2", "L3", "L4"]}
-
+# X-CTX2-LEDGER (the totals-field skew): the by_cluster/tot aggregation used
+# to sit HERE — BEFORE the acts merges — so ledger.json's `totals` field and
+# the markdown report's cluster headers were a PARTIAL mid-build snapshot
+# (measured: field 226/233/52/33 vs the row scan 232/220/51/41) that could
+# never agree with the features actually written. The aggregation now runs
+# after EVERY merge (see the "totals-truth" block just before `out`), and
+# coverage-check.py keeps the field == row-scan equality honest from the
+# committed artifact side.
 # Loud guard (T-002): the manual-6b heading rows must survive EVERY rebuild,
 # at L3 (roundtrip-proven) — not merely exist. If census-shortcuts/census-wo-deep
 # schema changes, 6b is edited, or a roundtrip recapture drops the applyHeadingN
@@ -3296,6 +3295,140 @@ print("  chart3 acts merge (wo-chart3-wire, the round-trip tier): %d rows "
       "the app's own serialize_document → dist/<saved>.docx → ?doc= boot"
       % (_c3_promoted, _c3_promoted - _c3_from_l1, _c3_from_l1,
          _c3_confirmed, _c3_rejigged))
+
+# X-CTX2-LEDGER — the ctx cluster's OWN acts phase (wo-ctx-menus-2). The
+# X-CTX2-WIRE merge took the live #ctx-menu from the 11 CtxItem::Cmd rows to
+# 22 text rows + 20 object rows (the 8 #chart-elements checklist toggles
+# verbatim, the 4 chartWrapping options, justify, merge shapes, accept/reject
+# change, insert caption, edit header — every one onto an EXISTING op), and
+# X-CTX2-PROBE measured ALL 115 ctx.* ledger rows on the local build of that
+# menu (census/census/census-ctx2-acts.json, every entry provenance-tagged
+# "wo-ctx2-wire acts phase (local build)"; 25 act = 18 mutated + 7 dialog,
+# 16 honest noops, 74 unshipped, 3 selection-preserving clipboard variants).
+# Rules (the chart2/chart3 RE-JUDGE, applied to the ctx cluster):
+#   * mutated/dialog → L2 (a row already at L2 keeps it and still carries the
+#     fresh measurement — the align trio and the Arrange rows already ship
+#     since X-CTX-WIRE; their rows must say the fresh probe re-proved them).
+#   * noop/unshipped → level kept with the MEASURED reason, REPLACING the 66
+#     empty rows' silence AND the 33 stale "WO surface elsewhere: leptos
+#     #ctx-menu does not ship this (menu ships 11: …)" placeholders — the
+#     menu ships 42 rows now, so that claim is false on its face. The line
+#     keeps the probe's own register naming: the clipboard trio's
+#     secure-context blocker (navigator.clipboard UNDEFINED on the insecure
+#     http origin — measured, kept as THE reason), the UNAVAILABLE register
+#     (printSelection, formattingAsStyle — the engine has no such op), the
+#     distribute quartet's engine Err ("needs at least two selected
+#     objects"), and the ok-no-delta register (mergeShapes / z-order pair /
+#     the two chart-data reads / the two wrap rows landing on the
+#     already-square carrier). An honest noop never becomes an "act": L2
+#     stays the mutated-or-dialog tier (the chart2 rule for the same shape).
+#   * variant:ctx:* entries (the selection-preserving opener) ride onto their
+#     bare row — they refine the clipboard trio's register, never promote.
+#   * no level drops, no row count change: this merge only touches rows the
+#     probe measured, and only upwards or level-kept.
+_cx2acts = _load_acts(HERE / "../census/census-ctx2-acts.json", "wo-ctx2-wire",
+                      "census-ctx2-acts.cjs")
+
+def _merge_ctx2(results, tag, label, cap=1000):
+    """The ctx cluster's acts merge + RE-JUDGE (X-CTX2-LEDGER). Returns
+    (promoted, kept, noops, unshipped, variants). cap=1000 is deliberately
+    no effective cap (the longest entry is 861 chars): the line must carry
+    the menu item dispatch, the QUOTED model diff or the dialog selector —
+    the very proof the L2 claim rests on — and the noop/unshipped lines must
+    keep their register naming (the secure-context blocker, the UNAVAILABLE
+    register, the engine Err, the live-menu enumeration + ops grep)."""
+    promoted = kept = noops = unshipped = variants = 0
+    for fid, hit in sorted(results.items()):
+        if tag not in str(hit.get("via") or ""):
+            continue  # provenance gate: an untagged entry is not this probe's
+        eff = _acts_effect(hit, tag, cap)
+        if fid.startswith("variant:"):
+            # selection-preserving opener variants of the clipboard trio: the
+            # dispatch still dies on the secure-context blocker — the register
+            # rides onto the bare row, never promotes it
+            _bare = fid[len("variant:"):].split("--", 1)[0]
+            if ledger.get(_bare):
+                ledger[_bare].setdefault("evidence", []).append(
+                    "measured noop (level kept; %s, selection-preserving "
+                    "variant — the collapse is the real right-click's "
+                    "mousedown, not the menu): %s" % (label, eff))
+                variants += 1
+            continue
+        row = ledger.get(fid)
+        if row is None:
+            continue
+        # RE-JUDGE: drop this probe's own older lines (idempotent rebuilds)
+        # AND the stale "#ctx-menu does not ship this (menu ships 11: …)"
+        # placeholders — the live menu ships 42 rows now, and a stale reason
+        # next to a live measurement is a lie about a measurement that has
+        # since been made (the chart3 rule).
+        if row.get("evidence"):
+            _old_ev = row["evidence"]
+            _kept_ev = [e for e in _old_ev
+                        if "wo-ctx2-wire census-ctx2-acts artifact" not in str(e)
+                        and "#ctx-menu does not ship this" not in str(e)
+                        and not ("surface elsewhere" in str(e)
+                                 and "#ctx-menu" in str(e))]
+            if len(_kept_ev) != len(_old_ev):
+                row["evidence"] = _kept_ev
+        if hit.get("mutated") or hit.get("dialog"):
+            if (row.get("level") or 0) >= 2:
+                row.setdefault("evidence", []).append(
+                    "L2 acts ok [ctx2]: %s (wo-ctx2-wire census-ctx2-acts "
+                    "artifact; the row already carried L2 — level kept, the "
+                    "fresh measurement re-proves it)" % eff)
+                kept += 1
+                continue
+            _prev = row.get("level")
+            row["level"] = 2
+            row.setdefault("evidence", []).append(
+                "L2 acts ok [ctx2]: %s (wo-ctx2-wire census-ctx2-acts artifact)"
+                % eff)
+            print("  ctx2 acts merge: %s promoted L%d→L2 (mutated=%s dialog=%s)"
+                  % (fid, _prev, bool(hit.get("mutated")),
+                     bool(hit.get("dialog"))))
+            promoted += 1
+        elif hit.get("verdict") == "unshipped":
+            row.setdefault("evidence", []).append(
+                "unshipped, level kept (%s; the live menus enumerated this "
+                "run ship no row for it — the enumeration + ops grep + "
+                "deferral register are on the line): %s" % (label, eff))
+            unshipped += 1
+        else:
+            row.setdefault("evidence", []).append(
+                "measured noop (level kept; %s): %s" % (label, eff))
+            noops += 1
+    return promoted, kept, noops, unshipped, variants
+
+_cx2_promoted, _cx2_kept, _cx2_noops, _cx2_unshipped, _cx2_variants = \
+    _merge_ctx2(_cx2acts, "wo-ctx2-wire",
+                "wo-ctx2-wire census-ctx2-acts artifact, local leptos build "
+                "@ 13153f4ed (the X-CTX2-WIRE menu: 22 text + 20 object rows)")
+print("  ctx2 acts merge (wo-ctx2-wire, the re-judge): %d rows promoted "
+      "L1→L2 (mutated or dialog on the X-CTX2-WIRE menu), %d rows already "
+      "L2 kept with the fresh measurement (the align trio + the shipped "
+      "Arrange/paragraph rows), %d measured noops (level kept — clipboard "
+      "secure-context trio, UNAVAILABLE pair, distribute quartet, "
+      "ok-no-delta register), %d unshipped (level kept — live-menu "
+      "enumeration + ops grep + deferral register), %d seeded variants; "
+      "the 66 empty reasons and the 33 stale 'does not ship (menu ships "
+      "11)' placeholders are REPLACED by the fresh measured reason"
+      % (_cx2_promoted, _cx2_kept, _cx2_noops, _cx2_unshipped,
+         _cx2_variants))
+
+# ------------------------------------------------------- totals-truth (fixed)
+# X-CTX2-LEDGER: aggregate from the FINAL ledger — after every merge — so the
+# `totals` field equals the row scan exactly (the pre-acts-merge snapshot
+# disagreed with the features written: 226/233/52/33 vs 232/220/51/41). The
+# markdown report's cluster headers below read the same fresh counts.
+by_cluster = defaultdict(lambda: {"L0": 0, "L1": 0, "L2": 0, "L3": 0, "L4": 0, "rows": []})
+for row in ledger.values():
+    c = by_cluster[row["cluster"]]
+    lvl = "L" + str(row["level"])
+    c[lvl] += 1
+    c["rows"].append(row)
+
+tot = {k: sum(v[k] for v in by_cluster.values()) for k in ["L0", "L1", "L2", "L3", "L4"]}
 
 out = HERE / "ledger.json"
 new_ledger = {"version": 1, "generated": __import__("datetime").datetime.now().isoformat(),

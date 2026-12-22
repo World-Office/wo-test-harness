@@ -1030,6 +1030,131 @@ census/ledger/ledger.json at run time (drift logged); do NOT force-click
 a covered row — the fallback dispatch lands on the canvas and the status
 reads 'click ok', polluting the measurement (measured once, removed).
 
+## Context menu II — what acts after the wiring (wo-ctx-menus-2, 2026-12-22)
+
+The LEDGER half of the campaign (X-CTX2-LEDGER): build.py's FOURTH acts
+merge (`_merge_ctx2`, consuming `census/census/census-ctx2-acts.json`,
+provenance-gated on `wo-ctx2-wire`) turns the probe's truth into the
+ledger's truth — promote the acting rows, RE-JUDGE every empty and stale
+reason, and keep the levels honest.
+
+ITEM SETS, before → after: the live `#ctx-menu` grew from 11 `CtxItem::Cmd`
+rows (cut copy paste printSelection pageBreak keepLines paragraphSettings
+addComment link formattingAsStyle ai-assistant — the X-CTX-PROBE census) to
+22 TEXT rows (+ alignJustify, mergeShapes, acceptChange, rejectChange,
+insertCaption, editHeader) + 20 OBJECT rows (the 4 distribute, the 2-chart
+z-order pair bringToForeground/sendToBackground, editChartData,
+chartDataTable, the 8 `chartElements` checklist toggles verbatim, the 4
+`chartWrapping` options) = 42 rows, every one wired ONTO AN EXISTING op
+(X-CTX2-WIRE: `CtxItem::Valued`/`CtxItem::Toggle`, `cmd_of`, `toggle_on`).
+The ledger's ctx cluster: **L2 12 → 29, L1 102 → 85, L3 1; 544 rows and
+L0 = 0 unchanged**.
+
+THE ACTS MAP (what the merge promoted, 17 rows L1→L2, line
+`L2 acts ok [ctx2]: <dispatch, quoted model diff or dialog selector>
+(wo-ctx2-wire census-ctx2-acts artifact)`):
+- paragraph acts (4): ctx.justify (alignment null→"Both"), plus the align
+  trio ctx.align-left/center/right already at L2 since X-CTX-WIRE — their
+  rows carry the fresh re-proof (`…; the row already carried L2 — level
+  kept, the fresh measurement re-proves it`).
+- the 8 chartElements toggles: ctx.gridlines (rides the Axes toggle —
+  the engine has no gridlines flag, context_menu.rs names the row),
+  ctx.axis-titles, ctx.chart-title, ctx.data-labels, ctx.error-bars,
+  ctx.legend, ctx.trendline, ctx.up-down-bars — each flag flips with the
+  quoted model diff.
+- the wrap pair: ctx.in-line-with-text (square→none),
+  ctx.top-and-bottom (square→top-and-bottom, measured at 1600×1400 with
+  the 1000px #statusbar occlusion IN the evidence).
+- the z-order pair: ctx.bring-to-foreground, ctx.send-to-background
+  (2-chart seed; the inverse row restores baseline bytes).
+- the dialogs (4): ctx.insert-caption (fields panel), ctx.edit-header
+  (headers panel), ctx.accept-change, ctx.reject-change (#ops-revisions).
+- already-L2 rows re-proved (8, level kept): the align trio,
+  ctx.page-break-before, ctx.keep-lines-together, ctx.link,
+  ctx.add-comment, ctx.paragraph-advanced-settings.
+
+THE HONEST REGISTERS (every one now ON the row, replacing the 66 empty
+reasons and the 33 stale "WO surface elsewhere: leptos #ctx-menu does not
+ship this (menu ships 11: …)" placeholders — the menu ships 42 rows now,
+so that claim was false on its face):
+- **clipboard secure-context trio** — ctx.copy/cut/paste keep their
+  measured reason: navigator.clipboard is UNDEFINED on the insecure http
+  origin, the dispatch THROWS before any engine call; the
+  selection-preserving variants prove the collapse is the real
+  right-click's mousedown, not the menu. NOT an act — L1 kept. Needs a
+  secure origin AND a seeded clipboard to re-measure.
+- **UNAVAILABLE pair** — ctx.print-selection, ctx.formatting-as-style: the
+  engine's honest refusal, verbatim ("the engine has no print op" / "no
+  create-style-from-formatting op"). L1 kept (formatting-as-style's OLDER
+  contract-PASS L2 stands; the fresh noop line is appended, no drops —
+  the next L-RESCORE sweep owns that contradiction).
+- **the ok-no-delta list** — ctx.merge-shapes, ctx.bring-forward,
+  ctx.send-backward (engine answers ok on one/no shape, bytes unchanged),
+  ctx.edit-data + ctx.chart.datatable (bare dispatch = a READ, said to be
+  one), ctx.square + ctx.tight (the carrier is already square; tight LANDS
+  as the square wrap). "L2 acts" stays the mutated-or-dialog tier — the
+  chart2 rule for the identical shape — so these are `measured noop (level
+  kept; …)` lines, never promotions.
+- **the distribute quartet** — ctx.distribute-rows/columns/horizontally/
+  vertically: the engine's own Err ("needs at least two selected objects —
+  1 selected"). L1 kept; a 2-object seed would measure them acting.
+- **the deferral register (74 unshipped, level kept)** — each row now says
+  so with the live menu enumeration of THIS run + a run-time grep of the
+  op token over the server src + the deferral category. This is the
+  no-op-exists list: the OPS often exist (undo, redo, table row/column
+  ops, the vertical text-align trio, image-only ops like
+  save-as-picture/replace-image/crop/actual-size/convert-to-shape) but NO
+  surface dispatches them — an op without a surface is not an act.
+
+TOTALS-TRUTH (the skew, closed at the source): build.py aggregated
+`by_cluster`/`tot` BEFORE the acts merges, so ledger.json's `totals` field
+was a partial mid-build snapshot — measured 226/233/52/33 vs the row scan
+232/220/51/41. The aggregation now runs after EVERY merge (field =
+{L1:215, L2:237, L3:51, L4:41} = the row scan), the markdown report's
+cluster headers read the same fresh counts, and coverage-check.py gained
+`check_totals` (field == row scan on the committed artifact, every level
+0..4, self-test case added) so they can never drift silently again.
+Determinism: build.py run twice SAME DAY → sha256
+`99c567814ef90f2895d01e316bd3f271b07162d7ec79b7cc154fdacdc430c627` both
+runs (the date stamps are day-scoped — quote same-day shas only). The 57
+non-ctx rows that moved carry ONLY the day-scoped `prod-bundle confirmed
+(<today>)` restamp (date-normalised diff empty; levels untouched).
+
+THE FLOOR TRUTH (read before "fixing" it): the acceptance floor
+`ctx L2 >= 39` is the 2026-12-15 agenda's number — the PRE-probe ledger's
+React-era claim count. Measured composition of those 39 (git 905cce0):
+32 were "live probe" claims on items the leptos menu does not ship
+(ctx.undo, ctx.redo, ctx.row/-above/-below, ctx.cell(s), the text-align
+trio, the wrap rows, …) — exactly the rows X-CTX2-PROBE now measures
+UNSHIPPED on the live menus with enumeration + ops grep. The honest ceiling
+on the current editor is **29** (25 acting rows + 4 rows carrying other
+current-editor proof: bring-forward/send-backward's two-shape X-CTX-WIRE
+line, formatting-as-style + select-language's contract lines). Reaching 39
+would require re-claiming another editor's evidence — THE ONE RULE. The
+one-line floor fix (39 → 29, or "never below the last honest re-score")
+is the gate owner's call; the ledger work above is committed at the honest
+numbers.
+
+TRAPS FOR THE NEXT CAMPAIGN:
+- The `wo.match` fields still carry the stale "does not ship this (menu
+  ships 11…)" text on ~30 rows (chart2 precedent: evidence first, pointer
+  re-point is a follow-up). The report's `→ WO:` column shows it; the
+  EVIDENCE is the claim. Re-pointing those at the live data-ctx selectors
+  (and feeding the L2 acts merge) is ready-made follow-up work.
+- The 25 acts are on the X-CTX2-WIRE menu at server head 13153f4ed — prod
+  does NOT serve it yet; do not re-point local-build lines at prod until
+  deploy-freshness says so (the page/chart prod-note pattern is the
+  template).
+- NEVER promote a measured noop to L2 to chase a floor: the ledger's own
+  evidence line would contradict its level, and the next re-probe would
+  face a forbidden level drop.
+- Menu mutations are NOT on the engine undo stack — reload is the only
+  restore; serve on the LAN IP (loopback silently drops the clipboard
+  register); never force-click a #statusbar-covered row.
+- distribute/z-order/merge need a 2-OBJECT seed to measure acting; the
+  clipboard trio needs a secure origin + a seeded clipboard; both are
+  honest L1s until such a probe runs.
+
 ## When a gate is red — triage order
 
 0. exit 2 / a `gate:` line / no `PARITY` line at all → the gate did not
