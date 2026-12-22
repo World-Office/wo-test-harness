@@ -1260,7 +1260,135 @@ open the menu through the selection-preserving contextmenu-event opener (the rea
 mousedown collapses the selection — the wo-ctx-menus finding); (g) `census/census` is
 gitignored — `git add -f` the probe and the artifact.
 
+## The document survives the save — the L2 tier's persistence verdicts (wo-persist-plane, 2026-12-22)
+
+X-PERSIST-LEDGER turned the persist probe's truth into the ledger's truth:
+`census/ledger/build.py` gained `_merge_persist` (after the ctx2 merge, before
+the totals-truth block), consuming `census/census/census-persist-acts.json`
+gated on `wo-persist-wire`. Result: **544 rows, L0 = 0, L1 215, L2 143,
+L3 145, L4 41; totals == row scan; no level drops; exactly the 230 measured
+rows changed**; 230 rows carry `wo-persist-wire` evidence. Rebuild is
+deterministic: two same-day runs byte-identical
+(ledger `fc5b236e2f910028af125ef8928df5d983d485697326a605b3fd192025b0096a`,
+report `08bf0a437f6d617de5c31caf6db9818e420adec5246b03ae438c6d0a8b370b3d`).
+
+### The family map — 94 rows promoted L2→L3 (`survives`)
+
+Every line reads `L3 roundtrip ok [persist]: docx save→reload keeps the
+mutation (wo-persist-wire census-persist-acts artifact, local leptos build):
+N changed path(s) re-read equal on the reloaded model: <quoted before →
+after>` — the QUOTED model diff is the proof, not the verdict word.
+
+| family | promoted | what the save keeps |
+|---|---|---|
+| ctx | 23 | the whole object/text menu surface that writes the model |
+| page | 23 | margins/size/columns/orientation/breaks — the `w:pgSz`/`w:pgMar` block |
+| insert | 14 | tables, pictures, page/section breaks, symbols |
+| shortcut | 14 | every bound formatting combo (Ctrl+B/I/U, lists, aligns) |
+| formatting | 12 | highlight/font color, bold/italic/underline, shading |
+| review | 3 | the revisions the serializer carries as `w:ins`/`w:del` |
+| references + table | 4 | footnote MARK survives (footnote text does not — see below), TOF field, convert-text-to-table |
+| file | 1 | the document-level ops that write real bytes |
+
+The headline `table.convert-text-to-table` rides out at L3: the L-RESCORE had
+demoted it L3→L0 on STALE React-era roundtrip evidence, the L0 probe re-earned
+L2 (live control + model mutation), and now the persist probe proves the
+convertTextToTable mutation survives the docx save→reload — the fresh
+measurement outranks the stale judgment, both notes stay on the row.
+
+### The honest lost-register — 16 rows stay L2, a documented serializer gap each (the follow-up campaign's seed)
+
+Each line reads `documented serializer gap (level kept; …; the honest false —
+the mutation is real pre-save and gone on the reload; a NAMED FOLLOW-UP for
+the serializer campaign via the lost-register in knowledge/GATES.md, measured
+and recorded, never fixed here): N of M changed path(s) dropped …`. The five
+named gaps, with the quoted diffs:
+
+1. **The HEADER part is never written** (`header: <never> → None` after the
+   reload — `header.blocks[0].*` gone wholesale): `page.watermark`,
+   `ctx.edit-header`, `shortcut.insertpagenumber` (the typed page-number
+   FIELD dies with the part: `fields[0].cached_result: 1 → None`).
+   `footer1.xml` IS carried — the gap is header-shaped only.
+2. **`word/comments.xml` is kept VERBATIM from the original** — a gained
+   comment drops while its anchors survive (`comments[2].author: Current User
+   → None`): `ctx.add-comment`, `review.comment`. A deleted comment
+   resurrects and the anchor re-dates (`comments[0].author: Grace Hopper →
+   Ada Lovelace` — the ORIGINAL comment read back): `review.delete`. The
+   resolved flag is not serialized (`comments[0].resolved: True → False`):
+   `review.resolve`.
+3. **`settings.*` mutations are not serialized** (`settings.track_changes:
+   True → None`): `review.display-mode`, `statusbar.btn-doc-review`;
+   (`settings.auto_hyphenation: True → None`,
+   `settings.do_not_hyphenate_caps: True → None`): `page.automatic`,
+   `page.hyphenation-options`, `page.none`. The theme dies with them
+   (`theme.colors.accent1: #2E5C8A → None`): `page.colors`.
+4. **`word/footnotes.xml` is not written** — `references.footnote`:
+   `footnotes_raw: <?xml … <w:footnotes … → None` (the footnote TEXT drops;
+   the reference mark survives).
+5. **A TOC field's `cached_result` does not re-parse once it carries
+   hyperlinks** (`blocks[1].fields[0].cached_result: "First chapter\nSecond
+   chapter" → None`): `table.table-of-contents`, `table.update-table` (the
+   refresh's result is cached in the field, the cache is what dies).
+
+### The session-state register — 120 rows stay L2 because the op never writes the document model
+
+Each line reads `measured session-state (level kept; …): the op never writes
+the document model — woProbe('model') byte-identical across the op
+(<seed> B seed = <post> B post); the save→reload reboot reads the same
+document back — the op lives in the session, not the file (register: …)`.
+By register: 84 view-state/keydown-surface (the shortcut tier whose combo
+answered without a document delta — zoom, view modes, statusbar readouts),
+23 no-document-delta (the op answered ok, the model refused to move),
+7 view-state/read-only surface, 2 op-refused (`page.page-color`'s engine
+refusal is quoted on the line), 4 unshipped (the affordance register says
+so on the line). A session-state verdict is not a failure — it is the
+correct tier: the control.zoom-session-state control proves the category.
+
+### The control row's proof (why the register is honest)
+
+* `control.zoom-session-state` (FIRST entry): zoom 100→110%, model
+  byte-identical, reboot at 100% — session state is NEVER in the file.
+* `control.pure-reload`: typed text, NO save, bare reload → dropped — a
+  reboot without the save leg loses everything.
+* `control.seed-roundtrip`: typed text THROUGH the lane → reboot → carried —
+  the lane is real, so every `lost` verdict above is the SERIALIZER's, not
+  the lane's.
+
+### Traps for the next campaign
+
+1. **The roundtrip stale-evidence pass must never see this lane.** Its key
+   extractor reads `roundtrip ok [<key>]` and checks the key against
+   roundtrip.cjs's probe keys — `persist` is never one, so the pass would
+   inflate every persist-L3 row to L3 "pending a drivable probe" and append
+   `L3 evidence STALE (… probes ['persist'] …)`. The note then PERPETUATES
+   itself (the note line matches on the next rebuild, and a polluted note can
+   fold `persist` into a merged probe list — `table.convert-text-to-table`
+   measured it). `build.py` now filters `wo-persist-wire` lines and
+   `probes ['persist']` notes out of the pass AND drops `persist` from any
+   extracted key list. If you add a lane whose lines contain "roundtrip",
+   teach the stale pass its tag the same day.
+2. **Promote only on `verdict`, and only from L2.** The probe entries carry
+   `verdict: survives|lost|session-state` — there is NO boolean `survives`
+   field (a `bool(hit.get("survives"))` print reads False on a surviving
+   row). L3/L4 rows keep their level (no drops); the z-order pair
+   (`ctx.bring-to-foreground` / `ctx.send-to-background`) mutates with an
+   EMPTY `diff.keys` — their line falls back to the probe's own evidence.
+3. **`lostDetail` entries may lack `preSave`** (`header: {reloaded: None}` —
+   the whole part is never written, so there is no pre-save value to quote);
+   the line says "never written on the reload" for those, don't invent a
+   before-value.
+4. **Byte-identity is day-scoped, not second-scoped.** The T-005 pass keeps
+   the committed `generated` stamp when the strip-`generated` comparison is
+   equal — so "two runs byte-identical" means compare the sha of
+   `ledger.json` across runs with the tree otherwise clean; the first run
+   after ANY merge-shape change is the only one allowed to dirty it.
+5. **The lost-register is a SEED, not a defect list to fix in a ledger
+   merge.** Fixing header/comments/settings serialization changes the
+   engine, then the probe re-runs, then the ledger re-judges — never the
+   reverse order. The 16 rows above are the follow-up campaign's contract.
+
 ## When a gate is red — triage order
+
 
 0. exit 2 / a `gate:` line / no `PARITY` line at all → the gate did not
    START, it did not fail: bare `python3` hitting legion's broken shim,
