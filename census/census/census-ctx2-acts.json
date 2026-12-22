@@ -1,0 +1,1613 @@
+{
+  "probe": "census/census/census-ctx2-acts.cjs",
+  "via": "wo-ctx2-wire acts phase (local build)",
+  "generated": "2026-12-22T08:13:24.636Z",
+  "repo": "/home/weiss/git/World-Office/server-leptos-port",
+  "head": "13153f4ed038b27626f835b56778a6b7858635be",
+  "headCommitTime": "2026-12-22T07:23:03.000Z",
+  "build": {
+    "skipped": true,
+    "head": "13153f4ed038b27626f835b56778a6b7858635be",
+    "wasm": "wo-ribbon-leptos-ef1705a698d5d5a8_bg.wasm",
+    "wasmBytes": 7990222,
+    "js": "wo-ribbon-leptos-812e8bd60b788f2e.js",
+    "jsBytes": 191201,
+    "distMtime": "2026-12-22T07:29:08.000Z",
+    "headCommitTime": "2026-12-22T07:23:03.000Z",
+    "distNewerThanHead": true
+  },
+  "fixture": "rich-fixture.docx",
+  "boot": {
+    "modelBytes": 37270,
+    "origin": "http://192.168.0.42:43325/",
+    "insecureHttpClipboard": true
+  },
+  "liveMenus": {
+    "text": {
+      "rows": 22,
+      "dataCtx": "cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant"
+    },
+    "object": {
+      "rows": 20,
+      "dataMenu": "object",
+      "dataCtx": "distributeHorizontally,distributeVertically,distributeRows,distributeColumns,bringToForeground,sendToBackground,editChartData,chartDataTable,chartElements:axes,chartElements:axis-titles,chartElements:title,chartElements:data-labels,chartElements:error-bars,chartElements:legend,chartElements:trendline,chartElements:up-down-bars,chartWrapping:inline,chartWrapping:square,chartWrapping:tight,chartWrapping:top-and-bottom"
+    }
+  },
+  "ledgerDrift": [],
+  "openers": {
+    "realRightClick": 41,
+    "contextmenuEvent": 0
+  },
+  "pageErrors": [
+    "TypeError: Cannot read properties of undefined (reading 'writeText')",
+    "TypeError: Cannot read properties of undefined (reading 'readText')",
+    "TypeError: Cannot read properties of undefined (reading 'readText')",
+    "TypeError: Cannot read properties of undefined (reading 'writeText')"
+  ],
+  "pageErrorsNote": "every recorded page error is the app's own handler answering the clipboard secure-context blocker on the insecure http origin (the X-CTX-PROBE finding, re-measured); the probe's own actions (seeds, opens, dispatches, reads) added none",
+  "finalReloadIdentity": {
+    "model": true,
+    "pixels": true
+  },
+  "results": {
+    "ctx.insert-caption": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "dialog",
+      "mutated": false,
+      "dialog": true,
+      "status": "insertCaption ok (type the caption)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=insertCaption] (Insert caption) opened a surface (model byte-unchanged): ops-fields, field-value, field-apply — status 'insertCaption ok (type the caption)' (opened by real right-click)"
+    },
+    "ctx.save-as-picture": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"saveAsPicture\",\"save-as-picture\"] over the server src (441 files): saveAsPicture=0 save-as-picture=0 — no op exists; X-CTX2-WIRE defers it: no image-editing ops (module doc deferral)"
+    },
+    "ctx.align-left": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "alignLeft ok",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=alignLeft] (Align left) MUTATED the model — '\":\"paragraph\",\"properties\":{\"alignment\":null,\"bidi\":false,\"contextual_spacing\":false,\"ilvl\":null,\"in' -> '\":\"paragraph\",\"properties\":{\"alignment\":\"Left\",\"bidi\":false,\"contextual_spacing\":false,\"ilvl\":null,\"' — status 'alignLeft ok' (opened by real right-click)"
+    },
+    "ctx.align-center": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "alignCenter ok",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=alignCenter] (Align center) MUTATED the model — '\":\"paragraph\",\"properties\":{\"alignment\":null,\"bidi\":false,\"contextual_spacing\":false,\"ilvl\":null,\"in' -> '\":\"paragraph\",\"properties\":{\"alignment\":\"Center\",\"bidi\":false,\"contextual_spacing\":false,\"ilvl\":null' — status 'alignCenter ok' (opened by real right-click)"
+    },
+    "ctx.align-right": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "alignRight ok",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=alignRight] (Align right) MUTATED the model — '\":\"paragraph\",\"properties\":{\"alignment\":null,\"bidi\":false,\"contextual_spacing\":false,\"ilvl\":null,\"in' -> '\":\"paragraph\",\"properties\":{\"alignment\":\"Right\",\"bidi\":false,\"contextual_spacing\":false,\"ilvl\":null,' — status 'alignRight ok' (opened by real right-click)"
+    },
+    "ctx.align-top": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"alignTop\",\"align-top\",\"alignShapes\",\"align-shapes\"] over the server src (441 files): alignTop=0 align-top=0 alignShapes=0 align-shapes=3 — first hit apps/web/apps/ribbon-leptos/src/ribbon/context_menu.rs:57; X-CTX2-WIRE defers it: vertical align: align-shapes is a value of the Layout select, no vertical op for a caret (module doc)"
+    },
+    "ctx.align-middle": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"alignMiddle\",\"align-middle\",\"alignShapes\",\"align-shapes\"] over the server src (441 files): alignMiddle=0 align-middle=0 alignShapes=0 align-shapes=3 — first hit apps/web/apps/ribbon-leptos/src/ribbon/context_menu.rs:57; X-CTX2-WIRE defers it: vertical align: align-shapes is a value of the Layout select, no vertical op for a caret (module doc)"
+    },
+    "ctx.align-bottom": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"alignBottom\",\"align-bottom\",\"alignShapes\",\"align-shapes\"] over the server src (441 files): alignBottom=0 align-bottom=0 alignShapes=0 align-shapes=3 — first hit apps/web/apps/ribbon-leptos/src/ribbon/context_menu.rs:57; X-CTX2-WIRE defers it: vertical align: align-shapes is a value of the Layout select, no vertical op for a caret (module doc)"
+    },
+    "ctx.distribute-horizontally": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "status": "distributeHorizontally failed — distribute needs at least two selected objects — 1 selected (one chart)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=distributeHorizontally] (Distribute horizontally) honest noop — status 'distributeHorizontally failed — distribute needs at least two selected objects — 1 selected (one chart)', model byte-unchanged — flags {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1} (fresh carrier {\"n\":1,\"sel\":true}), measured, not assumed"
+    },
+    "ctx.distribute-vertically": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "status": "distributeVertically failed — distribute needs at least two selected objects — 1 selected (one chart)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=distributeVertically] (Distribute vertically) honest noop — status 'distributeVertically failed — distribute needs at least two selected objects — 1 selected (one chart)', model byte-unchanged — flags {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1} (fresh carrier {\"n\":1,\"sel\":true}), measured, not assumed"
+    },
+    "ctx.merge-shapes": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "status": "mergeShapes ok (merged the selected shapes into one shape)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=mergeShapes] (Merge shapes) honest noop — status 'mergeShapes ok (merged the selected shapes into one shape)', model byte-unchanged, chrome unchanged (measured) (opened by real right-click)"
+    },
+    "ctx.axis-titles": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "chartElements ok (the chart's axis titles switched on — carried by the chart model; the renderer paints no axis titles yet)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=chartElements:axis-titles] (Axis Titles, aria-checked=false) MUTATED the model — ']}],\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show' -> ']}],\"show_axes\":true,\"show_axis_titles\":true,\"show_data_labels\":false,\"show_error_bars\":false,\"show_' — status 'chartElements ok (the chart's axis titles switched on — carried by the chart model; the renderer paints no axis titles yet)' — flags {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1} -> {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":true,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_"
+    },
+    "ctx.chart-title": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "chartElements ok (the chart's title switched on — repainted)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=chartElements:title] (Chart Title, aria-checked=false) MUTATED the model — ':true,\"show_percent\":false,\"show_title\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"titl' -> ':true,\"show_percent\":false,\"show_title\":true,\"show_trendline\":false,\"show_up_down_bars\":false,\"title' — status 'chartElements ok (the chart's title switched on — repainted)' — flags {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1} -> {\"wrap_mode\":\"square\",\"show_title\":true,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1}"
+    },
+    "ctx.data-labels": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "chartElements ok (the chart's data labels switched on — carried by the chart model; the renderer paints no data labels yet)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=chartElements:data-labels] (Data Labels, aria-checked=false) MUTATED the model — 'w_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_legend\":true,\"show_perce' -> 'w_axis_titles\":false,\"show_data_labels\":true,\"show_error_bars\":false,\"show_legend\":true,\"show_percen' — status 'chartElements ok (the chart's data labels switched on — carried by the chart model; the renderer paints no data labels yet)' — flags {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1} -> {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":true,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_"
+    },
+    "ctx.chart.datatable": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "status": "chartDataTable ok (the chart's data table, read from the model — categories Category 1, Category 2, Category 3; Series 1: 10, 20, 30)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=chartDataTable] (Chart data table) honest noop — status 'chartDataTable ok (the chart's data table, read from the model — categories Category 1, Category 2, Category 3; Series 1: 10, 20, 30)', model byte-unchanged — flags {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1} (fresh carrier {\"n\":1,\"sel\":true}), measured, not assumed"
+    },
+    "ctx.error-bars": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "chartElements ok (the chart's error bars switched on — carried by the chart model; the renderer paints no error bars yet)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=chartElements:error-bars] (Error Bars, aria-checked=false) MUTATED the model — 'ow_data_labels\":false,\"show_error_bars\":false,\"show_legend\":true,\"show_percent\":false,\"show_title\":f' -> 'ow_data_labels\":false,\"show_error_bars\":true,\"show_legend\":true,\"show_percent\":false,\"show_title\":fa' — status 'chartElements ok (the chart's error bars switched on — carried by the chart model; the renderer paints no error bars yet)' — flags {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1} -> {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":true,\"show_trendline\":false,\"show_up_down_bars"
+    },
+    "ctx.gridlines": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "chartElements ok (the chart's axes switched off — repainted)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=chartElements:axes] (Axes, aria-checked=true) MUTATED the model — '\"values\":[10.0,20.0,30.0]}],\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show' -> '\"values\":[10.0,20.0,30.0]}],\"show_axes\":false,\"show_axis_titles\":false,\"show_data_labels\":false,\"sho' — status 'chartElements ok (the chart's axes switched off — repainted)' — flags {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1} -> {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":false,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1}"
+    },
+    "ctx.legend": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "chartElements ok (the chart's legend switched off — repainted)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=chartElements:legend] (Legend, aria-checked=true) MUTATED the model — 'e,\"show_error_bars\":false,\"show_legend\":true,\"show_percent\":false,\"show_title\":false,\"show_trendline' -> 'e,\"show_error_bars\":false,\"show_legend\":false,\"show_percent\":false,\"show_title\":false,\"show_trendlin' — status 'chartElements ok (the chart's legend switched off — repainted)' — flags {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1} -> {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":false,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1}"
+    },
+    "ctx.trendline": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "chartElements ok (the chart's trendline switched on — carried by the chart model; the renderer paints no trendline yet)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=chartElements:trendline] (Trendline, aria-checked=false) MUTATED the model — 'lse,\"show_title\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"title\":\"Chart\",\"width_emu\":' -> 'lse,\"show_title\":false,\"show_trendline\":true,\"show_up_down_bars\":false,\"title\":\"Chart\",\"width_emu\":5' — status 'chartElements ok (the chart's trendline switched on — carried by the chart model; the renderer paints no trendline yet)' — flags {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1} -> {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":true,\"show_up_down_bars\":fa"
+    },
+    "ctx.up-down-bars": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "chartElements ok (the chart's up down bars switched on — carried by the chart model; the renderer paints no up down bars yet)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=chartElements:up-down-bars] (Up/Down Bars, aria-checked=false) MUTATED the model — 'ow_trendline\":false,\"show_up_down_bars\":false,\"title\":\"Chart\",\"width_emu\":5486400,\"wrap_mode\":\"squar' -> 'ow_trendline\":false,\"show_up_down_bars\":true,\"title\":\"Chart\",\"width_emu\":5486400,\"wrap_mode\":\"square' — status 'chartElements ok (the chart's up down bars switched on — carried by the chart model; the renderer paints no up down bars yet)' — flags {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1} -> {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_"
+    },
+    "ctx.bring-to-foreground": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "bringToForeground ok (the selected object is at the front of its z-order)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=bringToForeground] (Bring to foreground) MUTATED the model — 'ot_x\":0,\"rot_y\":0,\"rot_z\":0},\"selected\":true,\"series\":[{\"name\":\"Series 1\",\"values\":[10.0,20.0,30.0]}' -> 'ot_x\":0,\"rot_y\":0,\"rot_z\":0},\"selected\":false,\"series\":[{\"name\":\"Series 1\",\"values\":[10.0,20.0,30.0]' — status 'bringToForeground ok (the selected object is at the front of its z-order)' — prep sendToBackground recorded ({\"open\":true,\"items\":20,\"clicked\":true}), the inverse restored the fresh-chart baseline bytes: true"
+    },
+    "ctx.send-to-background": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "sendToBackground ok (the selected object is at the back of its z-order)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=sendToBackground] (Send to background) MUTATED the model — 'ot_x\":0,\"rot_y\":0,\"rot_z\":0},\"selected\":false,\"series\":[{\"name\":\"Series 1\",\"values\":[10.0,20.0,30.0]' -> 'ot_x\":0,\"rot_y\":0,\"rot_z\":0},\"selected\":true,\"series\":[{\"name\":\"Series 1\",\"values\":[10.0,20.0,30.0]}' — status 'sendToBackground ok (the selected object is at the back of its z-order)'"
+    },
+    "ctx.bring-forward": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "status": "bringForward ok (moved the selected shape forward in the z-order)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=bringForward] (Bring forward) honest noop — status 'bringForward ok (moved the selected shape forward in the z-order)', model byte-unchanged, chrome unchanged (measured) (opened by real right-click)"
+    },
+    "ctx.send-backward": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "status": "sendBackward ok (moved the selected shape backward in the z-order)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=sendBackward] (Send backward) honest noop — status 'sendBackward ok (moved the selected shape backward in the z-order)', model byte-unchanged, chrome unchanged (measured) (opened by real right-click)"
+    },
+    "ctx.edit-wrap-boundary": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live OBJECT menu (enumerated this run: distributeHorizontally,distributeVertically,distributeRows,distributeColumns,bringToForeground,sendToBackground,editChartData,chartDataTable,chartElements:axes,chartElements:axis-titles,chartElements:title,chartElements:data-labels,chartElements:error-bars,chartElements:legend,chartElements:trendline,chartElements:up-down-bars,chartWrapping:inline,chartWrapping:square,chartWrapping:tight,chartWrapping:top-and-bottom) ships no row for it; ops grep [\"editWrapBoundary\",\"edit-wrap-boundary\"] over the server src (441 files): editWrapBoundary=0 edit-wrap-boundary=0 — no op exists; X-CTX2-WIRE defers it: no point/contour model — Phase 5 / WO-22 (module doc deferral)"
+    },
+    "ctx.in-line-with-text": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "chartWrapping ok (text does not wrap the chart — it floats in flow)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=chartWrapping:inline] (In line with text) MUTATED the model — 'Chart\",\"width_emu\":5486400,\"wrap_mode\":\"square\"}],\"comment_anchors\":[[\"1\",\"start\"],[\"1\",\"end\"],[\"1\",' -> 'Chart\",\"width_emu\":5486400,\"wrap_mode\":\"none\"}],\"comment_anchors\":[[\"1\",\"start\"],[\"1\",\"end\"],[\"1\",\"r' — status 'chartWrapping ok (text does not wrap the chart — it floats in flow)' — flags {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1} -> {\"wrap_mode\":\"none\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1}"
+    },
+    "ctx.square": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "status": "chartWrapping ok (text wraps the chart square)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=chartWrapping:square] (Square) honest noop — status 'chartWrapping ok (text wraps the chart square)', model byte-unchanged — flags {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1} (fresh carrier {\"n\":1,\"sel\":true}), measured, not assumed"
+    },
+    "ctx.tight": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "status": "chartWrapping ok (text wraps the chart tightly (the square wrap))",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=chartWrapping:tight] (Tight) honest noop — status 'chartWrapping ok (text wraps the chart tightly (the square wrap))', model byte-unchanged — flags {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1} (fresh carrier {\"n\":1,\"sel\":true}), measured, not assumed"
+    },
+    "ctx.through": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live OBJECT menu (enumerated this run: distributeHorizontally,distributeVertically,distributeRows,distributeColumns,bringToForeground,sendToBackground,editChartData,chartDataTable,chartElements:axes,chartElements:axis-titles,chartElements:title,chartElements:data-labels,chartElements:error-bars,chartElements:legend,chartElements:trendline,chartElements:up-down-bars,chartWrapping:inline,chartWrapping:square,chartWrapping:tight,chartWrapping:top-and-bottom) ships no row for it; ops grep [\"wrapThrough\",\"\\\"through\\\"\",\"in-front-of-text\"] over the server src (441 files): wrapThrough=2 through=222 in-front-of-text=0 — first hit core/crates/wo-ooxml/src/parser/parts/document.rs:1562; X-CTX2-WIRE defers it: wrap row with no engine token (module doc: no engine token for Through)"
+    },
+    "ctx.in-front-of-text": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live OBJECT menu (enumerated this run: distributeHorizontally,distributeVertically,distributeRows,distributeColumns,bringToForeground,sendToBackground,editChartData,chartDataTable,chartElements:axes,chartElements:axis-titles,chartElements:title,chartElements:data-labels,chartElements:error-bars,chartElements:legend,chartElements:trendline,chartElements:up-down-bars,chartWrapping:inline,chartWrapping:square,chartWrapping:tight,chartWrapping:top-and-bottom) ships no row for it; ops grep [\"inFrontOfText\",\"in-front-of-text\"] over the server src (441 files): inFrontOfText=0 in-front-of-text=0 — no op exists; X-CTX2-WIRE defers it: wrap row with no engine token (module doc)"
+    },
+    "ctx.behind-text": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live OBJECT menu (enumerated this run: distributeHorizontally,distributeVertically,distributeRows,distributeColumns,bringToForeground,sendToBackground,editChartData,chartDataTable,chartElements:axes,chartElements:axis-titles,chartElements:title,chartElements:data-labels,chartElements:error-bars,chartElements:legend,chartElements:trendline,chartElements:up-down-bars,chartWrapping:inline,chartWrapping:square,chartWrapping:tight,chartWrapping:top-and-bottom) ships no row for it; ops grep [\"behindText\",\"behind-text\"] over the server src (441 files): behindText=1 behind-text=3 — first hit core/crates/wo-renderer-wasm/tests/props_contract.rs:175; X-CTX2-WIRE defers it: wrap row not shipped: behind-text parses as the no-wrap float the inline row already lands (module doc)"
+    },
+    "ctx.edit-data": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "status": "editChartData ok (the data table holds categories Category 1, Category 2, Category 3 over Series 1 — the chart's own, read back)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=editChartData] (Edit data) honest noop — status 'editChartData ok (the data table holds categories Category 1, Category 2, Category 3 over Series 1 — the chart's own, read back)', model byte-unchanged — flags {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1} (fresh carrier {\"n\":1,\"sel\":true}), measured, not assumed"
+    },
+    "ctx.actual-size": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"actualSize\",\"actual-size\"] over the server src (441 files): actualSize=0 actual-size=0 — no op exists; X-CTX2-WIRE defers it: no image-editing ops (module doc deferral)"
+    },
+    "ctx.convert-to-shape": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"convertToShape\",\"convert-to-shape\"] over the server src (441 files): convertToShape=0 convert-to-shape=0 — no op exists; X-CTX2-WIRE defers it: no image-editing ops (module doc deferral)"
+    },
+    "ctx.replace-image": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"replaceImage\",\"replace-image\"] over the server src (441 files): replaceImage=0 replace-image=0 — no op exists; X-CTX2-WIRE defers it: no image-editing ops (module doc deferral)"
+    },
+    "ctx.copy": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "status": "copy: nothing selected",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=copy] (Copy) honest noop — status 'copy: nothing selected', model byte-unchanged, chrome unchanged (measured); selection 'alpha beta gamma\nFirst c' was COLLAPSED by the opener's mousedown the right-click (opened by real right-click)"
+    },
+    "variant:ctx.copy": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build) selection-preserved variant (contextmenu-event opener, no mousedown): menu open, selection 'alpha beta gamma\nFirst c' PRESERVED across the opener (the collapse is the real right-click's mousedown, not the menu); navigator.clipboard UNDEFINED on http://192.168.0.42:43325 (secure-context register, measured); [data-ctx=copy] dispatched — model byte-unchanged, status 'key a ok', throw: TypeError: Cannot read properties of undefined (reading 'writeText')"
+    },
+    "ctx.paste": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "status": "click ok",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=paste] honest noop — the clipboard secure-context blocker: navigator.clipboard UNDEFINED on http://192.168.0.42:43325 (measured this run); the dispatch THREW before any engine call, status stayed 'click ok', model byte-unchanged: TypeError: Cannot read properties of undefined (reading 'readText'); selection 'alpha beta gamma\nFirst c' was COLLAPSED by the opener's mousedown the right-click (opened by real right-click)"
+    },
+    "variant:ctx.paste": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build) selection-preserved variant (contextmenu-event opener, no mousedown): menu open, selection 'alpha beta gamma\nFirst c' PRESERVED across the opener (the collapse is the real right-click's mousedown, not the menu); navigator.clipboard UNDEFINED on http://192.168.0.42:43325 (secure-context register, measured); [data-ctx=paste] dispatched — model byte-unchanged, status 'key a ok', throw: TypeError: Cannot read properties of undefined (reading 'readText')"
+    },
+    "ctx.cut": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "status": "cut: nothing selected",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=cut] (Cut) honest noop — status 'cut: nothing selected', model byte-unchanged, chrome unchanged (measured); selection 'alpha beta gamma\nFirst c' was COLLAPSED by the opener's mousedown the right-click (opened by real right-click)"
+    },
+    "variant:ctx.cut": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build) selection-preserved variant (contextmenu-event opener, no mousedown): menu open, selection 'alpha beta gamma\nFirst c' PRESERVED across the opener (the collapse is the real right-click's mousedown, not the menu); navigator.clipboard UNDEFINED on http://192.168.0.42:43325 (secure-context register, measured); [data-ctx=cut] dispatched — model byte-unchanged, status 'key a ok', throw: TypeError: Cannot read properties of undefined (reading 'writeText')"
+    },
+    "ctx.accept-change": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "dialog",
+      "mutated": false,
+      "dialog": true,
+      "status": "acceptChange ok (there is no change at the caret — the review panel lists 1 of them)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=acceptChange] (Accept change) opened a surface (model byte-unchanged): ops-revisions, revision-title, revision-accept-all, revision-reject-all, revision-prev, revision-next — status 'acceptChange ok (there is no change at the caret — the review panel lists 1 of them)' (opened by real right-click)"
+    },
+    "ctx.reject-change": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "dialog",
+      "mutated": false,
+      "dialog": true,
+      "status": "rejectChange ok (there is no change at the caret — the review panel lists 1 of them)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=rejectChange] (Reject change) opened a surface (model byte-unchanged): ops-revisions, revision-title, revision-accept-all, revision-reject-all, revision-prev, revision-next — status 'rejectChange ok (there is no change at the caret — the review panel lists 1 of them)' (opened by real right-click)"
+    },
+    "ctx.print-selection": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "status": "printSelection (not available — the engine has no print op)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=printSelection] (Print selection) honest noop — status 'printSelection (not available — the engine has no print op)', model byte-unchanged, chrome unchanged (measured); selection 'alpha beta gamma\nFirst c' was COLLAPSED by the opener's mousedown the right-click (opened by real right-click)"
+    },
+    "ctx.rotate": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"rotateShape\",\"rotate-shape\",\"\\\"Rotate\\\"\"] over the server src (441 files): rotateShape=0 rotate-shape=0 Rotate=9 — first hit apps/web/apps/ribbon-leptos/src/ribbon/context_menu.rs:59; X-CTX2-WIRE defers it: no image-editing/rotate op (module doc deferral)"
+    },
+    "ctx.crop": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"crop\"] over the server src (441 files): crop=4 — first hit core/crates/wo-docserver/src/editor_docs.rs:1141; X-CTX2-WIRE defers it: no image-editing ops (module doc deferral)"
+    },
+    "ctx.remove-content-control": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"removeContentControl\",\"remove-content-control\"] over the server src (441 files): removeContentControl=0 remove-content-control=0 — no op exists; X-CTX2-WIRE defers it: no op (insertContentControl only — module doc deferral)"
+    },
+    "ctx.content-control-settings": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"contentControlSettings\",\"content-control-settings\"] over the server src (441 files): contentControlSettings=0 content-control-settings=0 — no op exists; X-CTX2-WIRE defers it: no op (insertContentControl only — module doc deferral)"
+    },
+    "ctx.edit-points": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"editPoints\",\"edit-points\"] over the server src (441 files): editPoints=0 edit-points=0 — no op exists; X-CTX2-WIRE defers it: no point or contour model — Phase 5 / WO-22 (module doc deferral)"
+    },
+    "ctx.edit-object": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"editObject\",\"edit-object\"] over the server src (441 files): editObject=0 edit-object=0 — no op exists; X-CTX2-WIRE defers it: no OLE/object-edit op in the registry (module doc deferral family)"
+    },
+    "ctx.link": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "dialog",
+      "mutated": false,
+      "dialog": true,
+      "status": "link ok (dialog open)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=link] (Link) opened a surface (model byte-unchanged): dialog-overlay, dialog-link, dialog-title, link-external, link-internal, link-address — status 'link ok (dialog open)'; selection 'alpha beta gamma\nFirst c' was COLLAPSED by the opener's mousedown the right-click (opened by real right-click)"
+    },
+    "ctx.edit-link": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"editLink\",\"edit-link\"] over the server src (441 files): editLink=0 edit-link=0 — no op exists; X-CTX2-WIRE defers it: ops::links owns `link` only (module doc deferral)"
+    },
+    "ctx.copy-hyperlink-address": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"copyHyperlinkAddress\",\"copy-hyperlink-address\"] over the server src (441 files): copyHyperlinkAddress=0 copy-hyperlink-address=0 — no op exists; X-CTX2-WIRE defers it: ops::links owns `link` only (module doc deferral)"
+    },
+    "ctx.remove-link": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"removeLink\",\"remove-link\"] over the server src (441 files): removeLink=0 remove-link=0 — no op exists; X-CTX2-WIRE defers it: ops::links owns `link` only (module doc deferral)"
+    },
+    "ctx.resize-to-cell": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"resizeToCell\",\"resize-to-cell\"] over the server src (441 files): resizeToCell=0 resize-to-cell=0 — no op exists; X-CTX2-WIRE defers it: the table-menu family — the menu has no table context yet (module doc deferral)"
+    },
+    "ctx.horizontal-line-settings": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"horizontalLineSettings\",\"horizontal-line-settings\",\"insertHorizontalLine\"] over the server src (441 files): horizontalLineSettings=0 horizontal-line-settings=0 insertHorizontalLine=0 — no op exists; X-CTX2-WIRE defers it: the ribbon's horizontal-line control owns this op; the ctx menu has no hrule target (stale L3 pointer re-measured in the honest register)"
+    },
+    "ctx.merge-cells": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"mergeCells\",\"merge-cells\"] over the server src (441 files): mergeCells=3 merge-cells=0 — first hit apps/web/apps/sheet-leptos/src/ops.rs:695; X-CTX2-WIRE defers it: the table-menu family — the menu has no table context yet (module doc deferral)"
+    },
+    "ctx.split-cell": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"splitCell\",\"split-cell\"] over the server src (441 files): splitCell=0 split-cell=0 — no op exists; X-CTX2-WIRE defers it: the table-menu family — the menu has no table context yet (module doc deferral)"
+    },
+    "ctx.text-alignment": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"textAlignment\",\"text-alignment\"] over the server src (441 files): textAlignment=0 text-alignment=0 — no op exists; X-CTX2-WIRE defers it: the table-menu family — the menu has no table context yet (module doc deferral)"
+    },
+    "ctx.top": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"cellAlignTop\",\"alignTop\"] over the server src (441 files): cellAlignTop=0 alignTop=0 — no op exists; X-CTX2-WIRE defers it: table cell vertical-align value — the table-menu family, no table context (module doc deferral)"
+    },
+    "ctx.middle": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"cellAlignMiddle\",\"alignMiddle\"] over the server src (441 files): cellAlignMiddle=0 alignMiddle=0 — no op exists; X-CTX2-WIRE defers it: table cell vertical-align value — the table-menu family, no table context (module doc deferral)"
+    },
+    "ctx.bottom": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"cellAlignBottom\",\"alignBottom\"] over the server src (441 files): cellAlignBottom=0 alignBottom=0 — no op exists; X-CTX2-WIRE defers it: table cell vertical-align value — the table-menu family, no table context (module doc deferral)"
+    },
+    "ctx.left": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"cellAlignLeft\",\"alignLeft\"] over the server src (441 files): cellAlignLeft=0 alignLeft=5 — first hit apps/web/apps/ribbon-leptos/src/ribbon/commands.rs:63; X-CTX2-WIRE defers it: table cell alignment value — the table-menu family, no table context (module doc deferral); alignLeft itself ships as the paragraph row"
+    },
+    "ctx.center": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"cellAlignCenter\",\"alignCenter\"] over the server src (441 files): cellAlignCenter=0 alignCenter=5 — first hit apps/web/apps/ribbon-leptos/src/ribbon/commands.rs:64; X-CTX2-WIRE defers it: table cell alignment value — the table-menu family, no table context (module doc deferral); alignCenter itself ships as the paragraph row"
+    },
+    "ctx.right": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"cellAlignRight\",\"alignRight\"] over the server src (441 files): cellAlignRight=0 alignRight=6 — first hit apps/web/apps/ribbon-leptos/src/ribbon/commands.rs:65; X-CTX2-WIRE defers it: table cell alignment value — the table-menu family, no table context (module doc deferral); alignRight itself ships as the paragraph row"
+    },
+    "ctx.justify": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "alignJustify ok",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=alignJustify] (Justify) MUTATED the model — '\":\"paragraph\",\"properties\":{\"alignment\":null,\"bidi\":false,\"contextual_spacing\":false,\"ilvl\":null,\"in' -> '\":\"paragraph\",\"properties\":{\"alignment\":\"Both\",\"bidi\":false,\"contextual_spacing\":false,\"ilvl\":null,\"' — status 'alignJustify ok' (opened by real right-click)"
+    },
+    "ctx.table-advanced-settings": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"tableAdvancedSettings\",\"table-advanced-settings\"] over the server src (441 files): tableAdvancedSettings=0 table-advanced-settings=0 — no op exists; X-CTX2-WIRE defers it: the table-menu family — the menu has no table context yet (module doc deferral)"
+    },
+    "ctx.paragraph-advanced-settings": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "dialog",
+      "mutated": false,
+      "dialog": true,
+      "status": "paragraphSettings ok (dialog open)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=paragraphSettings] (Paragraph advanced settings) opened a surface (model byte-unchanged): dialog-overlay, dialog-paragraph, dialog-title, dialog-paragraph-tab-0, dialog-paragraph-tab-1, para-align — status 'paragraphSettings ok (dialog open)' (opened by real right-click)"
+    },
+    "ctx.formatting-as-style": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "status": "formattingAsStyle (not available — the engine has no create-style-from-formatting op)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=formattingAsStyle] (Formatting as style) honest noop — status 'formattingAsStyle (not available — the engine has no create-style-from-formatting op)', model byte-unchanged, chrome unchanged (measured); selection 'alpha beta gamma\nFirst c' was COLLAPSED by the opener's mousedown the right-click (opened by real right-click)"
+    },
+    "ctx.create-new-style": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"createNewStyle\",\"create-new-style\"] over the server src (441 files): createNewStyle=0 create-new-style=0 — no op exists; X-CTX2-WIRE defers it: the style-menu family — no ctx target (module doc deferral family)"
+    },
+    "ctx.update-1-style": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"updateStyle\",\"update-1-style\"] over the server src (441 files): updateStyle=0 update-1-style=0 — no op exists; X-CTX2-WIRE defers it: the style-menu family — no ctx target (module doc deferral family)"
+    },
+    "ctx.update-entire-table": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"updateEntireTable\",\"update-entire-table\",\"updateToc\"] over the server src (441 files): updateEntireTable=0 update-entire-table=0 updateToc=2 — first hit apps/web/apps/ribbon-leptos/src/ribbon/ops/toc.rs:2; X-CTX2-WIRE defers it: the TOC family — the bus carries it, the menu row stays for a later wire (module doc)"
+    },
+    "ctx.update-page-numbers-only": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"updatePageNumbersOnly\",\"update-page-numbers-only\",\"updateToc\"] over the server src (441 files): updatePageNumbersOnly=0 update-page-numbers-only=0 updateToc=2 — first hit apps/web/apps/ribbon-leptos/src/ribbon/ops/toc.rs:2; X-CTX2-WIRE defers it: the TOC family — the bus carries it, the menu row stays for a later wire (module doc)"
+    },
+    "ctx.add-comment": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "dialog",
+      "mutated": false,
+      "dialog": true,
+      "status": "addComment ok (type the comment, then Enter)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=addComment] (Add comment) opened a surface (model byte-unchanged): ops-comments, comment-title, comment-value, comment-add, comment-list, comment-1 — status 'addComment ok (type the comment, then Enter)'; selection 'alpha beta gamma\nFirst c' was COLLAPSED by the opener's mousedown the right-click (opened by real right-click)"
+    },
+    "ctx.follow-move": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"followMove\",\"follow-move\"] over the server src (441 files): followMove=0 follow-move=0 — no op exists; X-CTX2-WIRE defers it: the op exists as an emitted event (field ops follow-move), no ctx row — deferral (module doc: rows for a later wire)"
+    },
+    "ctx.select-language": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"selectLanguage\",\"select-language\",\"docLang\"] over the server src (441 files): selectLanguage=0 select-language=0 docLang=0 — no op exists; X-CTX2-WIRE defers it: the ribbon's language control owns it (the #doc-lang dialog); ctx row deferred (module doc: rows for a later wire)"
+    },
+    "ctx.ignore": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"ignoreSpell\",\"\\\"ignore\\\"\"] over the server src (441 files): ignoreSpell=0 ignore=62 — first hit apps/web/apps/ribbon-leptos/src/ribbon/context_menu.rs:67; X-CTX2-WIRE defers it: the spell-check family — no per-word ignore op (module doc deferral)"
+    },
+    "ctx.ignore-all": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"ignoreAll\",\"ignore-all\"] over the server src (441 files): ignoreAll=0 ignore-all=0 — no op exists; X-CTX2-WIRE defers it: the spell-check family — no per-word ignore op (module doc deferral)"
+    },
+    "ctx.add-to-dictionary": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"addToDictionary\",\"add-to-dictionary\"] over the server src (441 files): addToDictionary=0 add-to-dictionary=0 — no op exists; X-CTX2-WIRE defers it: the spell-check family — no dictionary op (module doc deferral)"
+    },
+    "ctx.spellcheck": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"spellcheck\",\"spellCheck\"] over the server src (441 files): spellcheck=12 spellCheck=0 — first hit apps/web/apps/ribbon-leptos/src/ribbon/ops/tools.rs:29; X-CTX2-WIRE defers it: the spell-check family — the checker runs ambiently, no ctx toggle row (module doc deferral)"
+    },
+    "ctx.distribute-rows": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "status": "distributeRows failed — distribute needs at least two selected objects — 1 selected (one chart)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=distributeRows] (Distribute rows) honest noop — status 'distributeRows failed — distribute needs at least two selected objects — 1 selected (one chart)', model byte-unchanged — flags {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1} (fresh carrier {\"n\":1,\"sel\":true}), measured, not assumed"
+    },
+    "ctx.distribute-columns": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "noop",
+      "mutated": false,
+      "dialog": false,
+      "status": "distributeColumns failed — distribute needs at least two selected objects — 1 selected (one chart)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=distributeColumns] (Distribute columns) honest noop — status 'distributeColumns failed — distribute needs at least two selected objects — 1 selected (one chart)', model byte-unchanged — flags {\"wrap_mode\":\"square\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"selected\":true,\"charts\":1} (fresh carrier {\"n\":1,\"sel\":true}), measured, not assumed"
+    },
+    "ctx.text-direction": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"textDirection\",\"text-direction\"] over the server src (441 files): textDirection=4 text-direction=3 — first hit core/crates/wo-ooxml/src/model.rs:1759; X-CTX2-WIRE defers it: value selects of the table menu, no caret target (module doc deferral)"
+    },
+    "ctx.horizontal": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"textDirectionHorizontal\",\"\\\"horizontal\\\"\"] over the server src (441 files): textDirectionHorizontal=0 horizontal=53 — first hit apps/web/apps/ribbon-leptos/src/ribbon/commands.rs:100; X-CTX2-WIRE defers it: text-direction value — value selects of the table menu, no caret target (module doc deferral)"
+    },
+    "ctx.rotate-text-down": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"rotateTextDown\",\"rotate-text-down\"] over the server src (441 files): rotateTextDown=0 rotate-text-down=0 — no op exists; X-CTX2-WIRE defers it: text-direction value — value selects of the table menu, no caret target (module doc deferral)"
+    },
+    "ctx.rotate-text-up": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"rotateTextUp\",\"rotate-text-up\"] over the server src (441 files): rotateTextUp=0 rotate-text-up=0 — no op exists; X-CTX2-WIRE defers it: text-direction value — value selects of the table menu, no caret target (module doc deferral)"
+    },
+    "ctx.start-new-list": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"startNewList\",\"start-new-list\"] over the server src (441 files): startNewList=0 start-new-list=0 — no op exists; X-CTX2-WIRE defers it: the list-menu family — the menu has no list/table context yet (module doc deferral)"
+    },
+    "ctx.set-numbering-value": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"setNumberingValue\",\"set-numbering-value\"] over the server src (441 files): setNumberingValue=0 set-numbering-value=0 — no op exists; X-CTX2-WIRE defers it: the list-menu family — the menu has no list/table context yet (module doc deferral)"
+    },
+    "ctx.continue-numbering": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"continueNumbering\",\"continue-numbering\"] over the server src (441 files): continueNumbering=0 continue-numbering=2 — first hit core/crates/wo-odf/src/parser.rs:677; X-CTX2-WIRE defers it: the list-menu family — the menu has no list/table context yet (module doc deferral)"
+    },
+    "ctx.adjust-list-indents": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"adjustListIndents\",\"adjust-list-indents\"] over the server src (441 files): adjustListIndents=0 adjust-list-indents=0 — no op exists; X-CTX2-WIRE defers it: the list-menu family — the menu has no list/table context yet (module doc deferral)"
+    },
+    "ctx.bullets-and-numbering": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"bulletsAndNumbering\",\"bullets-and-numbering\"] over the server src (441 files): bulletsAndNumbering=0 bullets-and-numbering=0 — no op exists; X-CTX2-WIRE defers it: the list-menu family — the bus carries it, the menu row stays for a later wire (module doc)"
+    },
+    "ctx.update-field": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"updateField\",\"update-field\"] over the server src (441 files): updateField=0 update-field=1 — first hit apps/web/apps/ribbon-leptos/src/ribbon/shortcuts.rs:20; X-CTX2-WIRE defers it: ops::fields owns the field family through its panel; the ctx row stays for a later wire (module doc)"
+    },
+    "ctx.edit-field": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"editField\",\"edit-field\"] over the server src (441 files): editField=0 edit-field=0 — no op exists; X-CTX2-WIRE defers it: ops::fields owns the field family through its panel; the ctx row stays for a later wire (module doc)"
+    },
+    "ctx.toggle-field-codes": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"toggleFieldCodes\",\"toggle-field-codes\"] over the server src (441 files): toggleFieldCodes=0 toggle-field-codes=0 — no op exists; X-CTX2-WIRE defers it: ops::fields owns the field family through its panel; the ctx row stays for a later wire (module doc)"
+    },
+    "ctx.equation-settings": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"equationSettings\",\"equation-settings\"] over the server src (441 files): equationSettings=0 equation-settings=0 — no op exists; X-CTX2-WIRE defers it: no equation-settings op in the registry (module doc deferral family)"
+    },
+    "ctx.select": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"selectTable\",\"\\\"Select\\\"\"] over the server src (441 files): selectTable=0 Select=49 — first hit apps/web/apps/pdf-leptos/src/ops.rs:338; X-CTX2-WIRE defers it: the table-menu Select submenu — the menu has no table context yet (module doc deferral)"
+    },
+    "ctx.row": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"insertRow\",\"tableRow\"] over the server src (441 files): insertRow=1 tableRow=0 — first hit apps/web/apps/sheet-leptos/src/ops.rs:1003; X-CTX2-WIRE defers it: the table-menu Row submenu — the menu has no table context yet (module doc deferral)"
+    },
+    "ctx.column": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"insertColumn\",\"tableColumn\"] over the server src (441 files): insertColumn=4 tableColumn=0 — first hit apps/web/apps/sheet-leptos/src/arrange.rs:468; X-CTX2-WIRE defers it: the table-menu Column submenu — the menu has no table context yet (module doc deferral)"
+    },
+    "ctx.cell": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"insertCell\",\"tableCell\"] over the server src (441 files): insertCell=1 tableCell=0 — first hit apps/web/apps/sheet-leptos/src/ops.rs:1015; X-CTX2-WIRE defers it: the table-menu Cell submenu — the menu has no table context yet (module doc deferral)"
+    },
+    "ctx.column-left": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"columnLeft\",\"column-left\"] over the server src (441 files): columnLeft=0 column-left=0 — no op exists; X-CTX2-WIRE defers it: the table-menu insert family — the menu has no table context yet (module doc deferral)"
+    },
+    "ctx.column-right": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"columnRight\",\"column-right\"] over the server src (441 files): columnRight=0 column-right=0 — no op exists; X-CTX2-WIRE defers it: the table-menu insert family — the menu has no table context yet (module doc deferral)"
+    },
+    "ctx.row-above": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"rowAbove\",\"row-above\"] over the server src (441 files): rowAbove=0 row-above=0 — no op exists; X-CTX2-WIRE defers it: the table-menu insert family — the menu has no table context yet (module doc deferral)"
+    },
+    "ctx.row-below": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"rowBelow\",\"row-below\"] over the server src (441 files): rowBelow=0 row-below=0 — no op exists; X-CTX2-WIRE defers it: the table-menu insert family — the menu has no table context yet (module doc deferral)"
+    },
+    "ctx.several-rows-columns": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"severalRowsColumns\",\"several-rows-columns\"] over the server src (441 files): severalRowsColumns=0 several-rows-columns=0 — no op exists; X-CTX2-WIRE defers it: the table-menu insert family — the menu has no table context yet (module doc deferral)"
+    },
+    "ctx.cells": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"insertCells\",\"\\\"cells\\\"\"] over the server src (441 files): insertCells=1 cells=81 — first hit apps/web/apps/sheet-leptos/src/ops.rs:1015; X-CTX2-WIRE defers it: the table-menu insert family — the menu has no table context yet (module doc deferral)"
+    },
+    "ctx.page-break-before": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "pageBreak ok",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=pageBreak] (Page break before) MUTATED the model — 'outline_level\":null,\"page_break_before\":false,\"spacing_after\":null,\"spacing_before\":null,\"spacing_li' -> 'outline_level\":null,\"page_break_before\":true,\"spacing_after\":null,\"spacing_before\":null,\"spacing_lin' — status 'pageBreak ok' (opened by real right-click)"
+    },
+    "ctx.keep-lines-together": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "keepLines ok (on)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=keepLines] (Keep lines together) MUTATED the model — '\":null,\"indent_right\":null,\"keep_lines\":false,\"keep_next\":false,\"num_id\":null,\"outline_level\":null,\"' -> '\":null,\"indent_right\":null,\"keep_lines\":true,\"keep_next\":false,\"num_id\":null,\"outline_level\":null,\"p' — status 'keepLines ok (on)' (opened by real right-click)"
+    },
+    "ctx.frame-advanced-settings": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"frameAdvancedSettings\",\"frame-advanced-settings\"] over the server src (441 files): frameAdvancedSettings=0 frame-advanced-settings=0 — no op exists; X-CTX2-WIRE defers it: no frame op in the registry (module doc deferral family)"
+    },
+    "ctx.drop-cap-settings": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"dropCap\",\"drop-cap\"] over the server src (441 files): dropCap=4 drop-cap=4 — first hit apps/web/apps/ribbon-leptos/src/ribbon/ops/insert_text.rs:23; X-CTX2-WIRE defers it: value selects of the table menu, no caret target (module doc deferral)"
+    },
+    "ctx.table-of-contents-settings": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"tocDialog\",\"tableOfContentsSettings\",\"toc-settings\"] over the server src (441 files): tocDialog=2 tableOfContentsSettings=0 toc-settings=0 — first hit apps/web/apps/ribbon-leptos/src/ribbon/ops/toc.rs:32; X-CTX2-WIRE defers it: the TOC family — the ribbon owns the TOC dialog; the ctx row stays for a later wire (module doc)"
+    },
+    "ctx.update-table-of-contents": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"updateTableOfContents\",\"update-table-of-contents\",\"updateToc\"] over the server src (441 files): updateTableOfContents=0 update-table-of-contents=0 updateToc=2 — first hit apps/web/apps/ribbon-leptos/src/ribbon/ops/toc.rs:2; X-CTX2-WIRE defers it: the TOC family — the bus carries it, the menu row stays for a later wire (module doc)"
+    },
+    "ctx.edit-header": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "dialog",
+      "mutated": false,
+      "dialog": true,
+      "status": "editHeader ok (type the header text)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=editHeader] (Edit header) opened a surface (model byte-unchanged): ops-headers, headers-value, headers-apply — status 'editHeader ok (type the header text)' (opened by real right-click)"
+    },
+    "ctx.undo": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"\\\"undo\\\"\",\"ops::undo\"] over the server src (441 files): undo=72 ops::undo=0 — first hit apps/web/apps/pdf-leptos/src/lib.rs:43; X-CTX2-WIRE defers it: the bus carries undo/redo — the menu row stays for a later wire (module doc names them)"
+    },
+    "ctx.redo": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"\\\"redo\\\"\",\"ops::redo\"] over the server src (441 files): redo=41 ops::redo=0 — first hit apps/web/apps/pdf-leptos/src/ops.rs:161; X-CTX2-WIRE defers it: the bus carries undo/redo — the menu row stays for a later wire (module doc names them)"
+    },
+    "ctx.clear-field": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"clearField\",\"clear-field\"] over the server src (441 files): clearField=0 clear-field=0 — no op exists; X-CTX2-WIRE defers it: ops::fields owns the field family through its panel; the ctx row stays for a later wire (module doc)"
+    },
+    "ctx.group": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"groupShapes\",\"group-shapes\"] over the server src (441 files): groupShapes=0 group-shapes=3 — first hit apps/web/apps/ribbon-leptos/src/ribbon/context_menu.rs:62; X-CTX2-WIRE defers it: group-shapes groups only and the menu row is not shipped (module doc deferral)"
+    },
+    "ctx.ungroup": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "unshipped",
+      "mutated": false,
+      "dialog": false,
+      "evidence": "wo-ctx2-wire acts phase (local build): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"ungroupShapes\",\"ungroup\",\"ungroup-shapes\"] over the server src (441 files): ungroupShapes=0 ungroup=3 ungroup-shapes=0 — first hit apps/web/apps/ribbon-leptos/src/ribbon/context_menu.rs:63; X-CTX2-WIRE defers it: no ungroup op exists (module doc: group-shapes groups only, no ungroup op)"
+    },
+    "ctx.top-and-bottom": {
+      "via": "wo-ctx2-wire acts phase (local build)",
+      "verdict": "mutated",
+      "mutated": true,
+      "dialog": false,
+      "status": "chartWrapping ok (text wraps the chart top-and-bottom)",
+      "evidence": "wo-ctx2-wire acts phase (local build): [data-ctx=chartWrapping:top-and-bottom] (Top and bottom) — at the probe's 1000px viewport the shipped row (matches=1, visible) was NOT clickable: its centre [895,984] is covered by DIV#statusbar. [0,968,1600,32] (the app's clamp_to_viewport reserves the viewport, not the chrome — a real user cannot reach the menu's last row at this height; measured). The recorded dispatch is the SAME real checked click at a 1600x1400 viewport, where the row is hittable: MUTATED the model — 'Chart\",\"width_emu\":5486400,\"wrap_mode\":\"square\"}],\"comment_anchors\":[[\"1\",\"start\"],[\"1\",\"end\"],[\"1\",' -> 'Chart\",\"width_emu\":5486400,\"wrap_mode\":\"top-and-bottom\"}],\"comment_anchors\":[[\"1\",\"start\"],[\"1\",\"end' — flags {\"wrap_mode\":\"top-and-bottom\",\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show_error_bars\":false,\"show_t"
+    }
+  },
+  "meta": [
+    {
+      "row": "ctx.insert-caption",
+      "kind": "textItem",
+      "verdict": "dialog",
+      "ms": 6482
+    },
+    {
+      "row": "ctx.save-as-picture",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 51
+    },
+    {
+      "row": "ctx.align-left",
+      "kind": "textItem",
+      "verdict": "mutated",
+      "ms": 6532
+    },
+    {
+      "row": "ctx.align-center",
+      "kind": "textItem",
+      "verdict": "mutated",
+      "ms": 6615
+    },
+    {
+      "row": "ctx.align-right",
+      "kind": "textItem",
+      "verdict": "mutated",
+      "ms": 6633
+    },
+    {
+      "row": "ctx.align-top",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 88
+    },
+    {
+      "row": "ctx.align-middle",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 82
+    },
+    {
+      "row": "ctx.align-bottom",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 81
+    },
+    {
+      "row": "ctx.distribute-horizontally",
+      "kind": "objectRow",
+      "verdict": "noop",
+      "ms": 4909
+    },
+    {
+      "row": "ctx.distribute-vertically",
+      "kind": "objectRow",
+      "verdict": "noop",
+      "ms": 4897
+    },
+    {
+      "row": "ctx.merge-shapes",
+      "kind": "textItem",
+      "verdict": "noop",
+      "ms": 6455
+    },
+    {
+      "row": "ctx.axis-titles",
+      "kind": "objectRow",
+      "verdict": "mutated",
+      "ms": 4938
+    },
+    {
+      "row": "ctx.chart-title",
+      "kind": "objectRow",
+      "verdict": "mutated",
+      "ms": 4969
+    },
+    {
+      "row": "ctx.data-labels",
+      "kind": "objectRow",
+      "verdict": "mutated",
+      "ms": 4946
+    },
+    {
+      "row": "ctx.chart.datatable",
+      "kind": "objectRow",
+      "verdict": "noop",
+      "ms": 4871
+    },
+    {
+      "row": "ctx.error-bars",
+      "kind": "objectRow",
+      "verdict": "mutated",
+      "ms": 4942
+    },
+    {
+      "row": "ctx.gridlines",
+      "kind": "objectRow",
+      "verdict": "mutated",
+      "ms": 4937
+    },
+    {
+      "row": "ctx.legend",
+      "kind": "objectRow",
+      "verdict": "mutated",
+      "ms": 4930
+    },
+    {
+      "row": "ctx.trendline",
+      "kind": "objectRow",
+      "verdict": "mutated",
+      "ms": 4951
+    },
+    {
+      "row": "ctx.up-down-bars",
+      "kind": "objectRow",
+      "verdict": "mutated",
+      "ms": 4970
+    },
+    {
+      "row": "ctx.bring-to-foreground",
+      "kind": "objectRow",
+      "verdict": "mutated",
+      "ms": 7788
+    },
+    {
+      "row": "ctx.send-to-background",
+      "kind": "objectRow",
+      "verdict": "mutated",
+      "ms": 5894
+    },
+    {
+      "row": "ctx.bring-forward",
+      "kind": "textItem",
+      "verdict": "noop",
+      "ms": 6462
+    },
+    {
+      "row": "ctx.send-backward",
+      "kind": "textItem",
+      "verdict": "noop",
+      "ms": 6464
+    },
+    {
+      "row": "ctx.edit-wrap-boundary",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 39
+    },
+    {
+      "row": "ctx.in-line-with-text",
+      "kind": "objectRow",
+      "verdict": "mutated",
+      "ms": 4916
+    },
+    {
+      "row": "ctx.square",
+      "kind": "objectRow",
+      "verdict": "noop",
+      "ms": 4960
+    },
+    {
+      "row": "ctx.tight",
+      "kind": "objectRow",
+      "verdict": "noop",
+      "ms": 4938
+    },
+    {
+      "row": "ctx.through",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 60
+    },
+    {
+      "row": "ctx.top-and-bottom",
+      "kind": "objectRow",
+      "verdict": "mutated",
+      "ms": 14171
+    },
+    {
+      "row": "ctx.in-front-of-text",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 37
+    },
+    {
+      "row": "ctx.behind-text",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 38
+    },
+    {
+      "row": "ctx.edit-data",
+      "kind": "objectRow",
+      "verdict": "noop",
+      "ms": 5073
+    },
+    {
+      "row": "ctx.actual-size",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 40
+    },
+    {
+      "row": "ctx.convert-to-shape",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 38
+    },
+    {
+      "row": "ctx.replace-image",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 38
+    },
+    {
+      "row": "ctx.copy",
+      "kind": "textItem",
+      "verdict": "noop",
+      "ms": 13145
+    },
+    {
+      "row": "ctx.paste",
+      "kind": "textItem",
+      "verdict": "noop",
+      "ms": 13111
+    },
+    {
+      "row": "ctx.cut",
+      "kind": "textItem",
+      "verdict": "noop",
+      "ms": 13082
+    },
+    {
+      "row": "ctx.accept-change",
+      "kind": "textItem",
+      "verdict": "dialog",
+      "ms": 8807
+    },
+    {
+      "row": "ctx.reject-change",
+      "kind": "textItem",
+      "verdict": "dialog",
+      "ms": 8880
+    },
+    {
+      "row": "ctx.print-selection",
+      "kind": "textItem",
+      "verdict": "noop",
+      "ms": 6752
+    },
+    {
+      "row": "ctx.rotate",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 57
+    },
+    {
+      "row": "ctx.crop",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 18
+    },
+    {
+      "row": "ctx.remove-content-control",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 36
+    },
+    {
+      "row": "ctx.content-control-settings",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 36
+    },
+    {
+      "row": "ctx.edit-points",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 40
+    },
+    {
+      "row": "ctx.edit-object",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 39
+    },
+    {
+      "row": "ctx.link",
+      "kind": "textItem",
+      "verdict": "dialog",
+      "ms": 6734
+    },
+    {
+      "row": "ctx.edit-link",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 42
+    },
+    {
+      "row": "ctx.copy-hyperlink-address",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 37
+    },
+    {
+      "row": "ctx.remove-link",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 38
+    },
+    {
+      "row": "ctx.resize-to-cell",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 37
+    },
+    {
+      "row": "ctx.horizontal-line-settings",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 54
+    },
+    {
+      "row": "ctx.merge-cells",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 38
+    },
+    {
+      "row": "ctx.split-cell",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 41
+    },
+    {
+      "row": "ctx.text-alignment",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 39
+    },
+    {
+      "row": "ctx.top",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 40
+    },
+    {
+      "row": "ctx.middle",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 38
+    },
+    {
+      "row": "ctx.bottom",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 39
+    },
+    {
+      "row": "ctx.left",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 39
+    },
+    {
+      "row": "ctx.center",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 39
+    },
+    {
+      "row": "ctx.right",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 38
+    },
+    {
+      "row": "ctx.justify",
+      "kind": "textItem",
+      "verdict": "mutated",
+      "ms": 6500
+    },
+    {
+      "row": "ctx.table-advanced-settings",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 46
+    },
+    {
+      "row": "ctx.paragraph-advanced-settings",
+      "kind": "textItem",
+      "verdict": "dialog",
+      "ms": 6409
+    },
+    {
+      "row": "ctx.formatting-as-style",
+      "kind": "textItem",
+      "verdict": "noop",
+      "ms": 6761
+    },
+    {
+      "row": "ctx.create-new-style",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 37
+    },
+    {
+      "row": "ctx.update-1-style",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 39
+    },
+    {
+      "row": "ctx.update-entire-table",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 57
+    },
+    {
+      "row": "ctx.update-page-numbers-only",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 57
+    },
+    {
+      "row": "ctx.add-comment",
+      "kind": "textItem",
+      "verdict": "dialog",
+      "ms": 6735
+    },
+    {
+      "row": "ctx.follow-move",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 39
+    },
+    {
+      "row": "ctx.select-language",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 56
+    },
+    {
+      "row": "ctx.ignore",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 39
+    },
+    {
+      "row": "ctx.ignore-all",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 40
+    },
+    {
+      "row": "ctx.add-to-dictionary",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 39
+    },
+    {
+      "row": "ctx.spellcheck",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 40
+    },
+    {
+      "row": "ctx.distribute-rows",
+      "kind": "objectRow",
+      "verdict": "noop",
+      "ms": 4886
+    },
+    {
+      "row": "ctx.distribute-columns",
+      "kind": "objectRow",
+      "verdict": "noop",
+      "ms": 4898
+    },
+    {
+      "row": "ctx.text-direction",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 41
+    },
+    {
+      "row": "ctx.horizontal",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 39
+    },
+    {
+      "row": "ctx.rotate-text-down",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 40
+    },
+    {
+      "row": "ctx.rotate-text-up",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 40
+    },
+    {
+      "row": "ctx.start-new-list",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 40
+    },
+    {
+      "row": "ctx.set-numbering-value",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 38
+    },
+    {
+      "row": "ctx.continue-numbering",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 38
+    },
+    {
+      "row": "ctx.adjust-list-indents",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 39
+    },
+    {
+      "row": "ctx.bullets-and-numbering",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 39
+    },
+    {
+      "row": "ctx.update-field",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 41
+    },
+    {
+      "row": "ctx.edit-field",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 45
+    },
+    {
+      "row": "ctx.toggle-field-codes",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 40
+    },
+    {
+      "row": "ctx.equation-settings",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 40
+    },
+    {
+      "row": "ctx.select",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 37
+    },
+    {
+      "row": "ctx.row",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 41
+    },
+    {
+      "row": "ctx.column",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 38
+    },
+    {
+      "row": "ctx.cell",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 41
+    },
+    {
+      "row": "ctx.column-left",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 40
+    },
+    {
+      "row": "ctx.column-right",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 36
+    },
+    {
+      "row": "ctx.row-above",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 40
+    },
+    {
+      "row": "ctx.row-below",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 40
+    },
+    {
+      "row": "ctx.several-rows-columns",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 34
+    },
+    {
+      "row": "ctx.cells",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 36
+    },
+    {
+      "row": "ctx.page-break-before",
+      "kind": "textItem",
+      "verdict": "mutated",
+      "ms": 6502
+    },
+    {
+      "row": "ctx.keep-lines-together",
+      "kind": "textItem",
+      "verdict": "mutated",
+      "ms": 6787
+    },
+    {
+      "row": "ctx.frame-advanced-settings",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 34
+    },
+    {
+      "row": "ctx.drop-cap-settings",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 42
+    },
+    {
+      "row": "ctx.table-of-contents-settings",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 56
+    },
+    {
+      "row": "ctx.update-table-of-contents",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 53
+    },
+    {
+      "row": "ctx.edit-header",
+      "kind": "textItem",
+      "verdict": "dialog",
+      "ms": 6455
+    },
+    {
+      "row": "ctx.undo",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 37
+    },
+    {
+      "row": "ctx.redo",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 40
+    },
+    {
+      "row": "ctx.clear-field",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 40
+    },
+    {
+      "row": "ctx.group",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 39
+    },
+    {
+      "row": "ctx.ungroup",
+      "kind": "unshipped",
+      "verdict": "unshipped",
+      "ms": 59
+    }
+  ]
+}
