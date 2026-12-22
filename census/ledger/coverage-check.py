@@ -174,6 +174,39 @@ def check_app(key, artifact_name, fid, artifact, ledger_rows):
     return errors
 
 
+def check_totals(doc):
+    """X-CTX2-LEDGER: the ledger's `totals` field must equal the ROW SCAN
+    exactly, every level 0..4. build.py used to aggregate BEFORE the acts
+    merges, so the field was a partial mid-build snapshot (measured
+    226/233/52/33 vs the row scan 232/220/51/41) that could never agree with
+    the features written. The computation is fixed at the source (the
+    aggregation now runs after every merge); this keeps the COMMITTED
+    artifact honest from the checker side — field and features can never
+    drift apart silently again."""
+    errors = []
+    if not isinstance(doc, dict):
+        return errors
+    rows = doc.get("features") or []
+    field = doc.get("totals") or {}
+    scan = {}
+    for r in rows:
+        scan[r.get("level")] = scan.get(r.get("level"), 0) + 1
+    for lv in (0, 1, 2, 3, 4):
+        want = scan.get(lv, 0)
+        got = field.get("L%d" % lv)
+        if got != want:
+            errors.append("totals: field L%d=%s != row scan %d — the totals "
+                          "field and the features drifted apart (rebuild via "
+                          "census/ledger/build.py; fix the computation, "
+                          "never the rows)" % (lv, got, want))
+    if sum(field.get("L%d" % lv, 0) for lv in (0, 1, 2, 3, 4)) != len(rows):
+        errors.append("totals: field sums to %d but the ledger carries %d "
+                      "features — the totals field is not the row scan"
+                      % (sum(field.get("L%d" % lv, 0)
+                             for lv in (0, 1, 2, 3, 4)), len(rows)))
+    return errors
+
+
 def main(argv):
     if "--self-test" in argv:
         ok_rows = {"sheet.ribbon.leptos": {"level": 2, "evidence": [
@@ -228,7 +261,17 @@ def main(argv):
         assert len(f5) == 1 and "dictates L1" in f5[0], f5
         assert len(f6) == 1 and "35/35" in f6[0], f6
         assert dict_level(wf(accept=(True, False))) == 1 and dict_level(wf(accept=(False, False))) == 0
-        print("coverage-check --self-test: ok (5 ribbon reconcile cases + 6 gate-flow reconcile cases)")
+        # totals-field reconcile (X-CTX2-LEDGER): field == row scan, or fail
+        g_doc = {"totals": {"L0": 0, "L1": 2, "L2": 1, "L3": 0, "L4": 0},
+                 "features": [{"feature": "a", "level": 1}, {"feature": "b", "level": 1},
+                              {"feature": "c", "level": 2}]}
+        b_doc = {"totals": {"L0": 0, "L1": 1, "L2": 1, "L3": 0, "L4": 0},
+                 "features": g_doc["features"]}
+        t7 = check_totals(g_doc)
+        t8 = check_totals(b_doc)
+        assert t7 == [], t7
+        assert len(t8) == 2 and "L1=1 != row scan 2" in t8[0] and "sums to 2" in t8[1], t8
+        print("coverage-check --self-test: ok (5 ribbon reconcile cases + 6 gate-flow reconcile cases + the totals-field case)")
         return 0
     artifact_paths = {
         name: (os.path.join(HERE, name) if os.path.exists(os.path.join(HERE, name)) else None)
@@ -259,13 +302,24 @@ def main(argv):
         except ValueError as e:
             errors.append("%s: %s is not valid JSON (%s)" % (_fk, _fname, e))
     errors.extend(check_flows_app(_fk, _fname, _ffid, _fart, ledger_rows))
+    # X-CTX2-LEDGER: the ledger's totals field must equal the row scan (the
+    # committed artifact side of the totals-truth fix).
+    _ledger_doc = None
+    if os.path.exists(ledger_path):
+        try:
+            with open(ledger_path, encoding="utf-8") as f:
+                _ledger_doc = json.load(f)
+        except ValueError as e:
+            errors.append("totals: ledger.json is not valid JSON (%s)" % e)
+    errors.extend(check_totals(_ledger_doc))
     if errors:
         print("coverage: FAIL — %d error(s)" % len(errors))
         for e in errors:
             print("  - " + e)
         return 1
     print("coverage: ok — %d app-ribbon censuses (%s) + the %s gate-flow run reconcile with "
-          "their ledger rows" % (len(APPS), " + ".join(k + "-leptos" for k, _, _ in APPS), FLOWS[0]))
+          "their ledger rows; totals field == row scan"
+          % (len(APPS), " + ".join(k + "-leptos" for k, _, _ in APPS), FLOWS[0]))
     return 0
 
 
