@@ -713,7 +713,10 @@ if rt_path.exists():
         if not isinstance(_prow, dict):
             continue
         _fid = _prow.get("feature")
-        _pk = [e for e in (_prow.get("evidence") or []) if "roundtrip" in e]
+        _pk = [e for e in (_prow.get("evidence") or [])
+               if "roundtrip" in e
+               and "wo-persist-wire" not in e
+               and "probes ['persist']" not in e]
         if not _fid or not _pk or _fid in _remeasured:
             continue
         _row = ledger.get(_fid)
@@ -731,6 +734,10 @@ if rt_path.exists():
                 if _m:
                     _prior_keys.update(re.findall(r"'([^']+)'", _m.group(1)))
         _prior_keys = sorted(_prior_keys)
+        # the persist lane's tag can never be a roundtrip probe key — a
+        # polluted prior note that folded it into the list must not keep it
+        # (the note regenerates in its canonical form, without 'persist')
+        _prior_keys = [k for k in _prior_keys if k != "persist"]
         if not _prior_keys:
             continue
         _still = [k for k in _prior_keys if k in _new_keys]
@@ -3415,6 +3422,169 @@ print("  ctx2 acts merge (wo-ctx2-wire, the re-judge): %d rows promoted "
       "11)' placeholders are REPLACED by the fresh measured reason"
       % (_cx2_promoted, _cx2_kept, _cx2_noops, _cx2_unshipped,
          _cx2_variants))
+
+# X-PERSIST-LEDGER — the WHOLE L2 tier's persistence verdicts (wo-persist-plane).
+# The X-PERSIST-PROBE generalized the chart3 save lane to every word-document
+# L2 row: boot ?doc=rich-fixture.docx → seed → the row's own affordance →
+# serialize_document(handle) → dist/wo-persist-saved-<row>.docx → ?doc=<saved>
+# reboot → verdict from three model reads (census/census/census-persist-acts.
+# json, every entry provenance-tagged "wo-persist-wire acts phase (local
+# build)"; 230 ledger rows measured — the 7 non-docx conformance rows are not
+# word ops and are not entries here). Verdicts: 95 survives / 17 lost /
+# 121 session-state counting the three controls; the controls are what make
+# the register honest:
+#   * control.zoom-session-state — the FIRST entry: a pure view mutation
+#     (zoom 100→110%) survives the op, reboots at 100%, model byte-identical:
+#     session state is NEVER in the file, so a session-state verdict is not a
+#     failure, it is the correct tier;
+#   * control.pure-reload — typed text, NO save, bare reload → dropped: a
+#     reboot without the save leg loses everything;
+#   * control.seed-roundtrip — typed text THROUGH the lane → reboot: carried:
+#     the lane is real, so a lost verdict is the SERIALIZER's, not the lane's.
+# The stale-evidence pass above SKIPS this lane: "wo-persist-wire" lines are
+# the persist lane's own L3 claims (a lane tag, not a React-era probe key —
+# roundtrip.cjs can never "re-drive" them), and the false "STALE … probes
+# ['persist']" note the pass would otherwise write about them is excluded
+# too, so the note cannot perpetuate itself across rebuilds. The persist
+# merge re-applies its own L3 fresh every build from the committed artifact;
+# the chart3 lane's lines are untouched by this filter (verified: run 2 of
+# build.py is byte-identical to run 1, and the chart3 rows' pass behavior is
+# exactly what it was before this merge).
+# Rules (the chart3 tier semantics, the persist edition):
+#   * verdict survives AND the row is at L2 → L2→L3 with the roundtrip line
+#     + the QUOTED model diff (the changed paths, before → after, all read
+#     back equal). No promotion without the probe's provenance.
+#   * verdict lost → level KEPT with the honest reason: the quoted
+#     before/after diff of what dropped, labeled a documented serializer gap
+#     and a named follow-up (the lost-register in GATES.md is the serializer
+#     campaign's seed) — measured, recorded, never silently faked, never
+#     fixed here.
+#   * verdict session-state → level KEPT with the honest reason: the op
+#     never writes the document model (zoom, statusbar, view modes), and the
+#     line quotes the model's byte-identity + the probe's own register.
+#   * no level drops, no row count change: only these 230 measured rows are
+#     touched, and only upwards or level-kept.
+_pacts = _load_acts(HERE / "../census/census-persist-acts.json", "wo-persist-wire",
+                    "census-persist-acts.cjs")
+
+
+def _q(v):
+    """A quoted diff value: null stays null, short strings quoted, long
+    strings cut — the line quotes the DIFF, not the whole document."""
+    if v is None:
+        return "null"
+    if isinstance(v, str):
+        return '"%s"' % (v if len(v) <= 40 else v[:37] + "…")
+    return json.dumps(v, ensure_ascii=False)
+
+
+def _merge_persist(results, tag, label, cap=460):
+    """The L2 tier's persistence merge (X-PERSIST-LEDGER). Returns
+    (promoted, lost, session, kept_other). Every line it writes names the
+    artifact, so the gate's wo-persist-wire evidence floor counts rows."""
+    promoted = lost_n = session_n = kept_other = 0
+    for fid, hit in sorted(results.items()):
+        if tag not in str(hit.get("via") or ""):
+            continue  # provenance gate: an untagged entry is not this probe's
+        if fid.startswith("control."):
+            continue  # the controls prove the LANE, not a ledger row
+        row = ledger.get(fid)
+        if row is None:
+            continue
+        verdict = hit.get("verdict")
+        d = hit.get("diff") or {}
+        prev = row.get("level")
+        if verdict == "survives":
+            keys = d.get("keys") or []
+            if keys:
+                shown = "; ".join('%s: %s → %s' % (p.get("path"),
+                                                   _q(p.get("before")),
+                                                   _q(p.get("after")))
+                                  for p in keys[:6])
+                if len(keys) > 6:
+                    shown += "; (+%d more)" % (len(keys) - 6)
+                eff = "%d changed path(s) re-read equal on the reloaded " \
+                      "model: %s" % (d.get("changed", len(keys)), shown)
+            else:
+                # the z-order pair mutates without a per-path diff entry —
+                # the probe's own evidence carries the measurement
+                eff = _acts_effect(hit, tag, cap)
+            if prev == 2:
+                row["level"] = 3
+                row.setdefault("evidence", []).append(
+                    "L3 roundtrip ok [persist]: docx save→reload keeps the "
+                    "mutation (%s): %s" % (label, eff))
+                print("  persist merge: %s promoted L2→L3 (verdict=%s "
+                      "mutated=%s — the docx save→reload keeps it)"
+                      % (fid, verdict, bool(hit.get("mutated"))))
+                promoted += 1
+            else:
+                row.setdefault("evidence", []).append(
+                    "L3 roundtrip ok [persist]: docx save→reload keeps the "
+                    "mutation (%s; level kept L%d — no level moves down, "
+                    "and L%d already carries the round-trip tier): %s"
+                    % (label, prev, prev, eff))
+                kept_other += 1
+        elif verdict == "lost":
+            det = d.get("lostDetail") or []
+            shown = "; ".join(
+                ('%s: %s → %s' % (p.get("path"), _q(p.get("preSave")),
+                                  _q(p.get("reloaded"))))
+                if "preSave" in p else
+                ('%s: never written on the reload (%s)'
+                 % (p.get("path"), _q(p.get("reloaded"))))
+                for p in det[:6])
+            if len(det) > 6:
+                shown += "; (+%d more)" % (len(det) - 6)
+            eff = "%d of %d changed path(s) dropped on the save→reload: %s" \
+                  % (d.get("lost", len(det)), d.get("changed", len(det)),
+                     shown or "the diff carried no per-path detail")
+            row.setdefault("evidence", []).append(
+                "documented serializer gap (level kept; %s; the honest "
+                "false — the mutation is real pre-save and gone on the "
+                "reload; a NAMED FOLLOW-UP for the serializer campaign via "
+                "the lost-register in knowledge/GATES.md, measured and "
+                "recorded, never fixed here): %s" % (label, eff))
+            print("  persist merge: %s LOST, level kept L%d (the serializer "
+                  "drops it — documented gap, the follow-up's seed)"
+                  % (fid, prev))
+            lost_n += 1
+        elif verdict == "session-state":
+            mb = hit.get("modelBytes") or {}
+            eff = "the op never writes the document model — woProbe('model') " \
+                  "byte-identical across the op (%s B seed = %s B post); the " \
+                  "save→reload reboot reads the same document back — the op " \
+                  "lives in the session, not the file (register: %s)" \
+                  % (mb.get("seed"), mb.get("post"),
+                     hit.get("register") or "no document delta")
+            row.setdefault("evidence", []).append(
+                "measured session-state (level kept; %s): %s"
+                % (label, eff[:cap].rstrip() + ("…" if len(eff) > cap else "")))
+            print("  persist merge: %s SESSION-STATE, level kept L%d (the "
+                  "model is byte-identical — view state, never in the file)"
+                  % (fid, prev))
+            session_n += 1
+        else:
+            row.setdefault("evidence", []).append(
+                "persist probe, unrecognised verdict %r (level kept; %s)"
+                % (verdict, label))
+            kept_other += 1
+    return promoted, lost_n, session_n, kept_other
+
+
+_p_promoted, _p_lost, _p_session, _p_kept_other = _merge_persist(
+    _pacts, "wo-persist-wire",
+    "wo-persist-wire census-persist-acts artifact, local leptos build")
+print("  persist merge (wo-persist-wire, the L2 tier's persistence "
+      "verdicts): %d rows promoted L2→L3 (survives — the docx save→reload "
+      "keeps the mutation, quoted diff on the line), %d LOST, level kept "
+      "L2 (documented serializer gap — the quoted before/after of what "
+      "dropped, the follow-up campaign's seed), %d SESSION-STATE, level "
+      "kept L2 (the op never writes the document model, the byte-identity "
+      "quoted), %d level-kept others; controls: zoom-session-state proves "
+      "the tier, pure-reload proves the save leg is the carrier, "
+      "seed-roundtrip proves the lane"
+      % (_p_promoted, _p_lost, _p_session, _p_kept_other))
 
 # ------------------------------------------------------- totals-truth (fixed)
 # X-CTX2-LEDGER: aggregate from the FINAL ledger — after every merge — so the
