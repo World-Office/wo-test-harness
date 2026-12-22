@@ -290,7 +290,7 @@ const SHORTCUTS = [
   ["shortcut.nextmodalcontrol", "text", "Tab"], ["shortcut.previousmodalcontrol", "text", "Shift+Tab"],
   ["shortcut.movetolowerheaderfooter", "text", "PageDown"], ["shortcut.movetoupperheaderfooter", "text", "PageUp"],
   ["shortcut.movetolowerheader", "text", "Alt+PageDown"], ["shortcut.movetoupperheader", "text", "Alt+PageUp"],
-  ["shortcut.endparagraph", "text", "End"],
+  ["shortcut.endparagraph", "text", "Enter"],
   ["shortcut.insertlinebreak", "text", "Shift+Enter"], ["shortcut.insertcolumnbreak", "text", "Control+Shift+Enter"],
   ["shortcut.deleteleftchar", "text", "Backspace"], ["shortcut.deleterightchar", "text", "Delete"],
   ["shortcut.nonbreakingspace", "text", "Control+Shift+Space"], ["shortcut.nonbreakinghyphen", "text", "Control+Shift+Minus"],
@@ -512,14 +512,35 @@ const clickId = async (id) => {
   }
   return { ok: false, matches: n, which: -1 };
 };
+// a selector click as a REAL pointer gesture at the first VISIBLE match's centre (CDP mouse
+// events — the ctx2 chart-click pattern): the ribbon's swatch/preset buttons close their
+// panel on dispatch, which defeats Playwright's post-click actionability waits (measured: 8 × 4 s
+// timeouts on the colour swatches while the status line already read 'highlight ok').
 const clickSel = async (sel, text) => {
   const loc = page.locator(sel);
   const n = await loc.count();
   for (let i = 0; i < n; i++) {
     const el = loc.nth(i);
     if (!(await el.isVisible().catch(() => false))) continue;
-    if (text && !((await el.textContent()) || "").includes(text)) continue;
-    try { await el.click({ timeout: 4000 }); return { ok: true, matches: n, which: i, text: ((await el.textContent()) || "").trim().slice(0, 30) }; } catch (e) { /* next */ }
+    const txt = ((await el.textContent().catch(() => "")) || "").trim();
+    if (text && !txt.includes(text)) continue;
+    const box = await el.boundingBox().catch(() => null);
+    if (!box) continue;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    return { ok: true, matches: n, which: i, text: txt.slice(0, 30) };
+  }
+  return { ok: false, matches: n, which: -1 };
+};
+// fill the first VISIBLE match (the review panel carries several same-class textareas —
+// `.first()` is the hidden compare one, measured as a 30 s fill timeout)
+const fillSel = async (sel, v) => {
+  const loc = page.locator(sel);
+  const n = await loc.count();
+  for (let i = 0; i < n; i++) {
+    const el = loc.nth(i);
+    if (!(await el.isVisible().catch(() => false))) continue;
+    await el.fill(String(v), { timeout: 4000 });
+    return { ok: true, matches: n, which: i };
   }
   return { ok: false, matches: n, which: -1 };
 };
@@ -819,7 +840,7 @@ const pkgFacts = (buf) => {
         else if (st.click) { const r = await clickId(st.click); rec.acts.push("click #" + st.click + (r.ok ? "" : " (NOT clicked, matches=" + r.matches + ")")); if (r.ok) await sleep(450); }
         else if (st.sel) { const r = await clickSel(st.sel); rec.acts.push("click " + st.sel + (r.ok ? "" : " (NOT clicked, matches=" + r.matches + ")")); if (r.ok) await sleep(450); }
         else if (st.selText) { const r = await clickSel(st.selText[0], st.selText[1]); rec.acts.push("click '" + st.selText[1] + "' in " + st.selText[0] + (r.ok ? "" : " (NOT clicked, matches=" + r.matches + ")")); if (r.ok) await sleep(450); }
-        else if (st.fill) { const r = await clickSel(st.fill[0]); const v = String(st.fill[1]); await page.locator(st.fill[0]).first().fill(v); rec.acts.push("type '" + v.slice(0, 24) + "' into " + st.fill[0] + (r.ok ? "" : " (field not visible)")); await sleep(200); }
+        else if (st.fill) { const r = await fillSel(st.fill[0], st.fill[1]); const v = String(st.fill[1]); rec.acts.push("type '" + v.slice(0, 24) + "' into " + st.fill[0] + (r.ok ? "" : " (NO visible field, matches=" + r.matches + ")")); await sleep(200); }
         else if (st.select) { const r = await page.locator(st.select[0]).first().selectOption(st.select[1], { timeout: 4000 }).then(() => true).catch(() => false); rec.acts.push("select " + st.select[0] + " → '" + st.select[1] + "'" + (r ? "" : " (FAILED)")); await sleep(450); }
         else if (st.press) { await page.keyboard.press(st.press); rec.acts.push("key " + st.press); await sleep(450); }
         else if (st.type) { await page.keyboard.type(st.type, { delay: 3 }); rec.acts.push("type '" + st.type.slice(0, 24) + "'"); await sleep(300); }
@@ -930,6 +951,7 @@ const pkgFacts = (buf) => {
       if (!mutated) {
         if (rec.absent && !rec.absent.hits.length) register = "unshipped (no affordance on this build)";
         else if (rec.ctx && rec.ctx.dispatched === false) register = "unshipped (the ctx menu ships no row)";
+        else if (/\bfailed\b/.test(s1.s)) register = "op refused (the status quotes the engine's refusal — nothing written)";
         else if (/^shortcut\./.test(row.key)) register = "view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta)";
         else if (/zoom|navigation|interface-theme|record-macro|photo-editor|ai-settings|word-count|doc-lang|english-united|chat|display-mode|co-editing|\.back$/.test(row.key)) register = "view-state / read-only surface";
         else register = "no document delta (the op answered without writing the model)";

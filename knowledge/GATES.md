@@ -1155,6 +1155,111 @@ TRAPS FOR THE NEXT CAMPAIGN:
   clipboard trio needs a secure origin + a seeded clipboard; both are
   honest L1s until such a probe runs.
 
+## Persist probe — the L2 tier through the editor's own save→reload (X-PERSIST-PROBE, 2026-12-22)
+
+**What was measured.** Every word-document L2 row of the ledger (230 of 237; the 7 nondocx
+conformance rows — the sheet/slide/pdf/visio editors' own L4 artifacts — are not word ops and
+are recorded under `skipped`), each through the cycle the chart3 probe proved: boot
+`?doc=rich-fixture.docx` → seed the row's target (the ctx2 `.page canvas` click + typing; a
+Ctrl+A selection; a fresh `#insert-chart`; a track-changes seed for the review family) → the
+row's OWN affordance (the shortcut binding on the `#ime-bridge` keydown surface; the Layout
+panel's `.ps-btn` presets and the columns/hyphenation/margins/size dialogs; the ctx-menu item
+through the real right-click; the insert/formatting/review controls driven to completion) →
+the SAVE lane (`import('/' + jsFile)` = the cached trunk bundle; the live handle DISCOVERED by
+`dump_model(h) === woProbe('model')`; `serialize_document(handle)` = the exact `Doc::to_docx`
+`saveFileDocx` runs — a pure read, the canvas bitmap identical across it) → the bytes land in
+`dist/wo-persist-saved-<row>.docx` → the REBOOT `?doc=<saved>` through the app's own parse
+lane → the verdict from three model reads (seed, post-op, reloaded).
+
+Probe: `census/census/census-persist-acts.cjs` (env: `WO_SERVER_REPO` / `OUT` /
+`WO_PERSIST_ACTS_COPY` / `WO_PERSIST_ACTS_SKIP_BUILD=1` / `WO_PERSIST_ACTS_PORT` (picked, never
+pinned) / `WO_PERSIST_ACTS_ONLY=<keys>` re-measures a subset and carries the other prior
+`wo-persist-wire` entries forward). Artifact `census/census/census-persist-acts.json` + the copy
+`tests/parity/persist-acts-results.json`. Re-run (≈20 min for 230 rows + 3 controls, ~3.5–6 s a
+row; nohup it, poll ≤100 s a call):
+`PLAYWRIGHT_BROWSERS_PATH=/home/weiss/.cache/ms-playwright NODE_PATH=/tmp/wo-pw/node_modules
+WO_PERSIST_ACTS_SKIP_BUILD=1 node census/census/census-persist-acts.cjs`. The dist must be newer
+than the server HEAD (the probe refuses a stale dist; this run: server `14de66320`, wasm
+8,009,937 B, dist 17:15 ≥ HEAD 13:34).
+
+**The verdicts (233 tagged rows: 95 survive, 17 lost, 121 session-state; 0 page errors; the
+final fixture boot byte-identical in model AND pixels).**
+- `survives` — the op mutated the live model AND every changed JSON path reads back equal after
+  the save→reload. Families: page setup 23/37 (every size preset but A4, margins, orientation,
+  columns ×4, custom margins/size, breaks), ctx 23/29 (the 4 alignments, 8 chart-element
+  toggles, the z-order pair, the wrap pair, accept/reject, link, paragraph settings, caption,
+  page-break-before, keep-lines), insert 16/31 (text box, text art, all 11 OMML equation
+  families, the page break), formatting 17/31 (font, size, inc/dec, highlight, colour, line
+  spacing, text direction, shading, borders, replace, outdent), table 2/4, references 2/3
+  (caption, cross-reference), review 3/12 (accept, reject, combine), file 1/12 (blank page),
+  and the keyboard shortcuts the editor answers: bold/italic/underline (the sample's 3/3),
+  inc/dec font size, the two deletes, undo, cut/paste/paste-text, Enter and Shift+Enter.
+- `lost` (16 rows + `control.pure-reload`) — real serializer/parser gaps on this build, each
+  quoted per path in the artifact, NEVER fixed by the probe:
+  1. **The header part is never written.** `page.watermark`, `ctx.edit-header`,
+     `shortcut.insertpagenumber`: the model grows `header.blocks[…]`, the saved package carries
+     `word/footer1.xml` (the fixture's) but no `word/header1.xml`; the reloaded model has
+     `header: null`. (The chart3 gained-part class, one part over.)
+  2. **`word/comments.xml` is kept VERBATIM from the original package.** A gained comment never
+     reaches the part while its anchors in document.xml do (`ctx.add-comment`, `review.comment`
+     → orphaned anchors on reload); a deleted comment comes back (`review.delete`); the
+     resolved flag is dropped (`review.resolve`).
+  3. **Three settings fields are not serialized** (`settings.track_changes`,
+     `settings.auto_hyphenation`, `settings.do_not_hyphenate_caps`): `statusbar.btn-doc-review`,
+     `review.display-mode` (its "Reviewing" mode turns tracking on), `page.none`,
+     `page.automatic`, `page.hyphenation-options` — `settings.xml` is written, the fields are not
+     in it.
+  4. **The theme is not serialized** (`page.colors`: `theme.colors.*` → null).
+  5. **`word/footnotes.xml` is not written** (`references.footnote`: the model's
+     `footnotes_raw` is dropped; the reference mark survives in document.xml, the note is gone).
+  6. **A TOC field's `cached_result` does not re-parse** once its result carries hyperlinks
+     (`table.update-table` loses exactly 1 of 169 paths; `table.table-of-contents` also loses
+     the instruction's `\z \u` switches) — the entry runs and their `_Toc` anchors survive.
+- `session-state` — the op never wrote the document model (byte-identity quoted, the register
+  named): 84 shortcut combos the keydown surface does not answer (the editor's ENGINE_CTRL is
+  `a/z/y/b/i/u` + the 8 OO bindings — Ctrl+E/J/R/L/M, Ctrl+Shift+K/L/X, Ctrl+./Ctrl+,,
+  Ctrl+Enter, the navigation/selection keys, the browser's Ctrl+S/F/P/O/N); 23 "no document
+  delta" rows (A4 and 1 in are the fixture's own values, 1 column likewise; `#page-color` and
+  `#multilevel-list` are REFUSED by the engine with the reason in the status; `#line-numbers`
+  is "pending"; drop-cap "pending"; the chart's `#chart-advanced-settings` applies the
+  already-current legend position; the Layout `#wrapping` panel does not move a chart's
+  `wrap_mode`; bring/send-forward on prose are ok-no-ops; compare/chat/mail-merge/encrypt/
+  protect/ai-settings are panels or session locks); 4 unshipped affordances (`page.last-custom`,
+  `review.co-editing-mode`, `file.back`, `ctx.select-language` — enumerated this run: no such
+  control/row); 7 view-state/read-only surfaces (zoom, word count, doc language, navigation,
+  interface theme, record macro, photo editor).
+- **CONTROL** `control.zoom-session-state` (the gate's control row): View > Zoom In moves the
+  status bar 100% → 110% with the model byte-identical; after the save + reboot the app boots at
+  100% again and the reloaded model is the same document as the boot model — persistence in the
+  rows comes from the saved file, never from the session. `control.pure-reload`: typed text with
+  NO save is dropped by a bare reload (the pre-lane truth). `control.seed-roundtrip`: typed text
+  through the lane survives (the lane is real; a lost verdict is the serializer's).
+
+**Representation normalizations (measured on the plain round-trip, counted per row under
+`diff.normalized`, never silent).** A plain save→reload of the fixture changes exactly one
+thing: `raw_sect_pr`'s footer `r:id` (`rId6` → `rIdFtr`). A whole-document Ctrl+B loses the flag
+ONLY on zero-width MARKER runs (comment range end / comment reference / field end — no text to
+act on). The engine drops the `raw_rpr`/`raw_ppr`/`settings.raw_xml` shadows whenever it writes
+the typed field beside them. The parser enumerates `comment_anchors` in document order, the
+engine in id order. So: `charts[].selected` (view state), formatting on marker-only runs, raw
+shadow paths (recorded as `rawShadowDiffs`, never a verdict), raw XML compared semantically
+(r:id/rsid/attribute order/whitespace ignored — an ABSENT part after the reload is a strict
+loss), `comment_anchors` as a set. Everything else is strict.
+
+TRAPS: (a) `WO_PERSIST_ACTS_ONLY` re-runs the three controls too (they are outside the row
+loop) — fine, the control row stays first in insertion order, which the gate reads; (b) the
+ribbon's swatch/preset buttons CLOSE their panel on dispatch, which defeats Playwright's
+post-click actionability waits (8 × 4 s timeouts while the status already read `highlight ok`)
+— click the first visible match's centre with `page.mouse.click`; (c) the review panel carries
+several same-class textareas (`.rv-ta` first = the hidden compare one) — fill the first VISIBLE
+match; (d) the A4 preset is a no-op on the Letter fixture because the engine's legacy size
+label defaults to A4 — honest "no delta", not a probe miss; (e) `page.custom-margins` /
+`page.custom-page-size` refuse a record-less document — apply a preset first (the page-acts
+finding); (f) the ctx rows that need the selection (link, add-comment, formatting-as-style)
+open the menu through the selection-preserving contextmenu-event opener (the real right-click's
+mousedown collapses the selection — the wo-ctx-menus finding); (g) `census/census` is
+gitignored — `git add -f` the probe and the artifact.
+
 ## When a gate is red — triage order
 
 0. exit 2 / a `gate:` line / no `PARITY` line at all → the gate did not
