@@ -395,8 +395,8 @@ const BACKCLOSE_ROWS = [
   { key: "file.plugins", seed: "none", steps: [T("plugins"), C("plugin-manager")], note: "the ledger's where is dialog:plugins-dialog — the live opener is #plugin-manager" },
   { key: "file.editing", seed: "none", steps: [T("collaboration"), ABS(/^(editing|editing.mode|edit.mode)$/i)],
     note: "OO File > Editing mode — no Editing control ships on the Collaboration tab (the honest absence is enumerated)" },
-  { key: "file.ai", seed: "none", steps: [T("file"), ABS(/ai/i)],
-    note: "OO File > AI — the backstage ships file-open/file-save/file-export only; AI ships as its own ribbon tab (#tab-ai), not a backstage entry" },
+  { key: "file.ai", seed: "none", steps: [T("file"), ABS(/^(ai|ai-settings|ai-assistant)$/i)],
+    note: "OO File > AI — the backstage ships file-open/file-save/file-export only (AI ships as its own ribbon tab #tab-ai, not a backstage entry)" },
   { key: "file.suggest-a-feature", seed: "none", steps: [T("file"), ABS(/suggest|feedback/i)],
     note: "OO File > Suggest a Feature — no live control on this build" },
 
@@ -412,7 +412,7 @@ const BACKCLOSE_ROWS = [
   { key: "insert.select", seed: "text", steps: [T("draw"), C("draw-select")] },
   { key: "insert.eraser", seed: "text", steps: [T("draw"), C("draw-eraser")] },
   { key: "insert.insert-page-break", seed: "text", steps: [T("insert"), C("page-break")], note: "the Insert tab's Breaks control DISPATCHES pageBreak directly (data-command=pageBreak)" },
-  { key: "insert.insert-column-break", seed: "text", steps: [T("layout"), C("breaks"), ABS(/column/i)],
+  { key: "insert.insert-column-break", seed: "text", steps: [T("layout"), C("breaks"), ABS(/column[\s_-]*break|^br-column$/i)],
     note: "the Layout Breaks panel ships br-page / br-section / br-continuous only — no column-break row exists on this build" },
   { key: "insert.insert-section-break", seed: "text", steps: [T("layout"), C("breaks"), C("br-section")] },
   { key: "insert.insert-spreadsheet", seed: "none", steps: [T("insert"), ABS(/spreadsheet|btn-insert-more/i)],
@@ -1039,9 +1039,16 @@ const pkgFacts = (buf) => {
         else if (st.clickIfVisible) { const r = await clickId(st.clickIfVisible); rec.acts.push(r.ok ? "click #" + st.clickIfVisible : "(#" + st.clickIfVisible + " not visible — not clicked)"); if (r.ok) await sleep(450); }
         else if (st.absent) {
           const ctrls = await visibleControls();
-          const hits = ctrls.filter((c) => [c.id, c.label, c.text].some((f) => st.absent.test(f)));
-          rec.absent = { pattern: String(st.absent), hits: hits.slice(0, 4), controls: ctrls.length };
-          rec.acts.push(hits.length ? "a control matching " + st.absent + " EXISTS: " + JSON.stringify(hits[0]) : "NO control matching " + st.absent + " (visible controls: " + ctrls.length + ")");
+          // the tab bar is GLOBAL chrome (its own steps, T()) — a per-row absence is never
+          // satisfied by a tab button; the chrome tabs that WOULD match are recorded
+          const tabs = ctrls.filter((c) => /^tab-/.test(c.id));
+          const pool = ctrls.filter((c) => !/^tab-/.test(c.id));
+          const hits = pool.filter((c) => [c.id, c.label, c.text].some((f) => st.absent.test(f)));
+          const tabsMatching = tabs.filter((c) => [c.id, c.label, c.text].some((f) => st.absent.test(f)));
+          rec.absent = { pattern: String(st.absent), hits: hits.slice(0, 4), controls: pool.length, chromeTabsExcluded: tabsMatching.slice(0, 3).map((t) => t.id) };
+          rec.acts.push(hits.length ? "a control matching " + st.absent + " EXISTS: " + JSON.stringify(hits[0])
+            : "NO control matching " + st.absent + " outside the tab bar (visible controls: " + pool.length +
+              (tabsMatching.length ? "; the chrome tab(s) " + tabsMatching.map((t) => "#" + t.id).join(",") + " match — chrome, not a per-row affordance" : "") + ")");
         }
         else if (st.wait) { await sleep(st.wait); }
         else if (st.ctx) { await ctxStep(st.ctx, rec, st.keepSelection); }
