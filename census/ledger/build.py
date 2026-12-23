@@ -716,7 +716,9 @@ if rt_path.exists():
         _pk = [e for e in (_prow.get("evidence") or [])
                if "roundtrip" in e
                and "wo-persist-wire" not in e
-               and "probes ['persist']" not in e]
+               and "probes ['persist']" not in e
+               and "wo-backclose-wire" not in e
+               and "probes ['backclose']" not in e]
         if not _fid or not _pk or _fid in _remeasured:
             continue
         _row = ledger.get(_fid)
@@ -734,10 +736,10 @@ if rt_path.exists():
                 if _m:
                     _prior_keys.update(re.findall(r"'([^']+)'", _m.group(1)))
         _prior_keys = sorted(_prior_keys)
-        # the persist lane's tag can never be a roundtrip probe key — a
-        # polluted prior note that folded it into the list must not keep it
-        # (the note regenerates in its canonical form, without 'persist')
-        _prior_keys = [k for k in _prior_keys if k != "persist"]
+        # the persist/backclose lane tags can never be roundtrip probe keys —
+        # a polluted prior note that folded one into the list must not keep
+        # it (the note regenerates in its canonical form, without them)
+        _prior_keys = [k for k in _prior_keys if k not in ("persist", "backclose")]
         if not _prior_keys:
             continue
         _still = [k for k in _prior_keys if k in _new_keys]
@@ -3585,6 +3587,236 @@ print("  persist merge (wo-persist-wire, the L2 tier's persistence "
       "the tier, pure-reload proves the save leg is the carrier, "
       "seed-roundtrip proves the lane"
       % (_p_promoted, _p_lost, _p_session, _p_kept_other))
+
+# ------------------------------------------- backclose merge (X-BACKCLOSE-LEDGER)
+# The backlog-close walk's truth → the ledger's truth. The probe (wo-backclose-
+# wire, census-backclose-acts.cjs) re-walked EVERY X-PERSIST survivor + lost row
+# through the editor's own save→reload on the WIRE build (the serializer fixes
+# landed since), plus the 76 L1-remainder rows: the pressed shortcut combos and
+# the file/insert affordances. Contract:
+#   * verdict survives + mutated — the mutation is in the reloaded model:
+#       - an L2 row that was LOST on the previous walk (the artifact's `flips`)
+#         promotes L2→L3 with the serializer-gap-closed line + the quoted diff;
+#       - an L1 row (pressed binding / affordance) promotes L1→L3 DIRECTLY when
+#         its mutation also survives the round-trip;
+#       - an already-L3 row (an X-PERSIST survivor) keeps L3 with the re-proof
+#         line — the zero-regression evidence, 94 rows.
+#   * verdict lost + mutated — the mutation is real pre-save and gone on the
+#     reload: the row earns L2 (acts) and carries the documented serializer gap
+#     with the quoted before/after of what dropped (the still-lost register in
+#     GATES.md — the next serializer campaign's seed). Never fixed here.
+#   * verdict dialog — the affordance/binding opens its surface with no model
+#     delta: L1→L2 (the surface is the act, the ledger's dialog rule).
+#   * verdict noop / unshipped / session-state — level KEPT with the measured
+#     reason (the clipboard trio keeps the secure-context register verbatim).
+#   * no level drops, no row count change; no promotion without the probe's
+#     provenance (the `via` gate) and the controls prove the lane, not rows.
+_bcpath = HERE / "../census/census-backclose-acts.json"
+if not _bcpath.exists():
+    raise SystemExit("ledger: %s is missing — the wo-backclose-wire re-walk "
+                     "artifact is a committed measurement the ledger's "
+                     "backclose merge is built from; restore it (git checkout "
+                     "census/census/census-backclose-acts.json) or re-run "
+                     "census/census/census-backclose-acts.cjs" % _bcpath)
+_bc_doc = json.load(open(_bcpath))
+_bcacts = _bc_doc.get("results") or {}
+_bc_flips = set(_bc_doc.get("flips") or [])
+
+
+def _merge_backclose(results, tag, label, flips, cap=460):
+    """The backlog-close merge (X-BACKCLOSE-LEDGER). Returns
+    (promoted_l3, promoted_l2_dialog, promoted_l2_lost, lost_kept,
+    kept_other). Every line it writes
+    names the artifact, so the wo-backclose-wire evidence floor counts rows;
+    every line carries the `leptos` label, so stale-evidence.check.py reads
+    the latest entry as a live-editor claim that names the live build."""
+    promoted_l3 = promoted_l2_dialog = promoted_l2_lost = 0
+    lost_kept = kept_other = 0
+
+    def _ws(s):  # a ledger evidence line is one line — the captures wrap
+        return re.sub(r"\s+", " ", str(s)).strip()
+
+    for fid, hit in sorted(results.items()):
+        if tag not in str(hit.get("via") or ""):
+            continue  # provenance gate: an untagged entry is not this probe's
+        if fid.startswith("control."):
+            continue  # the controls prove the LANE, not a ledger row
+        row = ledger.get(fid)
+        if row is None:
+            continue
+        verdict = hit.get("verdict")
+        d = hit.get("diff") or {}
+        prev = row.get("level")
+
+        def _diff_eff():
+            keys = d.get("keys") or []
+            if not keys:
+                return None
+            shown = "; ".join('%s: %s → %s' % (p.get("path"),
+                                               _q(p.get("before")),
+                                               _q(p.get("after")))
+                              for p in keys[:6])
+            if len(keys) > 6:
+                shown += "; (+%d more)" % (len(keys) - 6)
+            return "%d changed path(s) re-read equal on the reloaded " \
+                   "model: %s" % (d.get("changed", len(keys)), shown)
+
+        def _lost_eff():
+            det = d.get("lostDetail") or []
+            shown = "; ".join(
+                ('%s: %s → %s' % (p.get("path"), _q(p.get("preSave")),
+                                  _q(p.get("reloaded"))))
+                if "preSave" in p else
+                ('%s: never written on the reload (%s)'
+                 % (p.get("path"), _q(p.get("reloaded"))))
+                for p in det[:6])
+            if len(det) > 6:
+                shown += "; (+%d more)" % (len(det) - 6)
+            return "%d of %d changed path(s) dropped on the save→reload: %s" \
+                   % (d.get("lost", len(det)), d.get("changed", len(det)),
+                      shown or "the diff carried no per-path detail")
+
+        if verdict == "survives" and hit.get("mutated"):
+            eff = _diff_eff() or _acts_effect(hit, tag, cap)
+            if prev <= 1:
+                # an L1 row whose mutation also survives the round-trip
+                # promotes DIRECTLY to the round-trip tier
+                if fid.startswith("shortcut."):
+                    head = ("L3 roundtrip ok [backclose]: the binding "
+                            "dispatches the button's own command — the combo "
+                            "mutates and the docx save→reload keeps the "
+                            "mutation (%s): %s")
+                else:
+                    head = ("L3 roundtrip ok [backclose]: docx save→reload "
+                            "keeps the mutation (%s): %s")
+                row["level"] = 3
+                row.setdefault("evidence", []).append(_ws(head % (label, eff)))
+                print("  backclose merge: %s promoted L1→L3 (verdict=%s — "
+                      "the combo mutates AND the save→reload keeps it)"
+                      % (fid, verdict))
+                promoted_l3 += 1
+            elif fid in flips:
+                # a serializer gap from the previous walk, now closed on the
+                # WIRE build — the flip is the fix's proof
+                row["level"] = 3
+                row.setdefault("evidence", []).append(_ws(
+                    "L3 roundtrip ok [backclose]: the serializer gap closed "
+                    "— docx save→reload keeps the mutation (%s): %s"
+                    % (label, eff)))
+                print("  backclose merge: %s FLIP — promoted L2→L3 (the "
+                      "serializer gap closed; the previous walk lost it)"
+                      % fid)
+                promoted_l3 += 1
+            elif prev == 2:
+                row["level"] = 3
+                row.setdefault("evidence", []).append(_ws(
+                    "L3 roundtrip ok [backclose]: docx save→reload keeps the "
+                    "mutation (%s; the re-walk's fresh survives verdict): %s"
+                    % (label, eff)))
+                print("  backclose merge: %s promoted L2→L3 (verdict=%s)"
+                      % (fid, verdict))
+                promoted_l3 += 1
+            else:
+                row.setdefault("evidence", []).append(_ws(
+                    "L3 roundtrip ok [backclose]: docx save→reload keeps the "
+                    "mutation (%s; level kept L%d — the X-PERSIST survivor "
+                    "re-proved on the WIRE build, zero regressions): %s"
+                    % (label, prev, eff)))
+                kept_other += 1
+        elif verdict == "lost":
+            eff = _lost_eff()
+            up = ""
+            if prev < 2:
+                row["level"] = 2
+                up = "level L1→L2 — the mutation is real and the row honestly " \
+                     "earns the acts tier; "
+                promoted_l2_lost += 1
+                print("  backclose merge: %s LOST — promoted L1→L2 (acts) with "
+                      "the documented gap (the still-lost register's seed)"
+                      % fid)
+            else:
+                lost_kept += 1
+                print("  backclose merge: %s LOST, level kept L%d (documented "
+                      "serializer gap — never fixed here)" % (fid, prev))
+            row.setdefault("evidence", []).append(_ws(
+                "documented serializer gap (%s%s; the honest false — the "
+                "mutation is real pre-save and gone on the reload; a NAMED "
+                "FOLLOW-UP for the serializer campaign via the still-lost "
+                "register in knowledge/GATES.md, measured and recorded, "
+                "never fixed here): %s" % (up, label, eff)))
+        elif verdict == "dialog":
+            eff = _acts_effect(hit, tag, cap)
+            if fid.startswith("shortcut."):
+                head = ("L2 acts [backclose]: the binding dispatches the "
+                        "button's own command — the combo opens the same "
+                        "surface the button opens (the surface is the act, "
+                        "no model delta) (%s): %s")
+            else:
+                head = ("L2 acts [backclose]: the affordance opens its "
+                        "surface (the surface is the act, no model delta) "
+                        "(%s): %s")
+            if prev < 2:
+                row["level"] = 2
+                row.setdefault("evidence", []).append(_ws(head % (label, eff)))
+                print("  backclose merge: %s promoted L1→L2 (verdict=dialog "
+                      "— the surface is the act)" % fid)
+                promoted_l2_dialog += 1
+            else:
+                row.setdefault("evidence", []).append(_ws(
+                    "backclose dialog act re-confirmed (level kept L%d; "
+                    "%s): %s" % (prev, label, eff)))
+                kept_other += 1
+        elif verdict == "noop":
+            eff = _acts_effect(hit, tag, cap)
+            row.setdefault("evidence", []).append(_ws(
+                "measured noop (level kept L%d; %s): %s"
+                % (prev, label, eff)))
+            kept_other += 1
+        elif verdict == "unshipped":
+            eff = _acts_effect(hit, tag, cap)
+            row.setdefault("evidence", []).append(_ws(
+                "documented absence (level kept L%d; %s; the affordance does "
+                "not ship on this build — the absence is enumerated): %s"
+                % (prev, label, eff)))
+            kept_other += 1
+        elif verdict == "session-state":
+            mb = hit.get("modelBytes") or {}
+            eff = "the op lives in the session, not the document — " \
+                  "woProbe('model') byte-identical across the op (%s B = %s " \
+                  "B); the save→reload reboot reads the same document back " \
+                  "(register: %s)" % (mb.get("seed"), mb.get("post"),
+                                      hit.get("register") or "no delta")
+            row.setdefault("evidence", []).append(_ws(
+                "measured session-state (level kept L%d; %s): %s"
+                % (prev, label, eff)))
+            kept_other += 1
+        else:
+            row.setdefault("evidence", []).append(_ws(
+                "backclose probe, unrecognised verdict %r (level kept; %s)"
+                % (verdict, label)))
+            kept_other += 1
+    return promoted_l3, promoted_l2_dialog, promoted_l2_lost, lost_kept, kept_other
+
+
+(_bc_promoted_l3, _bc_promoted_l2_dialog, _bc_promoted_l2_lost,
+ _bc_lost_kept, _bc_kept) = _merge_backclose(
+    _bcacts, "wo-backclose-wire",
+    "wo-backclose-wire census-backclose-acts artifact, local leptos build",
+    _bc_flips)
+_bc_flips_landed = len(_bc_flips & {fid for fid, h in _bcacts.items()
+                                    if h.get("verdict") == "survives"
+                                    and (ledger.get(fid) or {}).get("level") == 3})
+print("  backclose merge (wo-backclose-wire, the backlog-close re-walk): "
+      "%d rows promoted to L3 (%d of them the serializer FLIPS — the gap "
+      "the previous walk documented, closed on the WIRE build; the rest "
+      "are the L1 rows whose combo mutates AND survives + the re-proved "
+      "survivors), %d dialog acts promoted L1→L2, %d lost-but-mutating "
+      "rows promoted L1→L2 with the documented gap (the still-lost "
+      "register's seed), %d lost level-kept, %d level-kept measured "
+      "(re-proofs, noops, absences, session-state); controls: "
+      "zoom-session-state, pure-reload, seed-roundtrip prove the lane"
+      % (_bc_promoted_l3, _bc_flips_landed, _bc_promoted_l2_dialog,
+         _bc_promoted_l2_lost, _bc_lost_kept, _bc_kept))
 
 # ------------------------------------------------------- totals-truth (fixed)
 # X-CTX2-LEDGER: aggregate from the FINAL ledger — after every merge — so the

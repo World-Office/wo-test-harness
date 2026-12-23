@@ -46,14 +46,8 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - 22/22 flows accepted in the run (0 could not run, 0 rejected); 183 manifest checks required, 242 PASS lines, 0 FAIL lines, 0 ~-tolerated → row word-dom.flows.gate at L2; bundle wasm 2,056,619 B (805,671 B gzip), js 64,410 B.
 - word-dom was an orphan of the quality net until W-SERVER/W-CI/W-PARITY: its gate suite had never run (bare `python3` on legion is a broken shim), no CI file referenced it, parity/deploy/budget listed five apps. A gate that cannot START must fail loudly — see knowledge/GATES.md.
 
-## file — 39 features (L0:0 L1:27 L3:1)
-- 🔲 L1 **file.file** [control] → WO: tab-file
+## file — 39 features (L0:0 L1:19 L3:1)
 - 🔲 L1 **file.home** [control] → WO: tab-home
-- 🔲 L1 **file.draw** [control] → WO: tab-draw
-- 🔲 L1 **file.layout** [control] → WO: tab-layout
-- 🔲 L1 **file.references** [control] → WO: tab-references
-- 🔲 L1 **file.collaboration** [control] → WO: tab-collaboration
-- 🔲 L1 **file.plugins** [control] → WO: plugins-dialog
 - 🔲 L1 **file.ai** [control] → WO: AI changes
 - 🔲 L1 **file.editing** [control] → WO: coedit-mode
 - 🔲 L1 **file.find-ctrl-f** [control] → WO: find
@@ -65,26 +59,32 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - 🔲 L1 **file.download-as** [backstage-item] → WO: Download As
 - 🔲 L1 **file.protect** [backstage-item] → WO: Protect
 - 🔲 L1 **file.suggest-a-feature** [backstage-item] → WO: Suggest a feature
-- 🔲 L1 **shortcut.opencommentspanel** [shortcut] → WO: Ctrl+Shift+H (comments rail)
 - 🔲 L1 **shortcut.openhelpmenu** [shortcut] → WO: F1 opens Help dialog
 - 🔲 L1 **shortcut.opencontextmenu** [shortcut] → WO: Shift+F10 fires the contextmenu DOM event; WO handler shows the custom menu
 - 🔲 L1 **shortcut.closemenu** [shortcut] → WO: Escape
 - 🔲 L1 **shortcut.updatefields** [shortcut] → WO: F9 (fieldOpAtSelection update)
 - 🔲 L1 **shortcut.opencommentfield** [shortcut] → WO: Opt+Cmd+A (Mac; openCommentDialog at caret)
-- 🔲 L1 **shortcut.openchatpanel** [shortcut] → WO: Ctrl+Alt+Q
 - 🔲 L1 **shortcut.openexistingfile** [shortcut] → WO: Cmd+O / Ctrl+O (openBackstage("open"))
 - 🔲 L1 **shortcut.closefile** [shortcut] → WO: Cmd+W / Ctrl+W (prevents browser tab-close: dirty confirm + wo:close-document + notifyHost(close))
+- ✅ L2 **file.file** [control] → WO: tab-file
+- ✅ L2 **file.draw** [control] → WO: tab-draw
+- ✅ L2 **file.layout** [control] → WO: tab-layout
+- ✅ L2 **file.references** [control] → WO: tab-references
+- ✅ L2 **file.collaboration** [control] → WO: tab-collaboration
 - ✅ L2 **file.protection** [control] → WO: protectDialog
 - ✅ L2 **file.view** [control] → WO: displayMode
+- ✅ L2 **file.plugins** [control] → WO: plugins-dialog
 - ✅ L2 **file.mail-merge** [control] → WO: mailMerge
 - ✅ L2 **file.back** [backstage-item] → WO: Back
 - ✅ L2 **file.advanced-settings** [backstage-item] → WO: chartSettings
 - ✅ L2 **shortcut.openfinddialog** [shortcut] → WO: Ctrl+F
 - ✅ L2 **shortcut.openfindandreplacemenu** [shortcut] → WO: Ctrl+H
+- ✅ L2 **shortcut.opencommentspanel** [shortcut] → WO: Ctrl+Shift+H (comments rail)
 - ✅ L2 **shortcut.save** [shortcut] → WO: Ctrl+S
 - ✅ L2 **shortcut.printpreviewandprint** [shortcut] → WO: Ctrl+P opens native print dialog (WO window.print)
 - ✅ L2 **shortcut.saveas** [shortcut] → WO: Ctrl+Shift+S (export backstage pane)
 - ✅ L2 **shortcut.openfilepanel** [shortcut] → WO: Ctrl+Alt+F (openBackstage("open") + focus recent-files rail)
+- ✅ L2 **shortcut.openchatpanel** [shortcut] → WO: Ctrl+Alt+Q
 - ✅ L3 **file.insert** [control] → WO: insertBlankPage
 
 ## formatting — 62 features (L0:0 L1:5 L3:38)
@@ -151,31 +151,24 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **dialog.paragraph-settings-dialog.l4** [dialog] (11 OO fields) → WO: paragraph-settings-dialog (paragraph-dialog-l4.test.mjs)
 - ✅ L4 **dialog.dropcap-dialog.l4** [dialog] (3 OO fields) → WO: dropcap-l4 (dropcap-dialog-l4.test.mjs)
 
-## insert — 59 features (L0:0 L1:18 L3:22)
-- 🔲 L1 **insert.blank-page** [control] → WO: blank-page
-- 🔲 L1 **insert.shape** [control] → WO: insert-shape
-- 🔲 L1 **insert.smartart** [control] → WO: insert-smart-art
+## insert — 59 features (L0:0 L1:8 L3:29)
 - 🔲 L1 **insert.text-from-file** [control] → WO: text-from-file
-- 🔲 L1 **insert.field** [control] → WO: insert-field
-- 🔲 L1 **insert.equation** [control] → WO: insert-equation
-- 🔲 L1 **insert.content-controls** [control] → WO: insert-content-control
 - 🔲 L1 **insert.select** [control] → WO: inkSelect
 - 🔲 L1 **insert.eraser** [control] → WO: draw-eraser
-- 🔲 L1 **insert.insert-page-break** [menu-item] → WO: page-break
 - 🔲 L1 **insert.insert-column-break** [menu-item] → WO: Insert column break
-- 🔲 L1 **insert.insert-section-break** [menu-item] → WO: Insert section break
 - 🔲 L1 **insert.insert-spreadsheet** [menu-item] → WO: Spreadsheet
-- 🔲 L1 **shortcut.inserthyperlink** [shortcut] → WO: Ctrl+K
 - 🔲 L1 **shortcut.inserttab** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.insertequation** [shortcut] → WO: Ctrl+Alt+=
-- 🔲 L1 **shortcut.horizontalellipsis** [shortcut] → WO: Alt+;
 - 🔲 L1 **dialog.pagenumber-dialog.l4** [dialog] (3 OO fields) → WO: insert-page-number
+- ✅ L2 **insert.shape** [control] → WO: insert-shape
+- ✅ L2 **insert.smartart** [control] → WO: insert-smart-art
 - ✅ L2 **insert.drop-cap** [control] → WO: toggleDropcap
+- ✅ L2 **insert.field** [control] → WO: insert-field
 - ✅ L2 **shortcut.insertcolumnbreak** [shortcut] → WO: Ctrl+Shift+Enter
 - ✅ L2 **shortcut.nonbreakingspace** [shortcut] → WO: Ctrl+Shift+Space
 - ✅ L2 **shortcut.nonbreakinghyphen** [shortcut] → WO: Ctrl+Shift+Minus
+- ✅ L2 **shortcut.inserthyperlink** [shortcut] → WO: Ctrl+K
 - ✅ L2 **shortcut.insertpagebreak** [shortcut] → WO: Ctrl+Enter
-- ✅ L2 **shortcut.insertpagenumber** [shortcut] → WO: Ctrl+Shift+P (realigned 2026-11-03 to OO combo; inserts PAGE-field span)
 - ✅ L2 **shortcut.insertendnotenow** [shortcut] → WO: Ctrl+Alt+D
 - ✅ L2 **shortcut.inserttablebreak** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L2 **shortcut.copyrightsign** [shortcut] → WO: Ctrl+Alt+G
@@ -185,13 +178,18 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **shortcut.insertfootnotenow** [shortcut] → WO: Ctrl+Alt+F
 - ✅ L2 **shortcut.emdash** [shortcut] → WO: Ctrl+Alt+Minus (OO uses Ctrl+Alt+NumpadMinus; numpad-less web adaptation)
 - ✅ L2 **shortcut.endash** [shortcut] → WO: Ctrl+Minus (OO true combo; preventDefault blocks browser zoom-out)
+- ✅ L3 **insert.blank-page** [control] → WO: blank-page
 - ✅ L3 **insert.breaks** [control] → WO: Breaks
 - ✅ L3 **insert.link** [control] → WO: link
 - ✅ L3 **insert.page-number** [control] → WO: insertPageNumber
 - ✅ L3 **insert.text-box** [control] → WO: insertTextbox
 - ✅ L3 **insert.text-art** [control] → WO: insertTextart
 - ✅ L3 **insert.date-time** [control] → WO: date-time-dialog
+- ✅ L3 **insert.equation** [control] → WO: insert-equation
 - ✅ L3 **insert.symbol** [control] → WO: insert-symbol
+- ✅ L3 **insert.content-controls** [control] → WO: insert-content-control
+- ✅ L3 **insert.insert-page-break** [menu-item] → WO: page-break
+- ✅ L3 **insert.insert-section-break** [menu-item] → WO: Insert section break
 - ✅ L3 **insert.more-symbols** [menu-item] → WO: Symbols ▾
 - ✅ L3 **insert.symbols** [menu-item] → WO: Symbols ▾
 - ✅ L3 **insert.fractions** [menu-item] → WO: Fractions
@@ -206,13 +204,15 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **insert.operators** [menu-item] → WO: Operators
 - ✅ L3 **insert.matrices** [menu-item] → WO: Matrices
 - ✅ L3 **shortcut.insertlinebreak** [shortcut] → WO: Shift+Enter inserts <br> natively in contentEditable
+- ✅ L3 **shortcut.insertpagenumber** [shortcut] → WO: Ctrl+Shift+P (realigned 2026-11-03 to OO combo; inserts PAGE-field span)
 - ✅ L3 **shortcut.insertlinebreakmultilineform** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L3 **shortcut.horizontalellipsis** [shortcut] → WO: Alt+;
 - ✅ L4 **insert.dlg-date-time** [dialog] (1 OO fields) → WO: insert.dlg-date-time (datetime-dialog-l4.test.mjs)
 - ✅ L4 **insert.dlg-symbol** [dialog] (2 OO fields) → WO: symbol-dialog
 - ✅ L4 **dialog.symbol-dialog.l4** [dialog] (5 OO fields) → WO: symbol-dialog (symbol-dialog-l4.test.mjs)
 - ✅ L4 **dialog.hr-settings-dialog.l4** [dialog] (4 OO fields) → WO: hr-settings-l4 (hr-settings-dialog-l4.test.mjs)
 
-## table — 17 features (L0:0 L1:8 L3:4)
+## table — 17 features (L0:0 L1:8 L3:6)
 - 🔲 L1 **table.draw-table** [menu-item] → WO: Draw table
 - 🔲 L1 **table.erase-table** [menu-item] → WO: Erase table
 - 🔲 L1 **ctx.merge-cells** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TableMergeCells
@@ -221,9 +221,9 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - 🔲 L1 **ctx.distribute-columns** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=DistributeColumns -> distributeTableColumns (equalize column widths)
 - 🔲 L1 **ctx.several-rows-columns** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: table-ops dialog Insert several rows/cols (op-apply-rows/op-apply-cols; insertTableRow/Col
 - 🔲 L1 **dialog.table-dialog.l4** [dialog] (2 OO fields) → WO: insert-table
-- ✅ L2 **table.table-of-contents** [control] → WO: updatetoc-dialog
-- ✅ L2 **table.update-table** [control] → WO: updateToc
 - ✅ L3 **table.table** [control] → WO: Table ▾
+- ✅ L3 **table.table-of-contents** [control] → WO: updatetoc-dialog
+- ✅ L3 **table.update-table** [control] → WO: updateToc
 - ✅ L3 **table.table-of-figures** [control] → WO: tableoffigures-dialog
 - ✅ L3 **table.insert-custom-table** [menu-item] → WO: insert-table
 - ✅ L3 **table.convert-text-to-table** [menu-item] → WO: Convert Text to Table…
@@ -258,20 +258,20 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **chart.trendline** [menu-item] → WO: Trendline
 - ✅ L3 **chart.up-down-bars** [menu-item] → WO: Up/Down Bars
 
-## review — 16 features (L0:0 L1:4 L3:3)
+## review — 16 features (L0:0 L1:4 L3:7)
 - 🔲 L1 **review.add-comment** [control] → WO: add-comment
 - 🔲 L1 **review.track-changes** [control] → WO: track-changes
 - 🔲 L1 **review.thesaurus** [control] → WO: aiRewrite
 - 🔲 L1 **review.grammar-spelling** [control] → WO: ai-grammar-spelling
-- ✅ L2 **review.comment** [control] → WO: insertComment
 - ✅ L2 **review.co-editing-mode** [control] → WO: coedit-mode
-- ✅ L2 **review.delete** [control] → WO: deleteComment
-- ✅ L2 **review.resolve** [control] → WO: resolveComment
-- ✅ L2 **review.display-mode** [control] → WO: displayMode
 - ✅ L2 **review.previous** [control] → WO: prevTrackedChange
 - ✅ L2 **review.next** [control] → WO: nextTrackedChange
 - ✅ L2 **review.compare** [control] → WO: compareVersion
 - ✅ L2 **review.chat** [control] → WO: toggleChat
+- ✅ L3 **review.comment** [control] → WO: insertComment
+- ✅ L3 **review.delete** [control] → WO: deleteComment
+- ✅ L3 **review.resolve** [control] → WO: resolveComment
+- ✅ L3 **review.display-mode** [control] → WO: displayMode
 - ✅ L3 **review.accept** [control] → WO: acceptTrackedChange
 - ✅ L3 **review.reject** [control] → WO: rejectTrackedChange
 - ✅ L3 **review.combine** [control] → WO: combineRevisions
@@ -284,7 +284,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **headerfooter.date-time** [control] → WO: insert-date-time
 - ✅ L4 **headerfooter.dlg-date-time** [dialog] (1 OO fields) → WO: date-time-dialog
 
-## page — 54 features (L0:0 L1:8 L3:23)
+## page — 54 features (L0:0 L1:8 L3:28)
 - 🔲 L1 **page.bring-forward** [control] → WO: bring-forward
 - 🔲 L1 **page.send-backward** [control] → WO: send-backward
 - 🔲 L1 **page.align** [control] → WO: Align
@@ -297,20 +297,17 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **page.line-numbers** [control] → WO: toggleLineNumbers
 - ✅ L2 **page.hyphenation** [control] → WO: toggleHyphenation
 - ✅ L2 **page.wrapping** [control] → WO: Wrapping
-- ✅ L2 **page.watermark** [control] → WO: toggleWatermark
 - ✅ L2 **page.page-color** [control] → WO: page-color
-- ✅ L2 **page.colors** [control] → WO: themecolors
 - ✅ L2 **page.last-custom** [menu-item] → WO: Last Custom
 - ✅ L2 **page.moderate** [menu-item] → WO: Moderate
 - ✅ L2 **page.a4** [menu-item] → WO: A4
 - ✅ L2 **page.one** [menu-item] → WO: One
-- ✅ L2 **page.none** [menu-item] → WO: toggleHyphenation
-- ✅ L2 **page.automatic** [menu-item] → WO: toggleHyphenation
-- ✅ L2 **page.hyphenation-options** [menu-item] → WO: toggleHyphenation
 - ✅ L3 **page.margins** [control] → WO: Margins
 - ✅ L3 **page.orientation** [control] → WO: Orientation
 - ✅ L3 **page.columns** [control] → WO: Columns
 - ✅ L3 **page.breaks** [control] → WO: Breaks
+- ✅ L3 **page.watermark** [control] → WO: toggleWatermark
+- ✅ L3 **page.colors** [control] → WO: themecolors
 - ✅ L3 **page.narrow** [menu-item] → WO: Narrow
 - ✅ L3 **page.wide** [menu-item] → WO: Wide
 - ✅ L3 **page.custom-margins** [menu-item] → WO: Custom margins
@@ -330,6 +327,9 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **page.two** [menu-item] → WO: Two
 - ✅ L3 **page.three** [menu-item] → WO: Three
 - ✅ L3 **page.custom-columns** [menu-item] → WO: Custom columns
+- ✅ L3 **page.none** [menu-item] → WO: toggleHyphenation
+- ✅ L3 **page.automatic** [menu-item] → WO: toggleHyphenation
+- ✅ L3 **page.hyphenation-options** [menu-item] → WO: toggleHyphenation
 - ✅ L4 **page.dlg-margins** [dialog] (8 OO fields) → WO: Margins
 - ✅ L4 **page.dlg-page-size** [dialog] (3 OO fields) → WO: page-size-dialog
 - ✅ L4 **page.dlg-columns** [dialog] (5 OO fields) → WO: columns-dialog
@@ -340,10 +340,10 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **dialog.page-size-dialog.l4** [dialog] (3 OO fields) → WO: page-setup-dialog
 - ✅ L4 **dialog.columns-dialog.l4** [dialog] (5 OO fields) → WO: columns-dialog
 
-## references — 15 features (L0:0 L1:2 L3:3)
+## references — 15 features (L0:0 L1:2 L3:4)
 - 🔲 L1 **references.add-text** [control] → WO: add-toc-text
 - 🔲 L1 **references.bookmark** [control] → WO: bookmark-dialog
-- ✅ L2 **references.footnote** [control] → WO: insertFootnote
+- ✅ L3 **references.footnote** [control] → WO: insertFootnote
 - ✅ L3 **references.link** [control] → WO: link
 - ✅ L3 **references.caption** [control] → WO: insertCaption
 - ✅ L3 **references.cross-reference** [control] → WO: crossref-dialog
@@ -404,7 +404,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **dialog.field-dialog.l4** [dialog] (1 OO fields) → WO: field-l4 (field-dialog-l4.test.mjs)
 - ✅ L4 **dialog.speech-dialog.l4** [dialog] (3 OO fields) → WO: speech-l4 (speech-dialog-l4.test.mjs)
 
-## statusbar — 10 features (L0:0 L1:6 L3:0)
+## statusbar — 10 features (L0:0 L1:6 L3:1)
 - 🔲 L1 **statusbar.btn-doc-spell** [statusbar-item] → WO: spell-checking
 - 🔲 L1 **statusbar.status-btn-multiple-pages** [statusbar-item] → WO: btn-multipage
 - 🔲 L1 **statusbar.btn-zoom-topage** [statusbar-item] → WO: status-fit-page
@@ -414,15 +414,13 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **statusbar.word-count** [statusbar-item] → WO: sb-word-count
 - ✅ L2 **statusbar.english-united-states** [statusbar-item] → WO: sb-lang
 - ✅ L2 **statusbar.btn-doc-lang** [statusbar-item] → WO: set-document-language
-- ✅ L2 **statusbar.btn-doc-review** [statusbar-item] → WO: track-changes
+- ✅ L3 **statusbar.btn-doc-review** [statusbar-item] → WO: track-changes
 
-## shortcuts — 62 features (L0:0 L1:25 L3:1)
+## shortcuts — 62 features (L0:0 L1:22 L3:4)
 - 🔲 L1 **shortcut.zoom100** [shortcut] → WO: Ctrl+0
-- 🔲 L1 **shortcut.equationaddplaceholder** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.equationchangealignmentleft** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.equationchangealignmentright** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.specialoptionskeeptextonly** [shortcut] → WO: Ctrl+T plain-text paste (clipboard.readText -> insertText)
-- 🔲 L1 **shortcut.visithyperlink** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.startindent** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.startunindent** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.mixedindent** [shortcut] → WO: browser caret/scroll (n/a for web editor)
@@ -431,7 +429,6 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - 🔲 L1 **shortcut.movetopreviouscell** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.movetonextrow** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.movetopreviousrow** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.endparagraphcell** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.addnewrow** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.speechworker** [shortcut] → WO: Ctrl+Alt+Z read-aloud (OO SpeechWorker panel; WO maps to TTS)
 - 🔲 L1 **shortcut.movetostartpreviouspage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
@@ -479,13 +476,14 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **shortcut.nextfiletab** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L2 **shortcut.previousfiletab** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L3 **shortcut.endparagraph** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L3 **shortcut.equationaddplaceholder** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L3 **shortcut.visithyperlink** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L3 **shortcut.endparagraphcell** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 
-## edit — 137 features (L0:0 L1:84 L3:30)
+## edit — 137 features (L0:0 L1:82 L3:34)
 - 🔲 L1 **shortcut.editselectall** [shortcut] → WO: Ctrl+A
 - 🔲 L1 **shortcut.selecttobeginpreviouspage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - 🔲 L1 **shortcut.selecttobeginnextpage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- 🔲 L1 **shortcut.editshape** [shortcut] → WO: Enter edits object
-- 🔲 L1 **shortcut.editchart** [shortcut] → WO: Enter edits object
 - 🔲 L1 **ctx.save-as-picture** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=SaveAsPicture -> objectOp save-as-picture
 - 🔲 L1 **ctx.align-top** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp align-top
 - 🔲 L1 **ctx.align-middle** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp align-middle
@@ -584,12 +582,12 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **ctx.bring-forward** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp bring-forward
 - ✅ L2 **ctx.send-backward** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp send-backward
 - ✅ L2 **ctx.formatting-as-style** [ctx-menu] → WO: ctx data-ctx=formattingAsStyle (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:formattingAsStyle)
-- ✅ L2 **ctx.add-comment** [ctx-menu] → WO: ctx data-ctx=addComment (leptos #ctx-menu item; acts — opens a surface — census-ctx-acts.json ctx:addComment)
 - ✅ L2 **ctx.select-language** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=SelectLanguage
-- ✅ L2 **ctx.edit-header** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Insert ribbon header/footer + headerfooter-dialog (not in ctx)
 - ✅ L3 **shortcut.deleteleftchar** [shortcut] → WO: Backspace
 - ✅ L3 **shortcut.deleterightchar** [shortcut] → WO: Delete
 - ✅ L3 **shortcut.editundo** [shortcut] → WO: Ctrl+Z
+- ✅ L3 **shortcut.editshape** [shortcut] → WO: Enter edits object
+- ✅ L3 **shortcut.editchart** [shortcut] → WO: Enter edits object
 - ✅ L3 **shortcut.cut** [shortcut] → WO: Ctrl+X / Cmd+X
 - ✅ L3 **shortcut.paste** [shortcut] → WO: Ctrl+V / Cmd+V
 - ✅ L3 **shortcut.pastetextwithoutformat** [shortcut] → WO: Ctrl+Shift+V
@@ -615,8 +613,10 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **ctx.horizontal-line-settings** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=HorizontalLineSettings -> hr-settings-dialog (style insert/edit)
 - ✅ L3 **ctx.justify** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ribbon data-cmd=justifyFull (not in WO ctx)
 - ✅ L3 **ctx.paragraph-advanced-settings** [ctx-menu] → WO: ctx data-ctx=paragraphSettings (leptos #ctx-menu item; acts — opens a surface — census-ctx-acts.json ctx:paragraphSettings)
+- ✅ L3 **ctx.add-comment** [ctx-menu] → WO: ctx data-ctx=addComment (leptos #ctx-menu item; acts — opens a surface — census-ctx-acts.json ctx:addComment)
 - ✅ L3 **ctx.page-break-before** [ctx-menu] → WO: ctx data-ctx=pageBreak (leptos #ctx-menu item; acts — mutates the model — census-ctx-acts.json ctx:pageBreak)
 - ✅ L3 **ctx.keep-lines-together** [ctx-menu] → WO: ctx data-ctx=keepLines (leptos #ctx-menu item; acts — mutates the model — census-ctx-acts.json ctx:keepLines)
+- ✅ L3 **ctx.edit-header** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Insert ribbon header/footer + headerfooter-dialog (not in ctx)
 - ✅ L4 **dialog.find-dialog.l4** [dialog] (3 OO fields) → WO: find-l4 (find-dialog-l4.test.mjs)
 
 ## nondocx — 6 features (L0:0 L1:0 L3:0)

@@ -1387,6 +1387,152 @@ correct tier: the control.zoom-session-state control proves the category.
    engine, then the probe re-runs, then the ledger re-judges — never the
    reverse order. The 16 rows above are the follow-up campaign's contract.
 
+## The backlog closes (wo-backclose, 2026-12-23)
+
+The X-BACKCLOSE-WIRE serializer campaign landed, and the re-walk probe
+(census/census/census-backclose-acts.cjs → census-backclose-acts.json, 189
+wo-backclose-wire-tagged rows, `regressions: []` + `flips[16]` at the root)
+walked EVERY X-PERSIST survivor and lost row — plus the 76 L1-remainder rows
+(the pressed shortcut combos, the file/insert affordances) — through the same
+lane as persist: own affordance → `serialize_document` save → `?doc=<saved>`
+reboot → verdict. build.py gained `_merge_backclose` (after `_merge_persist`,
+before totals-truth; provenance-gated `wo-backclose-wire`, `control.*` proves
+the lane). Result: **544 rows, L0 0, L1 215→192, L2 143→139, L3 145→172,
+L4 41**; totals field == row scan; deterministic same-day rebuild (ledger
+sha256 4a77141a63420152… twice). The persist campaign's floor was 8 flips —
+**measured 16**.
+
+### The closed serializer gaps — which fix bought which flip (16 L2→L3)
+
+Every base-lost row FLIPPED to `survives`; the row's line reads
+`L3 roundtrip ok [backclose]: the serializer gap closed — docx save→reload
+keeps the mutation (wo-backclose-wire census-backclose-acts artifact, local
+leptos build): N changed path(s) re-read equal … <quoted before → after>`:
+
+1. **The header part is now written** (was gap #1 — `header: <never>`):
+   `page.watermark` (the typed "DRAFT" rides `header1.xml` in the saved
+   parts list), `ctx.edit-header`, `shortcut.insertpagenumber` (the PAGE
+   field survives: `fields[0].cached_result: "1"`, `instruction: " PAGE "`).
+2. **`word/comments.xml` now serializes the gained comments** (was verbatim
+   from the original): `ctx.add-comment`, `review.comment` (gained author
+   round-trips), `review.delete` (the deletion persists — no resurrection),
+   `review.resolve` (`comments[0].resolved: True` reads back).
+3. **`settings.*` now serializes**: `review.display-mode` +
+   `statusbar.btn-doc-review` (`settings.track_changes: true` survives),
+   `page.automatic` + `page.hyphenation-options` + `page.none`
+   (`settings.auto_hyphenation` / `do_not_hyphenate_caps` survive).
+4. **The theme rides settings**: `page.colors`
+   (`theme.colors.accent1` survives).
+5. **`word/footnotes.xml` is written**: `references.footnote` (the footnote
+   text survives with its mark).
+6. **A TOC field's `cached_result` re-parses with hyperlinks**:
+   `table.table-of-contents`, `table.update-table`.
+
+### The still-lost register — the next serializer campaign's seed (2 rows)
+
+The re-walk found two NEW honest losses (both `mutated: true`, both L1→L2 —
+the mutation is real and earns the acts tier, then the round-trip drops it;
+the line reads `documented serializer gap (level L1→L2 — …; the honest
+false …; a NAMED FOLLOW-UP … never fixed here): N of N changed path(s)
+dropped …`):
+
+- **`insert.shape`** — 12 of 12 dropped: `shapes[/]: 0`,
+  `shapes[0].fill: "2E74B5" → null`, `shapes[0].float.align: "left" → null`,
+  `shapes[0].height_emu: 762000 → null` — the drawing/shapes lane has no
+  docx serializer story yet (insertShape ok pre-save; reload reads 0 shapes).
+- **`insert.smartart`** — 199 of 199 dropped (a process diagram inserted as
+  a group of shapes — same shapes lane, wholesale).
+
+(`control.pure-reload` is also `lost` BY DESIGN — it proves the save lane is
+the carrier; it is a control, not a ledger row.)
+
+### The wired bindings — pressed combos measured live (11 L1→L3, 3 L1→L2)
+
+The 45 shortcut.* L1 rows went through their PRESSED census combos. Eleven
+rows mutate AND survive → **L3 directly** (5 insert + 6 shortcut; the
+shortcut lines read `L3 roundtrip ok [backclose]: the binding dispatches
+the button's own command — the combo mutates and the docx save→reload
+keeps the mutation`): `insert.blank-page`, `insert.content-controls`,
+`insert.equation`, `insert.insert-page-break`,
+`insert.insert-section-break`, `shortcut.horizontalellipsis` (Alt+;),
+`shortcut.endparagraphcell`, `shortcut.editchart`, `shortcut.editshape`,
+`shortcut.visithyperlink`, `shortcut.equationaddplaceholder`.
+Three open the button's own surface → **L2** (`L2 acts [backclose]: the
+binding dispatches the button's own command — the combo opens the same
+surface the button opens (the surface is the act, no model delta)`):
+`shortcut.inserthyperlink` (Ctrl+K → cmd link → dialog-link),
+`shortcut.opencommentspanel` (Ctrl+Alt+Q → ops-comments.open),
+`shortcut.openchatpanel` (Ctrl+Shift+H → ops-review.open). `shortcut.cut`,
+`shortcut.paste`, `shortcut.pastetextwithoutformat` were persist survivors
+and re-proved — the KEYBOARD clipboard lanes work and round-trip.
+
+### The file/insert re-judgments (fresh verdicts, honest levels)
+
+- **mutated + survives → L3** (the 5 insert rows named above); the other
+  surviving insert affordances (breaks, text-box, text-art, accents, the
+  equation-builder families — fractions, scripts, radicals, integrals,
+  large-operators, limits-and-logarithms, matrices, operators, brackets,
+  functions — and `file.insert`) were persist survivors already at L3 and
+  re-proved.
+- **dialog (surface is the act, no model delta) → L2** (7): `file.file`
+  (the backstage IS the row's surface), `file.layout`, `file.references`,
+  `file.draw`, `file.collaboration`, `file.plugins` (ops-plugins.open),
+  `insert.field` (ops-fields.open).
+- **mutated but lost → L2 with the documented gap**: insert.shape,
+  insert.smartart (the still-lost register above).
+- **noop/unshipped → L1 kept with the measured reason** (33 + 19):
+  the clipboard trio keeps the secure-context register verbatim —
+  `file.copy-ctrl-insert` / `file.cut-ctrl-x` / `file.paste-ctrl-v`:
+  `copy failed — JsValue(NotAllowedError: Failed to execute 'writeText' on
+  'Clipboard': Write permission denied)` — while `shortcut.cut`/`paste`
+  (the keyboard lanes) survive. The engine's contextual key lane owns 17
+  combos (Tab past the last cell, page navigation, indent lanes — pressed
+  on plain text they answer nothing). Unshipped: 5 no-affordance (absence
+  enumerated outside the tab bar), 7 mac Meta census records pressed on
+  Linux, 7 **deferred by name** in shortcuts.rs's BINDINGS docs
+  (`closemenu`, `copyformat`, `insertequation`, `openhelpmenu`,
+  `specialoptionskeeptextonly`, `speechworker`, `updatefields`).
+  `shortcut.editselectall` (Ctrl+A) is **session-state**: the selection
+  moved, the model is byte-identical — view state, never in the file.
+
+### The zero-regression proof
+
+All 94 X-PERSIST survivors at L3 re-proved on the WIRE build: each carries
+`L3 roundtrip ok [backclose]: docx save→reload keeps the mutation (…; level
+kept L3 — the X-PERSIST survivor re-proved on the WIRE build, zero
+regressions)` with the fresh quoted diff. The artifact's root
+`regressions: []` is the probe's own assertion. No row moved DOWN anywhere
+in the merge (level-move audit: 1→2 ×12, 1→3 ×11, 2→3 ×16, keeps ×181).
+The only non-backclose diff any rebuild produces is the pre-existing
+day-stamp restamp on the `prod-bundle confirmed (…)` lines — date-normalise
+before diffing.
+
+### Traps for the next campaign
+
+1. **The stale-pass lane rule grew**: `_merge_backclose`'s lines say
+   `roundtrip ok [backclose]`, and build.py's roundtrip stale pass extracts
+   probe keys from any evidence line containing "roundtrip". The pass now
+   filters `wo-backclose-wire` lines and drops the `backclose` key, exactly
+   like the persist filter. A NEW lane line must extend BOTH filters or the
+   rebuild breeds false `L3 evidence STALE (probes ['backclose'] …)` notes
+   that perpetuate themselves.
+2. **`mutated` is a real boolean in this artifact** — dialog/noop rows carry
+   `mutated: false`; do not key anything on key-presence.
+3. **The dialog rule is the ledger's, not this probe's**: an affordance
+   that opens its surface with no model delta is an L2 act (page-merge
+   precedent). Do not demand a mutation from backstage tabs.
+4. **The clipboard needs a secure context**: serve on the box's LAN IP,
+   never 127.0.0.1 (loopback IS secure and would silently flip the trio's
+   register). The toolbar trio fails honestly on the probe's origin; the
+   keyboard lanes do not go through navigator.clipboard.
+5. **The still-lost rows are the seed, not a defect list to fix in a ledger
+   merge** — same order as the persist campaign: engine fix → probe re-run
+   → ledger re-judge. `insert.shape`/`insert.smartart` need a shapes/docx
+   serializer story first.
+6. **`git add -f census/census/`** — the dir is gitignored; the probe's
+   byte-identical copy at tests/parity/backclose-acts-results.json is
+   TRACKED — keep them in sync or leave the tracked copy alone.
+
 ## When a gate is red — triage order
 
 
