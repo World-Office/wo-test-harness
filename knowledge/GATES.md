@@ -2143,3 +2143,125 @@ stale-evidence all green; totals field == row scan after the pass.
    pattern, register), capped at 460 — long enough to carry the quoted
    evidence, short enough to stay one line.
 
+## L2 settles (wo-l2-terminal, 2026-12-24)
+
+The L2 tier's terminal: every non-shortcut L2 row now carries either the
+round-trip promotion (the mutation survives the docx save+reboot) or a QUOTED
+terminal reason. Two dedicated merge passes in `ledger/build.py` (the
+l1-close pattern, inserted after the L1 terminal merge, before the
+totals-truth block) consume this campaign's two artifacts:
+
+- **THE PROMOTION PASS** — `census-l2-reprobe.json` (X2-REPROBE), provenance-
+  gated on via `wo-l2-term reprobe`, skips `control.*`: verdict `survives` →
+  L3 with the task's literal phrase — "L3 persists [l2]: the mutation
+  survives the docx save+reboot — quoted diff" — followed by the quoted
+  per-path diff (before → after, `(+N more)` past 6) and the reboot's byte
+  story (`save X B → reboot Y B (rebootSameDocument=true)`).
+- **THE REASON PASS** — `census-l2-acts.json` (X2-MEASURE, the 98-row
+  non-shortcut L2 verdict profile; 91 session-state / 5 survives / 2 lost /
+  2 defer-x3 over the walked set incl. controls), via `wo-l2-term measure`:
+  `survives` → L3 (the quoted round-trip diff), `session-state` → L2 kept
+  with the quoted byte-identity register, `defer-x3` → L2 kept on the named
+  X3 routing, `lost` → L2 kept ONLY with the named deferral quote (a lost
+  leg the WIRE could not close — none today) or the supersession story when
+  the reprobe already closed it. A non-shortcut L2 row with NO quoted reason
+  is a failure; the pass ends with a loud named audit of any that would.
+
+### Numbers
+
+544 rows; **L0 = 0, L1 = 0 (X1's terminal holds), L2 187→181 (89 shortcut +
+92 non-shortcut), L3 172→178, L4 185**; `totals` == the row scan (the
+totals-truth block sits after both passes); 100 evidence lines carry
+`wo-l2-term` (floor 50); chart L3 = 17 untouched (no chart row is in either
+artifact); no row moved down. Deterministic same-day rebuild — run 2 ≡ run 3
+byte-identical: ledger sha256 `757ca8e70ac5827c620c445ec3ad2ce04bbd47c91576ff
+5f710fcbe281b6ab92`, LEDGER-REPORT.md sha256 `a72c5d91be5fc37ecc7e781503ccc0c
+cd908e9a447f61a65ae0fdad5797095b1`.
+
+### The six promotions (L3 172→178)
+
+| row | source | quoted round-trip |
+|---|---|---|
+| `page.bring-forward` | reprobe (X2-WIRE dist) | `shapes[0].float.offset_y: 1362000 → 300000` + the mirror swap — the rebooted model re-reads both equal |
+| `page.send-backward` | reprobe (X2-WIRE dist) | `shapes[0].float.offset_y: 300000 → 1362000` + the mirror swap — re-reads equal |
+| `ctx.undo` | measure | `blocks[5].runs[0].text` re-reads equal (the undo's restore is IN the docx) |
+| `review.add-comment` | measure | 76 changed paths (comment anchors, runs) re-read equal — comments.xml holds them |
+| `review.track-changes` | measure | `settings.track_changes` re-reads equal |
+| `dialog.pagenumber-dialog.l4` | measure | 294 changed paths (header + PAGE field) re-read equal |
+
+### The fixed legs — the measure's lost verdicts, superseded
+
+X2-MEASURE (pre-wire, server `566ee1836`) honestly recorded
+`page.bring-forward` / `page.send-backward` as **lost** (4 of 4 changed paths
+dropped — the generated `<wp:anchor>` drawings never reached the package).
+X2-WIRE closed the leg (the generated-anchor writer), and X2-REPROBE re-walked
+both rows on the merged dist: both **survive**. The promotion pass carries the
+fresh proof; the reason pass appends the supersession line ("the measure's
+lost verdict is superseded … the L3 persists [l2] line above is the round-trip
+proof") so the stale story is history, not a claim. Had the wire NOT closed a
+lost leg, the reason pass keeps it at L2 under "documented serializer gap
+deferred (… the WIRE could not close this leg — a NAMED FOLLOW-UP …)": the
+named deferral quote — never a silent keep.
+
+### The session-state register (the 90 kept L2 rows)
+
+Every one quotes the byte-identity: `woProbe('model')` byte-identical across
+the op (`seed B = post B`), the quoted status, and the register —
+
+- **9 tab/backstage navigation** — the backstage tabs `file.file`, `file.home`,
+  `file.draw`, `file.layout`, `file.references`, `file.collaboration`,
+  `file.protection`, `file.view`, `file.plugins`: the tab move is view state;
+  the model untouched.
+- **23 view-state / read-only surface** — the zoom family
+  (`statusbar.btn-zoom-*`, `view.zoom-to-100`, `view.fit-to-page/-width`) with
+  the quoted zoom lane ("zoom 100% → 110% across the op and reads 100% after
+  the reboot — view state, the file never carried it"), dark-document,
+  interface-theme, multiple-pages, select-language, thesaurus…
+- **42 no document delta** — the op answered without writing the model
+  (plugins.*, protect.encrypt, other.*, macros.record-macro, page.line-numbers…).
+- **7 not a word-document op** — `nondocx.sheet/slide.l4`, `pdf/sheet/
+  presentation/visio.ribbon.leptos`, `word-dom.flows.gate`: another app's
+  conformance census, not a word-document control.
+- **5 op refused** — the clipboard/writeText `NotAllowedError` family
+  (`ctx.copy`, `ctx.paste`, `file.cut-ctrl-x`…): the status quotes the
+  engine's refusal — nothing written.
+- **4 unshipped** — the entry names it; the row keeps L2 on the prior act
+  evidence, the walk adds the honest nothing-to-write.
+
+### The defer-x3 routing
+
+`insert.shape` and `insert.smartart` are **deliberately NOT judged on this
+lane** ("defer-x3 (level kept L2 …): the row's round-trip is the X3
+campaign's scope — the docx serializer lacks the shape/diagram parts"). No
+walk, no verdict on the serializer's behalf: their mutations are real on the
+live model (X-BACKCLOSE measured shape 12/12 and smartart 199/199 dropped on
+the save) and their round-trip belongs to the X3 campaign's shape/diagram
+work. GATES.md names the routing here so the next campaign inherits the
+judgment, not the gap.
+
+### Traps
+
+1. **The roundtrip stale pass never sees this lane** — its extractor splits
+   evidence on `roundtrip ok [`; the L2 lane's phrase is "L3 persists [l2]",
+   which contains neither "roundtrip" nor the bracket marker, so no
+   `probes ['l2']` pollution and no false STALE notes (the persist/backclose
+   landmine does not recur). Any FUTURE lane phrase must keep avoiding the
+   `roundtrip ok [` shape or extend BOTH filters in the stale pass.
+2. **Promotion order is load-bearing**: the reprobe pass runs BEFORE the
+   reason pass, so the two fixed rows are already at L3 when the reason pass
+   meets their stale `lost` verdicts — the level gate turns the supersession
+   structural (the same trick as X1's `level != 1` re-tier).
+3. **`survives` on the measure artifact is a verdict string, not a boolean**
+   (`bool(hit.get("survives"))` is always False); the artifacts carry
+   `verdict` + `mutated`.
+4. **"defer-x3" is the verdict, "deferred" is the word** — "parked" is a
+   banned substring (PKG-001 hard-fails the build); the routing note says
+   "deferred"/"the X3 campaign's scope".
+5. **The shortcut.session-state rows are out of scope by prior measurement**
+   — the X-BACKCLOSE keyboard walk measured them; this merge never re-walks
+   them and the shortcut L2 count is asserted unchanged (89→89) in the build
+   log. The audit's "non-shortcut L2 row with no wo-l2-term reason" check is
+   the honesty bar: if honest work ever leaves a row reasonless, it prints
+   the named list loudly for the floors gate to reject — never a fake quote.
+
+

@@ -151,7 +151,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **dialog.paragraph-settings-dialog.l4** [dialog] (11 OO fields) → WO: paragraph-settings-dialog (paragraph-dialog-l4.test.mjs)
 - ✅ L4 **dialog.dropcap-dialog.l4** [dialog] (3 OO fields) → WO: dropcap-l4 (dropcap-dialog-l4.test.mjs)
 
-## insert — 59 features (L0:0 L1:0 L3:29)
+## insert — 59 features (L0:0 L1:0 L3:30)
 - ✅ L2 **insert.shape** [control] → WO: insert-shape
 - ✅ L2 **insert.smartart** [control] → WO: insert-smart-art
 - ✅ L2 **insert.drop-cap** [control] → WO: toggleDropcap
@@ -170,7 +170,6 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **shortcut.insertfootnotenow** [shortcut] → WO: Ctrl+Alt+F
 - ✅ L2 **shortcut.emdash** [shortcut] → WO: Ctrl+Alt+Minus (OO uses Ctrl+Alt+NumpadMinus; numpad-less web adaptation)
 - ✅ L2 **shortcut.endash** [shortcut] → WO: Ctrl+Minus (OO true combo; preventDefault blocks browser zoom-out)
-- ✅ L2 **dialog.pagenumber-dialog.l4** [dialog] (3 OO fields) → WO: insert-page-number
 - ✅ L3 **insert.blank-page** [control] → WO: blank-page
 - ✅ L3 **insert.breaks** [control] → WO: Breaks
 - ✅ L3 **insert.link** [control] → WO: link
@@ -200,6 +199,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **shortcut.insertpagenumber** [shortcut] → WO: Ctrl+Shift+P (realigned 2026-11-03 to OO combo; inserts PAGE-field span)
 - ✅ L3 **shortcut.insertlinebreakmultilineform** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L3 **shortcut.horizontalellipsis** [shortcut] → WO: Alt+;
+- ✅ L3 **dialog.pagenumber-dialog.l4** [dialog] (3 OO fields) → WO: insert-page-number
 - ✅ L4 **insert.text-from-file** [control] → WO: text-from-file
 - ✅ L4 **insert.select** [control] → WO: inkSelect
 - ✅ L4 **insert.eraser** [control] → WO: draw-eraser
@@ -258,10 +258,8 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **chart.gridlines** [menu-item] → WO: gridlines
 - ✅ L4 **ctx.chart.datatable** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: chartElement dataTable toggle renders data table in chartSVG
 
-## review — 16 features (L0:0 L1:0 L3:7)
+## review — 16 features (L0:0 L1:0 L3:9)
 - ✅ L2 **review.co-editing-mode** [control] → WO: coedit-mode
-- ✅ L2 **review.add-comment** [control] → WO: add-comment
-- ✅ L2 **review.track-changes** [control] → WO: track-changes
 - ✅ L2 **review.previous** [control] → WO: prevTrackedChange
 - ✅ L2 **review.next** [control] → WO: nextTrackedChange
 - ✅ L2 **review.compare** [control] → WO: compareVersion
@@ -269,8 +267,10 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **review.thesaurus** [control] → WO: aiRewrite
 - ✅ L2 **review.grammar-spelling** [control] → WO: ai-grammar-spelling
 - ✅ L3 **review.comment** [control] → WO: insertComment
+- ✅ L3 **review.add-comment** [control] → WO: add-comment
 - ✅ L3 **review.delete** [control] → WO: deleteComment
 - ✅ L3 **review.resolve** [control] → WO: resolveComment
+- ✅ L3 **review.track-changes** [control] → WO: track-changes
 - ✅ L3 **review.display-mode** [control] → WO: displayMode
 - ✅ L3 **review.accept** [control] → WO: acceptTrackedChange
 - ✅ L3 **review.reject** [control] → WO: rejectTrackedChange
@@ -284,13 +284,11 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **headerfooter.close** [control] → WO: close-header-footer
 - ✅ L4 **headerfooter.dlg-date-time** [dialog] (1 OO fields) → WO: date-time-dialog
 
-## page — 54 features (L0:0 L1:0 L3:28)
+## page — 54 features (L0:0 L1:0 L3:30)
 - ✅ L2 **page.size** [control] → WO: Size
 - ✅ L2 **page.line-numbers** [control] → WO: toggleLineNumbers
 - ✅ L2 **page.hyphenation** [control] → WO: toggleHyphenation
 - ✅ L2 **page.wrapping** [control] → WO: Wrapping
-- ✅ L2 **page.bring-forward** [control] → WO: bring-forward
-- ✅ L2 **page.send-backward** [control] → WO: send-backward
 - ✅ L2 **page.page-color** [control] → WO: page-color
 - ✅ L2 **page.last-custom** [menu-item] → WO: Last Custom
 - ✅ L2 **page.normal** [menu-item] → WO: Normal
@@ -301,6 +299,8 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **page.orientation** [control] → WO: Orientation
 - ✅ L3 **page.columns** [control] → WO: Columns
 - ✅ L3 **page.breaks** [control] → WO: Breaks
+- ✅ L3 **page.bring-forward** [control] → WO: bring-forward
+- ✅ L3 **page.send-backward** [control] → WO: send-backward
 - ✅ L3 **page.watermark** [control] → WO: toggleWatermark
 - ✅ L3 **page.colors** [control] → WO: themecolors
 - ✅ L3 **page.narrow** [menu-item] → WO: Narrow
@@ -480,7 +480,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **shortcut.movetonextpage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L4 **shortcut.movetopreviouspage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 
-## edit — 137 features (L0:0 L1:0 L3:34)
+## edit — 137 features (L0:0 L1:0 L3:35)
 - ✅ L2 **shortcut.editredo** [shortcut] → WO: Ctrl+Y / Ctrl+Shift+Z
 - ✅ L2 **shortcut.editselectall** [shortcut] → WO: Ctrl+A
 - ✅ L2 **shortcut.selecttostartline** [shortcut] → WO: browser caret/scroll (n/a for web editor)
@@ -504,7 +504,6 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **ctx.paste** [ctx-menu] → WO: ctx data-ctx=paste (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:paste)
 - ✅ L2 **ctx.formatting-as-style** [ctx-menu] → WO: ctx data-ctx=formattingAsStyle (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:formattingAsStyle)
 - ✅ L2 **ctx.select-language** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=SelectLanguage
-- ✅ L2 **ctx.undo** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Undo
 - ✅ L2 **ctx.redo** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Redo
 - ✅ L3 **shortcut.deleteleftchar** [shortcut] → WO: Backspace
 - ✅ L3 **shortcut.deleterightchar** [shortcut] → WO: Delete
@@ -540,6 +539,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **ctx.page-break-before** [ctx-menu] → WO: ctx data-ctx=pageBreak (leptos #ctx-menu item; acts — mutates the model — census-ctx-acts.json ctx:pageBreak)
 - ✅ L3 **ctx.keep-lines-together** [ctx-menu] → WO: ctx data-ctx=keepLines (leptos #ctx-menu item; acts — mutates the model — census-ctx-acts.json ctx:keepLines)
 - ✅ L3 **ctx.edit-header** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Insert ribbon header/footer + headerfooter-dialog (not in ctx)
+- ✅ L3 **ctx.undo** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Undo
 - ✅ L4 **shortcut.selecttobeginpreviouspage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L4 **shortcut.selecttobeginnextpage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L4 **ctx.save-as-picture** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=SaveAsPicture -> objectOp save-as-picture
