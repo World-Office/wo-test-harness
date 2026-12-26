@@ -655,7 +655,22 @@ const pkgFacts = (buf) => {
   } catch (e) { return { error: String(e).slice(0, 80) }; }
 };
 
-(async () => {
+const TOOLBOX = {
+  // reads
+  model, statusLine, zoomText, chrome, settle, statusSettled, firstDiff, bitmap,
+  // the model diff (the verdict normalization — the ONE judge for both lanes)
+  parseModel, normXml, flatOf, judge, sameModel, countBlocks, show, isAbsent,
+  // the DOM gesture helpers
+  esc, clickId, clickSel, fillSel, ensureTab, visibleControls, menuOpen, readMenu,
+  openMenuAt, ctxClick, closeCtx, layoutCharts, chartPoint,
+  // the package reader + misc
+  zipEntries, pkgFacts, sha256, sleep,
+};
+// X-ODT-PROBE: census-odt-acts.cjs walks THIS row table through the ODT lane — the rows, the
+// seeds and the verdict normalization must stay the base's exactly (one source, no drift).
+// Requiring this module must not run it; the probe above runs only on a direct invocation.
+module.exports = { ROWS, SKIPPED, SEED_TEXT, SEED_TEXT_SEMI, TRACK_TEXT, VIEWPORT, TOOLBOX, setPage: (p) => { page = p; } };
+if (require.main === module) (async () => {
   // ── 1. the LOCAL build (never prod) ──────────────────────────────────────
   const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: REPO }).toString().trim();
   const headTime = execFileSync("git", ["log", "-1", "--format=%ct", "HEAD"], { cwd: REPO }).toString().trim();
