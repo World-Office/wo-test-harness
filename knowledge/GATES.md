@@ -2265,3 +2265,99 @@ judgment, not the gap.
    the named list loudly for the floors gate to reject — never a fake quote.
 
 
+## The still-lost register empties (wo-shape-persist, 2026-12-24)
+
+The X3 probe (`wo-shape-wire probe`, census/census/census-shape-acts.cjs →
+.json) walked the two defer-x3 rows through the editor's own
+save→reboot on the merged dist (server HEAD 53c54036c carrying X3-WIRE's
+shape serializer parts: the generated-anchor writer + the SHAPES-MODEL
+parser, proof gate `gate/shape-roundtrip.cjs`). The register X-BACKCLOSE
+named — insert.shape 12/12 dropped, insert.smartart 199/199 dropped — is now
+settled: one promotion, one honest retirement. `ledger/_merge_shape`
+(X3-LEDGER) consumes the artifact, placed AFTER the L2 terminal merge so the
+defer-x3 routing lines are superseded at the latest-evidence position.
+
+### The promotion: insert.shape L2→L3
+
+"L3 persists [shape]: the shape survives the docx save+reboot — kind+geometry
+quoted from census-shape-acts.json". Measured: insert a rect, save with the
+app's own `serialize_document` (handle 1000 discovered by
+`dump_model(h) === woProbe('model')`), reboot on `?doc=shape-probe.docx` —
+the shapeFields re-read EQUAL: rect 1143000×762000 EMU, float
+left/0/300000, fill 2E74B5, wrap square; `shapes[N].selected` excluded BY
+NAME as view state (the gate's rule, counted under
+`diff.normalized.shapesSelected`). The package carries 1 `<wp:anchor>` /
+`<wps:wsp>` (save 8057 B, sha 07f84595eaf15ea2) — the generated shape
+drawing reaches the docx and the model reloads it whole. The lane control
+(control.bold-ctrl-b) proves the save→reboot lane itself survives.
+
+### The honest retirement: insert.smartart L2→L4
+
+"L4 deferred [shape]: the diagram model + layout engine is a product of its
+own; the measured drop is quoted — the register keeps the diff". The 4
+shapes (3 roundRect 300000×200000 + 1 group 1020000×200000) DO reach the
+package (4 `<wp:anchor>` / 4 `<wps:wsp>`, sha e46a90de1c144afc) and
+round-trip as shapes; what drops is the group's member bindings — THE DROP
+DIFF, verbatim: `shapes[3].members[0]: 0 → null`,
+`shapes[3].members[1]: 1 → null`, `shapes[3].members[2]: 2 → null` (3 of
+195 changed paths) — the diagram reloads as 4 loose shapes, no longer one
+unit. L4 is the honest tier for this: the row is not a serializer gap to
+patch next week but the deferral of a product-sized engine (OO's diagram
+data model + layout engine), named in the row's evidence, never faked as a
+round-trip it does not have. A future wire fix would bridge the group
+members in the shape writer/parser — the shapes themselves already travel.
+
+### Fidelity note — the model-truth bar
+
+L3 here means the MODEL truth survives: kind, geometry (EMU), anchored
+position, fill, wrap — what `dump_model` holds before the save reads back
+equal after the reboot. It does NOT claim style/raster polish: line styling,
+theme variants, shadows, text-in-shape fidelity, raster export quality are
+later campaigns' scope and no row claims them. The same bar demarcates the
+smartart L4: the diagram's DATA binding drops; nobody claimed the diagram
+renders identically.
+
+### The X2 'lost' rows disposition
+
+census-l2-acts.json's two `lost` verdicts are page.bring-forward and
+page.send-backward — OTHER rows, not shape/smartart. They were already
+superseded at L3 by the X2-WIRE reprobe (the measure's lost verdict lost to
+the reprobe's survives), and X3 leaves them exactly as they stand: their
+deferral quotes stand from X2. The register that empties here is the
+X-BACKCLOSE still-lost pair (insert.shape / insert.smartart) — after this
+landing the docx lane is complete at the model-truth bar.
+
+### Traps
+
+1. **Lane grammar vs the roundtrip stale pass** — the phrase is "L3 persists
+   [shape]" / "L4 deferred [shape]", deliberately neither `roundtrip ok [`
+   nor containing the word "roundtrip" (the artifact's own evidence uses the
+   hyphenated "round-trip"): the odt roundtrip stale pass's extractor splits
+   on `roundtrip ok [` and filters on the bare word, so no `probes ['shape']`
+   pollution and no false STALE notes (the persist/backclose landmine does
+   not recur).
+2. **The lostDetail key is `postReboot` here, not `reloaded`** — the persist
+   merge's quote helper reads `p.get("reloaded")`; quoting this artifact with
+   the wrong key prints `0 → null` nonsense the other way. Shape's drop
+   quotes `preSave → postReboot`.
+3. **Promotion placement is load-bearing** — the shape merge runs AFTER the
+   L2 terminal merge, so the defer-x3 line ("level kept L2") is history and
+   the promotion is the LATEST evidence (the stale-evidence check reads only
+   the latest entry). It also runs BEFORE totals-truth, so `totals` == the
+   row scan by construction.
+4. **Never promote on stale provenance** — the merge hard-fails the build
+   (`SystemExit`) unless insert.shape actually measured survives-with-equal-
+   fields on this artifact at L3 with wo-shape-wire evidence, and fails if
+   any row beyond insert.shape/insert.smartart moved or a chart row changed.
+   If a future probe contradicts the WIRE gate, the build stops at the cause
+   and reports the divergence — it never promotes.
+5. **"parked" is a banned substring (PKG-001)** — the retirement says
+   "deferred"/"retires to L4"; the row is a scored L4 with a named deferral,
+   not a park.
+6. **Deterministic same-day rebuild** — two same-day runs of build.py land
+   byte-identical ledgers, both sha256 99563979b98d17c6… (the `generated`
+   stamp is kept when nothing else changed; 544 rows, L0=0, L1=0, L2=179,
+   L3=179, L4=186; chart L3 17→17 — the 17 guard holds). The three checks
+   (coverage-check.py, test-no-parked.py, stale-evidence.check.py) green on
+   the rebuilt artifact.
+

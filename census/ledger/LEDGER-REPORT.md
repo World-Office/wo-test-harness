@@ -151,9 +151,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **dialog.paragraph-settings-dialog.l4** [dialog] (11 OO fields) → WO: paragraph-settings-dialog (paragraph-dialog-l4.test.mjs)
 - ✅ L4 **dialog.dropcap-dialog.l4** [dialog] (3 OO fields) → WO: dropcap-l4 (dropcap-dialog-l4.test.mjs)
 
-## insert — 59 features (L0:0 L1:0 L3:30)
-- ✅ L2 **insert.shape** [control] → WO: insert-shape
-- ✅ L2 **insert.smartart** [control] → WO: insert-smart-art
+## insert — 59 features (L0:0 L1:0 L3:31)
 - ✅ L2 **insert.drop-cap** [control] → WO: toggleDropcap
 - ✅ L2 **insert.field** [control] → WO: insert-field
 - ✅ L2 **shortcut.insertcolumnbreak** [shortcut] → WO: Ctrl+Shift+Enter
@@ -172,6 +170,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **shortcut.endash** [shortcut] → WO: Ctrl+Minus (OO true combo; preventDefault blocks browser zoom-out)
 - ✅ L3 **insert.blank-page** [control] → WO: blank-page
 - ✅ L3 **insert.breaks** [control] → WO: Breaks
+- ✅ L3 **insert.shape** [control] → WO: insert-shape
 - ✅ L3 **insert.link** [control] → WO: link
 - ✅ L3 **insert.page-number** [control] → WO: insertPageNumber
 - ✅ L3 **insert.text-box** [control] → WO: insertTextbox
@@ -200,6 +199,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **shortcut.insertlinebreakmultilineform** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L3 **shortcut.horizontalellipsis** [shortcut] → WO: Alt+;
 - ✅ L3 **dialog.pagenumber-dialog.l4** [dialog] (3 OO fields) → WO: insert-page-number
+- ✅ L4 **insert.smartart** [control] → WO: insert-smart-art
 - ✅ L4 **insert.text-from-file** [control] → WO: text-from-file
 - ✅ L4 **insert.select** [control] → WO: inkSelect
 - ✅ L4 **insert.eraser** [control] → WO: draw-eraser
