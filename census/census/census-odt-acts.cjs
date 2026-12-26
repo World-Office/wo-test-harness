@@ -517,10 +517,10 @@ const odtPkgFacts = (buf) => {
     srv.kill("SIGKILL");
 
     // ── 6. the artifact: the honest keep-rate ──────────────────────────────
-    for (const k of droppedControls) if (!(k in results)) {
-      results[k] = entry({ verdict: "session-state", register: "control (not re-measured)", mutated: false,
-        evidence: cut(PROBE_TAG + ": " + k + " is the base's own control row (not in the ROWS table); the ODT lane's controls are control.zoom-session-state and control.pure-reload — recorded directly above.") });
-    }
+    // (the base's own control row, control.seed-roundtrip, is NOT in the ROWS table and is
+    // NOT double-counted here: it is re-proven on this lane as control.pure-reload — the
+    // same typed-text → save → reboot walk, measured to survive. The keep-rate's
+    // denominator is the 94 rows actually walked.)
     const ordered = {};
     for (const k of ["control.zoom-session-state", "control.pure-reload"]) if (k in results) ordered[k] = results[k];
     for (const k of Object.keys(results)) if (!(k in ordered)) ordered[k] = results[k];
@@ -560,7 +560,8 @@ const odtPkgFacts = (buf) => {
           lost: lost,
           sessionState: sess,
           fraction: keep + "/" + touched.length,
-          note: "THE FINDING: the honest keep-rate of the docx-lane survivors through the ODT lane. The docx lane kept 95/95; the ODT bridge (serialize_document_to_odt → odf_to_docx_body) is thinner and its number was unknown until this walk. No floor was applied — this is the measurement.",
+          note: "THE FINDING: the honest keep-rate of the docx-lane survivors through the ODT lane. The docx lane kept 95/95; the ODT bridge (serialize_document_to_odt → odf_to_docx_body) is thinner and its number was unknown until this walk. No floor was applied — this is the measurement. The base's 95th survivor is its own control row (control.seed-roundtrip, not a ROWS-table row); it is re-proven on this lane by control.pure-reload (typed text THROUGH the ODT save lane → reboot → survives) and not double-counted in this denominator.",
+          baseControlReprovenBy: "control.pure-reload",
         },
         rows: meta,
         verdicts: byVerdict,
