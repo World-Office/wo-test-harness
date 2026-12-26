@@ -1,0 +1,214 @@
+{
+ "campaign": "X1-REPROBE",
+ "measuredAt": "2026-12-26T09:42:47.998Z",
+ "probe": "census/census/census-l1-reprobe.cjs",
+ "wire": {
+  "gate": "apps/web/apps/ribbon-leptos/gate/l1-wire.cjs",
+  "subjects": [
+   "file.find-ctrl-f",
+   "ctx.undo",
+   "ctx.redo"
+  ],
+  "wireCommits": [
+   "c64e826a5 af: X1-WIRE — wire the wireable L1 rows — only onto OWNED ops, never a fake binding",
+   "972d618ff feat(X1-WIRE): the gate — gate/l1-wire.cjs drives the three wired rows on the local dist",
+   "bc822b90c feat(X1-WIRE): wire ctx.undo + ctx.redo — the text menu's Undo/Redo pair on the ENGINE's ops",
+   "52eff4d6f feat(X1-WIRE): wire file.find-ctrl-f — Ctrl+F dispatches ops::find_replace's find"
+  ],
+  "headHasWires": true,
+  "note": ""
+ },
+ "wired_rows": [
+  "file.find-ctrl-f",
+  "ctx.undo",
+  "ctx.redo"
+ ],
+ "repoHeads": {
+  "harness": "0f15a2c82934382f06c87509513cd7431ed7978f",
+  "server": "c64e826a5f62d9869095e224af7fb56d8cc70932"
+ },
+ "distMtime": "2026-12-26T09:42:29.000Z",
+ "build": {
+  "skipped": false,
+  "head": "c64e826a5f62d9869095e224af7fb56d8cc70932",
+  "harnessHead": "0f15a2c82934382f06c87509513cd7431ed7978f",
+  "ok": true,
+  "wasm": "wo-ribbon-leptos-aaf00182ebeecdba_bg.wasm",
+  "wasmBytes": 8018297,
+  "js": "wo-ribbon-leptos-812e8bd60b788f2e.js",
+  "jsBytes": 191201,
+  "distMtime": "2026-12-26T09:42:29.000Z",
+  "headCommitTime": "2026-12-26T09:39:18.000Z",
+  "distNewerThanHead": true
+ },
+ "fixture": "rich-fixture.docx",
+ "pageErrors": [],
+ "staleMeasure": {
+  "artifact": "census/census/census-l1-acts.json",
+  "note": "the X1-MEASURE verdicts for these rows measured the PRE-wire build (server e90520d492) — this reprobe supersedes them for promotion",
+  "verdicts": {
+   "file.find-ctrl-f": "noop",
+   "ctx.undo": "unshipped",
+   "ctx.redo": "unshipped"
+  }
+ },
+ "controls": {
+  "control.bold-ctrl-b": {
+   "via": "wo-l1-wire reprobe (local leptos build, X1-WIRE dist)",
+   "verdict": "mutated",
+   "evidence": "wo-l1-wire reprobe (local leptos build, X1-WIRE dist): seeded text → Ctrl+A, key Control+b — status 'insert ok' → 'key b ok'; woProbe('model') MUTATED (37591 → 37580 B; 11 path(s): blocks[0].runs[1].bold, blocks[0].runs[2].bold, blocks[0].runs[3].bold, blocks[1].runs[3].bold, blocks[1].runs[4].bold, blocks[2].runs[0].bold, blocks[3].runs[0].bold, blocks[4].runs[0].bold; first-diff '\":false,\"alternate_content\":null,\"bold\":false,\"bookmark\":null,\"color\":null,\"comment_anchor\":null,\"do' -> '\":false,\"alte). The known-good control frames the run: the bold op answers through the same keydown surface the wired rows use.",
+   "control": "a known-good act: Ctrl+B on seeded+selected text MUST mutate the model",
+   "status": {
+    "pre": "insert ok",
+    "post": "key b ok"
+   },
+   "modelBytes": {
+    "seed": 37591,
+    "post": 37580
+   },
+   "diff": {
+    "paths": [
+     "blocks[0].runs[1].bold",
+     "blocks[0].runs[2].bold",
+     "blocks[0].runs[3].bold",
+     "blocks[1].runs[3].bold",
+     "blocks[1].runs[4].bold",
+     "blocks[2].runs[0].bold",
+     "blocks[3].runs[0].bold",
+     "blocks[4].runs[0].bold"
+    ],
+    "count": 11,
+    "unparsed": false
+   }
+  }
+ },
+ "results": {
+  "control.bold-ctrl-b": {
+   "via": "wo-l1-wire reprobe (local leptos build, X1-WIRE dist)",
+   "verdict": "mutated",
+   "evidence": "wo-l1-wire reprobe (local leptos build, X1-WIRE dist): seeded text → Ctrl+A, key Control+b — status 'insert ok' → 'key b ok'; woProbe('model') MUTATED (37591 → 37580 B; 11 path(s): blocks[0].runs[1].bold, blocks[0].runs[2].bold, blocks[0].runs[3].bold, blocks[1].runs[3].bold, blocks[1].runs[4].bold, blocks[2].runs[0].bold, blocks[3].runs[0].bold, blocks[4].runs[0].bold; first-diff '\":false,\"alternate_content\":null,\"bold\":false,\"bookmark\":null,\"color\":null,\"comment_anchor\":null,\"do' -> '\":false,\"alte). The known-good control frames the run: the bold op answers through the same keydown surface the wired rows use.",
+   "control": "a known-good act: Ctrl+B on seeded+selected text MUST mutate the model",
+   "status": {
+    "pre": "insert ok",
+    "post": "key b ok"
+   },
+   "modelBytes": {
+    "seed": 37591,
+    "post": 37580
+   },
+   "diff": {
+    "paths": [
+     "blocks[0].runs[1].bold",
+     "blocks[0].runs[2].bold",
+     "blocks[0].runs[3].bold",
+     "blocks[1].runs[3].bold",
+     "blocks[1].runs[4].bold",
+     "blocks[2].runs[0].bold",
+     "blocks[3].runs[0].bold",
+     "blocks[4].runs[0].bold"
+    ],
+    "count": 11,
+    "unparsed": false
+   }
+  },
+  "file.find-ctrl-f": {
+   "via": "wo-l1-wire reprobe (local leptos build, X1-WIRE dist)",
+   "verdict": "dialog",
+   "evidence": "wo-l1-wire reprobe (local leptos build, X1-WIRE dist): seeded text, key Control+f pressed through the #ime-bridge keydown surface — status 'insert ok' → 'find ok (0 of 0)' (the op's own ack, was 'insert ok' on the pre-wire build); #dialog-search OPEN (title 'Find'); woProbe('model') BYTE-IDENTICAL across the op (37591 B — a panel open, not a mutation). The X1-MEASURE verdict for this row was noop (the combo ran, nothing listened) — the wire dispatched ops::find_replace's `find` and the shell's Find dialog now answers.",
+   "affordance": "key Control+f through #ime-bridge (the wired keydown lane, not a ribbon button)",
+   "status": {
+    "pre": "insert ok",
+    "post": "find ok (0 of 0)"
+   },
+   "dialog": {
+    "id": "dialog-search",
+    "open": true,
+    "title": "Find"
+   },
+   "modelBytes": {
+    "seed": 37591,
+    "post": 37591
+   },
+   "diff": {
+    "paths": [],
+    "count": 0,
+    "unparsed": false
+   },
+   "gateOk": true
+  },
+  "ctx.undo": {
+   "via": "wo-l1-wire reprobe (local leptos build, X1-WIRE dist)",
+   "verdict": "mutated",
+   "evidence": "wo-l1-wire reprobe (local leptos build, X1-WIRE dist): seeded text → Ctrl+A, Ctrl+b (status 'key b ok', model 37591 → 37580 B); ctx-menu [undo] (real right-click at the caret, row 'Undo' clicked) — status 'undo ok'; woProbe('model') back BYTE-IDENTICAL to the pre-bold baseline (37591 B; the bold step reverted, status 'key b ok' → 'undo ok'). The X1-MEASURE verdict for this row was unshipped (the menu shipped no row) — the wire added the row and it now answers on the ENGINE's undo op.",
+   "affordance": "the text ctx-menu's own [data-ctx=undo] row (a real right-click opener)",
+   "ctx": {
+    "opened": true,
+    "openPath": "real right-click",
+    "clicked": true,
+    "matches": 1,
+    "liveItems": "undo,redo,cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant",
+    "item": "Undo"
+   },
+   "status": {
+    "pre": "key b ok",
+    "post": "undo ok"
+   },
+   "modelBytes": {
+    "seed": 37580,
+    "post": 37591
+   },
+   "baselineBytes": 37591,
+   "diff": {
+    "paths": [
+     "blocks[0].runs[1].bold",
+     "blocks[0].runs[2].bold",
+     "blocks[0].runs[3].bold",
+     "blocks[1].runs[3].bold",
+     "blocks[1].runs[4].bold",
+     "blocks[2].runs[0].bold",
+     "blocks[3].runs[0].bold",
+     "blocks[4].runs[0].bold"
+    ],
+    "count": 11,
+    "unparsed": false
+   }
+  },
+  "ctx.redo": {
+   "via": "wo-l1-wire reprobe (local leptos build, X1-WIRE dist)",
+   "verdict": "mutated",
+   "evidence": "wo-l1-wire reprobe (local leptos build, X1-WIRE dist): after the menu undo — ctx-menu [redo] (real right-click at the caret, row 'Redo' clicked) — status 'redo ok'; woProbe('model') back BYTE-IDENTICAL to the bolded state (37580 B; -11 B delta re-applied, status 'undo ok' → 'redo ok'). The X1-MEASURE verdict for this row was unshipped (the menu shipped no row) — the wire added the row and it now answers on the ENGINE's redo op.",
+   "affordance": "the text ctx-menu's own [data-ctx=redo] row (a real right-click opener)",
+   "ctx": {
+    "opened": true,
+    "openPath": "real right-click",
+    "clicked": true,
+    "matches": 1,
+    "liveItems": "undo,redo,cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant",
+    "item": "Redo"
+   },
+   "status": {
+    "pre": "undo ok",
+    "post": "redo ok"
+   },
+   "modelBytes": {
+    "seed": 37591,
+    "post": 37580
+   },
+   "boldedBytes": 37580,
+   "diff": {
+    "paths": [
+     "blocks[0].runs[1].bold",
+     "blocks[0].runs[2].bold",
+     "blocks[0].runs[3].bold",
+     "blocks[1].runs[3].bold",
+     "blocks[1].runs[4].bold",
+     "blocks[2].runs[0].bold",
+     "blocks[3].runs[0].bold",
+     "blocks[4].runs[0].bold"
+    ],
+    "count": 11,
+    "unparsed": false
+   }
+  }
+ }
+}
