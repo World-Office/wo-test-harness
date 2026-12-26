@@ -87,7 +87,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **shortcut.openexistingfile** [shortcut] → WO: Cmd+O / Ctrl+O (openBackstage("open"))
 - ✅ L4 **shortcut.closefile** [shortcut] → WO: Cmd+W / Ctrl+W (prevents browser tab-close: dirty confirm + wo:close-document + notifyHost(close))
 
-## formatting — 62 features (L0:0 L1:0 L3:38)
+## formatting — 62 features (L0:0 L1:0 L3:39)
 - ✅ L2 **formatting.multilevel-list** [control] → WO: multilevel
 - ✅ L2 **formatting.nonprinting-characters-ctrl-shift-8** [control] → WO: nonprinting
 - ✅ L2 **formatting.select-all-ctrl-a** [control] → WO: selectAll
@@ -143,12 +143,12 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **formatting.heading-1** [formatting] → WO: applyHeading1
 - ✅ L3 **formatting.heading-2** [formatting] → WO: applyHeading2
 - ✅ L3 **formatting.heading-3** [formatting] → WO: applyHeading3
+- ✅ L3 **dialog.paragraph-settings-dialog.l4** [dialog] (11 OO fields) → WO: paragraph-settings-dialog (paragraph-dialog-l4.test.mjs)
 - ✅ L4 **formatting.dlg-list-settings** [dialog] (9 OO fields) → WO: bullets-numbering-dialog
 - ✅ L4 **formatting.dlg-paragraph-advanced-settings** [dialog] (29 OO fields) → WO: paragraph-settings-dialog
 - ✅ L4 **shortcut.copyformat** [shortcut] → WO: Ctrl+Alt+C (format painter — captures inline + semantic char formatting)
 - ✅ L4 **shortcut.pasteformat** [shortcut] → WO: Ctrl+Alt+V (format painter — applies to next selection as style span)
 - ✅ L4 **dialog.font-dialog.l4** [dialog] (11 OO fields) → WO: font group (font-dialog-l4.test.mjs)
-- ✅ L4 **dialog.paragraph-settings-dialog.l4** [dialog] (11 OO fields) → WO: paragraph-settings-dialog (paragraph-dialog-l4.test.mjs)
 - ✅ L4 **dialog.dropcap-dialog.l4** [dialog] (3 OO fields) → WO: dropcap-l4 (dropcap-dialog-l4.test.mjs)
 
 ## insert — 59 features (L0:0 L1:0 L3:31)
@@ -212,7 +212,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **dialog.symbol-dialog.l4** [dialog] (5 OO fields) → WO: symbol-dialog (symbol-dialog-l4.test.mjs)
 - ✅ L4 **dialog.hr-settings-dialog.l4** [dialog] (4 OO fields) → WO: hr-settings-l4 (hr-settings-dialog-l4.test.mjs)
 
-## table — 17 features (L0:0 L1:0 L3:6)
+## table — 17 features (L0:0 L1:0 L3:7)
 - ✅ L2 **dialog.table-dialog.l4** [dialog] (2 OO fields) → WO: insert-table
 - ✅ L3 **table.table** [control] → WO: Table ▾
 - ✅ L3 **table.table-of-contents** [control] → WO: updatetoc-dialog
@@ -220,6 +220,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **table.table-of-figures** [control] → WO: tableoffigures-dialog
 - ✅ L3 **table.insert-custom-table** [menu-item] → WO: insert-table
 - ✅ L3 **table.convert-text-to-table** [menu-item] → WO: Convert Text to Table…
+- ✅ L3 **dialog.text-to-table-dialog.l4** [dialog] (3 OO fields) → WO: text-to-table-l4 (texttotable-dialog-l4.test.mjs)
 - ✅ L4 **table.draw-table** [menu-item] → WO: Draw table
 - ✅ L4 **table.erase-table** [menu-item] → WO: Erase table
 - ✅ L4 **table.dlg-table-of-figures** [dialog] (7 OO fields) → WO: tableoffigures-dialog
@@ -229,7 +230,6 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **ctx.distribute-rows** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=DistributeRows -> distributeTableRows (equalize row heights)
 - ✅ L4 **ctx.distribute-columns** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=DistributeColumns -> distributeTableColumns (equalize column widths)
 - ✅ L4 **ctx.several-rows-columns** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: table-ops dialog Insert several rows/cols (op-apply-rows/op-apply-cols; insertTableRow/Col
-- ✅ L4 **dialog.text-to-table-dialog.l4** [dialog] (3 OO fields) → WO: text-to-table-l4 (texttotable-dialog-l4.test.mjs)
 
 ## image — 3 features (L0:0 L1:0 L3:0)
 - ✅ L2 **image.image** [control] → WO: insert-image
@@ -284,7 +284,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **headerfooter.close** [control] → WO: close-header-footer
 - ✅ L4 **headerfooter.dlg-date-time** [dialog] (1 OO fields) → WO: date-time-dialog
 
-## page — 54 features (L0:0 L1:0 L3:30)
+## page — 54 features (L0:0 L1:0 L3:33)
 - ✅ L2 **page.size** [control] → WO: Size
 - ✅ L2 **page.line-numbers** [control] → WO: toggleLineNumbers
 - ✅ L2 **page.hyphenation** [control] → WO: toggleHyphenation
@@ -325,6 +325,9 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **page.none** [menu-item] → WO: toggleHyphenation
 - ✅ L3 **page.automatic** [menu-item] → WO: toggleHyphenation
 - ✅ L3 **page.hyphenation-options** [menu-item] → WO: toggleHyphenation
+- ✅ L3 **dialog.watermark-dialog.l4** [dialog] (3 OO fields) → WO: watermark-l4 (watermark-dialog-l4.test.mjs)
+- ✅ L3 **dialog.margins-dialog.l4** [dialog] (8 OO fields) → WO: page-setup-dialog
+- ✅ L3 **dialog.page-size-dialog.l4** [dialog] (3 OO fields) → WO: page-setup-dialog
 - ✅ L4 **page.align** [control] → WO: Align
 - ✅ L4 **page.group** [control] → WO: group
 - ✅ L4 **page.merge-shapes** [control] → WO: merge-shapes
@@ -335,9 +338,6 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **page.dlg-columns** [dialog] (5 OO fields) → WO: columns-dialog
 - ✅ L4 **page.dlg-hyphenation** [dialog] (2 OO fields) → WO: page.dlg-hyphenation (hyphenation-dialog-l4.test.mjs)
 - ✅ L4 **dialog.linenumbers-dialog.l4** [dialog] (1 OO fields) → WO: linenumbers-l4 (linenumbers-dialog-l4.test.mjs)
-- ✅ L4 **dialog.watermark-dialog.l4** [dialog] (3 OO fields) → WO: watermark-l4 (watermark-dialog-l4.test.mjs)
-- ✅ L4 **dialog.margins-dialog.l4** [dialog] (8 OO fields) → WO: page-setup-dialog
-- ✅ L4 **dialog.page-size-dialog.l4** [dialog] (3 OO fields) → WO: page-setup-dialog
 - ✅ L4 **dialog.columns-dialog.l4** [dialog] (5 OO fields) → WO: columns-dialog
 
 ## references — 15 features (L0:0 L1:0 L3:4)
@@ -388,16 +388,16 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **plugins.speech** [control] → WO: speech
 - ✅ L2 **plugins.speech-input** [control] → WO: dictate
 
-## other — 14 features (L0:0 L1:0 L3:0)
+## other — 14 features (L0:0 L1:0 L3:1)
 - ✅ L2 **other.settings** [control] → WO: aiSettings
 - ✅ L2 **other.chatbot** [control] → WO: ai-chatbot
 - ✅ L2 **other.summarization** [control] → WO: aiSummarize
 - ✅ L2 **other.translation** [control] → WO: aiTranslate
+- ✅ L3 **dialog.comment-dialog.l4** [dialog] (1 OO fields) → WO: insert-comment
 - ✅ L4 **other.create-ai-assistant** [control] → WO: createAiAssistant
 - ✅ L4 **dialog.equation-dialog.l4** [dialog] (2 OO fields) → WO: equation-l4 (equation-dialog-l4.test.mjs)
 - ✅ L4 **dialog.pagecolor-dialog.l4** [dialog] (6 OO fields) → WO: pagecolor-l4 (pagecolor-dialog-l4.test.mjs)
 - ✅ L4 **dialog.chart-dialog.l4** [dialog] (3 OO fields) → WO: chart-l4 (chart-dialog-l4.test.mjs)
-- ✅ L4 **dialog.comment-dialog.l4** [dialog] (1 OO fields) → WO: insert-comment
 - ✅ L4 **dialog.compare-dialog.l4** [dialog] (1 OO fields) → WO: compare-l4 (compare-dialog-l4.test.mjs)
 - ✅ L4 **dialog.combine-dialog.l4** [dialog] (1 OO fields) → WO: combine-l4 (combine-dialog-l4.test.mjs)
 - ✅ L4 **dialog.textfromfile-dialog.l4** [dialog] (1 OO fields) → WO: text-from-file
