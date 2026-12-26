@@ -1,0 +1,630 @@
+{
+ "probe": "census/census/census-shape-acts.cjs",
+ "via": "wo-shape-wire probe",
+ "generated": "2026-12-26T15:51:48.908Z",
+ "results": {
+  "control.bold-ctrl-b": {
+   "via": "wo-shape-wire probe",
+   "verdict": "survives",
+   "mutated": true,
+   "seed": "textsel",
+   "note": "the frame: Ctrl+B on seeded+selected text MUST survive the save→reboot (bold rides the run's rPr into the docx) — the same lane the shape rows walk",
+   "status": {
+    "post": "key b ok",
+    "reload": "click ok"
+   },
+   "modelBytes": {
+    "baseline": 37594,
+    "postOp": 37583,
+    "postReboot": 37740,
+    "opMutated": true,
+    "rebootByteIdentical": false,
+    "rebootSameDocument": true
+   },
+   "shapeFields": {
+    "preSave": [],
+    "postReboot": [],
+    "equal": true,
+    "gained": 0
+   },
+   "diff": {
+    "changed": 8,
+    "lost": 0,
+    "keys": [
+     {
+      "path": "blocks[0].runs[1].bold",
+      "before": false,
+      "after": true
+     },
+     {
+      "path": "blocks[1].runs[3].bold",
+      "before": false,
+      "after": true
+     },
+     {
+      "path": "blocks[2].runs[0].bold",
+      "before": false,
+      "after": true
+     },
+     {
+      "path": "blocks[3].runs[0].bold",
+      "before": false,
+      "after": true
+     },
+     {
+      "path": "blocks[4].runs[0].bold",
+      "before": false,
+      "after": true
+     },
+     {
+      "path": "blocks[5].runs[0].bold",
+      "before": false,
+      "after": true
+     },
+     {
+      "path": "blocks[6].runs[0].bold",
+      "before": false,
+      "after": true
+     },
+     {
+      "path": "blocks[7].runs[1].bold",
+      "before": false,
+      "after": true
+     }
+    ],
+    "lostDetail": [],
+    "normalized": {
+     "shapesSelected": 0
+    }
+   },
+   "saved": {
+    "name": "shape-control-bold.docx",
+    "bytes": 7777,
+    "sha256": "426caa04d0a7b904",
+    "ms": 9,
+    "handle": 1000,
+    "seamIsRead": true,
+    "zipMagic": true,
+    "anchors": 0,
+    "wpsWsp": 0,
+    "grpSp": 0,
+    "carriesShape": false,
+    "package": {
+     "parts": 14,
+     "has": {
+      "document.xml": true,
+      "styles.xml": true,
+      "numbering.xml": false,
+      "settings.xml": true,
+      "header1.xml": false,
+      "footer1.xml": true,
+      "footnotes.xml": false,
+      "endnotes.xml": false,
+      "comments.xml": true,
+      "charts/chart1.xml": false,
+      "media/image1.xml": false
+     },
+     "others": [
+      "docProps/app.xml",
+      "docProps/core.xml",
+      "word/theme/_rels/theme1.xml.rels",
+      "word/footer1.xml",
+      "word/comments.xml",
+      "word/commentsExtended.xml"
+     ]
+    }
+   },
+   "acts": [
+    "key Control+b"
+   ],
+   "tabs": [],
+   "ms": 1995,
+   "evidence": "wo-shape-wire probe: seeded typed text, Ctrl+A selected; key Control+b — status 'key b ok' — the live model MUTATED (37594 → 37583 B; the shape tree gained 0 shape(s)); THE SHAPE FIELDS QUOTED (kind + geometry + anchored position + fill/line/wrap; selected excluded BY NAME as view state — the gate's rule): pre-save [] → post-reboot [] (EQUAL); THEN the save lane (the app's OWN serialize_document: live handle 1000 discovered by dump_model(h) === woProbe('model') over 1000..1200; 9 ms; 7777 B, sha 426caa04d0a7b904, zip magic=true, parts 14, carries document.xml,styles.xml,settings.xml,footer1.xml,comments.xml, document.xml carries 0 <wp:anchor> / 0 <wps:wsp> — NO shape drawing in the package; the save left the canvas bitmap-identical — a pure read) → ?doc=shape-control-bold.docx reboot (status 'click ok'): the rebooted model carries EVERY changed path equal (8 path(s) re-read: blocks[0].runs[1].bold=true | blocks[1].runs[3].bold=true | blocks[2].runs[0].bold=true) — the docx HOLDS the shape, the round-trip SURVIVES on the fixed dist. [the frame: Ctrl+B on seeded+selected text MUST survive the save→reboot (bold rides the run's rPr into the docx) — the same lane the shape rows walk]"
+  },
+  "insert.shape": {
+   "via": "wo-shape-wire probe",
+   "verdict": "survives",
+   "mutated": true,
+   "seed": "none",
+   "note": "the X2-MEASURE defer-x3 row, judged here on the fixed dist — the shape parts round-trip (X3-WIRE's gate proved it locally; this is the harness-side provenance)",
+   "status": {
+    "post": "insertShape ok (inserted a rect on the page)",
+    "reload": "click ok"
+   },
+   "modelBytes": {
+    "baseline": 37523,
+    "postOp": 37716,
+    "postReboot": 38645,
+    "opMutated": true,
+    "rebootByteIdentical": false,
+    "rebootSameDocument": true
+   },
+   "shapeFields": {
+    "preSave": [
+     {
+      "type": "rect",
+      "w": 1143000,
+      "h": 762000,
+      "float": {
+       "a": "left",
+       "x": 0,
+       "y": 300000
+      },
+      "fill": "2E74B5",
+      "line": null,
+      "wrap": "square"
+     }
+    ],
+    "postReboot": [
+     {
+      "type": "rect",
+      "w": 1143000,
+      "h": 762000,
+      "float": {
+       "a": "left",
+       "x": 0,
+       "y": 300000
+      },
+      "fill": "2E74B5",
+      "line": null,
+      "wrap": "square"
+     }
+    ],
+    "equal": true,
+    "gained": 1
+   },
+   "diff": {
+    "changed": 11,
+    "lost": 0,
+    "keys": [
+     {
+      "path": "shapes[/]",
+      "before": 0
+     },
+     {
+      "path": "shapes[0].fill",
+      "after": "2E74B5"
+     },
+     {
+      "path": "shapes[0].float.align",
+      "after": "left"
+     },
+     {
+      "path": "shapes[0].float.offset_x",
+      "after": 0
+     },
+     {
+      "path": "shapes[0].float.offset_y",
+      "after": 300000
+     },
+     {
+      "path": "shapes[0].height_emu",
+      "after": 762000
+     },
+     {
+      "path": "shapes[0].members[/]",
+      "after": 0
+     },
+     {
+      "path": "shapes[0].shape_type",
+      "after": "rect"
+     },
+     {
+      "path": "shapes[0].text[/]",
+      "after": 0
+     },
+     {
+      "path": "shapes[0].width_emu",
+      "after": 1143000
+     },
+     {
+      "path": "shapes[0].wrap_mode",
+      "after": "square"
+     }
+    ],
+    "lostDetail": [],
+    "normalized": {
+     "shapesSelected": 1
+    }
+   },
+   "saved": {
+    "name": "shape-probe.docx",
+    "bytes": 8057,
+    "sha256": "07f84595eaf15ea2",
+    "ms": 1,
+    "handle": 1000,
+    "seamIsRead": true,
+    "zipMagic": true,
+    "anchors": 1,
+    "wpsWsp": 1,
+    "grpSp": 0,
+    "carriesShape": true,
+    "package": {
+     "parts": 14,
+     "has": {
+      "document.xml": true,
+      "styles.xml": true,
+      "numbering.xml": false,
+      "settings.xml": true,
+      "header1.xml": false,
+      "footer1.xml": true,
+      "footnotes.xml": false,
+      "endnotes.xml": false,
+      "comments.xml": true,
+      "charts/chart1.xml": false,
+      "media/image1.xml": false
+     },
+     "others": [
+      "docProps/app.xml",
+      "docProps/core.xml",
+      "word/theme/_rels/theme1.xml.rels",
+      "word/footer1.xml",
+      "word/comments.xml",
+      "word/commentsExtended.xml"
+     ]
+    }
+   },
+   "acts": [
+    "click #insert-shape"
+   ],
+   "tabs": [
+    "insert:true"
+   ],
+   "ms": 2671,
+   "evidence": "wo-shape-wire probe: click #insert-shape — status 'insertShape ok (inserted a rect on the page)' — the live model MUTATED (37523 → 37716 B; the shape tree gained 1 shape(s)); THE SHAPE FIELDS QUOTED (kind + geometry + anchored position + fill/line/wrap; selected excluded BY NAME as view state — the gate's rule): pre-save [{\"type\":\"rect\",\"w\":1143000,\"h\":762000,\"float\":{\"a\":\"left\",\"x\":0,\"y\":300000},\"fill\":\"2E74B5\",\"line\":null,\"wrap\":\"square\"}] → post-reboot [{\"type\":\"rect\",\"w\":1143000,\"h\":762000,\"float\":{\"a\":\"left\",\"x\":0,\"y\":300000},\"fill\":\"2E74B5\",\"line\":null,\"wrap\":\"square\"}] (EQUAL); THEN the save lane (the app's OWN serialize_document: live handle 1000 discovered by dump_model(h) === woProbe('model') over 1000..1200; 1 ms; 8057 B, sha 07f84595eaf15ea2, zip magic=true, parts 14, carries document.xml,styles.xml,settings.xml,footer1.xml,comments.xml, document.xml carries 1 <wp:anchor> / 1 <wps:wsp> — the generated shape drawing REACHES the package; the save left the canvas bitmap-identical — a pure read) → ?doc=shape-probe.docx reboot (status 'click ok'): the rebooted model carries EVERY changed path equal (11 path(s) re-read: shapes[/]=«absent» | shapes[0].fill=\"2E74B5\" | shapes[0].float.align=\"left\") — the docx HOLDS the shape, the round-trip SURVIVES on the fixed dist. [the X2-MEASURE defer-x3 row, judged here on the fixed dist — the shape parts round-trip (X3-WIRE's gate proved it locally; this is the harness-side provenance)]"
+  },
+  "insert.smartart": {
+   "via": "wo-shape-wire probe",
+   "verdict": "lost",
+   "mutated": true,
+   "seed": "none",
+   "note": "the X2-MEASURE defer-x3 row — the process diagram as a group of labelled shapes; the verdict records the drop diff VERBATIM for the L4 register (expected lost, honestly)",
+   "status": {
+    "post": "insertSmartArt ok (inserted a process diagram as a group of shapes)",
+    "reload": "click ok"
+   },
+   "modelBytes": {
+    "baseline": 37523,
+    "postOp": 41383,
+    "postReboot": 45391,
+    "opMutated": true,
+    "rebootByteIdentical": false,
+    "rebootSameDocument": true
+   },
+   "shapeFields": {
+    "preSave": [
+     {
+      "type": "roundRect",
+      "w": 300000,
+      "h": 200000,
+      "float": {
+       "a": "left",
+       "x": 0,
+       "y": 0
+      },
+      "fill": "2E74B5",
+      "line": null,
+      "wrap": "square"
+     },
+     {
+      "type": "roundRect",
+      "w": 300000,
+      "h": 200000,
+      "float": {
+       "a": "left",
+       "x": 360000,
+       "y": 0
+      },
+      "fill": "8FAADC",
+      "line": null,
+      "wrap": "square"
+     },
+     {
+      "type": "roundRect",
+      "w": 300000,
+      "h": 200000,
+      "float": {
+       "a": "left",
+       "x": 720000,
+       "y": 0
+      },
+      "fill": "2E74B5",
+      "line": null,
+      "wrap": "square"
+     },
+     {
+      "type": "group",
+      "w": 1020000,
+      "h": 200000,
+      "float": {
+       "a": "left",
+       "x": 0,
+       "y": 0
+      },
+      "fill": null,
+      "line": null,
+      "wrap": "square"
+     }
+    ],
+    "postReboot": [
+     {
+      "type": "roundRect",
+      "w": 300000,
+      "h": 200000,
+      "float": {
+       "a": "left",
+       "x": 0,
+       "y": 0
+      },
+      "fill": "2E74B5",
+      "line": null,
+      "wrap": "square"
+     },
+     {
+      "type": "roundRect",
+      "w": 300000,
+      "h": 200000,
+      "float": {
+       "a": "left",
+       "x": 360000,
+       "y": 0
+      },
+      "fill": "8FAADC",
+      "line": null,
+      "wrap": "square"
+     },
+     {
+      "type": "roundRect",
+      "w": 300000,
+      "h": 200000,
+      "float": {
+       "a": "left",
+       "x": 720000,
+       "y": 0
+      },
+      "fill": "2E74B5",
+      "line": null,
+      "wrap": "square"
+     },
+     {
+      "type": "group",
+      "w": 1020000,
+      "h": 200000,
+      "float": {
+       "a": "left",
+       "x": 0,
+       "y": 0
+      },
+      "fill": null,
+      "line": null,
+      "wrap": "square"
+     }
+    ],
+    "equal": true,
+    "gained": 4
+   },
+   "diff": {
+    "changed": 195,
+    "lost": 3,
+    "keys": [
+     {
+      "path": "shapes[/]",
+      "before": 0
+     },
+     {
+      "path": "shapes[0].fill",
+      "after": "2E74B5"
+     },
+     {
+      "path": "shapes[0].float.align",
+      "after": "left"
+     },
+     {
+      "path": "shapes[0].float.offset_x",
+      "after": 0
+     },
+     {
+      "path": "shapes[0].float.offset_y",
+      "after": 0
+     },
+     {
+      "path": "shapes[0].height_emu",
+      "after": 200000
+     },
+     {
+      "path": "shapes[0].members[/]",
+      "after": 0
+     },
+     {
+      "path": "shapes[0].shape_type",
+      "after": "roundRect"
+     },
+     {
+      "path": "shapes[0].text[0].fields[/]",
+      "after": 0
+     },
+     {
+      "path": "shapes[0].text[0].properties.alignment",
+      "after": null
+     },
+     {
+      "path": "shapes[0].text[0].properties.bidi",
+      "after": false
+     },
+     {
+      "path": "shapes[0].text[0].properties.contextual_spacing",
+      "after": false
+     }
+    ],
+    "lostDetail": [
+     {
+      "path": "shapes[3].members[0]",
+      "preSave": 0,
+      "postReboot": null
+     },
+     {
+      "path": "shapes[3].members[1]",
+      "preSave": 1,
+      "postReboot": null
+     },
+     {
+      "path": "shapes[3].members[2]",
+      "preSave": 2,
+      "postReboot": null
+     }
+    ],
+    "normalized": {
+     "shapesSelected": 4
+    }
+   },
+   "saved": {
+    "name": "shape-smartart-probe.docx",
+    "bytes": 8189,
+    "sha256": "e46a90de1c144afc",
+    "ms": 1,
+    "handle": 1000,
+    "seamIsRead": true,
+    "zipMagic": true,
+    "anchors": 4,
+    "wpsWsp": 4,
+    "grpSp": 0,
+    "carriesShape": true,
+    "package": {
+     "parts": 14,
+     "has": {
+      "document.xml": true,
+      "styles.xml": true,
+      "numbering.xml": false,
+      "settings.xml": true,
+      "header1.xml": false,
+      "footer1.xml": true,
+      "footnotes.xml": false,
+      "endnotes.xml": false,
+      "comments.xml": true,
+      "charts/chart1.xml": false,
+      "media/image1.xml": false
+     },
+     "others": [
+      "docProps/app.xml",
+      "docProps/core.xml",
+      "word/theme/_rels/theme1.xml.rels",
+      "word/footer1.xml",
+      "word/comments.xml",
+      "word/commentsExtended.xml"
+     ]
+    }
+   },
+   "acts": [
+    "click #insert-smart-art"
+   ],
+   "tabs": [
+    "insert:true"
+   ],
+   "ms": 2843,
+   "evidence": "wo-shape-wire probe: click #insert-smart-art — status 'insertSmartArt ok (inserted a process diagram as a group of shapes)' — the live model MUTATED (37523 → 41383 B); THE SHAPE FIELDS QUOTED (kind + geometry + anchored position + fill/line/wrap; selected excluded BY NAME as view state — the gate's rule): pre-save [{\"type\":\"roundRect\",\"w\":300000,\"h\":200000,\"float\":{\"a\":\"left\",\"x\":0,\"y\":0},\"fill\":\"2E74B5\",\"line\":null,\"wrap\":\"square\"},{\"type\":\"roundRect\",\"w\":300000,\"h\":200000,\"float\":{\"a\":\"left\",\"x\":360000,\"y\":0},\"fill\":\"8FAADC\",\"line\":null,\"wrap\":\"square\"},{\"type\":\"roundRect\",\"w\":300000,\"h\":200000,\"float\":{\"a\":\"left\",\"x\":720000,\"y\":0},\"fill\":\"2E74B5\",\"line\":null,\"wrap\":\"square\"},{\"type\":\"group\",\"w\":1020000,\"h\":200000,\"float\":{\"a\":\"left\",\"x\":0,\"y\":0},\"fill\":null,\"line\":null,\"wrap\":\"square\"}] → post-reboot [{\"type\":\"roundRect\",\"w\":300000,\"h\":200000,\"float\":{\"a\":\"left\",\"x\":0,\"y\":0},\"fill\":\"2E74B5\",\"line\":null,\"wrap\":\"square\"},{\"type\":\"roundRect\",\"w\":300000,\"h\":200000,\"float\":{\"a\":\"left\",\"x\":360000,\"y\":0},\"fill\":\"8FAADC\",\"line\":null,\"wrap\":\"square\"},{\"type\":\"roundRect\",\"w\":300000,\"h\":200000,\"float\":{\"a\":\"left\",\"x\":720000,\"y\":0},\"fill\":\"2E74B5\",\"line\":null,\"wrap\":\"square\"},{\"type\":\"group\",\"w\":1020000,\"h\":200000,\"float\":{\"a\":\"left\",\"x\":0,\"y\":0},\"fill\":null,\"line\":null,\"wrap\":\"square\"}] (EQUAL); THEN the save lane (the app's OWN serialize_document: live handle 1000 discovered by dump_model(h) === woProbe('model') over 1000..1200; 1 ms; 8189 B, sha e46a90de1c144afc, zip magic=true, parts 14, carries document.xml,styles.xml,settings.xml,footer1.xml,comments.xml, document.xml carries 4 <wp:anchor> / 4 <wps:wsp> — the generated shape drawing REACHES the package; the save left the canvas bitmap-identical — a pure read) → ?doc=shape-smartart-probe.docx reboot (status 'click ok'): the round-trip DROPPED 3 of 195 changed path(s) — THE DROP DIFF VERBATIM: shapes[3].members[0]: pre-save 0 → post-reboot null | shapes[3].members[1]: pre-save 1 → post-reboot null | shapes[3].members[2]: pre-save 2 → post-reboot null — the mutation does not round-trip; this row's honest drop feeds the L4 register, not a failure to fix. [the X2-MEASURE defer-x3 row — the process diagram as a group of labelled shapes; the verdict records the drop diff VERBATIM for the L4 register (expected lost, honestly)]"
+  }
+ },
+ "shapeActsProbe": {
+  "at": "2026-12-26T15:51:48.908Z",
+  "via": "wo-shape-wire probe",
+  "url": "http://127.0.0.1:38319/",
+  "serverRepo": "/home/weiss/git/World-Office/server-leptos-port",
+  "heads": {
+   "serverHead": "53c54036cd41c54207ada2c2ed60789bbe27dca8",
+   "serverMain": "11bc2bbc5b09f13d59c79711f4a95a66835a78da",
+   "mainMergedIntoHead": true,
+   "harnessHead": "6173786573a6cf697a87cbeaf358e56038632395"
+  },
+  "x3Wire": {
+   "gate": "apps/web/apps/ribbon-leptos/gate/shape-roundtrip.cjs",
+   "commits": [
+    "53c54036c af: X3-WIRE — the shape serializer parts — insert.shape survives the docx round-trip",
+    "798c0858b feat(X3-WIRE): the shape serializer parts — insert.shape survives the docx round-trip",
+    "32d361cd8 test(X3-WIRE): the shape parts round-trip — a session shape's model fields survive save/reopen"
+   ],
+   "headHasGate": true,
+   "fetch": "origin fetched",
+   "note": "",
+   "role": "X3-WIRE's shape serializer parts (X2-WIRE's generated-anchor writer + the SHAPES-MODEL parser, proof gate shape-roundtrip.cjs) — this walk is the HARNESS-side provenance on the merged dist"
+  },
+  "build": {
+   "skipped": true,
+   "head": "53c54036cd41c54207ada2c2ed60789bbe27dca8",
+   "harnessHead": "6173786573a6cf697a87cbeaf358e56038632395",
+   "main": "11bc2bbc5b09f13d59c79711f4a95a66835a78da",
+   "mainMergedIntoHead": true,
+   "wasm": "wo-ribbon-leptos-74cb984ad609531a_bg.wasm",
+   "wasmBytes": 8020818,
+   "js": "wo-ribbon-leptos-812e8bd60b788f2e.js",
+   "jsBytes": 191201,
+   "distMtime": "2026-12-26T15:49:53.000Z",
+   "headCommitTime": "2026-12-26T15:47:05.000Z",
+   "distNewerThanHead": true
+  },
+  "distMtime": "2026-12-26T15:49:53.000Z",
+  "fixture": "rich-fixture.docx",
+  "deferRegister": {
+   "insert.shape": {
+    "verdict": "defer-x3",
+    "via": "wo-l2-term measure",
+    "measuredAt": "2026-12-26T12:40:52.437Z",
+    "reason": "the shape part: the docx serializer lacks the shape parts (the X3 campaign's scope — insert.shape seeds and round-trips shapes there; judged there, not here)"
+   },
+   "insert.smartart": {
+    "verdict": "defer-x3",
+    "via": "wo-l2-term measure",
+    "measuredAt": "2026-12-26T12:40:52.437Z",
+    "reason": "the smartart part: the docx serializer lacks the shape/diagram parts (the X3 campaign's scope — insert.smartart round-trips there; judged there, not here)"
+   }
+  },
+  "rows": [
+   {
+    "row": "control.bold-ctrl-b",
+    "verdict": "survives",
+    "mutated": true,
+    "ms": 6029
+   },
+   {
+    "row": "insert.shape",
+    "verdict": "survives",
+    "mutated": true,
+    "ms": 3841
+   },
+   {
+    "row": "insert.smartart",
+    "verdict": "lost",
+    "mutated": true,
+    "ms": 4019
+   }
+  ],
+  "verdicts": {
+   "survives": 2,
+   "lost": 1
+  },
+  "controls": {
+   "control.bold-ctrl-b": {
+    "verdict": "survives",
+    "frame": "Ctrl+B on seeded+selected text MUST survive — the docx carries bold (the lane's frame)"
+   }
+  },
+  "saveLane": {
+   "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's OWN exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx) → the bytes written to dist/shape-probe.docx → REBOOT = the app boots ?doc=<saved> through its own ?doc= path (the parse leg)",
+   "bindingsUrl": "/wo-ribbon-leptos-812e8bd60b788f2e.js",
+   "handleDiscovery": "dump_model(h) === woProbe('model') over h=1000..1200 (the live handle, never assumed); the save is proven a pure read per row (the canvas bitmap is identical across it); no node-only identifiers in the browser callbacks — every callback takes its arguments"
+  },
+  "verdictRule": "mutated = woProbe('model') differs between the baseline snapshot and the post-op snapshot; survives = every changed JSON path of the flattened model reads back equal after the save→reboot AND the shape fields (kind/geometry/anchored position/fill/line/wrap) re-read EQUAL; lost = at least one does not — the drop diff quoted VERBATIM (what the model holds pre-save vs post-reboot). Normalization named after gate/shape-roundtrip.cjs's own rule: shapes[N].selected is VIEW STATE (no OOXML markup carries a selection; a reload opens nothing selected — the census's chart-selected precedent), deleted from the flattened maps BY NAME and counted per row under diff.normalized.shapesSelected, never silently. insert.smartart's 'lost' is the L4 register's evidence (the honest drop), not a failure to fix.",
+  "finalReloadIdentity": {
+   "model": true,
+   "pixels": true
+  },
+  "pageErrors": [],
+  "pageErrorsNote": "none",
+  "only": [],
+  "carried": [],
+  "savedPackages": [
+   "shape-control-bold.docx",
+   "shape-probe.docx",
+   "shape-smartart-probe.docx"
+  ]
+ }
+}
