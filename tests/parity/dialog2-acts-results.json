@@ -1,0 +1,320 @@
+{
+ "generated": "2026-12-26T18:50:00.411Z",
+ "via": "wo-dialog2 measure",
+ "results": {
+  "dialog.margins-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "margins-top",
+    "margins-bottom",
+    "margins-left",
+    "margins-right",
+    "margins-orientation",
+    "margins-multiple"
+   ],
+   "oo_gap": "vs OO margins dialog: no gutter / gutter-position / multiple-pages book-fold fields (the preset select #margins-multiple exists but mirror margins and gutter are DECLERATED deferred, never shown dead)",
+   "evidence": "seeded explicit page geometry (engine export set_page_geometry_for_size h=1000 A4 portrait, 90pt margins) — the fixture's sectPr carries none, and the dialogs refuse without one; OPEN clicked #page-margins-dialog; clicked #dialog-ok → modal dialog-margins 'Margins' (6 fields: margins-top=3.17, margins-bottom=3.17, margins-left=3.17, margins-right=3.17, margins-orientation=portrait, margins-multiple=normal); apply: filled #margins-top=\"3.4\"; clicked #dialog-ok; status 'marginsDialog ok (595 × 842 pt, margins 3.4 3.17 3.17 3.17 cm)'; model MUTATED 1 paths [raw_sect_pr \"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6 → \"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.page-size-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "size-preset",
+    "size-width",
+    "size-height"
+   ],
+   "oo_gap": "vs OO page-size dialog: no paper-tray / paper-source field and no custom-name slot (the preset select + width/height are the whole surface)",
+   "evidence": "seeded explicit page geometry (engine export set_page_geometry_for_size h=1000 A4 portrait, 90pt margins) — the fixture's sectPr carries none, and the dialogs refuse without one; OPEN clicked #page-size-dialog; clicked #dialog-ok → modal dialog-size 'Page size' (3 fields: size-preset=A4, size-width=20.99, size-height=29.70); apply: filled #size-width=\"23\"; clicked #dialog-ok; status 'sizeDialog ok (651.9685 × 841.8898 pt)'; model MUTATED 1 paths [raw_sect_pr \"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6 → \"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.columns-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "columns-count",
+    "columns-equal",
+    "columns-width",
+    "columns-spacing",
+    "columns-divider"
+   ],
+   "oo_gap": "vs OO columns dialog: no per-column width list (only equal-width + #columns-width spinner), no 'apply to' scope selector (whole doc vs this-section-forward)",
+   "evidence": "seeded explicit page geometry (engine export set_page_geometry_for_size h=1000 A4 portrait, 90pt margins) — the fixture's sectPr carries none, and the dialogs refuse without one; OPEN clicked #columns; clicked #dialog-ok → modal dialog-columns 'Columns' (5 fields: columns-count=1, columns-equal=on, columns-width=14.64, columns-spacing=1.27, columns-divider=on); apply: set #columns-count=\"3\" (select=3); clicked #dialog-ok; status 'columnsDialog ok (3 columns)'; model MUTATED 1 paths [raw_sect_pr \"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6 → \"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.link-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "link-external",
+    "link-internal",
+    "link-address",
+    "link-place",
+    "link-display",
+    "link-tooltip"
+   ],
+   "oo_gap": "vs OO link dialog: no ScreenTip-independent target list for the internal kind (bookmarks live in the separate Bookmarks dialog), no 'place in document' tree",
+   "evidence": "typed prose, Ctrl+A selected; OPEN clicked #insert-link; clicked #dialog-ok → modal dialog-link 'Link settings' (6 fields: link-external=external, link-internal=internal, link-address, link-place=_top, link-display=alpha beta gammaFirst chapterFirst chapt, link-tooltip); apply: filled #link-address=\"https://example.org/wo\"; clicked #dialog-ok; status 'link ok (linked \"alpha beta gamma\nFirst chapter\nFirst chapter\nSecond chapter\nThe rich fixture carries the stat'; model MUTATED 24 paths [blocks[0].runs[1].hyperlink_rid null → \"rId8\" | blocks[0].runs[1].text \"alpha beta gamma\" → \"alpha beta gammaFirst chapterFirst chapterSecond chapterThe | blocks[0].runs[2].hyperlink_rid null → \"rId8\"]; selection alpha beta gammaFirst chapterFirst chapterSecond chapterThe ; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.font-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [],
+   "oo_gap": "vs OO font dialog: NO font modal at all — no all-caps/small-caps checkboxes, no double-strikethrough, no character-spacing/kerning, no advanced (position/width) tab; the surface is the home family/size combos + style toggles",
+   "evidence": "typed prose, Ctrl+A selected; OPEN clicked #font-family → NO surface (no modal, no panel) (0 fields: none); apply: set #font-family=\"Courier New\" (select=Courier New); status 'font-family ok (Courier New — no embedded face, rendered with the fallback)'; model MUTATED 8 paths [blocks[0].runs[1].font null → \"Courier New\" | blocks[1].runs[3].font null → \"Courier New\" | blocks[2].runs[0].font null → \"Courier New\"]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.symbol-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [],
+   "oo_gap": "vs OO Symbol dialog: no font/Range subset selects driving the grid, no shortcut-key assignment field, no 'recently used' list — a flat glyph swatch panel",
+   "evidence": "typed prose at caret; OPEN clicked #insert-symbol; clicked .it-sym → panel ops-insert-text 'Symbol' (0 fields: none); apply: clicked .it-sym; status 'symbol ok (© inserted as text)'; model MUTATED 1 paths [blocks[5].runs[0].text \"a ruDialog measure probe text for the fresh L4 re-decisionn → \"a ruDialog measure probe text for the fresh L4 re-decision©]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.paragraph-settings-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "para-align",
+    "para-indent-left",
+    "para-indent-right",
+    "para-special",
+    "para-special-by",
+    "para-space-before",
+    "para-space-after",
+    "para-line-rule",
+    "para-line-value",
+    "para-no-interval"
+   ],
+   "oo_gap": "vs OO paragraph advanced settings: no Borders/Fill and Tabs pages in the modal (para borders live in the para-deco panel), no paragraph font page, no 'don't add interval between paragraphs of the same style'",
+   "evidence": "typed prose at caret; OPEN clicked #para-settings; clicked #dialog-ok → modal dialog-paragraph 'Paragraph - advanced settings' (10 fields: para-align=left, para-indent-left, para-indent-right, para-special, para-special-by, para-space-before, para-space-after, para-line-rule=auto); apply: filled #para-indent-left=\"1.8\"; clicked #dialog-ok; status 'paragraphSettings ok (applied)'; model MUTATED 5 paths [blocks[5].properties.alignment null → \"Left\" | blocks[5].properties.indent_first_line null → 0 | blocks[5].properties.indent_left null → 1021]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.equation-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "shapes-value"
+   ],
+   "oo_gap": "vs OO equation surface: no formula-editor palette (fraction/script/integral brackets), no professional/linear toggle — one linear-notation input whose OMML lands after the caret",
+   "evidence": "typed prose at caret; OPEN clicked #insert-equation; clicked button 'Apply' → panel ops-shapes (1 fields: shapes-value); apply: filled surface input=\"x=y^2+1\"; clicked 'Apply'; status 'equation ok (inserted \"x=y^2+1\" as OMML — shown in its linear form)'; model MUTATED 197 paths [blocks[6].runs[0].math null → (absent) | blocks[6].runs[0].text \"a field table of contents for update-toc,\" → \"x=y^2+1\" | blocks[7].runs[0].comment_anchor.Start \"2\" → (absent)]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.pagecolor-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "needs-engine",
+   "fields": [],
+   "oo_gap": "vs OO page-color dialog: no full color picker (HSB/RGB hex trios), no fill-effects (gradient/picture/pattern) tab — a curated swatch set",
+   "evidence": "OPEN clicked #page-color; clicked .pd-sw → panel ops-page-decor 'Page color' (0 fields: none); apply: clicked .pd-sw; status 'pageColor failed — the engine has no page background — a page color is <w:background> in document.xml, which t'; model byte-identical (37523 B pre == post); VERDICT needs-engine — no model change; status quoted."
+  },
+  "dialog.chart-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [],
+   "oo_gap": "vs OO chart insert: no spreadsheet data grid / series editor, no axis/scale dialogs, no chart-type wizard steps — a bare insert with engine defaults (the chart panel's edit seams are chart2's)",
+   "evidence": "typed prose at caret; OPEN clicked #insert-chart → NO surface (no modal, no panel) (0 fields: none); apply: none (the affordance itself is the op); status 'insertChart ok (inserted the document's chart — a default column chart)'; model MUTATED 30 paths [charts[/] 0 → (absent) | charts[0].axis_title (absent) → \"\" | charts[0].categories[0] (absent) → \"Category 1\"]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.comment-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "comment-value"
+   ],
+   "oo_gap": "vs OO comment popover: no @-mention/author assignment field, no due-date/resolved-by fields — author and date are session-derived",
+   "evidence": "typed prose, Ctrl+A selected; OPEN clicked #insert-comment; clicked #comment-add → panel ops-comments 'Comments (2)' (1 fields: comment-value); apply: filled #comment-value=\"Fresh L4 measure note\"; clicked #comment-add; status 'addComment ok (comment \"Fresh L4 measure note\" on \"alpha beta gamma First chapter First cha…\")'; model MUTATED 78 paths [blocks[0].runs[0].comment_anchor.Start \"1\" → \"3\" | blocks[0].runs[1].all_caps false → (absent) | blocks[0].runs[1].bold false → (absent)]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.compare-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "textarea:textarea"
+   ],
+   "oo_gap": "vs OO compare dialog: no document/revision file picker (the other document is pasted into a textarea), no comparison-settings checkboxes (word-level/grammar/style)",
+   "evidence": "typed prose at caret; OPEN clicked #compare-documents; clicked button 'Compare' → panel ops-review 'Review×' (1 fields: textarea:textarea); apply: filled surface textarea=\"Fresh measure probe compare text\"; clicked 'Compare'; status 'compareDocuments ok (1 added, 8 removed, 0 unchanged — the diff is in the panel)'; model byte-identical (37577 B pre == post); VERDICT closable-now — the panel's op answered ok (status quoted) — the dialog plainly wires to an existing op."
+  },
+  "dialog.combine-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "textarea:textarea"
+   ],
+   "oo_gap": "vs OO combine dialog: no multi-document picker list, no 'which author's revisions win' controls — the merge input is one pasted textarea",
+   "evidence": "typed prose at caret; OPEN clicked #combine-documents; clicked button 'Combine' → panel ops-review 'Review×' (1 fields: textarea:textarea); apply: filled surface textarea=\"Fresh measure probe combine text\"; clicked 'Combine'; status 'combineDocuments ok (1 paragraphs appended at the document end)'; model MUTATED 55 paths [blocks[8].fields[/] (absent) → 0 | blocks[8].kind (absent) → \"paragraph\" | blocks[8].properties.alignment (absent) → null]; VERDICT closable-now — the panel's op answered ok (status quoted) — the dialog plainly wires to an existing op."
+  },
+  "dialog.textfromfile-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [],
+   "oo_gap": "vs OO text-from-file: no Insert-mode (insert vs replace-selection field) and no encoding/format picker — the file always lands at the caret as plain text",
+   "evidence": "typed prose at caret; OPEN clicked #text-from-file → NO surface (no modal, no panel) (0 fields: none); apply: setInputFiles input[type=file] ← dialog2-tff-probe.txt (51 B); status 'textFromFile ok (51 chars inserted from the file)'; model MUTATED 248 paths [blocks[5].runs[0].text \"a ruDialog measure probe text for the fresh L4 re-decisionn → \"a ruDialog measure probe text for the fresh L4 re-decisionf | blocks[6].runs[0].text \"a field table of contents for update-toc,\" → \"line two of the probe file\" | blocks[7].runs[0].comment_anchor.Start \"2\" → (absent)]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.field-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "field-value"
+   ],
+   "oo_gap": "vs OO field dialog: no field-category tree, no date/format switches picker (\\@ \\* switches), no 'hidden field' checkbox — one instruction input",
+   "evidence": "typed prose at caret; OPEN clicked #insert-field; clicked #field-apply → panel ops-fields 'Insert field' (1 fields: field-value); apply: filled #field-value=\"PAGE\"; clicked #field-apply; status 'insertField ok (field \"PAGE\")'; model MUTATED 143 paths [blocks[5].fields[/] 0 → (absent) | blocks[5].runs[0].text \"a ruDialog measure probe text for the fresh L4 re-decisionn → \"a ruDialog measure probe text for the fresh L4 re-decision\" | blocks[5].fields[0].cached_result (absent) → \"PAGE\"]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.speech-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "honest-defer",
+   "fields": [],
+   "oo_gap": "vs OO speech: no voice/rate/pitch fields persisted anywhere — a plugin panel over the Web Speech API; playback-only",
+   "evidence": "typed prose, Ctrl+A selected; OPEN clicked #speech → panel ops-plugins (0 fields: none); apply: none (the affordance itself is the op); status 'speech ok (Speech — reads the document aloud — the speech panel (no speech engine is wired))'; model byte-identical (37577 B pre == post); VERDICT honest-defer — UI-only surface: nothing in the document model to write."
+  },
+  "dialog.hr-settings-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [],
+   "oo_gap": "vs OO hr settings dialog: no width/height field, no alignment field, no color/style field, no title/alt — the HR is inserted bare; a settings dialog does not exist",
+   "evidence": "typed prose at caret; OPEN clicked #horizontal-rule → NO surface (no modal, no panel) (0 fields: none); apply: none (the affordance itself is the op); status 'horizontalRule ok'; model MUTATED 193 paths [blocks[6].runs[0].text \"a field table of contents for update-toc,\" → \"─────────────────────────────────────────────────────────── | blocks[7].runs[0].comment_anchor.Start \"2\" → (absent) | blocks[7].runs[0].text \"\" → \"a field table of contents for update-toc,\"]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.linenumbers-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "needs-engine",
+   "fields": [],
+   "oo_gap": "vs OO line-numbers dialog: no numbering-position field, no start-at field, no distance-from-text field, no counting interval — the engine primitive itself is missing",
+   "evidence": "OPEN clicked #line-numbers → NO surface (no modal, no panel) (0 fields: none); apply: none (the affordance itself is the op); status 'lineNumbers ok (pending: the engine has no line numbering)'; model byte-identical (37523 B pre == post); VERDICT needs-engine — the op's status is quoted verbatim — it names the missing engine primitive."
+  },
+  "dialog.find-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "find-what",
+    "find-case",
+    "find-whole",
+    "find-highlight"
+   ],
+   "oo_gap": "vs OO find-and-replace: no 'Find All' results list, no search-scope (main document/comments/footnotes) selector, no wildcards/regex field",
+   "evidence": "typed prose, Ctrl+A selected; OPEN clicked #find; clicked #find-next → modal dialog-search 'Find' (4 fields: find-what, find-case=on, find-whole=on, find-highlight); apply: filled #find-what=\"measure\"; clicked #find-next; status 'find ok (2 of 2)'; model byte-identical (37577 B pre == post); selection measure; VERDICT closable-now — the dialog wires to the live find op (match/selection delta quoted); the effect is view state — the model is byte-identical."
+  },
+  "dialog.text-to-table-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "text-to-table-columns",
+    "text-to-table-rows",
+    "text-to-table-fixed",
+    "text-to-table-width",
+    "text-to-table-contents",
+    "text-to-table-window",
+    "text-to-table-para",
+    "text-to-table-tabs",
+    "text-to-table-semi",
+    "text-to-table-other",
+    "text-to-table-custom"
+   ],
+   "oo_gap": "vs OO convert-text-to-table: no table-style/autoformat picker, no heading-rows checkbox — separator/size/autofit only",
+   "evidence": "two ;-paragraphs seeded; OPEN clicked #convert-text-to-table; clicked #text-to-table-semi; clicked #dialog-ok → modal dialog-text-to-table 'Convert Text to Table' (11 fields: text-to-table-columns=1, text-to-table-rows=1, text-to-table-fixed=on, text-to-table-width, text-to-table-contents=on, text-to-table-window=on, text-to-table-para=on, text-to-table-tabs=on); apply: clicked #text-to-table-semi; clicked #dialog-ok; status 'convertTextToTable ok (1×1 table from 1 paragraph(s), semicolons)'; model MUTATED 244 paths [blocks[6].fields[/] 0 → (absent) | blocks[6].kind \"paragraph\" → \"table\" | blocks[6].properties.bidi false → (absent)]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.dropcap-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "needs-engine",
+   "fields": [],
+   "oo_gap": "vs OO drop-cap dialog: no position (dropped/in-margin) field, no lines-to-drop field, no distance-from-text field — the frame-bound run primitive is missing",
+   "evidence": "typed prose at caret; OPEN clicked #insert-drop-cap → NO surface (no modal, no panel) (0 fields: none); apply: none (the affordance itself is the op); status 'dropCap ok (pending: a dropped capital is a frame-bound run, the engine run model has none)'; model byte-identical (37577 B pre == post); VERDICT needs-engine — the op's status is quoted verbatim — it names the missing engine primitive."
+  },
+  "dialog.watermark-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "headers-value"
+   ],
+   "oo_gap": "vs OO watermark dialog: no preset gallery (CONFIDENTIAL/DRAFT stamps as one-click), no font/size/color/semitransparency fields, no picture-watermark path — one text input into the header",
+   "evidence": "OPEN clicked #watermark; clicked #headers-apply → panel ops-headers (1 fields: headers-value); apply: filled surface input=\"FRESH MEASURE\"; clicked #headers-apply; status 'watermark ok (watermark \"FRESH MEASURE\" in the header)'; model MUTATED 57 paths [header null → (absent) | header.blocks[0].fields[/] (absent) → 0 | header.blocks[0].kind (absent) → \"paragraph\"]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.bookmark-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "bookmarks-name",
+    "bookmarks-sort",
+    "bookmarks-position",
+    "bookmarks-list",
+    "bookmarks-hidden"
+   ],
+   "oo_gap": "vs OO bookmarks dialog: no sort-by name/location control wiring (the select exists but ordering is session state), no hidden-bookmarks toggle",
+   "evidence": "typed prose at caret; OPEN clicked #bookmarks-dialog; clicked #bookmarks-add; clicked #dialog-cancel → modal dialog-bookmarks 'Bookmarks' (5 fields: bookmarks-name, bookmarks-sort=name, bookmarks-position=position, bookmarks-list, bookmarks-hidden=on); apply: filled #bookmarks-name=\"FreshMeasure\"; clicked #bookmarks-add; clicked #dialog-cancel; status 'insertBookmark ok (bookmark \"FreshMeasure\")'; model MUTATED 72 paths [blocks[5].runs[0].text \"a ruDialog measure probe text for the fresh L4 re-decisionn → \"a ruDialog measure probe text for the fresh L4 re-decision\" | bookmarks[/] 0 → (absent) | blocks[5].runs[1].alternate_content (absent) → null]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.toc-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "toc-show-pages",
+    "toc-right-align",
+    "toc-links",
+    "toc-levels"
+   ],
+   "oo_gap": "vs OO toc dialog: no table-of-contents-style gallery, no 'show page numbers / right-align / leader' tri-state completeness (checkboxes only), no hyperlinked-vs-plain switch beyond a checkbox",
+   "evidence": "OPEN clicked #toc-dialog; clicked #dialog-ok → modal dialog-toc 'Table of contents' (4 fields: toc-show-pages=on, toc-right-align=on, toc-links=on, toc-levels=1-3); apply: clicked #dialog-ok; status 'tocDialog ok (the table of contents is current)'; model MUTATED 176 paths [blocks[1].fields[0].cached_result \"First chapter\" → \"First chapter\\nSecond chapter\" | blocks[1].fields[0].instruction \" TOC \\\\o \\\"1-3\\\" \\\\h \\\\z \\\\u \" → \" TOC \\\\o \\\"1-3\\\" \\\\h \" | blocks[1].runs[1].field.Instruction \" TOC \\\\o \\\"1-3\\\" \\\\h \\\\z \\\\u \" → \" TOC \\\\o \\\"1-3\\\" \\\\h \"]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.crossref-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "crossref-type",
+    "crossref-target",
+    "crossref-link",
+    "crossref-above-below",
+    "crossref-separate"
+   ],
+   "oo_gap": "vs OO cross-reference: no 'insert as hyperlink' independence (one checkbox covers it), no separate insert-button/insert-and-close pair semantics, no page-number-only target kinds beyond the type select",
+   "evidence": "typed prose at caret; clicked #bookmarks-dialog; filled #bookmarks-name=\"CrossTarget\"; clicked #bookmarks-add; clicked #dialog-cancel; OPEN clicked #crossref-dialog; clicked #dialog-ok → modal dialog-crossref 'Cross-reference' (5 fields: crossref-type=Bookmark, crossref-target=CrossTarget, crossref-link=on, crossref-above-below=on, crossref-separate=on); apply: picked #crossref-target=CrossTarget; clicked #dialog-ok; status 'crossrefDialog ok (inserted the reference to `CrossTarget`)'; model MUTATED 183 paths [blocks[5].fields[/] 0 → (absent) | blocks[5].runs[0].text \"a ruDialog measure probe text for the fresh L4 re-decisionn → \"a ruDialog measure probe text for the fresh L4 re-decision\" | bookmarks[/] 0 → (absent)]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.caption-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "caption-text",
+    "caption-label",
+    "caption-exclude-label",
+    "caption-numbering",
+    "caption-include-chapter",
+    "caption-chapter-style",
+    "caption-separator"
+   ],
+   "oo_gap": "vs OO caption dialog: no 'auto-caption on object insert' registry, no numbering-format (letters/roman) select — label/position/separator text only",
+   "evidence": "OPEN clicked #caption-dialog; clicked #dialog-ok → modal dialog-caption 'Insert caption' (7 fields: caption-text, caption-label=Figure, caption-exclude-label=on, caption-numbering=ARABIC, caption-include-chapter=on, caption-chapter-style=Heading1, caption-separator=: ); apply: filled #caption-text=\"Fresh measure figure\"; clicked #dialog-ok; status 'captionDialog ok (caption inserted)'; model MUTATED 335 paths [blocks[6].fields[/] 0 → (absent) | blocks[6].runs[0].text \"a field table of contents for update-toc,\" → \"Figure \" | blocks[7].runs[0].comment_anchor.Start \"2\" → (absent)]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  },
+  "dialog.tableoffigures-dialog.l4": {
+   "via": "wo-dialog2 measure",
+   "verdict": "closable-now",
+   "fields": [
+    "field-value",
+    "toc-value"
+   ],
+   "oo_gap": "vs OO table-of-figures dialog: no caption-label picker at build time beyond the typed label (the toc dialog's second tab carries it, this panel asks for one label), no 'include label and number' checkbox here, no sub-entry depth field",
+   "evidence": "clicked #insert-caption; OPEN clicked #insert-table-of-figures; clicked #toc-apply → panels  (2 fields: field-value, toc-value); apply: filled #toc-value=\"Figure\"; clicked #toc-apply; status 'insertTableOfFigures ok (table of figures — Figure)'; model MUTATED 301 paths [blocks[6].fields[/] 0 → (absent) | blocks[6].runs[0].all_caps false → (absent) | blocks[6].runs[0].bold false → (absent)]; VERDICT closable-now — the model slot exists and the surface wrote it."
+  }
+ },
+ "heads": {
+  "server": "39b8cfe9fa184530bfb57dfeba7f9877152efdfd",
+  "harness": "e9f36e10c1f26932b1b89164ff7c1cf4b7dcec1d",
+  "headCommitTime": "2026-12-26T18:20:09.000Z"
+ },
+ "dist": {
+  "mtime": "2026-12-26T18:26:32.000Z",
+  "newerThanHead": true,
+  "wasmBytes": 8020818,
+  "jsBytes": 191201,
+  "wasm": "wo-ribbon-leptos-74cb984ad609531a_bg.wasm",
+  "js": "wo-ribbon-leptos-812e8bd60b788f2e.js",
+  "built": "skipped (WO_DIALOG2_ACTS_SKIP_BUILD=1, mtime-checked)"
+ },
+ "controls": {
+  "control.margins-writes-model": {
+   "expect": "closable-now + model MUTATED",
+   "got": "closable-now + mutated=true",
+   "pass": true
+  },
+  "control.speech-is-honest-defer": {
+   "expect": "honest-defer",
+   "got": "honest-defer",
+   "pass": true
+  }
+ },
+ "pageErrors": [],
+ "counts": {
+  "rows": 27,
+  "closableNow": 23,
+  "needsEngine": 3,
+  "honestDefer": 1
+ }
+}
