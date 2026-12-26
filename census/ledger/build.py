@@ -4428,6 +4428,175 @@ print("  shape merge (wo-shape-wire probe, the still-lost register empties): "
       "L3 by the X2-WIRE reprobe, their deferral quotes stand"
       % (_sh_promoted, _sh_l4, _sh_kept, _sh_chart_before, _sh_chart_after))
 
+# ------------------------------------------- dialog2 re-tier (X4-LEDGER)
+# wo-dialog-depth-2: the 27 dialog L4 rows are re-decided on fresh evidence.
+# THE LESSON the tier now carries: a deferral is a claim about the engine at
+# a moment — when the engine grows (the X4-WIRE depth completions), the
+# deferrals re-verify. Two passes, the house x1/x2/x3 pattern:
+#   PROMOTION — census-dialog2-reprobe.json (via 'wo-dialog2 reprobe'): a
+#     completed dialog whose depth change survives the app's own docx
+#     save→reboot lane → L3 (the round-trip tier, quoted); one that only
+#     depth-applies (the model slot written, no round-trip proof) → L2.
+#   RE-TIER — census-dialog2-acts.json (via 'wo-dialog2 measure'): every
+#     dialog STILL at L4 re-decided — honest-defer keeps L4 on today's
+#     quoted why (the stale reason superseded by the fresh measurement as
+#     the row's latest claim), needs-engine keeps L4 with the named
+#     primitive gap quoted, closable-now keeps L4 (the dialog writes its
+#     model but the OO parity gap stands, oo_gap quoted). NOTHING is
+#     demoted; the promotion evidence quotes the whole round trip.
+_d2rp = _load_acts(HERE / "../census/census-dialog2-reprobe.json",
+                   "wo-dialog2 reprobe", "census-dialog2-reprobe.cjs")
+
+def _merge_dialog2_reprobe(results, tag, label, cap=1500):
+    """THE PROMOTION PASS (X4-LEDGER). Returns (l3, l2, lane). cap=1500 is
+    no effective cap on purpose (the longest reprobe evidence is ~1.3k
+    chars): the line must carry the act, the quoted model effect, the
+    save-lane numbers and the reboot verdict — capping it off would cut the
+    very proof the tier claim rests on."""
+    l3 = l2 = lane = 0
+    for fid, hit in sorted(results.items()):
+        if tag not in str(hit.get("via") or ""):
+            continue  # provenance gate: an untagged entry is not this probe's
+        if not fid.startswith("dialog."):
+            lane += 1  # control.* entries prove the lane, not a ledger row
+            continue
+        row = ledger.get(fid)
+        if row is None:
+            continue
+        if hit.get("surviveOk") or hit.get("verdict") == "persists":
+            eff = _acts_effect(hit, tag, cap)
+            _prev = row.get("level")
+            row["level"] = 3
+            row.setdefault("evidence", []).append(
+                "L3 roundtrip ok [dialog2]: docx save→reload keeps the "
+                "dialog's depth change (%s): %s" % (label, eff))
+            print("  dialog2 promotion pass: %s promoted L%s→L3 (verdict=%s "
+                  "surviveOk=%s — the saved docx carries the depth change)"
+                  % (fid, _prev, hit.get("verdict"),
+                     bool(hit.get("surviveOk"))))
+            l3 += 1
+        elif hit.get("depthOk"):
+            eff = "%s — %s" % (hit.get("modelEffect") or "",
+                               hit.get("depthDetail") or "")
+            if len(eff) > cap:
+                eff = eff[:cap].rstrip() + "…"
+            _prev = row.get("level")
+            row["level"] = 2
+            row.setdefault("evidence", []).append(
+                "L2 acts [dialog2]: the dialog applies its depth — quoted "
+                "model effect (%s): %s" % (label, eff))
+            print("  dialog2 promotion pass: %s promoted L%s→L2 "
+                  "(depth-applies, no round-trip proof — surviveOk=%s; it "
+                  "re-earns L3 when a reprobe survives the reboot)"
+                  % (fid, _prev, bool(hit.get("surviveOk"))))
+            l2 += 1
+        else:
+            row.setdefault("evidence", []).append(
+                "documented gap (level kept; %s): the reprobe proves neither "
+                "depth nor persistence — %s"
+                % (label, _acts_effect(hit, tag, 240)))
+            print("  dialog2 promotion pass: %s kept (no depth, no survival)"
+                  % fid)
+    return l3, l2, lane
+
+_d2_l3, _d2_l2, _d2_lane = _merge_dialog2_reprobe(
+    _d2rp, "wo-dialog2 reprobe",
+    "wo-dialog2 reprobe census-dialog2-reprobe artifact, merged dist @ "
+    "fa1d3a44d (serialize_document save→reboot lane)")
+print("  dialog2 promotion pass (wo-dialog2 reprobe): %d dialogs promoted "
+      "→L3 (the round-trip tier, quoted), %d →L2 (depth-applies), %d "
+      "control entries prove the lane" % (_d2_l3, _d2_l2, _d2_lane))
+
+_d2acts = _load_acts(HERE / "../census/census-dialog2-acts.json",
+                     "wo-dialog2 measure", "census-dialog2-acts.cjs")
+
+def _merge_dialog2_tier(results, tag, label, cap=1000):
+    """THE RE-TIER PASS (X4-LEDGER): every dialog STILL at L4 (the
+    promotion pass already re-decided the completions) is re-decided on the
+    measure artifact. Returns (defer, engine, closable, covered)."""
+    defer = engine = closable = covered = 0
+    for fid, hit in sorted(results.items()):
+        if tag not in str(hit.get("via") or ""):
+            continue  # provenance gate: an untagged entry is not this probe's
+        row = ledger.get(fid)
+        if row is None:
+            continue
+        if (row.get("level") or 0) != 4:
+            covered += 1  # re-decided by the promotion pass; nothing to re-tier
+            continue
+        eff = _acts_effect(hit, tag, cap)
+        gap = str(hit.get("oo_gap") or "").strip()
+        verdict = str(hit.get("verdict") or "")
+        fields = ", ".join(str(f) for f in (hit.get("fields") or []))
+        if verdict == "honest-defer":
+            row.setdefault("evidence", []).append(
+                "honest defer re-confirmed (level kept L4; %s): a deferral "
+                "is a claim about the engine at a moment — re-verified today "
+                "on the grown engine and the why stands; %s; today's quoted "
+                "why: %s" % (label, gap, eff))
+            defer += 1
+        elif verdict == "needs-engine":
+            row.setdefault("evidence", []).append(
+                "needs-engine (level kept L4; %s): the named primitive gap "
+                "the engine still owes — %s; today's quoted refusal: %s"
+                % (label, gap, eff))
+            engine += 1
+        else:
+            row.setdefault("evidence", []).append(
+                "re-measured closable-now (level kept L4; %s): the dialog "
+                "opens and writes its model (%s) — the OO parity gap stands: "
+                "%s; today's quoted measure: %s"
+                % (label, fields or "no fields captured", gap, eff))
+            closable += 1
+    return defer, engine, closable, covered
+
+_d2_defer, _d2_engine, _d2_close, _d2_covered = _merge_dialog2_tier(
+    _d2acts, "wo-dialog2 measure",
+    "wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f")
+print("  dialog2 re-tier pass (wo-dialog2 measure): %d honest defers "
+      "re-confirmed on the fresh why, %d needs-engine gaps quoted, %d "
+      "closable-now re-measured (all level kept L4), %d already re-decided "
+      "by the promotion pass" % (_d2_defer, _d2_engine, _d2_close, _d2_covered))
+
+# HARD RULES (X4-LEDGER): the re-tier is load-bearing — the acceptance gate
+# re-reads the ledger, so the build enforces the same floors BEFORE writing.
+if _d2_l3 < 5:
+    raise SystemExit("ledger: the honest dialog2 promotion set is %d (<5) — "
+                     "the dialog-L4 floor (≤22) fails honestly: STOP and "
+                     "report the measured set, never fake completions"
+                     % _d2_l3)
+_d2_rows = [r for r in ledger.values() if r["feature"].startswith("dialog.")]
+_d2_l4rows = [r for r in _d2_rows if r.get("level") == 4]
+_d2_tagged = [r["feature"] for r in ledger.values()
+              if any("wo-dialog2" in str(e) for e in (r.get("evidence") or []))]
+_d2_untagged = [r["feature"] for r in _d2_l4rows
+                if not any("wo-dialog2" in str(e)
+                           for e in (r.get("evidence") or []))]
+if len(_d2_tagged) < 27 or _d2_untagged:
+    raise SystemExit("ledger: the dialog L4 tier is not fully re-decided — "
+                     "%d rows carry wo-dialog2 evidence (floor 27), still "
+                     "untagged: %s" % (len(_d2_tagged), _d2_untagged))
+_d2_l4c = sum(1 for r in _d2_rows if r.get("level") == 4)
+if _d2_l4c > 22:
+    raise SystemExit("ledger: %d dialogs still L4 (floor ≤22 — the "
+                     "completions must promote)" % _d2_l4c)
+_d2_chart_l3 = sum(1 for r in ledger.values()
+                   if r["feature"].startswith("chart.") and r.get("level") == 3)
+if _d2_chart_l3 != 17:
+    raise SystemExit("ledger: the dialog2 merges moved a chart row (chart L3 "
+                     "%d) — out of scope, the 17 guard is load-bearing"
+                     % _d2_chart_l3)
+if any(r.get("level") in (0, 1) for r in ledger.values()):
+    raise SystemExit("ledger: the dialog2 merges regressed a row to L0/L1 — "
+                     "L0 = 0 and L1 = 0 are terminal (X1's)")
+if _d2_l3 + _d2_l2 == 0:
+    raise SystemExit("ledger: the dialog2 reprobe landed no promotion — the "
+                     "reprobe artifact says all six dialogs persist; STOP")
+print("  dialog2 re-tier floors: %d dialogs still L4 (honest defers "
+      "re-confirmed + needs-engine gaps + parity gaps), %d dialog rows "
+      "carry wo-dialog2 evidence, chart L3 %d (17 guard holds), L0/L1 = 0"
+      % (_d2_l4c, len(_d2_tagged), _d2_chart_l3))
+
 # ------------------------------------------------------- totals-truth (fixed)
 # X-CTX2-LEDGER: aggregate from the FINAL ledger — after every merge — so the
 # `totals` field equals the row scan exactly (the pre-acts-merge snapshot

@@ -2361,3 +2361,73 @@ landing the docx lane is complete at the model-truth bar.
    (coverage-check.py, test-no-parked.py, stale-evidence.check.py) green on
    the rebuilt artifact.
 
+
+## the dialog tier re-decided (wo-dialog-depth-2, 2026-12-24)
+
+The dialog L4 tier (27 rows) was re-decided on fresh evidence, not carried
+forward. THE LESSON RECORDED: **a deferral is a claim about the engine at a
+moment — when the engine grows, deferrals re-verify.** The X4-WIRE depth
+completions grew the engine (six dialogs' NEW fields now write their model
+slots); the stale L4 deferral reasons ("MS Word additionally offers X; WO
+defers — not gated") could no longer be quoted as the current truth. Two
+merge passes in `census/ledger/build.py`, the house x1/x2/x3 pattern:
+
+### The promotion pass (wo-dialog2 reprobe) — 6 dialogs L4→L3
+
+`census/census/census-dialog2-reprobe.json` (via `wo-dialog2 reprobe`,
+merged dist @ server fa1d3a44d) re-probed the X4-WIRE-completed dialogs
+through the app's OWN save lane (`serialize_document` → reboot `?doc=`):
+margins (w:gutter="850" in the raw sectPr), page-size
+(`<w:paperSrc w:val="3"/>`), paragraph-settings (tab_stops
+`[{pos:1134,kind:center,leader:dot}]`), watermark (header run
+`DRAFT PROBE X4` + the package GAINS word/header1.xml), text-to-table
+(`<w:tblHeader/>` on the heading row), comment (w:author in comments.xml).
+All six verdict **persists** → promoted L4→L3 with the quoted round trip as
+the row's latest claim ("L3 roundtrip ok [dialog2]: docx save→reload keeps
+the dialog's depth change"). A depth-applies-without-reload verdict would
+have earned L2 ("the dialog applies its depth — quoted model effect"), not
+L3 — the tier claim must match the proof. control.columns-dialog (a dialog
+the WIRE did NOT touch) walked the same lane and persists too: the frame
+proves the harness is not blind; it is counted as lane proof, never a row.
+
+### The re-tier pass (wo-dialog2 measure) — the 21 L4s re-decided
+
+`census/census/census-dialog2-acts.json` (27-dialog verdict profile:
+23 closable-now / 3 needs-engine / 1 honest-defer). Every dialog still at
+L4 after the promotions was re-decided with the FRESH measurement as the
+row's latest claim (the stale reason superseded, history kept — the
+stale-evidence doctrine: the LATEST entry is the claim):
+
+- **honest-defer (1):** dialog.speech-dialog.l4 stays L4 — today's quoted
+  why: the panel exposes 0 fields, "speech ok (no speech engine is wired)",
+  model byte-identical — a UI-only surface, nothing in the document model
+  to write.
+- **needs-engine (3):** pagecolor / linenumbers / dropcap stay L4 with the
+  named primitive gap quoted — pagecolor: the engine has no page background
+  (`<w:background>` unwired); linenumbers: no numbering-position/start-at/
+  distance fields; dropcap: no position/lines-to-drop/dropcap-font fields.
+- **closable-now (17):** stay L4 — the dialog opens and writes its model,
+  but the OO parity gap stands (each row's `oo_gap` quoted: gutter fields,
+  ScreenTip targets, formula palette, table-style picker, …).
+
+### Traps
+
+1. **The stale-deferral lesson** — a deferral quote is only current until
+   the engine changes underneath it. Any pass that grows the engine owes a
+   re-probe of the rows it made stale; the ledger merge then supersedes,
+   never appends a second live claim next to the old one.
+2. **Control rows are lane proofs, not tiers** — `control.*` keys in a
+   probe artifact prove the harness walked the lane; merging them onto
+   ledger rows would promote a frame, not a dialog.
+3. **Never demote, never fake** — the re-tier keeps honest defers and
+   needs-engine rows at L4; if the honest promotion set had been <5 the
+   build hard-fails ("STOP and report the measured set") instead of
+   manufacturing completions to satisfy the floor.
+4. **Floors are enforced at build time** (544 rows; L0 = 0; L1 = 0 — X1's
+   terminal; every dialog L4 row carries wo-dialog2 evidence — the whole
+   tier re-decided, 27 rows; chart L3 = 17; totals == the row scan), so
+   the gate re-reading the ledger cannot drift from what the build proved.
+5. **Deterministic same-day rebuild** — two same-day runs land
+   byte-identical (the `generated` stamp is kept when nothing else
+   changed); the three checks (coverage-check.py, test-no-parked.py,
+   stale-evidence.check.py) green on the rebuilt artifact.

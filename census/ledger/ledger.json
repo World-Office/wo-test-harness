@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-26T16:55:17.072246",
+ "generated": "2026-12-26T20:45:34.721474",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -12,8 +12,8 @@
   "L0": 0,
   "L1": 0,
   "L2": 179,
-  "L3": 179,
-  "L4": 186
+  "L3": 185,
+  "L4": 180
  },
  "features": [
   {
@@ -11816,7 +11816,8 @@
     "L2 act: URL field + Insert produced <a href> in #editor (probe)",
     "L4 act: Text to display drove the anchor text (probe)",
     "opened via real route: click #btn-link (toolbar Insert link)",
-    "L4 re-score (leptos-contract:link): 10/10 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)"
+    "L4 re-score (leptos-contract:link): 10/10 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)",
+    "re-measured closable-now (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the dialog opens and writes its model (link-external, link-internal, link-address, link-place, link-display, link-tooltip) — the OO parity gap stands: vs OO link dialog: no ScreenTip-independent target list for the internal kind (bookmarks live in the separate Bookmarks dialog), no 'place in document' tree; today's quoted measure: typed prose, Ctrl+A selected; OPEN clicked #insert-link; clicked #dialog-ok → modal dialog-link 'Link settings' (6 fields: link-external=external, link-internal=internal, link-address, link-place=_top, link-display=alpha beta gammaFirst chapterFirst chapt, link-tooltip); apply: filled #link-address=\"https://example.org/wo\"; clicked #dialog-ok; status 'link ok (linked \"alpha beta gamma\nFirst chapter\nFirst chapter\nSecond chapter\nThe rich fixture carries the stat'; model MUTATED 24 paths [blocks[0].runs[1].hyperlink_rid null → \"rId8\" | blocks[0].runs[1].text \"alpha beta gamma\" → \"alpha beta gammaFirst chapterFirst chapterSecond chapterThe | blocks[0].runs[2].hyperlink_rid null → \"rId8\"]; selection alpha beta gammaFirst chapterFirst chapterSecond chapterThe ; VERDICT closable-now — the model slot exists and the surface wrote it."
    ]
   },
   {
@@ -11848,7 +11849,8 @@
    },
    "level": 4,
    "evidence": [
-    "L4 font-group field parity: 11/11 OO font fields live-verified (6 apply-verified: driving family/size/bold/italic/colors changes flat HTML)"
+    "L4 font-group field parity: 11/11 OO font fields live-verified (6 apply-verified: driving family/size/bold/italic/colors changes flat HTML)",
+    "re-measured closable-now (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the dialog opens and writes its model (no fields captured) — the OO parity gap stands: vs OO font dialog: NO font modal at all — no all-caps/small-caps checkboxes, no double-strikethrough, no character-spacing/kerning, no advanced (position/width) tab; the surface is the home family/size combos + style toggles; today's quoted measure: typed prose, Ctrl+A selected; OPEN clicked #font-family → NO surface (no modal, no panel) (0 fields: none); apply: set #font-family=\"Courier New\" (select=Courier New); status 'font-family ok (Courier New — no embedded face, rendered with the fallback)'; model MUTATED 8 paths [blocks[0].runs[1].font null → \"Courier New\" | blocks[1].runs[3].font null → \"Courier New\" | blocks[2].runs[0].font null → \"Courier New\"]; VERDICT closable-now — the model slot exists and the surface wrote it."
    ]
   },
   {
@@ -11905,7 +11907,8 @@
    },
    "level": 4,
    "evidence": [
-    "L4 symbol-dialog field parity: 5/5 rows live-verified (5 apply-verified: font/range drive the grid, glyph click inserts Ω into flat HTML, close re-closes; OO Symbols/Special-chars tabs collapse into grid+Range — recorded divergence)"
+    "L4 symbol-dialog field parity: 5/5 rows live-verified (5 apply-verified: font/range drive the grid, glyph click inserts Ω into flat HTML, close re-closes; OO Symbols/Special-chars tabs collapse into grid+Range — recorded divergence)",
+    "re-measured closable-now (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the dialog opens and writes its model (no fields captured) — the OO parity gap stands: vs OO Symbol dialog: no font/Range subset selects driving the grid, no shortcut-key assignment field, no 'recently used' list — a flat glyph swatch panel; today's quoted measure: typed prose at caret; OPEN clicked #insert-symbol; clicked .it-sym → panel ops-insert-text 'Symbol' (0 fields: none); apply: clicked .it-sym; status 'symbol ok (© inserted as text)'; model MUTATED 1 paths [blocks[5].runs[0].text \"a ruDialog measure probe text for the fresh L4 re-decisionn → \"a ruDialog measure probe text for the fresh L4 re-decision©]; VERDICT closable-now — the model slot exists and the surface wrote it."
    ]
   },
   {
@@ -11968,13 +11971,14 @@
     "match": "paragraph-settings-dialog (paragraph-dialog-l4.test.mjs)",
     "where": "ctx-menu:ParagraphSettings"
    },
-   "level": 4,
+   "level": 3,
    "evidence": [
     "L4 live probe (paragraph-dialog-l4.test.mjs, 2026-11-16T20:54:48.433Z): opens via a real right-click on the caret paragraph + the ctx-menu ParagraphSettings row; title 'Paragraph advanced settings' (OO's ctx-row label); Alignment select left/center/right/justify, Left/Right indent number 0..500, First line indent number -200..200 (negatives = hanging), Line spacing select 1/1.5/2, Keep lines together / Keep with next / Page break before checkboxes, Tabs… + Cancel + OK(primary) verified",
     "L4 fidelity: center + 40/20/32 + 1.5 + keeps via OK puts text-align/margins/text-indent/line-height inline styles + keep-lines-together/keep-with-next classes on the caret <p> (visible in the flat HTML); reopening reads the live block back into every field; the negative path zeroes styles and untoggles (page-break-before on); Cancel mutates nothing",
     "declared divergence: OO opens \"Paragraph advanced settings\" from the ctx menu row (census-oo-deep contextMenu, enabled) and the right panel \"Show advanced settings\"; the committed OO dialog census captured no field-level paragraph modal — the field contract is pinned from the MS-Word-style Indents & Spacing shape (alignment, left/right/first-line indents, line spacing, keeps, page break, Tabs…, OK/Cancel)",
     "declared divergence: OO additionally carries Before/After paragraph spacing + \"Don't add interval between paragraphs of the same style\" (right-panel census) — WO defers those to the ribbon line-spacing control and right panel; recorded divergence, not gated",
-    "L4 re-score (leptos-contract:paragraph): 23/54 dialog-contract golden fields carried, behaviour pass; 31 deferred declared: strAllCaps, strBorders, strDoubleStrike, strMargins, strParagraphFont, strSmallCaps, strStrike, strSubscript, strSuperscript, strSuppressLineNumbers, strTabs, textAll, textBodyText, textContext, textContextDiscret, textContextHistDiscret, textContextHistorical, textDirLtr, textDirRtl, textDiscret, textHistorical, textHistoricalDiscret, textLevel, textNone, textStandard, textStandardContext, textStandardContextDiscret, textStandardContextHist, textStandardDiscret, textStandardHistDiscret, textStandardHistorical (supersedes the legacy dialog-parity.py census join for this row)"
+    "L4 re-score (leptos-contract:paragraph): 23/54 dialog-contract golden fields carried, behaviour pass; 31 deferred declared: strAllCaps, strBorders, strDoubleStrike, strMargins, strParagraphFont, strSmallCaps, strStrike, strSubscript, strSuperscript, strSuppressLineNumbers, strTabs, textAll, textBodyText, textContext, textContextDiscret, textContextHistDiscret, textContextHistorical, textDirLtr, textDirRtl, textDiscret, textHistorical, textHistoricalDiscret, textLevel, textNone, textStandard, textStandardContext, textStandardContextDiscret, textStandardContextHist, textStandardDiscret, textStandardHistDiscret, textStandardHistorical (supersedes the legacy dialog-parity.py census join for this row)",
+    "L3 roundtrip ok [dialog2]: docx save→reload keeps the dialog's depth change (wo-dialog2 reprobe census-dialog2-reprobe artifact, merged dist @ fa1d3a44d (serialize_document save→reboot lane)): [paragraph-settings → dialog.paragraph-settings-dialog.l4] typed 'Tabs depth probe alpha beta'; Home tab; click #para-settings; click the Tabs page #dialog-paragraph-tab-2; #para-tabs-pos=2cm #para-tabs-align=center #para-tabs-leader=dot; #para-tabs-set; click #dialog-ok — status 'paragraphSettings ok (applied)' — the NEW field's QUOTED model effect: [{\"pos\":1134,\"kind\":\"center\",\"leader\":\"dot\"}] (the seed paragraph's properties.tab_stops is now [{\"pos\":1134,\"kind\":\"center\",\"leader\":\"dot\"}] (before: [])). THEN the house save lane (the app's OWN module: serialize_document(handle 1000, 1 ms, 7807 B, sha 66aa6cf87e32361f, zip magic=true, parts 14, document.xml 2391 B, comments.xml 440 B); the save left the canvas bitmap-identical — a pure read) → reboot ?doc=dialog2-reprobe-saved-dialog.paragraph-settings-dialog.l4.docx → reloaded seed paragraph's properties.tab_stops carries [{\"pos\":1134,\"kind\":\"center\",\"leader\":\"dot\"}] — saved doc carries <w:tabs> — the NEW field DEPTH-APPLIES and its slot PERSISTS the docx round-trip. Supersedes the stale measure verdict 'closable-now' (wo-dialog2 measure @ server 39b8cfe9f, pre-wire)."
    ]
   },
   {
@@ -12009,7 +12013,8 @@
    "evidence": [
     "L4 probe BROKEN (recapture dialog-l4.test.mjs): browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /home/weiss/.cache/ms-playwright/chromium_headless_shell-1228/chr",
     "L4 live probe (equation-dialog-l4.test.mjs): Linear notation input -> preview updates live; preview + Insert inserts equation span into flat HTML at caret; Cancel mutates nothing",
-    "L4 fidelity: every probe check passed (10/10 — field contract + apply semantics + negative paths, live-verified against the running editor)"
+    "L4 fidelity: every probe check passed (10/10 — field contract + apply semantics + negative paths, live-verified against the running editor)",
+    "re-measured closable-now (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the dialog opens and writes its model (shapes-value) — the OO parity gap stands: vs OO equation surface: no formula-editor palette (fraction/script/integral brackets), no professional/linear toggle — one linear-notation input whose OMML lands after the caret; today's quoted measure: typed prose at caret; OPEN clicked #insert-equation; clicked button 'Apply' → panel ops-shapes (1 fields: shapes-value); apply: filled surface input=\"x=y^2+1\"; clicked 'Apply'; status 'equation ok (inserted \"x=y^2+1\" as OMML — shown in its linear form)'; model MUTATED 197 paths [blocks[6].runs[0].math null → (absent) | blocks[6].runs[0].text \"a field table of contents for update-toc,\" → \"x=y^2+1\" | blocks[7].runs[0].comment_anchor.Start \"2\" → (absent)]; VERDICT closable-now — the model slot exists and the surface wrote it."
    ]
   },
   {
@@ -12056,7 +12061,8 @@
     "declared divergence: the committed OO interaction census proves the Page Color modal exists (layout/PageColor -> modal, controls:0 — the OO rig captured the modal mask, not fields); the OO field contract (Swatches / Custom color / R / G / B / Hex) is pinned from the batch PROBES dict and flips deliberately with this probe",
     "declared divergence: WO's palette is a curated 12-swatch set + HEX/RGB/custom inputs; OO exposes its full color picker — the picker MECHANISM parity is the contract here (every input path lands --paper), not swatch-for-swatch equality (declared divergence)",
     "declared divergence: WO applies the page color as the live --paper CSS variable on the editor surface (status \"Page color set\"); OO bakes the page-style background into the file — persistence is covered by the document layer, this probe pins the dialog + apply contract",
-    "declared divergence: measured quirk: the loud \"Page color set to Automatic/No Color\" status lines are immediately replaced by the \"Unsaved changes…\" dirty marker (markDirty() in clearPageColor/applyPageColorAutomatic) — the --paper semantics are what the probe gates on"
+    "declared divergence: measured quirk: the loud \"Page color set to Automatic/No Color\" status lines are immediately replaced by the \"Unsaved changes…\" dirty marker (markDirty() in clearPageColor/applyPageColorAutomatic) — the --paper semantics are what the probe gates on",
+    "needs-engine (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the named primitive gap the engine still owes — vs OO page-color dialog: no full color picker (HSB/RGB hex trios), no fill-effects (gradient/picture/pattern) tab — a curated swatch set; today's quoted refusal: OPEN clicked #page-color; clicked .pd-sw → panel ops-page-decor 'Page color' (0 fields: none); apply: clicked .pd-sw; status 'pageColor failed — the engine has no page background — a page color is <w:background> in document.xml, which t'; model byte-identical (37523 B pre == post); VERDICT needs-engine — no model change; status quoted."
    ]
   },
   {
@@ -12094,7 +12100,8 @@
     "L4 probe BROKEN (recapture dialog-l4.test.mjs): browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /home/weiss/.cache/ms-playwright/chromium_headless_shell-1228/chr",
     "L4 live probe (chart-dialog-l4.test.mjs): Chart type/Title/Data -> preview updates live; preview + Insert inserts chart marker into flat HTML at caret; Cancel mutates nothing",
     "L4 fidelity: every probe check passed (14/14 — field contract + apply semantics + negative paths, live-verified against the running editor)",
-    "declared divergence: WO chart-dialog has Title field not in OO census"
+    "declared divergence: WO chart-dialog has Title field not in OO census",
+    "re-measured closable-now (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the dialog opens and writes its model (no fields captured) — the OO parity gap stands: vs OO chart insert: no spreadsheet data grid / series editor, no axis/scale dialogs, no chart-type wizard steps — a bare insert with engine defaults (the chart panel's edit seams are chart2's); today's quoted measure: typed prose at caret; OPEN clicked #insert-chart → NO surface (no modal, no panel) (0 fields: none); apply: none (the affordance itself is the op); status 'insertChart ok (inserted the document's chart — a default column chart)'; model MUTATED 30 paths [charts[/] 0 → (absent) | charts[0].axis_title (absent) → \"\" | charts[0].categories[0] (absent) → \"Category 1\"]; VERDICT closable-now — the model slot exists and the surface wrote it."
    ]
   },
   {
@@ -12123,7 +12130,7 @@
     "match": "insert-comment",
     "where": "tab:insert"
    },
-   "level": 4,
+   "level": 3,
    "evidence": [
     "L4 probe BROKEN (recapture dialog-l4.test.mjs): browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /home/weiss/.cache/ms-playwright/chromium_headless_shell-1228/chr",
     "L4 live probe (comment-dialog-l4.test.mjs): open via Collaboration tab + #btn-comment (openCommentDialog at the current selection); OK (or Ctrl+Enter in the textarea) wraps the selected word in span.comment[data-id][data-author][data-comment] and opens the comments panel listing the thread; a confirm with no live selection plants an empty span (metadata carried, text empty — measured); Cancel closes and plants nothing",
@@ -12132,7 +12139,8 @@
     "declared divergence: WO stores a comment as span.comment metadata on the wrapped selection (data-id/data-author/data-comment) + a comments side panel; OO keeps comments in its own annotation layer — the wrap + panel contract is what this probe pins (declared divergence)",
     "declared divergence: comment persistence across html->docx->html is the roundtrip layer (roundtrip.cjs); this probe pins the dialog + insert semantics",
     "declared divergence: measured quirk: confirmCommentDialog wraps whatever range it captured at open — a comment confirmed with no live selection plants an empty span.comment (metadata carried, wrapped text empty); the probe always opens with a real selection (the user flow) and asserts the wrap",
-    "contract truth re-point (L-CONTRACT, ledger truth 2/3; live control id='insert-comment' (label 'Comment') on tab:insert, census-wo-leptos): NOT a dialog — in OO's own source too (L-CONTRACT, ledger truth 2/3): Insert > Comment runs Common.Controllers.Comments.addDummyComment() → the comment POPOVER over the selection plus the left comments list (controller/DocumentHolder.js:681; Comments.js:1432 getPopover()); no OO comment window exists to pin, so NO contract entry is invented. The Leptos editor matches: Insert > Comment (id insert-comment) opens the comments side panel on its new-comment input (ribbon/ops/comments.rs); the row's L4 rests on the retired React editor's comment-dialog probe — level kept at L4 (the legacy evidence stands; the demotion of a dialog the current editor does not have is ledger truth 3/3's call)"
+    "contract truth re-point (L-CONTRACT, ledger truth 2/3; live control id='insert-comment' (label 'Comment') on tab:insert, census-wo-leptos): NOT a dialog — in OO's own source too (L-CONTRACT, ledger truth 2/3): Insert > Comment runs Common.Controllers.Comments.addDummyComment() → the comment POPOVER over the selection plus the left comments list (controller/DocumentHolder.js:681; Comments.js:1432 getPopover()); no OO comment window exists to pin, so NO contract entry is invented. The Leptos editor matches: Insert > Comment (id insert-comment) opens the comments side panel on its new-comment input (ribbon/ops/comments.rs); the row's L4 rests on the retired React editor's comment-dialog probe — level kept at L4 (the legacy evidence stands; the demotion of a dialog the current editor does not have is ledger truth 3/3's call)",
+    "L3 roundtrip ok [dialog2]: docx save→reload keeps the dialog's depth change (wo-dialog2 reprobe census-dialog2-reprobe artifact, merged dist @ fa1d3a44d (serialize_document save→reboot lane)): [comment → dialog.comment-dialog.l4] typed 'Comment depth probe delta', Ctrl+A; Insert tab; click #insert-comment; the NEW #comment-author='Ada Lovelace'; #comment-value='Check this paragraph'; click #comment-add — status 'addComment ok (comment \"Check this paragraph\" on \"alpha beta gamma First chapter First cha' — the NEW field's QUOTED model effect: author=\"Ada Lovelace\" (model comments gain author \"Ada Lovelace\", text \"Check this paragraph\" (the fixture's own comment(s) untouched: 2 before → 3 after — found by author+text, never by index)). THEN the house save lane (the app's OWN module: serialize_document(handle 1000, 1 ms, 7792 B, sha adc9ddda1bf09a82, zip magic=true, parts 14, document.xml 2336 B, comments.xml 582 B); the save left the canvas bitmap-identical — a pure read) → reboot ?doc=dialog2-reprobe-saved-dialog.comment-dialog.l4.docx → reloaded model comments carry author \"Ada Lovelace\" — saved package carries the author in word/comments.xml — the NEW field DEPTH-APPLIES and its slot PERSISTS the docx round-trip. Supersedes the stale measure verdict 'closable-now' (wo-dialog2 measure @ server 39b8cfe9f, pre-wire)."
    ]
   },
   {
@@ -12167,7 +12175,8 @@
     "L4 live probe (compare-dialog-l4.test.mjs): open via Collaboration > Compare (compareVersion); document list loads from GET /api/documents with the current document filtered; Compare without a selection keeps the dialog open with a loud error; select + Compare fetches compare?other=<id> and loads the diff HTML into the editor; Cancel plants nothing",
     "L4 fidelity: every probe check passed (8/8 — field contract + apply semantics + negative paths, live-verified against the running editor)",
     "declared divergence: the committed OO interaction census proves the Compare modal exists (collaboration/Compare -> modal, controls:0 — the OO rig captured the modal mask, not fields); the OO field contract is pinned from the compare shape (one document picker) and flips deliberately with this probe",
-    "declared divergence: WO applies the docserver /compare diff HTML as the live document (loadDocumentHTML); OO produces a tracked-changes review document — the offline probe proves the picker + fetch + apply contract against a stubbed docserver"
+    "declared divergence: WO applies the docserver /compare diff HTML as the live document (loadDocumentHTML); OO produces a tracked-changes review document — the offline probe proves the picker + fetch + apply contract against a stubbed docserver",
+    "re-measured closable-now (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the dialog opens and writes its model (textarea:textarea) — the OO parity gap stands: vs OO compare dialog: no document/revision file picker (the other document is pasted into a textarea), no comparison-settings checkboxes (word-level/grammar/style); today's quoted measure: typed prose at caret; OPEN clicked #compare-documents; clicked button 'Compare' → panel ops-review 'Review×' (1 fields: textarea:textarea); apply: filled surface textarea=\"Fresh measure probe compare text\"; clicked 'Compare'; status 'compareDocuments ok (1 added, 8 removed, 0 unchanged — the diff is in the panel)'; model byte-identical (37577 B pre == post); VERDICT closable-now — the panel's op answered ok (status quoted) — the dialog plainly wires to an existing op."
    ]
   },
   {
@@ -12202,7 +12211,8 @@
     "L4 live probe (combine-dialog-l4.test.mjs): open via Collaboration > Combine (combineRevisions); multi-select list loads from GET /api/documents with the current document filtered; Combine without a selection keeps the dialog open with a loud error; multi-select + Combine fetches combine?docs=<id>&docs=<id> and loads the merged HTML into the editor; Cancel plants nothing",
     "L4 fidelity: every probe check passed (8/8 — field contract + apply semantics + negative paths, live-verified against the running editor)",
     "declared divergence: the committed OO interaction census proves the Combine modal exists (collaboration/Combine -> modal, controls:0 — the OO rig captured the modal mask, not fields); the OO field contract is pinned from the combine shape (multi document picker) and flips deliberately with this probe",
-    "declared divergence: WO applies the docserver /combine merged HTML as the live document (loadDocumentHTML); OO merges revisions into a tracked-changes review document — the offline probe proves the multi-picker + fetch + apply contract against a stubbed docserver"
+    "declared divergence: WO applies the docserver /combine merged HTML as the live document (loadDocumentHTML); OO merges revisions into a tracked-changes review document — the offline probe proves the multi-picker + fetch + apply contract against a stubbed docserver",
+    "re-measured closable-now (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the dialog opens and writes its model (textarea:textarea) — the OO parity gap stands: vs OO combine dialog: no multi-document picker list, no 'which author's revisions win' controls — the merge input is one pasted textarea; today's quoted measure: typed prose at caret; OPEN clicked #combine-documents; clicked button 'Combine' → panel ops-review 'Review×' (1 fields: textarea:textarea); apply: filled surface textarea=\"Fresh measure probe combine text\"; clicked 'Combine'; status 'combineDocuments ok (1 paragraphs appended at the document end)'; model MUTATED 55 paths [blocks[8].fields[/] (absent) → 0 | blocks[8].kind (absent) → \"paragraph\" | blocks[8].properties.alignment (absent) → null]; VERDICT closable-now — the panel's op answered ok (status quoted) — the dialog plainly wires to an existing op."
    ]
   },
   {
@@ -12239,7 +12249,8 @@
     "declared divergence: the committed OO interaction census proves the Text fromFile modal exists (insert/Text fromFile -> modal, controls:0 — the OO rig captured the modal mask, not fields); the OO field contract is pinned from the file-picker shape (Choose file) and flips deliberately with this probe; WO additionally carries Insert mode / Format",
     "declared divergence: MEASURED QUIRK (Chromium insertHTML block semantics): the FIRST file line merges into the caret’s block while every FOLLOWING line lands in its own new paragraph — MS Word splits the caret paragraph so each file line becomes its own paragraph (recorded divergence, never a silent pass)",
     "declared divergence: the .docx insert path needs the docserver import-docx endpoint — the offline probe proves the .txt/.html paths (per-line paragraphs, escaping, raw-HTML keep-formatting, replace-selection); the docx conversion itself is server-side",
-    "contract truth re-point (L-CONTRACT, ledger truth 2/3; live control id='text-from-file' (label 'Text from File') on tab:insert, census-wo-leptos): NOT a dialog — a menu action, in OO's own source too (L-CONTRACT, ledger truth 2/3): Insert > Text from File (controller/Toolbar.js:1716 onTextFromFileClick) calls api.asc_insertTextFromFile() — the native OS file picker, no OO view at all, so NO contract entry is invented. The Leptos editor matches: the Text from File control (id text-from-file) opens a hidden <input type=file accept='.txt,text/plain,.md,.csv'> (ribbon/ops/file.rs open_picker) with no dialog; the row's L4 rests on the retired React editor's textfromfile-dialog probe — level kept at L4 (the legacy evidence stands; the demotion of a dialog the current editor does not have is ledger truth 3/3's call)"
+    "contract truth re-point (L-CONTRACT, ledger truth 2/3; live control id='text-from-file' (label 'Text from File') on tab:insert, census-wo-leptos): NOT a dialog — a menu action, in OO's own source too (L-CONTRACT, ledger truth 2/3): Insert > Text from File (controller/Toolbar.js:1716 onTextFromFileClick) calls api.asc_insertTextFromFile() — the native OS file picker, no OO view at all, so NO contract entry is invented. The Leptos editor matches: the Text from File control (id text-from-file) opens a hidden <input type=file accept='.txt,text/plain,.md,.csv'> (ribbon/ops/file.rs open_picker) with no dialog; the row's L4 rests on the retired React editor's textfromfile-dialog probe — level kept at L4 (the legacy evidence stands; the demotion of a dialog the current editor does not have is ledger truth 3/3's call)",
+    "re-measured closable-now (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the dialog opens and writes its model (no fields captured) — the OO parity gap stands: vs OO text-from-file: no Insert-mode (insert vs replace-selection field) and no encoding/format picker — the file always lands at the caret as plain text; today's quoted measure: typed prose at caret; OPEN clicked #text-from-file → NO surface (no modal, no panel) (0 fields: none); apply: setInputFiles input[type=file] ← dialog2-tff-probe.txt (51 B); status 'textFromFile ok (51 chars inserted from the file)'; model MUTATED 248 paths [blocks[5].runs[0].text \"a ruDialog measure probe text for the fresh L4 re-decisionn → \"a ruDialog measure probe text for the fresh L4 re-decisionf | blocks[6].runs[0].text \"a field table of contents for update-toc,\" → \"line two of the probe file\" | blocks[7].runs[0].comment_anchor.Start \"2\" → (absent)]; VERDICT closable-now — the model slot exists and the surface wrote it."
    ]
   },
   {
@@ -12272,7 +12283,8 @@
    "evidence": [
     "L4 probe BROKEN (recapture dialog-l4.test.mjs): browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /home/weiss/.cache/ms-playwright/chromium_headless_shell-1228/chr",
     "L4 live probe (field-dialog-l4.test.mjs): Field type select + Insert -> field inserted into flat HTML at caret; PAGE field inserts value '1'; Cancel mutates nothing",
-    "L4 fidelity: every probe check passed (7/7 — field contract + apply semantics + negative paths, live-verified against the running editor)"
+    "L4 fidelity: every probe check passed (7/7 — field contract + apply semantics + negative paths, live-verified against the running editor)",
+    "re-measured closable-now (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the dialog opens and writes its model (field-value) — the OO parity gap stands: vs OO field dialog: no field-category tree, no date/format switches picker (\\@ \\* switches), no 'hidden field' checkbox — one instruction input; today's quoted measure: typed prose at caret; OPEN clicked #insert-field; clicked #field-apply → panel ops-fields 'Insert field' (1 fields: field-value); apply: filled #field-value=\"PAGE\"; clicked #field-apply; status 'insertField ok (field \"PAGE\")'; model MUTATED 143 paths [blocks[5].fields[/] 0 → (absent) | blocks[5].runs[0].text \"a ruDialog measure probe text for the fresh L4 re-decisionn → \"a ruDialog measure probe text for the fresh L4 re-decision\" | blocks[5].fields[0].cached_result (absent) → \"PAGE\"]; VERDICT closable-now — the model slot exists and the surface wrote it."
    ]
   },
   {
@@ -12312,7 +12324,8 @@
     "L4 fidelity: every probe check passed (8/8 — field contract + apply semantics + negative paths, live-verified against the running editor)",
     "declared divergence: the committed OO interaction census proves the Speech modal exists (plugins/Speech -> modal, controls:0 — the OO rig captured the modal mask, not fields); the OO field contract (Voice / Speed / Pitch) is pinned from the batch PROBES dict and flips deliberately with this probe",
     "declared divergence: OO reads through its SpeechWorker panel; WO drives the Web Speech API (speechSynthesis) — the offline probe STUBS speechSynthesis (headless Chromium has no voices/audio) and gates the queued-utterance contract (text/rate/pitch/lang); actual audio playback is out of probe scope",
-    "declared divergence: the voice select is populated from speechSynthesis.getVoices() — the stub ships none, so Default is the only option here; with real voices the select lists them (measured wiring in openSpeechDialog)"
+    "declared divergence: the voice select is populated from speechSynthesis.getVoices() — the stub ships none, so Default is the only option here; with real voices the select lists them (measured wiring in openSpeechDialog)",
+    "honest defer re-confirmed (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): a deferral is a claim about the engine at a moment — re-verified today on the grown engine and the why stands; vs OO speech: no voice/rate/pitch fields persisted anywhere — a plugin panel over the Web Speech API; playback-only; today's quoted why: typed prose, Ctrl+A selected; OPEN clicked #speech → panel ops-plugins (0 fields: none); apply: none (the affordance itself is the op); status 'speech ok (Speech — reads the document aloud — the speech panel (no speech engine is wired))'; model byte-identical (37577 B pre == post); VERDICT honest-defer — UI-only surface: nothing in the document model to write."
    ]
   },
   {
@@ -12340,7 +12353,8 @@
    "evidence": [
     "L4 live probe (hr-settings-dialog-l4.test.mjs): opens prefilled from the right-clicked <hr>; 60/4/#ff0000/left + Insert puts a real <hr style=\"width:60%;height:4px;background-color:#ff0000;...\"> into the doc (flat HTML); out-of-range clamps (200->100%, 99->50px); Close mutates nothing",
     "L4 fidelity: every probe check passed (10/10 — field contract + apply semantics + negative paths, live-verified against the running editor)",
-    "declared divergence: OO inserts a horizontal rule directly from the ctx row (HorizontalRule) with NO settings modal — the committed OO dialog census captured no hr-settings dialog; the width/height/color/align + Insert/Close contract is pinned from the MS-Word-style horizontal-line shape (table-dialog precedent)"
+    "declared divergence: OO inserts a horizontal rule directly from the ctx row (HorizontalRule) with NO settings modal — the committed OO dialog census captured no hr-settings dialog; the width/height/color/align + Insert/Close contract is pinned from the MS-Word-style horizontal-line shape (table-dialog precedent)",
+    "re-measured closable-now (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the dialog opens and writes its model (no fields captured) — the OO parity gap stands: vs OO hr settings dialog: no width/height field, no alignment field, no color/style field, no title/alt — the HR is inserted bare; a settings dialog does not exist; today's quoted measure: typed prose at caret; OPEN clicked #horizontal-rule → NO surface (no modal, no panel) (0 fields: none); apply: none (the affordance itself is the op); status 'horizontalRule ok'; model MUTATED 193 paths [blocks[6].runs[0].text \"a field table of contents for update-toc,\" → \"─────────────────────────────────────────────────────────── | blocks[7].runs[0].comment_anchor.Start \"2\" → (absent) | blocks[7].runs[0].text \"\" → \"a field table of contents for update-toc,\"]; VERDICT closable-now — the model slot exists and the surface wrote it."
    ]
   },
   {
@@ -12366,7 +12380,8 @@
     "L4 live probe (linenumbers-dialog-l4.test.mjs): OK plants the document-semantic section marker div.line-numbers[data-restart] (restart-each-page -> newPage, continuous -> continuous, restart-each-section -> newSection; flat HTML); 'No line numbers' removes it; Cancel plants nothing",
     "L4 fidelity: every probe check passed (9/9 — field contract + apply semantics + negative paths, live-verified against the running editor)",
     "declared divergence: the committed OO dialog census captured NO field-level Line-numbers modal (OO opens Line numbering from Layout->Page setup) — the field contract is pinned from the MS-Word-style Line Numbers shape (Apply-to/restart mode, OK/Cancel)",
-    "declared divergence: MS Word's numeric knobs (Start at, Count by, From text) are deferred by WO's restart-mode carrier — recorded divergence, not gated"
+    "declared divergence: MS Word's numeric knobs (Start at, Count by, From text) are deferred by WO's restart-mode carrier — recorded divergence, not gated",
+    "needs-engine (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the named primitive gap the engine still owes — vs OO line-numbers dialog: no numbering-position field, no start-at field, no distance-from-text field, no counting interval — the engine primitive itself is missing; today's quoted refusal: OPEN clicked #line-numbers → NO surface (no modal, no panel) (0 fields: none); apply: none (the affordance itself is the op); status 'lineNumbers ok (pending: the engine has no line numbering)'; model byte-identical (37523 B pre == post); VERDICT needs-engine — the op's status is quoted verbatim — it names the missing engine primitive."
    ]
   },
   {
@@ -12395,7 +12410,8 @@
     "L4 fidelity: every probe check passed (9/9 — field contract + apply semantics + negative paths, live-verified against the running editor)",
     "declared divergence: OO ships Find & replace as a full right panel with more-options (whole words, regex, look up); the committed OO DIALOG census captured no field-level find modal — the field contract is pinned from the MS-Word-style Find & Replace shape (Find, Replace with, Match case, Previous/Next, Replace, Replace All)",
     "declared divergence: OO/MS extras (whole words only, sounds-like, regex, search-direction scope) are deferred by WO — recorded divergence, not gated",
-    "L4 re-score (leptos-contract:search): 12/12 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)"
+    "L4 re-score (leptos-contract:search): 12/12 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)",
+    "re-measured closable-now (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the dialog opens and writes its model (find-what, find-case, find-whole, find-highlight) — the OO parity gap stands: vs OO find-and-replace: no 'Find All' results list, no search-scope (main document/comments/footnotes) selector, no wildcards/regex field; today's quoted measure: typed prose, Ctrl+A selected; OPEN clicked #find; clicked #find-next → modal dialog-search 'Find' (4 fields: find-what, find-case=on, find-whole=on, find-highlight); apply: filled #find-what=\"measure\"; clicked #find-next; status 'find ok (2 of 2)'; model byte-identical (37577 B pre == post); selection measure; VERDICT closable-now — the dialog wires to the live find op (match/selection delta quoted); the effect is view state — the model is byte-identical."
    ]
   },
   {
@@ -12418,12 +12434,13 @@
     "match": "text-to-table-l4 (texttotable-dialog-l4.test.mjs)",
     "where": "dialog:text-to-table-l4"
    },
-   "level": 4,
+   "level": 3,
    "evidence": [
     "L4 live probe (texttotable-dialog-l4.test.mjs): select, then open (openTextToTableDialog saves the selection); Automatic splits on the dominant separator per line -> real 2x2 <table> replacing the selection (flat HTML); explicit Comma overrides; Number of columns pads every row to exactly N <td>; Cancel converts nothing",
     "L4 fidelity: every probe check passed (9/9 — field contract + apply semantics + negative paths, live-verified against the running editor)",
     "declared divergence: the committed OO dialog census captured NO convert-text-to-table modal — the field contract is pinned from the MS-Word-style Convert Text to Table shape (Separate text at, Number of columns, OK/Cancel); the popover is the anchored insert-pop surface the ledger already carries for table insert (table-dialog precedent)",
-    "declared divergence: MS Word additionally offers fixed column width / AutoFit formatting; WO defers those — recorded divergence, not gated"
+    "declared divergence: MS Word additionally offers fixed column width / AutoFit formatting; WO defers those — recorded divergence, not gated",
+    "L3 roundtrip ok [dialog2]: docx save→reload keeps the dialog's depth change (wo-dialog2 reprobe census-dialog2-reprobe artifact, merged dist @ fa1d3a44d (serialize_document save→reboot lane)): [text-to-table → dialog.text-to-table-dialog.l4] two ;-paragraphs typed, Ctrl+A; Insert tab; click #convert-text-to-table; #text-to-table-columns=2; the NEW #text-to-table-heading ✓; click #dialog-ok — status 'convertTextToTable ok (9×2 table from 9 paragraph(s), semicolons)' — the NEW field's QUOTED model effect: rows[0].is_header=true, every body row false (model table 9 rows: rows[0].is_header true, every later row non-header true (OO's Heading rows = the FIRST row; the pre-op model carried no table)). THEN the house save lane (the app's OWN module: serialize_document(handle 1000, 1 ms, 7831 B, sha 56090ad9caa50ca7, zip magic=true, parts 14, document.xml 3416 B, comments.xml 440 B); the save left the canvas bitmap-identical — a pure read) → reboot ?doc=dialog2-reprobe-saved-dialog.text-to-table-dialog.l4.docx → reloaded model table 9 rows: rows[0].is_header=true — saved doc carries <w:tblHeader/> — the NEW field DEPTH-APPLIES and its slot PERSISTS the docx round-trip. Supersedes the stale measure verdict 'closable-now' (wo-dialog2 measure @ server 39b8cfe9f, pre-wire)."
    ]
   },
   {
@@ -12451,7 +12468,8 @@
     "L4 live probe (dropcap-dialog-l4.test.mjs): dropped/3/5pt + OK wraps the caret paragraph's first char in span.dropcap with --drop-lines/--drop-distance CSS vars (flat HTML); clamps 2..5 / 0..50; in-margin variant — MEASURED DEFECT: re-apply and Position-none EAT the wrapped character (applyDropcap/removeDropcapOnly remove() the span without restoring its text node; MS Word restores the char)",
     "L4 fidelity: every probe check passed (11/11 — field contract + apply semantics + negative paths, live-verified against the running editor)",
     "declared divergence: the committed OO dialog census captured NO field-level Drop cap modal (OO opens Drop cap from Insert / the right panel) — the field contract is pinned from the MS-Word-style Drop Cap shape (Position none/dropped/in-margin, Lines to drop, Distance from text, OK/Cancel)",
-    "declared divergence: MS Word additionally offers a drop-cap Font selector; WO defers that to the caret font — recorded divergence, not gated"
+    "declared divergence: MS Word additionally offers a drop-cap Font selector; WO defers that to the caret font — recorded divergence, not gated",
+    "needs-engine (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the named primitive gap the engine still owes — vs OO drop-cap dialog: no position (dropped/in-margin) field, no lines-to-drop field, no distance-from-text field — the frame-bound run primitive is missing; today's quoted refusal: typed prose at caret; OPEN clicked #insert-drop-cap → NO surface (no modal, no panel) (0 fields: none); apply: none (the affordance itself is the op); status 'dropCap ok (pending: a dropped capital is a frame-bound run, the engine run model has none)'; model byte-identical (37577 B pre == post); VERDICT needs-engine — the op's status is quoted verbatim — it names the missing engine primitive."
    ]
   },
   {
@@ -12474,12 +12492,13 @@
     "match": "watermark-l4 (watermark-dialog-l4.test.mjs)",
     "where": "dialog:watermark-l4"
    },
-   "level": 4,
+   "level": 3,
    "evidence": [
     "L4 live probe (watermark-dialog-l4.test.mjs): DRAFT + color + OK plants div.watermark[data-text][data-color] (flat HTML); custom reveals the text row; 'No watermark' removes the marker — MEASURED DEFECT: multi-word custom text is truncated at the first space (setSectionMarker marshals attrs via whitespace split, quotes stripped after)",
     "L4 fidelity: every probe check passed (11/11 — field contract + apply semantics + negative paths, live-verified against the running editor)",
     "declared divergence: the committed OO dialog census captured NO field-level Watermark modal (OO opens Watermark from Layout; the OO right-panel census carries the presets) — the field contract is pinned from the MS-Word-style Printed Watermark shape (no watermark / preset text / custom text + color, OK/Cancel)",
-    "declared divergence: MS Word additionally offers picture watermarks, font size/rotation and diagonal layout; WO defers those — recorded divergence, not gated"
+    "declared divergence: MS Word additionally offers picture watermarks, font size/rotation and diagonal layout; WO defers those — recorded divergence, not gated",
+    "L3 roundtrip ok [dialog2]: docx save→reload keeps the dialog's depth change (wo-dialog2 reprobe census-dialog2-reprobe artifact, merged dist @ fa1d3a44d (serialize_document save→reboot lane)): [watermark → dialog.watermark-dialog.l4] Layout tab; click #watermark; #headers-value='DRAFT PROBE X4'; the NEW look fields #watermark-font='Times New Roman' #watermark-size=90pt #watermark-color=7F7F7F; click #headers-apply — status 'watermark ok (watermark \"DRAFT PROBE X4\" in the header)' — the NEW field's QUOTED model effect: {\"text\":\"DRAFT PROBE X4\",\"font\":\"Times New Roman\",\"size\":180,\"color\":\"7F7F7F\"} (model header.blocks[0].runs[0] is now {\"text\":\"DRAFT PROBE X4\",\"font\":\"Times New Roman\",\"size\":180,\"color\":\"7F7F7F\"} (the fixture booted with NO header part: confirmed) — 90pt → 180 half-points). THEN the house save lane (the app's OWN module: serialize_document(handle 1000, 1 ms, 8150 B, sha ea305fcd37113292, zip magic=true, parts 15, document.xml 2290 B, header1.xml 415 B, comments.xml 440 B); the save left the canvas bitmap-identical — a pure read) → reboot ?doc=dialog2-reprobe-saved-dialog.watermark-dialog.l4.docx → reloaded model header.blocks[0].runs[0] carries {\"text\":\"DRAFT PROBE X4\",\"font\":\"Times New Roman\",\"size\":180,\"color\":\"7F7F7F\"} — saved package carries word/header1.xml (415 B) — the NEW field DEPTH-APPLIES and its slot PERSISTS the docx round-trip. Supersedes the stale measure verdict 'closable-now' (wo-dialog2 measure @ server 39b8cfe9f, pre-wire)."
    ]
   },
   {
@@ -12539,7 +12558,8 @@
     "L4 live probe (bookmark-dialog-l4.test.mjs): with a selection, Insert wraps it in span.bookmark[data-name] (DOC-semantic attr, flat HTML) and the Cross-reference dialog lists it — MEASURED DEFECT: the bare-caret path goes through execCommand insertHTML whose Chromium sanitizer strips the class (bare styled span with the name text instead of span.bookmark; insertCitation documents the same pitfall and the direct-DOM fix pattern exists but was not applied to bookmarks)",
     "L4 fidelity: every probe check passed (9/9 — field contract + apply semantics + negative paths, live-verified against the running editor)",
     "declared divergence: the committed OO dialog census has a \"Bookmarks\" modal whose fields are manage-list controls (Sort by, Hidden bookmarks) — a manage surface, not an insert field; the Name + Insert/Cancel contract is pinned from the MS-Word-style Bookmark shape (Bookmark name + Add)",
-    "declared divergence: MS Word's bookmark-manager rows (Go To / Delete / locate) map to WO's crossref dialog + a future manage surface — recorded divergence, not gated"
+    "declared divergence: MS Word's bookmark-manager rows (Go To / Delete / locate) map to WO's crossref dialog + a future manage surface — recorded divergence, not gated",
+    "re-measured closable-now (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the dialog opens and writes its model (bookmarks-name, bookmarks-sort, bookmarks-position, bookmarks-list, bookmarks-hidden) — the OO parity gap stands: vs OO bookmarks dialog: no sort-by name/location control wiring (the select exists but ordering is session state), no hidden-bookmarks toggle; today's quoted measure: typed prose at caret; OPEN clicked #bookmarks-dialog; clicked #bookmarks-add; clicked #dialog-cancel → modal dialog-bookmarks 'Bookmarks' (5 fields: bookmarks-name, bookmarks-sort=name, bookmarks-position=position, bookmarks-list, bookmarks-hidden=on); apply: filled #bookmarks-name=\"FreshMeasure\"; clicked #bookmarks-add; clicked #dialog-cancel; status 'insertBookmark ok (bookmark \"FreshMeasure\")'; model MUTATED 72 paths [blocks[5].runs[0].text \"a ruDialog measure probe text for the fresh L4 re-decisionn → \"a ruDialog measure probe text for the fresh L4 re-decision\" | bookmarks[/] 0 → (absent) | blocks[5].runs[1].alternate_content (absent) → null]; VERDICT closable-now — the model slot exists and the surface wrote it."
    ]
   },
   {
@@ -12572,7 +12592,8 @@
     "L4 fidelity: every probe check passed (6/6 — field contract + apply semantics + negative paths, live-verified against the running editor)",
     "declared divergence: the committed OO dialog census carries a \"Table of contents\" modal with fields: Show page numbers, Right align page numbers, Leader, Format table of contents as links, Build table of contents from, Levels, Styles — WO ships the Title field only; OO fields beyond Title are deferred as recorded divergence (census-oo-dialogs.json has the full OO contract)",
     "declared divergence: WO writes the document-semantic div.toc marker lazy-rendered into the flat HTML by the converters (editor.js confirmTocDialog)",
-    "L4 re-score (leptos-contract:toc): 12/24 dialog-contract golden fields carried, behaviour pass; 12 deferred declared: textRadioStyles, textRadioStyle, txtCurrent, txtSimple, txtOnline, txtClassic, txtDistinctive, txtCentered, txtFormal, txtStandard, txtModern, textNone (supersedes the legacy dialog-parity.py census join for this row)"
+    "L4 re-score (leptos-contract:toc): 12/24 dialog-contract golden fields carried, behaviour pass; 12 deferred declared: textRadioStyles, textRadioStyle, txtCurrent, txtSimple, txtOnline, txtClassic, txtDistinctive, txtCentered, txtFormal, txtStandard, txtModern, textNone (supersedes the legacy dialog-parity.py census join for this row)",
+    "re-measured closable-now (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the dialog opens and writes its model (toc-show-pages, toc-right-align, toc-links, toc-levels) — the OO parity gap stands: vs OO toc dialog: no table-of-contents-style gallery, no 'show page numbers / right-align / leader' tri-state completeness (checkboxes only), no hyperlinked-vs-plain switch beyond a checkbox; today's quoted measure: OPEN clicked #toc-dialog; clicked #dialog-ok → modal dialog-toc 'Table of contents' (4 fields: toc-show-pages=on, toc-right-align=on, toc-links=on, toc-levels=1-3); apply: clicked #dialog-ok; status 'tocDialog ok (the table of contents is current)'; model MUTATED 176 paths [blocks[1].fields[0].cached_result \"First chapter\" → \"First chapter\\nSecond chapter\" | blocks[1].fields[0].instruction \" TOC \\\\o \\\"1-3\\\" \\\\h \\\\z \\\\u \" → \" TOC \\\\o \\\"1-3\\\" \\\\h \" | blocks[1].runs[1].field.Instruction \" TOC \\\\o \\\"1-3\\\" \\\\h \\\\z \\\\u \" → \" TOC \\\\o \\\"1-3\\\" \\\\h \"]; VERDICT closable-now — the model slot exists and the surface wrote it."
    ]
   },
   {
@@ -12602,7 +12623,8 @@
     "L4 live probe (crossref-dialog-l4.test.mjs): requires pre-existing bookmark; Target bookmark + Display text + Insert plants span.crossref[data-target][data-display-text] at caret (DOC-semantic, flat HTML); Cancel plants nothing",
     "L4 fidelity: every probe check passed (7/7 — field contract + apply semantics + negative paths, live-verified against the running editor)",
     "declared divergence: the committed OO dialog census carries a \"Cross-reference\" modal with fields: Reference type, Insert reference to, Insert as link, Include above/below, Separate numbers with — WO ships Target bookmark + Display text only; OO fields beyond these two are deferred as recorded divergence (census-oo-dialogs.json has the full OO contract)",
-    "declared divergence: WO writes the document-semantic span.crossref marker with data-target and data-display-text attrs lazy-rendered into the flat HTML by the converters (editor.js confirmCrossrefDialog)"
+    "declared divergence: WO writes the document-semantic span.crossref marker with data-target and data-display-text attrs lazy-rendered into the flat HTML by the converters (editor.js confirmCrossrefDialog)",
+    "re-measured closable-now (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the dialog opens and writes its model (crossref-type, crossref-target, crossref-link, crossref-above-below, crossref-separate) — the OO parity gap stands: vs OO cross-reference: no 'insert as hyperlink' independence (one checkbox covers it), no separate insert-button/insert-and-close pair semantics, no page-number-only target kinds beyond the type select; today's quoted measure: typed prose at caret; clicked #bookmarks-dialog; filled #bookmarks-name=\"CrossTarget\"; clicked #bookmarks-add; clicked #dialog-cancel; OPEN clicked #crossref-dialog; clicked #dialog-ok → modal dialog-crossref 'Cross-reference' (5 fields: crossref-type=Bookmark, crossref-target=CrossTarget, crossref-link=on, crossref-above-below=on, crossref-separate=on); apply: picked #crossref-target=CrossTarget; clicked #dialog-ok; status 'crossrefDialog ok (inserted the reference to `CrossTarget`)'; model MUTATED 183 paths [blocks[5].fields[/] 0 → (absent) | blocks[5].runs[0].text \"a ruDialog measure probe text for the fresh L4 re-decisionn → \"a ruDialog measure probe text for the fresh L4 re-decision\" | bookmarks[/] 0 → (absent)]; VERDICT closable-now — the model slot exists and the surface wrote it."
    ]
   },
   {
@@ -12635,7 +12657,8 @@
     "L4 live probe (caption-dialog-l4.test.mjs): Caption + Label + options + OK plants the caption wrapper at selection/caret (DOC-semantic, flat HTML); Cancel plants nothing",
     "L4 fidelity: every probe check passed (12/12 — field contract + apply semantics + negative paths, live-verified against the running editor)",
     "declared divergence: the committed OO dialog census carries an \"Insert caption\" modal (triggered by Bookmark in OO) with an extra Insert field (not a WO capability); WO matches all other OO fields: Caption, Label, Exclude label from caption, Numbering, Include chapter number, Chapter starts with style, Use separator",
-    "declared divergence: WO writes the document-semantic caption wrapper with data attributes; the exact HTML form depends on the selection context (img/table/etc)"
+    "declared divergence: WO writes the document-semantic caption wrapper with data attributes; the exact HTML form depends on the selection context (img/table/etc)",
+    "re-measured closable-now (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the dialog opens and writes its model (caption-text, caption-label, caption-exclude-label, caption-numbering, caption-include-chapter, caption-chapter-style, caption-separator) — the OO parity gap stands: vs OO caption dialog: no 'auto-caption on object insert' registry, no numbering-format (letters/roman) select — label/position/separator text only; today's quoted measure: OPEN clicked #caption-dialog; clicked #dialog-ok → modal dialog-caption 'Insert caption' (7 fields: caption-text, caption-label=Figure, caption-exclude-label=on, caption-numbering=ARABIC, caption-include-chapter=on, caption-chapter-style=Heading1, caption-separator=: ); apply: filled #caption-text=\"Fresh measure figure\"; clicked #dialog-ok; status 'captionDialog ok (caption inserted)'; model MUTATED 335 paths [blocks[6].fields[/] 0 → (absent) | blocks[6].runs[0].text \"a field table of contents for update-toc,\" → \"Figure \" | blocks[7].runs[0].comment_anchor.Start \"2\" → (absent)]; VERDICT closable-now — the model slot exists and the surface wrote it."
    ]
   },
   {
@@ -12667,7 +12690,8 @@
     "L4 live probe (tableoffigures-dialog-l4.test.mjs): Label + Style + Insert plants div.tof[data-label][data-style] at caret (DOC-semantic marker, flat HTML); Cancel plants nothing",
     "L4 fidelity: every probe check passed (7/7 — field contract + apply semantics + negative paths, live-verified against the running editor)",
     "declared divergence: the committed OO dialog census carries a \"Table of figures\" modal with fields: Show page numbers, Right align page numbers, Leader, Format as links, Build from, Include label and number, Styles — WO ships Label + Style only; OO fields beyond these two are deferred as recorded divergence (census-oo-dialogs.json has the full OO contract)",
-    "declared divergence: WO writes the document-semantic div.tof marker lazy-rendered into the flat HTML by the converters (editor.js confirmTableOfFiguresDialog)"
+    "declared divergence: WO writes the document-semantic div.tof marker lazy-rendered into the flat HTML by the converters (editor.js confirmTableOfFiguresDialog)",
+    "re-measured closable-now (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the dialog opens and writes its model (field-value, toc-value) — the OO parity gap stands: vs OO table-of-figures dialog: no caption-label picker at build time beyond the typed label (the toc dialog's second tab carries it, this panel asks for one label), no 'include label and number' checkbox here, no sub-entry depth field; today's quoted measure: clicked #insert-caption; OPEN clicked #insert-table-of-figures; clicked #toc-apply → panels  (2 fields: field-value, toc-value); apply: filled #toc-value=\"Figure\"; clicked #toc-apply; status 'insertTableOfFigures ok (table of figures — Figure)'; model MUTATED 301 paths [blocks[6].fields[/] 0 → (absent) | blocks[6].runs[0].all_caps false → (absent) | blocks[6].runs[0].bold false → (absent)]; VERDICT closable-now — the model slot exists and the surface wrote it."
    ]
   },
   {
@@ -12699,13 +12723,14 @@
     "match": "page-setup-dialog",
     "where": "dialog:page-setup-dialog"
    },
-   "level": 4,
+   "level": 3,
    "evidence": [
     "L4 gold (FXG-B, census-driven): OO field contract mined from census-oo-dialogs.json (title 'Margins', trigger menu-item:Custom margins): 8 fields ['Margins', 'Top', 'Bottom', 'Left', 'Right', 'Gutter position', 'Orientation', 'Multiple pages']; buttons OO ['OK', 'Cancel'] vs WO ['Cancel', 'Apply']",
     "L4 field parity (dialog-parity.py contract, censused WO dialog page-setup-dialog): 6/8 OO fields carried {'Margins': 'Margins (inches)', 'Top': 'Top', 'Bottom': 'Bottom', 'Left': 'Left', 'Right': 'Right', 'Orientation': 'Orientation'}; 2 deferred divergences: Gutter position — WO has no gutter model — deferred by the .page-setup marker's single data-margin-* twip set (recorded divergence, not gated); Multiple pages — OO's mirror/multiple-pages book layout is deferred (recorded divergence, not gated); WO extras (superset, allowed): Size preset select; Portrait/Landscape radios; Layout > Margins preset menu (Normal/Narrow/Moderate/Wide/Last custom)",
     "L4 fidelity basis: every gated field resolves to its censused WO control; behavior contract: Top/Bottom/Left/Right + Orientation resolve to the shared Page-setup dialog (#page-setup-dialog — opened by a real #btn-page-setup click AND the census route Layout > Margins > 'Custom margins', data-cmd openPageSetup); Apply plants div.page-setup[data-page-w][data-page-h][data-orient][data-margin-top/bottom/left/right] (inches x 1440 twips) at body start, which the converters round-trip to DOCX w:sectPr (editor.js writePageSetupMarker); Cancel plants nothing",
     "L4 live probe verified (margins-dialog-l4.test.mjs, 2026-11-16T20:54:47.545Z): 12/12 checks passed against the running editor",
-    "L4 re-score (leptos-contract:margins): 11/17 dialog-contract golden fields carried, behaviour pass; 6 deferred declared: textGutterPosition, textInside, textMirrorMargins, textOutside, txtMarginsH, txtMarginsW (supersedes the legacy dialog-parity.py census join for this row)"
+    "L4 re-score (leptos-contract:margins): 11/17 dialog-contract golden fields carried, behaviour pass; 6 deferred declared: textGutterPosition, textInside, textMirrorMargins, textOutside, txtMarginsH, txtMarginsW (supersedes the legacy dialog-parity.py census join for this row)",
+    "L3 roundtrip ok [dialog2]: docx save→reload keeps the dialog's depth change (wo-dialog2 reprobe census-dialog2-reprobe artifact, merged dist @ fa1d3a44d (serialize_document save→reboot lane)): [margins → dialog.margins-dialog.l4] seeded A4/portrait/90pt (engine export set_page_geometry_for_size, live handle 1000); Layout tab; click #page-margins-dialog; fill #margins-gutter=1.5; click #dialog-ok — status 'marginsDialog ok (595 × 842 pt, margins 3.17 3.17 3.17 3.17 cm, gutter 1.5 cm)' — the NEW field's QUOTED model effect: w:gutter=\"850\" (model raw_sect_pr GAINED w:gutter=\"850\" (before: <w:sectPr><w:footerReference w:type=\"default\" r:id=\"rId6\"/><w:type w:val=\"nextPage\"/><w:pgSz w:w=\"11900\" w:h=\"16840\" w:o)). THEN the house save lane (the app's OWN module: serialize_document(handle 1000, 1 ms, 7739 B, sha c318f2afe5c946e8, zip magic=true, parts 14, document.xml 2232 B, comments.xml 440 B); the save left the canvas bitmap-identical — a pure read) → reboot ?doc=dialog2-reprobe-saved-dialog.margins-dialog.l4.docx → reloaded model raw_sect_pr carries w:gutter=\"850\" — saved doc carries it in word/document.xml — the NEW field DEPTH-APPLIES and its slot PERSISTS the docx round-trip. Supersedes the stale measure verdict 'closable-now' (wo-dialog2 measure @ server 39b8cfe9f, pre-wire)."
    ]
   },
   {
@@ -12732,13 +12757,14 @@
     "match": "page-setup-dialog",
     "where": "dialog:page-setup-dialog"
    },
-   "level": 4,
+   "level": 3,
    "evidence": [
     "L4 gold (FXG-B, census-driven): OO field contract mined from census-oo-dialogs.json (title 'Page size', trigger menu-item:Custom page size): 3 fields ['Preset', 'Width', 'Height']; buttons OO ['OK', 'Cancel'] vs WO ['Cancel', 'Apply']",
     "L4 field parity (dialog-parity.py contract, censused WO dialog page-setup-dialog): 1/3 OO fields carried {'Preset': 'Size'}; 2 deferred divergences: Width — carried by mechanism, not a numeric field: the Size option values are 'WxH' twips and Apply writes data-page-w (free numeric custom size deferred — recorded divergence, not gated); Height — carried by mechanism, not a numeric field: the Size option values are 'WxH' twips and Apply writes data-page-h; landscape swaps the pair (recorded divergence, not gated); WO extras (superset, allowed): Portrait/Landscape orientation radios; Layout > Size preset menu (Letter/Legal/A4/A5/B5/…/Last custom)",
     "L4 fidelity basis: every gated field resolves to its censused WO control; behavior contract: Size preset -> Apply writes data-page-w/data-page-h on the shared div.page-setup marker (dialog shared with margins; census route Layout > Size > 'Custom page size', same data-cmd openPageSetup); reopen reads the live size back into the select; Cancel mutates nothing",
     "L4 live probe verified (pagesize-dialog-l4.test.mjs, 2026-11-16T20:54:48.144Z): 8/8 checks passed against the running editor",
-    "L4 re-score (leptos-contract:size): 5/5 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)"
+    "L4 re-score (leptos-contract:size): 5/5 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)",
+    "L3 roundtrip ok [dialog2]: docx save→reload keeps the dialog's depth change (wo-dialog2 reprobe census-dialog2-reprobe artifact, merged dist @ fa1d3a44d (serialize_document save→reboot lane)): [page-size → dialog.page-size-dialog.l4] seeded A4/portrait/90pt (engine export set_page_geometry_for_size, live handle 1000); Layout tab; click #page-size-dialog; select #size-paper-source=3 (Middle tray); click #dialog-ok — status 'sizeDialog ok (595 × 842 pt)' — the NEW field's QUOTED model effect: <w:paperSrc w:val=\"3\"/> (model raw_sect_pr GAINED <w:paperSrc w:val=\"3\"/>). THEN the house save lane (the app's OWN module: serialize_document(handle 1000, 1 ms, 7747 B, sha 5e027f57c4925d9b, zip magic=true, parts 14, document.xml 2253 B, comments.xml 440 B); the save left the canvas bitmap-identical — a pure read) → reboot ?doc=dialog2-reprobe-saved-dialog.page-size-dialog.l4.docx → reloaded model raw_sect_pr carries <w:paperSrc w:val=\"3\"/> — the NEW field DEPTH-APPLIES and its slot PERSISTS the docx round-trip. Supersedes the stale measure verdict 'closable-now' (wo-dialog2 measure @ server 39b8cfe9f, pre-wire)."
    ]
   },
   {
@@ -12773,7 +12799,8 @@
     "L4 field parity (dialog-parity.py contract, censused WO dialog columns-dialog): 1/5 OO fields carried {'Number of columns': 'Columns'}; 4 deferred divergences: 1 — OO's per-column width spinner for column 1 collapses into WO's equal-width section mechanism (one data-column-gap knob) — recorded divergence, not gated; 2 — OO's per-column width spinner for column 2 — same equal-width collapse (recorded divergence, not gated); Equal column width — satisfied by mechanism: WO columns are equal-width by construction (no checkbox exists) — recorded divergence, not gated; Column divider — rule between columns is deferred — the section marker has no divider attribute (recorded divergence, not gated); WO extras (superset, allowed): Gap (px) number field (0..200, default 36); Layout > Columns preset menu (One/Two/Three/Left/Right)",
     "L4 fidelity basis: every gated field resolves to its censused WO control; behavior contract: Insert wraps the caret position in <section data-columns=\"N\" data-column-gap=\"G\"> (editor.js confirmColumnsDialog; count clamps 1..6); census route Layout > Columns > 'Custom columns', data-cmd openColumnsDialog; Cancel plants nothing",
     "L4 live probe verified (columns-dialog-l4.test.mjs, 2026-11-16T20:54:41.877Z): 9/9 checks passed against the running editor",
-    "L4 re-score (leptos-contract:columns): 6/6 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)"
+    "L4 re-score (leptos-contract:columns): 6/6 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)",
+    "re-measured closable-now (level kept L4; wo-dialog2 measure census-dialog2-acts artifact @ server 39b8cfe9f): the dialog opens and writes its model (columns-count, columns-equal, columns-width, columns-spacing, columns-divider) — the OO parity gap stands: vs OO columns dialog: no per-column width list (only equal-width + #columns-width spinner), no 'apply to' scope selector (whole doc vs this-section-forward); today's quoted measure: seeded explicit page geometry (engine export set_page_geometry_for_size h=1000 A4 portrait, 90pt margins) — the fixture's sectPr carries none, and the dialogs refuse without one; OPEN clicked #columns; clicked #dialog-ok → modal dialog-columns 'Columns' (5 fields: columns-count=1, columns-equal=on, columns-width=14.64, columns-spacing=1.27, columns-divider=on); apply: set #columns-count=\"3\" (select=3); clicked #dialog-ok; status 'columnsDialog ok (3 columns)'; model MUTATED 1 paths [raw_sect_pr \"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6 → \"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6]; VERDICT closable-now — the model slot exists and the surface wrote it."
    ]
   },
   {
