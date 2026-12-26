@@ -3818,6 +3818,230 @@ print("  backclose merge (wo-backclose-wire, the backlog-close re-walk): "
       % (_bc_promoted_l3, _bc_flips_landed, _bc_promoted_l2_dialog,
          _bc_promoted_l2_lost, _bc_lost_kept, _bc_kept))
 
+# ------------------------------------------------------- L1 terminal merge
+# X1-LEDGER (wo-l1-close): the L1 tier lands at its terminal — L1 = 0. Two
+# inputs, two dedicated passes (the chart3/ctx2/persist/backclose pattern:
+# the tier semantics differ, so never another _merge_acts extension):
+#   1. THE PROMOTION PASS — census-l1-reprobe.json, the wired rows' fresh
+#      acts on the FIXED X1-WIRE dist (provenance for promotions). A row the
+#      reprobe measured acting promotes to L2: mutated (the control acts
+#      through its own affordance), dialog (the dialog opens — the dialog's
+#      depth is the dialog campaigns' scope), session-state (the quoted
+#      UI-state reason). L3 is NOT this campaign's scope — persistence needs
+#      the round-trip walks (later campaigns); nothing promotes to L3 here.
+#   2. THE RE-TIER PASS — census-l1-acts.json, the 192-row verdict profile
+#      (provenance for the re-tiering), applied to EVERY row still at L1:
+#      an act verdict (mutated / dialog / session-state / probe-invisible
+#      WITH a quoted act) → L2 with the quoted evidence; a deferral verdict
+#      (noop / unshipped / probe-invisible WITHOUT a quoted act) → L4
+#      deferred with the quoted equality / absent selector / constraint.
+#      The re-tier is NOT a demotion: L1→L4 is honest retirement with
+#      evidence — the L4 rows become the documented won't-ship/deferred
+#      catalog, the completion roadmap's seed for X4/X5. Rows at L2+ are
+#      never touched; the wired rows the reprobe superseded are already off
+#      L1 when this pass runs, so their stale pre-wire noop/unshipped
+#      verdicts can never retire them.
+_L1_LABEL = "wo-l1-wire census-l1-acts artifact, local leptos build"
+_L1_RP_LABEL = ("wo-l1-wire reprobe census-l1-reprobe artifact, "
+                "local leptos build (X1-WIRE dist)")
+
+
+def _l1_ws(s):
+    """A ledger evidence line is one line — the captures wrap."""
+    return re.sub(r"\s+", " ", str(s)).strip()
+
+
+def _l1_eff(hit, cap=460):
+    """The quoted measurement, structured: the acts driven, the status and
+    model-probe equality (the quoted equality a noop retirement names), the
+    dialog/panel surface, the enumerated absence (the quoted absent selector
+    an unshipped retirement names) and the probe's own register (the
+    constraint a probe-invisible row quotes)."""
+    parts = []
+    acts = [_l1_ws(a) for a in (hit.get("acts") or []) if str(a).strip()]
+    if acts:
+        parts.append("acts %s" % "; ".join(acts))
+    else:
+        parts.append("the row's own affordance drove the op")
+    st = hit.get("status") or {}
+    if st.get("pre") is not None or st.get("post") is not None:
+        parts.append("status '%s' → '%s'"
+                     % (_l1_ws(st.get("pre"))[:120], _l1_ws(st.get("post"))[:200]))
+    mb = hit.get("modelBytes") or {}
+    if mb.get("seed") is not None:
+        parts.append("woProbe('model') %s → %s B" % (mb.get("seed"), mb.get("post")))
+    dlg = hit.get("dialog") or {}
+    if isinstance(dlg, dict) and dlg.get("open"):
+        parts.append("dialog #%s OPEN ('%s')"
+                     % (dlg.get("id"), _l1_ws(dlg.get("title"))[:80]))
+    panels = (hit.get("panels") or {}).get("new") or []
+    if panels:
+        parts.append("panels opened %s" % ", ".join(_l1_ws(p) for p in panels))
+    ab = hit.get("absent") or {}
+    if isinstance(ab, dict) and ab.get("pattern"):
+        parts.append("0 controls match %s (%s visible controls scanned %s)"
+                     % (ab.get("pattern"), ab.get("controls"), ab.get("scope")))
+    reg = _l1_ws(hit.get("register"))
+    if reg:
+        parts.append(reg)
+    out = _l1_ws("; ".join(parts))
+    if len(out) > cap:
+        out = out[:cap].rstrip() + "…"
+    return out
+
+
+def _merge_l1_reprobe(results, tag, label, cap=700):
+    """THE PROMOTION PASS (X1-LEDGER). Consumes the reprobe artifact — the
+    wired rows' fresh acts on the fixed dist. verdict mutated → L2, dialog →
+    L2, session-state → L2 with the quoted UI-state reason; everything else
+    keeps its level with the quoted measurement. NEVER demotes (an L2+ row
+    keeps its level) and NEVER promotes to L3 (persistence is a later
+    campaign's scope). Returns (promoted, kept)."""
+    promoted = kept = 0
+    for fid, hit in sorted(results.items()):
+        if tag not in str(hit.get("via") or ""):
+            continue  # provenance gate: an untagged entry is not this probe's
+        if fid.startswith("control."):
+            continue  # the controls prove the LANE, not a ledger row
+        row = ledger.get(fid)
+        if row is None:
+            continue
+        prev = row.get("level")
+        if prev >= 2:
+            row.setdefault("evidence", []).append(_l1_ws(
+                "already covered (%s; level L%d kept — never a demotion): %s"
+                % (label, prev, _l1_eff(hit))))
+            kept += 1
+            continue
+        verdict = hit.get("verdict")
+        eff = str(hit.get("evidence") or "").strip()
+        if eff.startswith(tag):
+            eff = eff.split(": ", 1)[-1]  # the line's own tag repeats below
+        eff = _l1_ws(eff)
+        if len(eff) > cap:
+            eff = eff[:cap].rstrip() + "…"
+        if verdict == "mutated":
+            head = ("L2 acts [l1]: the control acts through its own "
+                    "affordance — the wire answers on the engine's op")
+        elif verdict == "dialog":
+            head = ("L2 acts [l1]: the dialog opens — the dialog's depth is "
+                    "the dialog campaigns' scope")
+        elif verdict == "session-state":
+            head = ("L2 acts [l1]: the op answered in UI state — the quoted "
+                    "UI-state reason")
+        else:
+            row.setdefault("evidence", []).append(_l1_ws(
+                "l1 reprobe, verdict %r (level kept L%d; %s): %s"
+                % (verdict, prev, label, eff)))
+            kept += 1
+            continue
+        row["level"] = 2
+        row.setdefault("evidence", []).append(
+            _l1_ws("%s (%s): %s" % (head, label, eff)))
+        print("  l1 reprobe: %s promoted L%d→L2 (verdict=%s — the wired "
+              "affordance acts on the fixed dist)" % (fid, prev, verdict))
+        promoted += 1
+    return promoted, kept
+
+
+def _merge_l1(results, tag, label, cap=460):
+    """THE RE-TIER PASS (X1-LEDGER): the roadmap's ledger policy —
+    L1-with-reason is not terminal. Every row still at L1 leaves the tier on
+    its measured verdict: an act verdict promotes to L2 (the quoted
+    evidence), a deferral verdict retires honestly to L4 (the quoted
+    equality / absent selector / constraint — evidence preserved, the row's
+    older lines stay). L1→L4 is a retirement, not a demotion. Returns
+    (acts_l2, deferred_l4, stayed, kept_other)."""
+    acts_l2 = deferred_l4 = stayed = kept_other = 0
+    for fid, hit in sorted(results.items()):
+        if tag not in str(hit.get("via") or ""):
+            continue  # provenance gate: an untagged entry is not this probe's
+        if fid.startswith("control."):
+            continue  # the controls prove the LANE, not a ledger row
+        row = ledger.get(fid)
+        if row is None:
+            continue
+        prev = row.get("level")
+        if prev != 1:
+            # the promotion pass already moved the wired rows off L1 (the
+            # reprobe supersedes their pre-wire verdicts), and a row at L2+
+            # is never demoted by a re-tier
+            kept_other += 1
+            continue
+        verdict = hit.get("verdict")
+        eff = _l1_eff(hit, cap)
+        if verdict in ("mutated", "dialog", "session-state"):
+            head = {
+                "mutated": "L2 acts [l1]: the control acts through its own "
+                           "affordance",
+                "dialog": "L2 acts [l1]: the dialog opens — the dialog's "
+                          "depth is the dialog campaigns' scope",
+                "session-state": "L2 acts [l1]: the op answered in UI state",
+            }[verdict]
+            row["level"] = 2
+            row.setdefault("evidence", []).append(
+                _l1_ws("%s (%s): %s" % (head, label, eff)))
+            acts_l2 += 1
+        elif verdict == "probe-invisible":
+            if hit.get("acts"):
+                # the act is quoted (the control fired) — the constraint is
+                # the census's, not the control's; the feature ships
+                row["level"] = 2
+                row.setdefault("evidence", []).append(_l1_ws(
+                    "L2 acts [l1]: the constraint is the census's, not the "
+                    "control's — the headless census cannot observe the "
+                    "effect; the feature ships (%s): %s" % (label, eff)))
+                acts_l2 += 1
+            else:
+                row["level"] = 4
+                row.setdefault("evidence", []).append(_l1_ws(
+                    "L4 deferred [l1]: the census cannot observe the effect "
+                    "and the run quotes no act (%s): %s" % (label, eff)))
+                deferred_l4 += 1
+        elif verdict == "noop":
+            row["level"] = 4
+            row.setdefault("evidence", []).append(_l1_ws(
+                "L4 deferred [l1]: the control exists but produces no "
+                "measured change (%s): %s" % (label, eff)))
+            deferred_l4 += 1
+        elif verdict == "unshipped":
+            row["level"] = 4
+            row.setdefault("evidence", []).append(_l1_ws(
+                "L4 deferred [l1]: the control does not exist in this "
+                "build (%s): %s" % (label, eff)))
+            deferred_l4 += 1
+        else:
+            row.setdefault("evidence", []).append(_l1_ws(
+                "l1 merge, unrecognised verdict %r (level kept L1; %s)"
+                % (verdict, label)))
+            stayed += 1
+    return acts_l2, deferred_l4, stayed, kept_other
+
+
+_rpacts = _load_acts(HERE / "../census/census-l1-reprobe.json",
+                     "wo-l1-wire reprobe", "census-l1-reprobe.cjs")
+_l1_promoted, _rp_kept = _merge_l1_reprobe(_rpacts, "wo-l1-wire reprobe",
+                                           _L1_RP_LABEL)
+_l1acts = _load_acts(HERE / "../census/census-l1-acts.json",
+                     "wo-l1-wire measure", "census-l1-acts.cjs")
+(_l1_to_l2, _l1_to_l4, _l1_unknown, _l1_kept) = _merge_l1(
+    _l1acts, "wo-l1-wire measure", _L1_LABEL)
+_l1_left = sorted(fid for fid, r in ledger.items() if r.get("level") == 1)
+print("  L1 terminal merge (wo-l1-close): %d wired rows promoted by the "
+      "reprobe (%d already covered), %d act verdicts promoted L1→L2, %d "
+      "deferrals retired L1→L4 with the quoted evidence (the won't-ship/"
+      "deferred catalog — the roadmap's seed for X4/X5), %d rows at L2+ "
+      "untouched (never a demotion), %d unrecognised verdicts"
+      % (_l1_promoted, _rp_kept, _l1_to_l2, _l1_to_l4, _l1_kept, _l1_unknown))
+if _l1_left:
+    print("  L1 terminal merge: %d row(s) REMAIN at L1 — named, never faked:"
+          % len(_l1_left))
+    for _fid in _l1_left:
+        _vh = _l1acts.get(_fid) or {}
+        print("    L1 remaining: %s — verdict %r (%s)"
+              % (_fid, _vh.get("verdict"),
+                 _l1_ws(_vh.get("register"))[:200] or "no register quoted"))
+
 # ------------------------------------------------------- totals-truth (fixed)
 # X-CTX2-LEDGER: aggregate from the FINAL ledger — after every merge — so the
 # `totals` field equals the row scan exactly (the pre-acts-merge snapshot

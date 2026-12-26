@@ -2024,3 +2024,122 @@ before diffing.
   icon span — read `.caption`; (d) a transition counter must take the sample OBJECTS, not the
   pre-mapped strings (cost one run: 0× sampled vs 1× observed); (e) switch A's ribbon back to
   `#tab-home` before comparing caret paths across pages.
+## L1 closes (wo-l1-close, 2026-12-24)
+
+The L1 tier's terminal: **L1 = 0**. The 192 rows the X1-WIRE campaign left at
+L1 are each landed on their measured verdict by two dedicated merge passes in
+`ledger/build.py` (the chart3/ctx2/persist/backclose pattern — a dedicated
+merge per artifact, inserted after the backclose merge, before the
+totals-truth block, so the `totals` field equals the row scan):
+
+- **THE PROMOTION PASS** — `census-l1-reprobe.json`, the wired rows' fresh
+  acts on the FIXED X1-WIRE dist (X1-REPROBE), provenance-gated on via
+  `wo-l1-wire reprobe`: verdict `mutated` → L2 ("the control acts through its
+  own affordance"), `dialog` → L2 ("the dialog opens — the dialog's depth is
+  the dialog campaigns' scope"), `session-state` → L2 with the quoted
+  UI-state reason. **L3 is not this campaign's scope** — persistence needs
+  the round-trip walks; nothing promotes to L3 here.
+- **THE RE-TIER PASS** — `census-l1-acts.json` (X1-MEASURE, the 192-row
+  verdict profile), applied to EVERY row still at L1 (the roadmap's ledger
+  policy: L1-with-reason is not terminal): act verdicts promote to L2 with
+  the quoted evidence; deferral verdicts retire honestly to L4 —
+  `noop` → "L4 deferred [l1]: the control exists but produces no measured
+  change" (the quoted equality), `unshipped` → "L4 deferred [l1]: the control
+  does not exist in this build" (the quoted absent selector),
+  `probe-invisible` WITHOUT a quoted act → L4 with the quoted constraint.
+  The re-tier is NOT a demotion: L1→L4 is honest retirement with evidence,
+  and the row's older evidence lines are preserved (the stale-evidence check
+  enforces it).
+
+### The wired rows — the reprobe's promotions (3)
+
+The X1-WIRE dist fixed what X1-MEASURE measured on the pre-wire build; the
+reprobe supersedes those stale verdicts (the artifact's own `staleMeasure`
+names them), and the re-tier's `level != 1` gate can never retire them:
+
+| row | reprobe verdict | act | landed |
+|---|---|---|---|
+| `ctx.undo` | mutated | real right-click → ctx-menu [undo] after a Ctrl+B bold — the model reverts to baseline | L2 |
+| `ctx.redo` | mutated | ctx-menu [redo] — the bold delta re-applied | L2 |
+| `file.find-ctrl-f` | dialog | Ctrl+F through #ime-bridge — #dialog-search OPEN ('Find'), status 'find ok (0 of 0)' | L2 |
+
+Each had measured `unshipped`/`noop` pre-wire; the wire added the affordance
+and it now answers. The reprobe's control (`control.bold-ctrl-b`, Ctrl+B
+MUST mutate) frames the run and proves the keydown lane.
+
+### The acts promotions — 45 rows L1→L2 (verdict profile of the 192)
+
+- **mutated → L2 (5)**: pagenumber-dialog.l4, bring-forward, send-backward, add-comment, track-changes
+- **dialog → L2 (22)**: image-dialog.l4, table-dialog.l4, dlg-menu-item-more-colors, field, image, chatbot, summarization, translation, normal, background-plugins, mendeley, ocr, plugin-manager, speech, speech-input, translator, youtube, zotero, add-text, bookmark, grammar-spelling, thesaurus
+- **session-state → L2 (15)**: the op answered in UI state only — the active
+  tab moved / aria moved, model byte-identical (the quoted UI-state reason
+  rides on each row): home, nonprinting-characters-ctrl-shift-8, select-all-ctrl-a, editselectall, zoom100, btn-doc-spell, btn-zoom-down, btn-zoom-topage, btn-zoom-towidth, btn-zoom-up, dark-document, fit-to-page, fit-to-width, multiple-pages, zoom-to-100
+- **probe-invisible WITH a quoted act → L2 (3)**: the clipboard class — the
+  control fires, the constraint is the census's, not the control's (headless
+  cannot read navigator.clipboard), the feature ships: copy, paste, cut-ctrl-x
+
+### The named deferral register — 144 rows retired L1→L4 (the X4/X5 seed)
+
+Every line quotes its measurement: noop rows quote the equality (status
+pre = post, woProbe('model') seed = post bytes, 0 changed paths); unshipped
+rows quote the absent selector (0 hits for the pattern, N visible controls
+scanned). This IS the won't-ship/deferred catalog now — the completion
+roadmap's seed for X4/X5.
+
+**noop — the control exists but produces no measured change (53):**
+- chart: gridlines, update-data
+- ctx: center, chart.datatable, cut, distribute-columns, distribute-horizontally, distribute-rows, distribute-vertically, edit-data, left, merge-shapes, print-selection, right, square, tight
+- file: copy-ctrl-insert, copy-style-ctrl-alt-c, download-as, paste-ctrl-v, protect, save
+- headerfooter: close
+- insert: eraser, select, text-from-file
+- macros: dlg-macros, macros
+- other: create-ai-assistant
+- page: align, group, merge-shapes
+- shortcut: addnewrow, equationchangealignmentleft, equationchangealignmentright, inserttab, mixedindent, mixedunindent, movetonextcell, movetonextpage, movetonextrow, movetopreviouscell, movetopreviouspage, movetopreviousrow, movetostartnextpage, movetostartpreviouspage, opencontextmenu, pasteformat, selecttobeginnextpage, selecttobeginpreviouspage, startindent, startunindent
+- view: pause-recording
+
+**unshipped — the control does not exist in this build (91):**
+- ctx: actual-size, add-to-dictionary, adjust-list-indents, align-bottom, align-middle, align-top, behind-text, bottom, bullets-and-numbering, cell, cells, clear-field, column, column-left, column-right, content-control-settings, continue-numbering, convert-to-shape, copy-hyperlink-address, create-new-style, crop, drop-cap-settings, edit-field, edit-link, edit-object, edit-points, edit-wrap-boundary, equation-settings, follow-move, frame-advanced-settings, group, horizontal, ignore, ignore-all, in-front-of-text, merge-cells, middle, remove-content-control, remove-link, replace-image, resize-to-cell, rotate, rotate-text-down, rotate-text-up, row, row-above, row-below, save-as-picture, select, set-numbering-value, several-rows-columns, spellcheck, split-cell, start-new-list, table-advanced-settings, table-of-contents-settings, text-alignment, text-direction, through, toggle-field-codes, top, ungroup, update-1-style, update-entire-table, update-field, update-page-numbers-only, update-table-of-contents
+- file: ai, editing, suggest-a-feature
+- insert: insert-column-break, insert-spreadsheet
+- page: left, right
+- shortcut: closefile, closemenu, copyformat, insertequation, littlemoveobjectdown, littlemoveobjectleft, littlemoveobjectright, littlemoveobjectup, opencommentfield, openexistingfile, openhelpmenu, specialoptionskeeptextonly, speechworker, updatefields
+- statusbar: status-btn-multiple-pages
+- table: draw-table, erase-table
+
+### Numbers
+
+544 rows kept, L0 = 0, **L1 192 → 0**, L2 139 → 187, L3 172 (no drops — the
+chart 17 guard holds), L4 41 → 185. 192 rows carry `wo-l1-wire` evidence.
+Rebuild deterministic same-day: run 1 ≡ run 2 byte-identical — ledger sha256
+`c55a265a1f0993876c7caedbc9208d1c03e409cd2e4e184d8ae9fdf3b76d8868` (both runs), LEDGER-REPORT.md sha256 `047bf375ecc55f2fb38adbf22b7e1cac632c8082a7c5b64d5a4df3dc8cb556c1` (both runs); the 47
+level-kept rows that differ from the prior committed ledger are the
+pre-existing `date.today()` prod-bundle re-stamp (same deploy shas, new
+date), not a measurement change. Checks: coverage-check / test-no-parked /
+stale-evidence all green; totals field == row scan after the pass.
+
+### Traps for the next campaign
+
+1. **The re-tier must run AFTER the promotion pass and gate on
+   `level != 1`** — the wired rows' acts verdicts are stale pre-wire
+   (`ctx.undo`/`ctx.redo` measured `unshipped`, `file.find-ctrl-f` measured
+   `noop`); re-tiering before the reprobe would retire rows the fixed dist
+   proves act. The level gate makes supersession structural, not ordered by
+   luck.
+2. **L4 here is a RETIREMENT tier for this campaign's L1 leftovers, not the
+   dialog-parity fidelity tier** — the two L4 populations coexist (41
+   fidelity rows + 144 deferred rows). Do not "reconcile" them into one
+   meaning; the evidence line (`L4 deferred [l1]:`) is the discriminator.
+3. **The word "parked" never appears** — build.py's PKG-001 guard hard-fails
+   any ledger containing it; the deferral register says "deferred".
+4. **`probe-invisible` with a quoted act is an L2, not an L4** — the clipboard
+   trio ships and works in a real browser; the headless probe just cannot
+   quote the effect. Without the `hit.get("acts")` gate the trio would have
+   been retired dishonestly.
+5. **The reprobe line quotes the entry's own narrative** (supersession
+   included — "the X1-MEASURE verdict for this row was noop … the wire
+   dispatched ops::find_replace's `find`"), capped at 700; the acts lines
+   quote the structured capture (acts, status pre→post, model bytes, absent
+   pattern, register), capped at 460 — long enough to carry the quoted
+   evidence, short enough to stay one line.
+
