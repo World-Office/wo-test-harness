@@ -300,9 +300,12 @@ const shapesInfo = () => page.evaluate(() => {
   if (fixtureName && !fs.existsSync(path.join(DIST, fixtureName)))
     fs.copyFileSync(fixture, path.join(DIST, fixtureName));
 
-  const ROWS_RUN = ONLY.length ? WALK.filter((r) => ONLY.includes(r.key) || r.key.startsWith("control.")) : WALK;
+  const CONTROL_ROWS = ROWS.filter((r) => r.key.startsWith("control."));
+  const ROWS_RUN = ONLY.length
+    ? [...CONTROL_ROWS, ...WALK.filter((r) => ONLY.includes(r.key))]
+    : [...CONTROL_ROWS, ...WALK];
   const DEFERS_RUN = ONLY.length ? deferKeys.filter((k) => ONLY.includes(k)) : deferKeys;
-  console.log("l2-acts: ledger L2 non-shortcut = " + ledgerL2.length + " rows; walk table " + WALK.length + " + defer-x3 " + DEFERS_RUN.length + " (missing defs " + missingDefs.length + "); running " + ROWS_RUN.length);
+  console.log("l2-acts: ledger L2 non-shortcut = " + ledgerL2.length + " rows; walk table " + WALK.length + " + " + CONTROL_ROWS.length + " controls + defer-x3 " + DEFERS_RUN.length + " (missing defs " + missingDefs.length + "); running " + ROWS_RUN.length);
 
   // ── 2. serve dist/ statically on a PICKED port (killed before we return) ───────────────
   const port = PINNED_PORT || await new Promise((res) => {
@@ -550,7 +553,7 @@ const shapesInfo = () => page.evaluate(() => {
       const diffSummary = changed.length > 6
         ? changed.slice(0, 6).map((p) => p.path).join(", ") + ", … (+" + (changed.length - 6) + " more)"
         : changed.map((p) => p.path).join(", ");
-      const laneWords = "THEN the save lane (the app's own module: serialize_document(handle " + sv.handle + ", " + sv.ms + " ms, " + sv.bytes.length + " B, sha " + sha256(sv.bytes) + ", zip magic=" + sv.zipMagic + ", parts " + sv.pkg.parts + (pkgHas ? ", carries " + pkgHas : "") + "; the save left the canvas " + (sv.seamIsRead ? "bitmap-identical — a pure read" : "CHANGED?!") + ") → ?doc=" + sv.name + " reboot (status '" + s2.s + "')";
+      const laneWords = "THEN the save lane (the app's own module: serialize_document(handle " + sv.handle + ", " + sv.ms + " ms, " + sv.bytes.length + " B, sha " + T.sha256(sv.bytes) + ", zip magic=" + sv.zipMagic + ", parts " + sv.pkg.parts + (pkgHas ? ", carries " + pkgHas : "") + "; the save left the canvas " + (sv.seamIsRead ? "bitmap-identical — a pure read" : "CHANGED?!") + ") → ?doc=" + sv.name + " reboot (status '" + s2.s + "')";
       const noiseWords = (noise.markerRunFmtExcluded ? "; " + noise.markerRunFmtExcluded + " formatting path(s) on zero-width MARKER runs excluded as representation" : "") +
         (noise.rawShadowDiffCount ? "; " + noise.rawShadowDiffCount + " raw-shadow path(s) (typed twins) recorded, not verdicts" : "") +
         (noise.rawSemanticallyEqual.length ? "; " + noise.rawSemanticallyEqual.length + " raw XML path(s) equal modulo r:id/attribute order" : "");
@@ -573,7 +576,7 @@ const shapesInfo = () => page.evaluate(() => {
         diff: { changed: changed.length, lost: lostPaths.length, keys: changed.slice(0, 12).map((p) => ({ path: p.path, before: p.before, after: p.after })),
           lostDetail: lostPaths.slice(0, 8).map((p) => ({ path: p.path, preSave: p.preSave, reloaded: p.reloaded })),
           blocks: { seed: T.countBlocks(fSeed.flat), post: T.countBlocks(fPost.flat), reloaded: T.countBlocks(fReload ? fReload.flat : null) }, normalized: noise },
-        saved: { name: sv.name, bytes: sv.bytes.length, sha256: sha256(sv.bytes), ms: sv.ms, handle: sv.handle, seamIsRead: sv.seamIsRead, zipMagic: sv.zipMagic, package: sv.pkg },
+        saved: { name: sv.name, bytes: sv.bytes.length, sha256: T.sha256(sv.bytes), ms: sv.ms, handle: sv.handle, seamIsRead: sv.seamIsRead, zipMagic: sv.zipMagic, package: sv.pkg },
         acts: rec.acts, tabs: rec.tabs, ctx: rec.ctx, absent: rec.absent,
         ms: Date.now() - t0,
         evidence: cut(evidence, 1400) });
