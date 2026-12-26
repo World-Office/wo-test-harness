@@ -4262,6 +4262,172 @@ if _l2_left:
     for _fid in _l2_left:
         print("    L2 reasonless: %s" % _fid)
 
+# ------------------------------------------------- shape merge (X3-LEDGER)
+# The X3 probe's truth → the ledger's truth — the still-lost register empties.
+# The probe (wo-shape-wire probe, census-shape-acts.cjs) walked the two
+# defer-x3 rows through the editor's own save→reboot on the merged dist:
+#   * verdict survives — insert.shape promotes L2→L3 ("L3 persists [shape]:
+#     the shape survives the docx save+reboot — kind+geometry quoted from
+#     census-shape-acts.json");
+#   * verdict lost — insert.smartart retires to L4 ("L4 deferred [shape]:
+#     the diagram model + layout engine is a product of its own; the
+#     measured drop is quoted — the register keeps the diff"): the honest
+#     deferral of a product-sized engine (OO's diagram data model + layout
+#     engine), named, never faked.
+# Placed AFTER the L2 terminal merge so the defer-x3 routing lines are
+# superseded at the latest-evidence position (the stale-evidence check reads
+# only the LATEST entry). NEVER demotes; skips control.* (the control proves
+# the LANE, not a ledger row).
+_SHAPE_LABEL = ("wo-shape-wire probe census-shape-acts artifact, "
+                "local leptos build (X3-WIRE dist)")
+_shpath = HERE / "../census/census-shape-acts.json"
+if not _shpath.exists():
+    raise SystemExit("ledger: %s is missing — the wo-shape-wire probe "
+                     "artifact is a committed measurement the ledger's shape "
+                     "merge is built from; restore it (git checkout "
+                     "census/census/census-shape-acts.json) or re-run "
+                     "census/census/census-shape-acts.cjs" % _shpath)
+_sh_doc = json.load(open(_shpath))
+_shacts = _sh_doc.get("results") or {}
+
+
+def _shape_fields_quote(fields):
+    """Kind + geometry + anchored position + fill/wrap, one shape per clause
+    — the quoted fields the probe's verdictRule pins (selected excluded BY
+    NAME as view state — the gate's rule)."""
+    parts = []
+    for s in fields or []:
+        fl = s.get("float") or {}
+        parts.append("%s %sx%s EMU, float %s/%s/%s, fill %s, wrap %s" % (
+            s.get("type"), s.get("w"), s.get("h"),
+            fl.get("a"), fl.get("x"), fl.get("y"),
+            _q(s.get("fill")), _q(s.get("wrap"))))
+    return "; ".join(parts)
+
+
+def _shape_kinds(fields):
+    """'3 roundRect + 1 group' — the shape census of a walk's preSave tree."""
+    kinds = defaultdict(int)
+    for s in fields or []:
+        kinds[s.get("type") or "?"] += 1
+    return " + ".join("%d %s" % (n, t) for t, n in sorted(kinds.items()))
+
+
+def _merge_shape(results, tag, label):
+    """The shape merge (X3-LEDGER). Returns (promoted_l3, retired_l4,
+    kept_other, moved). Promotes insert.shape L2→L3 on the quoted
+    persistence; retires insert.smartart L2→L4 with the drop diff quoted
+    verbatim; NEVER demotes; leaves every other row alone."""
+    up3 = up4 = kept = 0
+    moved = []
+    for fid, hit in sorted(results.items()):
+        if tag not in str(hit.get("via") or ""):
+            continue  # provenance gate: an untagged entry is not this probe's
+        if fid.startswith("control."):
+            continue  # the controls prove the LANE, not a ledger row
+        row = ledger.get(fid)
+        if row is None:
+            continue
+        verdict = hit.get("verdict")
+        prev = row.get("level")
+        sf = hit.get("shapeFields") or {}
+        saved = hit.get("saved") or {}
+        if verdict == "survives" and sf.get("equal"):
+            pre = sf.get("preSave") or []
+            eff = ("%d shape(s) re-read EQUAL on the rebooted model — %s; "
+                   "the package carries %s <wp:anchor>/<wps:wsp> (the "
+                   "generated shape drawing reaches the docx; save %s B "
+                   "sha %s)" % (len(pre), _shape_fields_quote(pre),
+                                saved.get("anchors"), saved.get("bytes"),
+                                saved.get("sha256")))
+            row["level"] = max(prev, 3)
+            row.setdefault("evidence", []).append(_l1_ws(
+                "L3 persists [shape]: the shape survives the docx save+reboot "
+                "— kind+geometry quoted from census-shape-acts.json (%s): %s"
+                % (label, eff)))
+            print("  shape merge: %s L%d→L3 (verdict=survives, fields equal — "
+                  "the shape survives the save+reboot)" % (fid, prev))
+            up3 += 1
+            moved.append(fid)
+        elif verdict == "lost":
+            d = hit.get("diff") or {}
+            det = d.get("lostDetail") or []
+            shown = "; ".join('%s: %s → %s' % (p.get("path"),
+                                               _q(p.get("preSave")),
+                                               _q(p.get("postReboot")))
+                              for p in det[:6])
+            if len(det) > 6:
+                shown += "; (+%d more)" % (len(det) - 6)
+            eff = ("%d of %d changed path(s) dropped on the save→reboot — "
+                   "THE DROP DIFF: %s; the %d shapes (%s) DO reach the "
+                   "package (%s <wp:anchor>/<%s wps:wsp>) and round-trip as "
+                   "shapes — what drops is the group's member bindings (the "
+                   "diagram reloads as loose shapes, no longer one unit)"
+                   % (d.get("lost", len(det)), d.get("changed", len(det)),
+                      shown, len(sf.get("preSave") or []),
+                      _shape_kinds(sf.get("preSave")), saved.get("anchors"),
+                      saved.get("wpsWsp")))
+            row["level"] = max(prev, 4)
+            row.setdefault("evidence", []).append(_l1_ws(
+                "L4 deferred [shape]: the diagram model + layout engine is a "
+                "product of its own (OO's diagram data model + layout engine "
+                "— a product-sized engine, named here, never faked); the "
+                "measured drop is quoted — the register keeps the diff (%s): "
+                "%s" % (label, eff)))
+            print("  shape merge: %s L%d→L4 (verdict=lost — the honest "
+                  "deferral of the diagram engine; the drop diff quoted, "
+                  "the register keeps it)" % (fid, prev))
+            up4 += 1
+            moved.append(fid)
+        else:
+            row.setdefault("evidence", []).append(_l1_ws(
+                "shape probe, unrecognised verdict %r (level kept L%d; %s)"
+                % (verdict, prev, label)))
+            kept += 1
+    return up3, up4, kept, moved
+
+
+_sh_chart_before = sum(1 for r in ledger.values()
+                       if str(r.get("feature", "")).startswith("chart.")
+                       and r.get("level") == 3)
+_sh_promoted, _sh_l4, _sh_kept, _sh_moved = _merge_shape(
+    _shacts, "wo-shape-wire probe", _SHAPE_LABEL)
+_sh_chart_after = sum(1 for r in ledger.values()
+                      if str(r.get("feature", "")).startswith("chart.")
+                      and r.get("level") == 3)
+# THE honesty bar (never promote on stale provenance): insert.shape must have
+# measured survives-with-equal-fields on this artifact — if the probe ever
+# contradicts the WIRE gate, the build fails HERE, not at the acceptance gate.
+_sh_row = ledger.get("insert.shape")
+if _sh_row is None or _sh_row.get("level") != 3 \
+        or not any("wo-shape-wire" in str(e)
+                   for e in (_sh_row.get("evidence") or [])):
+    raise SystemExit("ledger: the shape merge did not land insert.shape at "
+                     "L3 on wo-shape-wire provenance — the probe contradicts "
+                     "the WIRE gate; STOP and report the measured divergence, "
+                     "never promote on stale provenance")
+if set(_sh_moved) - {"insert.shape", "insert.smartart"}:
+    raise SystemExit("ledger: the shape merge moved unexpected row(s) %s — "
+                     "the still-lost register is insert.shape/insert.smartart "
+                     "only; extend the merge with a rule for the new rows "
+                     "instead of silently moving them"
+                     % sorted(set(_sh_moved) - {"insert.shape",
+                                                "insert.smartart"}))
+if _sh_chart_before != _sh_chart_after:
+    raise SystemExit("ledger: the shape merge moved a chart row (%d→%d chart "
+                     "L3) — out of scope, the chart 17 guard is load-bearing"
+                     % (_sh_chart_before, _sh_chart_after))
+print("  shape merge (wo-shape-wire probe, the still-lost register empties): "
+      "%d row promoted L2→L3 (insert.shape — the shape survives the docx "
+      "save+reboot, kind+geometry quoted), %d row retired L2→L4 (insert."
+      "smartart — the diagram model + layout engine deferred, the drop diff "
+      "quoted verbatim: shapes[3].members[0..2] pre-save 0/1/2 → post-reboot "
+      "null), %d unrecognised verdict kept; chart L3 %d→%d (untouched — the "
+      "17 guard holds); the X2 'lost' rows in census-l2-acts.json are page."
+      "bring-forward/page.send-backward — OTHER rows, already superseded at "
+      "L3 by the X2-WIRE reprobe, their deferral quotes stand"
+      % (_sh_promoted, _sh_l4, _sh_kept, _sh_chart_before, _sh_chart_after))
+
 # ------------------------------------------------------- totals-truth (fixed)
 # X-CTX2-LEDGER: aggregate from the FINAL ledger — after every merge — so the
 # `totals` field equals the row scan exactly (the pre-acts-merge snapshot

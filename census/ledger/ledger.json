@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-26T14:08:19.628471",
+ "generated": "2026-12-26T16:55:17.072246",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -11,9 +11,9 @@
  "totals": {
   "L0": 0,
   "L1": 0,
-  "L2": 181,
-  "L3": 178,
-  "L4": 185
+  "L2": 179,
+  "L3": 179,
+  "L4": 186
  },
  "features": [
   {
@@ -1194,12 +1194,13 @@
     "match": "insert-shape",
     "where": "tab:insert"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (contract PASS): insert.shape asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-shape' (label 'Form (Shape)') on tab:insert replaces retired React selector 'insertObject' — the prior evidence ('L2 acts (contract PASS): insert.shape asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented serializer gap (level L1→L2 — the mutation is real and the row honestly earns the acts tier; wo-backclose-wire census-backclose-acts artifact, local leptos build; the honest false — the mutation is real pre-save and gone on the reload; a NAMED FOLLOW-UP for the serializer campaign via the still-lost register in knowledge/GATES.md, measured and recorded, never fixed here): 12 of 12 changed path(s) dropped on the save→reload: shapes[/]: never written on the reload (0); shapes[0].fill: \"2E74B5\" → null; shapes[0].float.align: \"left\" → null; shapes[0].float.offset_x: 0 → null; shapes[0].float.offset_y: 300000 → null; shapes[0].height_emu: 762000 → null; (+2 more)",
-    "defer-x3 (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the row's round-trip is the X3 campaign's scope — the shape part: the docx serializer lacks the shape parts (the X3 campaign's scope — insert.shape seeds and round-trips shapes there; judged there, not here) (no walk on this lane, no verdict on the serializer's behalf)"
+    "defer-x3 (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the row's round-trip is the X3 campaign's scope — the shape part: the docx serializer lacks the shape parts (the X3 campaign's scope — insert.shape seeds and round-trips shapes there; judged there, not here) (no walk on this lane, no verdict on the serializer's behalf)",
+    "L3 persists [shape]: the shape survives the docx save+reboot — kind+geometry quoted from census-shape-acts.json (wo-shape-wire probe census-shape-acts artifact, local leptos build (X3-WIRE dist)): 1 shape(s) re-read EQUAL on the rebooted model — rect 1143000x762000 EMU, float left/0/300000, fill \"2E74B5\", wrap \"square\"; the package carries 1 <wp:anchor>/<wps:wsp> (the generated shape drawing reaches the docx; save 8057 B sha 07f84595eaf15ea2)"
    ]
   },
   {
@@ -1217,12 +1218,13 @@
     "match": "insert-smart-art",
     "where": "tab:insert"
    },
-   "level": 2,
+   "level": 4,
    "evidence": [
     "L2 acts (contract PASS): insert.smartart asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-smart-art' (label 'SmartArt') on tab:insert replaces retired React selector 'btn-smartart' — the prior evidence ('L2 acts (contract PASS): insert.smartart asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented serializer gap (level L1→L2 — the mutation is real and the row honestly earns the acts tier; wo-backclose-wire census-backclose-acts artifact, local leptos build; the honest false — the mutation is real pre-save and gone on the reload; a NAMED FOLLOW-UP for the serializer campaign via the still-lost register in knowledge/GATES.md, measured and recorded, never fixed here): 199 of 199 changed path(s) dropped on the save→reload: shapes[/]: never written on the reload (0); shapes[0].fill: \"2E74B5\" → null; shapes[0].float.align: \"left\" → null; shapes[0].float.offset_x: 0 → null; shapes[0].float.offset_y: 0 → null; shapes[0].height_emu: 200000 → null; (+2 more)",
-    "defer-x3 (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the row's round-trip is the X3 campaign's scope — the smartart part: the docx serializer lacks the shape/diagram parts (the X3 campaign's scope — insert.smartart round-trips there; judged there, not here) (no walk on this lane, no verdict on the serializer's behalf)"
+    "defer-x3 (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the row's round-trip is the X3 campaign's scope — the smartart part: the docx serializer lacks the shape/diagram parts (the X3 campaign's scope — insert.smartart round-trips there; judged there, not here) (no walk on this lane, no verdict on the serializer's behalf)",
+    "L4 deferred [shape]: the diagram model + layout engine is a product of its own (OO's diagram data model + layout engine — a product-sized engine, named here, never faked); the measured drop is quoted — the register keeps the diff (wo-shape-wire probe census-shape-acts artifact, local leptos build (X3-WIRE dist)): 3 of 195 changed path(s) dropped on the save→reboot — THE DROP DIFF: shapes[3].members[0]: 0 → null; shapes[3].members[1]: 1 → null; shapes[3].members[2]: 2 → null; the 4 shapes (1 group + 3 roundRect) DO reach the package (4 <wp:anchor>/<4 wps:wsp>) and round-trip as shapes — what drops is the group's member bindings (the diagram reloads as loose shapes, no longer one unit)"
    ]
   },
   {
