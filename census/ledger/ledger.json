@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-26T10:47:43.298966",
+ "generated": "2026-12-26T14:08:19.628471",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -11,8 +11,8 @@
  "totals": {
   "L0": 0,
   "L1": 0,
-  "L2": 187,
-  "L3": 172,
+  "L2": 181,
+  "L3": 178,
   "L4": 185
  },
  "features": [
@@ -35,7 +35,8 @@
    "evidence": [
     "L2 acts (contract PASS): file.file asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-file' (label 'File') on ribbon-tabs replaces retired React selector 'btn-textfile' — the prior evidence ('L2 acts (contract PASS): file.file asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
-    "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; — status 'ready' → 'ready'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → file. Verdict DIALOG — the affordance opened its surface (tab:file). Note: the File tab IS the row's surface — the backstage opens (file-open/file-save/file-export)."
+    "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; — status 'ready' → 'ready'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → file. Verdict DIALOG — the affordance opened its surface (tab:file). Note: the File tab IS the row's surface — the backstage opens (file-open/file-save/file-export).",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: tab/backstage navigation (the tab move is view state; the model untouched)"
    ]
   },
   {
@@ -59,7 +60,8 @@
     "L2 acts (contract PASS): file.home asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-home' (label 'Home') on ribbon-tabs replaces retired React selector 'tab:home' — the prior evidence ('WO backstage open/new/history panes cover recents…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "measured noop (level kept L1; wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; — status 'ready' → 'ready'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → home. Verdict NOOP — no document delta (the affordance ran without writing the model).",
-    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): the row's own affordance drove the op; status 'ready' → 'ready'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the active tab moved file → home; woProbe('model') BYTE-IDENTICAL across the op)"
+    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): the row's own affordance drove the op; status 'ready' → 'ready'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the active tab moved file → home; woProbe('model') BYTE-IDENTICAL across the op)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: tab/backstage navigation (the tab move is view state; the model untouched)"
    ]
   },
   {
@@ -102,7 +104,8 @@
    "level": 2,
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-draw' (label 'Draw') on ribbon-tabs replaces retired React selector 'toggleInk'",
-    "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; — status 'ready' → 'ready'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → draw. Verdict DIALOG — the affordance opened its surface (tab:draw)."
+    "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; — status 'ready' → 'ready'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → draw. Verdict DIALOG — the affordance opened its surface (tab:draw).",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: tab/backstage navigation (the tab move is view state; the model untouched)"
    ]
   },
   {
@@ -125,7 +128,8 @@
     "WO Layout tab (margins/orientation/size/columns) + page-setup-dialog",
     "L2 acts (contract PASS): file.layout asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-layout' (label 'Layout') on ribbon-tabs replaces retired React selector 'tab:layout' — the prior evidence ('WO Layout tab (margins/orientation/size/columns) + page-setup-dialog…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
-    "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; — status 'ready' → 'ready'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → layout. Verdict DIALOG — the affordance opened its surface (tab:layout)."
+    "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; — status 'ready' → 'ready'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → layout. Verdict DIALOG — the affordance opened its surface (tab:layout).",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: tab/backstage navigation (the tab move is view state; the model untouched)"
    ]
   },
   {
@@ -148,7 +152,8 @@
     "WO References tab (TOC/footnotes/endnotes/captions/crossrefs)",
     "L2 acts (contract PASS): file.references asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-references' (label 'References') on ribbon-tabs replaces retired React selector 'tab:references' — the prior evidence ('WO References tab (TOC/footnotes/endnotes/captions/crossrefs)…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
-    "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; — status 'ready' → 'ready'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → references. Verdict DIALOG — the affordance opened its surface (tab:references)."
+    "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; — status 'ready' → 'ready'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → references. Verdict DIALOG — the affordance opened its surface (tab:references).",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: tab/backstage navigation (the tab move is view state; the model untouched)"
    ]
   },
   {
@@ -171,7 +176,8 @@
     "WO Collaboration tab (co-editing/track-changes/chat/compare)",
     "L2 acts (contract PASS): file.collaboration asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-collaboration' (label 'Collaboration') on ribbon-tabs replaces retired React selector 'tab:collaboration' — the prior evidence ('WO Collaboration tab (co-editing/track-changes/chat/compare)…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
-    "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; — status 'ready' → 'ready'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → collaboration. Verdict DIALOG — the affordance opened its surface (tab:collaboration)."
+    "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; — status 'ready' → 'ready'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → collaboration. Verdict DIALOG — the affordance opened its surface (tab:collaboration).",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: tab/backstage navigation (the tab move is view state; the model untouched)"
    ]
   },
   {
@@ -192,7 +198,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (live probe ?): cmd:protectDialog mutated #editor DOM: DIV",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: tab/backstage navigation (the tab move is view state; the model untouched)"
    ]
   },
   {
@@ -213,7 +220,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (live probe ?): cmd:displayMode mutated #editor DOM: DIV",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: tab/backstage navigation (the tab move is view state; the model untouched)"
    ]
   },
   {
@@ -233,7 +241,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; click #plugin-manager — status 'ready' → 'pluginManager ok (the plugin manager lists 12 plugins — open one to run it)'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → ops-plugins.open; tab home → plugins. Verdict DIALOG — the affordance opened its surface (ops-plugins.open). Note: the ledger's where is dialog:plugins-dialog — the live opener is #plugin-manager…"
+    "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; click #plugin-manager — status 'ready' → 'pluginManager ok (the plugin manager lists 12 plugins — open one to run it)'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → ops-plugins.open; tab home → plugins. Verdict DIALOG — the affordance opened its surface (ops-plugins.open). Note: the ledger's where is dialog:plugins-dialog — the live opener is #plugin-manager…",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: tab/backstage navigation (the tab move is view state; the model untouched)"
    ]
   },
   {
@@ -298,7 +307,8 @@
     "L2 acts (contract PASS): file.find-ctrl-f asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='find' (label 'Find') on tab:home replaces retired React selector 'btn-find' — the prior evidence ('L2 acts (contract PASS): file.find-ctrl-f asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "measured noop (level kept L1; wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded text; key Control+f — status 'insert ok' → 'insert ok'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → home. Verdict NOOP — no document delta (the affordance ran without writing the model). Note: the combo itself is the row (Ctrl+F — the engine's find lane).",
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire reprobe census-l1-reprobe artifact, local leptos build (X1-WIRE dist)): seeded text, key Control+f pressed through the #ime-bridge keydown surface — status 'insert ok' → 'find ok (0 of 0)' (the op's own ack, was 'insert ok' on the pre-wire build); #dialog-search OPEN (title 'Find'); woProbe('model') BYTE-IDENTICAL across the op (37591 B — a panel open, not a mutation). The X1-MEASURE verdict for this row was noop (the combo ran, nothing listened) — the wire dispatched ops::find_replace's `find` and the shell's Find dialog now answers."
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire reprobe census-l1-reprobe artifact, local leptos build (X1-WIRE dist)): seeded text, key Control+f pressed through the #ime-bridge keydown surface — status 'insert ok' → 'find ok (0 of 0)' (the op's own ack, was 'insert ok' on the pre-wire build); #dialog-search OPEN (title 'Find'); woProbe('model') BYTE-IDENTICAL across the op (37591 B — a panel open, not a mutation). The X1-MEASURE verdict for this row was noop (the combo ran, nothing listened) — the wire dispatched ops::find_replace's `find` and the shell's Find dialog now answers.",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'find ok (0 of 0)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -367,7 +377,8 @@
     "L2 acts (contract PASS): file.cut-ctrl-x asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='cut' (label 'Cut') on tab:home replaces retired React selector 'btn-cut' — the prior evidence ('L2 acts (contract PASS): file.cut-ctrl-x asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "measured noop (level kept L1; wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded textsel; click #cut — status 'selectAll ok' → 'cut failed — JsValue(NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied. NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied.)'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"alpha beta gamma\\nFirst chapt → \"alpha beta gamma\\nFirst chapt; zoom 100% → 100%; open panels (none) → (none); tab home → home. Verdict NO…",
-    "L2 acts [l1]: the constraint is the census's, not the control's — the headless census cannot observe the effect; the feature ships (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #cut; status 'selectAll ok' → 'cut failed — JsValue(NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied. NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied.)'; woProbe('model') 37594 → 37594 B; the control fires but the headless census cannot observe the effect: the clipboard is not readable here — navigator.clipboard is undefined on insecure http origins and a headless conte…"
+    "L2 acts [l1]: the constraint is the census's, not the control's — the headless census cannot observe the effect; the feature ships (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #cut; status 'selectAll ok' → 'cut failed — JsValue(NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied. NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied.)'; woProbe('model') 37594 → 37594 B; the control fires but the headless census cannot observe the effect: the clipboard is not readable here — navigator.clipboard is undefined on insecure http origins and a headless conte…",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'cut failed — JsValue(NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied. NotAllowedError: Failed to execute 'writeText' on ''; register: op refused (the status quotes the engine's refusal — nothing written)"
    ]
   },
   {
@@ -772,7 +783,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): formatting.multilevel-list asserted via parity runner",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: op refused (the status quotes the engine's refusal — nothing written))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: op refused (the status quotes the engine's refusal — nothing written))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'multilevelList failed — the paragraph is not a list'; register: op refused (the status quotes the engine's refusal — nothing written)"
    ]
   },
   {
@@ -971,7 +983,8 @@
     "L2 acts (contract PASS): formatting.nonprinting-characters-ctrl-shift-8 asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='nonprinting' (label 'Nonprinting characters') on tab:home replaces retired React selector 'btn-home-formatmarks' — the prior evidence ('L2 acts (contract PASS): formatting.nonprinting-characters-ctrl-shift-…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #nonprinting — status 'toggleNonprinting ok (shown)', aria-pressed null→null, model byte-unchanged",
-    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #nonprinting; status 'ready' → 'toggleNonprinting ok (shown)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the page canvas re-rendered (62606:-171842328 → 64058:-101032984); woProbe('model') BYTE-IDENTICAL across the op)"
+    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #nonprinting; status 'ready' → 'toggleNonprinting ok (shown)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the page canvas re-rendered (62606:-171842328 → 64058:-101032984); woProbe('model') BYTE-IDENTICAL across the op)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'toggleNonprinting ok (shown)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -1070,7 +1083,8 @@
    "level": 2,
    "evidence": [
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #select-all — status 'selectAll ok', woProbe('selected') now 248 chars (was 0), model byte-unchanged",
-    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #select-all; status 'insert ok' → 'selectAll ok'; woProbe('model') 37594 → 37594 B; the op answered in UI state only (the selection moved \"\" → \"alpha beta gamma\\nFirst; woProbe('model') BYTE-IDENTICAL across the op)"
+    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #select-all; status 'insert ok' → 'selectAll ok'; woProbe('model') 37594 → 37594 B; the op answered in UI state only (the selection moved \"\" → \"alpha beta gamma\\nFirst; woProbe('model') BYTE-IDENTICAL across the op)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'selectAll ok'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -1161,7 +1175,8 @@
    "level": 2,
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-image' (label 'Image') on tab:insert replaces retired React selector 'btn-hf-image'",
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #insert-image; status 'ready' → 'image ok (paste the picture as a data URL or base64 PNG, JPEG, GIF or BMP)'; woProbe('model') 37523 → 37523 B; panels opened ops-shapes.open; the affordance opened its surface (ops-shapes.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #insert-image; status 'ready' → 'image ok (paste the picture as a data URL or base64 PNG, JPEG, GIF or BMP)'; woProbe('model') 37523 → 37523 B; panels opened ops-shapes.open; the affordance opened its surface (ops-shapes.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'image ok (paste the picture as a data URL or base64 PNG, JPEG, GIF or BMP)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -1183,7 +1198,8 @@
    "evidence": [
     "L2 acts (contract PASS): insert.shape asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-shape' (label 'Form (Shape)') on tab:insert replaces retired React selector 'insertObject' — the prior evidence ('L2 acts (contract PASS): insert.shape asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
-    "documented serializer gap (level L1→L2 — the mutation is real and the row honestly earns the acts tier; wo-backclose-wire census-backclose-acts artifact, local leptos build; the honest false — the mutation is real pre-save and gone on the reload; a NAMED FOLLOW-UP for the serializer campaign via the still-lost register in knowledge/GATES.md, measured and recorded, never fixed here): 12 of 12 changed path(s) dropped on the save→reload: shapes[/]: never written on the reload (0); shapes[0].fill: \"2E74B5\" → null; shapes[0].float.align: \"left\" → null; shapes[0].float.offset_x: 0 → null; shapes[0].float.offset_y: 300000 → null; shapes[0].height_emu: 762000 → null; (+2 more)"
+    "documented serializer gap (level L1→L2 — the mutation is real and the row honestly earns the acts tier; wo-backclose-wire census-backclose-acts artifact, local leptos build; the honest false — the mutation is real pre-save and gone on the reload; a NAMED FOLLOW-UP for the serializer campaign via the still-lost register in knowledge/GATES.md, measured and recorded, never fixed here): 12 of 12 changed path(s) dropped on the save→reload: shapes[/]: never written on the reload (0); shapes[0].fill: \"2E74B5\" → null; shapes[0].float.align: \"left\" → null; shapes[0].float.offset_x: 0 → null; shapes[0].float.offset_y: 300000 → null; shapes[0].height_emu: 762000 → null; (+2 more)",
+    "defer-x3 (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the row's round-trip is the X3 campaign's scope — the shape part: the docx serializer lacks the shape parts (the X3 campaign's scope — insert.shape seeds and round-trips shapes there; judged there, not here) (no walk on this lane, no verdict on the serializer's behalf)"
    ]
   },
   {
@@ -1205,7 +1221,8 @@
    "evidence": [
     "L2 acts (contract PASS): insert.smartart asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-smart-art' (label 'SmartArt') on tab:insert replaces retired React selector 'btn-smartart' — the prior evidence ('L2 acts (contract PASS): insert.smartart asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
-    "documented serializer gap (level L1→L2 — the mutation is real and the row honestly earns the acts tier; wo-backclose-wire census-backclose-acts artifact, local leptos build; the honest false — the mutation is real pre-save and gone on the reload; a NAMED FOLLOW-UP for the serializer campaign via the still-lost register in knowledge/GATES.md, measured and recorded, never fixed here): 199 of 199 changed path(s) dropped on the save→reload: shapes[/]: never written on the reload (0); shapes[0].fill: \"2E74B5\" → null; shapes[0].float.align: \"left\" → null; shapes[0].float.offset_x: 0 → null; shapes[0].float.offset_y: 0 → null; shapes[0].height_emu: 200000 → null; (+2 more)"
+    "documented serializer gap (level L1→L2 — the mutation is real and the row honestly earns the acts tier; wo-backclose-wire census-backclose-acts artifact, local leptos build; the honest false — the mutation is real pre-save and gone on the reload; a NAMED FOLLOW-UP for the serializer campaign via the still-lost register in knowledge/GATES.md, measured and recorded, never fixed here): 199 of 199 changed path(s) dropped on the save→reload: shapes[/]: never written on the reload (0); shapes[0].fill: \"2E74B5\" → null; shapes[0].float.align: \"left\" → null; shapes[0].float.offset_x: 0 → null; shapes[0].float.offset_y: 0 → null; shapes[0].height_emu: 200000 → null; (+2 more)",
+    "defer-x3 (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the row's round-trip is the X3 campaign's scope — the smartart part: the docx serializer lacks the shape/diagram parts (the X3 campaign's scope — insert.smartart round-trips there; judged there, not here) (no walk on this lane, no verdict on the serializer's behalf)"
    ]
   },
   {
@@ -1384,7 +1401,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (live probe ?): cmd:toggleDropcap mutated #editor DOM: #text:eader text",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'dropCap ok (pending: a dropped capital is a frame-bound run, the engine run model has none)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -1450,7 +1468,8 @@
    "level": 2,
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-field' (label 'Field') on tab:layout replaces retired React selector 'btn-field'",
-    "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded text; click #insert-field — status 'insert ok' → 'insertField ok (type the field name)'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → ops-fields.open; tab home → layout. Verdict DIALOG — the affordance opened its surface (ops-fields.open)."
+    "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded text; click #insert-field — status 'insert ok' → 'insertField ok (type the field name)'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → ops-fields.open; tab home → layout. Verdict DIALOG — the affordance opened its surface (ops-fields.open).",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'insertField ok (type the field name)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -1630,7 +1649,8 @@
     "L2 acts (contract PASS): page.size asserted via parity runner",
     "already covered (wo-page-wire census-page-acts artifact, local leptos build; level L2 kept — the fresh measurement earns the level the row already has): clicked #page-size — status 'pick a page size', model byte-unchanged; OPENED: ops-page-setup (sizes A4/A3/Letter/Legal; margins 0.5 in/1 in/1.25 in/2 in; orientations portrait/landscape); panel closed after, chrome baseline restored: true",
     "prod-bundle confirmed (2026-12-26, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'pageSize ok (A4)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -1701,7 +1721,8 @@
     "L2 acts (live probe ?): cmd:toggleLineNumbers mutated #editor DOM: DIV:+DIV",
     "documented gap (level kept; wo-page-wire census-page-acts artifact, local leptos build): clicked #line-numbers — status 'lineNumbers ok (pending: the engine has no line numbering)', aria-pressed false, model byte-unchanged",
     "prod-bundle confirmed (2026-12-26, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'lineNumbers ok (pending: the engine has no line numbering)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -1722,7 +1743,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (live probe ?): cmd:toggleHyphenation mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'hyphenation ok (the layout breaks words at the dictionary's points while auto-hyphenation is on — the Hyphenation dialog sets it)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -1744,7 +1766,8 @@
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): seeded 1 shape (0 in tree, selected , wrap []), clicked #wrapping — OPENED #ops-shapes (placeholder 'square, tight, through, top-and-bottom, none or inline'), typed 'tight' into #shapes-value, clicked #shapes-apply — status 'wrapping ok (text tight-wraps the selected shape or floating image)', model byte-unchanged; 'square' applied back, model restored: true",
     "prod-bundle confirmed (2026-12-26, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37827 B seed = 37827 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37827 B seed = 37827 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (38080 B seed = 38080 B post); status 'wrapping ok (text top-and-bottom-wraps the selected shape or floating image)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -1762,12 +1785,14 @@
     "match": "bring-forward",
     "where": "tab:layout"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='bring-forward' (label 'Bring Forward') on tab:layout replaces retired React selector 'objectOp'",
     "documented gap (level kept; wo-page-wire census-page-acts artifact, local leptos build): seeded a shape but NONE is selected (info {\"n\":0,\"sel\":[],\"rects\":[]}) — the op target is the selection",
     "prod-bundle confirmed (2026-12-26, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
-    "L2 acts [l1]: the control acts through its own affordance (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #send-backward; click #bring-forward; status 'sendBackward ok (moved the selected shape backward in the z-order)' → 'bringForward ok (moved the selected shape forward in the z-order)'; woProbe('model') 37912 → 37912 B; MODEL MUTATED (37912 → 37912 B; 4 path(s): shapes[0].float.offset_y, shapes[0].selected, shapes[1].float.offset_y, shapes[1].selected)"
+    "L2 acts [l1]: the control acts through its own affordance (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #send-backward; click #bring-forward; status 'sendBackward ok (moved the selected shape backward in the z-order)' → 'bringForward ok (moved the selected shape forward in the z-order)'; woProbe('model') 37912 → 37912 B; MODEL MUTATED (37912 → 37912 B; 4 path(s): shapes[0].float.offset_y, shapes[0].selected, shapes[1].float.offset_y, shapes[1].selected)",
+    "L3 persists [l2]: the mutation survives the docx save+reboot — quoted diff (wo-l2-term reprobe census-l2-reprobe artifact, local leptos build (X2-WIRE dist)): 2 changed path(s) re-read equal on the rebooted model: shapes[0].float.offset_y: 1362000 → 300000; shapes[1].float.offset_y: 300000 → 1362000; save 37912 B → reboot 39768 B (rebootSameDocument=true)",
+    "the measure's lost verdict is superseded (wo-l2-term census-l2-acts artifact, local leptos build): the X2-WIRE closed the serializer leg and the reprobe re-proved the survival on the merged dist — the L3 persists [l2] line above is the round-trip proof"
    ]
   },
   {
@@ -1785,12 +1810,14 @@
     "match": "send-backward",
     "where": "tab:layout"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='send-backward' (label 'Send Backward') on tab:layout replaces retired React selector 'objectOp'",
     "documented gap (level kept; wo-page-wire census-page-acts artifact, local leptos build): seeded a shape but NONE is selected (info {\"n\":0,\"sel\":[],\"rects\":[]}) — the op target is the selection",
     "prod-bundle confirmed (2026-12-26, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
-    "L2 acts [l1]: the control acts through its own affordance (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #send-backward; status 'insertShape ok (inserted a rect on the page)' → 'sendBackward ok (moved the selected shape backward in the z-order)'; woProbe('model') 37912 → 37912 B; MODEL MUTATED (37912 → 37912 B; 4 path(s): shapes[0].float.offset_y, shapes[0].selected, shapes[1].float.offset_y, shapes[1].selected)"
+    "L2 acts [l1]: the control acts through its own affordance (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #send-backward; status 'insertShape ok (inserted a rect on the page)' → 'sendBackward ok (moved the selected shape backward in the z-order)'; woProbe('model') 37912 → 37912 B; MODEL MUTATED (37912 → 37912 B; 4 path(s): shapes[0].float.offset_y, shapes[0].selected, shapes[1].float.offset_y, shapes[1].selected)",
+    "L3 persists [l2]: the mutation survives the docx save+reboot — quoted diff (wo-l2-term reprobe census-l2-reprobe artifact, local leptos build (X2-WIRE dist)): 2 changed path(s) re-read equal on the rebooted model: shapes[0].float.offset_y: 300000 → 1362000; shapes[1].float.offset_y: 1362000 → 300000; save 37912 B → reboot 39768 B (rebootSameDocument=true)",
+    "the measure's lost verdict is superseded (wo-l2-term census-l2-acts artifact, local leptos build): the X2-WIRE closed the serializer leg and the reprobe re-proved the survival on the merged dist — the L3 persists [l2] line above is the round-trip proof"
    ]
   },
   {
@@ -1904,7 +1931,8 @@
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='page-color' (label 'Page Color') on tab:layout replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): page.page-color asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): clicked #page-color — OPENED #ops-page-decor (8+ .pd-sw swatches: C00000, ED7D31, FFC000, 70AD47, 4472C4, 7030A0…), clicked the first swatch — status 'pageColor failed — the engine has no page background — a page color is <w:background> in document.xml, which the model does not keep yet', model byte-unchanged — the engine's set-page-color refuses (page-decor…",
     "prod-bundle confirmed (2026-12-26, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: op refused (the status quotes the engine's refusal — nothing written))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: op refused (the status quotes the engine's refusal — nothing written))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'pageColor failed — the engine has no page background — a page color is <w:background> in document.xml, which the model does not keep yet'; register: op refused (the status quotes the engine's refusal — nothing written)"
    ]
   },
   {
@@ -1970,7 +1998,8 @@
    "evidence": [
     "L2 acts (contract PASS): references.add-text asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='add-toc-text' (label 'Add Text') on tab:references replaces retired React selector 'btn-addtext' — the prior evidence ('L2 acts (contract PASS): references.add-text asserted via parity runne…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #add-toc-text; status 'ready' → 'addTocText ok (type the text to add)'; woProbe('model') 37523 → 37523 B; panels opened ops-toc.open; the affordance opened its surface (ops-toc.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #add-toc-text; status 'ready' → 'addTocText ok (type the text to add)'; woProbe('model') 37523 → 37523 B; panels opened ops-toc.open; the affordance opened its surface (ops-toc.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'addTocText ok (type the text to add)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -2059,7 +2088,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #insert-bookmark; status 'ready' → 'insertBookmark ok (type a bookmark name)'; woProbe('model') 37523 → 37523 B; panels opened ops-links.open; the affordance opened its surface (ops-links.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #insert-bookmark; status 'ready' → 'insertBookmark ok (type a bookmark name)'; woProbe('model') 37523 → 37523 B; panels opened ops-links.open; the affordance opened its surface (ops-links.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'insertBookmark ok (type a bookmark name)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -2146,7 +2176,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): review.co-editing-mode asserted via parity runner",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: unshipped (no affordance on this build))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: unshipped (no affordance on this build))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: unshipped (no affordance on this build)"
    ]
   },
   {
@@ -2164,11 +2195,12 @@
     "match": "add-comment",
     "where": "tab:collaboration"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (contract PASS): review.add-comment asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='add-comment' (label 'Add Comment') on tab:collaboration replaces retired React selector 'btn-comment' — the prior evidence ('L2 acts (contract PASS): review.add-comment asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
-    "L2 acts [l1]: the control acts through its own affordance (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #add-comment; type 'L1 acts probe comment' into #comment-value; click #comment-add; status 'selectAll ok' → 'addComment ok (comment \"L1 acts probe comment\" on \"alpha beta gamma First chapter First cha…\")'; woProbe('model') 37594 → 38904 B; panels opened ops-comments.open; MODEL MUTATED (37594 → 38904 B; 83 path(s): blocks[0].runs[0].comment_anchor.Start, blocks[0].runs[1].comment_anchor, blocks[0].runs[1].comment_anchor.Start, blocks[0].runs[1].…"
+    "L2 acts [l1]: the control acts through its own affordance (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #add-comment; type 'L1 acts probe comment' into #comment-value; click #comment-add; status 'selectAll ok' → 'addComment ok (comment \"L1 acts probe comment\" on \"alpha beta gamma First chapter First cha…\")'; woProbe('model') 37594 → 38904 B; panels opened ops-comments.open; MODEL MUTATED (37594 → 38904 B; 83 path(s): blocks[0].runs[0].comment_anchor.Start, blocks[0].runs[1].comment_anchor, blocks[0].runs[1].comment_anchor.Start, blocks[0].runs[1].…",
+    "L3 persists [l2]: the mutation survives the docx save+reboot — quoted diff (wo-l2-term census-l2-acts artifact, local leptos build): 76 changed path(s) re-read equal on the rebooted model: blocks[0].runs[0].comment_anchor.Start: \"1\" → \"3\"; blocks[0].runs[1].all_caps: false → null; blocks[0].runs[1].bold: false → null; blocks[0].runs[1].color: null → null; blocks[0].runs[1].comment_anchor: null → null; blocks[0].runs[1].double_strikethrough: false → null; (+6 more); save 38908 B → reboot 39483 B (rebootSameDocument=true)"
    ]
   },
   {
@@ -2230,10 +2262,11 @@
     "match": "track-changes",
     "where": "tab:collaboration"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='track-changes' (label 'Track Changes') on tab:collaboration replaces retired React selector 'btn-track-changes'",
-    "L2 acts [l1]: the control acts through its own affordance (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #track-changes; status 'insert ok' → 'toggleTrackChanges ok (tracking on)'; woProbe('model') 37594 → 36080 B; MODEL MUTATED (37594 → 36080 B; 2 path(s): settings.raw_xml, settings.track_changes)"
+    "L2 acts [l1]: the control acts through its own affordance (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #track-changes; status 'insert ok' → 'toggleTrackChanges ok (tracking on)'; woProbe('model') 37594 → 36080 B; MODEL MUTATED (37594 → 36080 B; 2 path(s): settings.raw_xml, settings.track_changes)",
+    "L3 persists [l2]: the mutation survives the docx save+reboot — quoted diff (wo-l2-term census-l2-acts artifact, local leptos build): 1 changed path(s) re-read equal on the rebooted model: settings.track_changes: null → true; save 36080 B → reboot 36296 B (rebootSameDocument=true)"
    ]
   },
   {
@@ -2276,7 +2309,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): review.previous asserted via parity runner",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (53319 B seed = 53319 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (53319 B seed = 53319 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (53572 B seed = 53572 B post); status 'previousChange ok (moved to the previous change)'; register: view-state / read-only surface"
    ]
   },
   {
@@ -2297,7 +2331,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): review.next asserted via parity runner",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (53319 B seed = 53319 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (53319 B seed = 53319 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (53572 B seed = 53572 B post); status 'nextChange ok (there is no further change — the review panel lists 1 of them)'; register: view-state / read-only surface"
    ]
   },
   {
@@ -2362,7 +2397,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): review.compare asserted via parity runner",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'compareDocuments ok (1 added, 8 removed, 0 unchanged — the diff is in the panel)'; register: view-state / read-only surface"
    ]
   },
   {
@@ -2405,7 +2441,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): review.chat asserted via parity runner",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / read-only surface)"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / read-only surface)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'chat ok (1 exchanges in this session's chat log)'; register: view-state / read-only surface"
    ]
   },
   {
@@ -2426,7 +2463,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): file.mail-merge asserted via parity runner",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'mailMerge ok (2 records loaded — press Merge letters to append them) (no {{Field}} placeholders in the document — letters would be verbatim copies)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -2447,7 +2485,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (live probe ?): cmd:protectDialog mutated #editor DOM: DIV",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'encrypt ok (locked for this session — unlocking needs the password; the file-level w:documentProtection hash is wo_ooxml::protection's)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -2468,7 +2507,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (live probe ?): cmd:restrictEditing mutated #editor DOM: DIV",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'protect-document ok (read-only — recorded; edits are not blocked yet)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -2490,7 +2530,8 @@
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='navigation' (label 'Headings') on tab:view replaces retired React selector 'btn-view-headings'",
     "L2 acts (wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #navigation — status 'toggleNavigation ok (shown — 2 headings)', model byte-unchanged; OPENED: ops-navigation, ops-navigation-list",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'toggleNavigation ok (shown — 2 headings)'; register: view-state / read-only surface"
    ]
   },
   {
@@ -2513,7 +2554,8 @@
     "L2 acts (contract PASS): view.fit-to-page asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-fit-to-page' (label 'Fit to page') on tab:view replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): view.fit-to-page asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #view-fit-to-page — status 'zoom 69% (fit to page)', #status-zoom 100%→69%, view fingerprint moved, model byte-unchanged; fresh surfaces: ops-view",
-    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #view-fit-to-page; status 'ready' → 'zoom 105% (fit to page)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 105%; woProbe('model') BYTE-IDENTICAL across the op)"
+    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #view-fit-to-page; status 'ready' → 'zoom 105% (fit to page)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 105%; woProbe('model') BYTE-IDENTICAL across the op)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); zoom 100% → 105% across the op and reads 100% after the reboot (view state — the file never carried it); status 'zoom 105% (fit to page)'; register: view-state / read-only surface"
    ]
   },
   {
@@ -2535,7 +2577,8 @@
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-fit-to-width' (label 'Fit to width') on tab:view replaces retired React selector 'btn-view-fit-width'",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #view-fit-to-width — status 'zoom 181% (fit to width)', #status-zoom 100%→181%, view fingerprint moved, model byte-unchanged",
-    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #view-fit-to-width; status 'ready' → 'zoom 282% (fit to width)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 282%; woProbe('model') BYTE-IDENTICAL across the op)"
+    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #view-fit-to-width; status 'ready' → 'zoom 282% (fit to width)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 282%; woProbe('model') BYTE-IDENTICAL across the op)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); zoom 100% → 282% across the op and reads 100% after the reboot (view state — the file never carried it); status 'zoom 282% (fit to width)'; register: view-state / read-only surface"
    ]
   },
   {
@@ -2557,7 +2600,8 @@
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='zoom-100' (label 'Zoom to 100%') on tab:view replaces retired React selector 'btn-zoom-reset'",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): seeded #status-zoom-out 100%→90%, clicked #zoom-100 — status 'zoom 100%', #status-zoom 90%→100%, model byte-unchanged",
-    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #status-zoom-out; click #zoom-100; status 'zoom 90%' → 'zoom 100%'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 90% → 100%; woProbe('model') BYTE-IDENTICAL across the op)"
+    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #status-zoom-out; click #zoom-100; status 'zoom 90%' → 'zoom 100%'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 90% → 100%; woProbe('model') BYTE-IDENTICAL across the op)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); zoom 90% → 100% across the op and reads 100% after the reboot (view state — the file never carried it); status 'zoom 100%'; register: view-state / read-only surface"
    ]
   },
   {
@@ -2580,7 +2624,8 @@
     "L2 acts (contract PASS): view.multiple-pages asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-multiple-pages' (label 'Multiple pages') on tab:view replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): view.multiple-pages asserted via parity runne…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #view-multiple-pages — status 'multiplePages ok (2 columns — the document has one page)', #status-zoom 100%→100%, view fingerprint moved, model byte-unchanged; no OFF dispatch ships (only toggleMultiplePages sets false and no button…",
-    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #view-multiple-pages; status 'ready' → 'multiplePages ok (2 columns — the document has one page)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the pages class moved 'pages' → 'pages multi'; the aria-pressed toggle(s) flipped: #status-btn-multiple-pages false→true; woProbe('model') BYTE-IDENTICAL across the op)"
+    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #view-multiple-pages; status 'ready' → 'multiplePages ok (2 columns — the document has one page)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the pages class moved 'pages' → 'pages multi'; the aria-pressed toggle(s) flipped: #status-btn-multiple-pages false→true; woProbe('model') BYTE-IDENTICAL across the op)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'multiplePages ok (2 columns — the document has one page)'; register: view-state / read-only surface"
    ]
   },
   {
@@ -2601,7 +2646,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): view.interface-theme asserted via parity runner",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / read-only surface)"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / read-only surface)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'interfaceTheme ok (dark)'; register: view-state / read-only surface"
    ]
   },
   {
@@ -2623,7 +2669,8 @@
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='dark-document' (label 'Dark Document') on tab:view replaces retired React selector 'btn-view-darkdoc'",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #dark-document — status 'dark document on', body class 'dark-document', aria-pressed false→true, woProbe('dark') dark-pixel count now 6203 (unchanged from boot 6203 — the repaint does not flip page-0 pixels), model byte-unchanged",
-    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #dark-document; status 'ready' → 'dark document on'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the body class moved '' → 'dark-document'; woProbe('model') BYTE-IDENTICAL across the op)"
+    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #dark-document; status 'ready' → 'dark document on'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the body class moved '' → 'dark-document'; woProbe('model') BYTE-IDENTICAL across the op)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'dark document on'; register: view-state / read-only surface"
    ]
   },
   {
@@ -2669,7 +2716,8 @@
    "evidence": [
     "L2 acts (contract PASS): macros.record-macro asserted via parity runner",
     "registered park (plan C12): btn-macro-record is a wo:macro marker stub",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / read-only surface)"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / read-only surface)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'recording macro'; register: view-state / read-only surface"
    ],
    "divergence": "registered"
   },
@@ -2713,7 +2761,8 @@
    "level": 2,
    "evidence": [
     "registered park (plan C13): plugins-dialog is a stub surface (capability plane)",
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #plugin-manager; status 'ready' → 'pluginManager ok (the plugin manager lists 12 plugins — open one to run it)'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #plugin-manager; status 'ready' → 'pluginManager ok (the plugin manager lists 12 plugins — open one to run it)'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'pluginManager ok (the plugin manager lists 12 plugins — open one to run it)'; register: no document delta (the op answered without writing the model)"
    ],
    "divergence": "registered"
   },
@@ -2734,7 +2783,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #background-plugins; status 'ready' → 'backgroundPlugins ok (Background Plugins — opens the background-plugins panel — no background add-in service is wired)'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #background-plugins; status 'ready' → 'backgroundPlugins ok (Background Plugins — opens the background-plugins panel — no background add-in service is wired)'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'backgroundPlugins ok (Background Plugins — opens the background-plugins panel — no background add-in service is wired)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -2755,7 +2805,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): image.photo-editor asserted via parity runner",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / read-only surface)"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / read-only surface)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'photoEditor ok (Photo Editor — edits a picture in place — the editor panel (no image filters are wired))'; register: view-state / read-only surface"
    ]
   },
   {
@@ -2775,7 +2826,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #youtube; status 'ready' → 'youtube ok (YouTube — embeds a YouTube video — the media panel (embedding is a read-only preview))'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #youtube; status 'ready' → 'youtube ok (YouTube — embeds a YouTube video — the media panel (embedding is a read-only preview))'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'youtube ok (YouTube — embeds a YouTube video — the media panel (embedding is a read-only preview))'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -2795,7 +2847,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #ocr; status 'ready' → 'ocr ok (OCR — reads text from a scanned page — the OCR panel (no recognizer is wired))'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #ocr; status 'ready' → 'ocr ok (OCR — reads text from a scanned page — the OCR panel (no recognizer is wired))'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ocr ok (OCR — reads text from a scanned page — the OCR panel (no recognizer is wired))'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -2815,7 +2868,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #translator; status 'ready' → 'translator ok (Translator — translates the selection — the translator panel (no translation service is wired))'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #translator; status 'ready' → 'translator ok (Translator — translates the selection — the translator panel (no translation service is wired))'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'translator ok (Translator — translates the selection — the translator panel (no translation service is wired))'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -2835,7 +2889,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #mendeley; status 'ready' → 'mendeley ok (Mendeley — queries your Mendeley library — the reference panel (no cloud library is wired))'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #mendeley; status 'ready' → 'mendeley ok (Mendeley — queries your Mendeley library — the reference panel (no cloud library is wired))'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'mendeley ok (Mendeley — queries your Mendeley library — the reference panel (no cloud library is wired))'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -2855,7 +2910,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #thesaurus; status 'ready' → 'thesaurus ok (Thesaurus — finds synonyms — the thesaurus panel (no synonym model is wired))'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #thesaurus; status 'ready' → 'thesaurus ok (Thesaurus — finds synonyms — the thesaurus panel (no synonym model is wired))'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'thesaurus ok (Thesaurus — finds synonyms — the thesaurus panel (no synonym model is wired))'; register: view-state / read-only surface"
    ]
   },
   {
@@ -2876,7 +2932,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (live probe ?): cmd:code mutated #editor DOM: H1:+SPAN",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'highlightCode ok (Code Highlighter — highlights source code — the code panel (the engine stores highlight, not lexing))'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -2896,7 +2953,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #zotero; status 'ready' → 'zotero ok (Zotero — inserts a Zotero citation — the citation panel (no citation library is wired))'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #zotero; status 'ready' → 'zotero ok (Zotero — inserts a Zotero citation — the citation panel (no citation library is wired))'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'zotero ok (Zotero — inserts a Zotero citation — the citation panel (no citation library is wired))'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -2917,7 +2975,8 @@
    "level": 2,
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='speech' (label 'Rede (Speech)') on tab:plugins replaces retired React selector 'btn-speech'",
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #speech; status 'ready' → 'speech ok (Speech — reads the document aloud — the speech panel (no speech engine is wired))'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #speech; status 'ready' → 'speech ok (Speech — reads the document aloud — the speech panel (no speech engine is wired))'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'speech ok (Speech — reads the document aloud — the speech panel (no speech engine is wired))'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -2937,7 +2996,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #speech-input; status 'ready' → 'speechInput ok (Dictate — types what you say — the dictate panel (no speech recognizer is wired))'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #speech-input; status 'ready' → 'speechInput ok (Dictate — types what you say — the dictate panel (no speech recognizer is wired))'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'speechInput ok (Dictate — types what you say — the dictate panel (no speech recognizer is wired))'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -3001,7 +3061,8 @@
    "level": 2,
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-field' (label 'Field') on tab:layout replaces retired React selector 'btn-field'",
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #insert-field; status 'ready' → 'insertField ok (type the field name)'; woProbe('model') 37523 → 37523 B; panels opened ops-fields.open; the affordance opened its surface (ops-fields.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #insert-field; status 'ready' → 'insertField ok (type the field name)'; woProbe('model') 37523 → 37523 B; panels opened ops-fields.open; the affordance opened its surface (ops-fields.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'insertField ok (type the field name)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -3044,7 +3105,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (live probe ?): cmd:aiSettings mutated #editor DOM: DIV",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ai-settings panel opened'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -3065,7 +3127,8 @@
    "level": 2,
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='ai-chatbot' (label 'Chatbot') on tab:ai replaces retired React selector 'btn-ai-assistant'",
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #ai-chatbot; status 'ready' → 'ai-chatbot panel opened'; woProbe('model') 37523 → 37523 B; panels opened ops-ai-chatbot.open; the affordance opened its surface (ops-ai-chatbot.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #ai-chatbot; status 'ready' → 'ai-chatbot panel opened'; woProbe('model') 37523 → 37523 B; panels opened ops-ai-chatbot.open; the affordance opened its surface (ops-ai-chatbot.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ai-chatbot panel opened'; register: view-state / read-only surface"
    ]
   },
   {
@@ -3085,7 +3148,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #ai-summarization; status 'ready' → 'ai-summarization panel opened'; woProbe('model') 37523 → 37523 B; panels opened ops-ai-summarization.open; the affordance opened its surface (ops-ai-summarization.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #ai-summarization; status 'ready' → 'ai-summarization panel opened'; woProbe('model') 37523 → 37523 B; panels opened ops-ai-summarization.open; the affordance opened its surface (ops-ai-summarization.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ai-summarization panel opened'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -3105,7 +3169,8 @@
    },
    "level": 2,
    "evidence": [
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #ai-translation; status 'ready' → 'ai-translation panel opened'; woProbe('model') 37523 → 37523 B; panels opened ops-ai-translation.open; the affordance opened its surface (ops-ai-translation.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #ai-translation; status 'ready' → 'ai-translation panel opened'; woProbe('model') 37523 → 37523 B; panels opened ops-ai-translation.open; the affordance opened its surface (ops-ai-translation.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ai-translation panel opened'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -3126,7 +3191,8 @@
    "level": 2,
    "evidence": [
     "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='ai-grammar-spelling' (label 'Grammar &Spelling') on tab:ai replaces retired React selector 'btn-ai-grammar'",
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #ai-grammar-spelling; status 'ready' → 'ai-grammar-spelling panel opened'; woProbe('model') 37523 → 37523 B; panels opened ops-ai-grammar-spelling.open; the affordance opened its surface (ops-ai-grammar-spelling.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #ai-grammar-spelling; status 'ready' → 'ai-grammar-spelling panel opened'; woProbe('model') 37523 → 37523 B; panels opened ops-ai-grammar-spelling.open; the affordance opened its surface (ops-ai-grammar-spelling.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ai-grammar-spelling panel opened'; register: view-state / read-only surface"
    ]
   },
   {
@@ -3837,7 +3903,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): page.last-custom asserted via parity runner",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: unshipped (no affordance on this build))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: unshipped (no affordance on this build))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'pick a page margin'; register: unshipped (no affordance on this build)"
    ]
   },
   {
@@ -3859,7 +3926,8 @@
    "evidence": [
     "L1 surface (wo-page-wire census-page-acts artifact, local leptos build; wired/acked surface control — no model or dialog act, level kept L1): opened #page-margins (the panel's only margins surface), clicked .ps-btn[data-margin='1 in'] — status 'pageMargins ok (1 in)', geometry 595×842pt t/b/l/r 72/72/72/72 → 595×842pt t/b/l/r 72/72/72/72, model byte-unchanged; boot margin (1 in) clicked back, geometry values == the boot sectPr: true",
     "prod-bundle confirmed (2026-12-26, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #page-margins; click .ps-btn[data-margin=\"1 in\"]; status 'ready' → 'pageMargins ok (1 in)'; woProbe('model') 37523 → 37523 B; panels opened ops-page-setup.open; the affordance opened its surface (ops-page-setup.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #page-margins; click .ps-btn[data-margin=\"1 in\"]; status 'ready' → 'pageMargins ok (1 in)'; woProbe('model') 37523 → 37523 B; panels opened ops-page-setup.open; the affordance opened its surface (ops-page-setup.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'pageMargins ok (1 in)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -3904,7 +3972,8 @@
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-margins (the panel's only margins surface), clicked .ps-btn[data-margin='1.25 in'] — status 'pageMargins ok (1.25 in)', geometry 595×842pt t/b/l/r 72/72/72/72 → 595×842pt t/b/l/r 90/90/90/90, MODEL MUTATED (pageMargins record: 'portrait\\\"/><w:pgMar w:top=\\\"1440\\\" w:right=\\\"1440\\\" w",
     "prod-bundle confirmed (2026-12-26, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'pageMargins ok (1 in)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -4018,7 +4087,8 @@
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-size (the panel's only size surface), clicked .ps-btn[data-size='A4'] — status 'pageSize ok (A4)', geometry 612×792pt t/b/l/r 72/72/72/72 → 595×842pt t/b/l/r 72/72/72/72, MODEL MUTATED (pageSize record: '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"15840\\\" w:orient=\\\"portrait\\\"/><w:pgMar w:top=\\' -> '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"11900\\\" w:h=\\\"1684…",
     "prod-bundle confirmed (2026-12-26, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'pageSize ok (A4)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -4295,7 +4365,8 @@
    "evidence": [
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #columns (the dialog is the menu:Columns surface), selected '1' in #columns-count (options 1/2/3), clicked #dialog-ok — status 'columnsDialog ok (1 columns)', geometry no page geometry for document handle 100 → no page geometry for document handle 100, MODEL MUTATED ('tter=\\\"0\\\"/><w:cols w:space=\\\"851\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sectPr>\",\"s…",
     "prod-bundle confirmed (2026-12-26, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'columnsDialog ok (1 columns)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -5286,7 +5357,8 @@
    "evidence": [
     "4 OO fields: R, G, B, #",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #text-color — status 'pick a text color', model byte-unchanged; OPENED: ops-font — panel: 12 swatches, native input.color-input=true, 'more colors' item in panel: no (the OO colors-dialog with R/G/B/# fields does NOT ship — the cust…",
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #text-color; status 'ready' → 'pick a text color'; woProbe('model') 37523 → 37523 B; panels opened ops-font.open; the affordance opened its surface (ops-font.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #text-color; status 'ready' → 'pick a text color'; woProbe('model') 37523 → 37523 B; panels opened ops-font.open; the affordance opened its surface (ops-font.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'pick a text color'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -5371,7 +5443,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): file.back asserted via parity runner",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: unshipped (no affordance on this build))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: unshipped (no affordance on this build))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: unshipped (no affordance on this build)"
    ]
   },
   {
@@ -5451,7 +5524,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): file.advanced-settings asserted via parity runner",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37827 B seed = 37827 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37827 B seed = 37827 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (38080 B seed = 38080 B post); status 'chartAdvancedSettings ok (applied the advanced settings: legend at the right)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -5503,7 +5577,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): statusbar.word-count asserted via parity runner",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / read-only surface)"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / read-only surface)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'wordCount ok (39 words)'; register: view-state / read-only surface"
    ]
   },
   {
@@ -5535,7 +5610,8 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): statusbar.english-united-states asserted via parity runner",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / read-only surface)"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / read-only surface)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'setDocumentLanguage ok (en-GB — a display value only — the engine has no language model)'; register: view-state / read-only surface"
    ]
   },
   {
@@ -5557,7 +5633,8 @@
     "L2 acts (contract PASS): statusbar.btn-doc-lang asserted via parity runner",
     "level re-score L2→L1 (word ribbon sweep 2026-12-14, gate/gaps.sh rc=0, GAPS 0 of 206 controls): the current Leptos status bar has no such item (ribbon/statusbar.rs) — the capability lives on the ribbon: live control id='set-document-language' (label 'English – United States') on the home tab, sweep PASS, answer ok (real bus ack) — the ack reads 'setDocumentLanguage ok (en-US — a display value only — the engine has no language model)' and the dialog carries that wording (ribbon/ops/lang.rs); the Draw tab carries draw-language-select / draw-set-language; only SURFACE + bus ack proven, behaviour not re-proven by a document-effect probe",
     "L2 acts (wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #set-document-language — status 'setDocumentLanguage ok (en-US — a display value only — the engine has no language model)', model byte-unchanged; OPENED: ops-lang, doc-lang-title, doc-lang, doc-lang-ok, doc-lang-cancel, doc-lang-val…",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / read-only surface)"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / read-only surface)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'setDocumentLanguage ok (de-DE — a display value only — the engine has no language model)'; register: view-state / read-only surface"
    ]
   },
   {
@@ -5579,7 +5656,8 @@
     "L2 acts (contract PASS): statusbar.btn-doc-spell asserted via parity runner",
     "level re-score L2→L1 (word ribbon sweep 2026-12-14, gate/gaps.sh rc=0, GAPS 0 of 206 controls): the current Leptos status bar has no such item (ribbon/statusbar.rs) — the capability lives on the ribbon: live control id='spell-checking' (label 'Spell checking') on the home tab, sweep PASS, answer ok (real bus ack) — host-only toggle — no dictionaries are embedded, so no actual spelling is checked (ribbon/ops/spell.rs); the Draw tab carries draw-spell-checking; only SURFACE + bus ack proven, behaviour not re-proven by a document-effect probe",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #spell-checking — status 'toggleSpellCheck ok', aria-pressed true→false, model byte-unchanged",
-    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #spell-checking; status 'ready' → 'toggleSpellCheck ok'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the aria-pressed toggle(s) flipped: #spell-checking true→false; woProbe('model') BYTE-IDENTICAL across the op)"
+    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #spell-checking; status 'ready' → 'toggleSpellCheck ok'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the aria-pressed toggle(s) flipped: #spell-checking true→false; woProbe('model') BYTE-IDENTICAL across the op)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'toggleSpellCheck ok'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -5647,7 +5725,8 @@
     "L2 acts (contract PASS): statusbar.btn-zoom-topage asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-fit-page' (label 'Seite einpassen') on statusbar replaces retired React selector 'btn-zoom-fit' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-topage asserted via parity…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #status-fit-page — status 'zoom 69% (fit to page)', #status-zoom 100%→69%, view fingerprint moved, model byte-unchanged; fresh surfaces: ops-view",
-    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #status-fit-page; status 'ready' → 'zoom 105% (fit to page)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 105%; woProbe('model') BYTE-IDENTICAL across the op)"
+    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #status-fit-page; status 'ready' → 'zoom 105% (fit to page)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 105%; woProbe('model') BYTE-IDENTICAL across the op)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); zoom 100% → 105% across the op and reads 100% after the reboot (view state — the file never carried it); status 'zoom 105% (fit to page)'; register: view-state / read-only surface"
    ]
   },
   {
@@ -5669,7 +5748,8 @@
     "L2 acts (contract PASS): statusbar.btn-zoom-towidth asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-fit-width' (label 'An Breite anpassen') on statusbar replaces retired React selector 'btn-zoom-fit' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-towidth asserted via parit…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #status-fit-width — status 'zoom 181% (fit to width)', #status-zoom 100%→181%, view fingerprint moved, model byte-unchanged",
-    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #status-fit-width; status 'ready' → 'zoom 282% (fit to width)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 282%; woProbe('model') BYTE-IDENTICAL across the op)"
+    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #status-fit-width; status 'ready' → 'zoom 282% (fit to width)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 282%; woProbe('model') BYTE-IDENTICAL across the op)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); zoom 100% → 282% across the op and reads 100% after the reboot (view state — the file never carried it); status 'zoom 282% (fit to width)'; register: view-state / read-only surface"
    ]
   },
   {
@@ -5691,7 +5771,8 @@
     "L2 acts (contract PASS): statusbar.btn-zoom-down asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-zoom-out' (label 'Verkleinern') on statusbar replaces retired React selector 'btn-zoom-out' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-down asserted via parity r…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #status-zoom-out — status 'zoom 90%', #status-zoom 100%→90%, view fingerprint moved, model byte-unchanged; fresh surfaces: ops-view",
-    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #status-zoom-out; status 'ready' → 'zoom 90%'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 90%; woProbe('model') BYTE-IDENTICAL across the op)"
+    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #status-zoom-out; status 'ready' → 'zoom 90%'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 90%; woProbe('model') BYTE-IDENTICAL across the op)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); zoom 100% → 90% across the op and reads 100% after the reboot (view state — the file never carried it); status 'zoom 90%'; register: view-state / read-only surface"
    ]
   },
   {
@@ -5713,7 +5794,8 @@
     "L2 acts (contract PASS): statusbar.btn-zoom-up asserted via parity runner",
     "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-zoom-in' (label 'Vergrößern') on statusbar replaces retired React selector 'btn-zoom-in' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-up asserted via parity run…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #status-zoom-in — status 'zoom 110%', #status-zoom 100%→110%, view fingerprint moved, model byte-unchanged; fresh surfaces: ops-view",
-    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #status-zoom-in; status 'ready' → 'zoom 110%'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 110%; woProbe('model') BYTE-IDENTICAL across the op)"
+    "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #status-zoom-in; status 'ready' → 'zoom 110%'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 110%; woProbe('model') BYTE-IDENTICAL across the op)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); zoom 100% → 110% across the op and reads 100% after the reboot (view state — the file never carried it); status 'zoom 110%'; register: view-state / read-only surface"
    ]
   },
   {
@@ -9643,7 +9725,8 @@
    "evidence": [
     "L2 acts (X-CTX-WIRE wire artifact, local build re-probe): selected shape at tree index [1] (want [1]) of 2",
     "measured noop (level kept; wo-ctx2-wire census-ctx2-acts artifact, local leptos build @ 13153f4ed (the X-CTX2-WIRE menu: 22 text + 20 object rows)): [data-ctx=bringForward] (Bring forward) honest noop — status 'bringForward ok (moved the selected shape forward in the z-order)', model byte-unchanged, chrome unchanged (measured) (opened by real right-click)",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'bringForward ok (moved the selected shape forward in the z-order)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -9666,7 +9749,8 @@
    "evidence": [
     "L2 acts (X-CTX-WIRE wire artifact, local build re-probe): selected shape at tree index [0] (want [0]) of 2",
     "measured noop (level kept; wo-ctx2-wire census-ctx2-acts artifact, local leptos build @ 13153f4ed (the X-CTX2-WIRE menu: 22 text + 20 object rows)): [data-ctx=sendBackward] (Send backward) honest noop — status 'sendBackward ok (moved the selected shape backward in the z-order)', model byte-unchanged, chrome unchanged (measured) (opened by real right-click)",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'sendBackward ok (moved the selected shape backward in the z-order)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -9957,7 +10041,8 @@
    "evidence": [
     "measured noop (level kept; wo-ctx2-wire census-ctx2-acts artifact, local leptos build @ 13153f4ed (the X-CTX2-WIRE menu: 22 text + 20 object rows)): [data-ctx=copy] (Copy) honest noop — status 'copy: nothing selected', model byte-unchanged, chrome unchanged (measured); selection 'alpha beta gamma\nFirst c' was COLLAPSED by the opener's mousedown the right-click (opened by real right-click)",
     "measured noop (level kept; wo-ctx2-wire census-ctx2-acts artifact, local leptos build @ 13153f4ed (the X-CTX2-WIRE menu: 22 text + 20 object rows), selection-preserving variant — the collapse is the real right-click's mousedown, not the menu): menu open, selection 'alpha beta gamma\nFirst c' PRESERVED across the opener (the collapse is the real right-click's mousedown, not the menu); navigator.clipboard UNDEFINED on http://192.168.0.42:43325 (secure-context register, measured); [data-ctx=copy] dispatched — model byte-unchanged, status 'key a ok', throw: TypeError: Cannot read properties of undefined (reading 'writeText')",
-    "L2 acts [l1]: the constraint is the census's, not the control's — the headless census cannot observe the effect; the feature ships (wo-l1-wire census-l1-acts artifact, local leptos build): acts ctx-menu [copy] 'Copy' (contextmenu-event dispatch (selection-preserving)); status 'selectAll ok' → 'copy failed — JsValue(NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied. NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied.)'; woProbe('model') 37594 → 37594 B; the control fires but the headless census cannot observe the effect: the clipboard is not readable here — navigator.cli…"
+    "L2 acts [l1]: the constraint is the census's, not the control's — the headless census cannot observe the effect; the feature ships (wo-l1-wire census-l1-acts artifact, local leptos build): acts ctx-menu [copy] 'Copy' (contextmenu-event dispatch (selection-preserving)); status 'selectAll ok' → 'copy failed — JsValue(NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied. NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied.)'; woProbe('model') 37594 → 37594 B; the control fires but the headless census cannot observe the effect: the clipboard is not readable here — navigator.cli…",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'copy failed — JsValue(NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied. NotAllowedError: Failed to execute 'writeText' on '; register: op refused (the status quotes the engine's refusal — nothing written)"
    ]
   },
   {
@@ -9980,7 +10065,8 @@
    "evidence": [
     "measured noop (level kept; wo-ctx2-wire census-ctx2-acts artifact, local leptos build @ 13153f4ed (the X-CTX2-WIRE menu: 22 text + 20 object rows)): [data-ctx=paste] honest noop — the clipboard secure-context blocker: navigator.clipboard UNDEFINED on http://192.168.0.42:43325 (measured this run); the dispatch THREW before any engine call, status stayed 'click ok', model byte-unchanged: TypeError: Cannot read properties of undefined (reading 'readText'); selection 'alpha beta gamma\nFirst c' was COLLAPSED by the opener's mousedown the right-click (opened by real right-click)",
     "measured noop (level kept; wo-ctx2-wire census-ctx2-acts artifact, local leptos build @ 13153f4ed (the X-CTX2-WIRE menu: 22 text + 20 object rows), selection-preserving variant — the collapse is the real right-click's mousedown, not the menu): menu open, selection 'alpha beta gamma\nFirst c' PRESERVED across the opener (the collapse is the real right-click's mousedown, not the menu); navigator.clipboard UNDEFINED on http://192.168.0.42:43325 (secure-context register, measured); [data-ctx=paste] dispatched — model byte-unchanged, status 'key a ok', throw: TypeError: Cannot read properties of undefined (reading 'readText')",
-    "L2 acts [l1]: the constraint is the census's, not the control's — the headless census cannot observe the effect; the feature ships (wo-l1-wire census-l1-acts artifact, local leptos build): acts ctx-menu [paste] 'Paste' (contextmenu-event dispatch (selection-preserving)); status 'selectAll ok' → 'paste failed — JsValue(NotAllowedError: Failed to execute 'readText' on 'Clipboard': Read permission denied. NotAllowedError: Failed to execute 'readText' on 'Clipboard': Read permission denied.)'; woProbe('model') 37594 → 37594 B; the control fires but the headless census cannot observe the effect: the clipboard is not readable here — navigator.clip…"
+    "L2 acts [l1]: the constraint is the census's, not the control's — the headless census cannot observe the effect; the feature ships (wo-l1-wire census-l1-acts artifact, local leptos build): acts ctx-menu [paste] 'Paste' (contextmenu-event dispatch (selection-preserving)); status 'selectAll ok' → 'paste failed — JsValue(NotAllowedError: Failed to execute 'readText' on 'Clipboard': Read permission denied. NotAllowedError: Failed to execute 'readText' on 'Clipboard': Read permission denied.)'; woProbe('model') 37594 → 37594 B; the control fires but the headless census cannot observe the effect: the clipboard is not readable here — navigator.clip…",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'paste failed — JsValue(NotAllowedError: Failed to execute 'readText' on 'Clipboard': Read permission denied. NotAllowedError: Failed to execute 'readText' on 'C'; register: op refused (the status quotes the engine's refusal — nothing written)"
    ]
   },
   {
@@ -10629,7 +10715,8 @@
    "evidence": [
     "L2 acts (contract PASS): ctx.formatting-as-style asserted via parity runner",
     "measured noop (level kept; wo-ctx2-wire census-ctx2-acts artifact, local leptos build @ 13153f4ed (the X-CTX2-WIRE menu: 22 text + 20 object rows)): [data-ctx=formattingAsStyle] (Formatting as style) honest noop — status 'formattingAsStyle (not available — the engine has no create-style-from-formatting op)', model byte-unchanged, chrome unchanged (measured); selection 'alpha beta gamma\nFirst c' was COLLAPSED by the opener's mousedown the right-click (opened by real right-click)",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'formattingAsStyle (not available — the engine has no create-style-from-formatting op)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -10786,7 +10873,8 @@
    "evidence": [
     "L2 acts (contract PASS): ctx.select-language asserted via parity runner",
     "unshipped, level kept (wo-ctx2-wire census-ctx2-acts artifact, local leptos build @ 13153f4ed (the X-CTX2-WIRE menu: 22 text + 20 object rows); the live menus enumerated this run ship no row for it — the enumeration + ops grep + deferral register are on the line): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"selectLanguage\",\"select-language\",\"docLang\"] over the server src (441 files): selectLanguage=0 select-language=0 docLang=0 — no op exists; X-CTX2-WIRE defers it: the ribbon's language control owns it (the #doc-lang dialog); ctx row deferred (module doc: rows for a later wire)",
-    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: unshipped (the ctx menu ships no row))"
+    "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: unshipped (the ctx menu ships no row))",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'click ok'; register: unshipped (the ctx menu ships no row)"
    ]
   },
   {
@@ -11605,10 +11693,11 @@
     "match": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Undo",
     "where": "ctx-menu"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "unshipped, level kept (wo-ctx2-wire census-ctx2-acts artifact, local leptos build @ 13153f4ed (the X-CTX2-WIRE menu: 22 text + 20 object rows); the live menus enumerated this run ship no row for it — the enumeration + ops grep + deferral register are on the line): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"\\\"undo\\\"\",\"ops::undo\"] over the server src (441 files): undo=72 ops::undo=0 — first hit apps/web/apps/pdf-leptos/src/lib.rs:43; X-CTX2-WIRE defers it: the bus carries undo/redo — the menu row stays for a later wire (module doc names them)",
-    "L2 acts [l1]: the control acts through its own affordance — the wire answers on the engine's op (wo-l1-wire reprobe census-l1-reprobe artifact, local leptos build (X1-WIRE dist)): seeded text → Ctrl+A, Ctrl+b (status 'key b ok', model 37591 → 37580 B); ctx-menu [undo] (real right-click at the caret, row 'Undo' clicked) — status 'undo ok'; woProbe('model') back BYTE-IDENTICAL to the pre-bold baseline (37591 B; the bold step reverted, status 'key b ok' → 'undo ok'). The X1-MEASURE verdict for this row was unshipped (the menu shipped no row) — the wire added the row and it now answers on the ENGINE's undo op."
+    "L2 acts [l1]: the control acts through its own affordance — the wire answers on the engine's op (wo-l1-wire reprobe census-l1-reprobe artifact, local leptos build (X1-WIRE dist)): seeded text → Ctrl+A, Ctrl+b (status 'key b ok', model 37591 → 37580 B); ctx-menu [undo] (real right-click at the caret, row 'Undo' clicked) — status 'undo ok'; woProbe('model') back BYTE-IDENTICAL to the pre-bold baseline (37591 B; the bold step reverted, status 'key b ok' → 'undo ok'). The X1-MEASURE verdict for this row was unshipped (the menu shipped no row) — the wire added the row and it now answers on the ENGINE's undo op.",
+    "L3 persists [l2]: the mutation survives the docx save+reboot — quoted diff (wo-l2-term census-l2-acts artifact, local leptos build): 1 changed path(s) re-read equal on the rebooted model: blocks[5].runs[0].text: \"a ruPersist probe alpha bravo charlie…\" → \"a ruPersist probe alpha bravo charlie…\"; save 37593 B → reboot 37595 B (rebootSameDocument=true)"
    ]
   },
   {
@@ -11630,7 +11719,8 @@
    "level": 2,
    "evidence": [
     "unshipped, level kept (wo-ctx2-wire census-ctx2-acts artifact, local leptos build @ 13153f4ed (the X-CTX2-WIRE menu: 22 text + 20 object rows); the live menus enumerated this run ship no row for it — the enumeration + ops grep + deferral register are on the line): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"\\\"redo\\\"\",\"ops::redo\"] over the server src (441 files): redo=41 ops::redo=0 — first hit apps/web/apps/pdf-leptos/src/ops.rs:161; X-CTX2-WIRE defers it: the bus carries undo/redo — the menu row stays for a later wire (module doc names them)",
-    "L2 acts [l1]: the control acts through its own affordance — the wire answers on the engine's op (wo-l1-wire reprobe census-l1-reprobe artifact, local leptos build (X1-WIRE dist)): after the menu undo — ctx-menu [redo] (real right-click at the caret, row 'Redo' clicked) — status 'redo ok'; woProbe('model') back BYTE-IDENTICAL to the bolded state (37580 B; -11 B delta re-applied, status 'undo ok' → 'redo ok'). The X1-MEASURE verdict for this row was unshipped (the menu shipped no row) — the wire added the row and it now answers on the ENGINE's redo op."
+    "L2 acts [l1]: the control acts through its own affordance — the wire answers on the engine's op (wo-l1-wire reprobe census-l1-reprobe artifact, local leptos build (X1-WIRE dist)): after the menu undo — ctx-menu [redo] (real right-click at the caret, row 'Redo' clicked) — status 'redo ok'; woProbe('model') back BYTE-IDENTICAL to the bolded state (37580 B; -11 B delta re-applied, status 'undo ok' → 'redo ok'). The X1-MEASURE verdict for this row was unshipped (the menu shipped no row) — the wire added the row and it now answers on the ENGINE's redo op.",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'redo ok'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -11786,7 +11876,8 @@
     "L4 re-score NOT SHIPPED (leptos-contract:table): the Leptos editor does not open this dialog — OO's contract is pinned (4 golden keys), 0/4 carried, 4 declared deferred with their measured reason (supersedes the legacy dialog-parity.py census join for this row; level left to the legacy evidence, which probed the retired React editor — ledger truth 2/3)",
     "contract truth re-point (L-CONTRACT, ledger truth 2/3; live control id='insert-table' (label 'Table') on tab:insert, census-wo-leptos): NOT a dialog on the Leptos editor (leptos-contract:table — the golden pins OO's 'Table size' window, Common.Views.InsertTableDialog, the grid menu's 'custom' item; pending, 0/4 keys carried, 4 deferred): Insert > Table opens ONLYOFFICE's 8×8 grid picker and every pick inserts a FIXED 2×2 — the engine's insert-table arm takes no size parameter (ribbon/ops/structure.rs, status 'insertTable ok (2×2)'); OO's 'Table - advanced settings' window is likewise absent (golden tableadvanced, pending 0/30; the right rail's table settings is rendered disabled) — level kept at L4 (the legacy evidence stands; the demotion of a dialog the current editor does not have is ledger truth 3/3's call)",
     "level reconcile (L-RESCORE, ledger truth 3/3): L4→L1: the LATEST evidence is the claim and it records the current Leptos editor does not open a table dialog (leptos-contract:table pending golden, 0/4 keys carried, shipped=false; every grid pick inserts a FIXED 2×2 — ribbon/ops/structure.rs takes no size parameter); the demoted L4 was earned by the retired React editor's dialog (table-dialog-l4.test.mjs 2026-11-16, #btn-table). What exists: live control id='insert-table' on tab:insert, sweep-acked — surface, not dialog fidelity (from L4)",
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #insert-table; status 'ready' → 'insertTable: pick a size (the engine inserts a fixed 2×2)'; woProbe('model') 37523 → 37523 B; panels opened ops-structure.open; the affordance opened its surface (ops-structure.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #insert-table; status 'ready' → 'insertTable: pick a size (the engine inserts a fixed 2×2)'; woProbe('model') 37523 → 37523 B; panels opened ops-structure.open; the affordance opened its surface (ops-structure.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'insertTable: pick a size (the engine inserts a fixed 2×2)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -11843,7 +11934,8 @@
     "L4 re-score NOT SHIPPED (leptos-contract:image): the Leptos editor does not open this dialog — OO's contract is pinned (77 golden keys), 0/77 carried, 77 declared deferred with their measured reason (supersedes the legacy dialog-parity.py census join for this row; level left to the legacy evidence, which probed the retired React editor — ledger truth 2/3)",
     "contract truth re-point (L-CONTRACT, ledger truth 2/3; live control id='insert-image' (label 'Image') on tab:insert, census-wo-leptos): NOT a dialog on the Leptos editor (leptos-contract:image — the golden pins OO's 'Image - advanced settings' window, DE.Views.ImageSettingsAdvanced; pending, 0/77 keys carried, 77 deferred: 41 image + 27 chart-only + 9 shape-only categories): Insert > Image opens the ribbon's inline picture panel (#ops-shapes: one data:/base64 input + Apply — 'Lands after the caret paragraph at its native size', ribbon/ops/shapes.rs); the right rail's image settings is rendered disabled; the only picture-formatting control is Layout > Arrange > Wrapping (set-wrap), a ribbon menu. OO's own insert flow has no field-level dialog either (OS picker / storage / the one-field URL dialog), so the React-era 'Insert image' file + width/height shape had no OO window to pin — level kept at L4 (the legacy evidence stands; the demotion of a dialog the current editor does not have is ledger truth 3/3's call)",
     "level reconcile (L-RESCORE, ledger truth 3/3): L4→L1: the LATEST evidence is the claim and it records the current Leptos editor does not open an image dialog (leptos-contract:image pending golden, 0/77 keys carried, shipped=false; Insert > Image is the ribbon's inline picture panel, ribbon/ops/shapes.rs, and the right-rail image settings renders disabled); the demoted L4 was earned by the retired React editor's dialog (image-dialog-l4.test.mjs 2026-11-16, #btn-image). What exists: live control id='insert-image' on tab:insert, sweep-acked — surface, not dialog fidelity (from L4)",
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #insert-image; status 'ready' → 'image ok (paste the picture as a data URL or base64 PNG, JPEG, GIF or BMP)'; woProbe('model') 37523 → 37523 B; panels opened ops-shapes.open; the affordance opened its surface (ops-shapes.open)"
+    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #insert-image; status 'ready' → 'image ok (paste the picture as a data URL or base64 PNG, JPEG, GIF or BMP)'; woProbe('model') 37523 → 37523 B; panels opened ops-shapes.open; the affordance opened its surface (ops-shapes.open)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'image ok (paste the picture as a data URL or base64 PNG, JPEG, GIF or BMP)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -12408,7 +12500,7 @@
     "match": "insert-page-number",
     "where": "tab:insert"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L4 live probe (pagenumber-dialog-l4.test.mjs): Top/Bottom + format + align + Insert plants span.page-number[data-format] with text-align in header.page-header / footer.page-footer (flat HTML) — MEASURED DEFECT: the At-cursor path silently no-ops without a live editor selection (dialog interaction drops it) and then restyles the LAST existing span.page-number (:last-of-type), mutating an unrelated header/footer field; also the #btn-pagenumber click itself plants a bare inline span via its data-cmd before the dialog opens (declared quirk)",
     "L4 fidelity: every probe check passed (10/10 — field contract + apply semantics + negative paths, live-verified against the running editor)",
@@ -12418,7 +12510,8 @@
     "L4 re-score NOT SHIPPED (leptos-contract:pagenumber): the Leptos editor does not open this dialog — OO's contract is pinned (4 golden keys), 0/4 carried, 4 declared deferred with their measured reason (supersedes the legacy dialog-parity.py census join for this row; level left to the legacy evidence, which probed the retired React editor — ledger truth 2/3)",
     "contract truth re-point (L-CONTRACT, ledger truth 2/3; live control id='insert-page-number' (label 'Page Number') on tab:insert, census-wo-leptos): NOT a dialog on the Leptos editor (leptos-contract:pagenumber — the golden pins OO's 'Page numbering' window, DE.Views.PageNumberingDlg from the Header & Footer tab; pending, 0/4 keys carried, 4 deferred): Insert > Header & Footer > Page Number runs the engine's insert-page-number op directly (status 'insertPageNumber ok (PAGE field in the header)', ribbon/ops/fields.rs); no start-at / number-format / continue-from-previous control and no Header & Footer contextual tab exist on the ribbon — level kept at L4 (the legacy evidence stands; the demotion of a dialog the current editor does not have is ledger truth 3/3's call)",
     "level reconcile (L-RESCORE, ledger truth 3/3): L4→L1: the LATEST evidence is the claim and it records the current Leptos editor does not open a page-number dialog (leptos-contract:pagenumber pending golden, 0/4 keys carried, shipped=false; Insert > Header & Footer > Page Number runs the engine op directly — no start-at/format controls, ribbon/ops/fields.rs); the demoted L4 was earned by the retired React editor's dialog (pagenumber-dialog-l4.test.mjs, #btn-pagenumber). What exists: live control id='insert-page-number' on tab:insert, sweep-acked — surface, not dialog fidelity (from L4)",
-    "L2 acts [l1]: the control acts through its own affordance (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #insert-page-number; status 'ready' → 'insertPageNumber ok (PAGE field in the header)'; woProbe('model') 37523 → 45105 B; MODEL MUTATED (37523 → 45105 B; 411 path(s): header, header.blocks[0].fields[0].cached_result, header.blocks[0].fields[0].complex, header.blocks[0].fields[0].dirty, header.blocks[0].fields[0].instruction, header.blocks[0].fields[0].kind, header.blocks[0].fields[0].locked, header.blocks[0].fields[1].cached_result)"
+    "L2 acts [l1]: the control acts through its own affordance (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #insert-page-number; status 'ready' → 'insertPageNumber ok (PAGE field in the header)'; woProbe('model') 37523 → 45105 B; MODEL MUTATED (37523 → 45105 B; 411 path(s): header, header.blocks[0].fields[0].cached_result, header.blocks[0].fields[0].complex, header.blocks[0].fields[0].dirty, header.blocks[0].fields[0].instruction, header.blocks[0].fields[0].kind, header.blocks[0].fields[0].locked, header.blocks[0].fields[1].cached_result)",
+    "L3 persists [l2]: the mutation survives the docx save+reboot — quoted diff (wo-l2-term census-l2-acts artifact, local leptos build): 294 changed path(s) re-read equal on the rebooted model: header: null → null; header.blocks[0].fields[0].cached_result: null → \"1\"; header.blocks[0].fields[0].complex: null → true; header.blocks[0].fields[0].dirty: null → false; header.blocks[0].fields[0].instruction: null → \" PAGE \"; header.blocks[0].fields[0].kind: null → \"Page\"; (+6 more); save 45105 B → reboot 45162 B (rebootSameDocument=true)"
    ]
   },
   {
@@ -12752,7 +12845,8 @@
     "gap: left-menu About has no WO pairing",
     "gap: sheet-tab-bar Previous sheet has no WO pairing",
     "gap: sheet-tab-bar Active sheet has no WO pairing",
-    "gap: statusbar Previous sheet has no WO pairing"
+    "gap: statusbar Previous sheet has no WO pairing",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: not a word-document op (the sheet (wasm sheet-leptos app) live conformance census — a different app's dialog, not a word-document control; no word affordance — nothing to write)"
    ]
   },
   {
@@ -12807,7 +12901,8 @@
     "gap: toolbar:Home Right has no WO pairing",
     "gap: toolbar:Home Top has no WO pairing",
     "gap: toolbar:Home Middle has no WO pairing",
-    "gap: toolbar:Home Bottom has no WO pairing"
+    "gap: toolbar:Home Bottom has no WO pairing",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: not a word-document op (the slide (wasm slide-leptos app) live conformance census — a different app's dialog, not a word-document control; no word affordance — nothing to write)"
    ]
   },
   {
@@ -12851,7 +12946,8 @@
     "gap: formula/trace-dependents has no live pairing",
     "gap: formula/calculate-automatic has no live pairing",
     "gap: formula/calculate-manual has no live pairing",
-    "L2 effect-probe re-score (effect-probe.py over sheet-leptos gate/effect-results.json): 82/82 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 0 controls assert their honest refusal instead (verdict gap, reasons below)"
+    "L2 effect-probe re-score (effect-probe.py over sheet-leptos gate/effect-results.json): 82/82 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 0 controls assert their honest refusal instead (verdict gap, reasons below)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: not a word-document op (the sheet-leptos live ribbon census (a different app's ribbon, ?doc=sample.xlsx) — not a word-document control; no word affordance — nothing to write)"
    ]
   },
   {
@@ -12878,7 +12974,8 @@
    "evidence": [
     "ribbon census below the presence/ack bar (presence 20/111 (18%) ok-acks 27/32 (84.4%) refusals 5 missing 91 extra-live 15 placement 5 shared 2) — measured, honestly thin; re-run presentation-ribbon-leptos.test.mjs after implementing the missing spec controls",
     "missing spec tabs (no live counterpart): animation",
-    "L2 effect-probe re-score (effect-probe.py over presentation-leptos gate/effect-results.json): 34/34 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 0 controls assert their honest refusal instead (verdict gap, reasons below)"
+    "L2 effect-probe re-score (effect-probe.py over presentation-leptos gate/effect-results.json): 34/34 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 0 controls assert their honest refusal instead (verdict gap, reasons below)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: not a word-document op (the presentation-leptos live ribbon census (a different app's ribbon) — not a word-document control; no word affordance — nothing to write)"
    ]
   },
   {
@@ -12906,7 +13003,8 @@
    "evidence": [
     "ribbon census below the presence/ack bar (presence 9/57 (15.8%) ok-acks 9/19 (47.4%) refusals 10 missing 48 extra-live 12 placement 8 shared 1) — measured, honestly thin; re-run pdf-ribbon-leptos.test.mjs after implementing the missing spec controls",
     "missing spec tabs (no live counterpart): insert/redact/forms",
-    "L2 effect-probe re-score (effect-probe.py over pdf-leptos gate/effect-results.json): 20/20 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 0 controls assert their honest refusal instead (verdict gap, reasons below)"
+    "L2 effect-probe re-score (effect-probe.py over pdf-leptos gate/effect-results.json): 20/20 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 0 controls assert their honest refusal instead (verdict gap, reasons below)",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: not a word-document op (the pdf-leptos live ribbon census (a different app's ribbon) — not a word-document control; no word affordance — nothing to write)"
    ]
   },
   {
@@ -12935,7 +13033,8 @@
     "gap: view/show-left-panel has no live pairing",
     "L2 effect-probe re-score (effect-probe.py over visio-leptos gate/effect-results.json): 28/30 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 2 controls assert their honest refusal instead (verdict gap, reasons below)",
     "gap (effect-probe) File:cmd-export-png: GAP (the server's own answer): the LIVE docserver has no vsdx→png conversion — POST /api/conversion/convert answers \"status UnsupportedFormat — Conversion from vsdx to png is not supported\", and no…",
-    "gap (effect-probe) File:cmd-export-svg: GAP (the server's own answer): the LIVE docserver has no vsdx→svg conversion — POST /api/conversion/convert answers \"status UnsupportedFormat — Conversion from vsdx to svg is not supported\", and no…"
+    "gap (effect-probe) File:cmd-export-svg: GAP (the server's own answer): the LIVE docserver has no vsdx→svg conversion — POST /api/conversion/convert answers \"status UnsupportedFormat — Conversion from vsdx to svg is not supported\", and no…",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: not a word-document op (the visio-leptos live ribbon census (a different app's ribbon) — not a word-document control; no word affordance — nothing to write)"
    ]
   },
   {
@@ -12960,7 +13059,8 @@
     "L2 gate-flows re-score (word-dom-flows.py over word-dom gate/<flow>.labels, measured at leptos-port e8ab37768): parity flows gui+table — manifest checks 35/35 (100.0%) PASS, err 0 dead 0 (parity-report.sh arithmetic: PARITY word-dom controls=35 ok=35 err=0 dead=0 gaps=0); every flow judged like gate/accept.sh — each required check PASS, no FAIL unless ~-tolerated, exit < 2 (a check the flow failed to execute is dead, never a silent zero)",
     "suite — the 22 flows CI runs (.github/workflows/word-dom-gate.yml, gate/accept.sh --all): 22/22 flows accepted, 0 could not run, 0 rejected; 183 manifest checks required, 242 PASS lines, 0 FAIL lines, 0 ~-tolerated",
     "bundle (common.sh gate: line): wasm 2056619 B (805671 B gzip), js 64410 B — inside the per-kind ceilings (wasm 7.28 MB, js 0.18 MB; scripts/bundle-size-check.js lists word-dom since W-PARITY, no budget raised)",
-    "NOT L3: the table flow's closing checks assert save → reopen persistence through the app's own docx writer, but the ledger's L3 contract is the flatHtml → docx → reload roundtrip probe (roundtrip.cjs), which has not run on word-dom; NOT L4: no OnlyOffice comparison was made"
+    "NOT L3: the table flow's closing checks assert save → reopen persistence through the app's own docx writer, but the ledger's L3 contract is the flatHtml → docx → reload roundtrip probe (roundtrip.cjs), which has not run on word-dom; NOT L4: no OnlyOffice comparison was made",
+    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: not a word-document op (the word-dom app's OWN gate flows (a different app's parity contract, gate/<flow>.cjs) — not a word-document control in the leptos editor; no word affordance — nothing to write)"
    ]
   }
  ]

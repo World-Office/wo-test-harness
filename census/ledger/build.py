@@ -4042,6 +4042,226 @@ if _l1_left:
               % (_fid, _vh.get("verdict"),
                  _l1_ws(_vh.get("register"))[:200] or "no register quoted"))
 
+# ==================== L2 terminal merge (wo-l2-terminal, X2-LEDGER) =====
+# The L2 tier's honest state: every non-shortcut L2 row carries either the
+# round-trip promotion (the mutation survives the docx save+reboot) or a
+# QUOTED terminal reason (the byte-identity session-state register, the
+# defer-x3 routing, or the named deferral for a lost leg the WIRE could not
+# close). X1's L2s are act-evidence rows — their persistence verdicts come
+# from THIS campaign's walk where in scope, future campaigns for the rest.
+# The shortcut.* session-state rows are PRIOR-MEASURED terminal (the
+# X-BACKCLOSE keyboard walk): this merge never re-walks them, and the
+# shortcut L2 count is unchanged by construction.
+_L2_RP_LABEL = ("wo-l2-term reprobe census-l2-reprobe artifact, "
+                "local leptos build (X2-WIRE dist)")
+_L2_LABEL = "wo-l2-term census-l2-acts artifact, local leptos build"
+
+
+def _l2_rt_diff(hit, cap=640):
+    """The quoted round-trip diff: every changed path's before → after (the
+    docx save+reboot re-reads each equal), then the reboot's byte story."""
+    d = hit.get("diff") or {}
+    keys = d.get("keys") or []
+    if keys:
+        shown = "; ".join("%s: %s → %s" % (p.get("path"), _q(p.get("before")),
+                                           _q(p.get("after")))
+                          for p in keys[:6])
+        if len(keys) > 6:
+            shown += "; (+%d more)" % (len(keys) - 6)
+    else:
+        # a mutation without per-path entries — the probe's own narrative
+        # carries the measurement (the z-order precedent)
+        shown = _acts_effect(hit, "wo-l2-term", cap)
+    mb = hit.get("modelBytes") or {}
+    out = ("%d changed path(s) re-read equal on the rebooted model: %s; "
+           "save %s B → reboot %s B (rebootSameDocument=%s)"
+           % (d.get("changed", len(keys)), shown, mb.get("post"),
+              mb.get("reloaded"), str(mb.get("rebootSameDocument")).lower()))
+    return out[:cap].rstrip() + ("…" if len(out) > cap else "")
+
+
+def _merge_l2_reprobe(results, tag, label):
+    """THE PROMOTION PASS (X2-LEDGER). Consumes the reprobe artifact — the
+    WIRE's fixed rows re-walked on the merged dist. verdict survives → L3
+    with the quoted round-trip diff; anything else keeps its level with the
+    quoted measurement. Skips control.* (the controls prove the LANE, not a
+    ledger row) and NEVER demotes (max(level, 3))."""
+    promoted = kept = 0
+    for fid, hit in sorted(results.items()):
+        if tag not in str(hit.get("via") or ""):
+            continue  # provenance gate: an untagged entry is not this probe's
+        if fid.startswith("control."):
+            continue  # the controls prove the LANE, not a ledger row
+        row = ledger.get(fid)
+        if row is None:
+            continue
+        prev = row.get("level")
+        if hit.get("verdict") == "survives":
+            row["level"] = max(row.get("level", 0), 3)
+            row.setdefault("evidence", []).append(_l1_ws(
+                "L3 persists [l2]: the mutation survives the docx save+reboot "
+                "— quoted diff (%s): %s" % (label, _l2_rt_diff(hit))))
+            print("  l2 reprobe: %s L%d→L3 (verdict=survives — the WIRE's "
+                  "fix holds on the rebooted model)" % (fid, prev))
+            promoted += 1
+        else:
+            row.setdefault("evidence", []).append(_l1_ws(
+                "l2 reprobe, verdict %r (level kept L%d; %s): %s"
+                % (hit.get("verdict"), prev, label, _l2_rt_diff(hit))))
+            kept += 1
+    return promoted, kept
+
+
+def _merge_l2_reason(results, tag, label, cap=700):
+    """THE REASON PASS (X2-LEDGER). Consumes the measure artifact — the
+    non-shortcut L2 rows' verdict profile — and gives every non-shortcut L2
+    row that did not already promote a QUOTED, verifiable terminal reason:
+      session-state → L2 kept, the quoted byte-identity register (the op
+        never writes the model; the backstage tab / session toggle lives in
+        the session, not the file),
+      defer-x3 → L2 kept, the named X3 routing (shape/smartart),
+      lost → L2 kept ONLY with the named deferral quote when the WIRE could
+        not close the leg; when the reprobe pass already closed it the line
+        is the supersession story instead.
+    NEVER demotes. Returns (to_l3, session, defer, lost_deferred,
+    superseded, kept_other)."""
+    to_l3 = session = defer = lost_deferred = superseded = kept_other = 0
+    for fid, hit in sorted(results.items()):
+        if tag not in str(hit.get("via") or ""):
+            continue  # provenance gate: an untagged entry is not this probe's
+        if fid.startswith("control."):
+            continue  # the controls prove the LANE, not a ledger row
+        row = ledger.get(fid)
+        if row is None:
+            continue
+        verdict = hit.get("verdict")
+        prev = row.get("level")
+        if verdict == "survives":
+            eff = _l2_rt_diff(hit)
+            if prev <= 2:
+                row["level"] = 3
+                row.setdefault("evidence", []).append(_l1_ws(
+                    "L3 persists [l2]: the mutation survives the docx "
+                    "save+reboot — quoted diff (%s): %s" % (label, eff)))
+                print("  l2 reason: %s L%d→L3 (verdict=survives — the docx "
+                      "holds the mutation)" % (fid, prev))
+                to_l3 += 1
+            else:
+                row.setdefault("evidence", []).append(_l1_ws(
+                    "L3 persists [l2]: the mutation survives the docx "
+                    "save+reboot — quoted diff (%s; level kept L%d — already "
+                    "the round-trip tier): %s" % (label, prev, eff)))
+                kept_other += 1
+        elif verdict == "session-state":
+            mb = hit.get("modelBytes") or {}
+            parts = ["the op never writes the document model — "
+                     "woProbe('model') byte-identical across the op (%s B "
+                     "seed = %s B post)" % (mb.get("seed"), mb.get("post"))]
+            z = hit.get("zoom") or {}
+            if z:
+                parts.append("zoom %s → %s across the op and reads %s after "
+                             "the reboot (view state — the file never "
+                             "carried it)" % (z.get("before"), z.get("afterOp"),
+                                              z.get("afterReboot")))
+            st = (hit.get("status") or {}).get("post")
+            if st:
+                parts.append("status '%s'" % _l1_ws(st)[:160])
+            reg = _l1_ws(hit.get("register"))
+            if reg:
+                parts.append("register: %s" % reg)
+            eff = "; ".join(parts)
+            row.setdefault("evidence", []).append(_l1_ws(
+                "measured session-state (level kept L%d; %s): %s"
+                % (prev, label, eff[:cap].rstrip() + ("…" if len(eff) > cap
+                                                     else ""))))
+            session += 1
+        elif verdict == "defer-x3":
+            reason = _l1_ws(hit.get("reason")) or "no reason quoted"
+            row.setdefault("evidence", []).append(_l1_ws(
+                "defer-x3 (level kept L%d; %s): the row's round-trip is the "
+                "X3 campaign's scope — %s (no walk on this lane, no verdict "
+                "on the serializer's behalf)"
+                % (prev, label, reason[:cap])))
+            defer += 1
+        elif verdict == "lost":
+            if prev >= 3:
+                # the reprobe pass closed this leg: the measure's lost
+                # verdict is the STALE story — quote the supersession
+                row.setdefault("evidence", []).append(_l1_ws(
+                    "the measure's lost verdict is superseded (%s): the "
+                    "X2-WIRE closed the serializer leg and the reprobe "
+                    "re-proved the survival on the merged dist — the L3 "
+                    "persists [l2] line above is the round-trip proof"
+                    % label))
+                superseded += 1
+            else:
+                det = (hit.get("diff") or {}).get("lostDetail") or []
+                shown = "; ".join(
+                    ('%s: %s → %s' % (p.get("path"), _q(p.get("preSave")),
+                                      _q(p.get("reloaded"))))
+                    if "preSave" in p else
+                    ('%s: never written on the reboot (%s)'
+                     % (p.get("path"), _q(p.get("reloaded"))))
+                    for p in det[:6])
+                if len(det) > 6:
+                    shown += "; (+%d more)" % (len(det) - 6)
+                eff = ("%d of %d changed path(s) dropped on the docx "
+                       "save+reboot: %s" % ((hit.get("diff") or {}).get(
+                           "lost", len(det)),
+                           (hit.get("diff") or {}).get("changed", len(det)),
+                           shown or "the diff carried no per-path detail"))
+                row.setdefault("evidence", []).append(_l1_ws(
+                    "documented serializer gap deferred (level kept L%d; %s; "
+                    "the honest false — the mutation is real pre-save and "
+                    "gone on the reboot; the WIRE could not close this leg — "
+                    "a NAMED FOLLOW-UP for the serializer campaign, measured "
+                    "and recorded, never fixed here): %s" % (prev, label, eff)))
+                print("  l2 reason: %s LOST, level kept L%d (the WIRE could "
+                      "not close this leg — the named deferral is the "
+                      "follow-up's seed)" % (fid, prev))
+                lost_deferred += 1
+        else:
+            row.setdefault("evidence", []).append(_l1_ws(
+                "l2 reason pass, unrecognised verdict %r (level kept L%d; %s)"
+                % (verdict, prev, label)))
+            kept_other += 1
+    return to_l3, session, defer, lost_deferred, superseded, kept_other
+
+
+_l2sc_before = sum(1 for r in ledger.values()
+                   if r.get("level") == 2
+                   and str(r.get("feature", "")).startswith("shortcut."))
+_rp2 = _load_acts(HERE / "../census/census-l2-reprobe.json",
+                  "wo-l2-term reprobe", "census-l2-reprobe.cjs")
+_l2rp_promoted, _l2rp_kept = _merge_l2_reprobe(_rp2, "wo-l2-term reprobe",
+                                               _L2_RP_LABEL)
+_l2acts = _load_acts(HERE / "../census/census-l2-acts.json",
+                     "wo-l2-term measure", "census-l2-acts.cjs")
+(_l2_to_l3, _l2_session, _l2_defer, _l2_lost_deferred, _l2_superseded,
+ _l2_kept_other) = _merge_l2_reason(_l2acts, "wo-l2-term measure", _L2_LABEL)
+_l2sc_after = sum(1 for r in ledger.values()
+                  if r.get("level") == 2
+                  and str(r.get("feature", "")).startswith("shortcut."))
+_l2_left = sorted(
+    fid for fid, r in ledger.items()
+    if r.get("level") == 2 and not fid.startswith("shortcut.")
+    and not any("wo-l2-term" in str(e) for e in (r.get("evidence") or [])))
+print("  L2 terminal merge (wo-l2-terminal): %d reprobe survivors promoted "
+      "L2→L3 (%d kept), %d measure survivors promoted L2→L3, %d "
+      "session-state rows kept with the quoted byte-identity register, %d "
+      "defer-x3 rows kept on the named X3 routing, %d lost legs carried the "
+      "named deferral, %d stale lost verdicts superseded by the reprobe, %d "
+      "rows already at L3+ untouched; shortcut L2 %d→%d (prior-measured "
+      "terminal — unchanged)"
+      % (_l2rp_promoted, _l2rp_kept, _l2_to_l3, _l2_session, _l2_defer,
+         _l2_lost_deferred, _l2_superseded, _l2_kept_other,
+         _l2sc_before, _l2sc_after))
+if _l2_left:
+    print("  L2 terminal merge: %d non-shortcut L2 row(s) carry NO wo-l2-term "
+          "reason — named, never faked:" % len(_l2_left))
+    for _fid in _l2_left:
+        print("    L2 reasonless: %s" % _fid)
+
 # ------------------------------------------------------- totals-truth (fixed)
 # X-CTX2-LEDGER: aggregate from the FINAL ledger — after every merge — so the
 # `totals` field equals the row scan exactly (the pre-acts-merge snapshot
