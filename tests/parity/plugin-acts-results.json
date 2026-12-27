@@ -1,0 +1,353 @@
+{
+ "probe": "census/census/census-plugin-acts.cjs",
+ "via": "wo-plugin-ai probe",
+ "generated": "2026-12-27T09:25:46.924Z",
+ "results": {
+  "control.bold-ctrl-b": {
+   "via": "wo-plugin-ai probe",
+   "verdict": "persists",
+   "mutated": true,
+   "bold": {
+    "seed": "[[false,false]]",
+    "post": "[[false,true]]",
+    "reload": "[[false,true]]",
+    "equal": true
+   },
+   "modelBytes": {
+    "baseline": 23407,
+    "postOp": 23406,
+    "postReboot": 23425
+   },
+   "saved": {
+    "name": "plugin-acts-control-bold.docx",
+    "bytes": 7087,
+    "sha256": "4a6ed50ad8bbc5c9",
+    "ms": 8,
+    "handle": 1000,
+    "zipMagic": true
+   },
+   "status": {
+    "post": "key b ok",
+    "reload": "click ok"
+   },
+   "evidence": "wo-plugin-ai probe: the CONTROL — typed 'The bold control seed text lives here.', Ctrl+A selected all, key Control+b — status 'key b ok' — the live model MUTATED (23407 → 23406 B; the bold profile flipped: [[false,false]] → [[false,true]] — bold rides the run's rPr); THEN the house save lane (the app's OWN serialize_document: live handle 1000 discovered by dump_model(h) === woProbe('model') over 1000..1200; 8 ms; 7087 B, sha 4a6ed50ad8bbc5c9, zip magic=true) → REBOOT ?doc=plugin-acts-control-bold.docx through the app's own parse leg (status 'click ok'): the rebooted model's bold profile re-reads EQUAL ([[false,true]]) — the docx HOLDS the bold, the round-trip SURVIVES. The lane's frame: a plain text mutation persists, so every 'defer' below is the PLUGIN's gap, not the lane's."
+  },
+  "plugins.translator": {
+   "via": "wo-plugin-ai probe",
+   "verdict": "persists",
+   "acted": true,
+   "status": {
+    "post": "translator ok (the selection is now: \"The quick brown fox jumps over the lazy dog.\")",
+    "reload": "click ok"
+   },
+   "modelText": {
+    "before": "Der schnelle braune Fuchs springt über den faulen Hund.",
+    "after": "The quick brown fox jumps over the lazy dog.",
+    "reloaded": "The quick brown fox jumps over the lazy dog."
+   },
+   "saved": {
+    "name": "plugin-acts-translator.docx",
+    "bytes": 7086,
+    "sha256": "8853002a883b773a",
+    "ms": 3,
+    "handle": 1000,
+    "zipMagic": true
+   },
+   "evidence": "wo-plugin-ai probe: typed the German seed 'Der schnelle braune Fuchs springt über den faulen Hund.', Ctrl+A selected it, click #translator → the panel's #translator-run — status 'translator ok (the selection is now: \"The quick brown fox jumps over the lazy dog.\")' — the live model MUTATED (55 → 44 chars): the seed's words GONE (no 'springt', no 'Fuchs'), the answered English present: 'The quick brown fox jumps over the lazy dog.' — effect shape, never exact strings: the AI varies); THEN the house save lane (the app's OWN serialize_document: live handle 1000 discovered by dump_model(h) === woProbe('model') over 1000..1200; 3 ms; 7086 B, sha 8853002a883b773a, zip magic=true) → REBOOT ?doc=plugin-acts-translator.docx through the app's own parse leg (status 'click ok'): the rebooted document reads 'The quick brown fox jumps over the lazy dog.' — the translated selection IS present after the reboot (quoted above): the AI's answer is document text and the docx HOLDS it. PERSISTS."
+  },
+  "review.thesaurus": {
+   "via": "wo-plugin-ai probe",
+   "verdict": "persists",
+   "acted": true,
+   "status": {
+    "find": "thesaurus ok (5 synonyms for \"happy\" — pick one)",
+    "apply": "thesaurus ok (\"joyful\" replaced \"happy\")",
+    "reload": "click ok"
+   },
+   "chips": [
+    "joyful",
+    "cheerful",
+    "glad",
+    "delighted",
+    "content"
+   ],
+   "pick": "joyful",
+   "modelText": {
+    "before": "The happy fox stays happy today.",
+    "after": "The joyful fox stays joyful today.",
+    "reloaded": "The joyful fox stays joyful today."
+   },
+   "saved": {
+    "name": "plugin-acts-thesaurus.docx",
+    "bytes": 7081,
+    "sha256": "f738714ac851a768",
+    "ms": 1,
+    "handle": 1000,
+    "zipMagic": true
+   },
+   "evidence": "wo-plugin-ai probe: typed 'The happy fox stays happy today.', the engine's own select_range(handle 1000, 0, 4, 9) over 'happy', click #thesaurus → #thesaurus-run — status 'thesaurus ok (5 synonyms for \"happy\" — pick one)' — the synonyms rendered as 5 chips [joyful, cheerful, glad, delighted, content]; clicked the pick 'joyful' — apply status 'thesaurus ok (\"joyful\" replaced \"happy\")' — the live model MUTATED (32 → 34 chars): the seed word 'happy' GONE, the synonym 'joyful' present ('The joyful fox stays joyful today.'); THEN the house save lane (the app's OWN serialize_document: live handle 1000 discovered by dump_model(h) === woProbe('model') over 1000..1200; 1 ms; 7081 B, sha f738714ac851a768, zip magic=true) → REBOOT ?doc=plugin-acts-thesaurus.docx through the app's own parse leg (status 'click ok'): the rebooted document reads 'The joyful fox stays joyful today.' — the synonym IS there and 'happy' stays gone after the reboot: the applied pick is document text and the docx HOLDS it. PERSISTS."
+  },
+  "plugins.ocr": {
+   "via": "wo-plugin-ai probe",
+   "verdict": "persists",
+   "acted": true,
+   "seededImage": true,
+   "status": {
+    "post": "ocr ok (the image says: \"WO-OCR-2026\")",
+    "reload": "click ok"
+   },
+   "modelText": {
+    "before": "figure:",
+    "after": "figure: WO-OCR-2026",
+    "reloaded": "figure: WO-OCR-2026"
+   },
+   "saved": {
+    "name": "plugin-acts-ocr.docx",
+    "bytes": 7327,
+    "sha256": "a82b7629dc534024",
+    "ms": 2,
+    "handle": 1000,
+    "zipMagic": true
+   },
+   "evidence": "wo-plugin-ai probe: typed 'figure: ', the app's OWN apply_structure_op_with_value(handle 1000, 'insert-image', <WO-OCR-2026 PNG data-url>) seeded the picture (in model=true), click #ocr → the panel's #ocr-run — status 'ocr ok (the image says: \"WO-OCR-2026\")' — the live model MUTATED (7 → 19 chars): the recognised marker present ('figure: WO-OCR-2026' — effect shape: the digits/marker the vision model READ off the image, never exact strings); THEN the house save lane (the app's OWN serialize_document: live handle 1000 discovered by dump_model(h) === woProbe('model') over 1000..1200; 2 ms; 7327 B, sha a82b7629dc534024, zip magic=true) → REBOOT ?doc=plugin-acts-ocr.docx through the app's own parse leg (status 'click ok'): the rebooted document reads 'figure: WO-OCR-2026' — the recognised text IS in the rebooted document (and the image travels with the docx): PERSISTS."
+  },
+  "plugins.plugin-manager": {
+   "via": "wo-plugin-ai probe",
+   "verdict": "acts",
+   "manager": {
+    "visible": true,
+    "title": "Plugin Manager",
+    "meta": "Registered plugins — 3 of 12 live (the switch is the enable/disable)",
+    "rows": 12,
+    "live": [
+     "OCR",
+     "Translator",
+     "Thesaurus"
+    ],
+    "unavailable": 9
+   },
+   "status": {
+    "post": "pluginManager ok (the plugin manager lists 12 plugins — open one to run it)"
+   },
+   "evidence": "wo-plugin-ai probe: the PLUGINS tab's manager dialog (#plugin-manager) — the registry lists 12 plugin rows (title 'Plugin Manager', meta 'Registered plugins — 3 of 12 live (the switch is the enable/disable)'); the WIRED plugins show ready/live: [OCR, Translator, Thesaurus] (3 live ≥ 2), the unwired stay 'unavailable' (9 rows) — the manager's live status is the honest registry, quoted verbatim off the dialog DOM."
+  },
+  "plugins.youtube": {
+   "via": "wo-plugin-ai probe",
+   "verdict": "defer",
+   "namedGap": "the embed clip surface — embedding needs the external video service + a clip surface the engine does not model (read-only preview at best).",
+   "modelBytes": {
+    "before": 23369,
+    "after": 23369
+   },
+   "status": {
+    "post": "youtube ok (YouTube — embeds a YouTube video — the media panel (embedding is a read-only preview))"
+   },
+   "evidence": "wo-plugin-ai probe: click #youtube on the PLUGINS tab — status 'youtube ok (YouTube — embeds a YouTube video — the media panel (embedding is a read-only preview))' — the panel answers (the document model untouched, 23369 B) — the embed clip surface — embedding needs the external video service + a clip surface the engine does not model (read-only preview at best). This row is the honest DEFER: the affordance and the panel are real (X1's census proved the open), the SERVICE behind it is not wired on this build — named gap, never a fake pass."
+  },
+  "plugins.zotero": {
+   "via": "wo-plugin-ai probe",
+   "verdict": "defer",
+   "namedGap": "the citation service — Zotero's library API + auth are external and no citation store is wired.",
+   "modelBytes": {
+    "before": 23369,
+    "after": 23369
+   },
+   "status": {
+    "post": "zotero ok (Zotero — inserts a Zotero citation — the citation panel (no citation library is wired))"
+   },
+   "evidence": "wo-plugin-ai probe: click #zotero on the PLUGINS tab — status 'zotero ok (Zotero — inserts a Zotero citation — the citation panel (no citation library is wired))' — the panel answers (the document model untouched, 23369 B) — the citation service — Zotero's library API + auth are external and no citation store is wired. This row is the honest DEFER: the affordance and the panel are real (X1's census proved the open), the SERVICE behind it is not wired on this build — named gap, never a fake pass."
+  },
+  "plugins.mendeley": {
+   "via": "wo-plugin-ai probe",
+   "verdict": "defer",
+   "namedGap": "the reference service — Mendeley's cloud library API + auth are external and no reference store is wired.",
+   "modelBytes": {
+    "before": 23369,
+    "after": 23369
+   },
+   "status": {
+    "post": "mendeley ok (Mendeley — queries your Mendeley library — the reference panel (no cloud library is wired))"
+   },
+   "evidence": "wo-plugin-ai probe: click #mendeley on the PLUGINS tab — status 'mendeley ok (Mendeley — queries your Mendeley library — the reference panel (no cloud library is wired))' — the panel answers (the document model untouched, 23369 B) — the reference service — Mendeley's cloud library API + auth are external and no reference store is wired. This row is the honest DEFER: the affordance and the panel are real (X1's census proved the open), the SERVICE behind it is not wired on this build — named gap, never a fake pass."
+  },
+  "plugins.speech-input": {
+   "via": "wo-plugin-ai probe",
+   "verdict": "defer",
+   "namedGap": "the mic/ASR surface — dictation needs a speech recognizer no gateway leg carries.",
+   "modelBytes": {
+    "before": 23369,
+    "after": 23369
+   },
+   "status": {
+    "post": "speechInput ok (Dictate — types what you say — the dictate panel (no speech recognizer is wired))"
+   },
+   "evidence": "wo-plugin-ai probe: click #speech-input on the PLUGINS tab — status 'speechInput ok (Dictate — types what you say — the dictate panel (no speech recognizer is wired))' — the panel answers (the document model untouched, 23369 B) — the mic/ASR surface — dictation needs a speech recognizer no gateway leg carries. This row is the honest DEFER: the affordance and the panel are real (X1's census proved the open), the SERVICE behind it is not wired on this build — named gap, never a fake pass."
+  },
+  "plugins.background-plugins": {
+   "via": "wo-plugin-ai probe",
+   "verdict": "defer",
+   "namedGap": "a plugin RUNTIME beyond single AI calls — no background add-in service is wired.",
+   "modelBytes": {
+    "before": 23369,
+    "after": 23369
+   },
+   "status": {
+    "post": "backgroundPlugins ok (Background Plugins — opens the background-plugins panel — no background add-in service is wired)"
+   },
+   "evidence": "wo-plugin-ai probe: click #background-plugins on the PLUGINS tab — status 'backgroundPlugins ok (Background Plugins — opens the background-plugins panel — no background add-in service is wired)' — the panel answers (the document model untouched, 23369 B) — a plugin RUNTIME beyond single AI calls — no background add-in service is wired. This row is the honest DEFER: the affordance and the panel are real (X1's census proved the open), the SERVICE behind it is not wired on this build — named gap, never a fake pass."
+  }
+ },
+ "pluginActsProbe": {
+  "at": "2026-12-27T09:25:46.924Z",
+  "via": "wo-plugin-ai probe",
+  "url": "http://127.0.0.1:45115/",
+  "serverRepo": "/home/weiss/git/World-Office/server-leptos-port",
+  "heads": {
+   "serverHead": "99c1fdaa61adc9585d1b6cc4508670baa2c2f5a3",
+   "serverMain": "11bc2bbc5b09f13d59c79711f4a95a66835a78da",
+   "mainMergedIntoHead": true,
+   "harnessHead": "c8032fd81c1669093ff22e2ea32810bddd446c6f"
+  },
+  "wire": {
+   "gate": "apps/web/apps/ribbon-leptos/gate/plugins-ai.cjs",
+   "commits": [
+    "99c1fdaa6 af: X5-WIRE — the AI plugins real — translator, thesaurus, ocr through /ai/generate",
+    "916d3b630 fix(X5-WIRE): plugin-open keeps the selection the panel acts on — the gate",
+    "34d53d2fb feat(X5-WIRE): the docserver answers the vision route — /ai/generate carries an image",
+    "94658e395 feat(X5-WIRE): thesaurus + ocr — the pick replaces the word, the picture OCRs through /ai/generate",
+    "5bad8b3e8 af: X5-WIRE attempt 1 — work preserved before cleanup",
+    "dc98ee0a1 feat(X5-WIRE): translator — the selection translates through /ai/generate",
+    "d506b053e feat(X5-WIRE): the engine registry marks wired plugins — the manager lists live status"
+   ],
+   "headHasGate": true,
+   "fetch": "origin fetched",
+   "note": "",
+   "role": "X5-WIRE made translator + thesaurus + ocr real through the wired /ai/generate route (gate/plugins-ai.cjs is the wire's floor) — this walk is the HARNESS-side provenance on the merged dist"
+  },
+  "build": {
+   "skipped": false,
+   "head": "99c1fdaa61adc9585d1b6cc4508670baa2c2f5a3",
+   "harnessHead": "c8032fd81c1669093ff22e2ea32810bddd446c6f",
+   "main": "11bc2bbc5b09f13d59c79711f4a95a66835a78da",
+   "mainMergedIntoHead": true,
+   "ok": true,
+   "wasm": "wo-ribbon-leptos-37d006504813a0de_bg.wasm",
+   "wasmBytes": 8134766,
+   "js": "wo-ribbon-leptos-eefb05b7651cd3eb.js",
+   "jsBytes": 193309,
+   "bundleCarries": {
+    "translator": false,
+    "thesaurus": false,
+    "ocr": false,
+    "pluginManager": false,
+    "aiRoute": false,
+    "serialize_document": true
+   },
+   "distMtime": "2026-12-27T09:25:10.000Z",
+   "headCommitTime": "2026-12-27T09:17:52.000Z",
+   "distNewerThanHead": true
+  },
+  "distMtime": "2026-12-27T09:25:10.000Z",
+  "ai": {
+   "litellmBase": "http://127.0.0.1:4000/v1",
+   "textModel": "glm-5.3-flash",
+   "visionModel": "glm-4.6V",
+   "keyPresent": true,
+   "contract": "the same-origin /ai/generate (the docserver's): {prompt, format:'markdown'[, image]} → {markdown}; text prompts ride glm-5.3-flash, an image body rides glm-4.6V",
+   "honesty": "the AI is non-deterministic — every verdict asserts the EFFECT SHAPE (the seed gone / the answered text present / the recognised marker present), never exact answer strings"
+  },
+  "rows": [
+   {
+    "row": "control.bold-ctrl-b",
+    "verdict": "persists",
+    "ms": 4612
+   },
+   {
+    "row": "plugins.plugin-manager",
+    "verdict": "acts",
+    "ms": 2017
+   },
+   {
+    "row": "plugins.translator",
+    "verdict": "persists",
+    "acted": true,
+    "ms": 5969
+   },
+   {
+    "row": "review.thesaurus",
+    "verdict": "persists",
+    "acted": true,
+    "ms": 5953
+   },
+   {
+    "row": "plugins.ocr",
+    "verdict": "persists",
+    "acted": true,
+    "ms": 5149
+   },
+   {
+    "row": "plugins.youtube",
+    "verdict": "defer",
+    "ms": 2251
+   },
+   {
+    "row": "plugins.zotero",
+    "verdict": "defer",
+    "ms": 2250
+   },
+   {
+    "row": "plugins.mendeley",
+    "verdict": "defer",
+    "ms": 2267
+   },
+   {
+    "row": "plugins.speech-input",
+    "verdict": "defer",
+    "ms": 2268
+   },
+   {
+    "row": "plugins.background-plugins",
+    "verdict": "defer",
+    "ms": 2247
+   }
+  ],
+  "verdicts": {
+   "persists": 4,
+   "acts": 1,
+   "defer": 5
+  },
+  "livePlugins": [
+   "OCR",
+   "Translator",
+   "Thesaurus"
+  ],
+  "livePluginRows": [
+   "plugins.translator",
+   "review.thesaurus",
+   "plugins.ocr"
+  ],
+  "controls": {
+   "control.bold-ctrl-b": {
+    "verdict": "persists",
+    "frame": "Ctrl+B on seeded+selected text MUST persist — the docx carries bold (the lane's frame); it is the FIRST control row so the gate's ctrl[0] read lands on it"
+   }
+  },
+  "saveLane": {
+   "seam": "SAVE = bindings.serialize_document(<live handle>) — the app's OWN exported engine binding (the exact wasm export Doc::to_docx runs for saveFileDocx) → the bytes written to dist/plugin-acts-<row>.docx → REBOOT = the app boots ?doc=<saved> through its own ?doc= path (the parse leg)",
+   "bindingsUrl": "/wo-ribbon-leptos-eefb05b7651cd3eb.js",
+   "handleDiscovery": "dump_model(h) === woProbe('model') over h=1000..1200 (the live handle, never assumed); no node-only identifiers in the browser callbacks — every callback takes its arguments"
+  },
+  "verdictRule": "persists = the plugin's affordance MUTATED the live model with the expected effect shape AND the mutation survives the save→reboot (quoted); acts = the surface answered with no round-trip claimed (the manager listing); defer = the honest no-service row with the gap NAMED (external surface / unwired leg / an AI route that honestly failed). The AI varies — the effect shape is the contract, never the exact answer.",
+  "finalReloadStatus": "click missed the text",
+  "pageErrors": [],
+  "pageErrorsNote": "none",
+  "only": [],
+  "carried": [],
+  "savedPackages": [
+   "plugin-acts-control-bold.docx",
+   "plugin-acts-ocr.docx",
+   "plugin-acts-thesaurus.docx",
+   "plugin-acts-translator.docx"
+  ]
+ }
+}
