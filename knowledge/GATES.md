@@ -2523,3 +2523,70 @@ the stub quote.
    build ("STOP and report the measured set"); every plugin-family row
    tagged; L3 ≥ 187; chart L3 = 17; 544 rows; L0/L1 = 0; totals == scan.
    Two same-day rebuilds land byte-identical.
+
+## the canonical ODT save is scored (wo-odt-serde, 2026-12-27)
+
+saveFile — the canonical save — writes ODT (`serialize_document_to_odt`, ops/file.rs
+`doc_to_odt`), and a docx-lane L3 does not automatically carry through it. The X6 walk
+(`census/census/census-odt-acts.cjs`, via `wo-odt-serde odt acts reprobe`, merged main
+dist @ server e5a7261a3) re-measured all 94 docx-lane survivor rows through the ODT lane
+(save → `?doc=<saved>.odt` reboot → the `odf_to_docx_body` bridge): **57/94 survive,
+37 lost, 0 session-state** (the base, X-ODT-PROBE 2026-12-26, measured 15/94; X6-PAGE
+carried the 23 sectPr page-geometry rows, X6-STYLES the 19 auto-style rows). build.py's
+ODT merge pass re-scored the rows on that proof:
+
+### Survivors — the ODT-lane evidence JOINS the row
+
+57 rows carry "L3 persists [odt]: the mutation survives the CANONICAL ODT
+save→reboot … — act + persist = L3 (the ledger's level rule)". The docx-lane L3
+evidence above each line stands — a row is never demoted by a lane it survives.
+The 42 rows that FLIPPED lost→survives since the base (page geometry, margins,
+envelopes, font/color/highlight/shading/borders, text-box/text-art, captions,
+cross-references, table-of-figures …) are the campaign's measured wins.
+
+### Still-lost — L4-DEFERRED BY NAME on the fresh lost paths
+
+All 37 still-lost rows re-tier L3→L4 with "L4 deferred [odt] (<family>) — named,
+quoted … fresh lost path(s): <verbatim>", replacing the bare docx-lane claim as the
+row's LATEST entry:
+
+- **structure — math (11)** — `insert.{fractions,scripts,radicals,integrals,
+  large-operators,brackets,functions,accents,limits-and-logarithms,operators,matrices}`;
+  lost path `runs[0].math` — no `OdfTextContent::Math` variant in the bridge. The docx
+  precedent: OO's math data model is a product of its own; document, never fake.
+- **structure — embedded chart (8)** — `ctx.{axis-titles,chart-title,data-labels,
+  error-bars,gridlines,legend,trendline,up-down-bars}`; lost path `charts[0].show_*` —
+  no ODF chart part on the ODT side. OO's chart data model is a product of its own.
+- **structure — tracked-changes (4)** — `ctx.{accept,reject}-change`,
+  `review.{accept,reject}`; the accept/reject result text is not carried.
+- **structure — draw:frame anchored (2 in the fresh walk)** — `ctx.in-line-with-text`,
+  `ctx.top-and-bottom`; lost path `charts[0].wrap_mode` (the campaign scoped 4;
+  `insert.text-box`/`insert.text-art` SURVIVED the fresh walk and promoted instead).
+- **stragglers (12)** — block mapping (`page.breaks`, `insert.breaks`,
+  `ctx.page-break-before`, `file.insert`), fields/hyperlink (`ctx.link`,
+  `hyperlink_rid → text:a`), and the shared-fixture styles/comments losses
+  (`formatting.{text-direction,replace-ctrl-h}`, `ctx.paragraph-advanced-settings`,
+  `shortcut.{cut,endparagraph,insertlinebreak,insertlinebreakmultilineform}`). The
+  policy: defer by name with the fresh evidence unless the fresh walk shows survival —
+  every one of these measured lost, so every one defers by name.
+
+### Traps
+
+1. **The ledger's L3 is lane-scoped truth** — a row can be proven on the docx lane
+   (95/95) and dropped by the canonical ODT lane; the ledger now says exactly that:
+   docx-lane evidence above, "L4 deferred [odt]" as the latest claim, "re-earns L3
+   when the ODT round-trip re-reads every changed path equal". Not a regression —
+   the honest two-lane record.
+2. **The keep-rate denominator excludes controls** — 94 measured rows; `control.
+   pure-reload` (the base's 95th survivor, re-proven through the ODT lane) and
+   `control.zoom-session-state` (session state must NOT survive) prove the lane and
+   never count. ODT-PLANE.md is GENERATED (`census/census/gen-odt-plane.py`) —
+   rerun the probe, then the generator; never hand-edit it.
+3. **A lost row with no lost-path list fails the build** — the merge refuses an
+   unnamed defer ("fresh quoted lost paths" are the probe evidence), and an unknown
+   verdict fails loudly instead of silently keeping a stale claim.
+4. **Floors are enforced at build time** — 94 measured rows re-scored; ≥30 rows
+   tagged wo-odt-serde with ≥40-char fresh evidence; the flipped survivors stay L3
+   (page.margins, formatting.font …); the named defers sit at L4 (insert.fractions,
+   ctx.gridlines, review.accept, ctx.link, page.breaks …); chart L3 = 17; 544 rows;
+   L0/L1 = 0; totals == scan. Every tagged row's provenance greps wo-odt-serde.
