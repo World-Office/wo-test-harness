@@ -4597,6 +4597,208 @@ print("  dialog2 re-tier floors: %d dialogs still L4 (honest defers "
       "carry wo-dialog2 evidence, chart L3 %d (17 guard holds), L0/L1 = 0"
       % (_d2_l4c, len(_d2_tagged), _d2_chart_l3))
 
+# ---------------------------------------------------- plugins tier (X5-LEDGER)
+# wo-plugins-ai: the plugin surface is judged on its OWN proof, not the X1
+# stub quotes. X1 registered the plugins plane as a stub surface (a
+# "registered park" park-quote on the manager, "no X is wired" panel refusals
+# everywhere); X5-WIRE wired translator + thesaurus + ocr through the
+# docserver's /ai/generate route and the engine registry marks wired plugins;
+# the X5 walk (census/census/census-plugin-acts.cjs, via 'wo-plugin-ai probe')
+# measured the tier end-to-end on the merged dist @ 99c1fdaa61. The merge
+# pass, the house x1/x2/x3 pattern:
+#   persists → L3 ('L3 persists [plugins]: the plugin works end-to-end
+#     through /ai/generate and its effect survives the docx round-trip —
+#     quoted'): the plugin acted on the live model AND the house save lane
+#     (the app's own serialize_document → reboot ?doc=) re-reads the effect.
+#   acts (live in the app, no round-trip proof) → L2 with the quoted effect —
+#     plugin-manager's proof IS the listing: a manager is a UI surface, its
+#     honesty is the live registry quoted verbatim off the dialog DOM.
+#   defer (the external surfaces) → L4 with the FRESH named gap ('L4 deferred
+#     [plugins]: needs the external service/surface — named, quoted'),
+#     REPLACING the stale 'no document delta' stub claims — an L2 acts claim
+#     ("the op never writes the model") next to a defer verdict is exactly
+#     the lie the stale-evidence doctrine kills: the LATEST entry is the
+#     claim, and here the re-measured claim is the named external gap.
+#   NEVER demote a live row: promotions are L2→L3 only, and a defer verdict
+#     never touches a persisting row.
+_pl_art_path = HERE / "../census/census-plugin-acts.json"
+if not _pl_art_path.exists():
+    raise SystemExit("ledger: %s is missing — the wo-plugin-ai probe artifact "
+                     "is a committed measurement the plugins tier re-score is "
+                     "built from; restore it (git checkout census/census/"
+                     "census-plugin-acts.json) or re-run census/census/"
+                     "census-plugin-acts.cjs" % _pl_art_path)
+_pl_art = json.load(open(_pl_art_path))
+_placts = _pl_art.get("results") or {}
+_pl_walk = {str(r.get("row")) for r in
+            (_pl_art.get("pluginActsProbe") or {}).get("rows") or []}
+
+def _merge_plugins(results, tag, label, cap=1500):
+    """THE PLUGINS TIER PASS (X5-LEDGER). cap=1500 is no effective cap on
+    purpose (the longest walk evidence is ~1.0k chars): the line must carry
+    the act, the /ai/generate effect shape and the save→reboot verdict —
+    capping it off would cut the very proof the tier claim rests on.
+    Returns (persists, deferred, manager, lane)."""
+    persists = deferred = manager = lane = 0
+    for fid, hit in sorted(results.items()):
+        if tag not in str(hit.get("via") or ""):
+            continue  # provenance gate: an untagged entry is not this probe's
+        row = ledger.get(fid)
+        if row is None:
+            lane += 1  # control.* entries prove the lane, never a ledger row
+            continue
+        verdict = str(hit.get("verdict") or "")
+        eff = _acts_effect(hit, tag, cap)
+        if verdict == "persists":
+            _prev = row.get("level")
+            row["level"] = 3
+            row.setdefault("evidence", []).append(
+                "L3 persists [plugins]: the plugin works end-to-end through "
+                "/ai/generate and its effect survives the docx round-trip — "
+                "quoted (%s): %s" % (label, eff))
+            print("  plugins tier pass: %s promoted L%s→L3 (verdict=persists "
+                  "— the /ai/generate effect survives the save→reboot)"
+                  % (fid, _prev))
+            persists += 1
+        elif verdict == "acts" and fid == "plugins.plugin-manager":
+            mgr = hit.get("manager") or {}
+            _live = ", ".join(str(x) for x in (mgr.get("live") or []))
+            _prev = row.get("level")
+            # the X1 stub quote dies: 'plugins-dialog is a stub surface' is
+            # superseded by the manager's own live listing (a registered-park
+            # line next to the listing would be the stale claim kept alive)
+            _old_ev = row.get("evidence") or []
+            _kept_ev = [e for e in _old_ev
+                        if "stub surface (capability plane)" not in str(e)]
+            if len(_kept_ev) != len(_old_ev):
+                row["evidence"] = _kept_ev
+            row["level"] = 2
+            row.setdefault("evidence", []).append(
+                "L2 acts [plugins]: the manager lists the live registry — a "
+                "manager is a UI surface, its honesty is the listing (%s): "
+                "meta '%s'; %d rows, wired/live: [%s], %d unavailable; "
+                "today's quoted answer: '%s'"
+                % (label, mgr.get("meta") or "no meta", mgr.get("rows") or 0,
+                   _live or "none", mgr.get("unavailable") or 0,
+                   (hit.get("status") or {}).get("post") or ""))
+            print("  plugins tier pass: plugins.plugin-manager level kept L%s "
+                  "(verdict=acts — the listing IS the manager's proof: %s)"
+                  % (_prev, _live))
+            manager += 1
+        elif verdict == "defer":
+            gap = str(hit.get("namedGap") or "").strip()
+            if not gap:
+                raise SystemExit("ledger: the plugins walk defers %s WITHOUT "
+                                 "a named gap — an L4 defer needs the "
+                                 "external service/surface named, quoted; "
+                                 "STOP" % fid)
+            _prev = row.get("level")
+            # the stale 'no document delta' stub claims die on THIS row only:
+            # the fresh defer re-measures the same fact (panel answers, model
+            # untouched) and names the WHY — keeping the old L2-shaped claim
+            # as history next to a fresh L4 defer invites the stale-quote
+            # lie; history that does not contradict the verdict is kept.
+            _old_ev = row.get("evidence") or []
+            _kept_ev = [e for e in _old_ev
+                        if "no document delta" not in str(e)]
+            if len(_kept_ev) != len(_old_ev):
+                row["evidence"] = _kept_ev
+            row["level"] = 4
+            row.setdefault("evidence", []).append(
+                "L4 deferred [plugins]: needs the external service/surface — "
+                "named, quoted (%s): %s — today's quoted answer: '%s' (the "
+                "affordance and the panel are real, the service behind them "
+                "is not wired on this build; it re-earns L2/L3 when a walk "
+                "measures an in-app effect, never on the stub quote)"
+                % (label, gap, (hit.get("status") or {}).get("post") or ""))
+            print("  plugins tier pass: %s re-tiered L%s→L4 (verdict=defer — "
+                  "the fresh named gap: %s)" % (fid, _prev, gap[:70]))
+            deferred += 1
+        else:
+            raise SystemExit("ledger: the plugins walk measured %s with "
+                             "unrecognised verdict %r — extend the merge "
+                             "with a rule for it instead of silently keeping "
+                             "a stale claim" % (fid, verdict))
+    return persists, deferred, manager, lane
+
+_pl_persists, _pl_deferred, _pl_manager, _pl_lane = _merge_plugins(
+    _placts, "wo-plugin-ai probe",
+    "wo-plugin-ai probe census-plugin-acts artifact, merged dist @ "
+    "99c1fdaa61 (the /ai/generate route)")
+print("  plugins tier pass (wo-plugin-ai probe): %d live plugins promoted "
+      "L2→L3 (end-to-end through /ai/generate + the docx round-trip, "
+      "quoted), %d external surfaces honestly L4 (fresh named gaps), %d "
+      "manager listing quoted (level kept L2), %d control entries prove "
+      "the lane" % (_pl_persists, _pl_deferred, _pl_manager, _pl_lane))
+
+# the tier provenance floor: EVERY plugin-family row carries wo-plugin-ai
+# evidence. Rows the walk did not measure get the honest family note (no
+# invented effect — their standing evidence above is the claim).
+_pl_rows = [r for r in ledger.values()
+            if r["feature"].startswith("plugins.")
+            or r["feature"] == "review.thesaurus"]
+for _prow in _pl_rows:
+    if any("wo-plugin-ai" in str(e) for e in (_prow.get("evidence") or [])):
+        continue
+    _prow.setdefault("evidence", []).append(
+        "wo-plugin-ai probe (census-plugin-acts artifact, tier walk): NOT in "
+        "this walk's measured set — the walk drove the live plugins "
+        "(translator, thesaurus, ocr) end-to-end through /ai/generate, the "
+        "manager's listing and the external defers; this row's evidence "
+        "above is its standing claim (level kept L%s)" % _prow.get("level"))
+_pl_untagged = [r["feature"] for r in _pl_rows
+                if not any("wo-plugin-ai" in str(e)
+                           for e in (r.get("evidence") or []))]
+if _pl_untagged:
+    raise SystemExit("ledger: plugin tier rows without wo-plugin-ai "
+                     "provenance: %s" % _pl_untagged)
+
+# HARD RULES (X5-LEDGER): enforced here so a contradiction fails at the
+# build, not at the acceptance gate.
+if _pl_persists < 2:
+    raise SystemExit("ledger: the honest live-plugin set is %d (<2 — the L3 "
+                     "floor 187 needs the live plugins to promote): STOP and "
+                     "report the measured set, never fake completions"
+                     % _pl_persists)
+for _pf in ("plugins.translator", "review.thesaurus", "plugins.ocr"):
+    _prow = ledger.get(_pf)
+    if _prow is None or _prow.get("level") != 3 or not any(
+            "L3 persists [plugins]" in str(e)
+            for e in (_prow.get("evidence") or [])):
+        raise SystemExit("ledger: %s did not land at L3 on its persisted "
+                         "/ai/generate proof — the walk measured it persists; "
+                         "STOP and report the divergence, never demote a live "
+                         "row" % _pf)
+for _pf in ("plugins.youtube", "plugins.zotero", "plugins.mendeley",
+            "plugins.speech-input", "plugins.background-plugins"):
+    _prow = ledger.get(_pf)
+    if _prow is None or _prow.get("level") != 4 or not any(
+            "L4 deferred [plugins]" in str(e)
+            for e in (_prow.get("evidence") or [])):
+        raise SystemExit("ledger: %s did not land at L4 on a FRESH named gap "
+                         "— the stale stub quotes are dead; STOP" % _pf)
+_pl_l3 = sum(1 for r in ledger.values() if r.get("level") == 3)
+if _pl_l3 < 187:
+    raise SystemExit("ledger: L3 = %d (<187 — 185 + the live plugins): the "
+                     "plugins floor fails honestly, STOP" % _pl_l3)
+_pl_chart_l3 = sum(1 for r in ledger.values()
+                   if r["feature"].startswith("chart.") and r.get("level") == 3)
+if _pl_chart_l3 != 17:
+    raise SystemExit("ledger: the plugins merge moved a chart row (chart L3 "
+                     "%d) — out of scope, the 17 guard is load-bearing"
+                     % _pl_chart_l3)
+if any(r.get("level") in (0, 1) for r in ledger.values()):
+    raise SystemExit("ledger: the plugins merge regressed a row to L0/L1 — "
+                     "L0 = 0 and L1 = 0 are terminal (X1's)")
+if len(ledger) != 544:
+    raise SystemExit("ledger: row count drifted to %d (544 is the measured "
+                     "plane — a new row is a census campaign's call, not a "
+                     "merge side-effect)" % len(ledger))
+print("  plugins tier floors: %d plugin-family rows carry wo-plugin-ai "
+      "evidence, live set %d ≥ 2, L3 %d (floor 187), chart L3 %d (17 guard "
+      "holds), rows %d, L0/L1 = 0"
+      % (len(_pl_rows), _pl_persists, _pl_l3, _pl_chart_l3, len(ledger)))
+
 # ------------------------------------------------------- totals-truth (fixed)
 # X-CTX2-LEDGER: aggregate from the FINAL ledger — after every merge — so the
 # `totals` field equals the row scan exactly (the pre-acts-merge snapshot

@@ -258,13 +258,12 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **chart.gridlines** [menu-item] → WO: gridlines
 - ✅ L4 **ctx.chart.datatable** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: chartElement dataTable toggle renders data table in chartSVG
 
-## review — 16 features (L0:0 L1:0 L3:9)
+## review — 16 features (L0:0 L1:0 L3:10)
 - ✅ L2 **review.co-editing-mode** [control] → WO: coedit-mode
 - ✅ L2 **review.previous** [control] → WO: prevTrackedChange
 - ✅ L2 **review.next** [control] → WO: nextTrackedChange
 - ✅ L2 **review.compare** [control] → WO: compareVersion
 - ✅ L2 **review.chat** [control] → WO: toggleChat
-- ✅ L2 **review.thesaurus** [control] → WO: aiRewrite
 - ✅ L2 **review.grammar-spelling** [control] → WO: ai-grammar-spelling
 - ✅ L3 **review.comment** [control] → WO: insertComment
 - ✅ L3 **review.add-comment** [control] → WO: add-comment
@@ -275,6 +274,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **review.accept** [control] → WO: acceptTrackedChange
 - ✅ L3 **review.reject** [control] → WO: rejectTrackedChange
 - ✅ L3 **review.combine** [control] → WO: combineRevisions
+- ✅ L3 **review.thesaurus** [control] → WO: aiRewrite
 
 ## headerfooter — 6 features (L0:0 L1:0 L3:3)
 - ✅ L2 **headerfooter.field** [control] → WO: insert-field
@@ -376,17 +376,17 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **macros.macros** [control] → WO: macros ⏸ registered park
 - ✅ L4 **macros.dlg-macros** [dialog] (1 OO fields) → WO: macros ⏸ registered park
 
-## plugins — 10 features (L0:0 L1:0 L3:0)
+## plugins — 10 features (L0:0 L1:0 L3:2)
 - ✅ L2 **plugins.plugin-manager** [control] → WO: plugins-dialog ⏸ registered park
-- ✅ L2 **plugins.background-plugins** [control] → WO: plugins-dialog
-- ✅ L2 **plugins.youtube** [control] → WO: pluginUnavailable
-- ✅ L2 **plugins.ocr** [control] → WO: ocrRun
-- ✅ L2 **plugins.translator** [control] → WO: aiTranslate
-- ✅ L2 **plugins.mendeley** [control] → WO: pluginUnavailable
 - ✅ L2 **plugins.highlight-code** [control] → WO: code
-- ✅ L2 **plugins.zotero** [control] → WO: pluginUnavailable
 - ✅ L2 **plugins.speech** [control] → WO: speech
-- ✅ L2 **plugins.speech-input** [control] → WO: dictate
+- ✅ L3 **plugins.ocr** [control] → WO: ocrRun
+- ✅ L3 **plugins.translator** [control] → WO: aiTranslate
+- ✅ L4 **plugins.background-plugins** [control] → WO: plugins-dialog
+- ✅ L4 **plugins.youtube** [control] → WO: pluginUnavailable
+- ✅ L4 **plugins.mendeley** [control] → WO: pluginUnavailable
+- ✅ L4 **plugins.zotero** [control] → WO: pluginUnavailable
+- ✅ L4 **plugins.speech-input** [control] → WO: dictate
 
 ## other — 14 features (L0:0 L1:0 L3:1)
 - ✅ L2 **other.settings** [control] → WO: aiSettings

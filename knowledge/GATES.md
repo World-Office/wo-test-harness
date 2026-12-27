@@ -2431,3 +2431,95 @@ stale-evidence doctrine: the LATEST entry is the claim):
    byte-identical (the `generated` stamp is kept when nothing else
    changed); the three checks (coverage-check.py, test-no-parked.py,
    stale-evidence.check.py) green on the rebuilt artifact.
+
+## the plugin surface is real (wo-plugins-ai, 2026-12-26)
+
+The plugins plane was X1's stub quote — "registered park (plan C13):
+plugins-dialog is a stub surface (capability plane)", every panel answering
+"no X is wired". X5-WIRE wired translator + thesaurus + ocr through the
+docserver's same-origin `/ai/generate` route ({prompt, format:'markdown'[,
+image]} → {markdown}; text prompts ride glm-5.3-flash, an image body rides
+glm-4.6V) and marked the wired plugins in the engine registry. The X5 walk
+(`census/census/census-plugin-acts.cjs`, via `wo-plugin-ai probe`, merged
+dist @ server 99c1fdaa61) measured the tier end-to-end, and build.py's
+plugins merge pass re-tiered the rows on that proof:
+
+### The live plugins — L3 (the round-trip tier, quoted)
+
+Three plugins measured **persists** — the plugin acted on the live model AND
+the house save lane (the app's own `serialize_document` → reboot `?doc=`)
+re-reads the effect:
+
+- **plugins.translator** — German seed translated in-place ("Der schnelle
+  braune Fuchs…" → "The quick brown fox jumps over the lazy dog."), the
+  rebooted document reads the English back.
+- **review.thesaurus** — the engine's own `select_range` over "happy", 5
+  synonym chips [joyful, cheerful, glad, delighted, content], the pick
+  replaces the word, the rebooted document reads "joyful".
+- **plugins.ocr** — the vision route is REAL: an image seeded via
+  `apply_structure_op_with_value`, the recognised marker "WO-OCR-2026" read
+  off it through /ai/generate, and BOTH the recognised text and the image
+  itself travel in the docx (the rebooted document reads them back).
+
+Evidence lines carry the literal claim: "L3 persists [plugins]: the plugin
+works end-to-end through /ai/generate and its effect survives the docx
+round-trip — quoted". `control.bold-ctrl-b` (plain bold mutation through the
+same lane) walked it too — counted as lane proof, never a row.
+
+### The manager — L2, and the listing IS the proof
+
+`plugins.plugin-manager` stays L2 on a quoted listing, not a park quote:
+meta "Registered plugins — 3 of 12 live (the switch is the enable/disable)",
+wired/live [OCR, Translator, Thesaurus], 9 unavailable of 12 rows. A manager
+is a UI surface; its honesty is the listing. The X1 "stub surface" park line
+is dropped from the row — a registered-park quote next to a live listing is
+the stale claim kept alive.
+
+### The external surfaces — L4 on FRESH named gaps
+
+Five rows re-tiered L2→L4 with the named external dependency quoted as the
+row's LATEST claim ("L4 deferred [plugins]: needs the external
+service/surface — named, quoted"), REPLACING the stale "no document delta"
+L2 claims on those rows:
+
+- **plugins.youtube** — the embed clip surface: the external video service +
+  a clip surface the engine does not model (read-only preview at best).
+- **plugins.zotero** — the citation service: Zotero's library API + auth are
+  external, no citation store is wired.
+- **plugins.mendeley** — the reference service: Mendeley's cloud library API
+  + auth are external, no reference store is wired.
+- **plugins.speech-input** — the mic/ASR surface: dictation needs a speech
+  recognizer no gateway leg carries.
+- **plugins.background-plugins** — a plugin RUNTIME beyond single AI calls:
+  no background add-in service is wired.
+
+The re-tier is honest arithmetic: the affordance and the panel are real (the
+walk clicked every one and the panel answered), the SERVICE behind it is not
+wired on this build. An L2 "acts" claim next to a defer verdict would be the
+lie; the row re-earns L2/L3 when a walk measures an in-app effect, never on
+the stub quote.
+
+### Traps
+
+1. **AI non-determinism → assert the EFFECT SHAPE** — the models vary run to
+   run, so no verdict quotes an exact answer string as its claim: the
+   translator asserts "the seed's words GONE, the answered English present",
+   ocr asserts "the recognised marker present". A re-probe that quotes exact
+   strings will flake; quote the shape.
+2. **Vision-route honesty** — ocr earned L3 because the vision route was
+   MEASURED (the image goes up through /ai/generate, the marker comes back,
+   the docx round-trip holds); had the route been honestly absent, the row
+   owed L4 with the named gap instead. Never assume the route from the panel.
+3. **The stale-stub replacement is scoped** — the "no document delta" L2
+   claims die only on the rows the walk re-measured as defers; live rows
+   keep their history (the L3 line is the latest claim; the stale-evidence
+   rule tests the LATEST entry only).
+4. **Unmeasured family rows get provenance, not effects** — the gate
+   requires every plugin-family row to carry wo-plugin-ai evidence;
+   highlight-code and speech were NOT in the walk, so they carry the honest
+   "NOT in this walk's measured set" note with level kept — never an
+   invented effect.
+5. **Floors are enforced at build time** — the honest live set <2 fails the
+   build ("STOP and report the measured set"); every plugin-family row
+   tagged; L3 ≥ 187; chart L3 = 17; 544 rows; L0/L1 = 0; totals == scan.
+   Two same-day rebuilds land byte-identical.
