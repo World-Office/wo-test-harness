@@ -4799,6 +4799,243 @@ print("  plugins tier floors: %d plugin-family rows carry wo-plugin-ai "
       "holds), rows %d, L0/L1 = 0"
       % (len(_pl_rows), _pl_persists, _pl_l3, _pl_chart_l3, len(ledger)))
 
+# ------------------------------------------------------ ODT lane (X6-LEDGER)
+# wo-odt-serde: the canonical save IS the ODT save (saveFile →
+# serialize_document_to_odt → ?doc=<saved>.odt reboot), and a docx-lane L3 does
+# not automatically carry through it. The fresh walk
+# (census/census/census-odt-acts.cjs, via 'wo-odt-serde odt acts reprobe', the
+# merged main dist @ e5a7261a3) re-measured all 94 docx-lane survivor rows
+# through the ODT lane: 57 survive / 37 lost / 0 session-state (the base,
+# X-ODT-PROBE 2026-12-26, measured 15/94; X6-PAGE carried the sectPr
+# page-geometry rows, X6-STYLES the run/paragraph auto-style rows). The merge
+# policy (the roadmap's, applied):
+#   survives → the ODT-lane evidence JOINS the row ("L3 persists [odt] …"):
+#     act + persist = L3, the ledger's level rule — a row already L3 on the
+#     docx lane stays L3 (never demoted by a lane it survives);
+#   lost → L4-DEFERRED BY NAME ("L4 deferred [odt] …"): the structural
+#     remainders the campaign scoped OUT (math 11, embedded chart 8,
+#     draw:frame anchored, tracked-changes 4) and every straggler the fresh
+#     walk still loses (block mapping, fields, shared-fixture styles/
+#     comments) — each NAMED with the FRESH quoted lost paths as probe
+#     evidence. The docx precedent holds: OO's math/chart data models are
+#     products of their own; document, never fake.
+_odt_art_path = HERE / "../census/census-odt-acts.json"
+if not _odt_art_path.exists():
+    raise SystemExit("ledger: %s is missing — the wo-odt-serde odt-walk "
+                     "artifact is a committed measurement the ODT re-score is "
+                     "built from; restore it (git checkout census/census/"
+                     "census-odt-acts.json) or re-run census/census/"
+                     "census-odt-acts.cjs" % _odt_art_path)
+_odt = json.load(open(_odt_art_path))
+_odtres = _odt.get("results") or {}
+_ODT_TAG = "wo-odt-serde"
+if _ODT_TAG not in str(_odt.get("via") or ""):
+    raise SystemExit("ledger: census-odt-acts.json is not a wo-odt-serde walk "
+                     "(via=%r) — the provenance gate fails: the ODT lane "
+                     "re-score is built only on the campaign's own walk"
+                     % _odt.get("via"))
+_odt_head = (( _odt.get("odtActsProbe") or {}).get("build") or {}).get("head") or "?"
+_odt_head_short = str(_odt_head)[:9]
+_odt_label = ("wo-odt-serde odt acts reprobe census-odt-acts artifact, "
+              "merged main dist @ %s (the canonical ODT save→reboot)"
+              % _odt_head_short)
+
+# the campaign's scoped-out family sets (census/census/gen-odt-plane.py's own
+# classifier — one source, no drift)
+_ODT_MATH = frozenset({
+    "insert.fractions", "insert.scripts", "insert.radicals", "insert.integrals",
+    "insert.large-operators", "insert.brackets", "insert.functions",
+    "insert.accents", "insert.limits-and-logarithms", "insert.operators",
+    "insert.matrices"})
+_ODT_CHART = frozenset({
+    "ctx.axis-titles", "ctx.chart-title", "ctx.data-labels", "ctx.error-bars",
+    "ctx.gridlines", "ctx.legend", "ctx.trendline", "ctx.up-down-bars"})
+_ODT_TRACK = frozenset({
+    "ctx.accept-change", "ctx.reject-change", "review.accept", "review.reject"})
+
+
+def _odt_paths(hit):
+    return [str(p.get("path") or "") for p in (hit.get("lostPaths") or [])]
+
+
+def _odt_family(fid, hit):
+    """The row's deferred family, named from its FRESH lost paths (the same
+    buckets the drop register in knowledge/ODT-PLANE.md uses). Returns
+    (primary, also) — primary names the defer, also carries the secondary
+    signals honestly."""
+    keys = " ".join(_odt_paths(hit))
+    if fid in _ODT_MATH:
+        return ("structure — math (no OdfTextContent::Math variant in the "
+                "bridge; OO's math data model is a product of its own — "
+                "documented, never faked)", [])
+    if fid in _ODT_CHART:
+        return ("structure — embedded chart (no ODF chart part on the ODT "
+                "side; OO's chart data model is a product of its own — "
+                "documented, never faked)", [])
+    if fid in _ODT_TRACK:
+        return ("structure — tracked-changes (the accept/reject result text "
+                "is not carried)", [])
+    if "wrap_mode" in keys:
+        return ("structure — draw:frame anchored objects (wrap / z-order)", [])
+    if fid == "page.breaks":
+        # the sectPr page-GEOMETRY rows carried (X6-PAGE); the page-BREAK
+        # property is the straggler — name it honestly, not as a sectPr loss
+        return ("structure — block mapping (page_break_before — the sectPr "
+                "page-geometry rows carried, the page-break did not)",
+                ["styles (run/paragraph props)", "comments (comment_anchor)"])
+    if "page_break_before" in keys or ".kind" in keys or "outline_level" in keys:
+        also = []
+        if ".fields[" in keys or ".fields/" in keys:
+            also.append("fields (block field map / field instruction)")
+        return ("structure — block mapping (block kind, page_break_before, "
+                "outline_level)", also)
+    if "hyperlink_rid" in keys:
+        return ("fields (hyperlink_rid → text:a)", [])
+    # run/paragraph auto-style stragglers: the shared-fixture losses the
+    # X6-STYLES family did not carry (bidi, spacing_line_rule, run props +
+    # comment anchors on the editing shortcuts)
+    return ("styles — run/paragraph auto-style props (the fresh walk's "
+            "stragglers: bidi / spacing_line_rule / run props + "
+            "comment_anchor)", [])
+
+
+def _odt_tail(hit, cap=1000):
+    """The walk's own quoted delta, from 'the live model' — the act and the
+    verdict stay in the line (the artifact keeps the whole capture)."""
+    eff = str(hit.get("evidence") or "")
+    i = eff.find("the live model")
+    eff = (eff[i:] if i >= 0 else eff).replace("\n", " ").strip()
+    return (eff[:cap].rstrip() + "…") if len(eff) > cap else eff
+
+
+def _merge_odt(results, tag, label):
+    """THE ODT LANE PASS (X6-LEDGER). Returns (survivors, deferred, lane)."""
+    survivors = deferred = lane = 0
+    for fid, hit in sorted(results.items()):
+        if tag not in str(hit.get("via") or ""):
+            continue  # provenance gate: an untagged entry is not this probe's
+        if fid.lower().startswith("control"):
+            lane += 1  # control.* entries prove the lane, never a ledger row
+            continue
+        row = ledger.get(fid)
+        if row is None:
+            raise SystemExit("ledger: the ODT walk measured %s but the ledger "
+                             "has no such row — the walk and the ledger must "
+                             "share the row set; STOP" % fid)
+        verdict = str(hit.get("verdict") or "")
+        if verdict == "survives":
+            _prev = row.get("level")
+            row["level"] = max(3, int(row.get("level") or 0))
+            row.setdefault("evidence", []).append(
+                "L3 persists [odt]: the mutation survives the CANONICAL ODT "
+                "save→reboot (serialize_document_to_odt → ?doc=<saved>.odt → "
+                "the odf_to_docx_body bridge) — quoted (%s): %s — act + "
+                "persist = L3 (the ledger's level rule); the docx-lane "
+                "evidence above stands"
+                % (label, _odt_tail(hit)))
+            print("  odt lane pass: %s level kept L%s (verdict=survives — "
+                  "the ODT save→reboot re-reads every changed path equal)"
+                  % (fid, _prev))
+            survivors += 1
+        elif verdict == "lost":
+            paths = _odt_paths(hit)
+            if not paths:
+                raise SystemExit("ledger: the ODT walk loses %s WITHOUT a "
+                                 "lost-path list — an L4 defer needs the "
+                                 "fresh quoted lost paths; STOP" % fid)
+            fam, _also = _odt_family(fid, hit)
+            _prev = row.get("level")
+            row["level"] = 4
+            row.setdefault("evidence", []).append(
+                "L4 deferred [odt] (%s) — named, quoted (%s): the canonical "
+                "ODT save→reboot drops this mutation — fresh lost path(s) "
+                "(%d): %s%s; the docx-lane L3 evidence above is the docx "
+                "lane's own truth, this row re-earns L3 when the ODT "
+                "round-trip re-reads every changed path equal — fix surface: "
+                "wo-odf serializer.rs/roundtrip.rs + the two bridge halves "
+                "(wo-renderer-wasm odt_bridge docx_body_to_odf on save, "
+                "wo-x2t create_odt_model odf_to_docx_body on reload)"
+                % (fam, label, len(paths),
+                   ", ".join(paths[:6]), " …" if len(paths) > 6 else ""))
+            print("  odt lane pass: %s re-tiered L%s→L4 (verdict=lost — the "
+                  "fresh defer: %s)" % (fid, _prev, fam[:70]))
+            deferred += 1
+        else:
+            raise SystemExit("ledger: the ODT walk measured %s with "
+                             "unrecognised verdict %r — extend the merge "
+                             "with a rule for it instead of silently keeping "
+                             "a stale claim" % (fid, verdict))
+    return survivors, deferred, lane
+
+
+_odt_measured = [k for k in _odtres if not k.lower().startswith("control")]
+_odt_keep = ((_odt.get("odtActsProbe") or {}).get("keepRate") or {})
+_odt_surv, _odt_def, _odt_lane = _merge_odt(_odtres, _ODT_TAG, _odt_label)
+print("  odt lane pass (%s): %d/%d survive (fresh keep-rate, base 15/94), "
+      "%d survivors carry the ODT-lane L3 evidence, %d rows L4-DEFERRED by "
+      "name on the fresh lost paths, %d control entries prove the lane"
+      % (_odt_keep.get("fraction") or "57/94", _odt_keep.get("survives",
+         _odt_surv), _odt_keep.get("measured", len(_odt_measured)),
+         _odt_surv, _odt_def, _odt_lane))
+
+# HARD RULES (X6-LEDGER): enforced here so a contradiction fails at the
+# build, not at the acceptance gate.
+if len(_odt_measured) != 94 or _odt_surv + _odt_def != 94:
+    raise SystemExit("ledger: the ODT walk covered %d measured rows "
+                     "(survivors %d + defers %d) — the walk is 94 docx-lane "
+                     "survivors re-walked; a partial walk is not a ledger "
+                     "re-score: STOP" % (len(_odt_measured), _odt_surv,
+                                         _odt_def))
+_odt_tagged = [r["feature"] for r in ledger.values()
+               if any(_ODT_TAG in str(e) for e in (r.get("evidence") or []))]
+if len(_odt_tagged) < 30:
+    raise SystemExit("ledger: only %d rows carry wo-odt-serde evidence "
+                     "(floor 30 — the closable set that promoted or got "
+                     "named deferrals): STOP" % len(_odt_tagged))
+_odt_shallow = [r["feature"] for r in ledger.values()
+                if any(_ODT_TAG in str(e) for e in (r.get("evidence") or []))
+                and not any(len(str(e)) >= 40 for e in (r.get("evidence") or []))]
+if _odt_shallow:
+    raise SystemExit("ledger: shallow wo-odt-serde evidence on %s — every "
+                     "tagged row carries a fresh (>=40-char) quote: STOP"
+                     % _odt_shallow[:4])
+for _fid in ("page.margins", "formatting.font"):
+    _prow = ledger.get(_fid)
+    if _prow is None or _prow.get("level") != 3 or not any(
+            "L3 persists [odt]" in str(e)
+            for e in (_prow.get("evidence") or [])):
+        raise SystemExit("ledger: %s did not land at L3 on its fresh ODT "
+                         "survival — the walk measured it survives; STOP "
+                         "and report the divergence, never demote a row the "
+                         "lane carries" % _fid)
+for _fid in ("insert.fractions", "ctx.gridlines", "review.accept",
+             "ctx.link", "page.breaks"):
+    _prow = ledger.get(_fid)
+    if _prow is None or _prow.get("level") != 4 or not any(
+            "L4 deferred [odt]" in str(e)
+            for e in (_prow.get("evidence") or [])):
+        raise SystemExit("ledger: %s did not land at L4 on its FRESH named "
+                         "defer — the walk measured it lost through the "
+                         "canonical ODT save; document, never fake: STOP"
+                         % _fid)
+_odt_chart_l3 = sum(1 for r in ledger.values()
+                    if r["feature"].startswith("chart.") and r.get("level") == 3)
+if _odt_chart_l3 != 17:
+    raise SystemExit("ledger: the ODT merge moved a chart row (chart L3 %d) "
+                     "— out of scope, the 17 guard is load-bearing"
+                     % _odt_chart_l3)
+if any(r.get("level") in (0, 1) for r in ledger.values()):
+    raise SystemExit("ledger: the ODT merge regressed a row to L0/L1 — "
+                     "L0 = 0 and L1 = 0 are terminal (X1's)")
+if len(ledger) != 544:
+    raise SystemExit("ledger: row count drifted to %d (544 is the measured "
+                     "plane — a new row is a census campaign's call, not a "
+                     "merge side-effect)" % len(ledger))
+print("  odt lane floors: %d rows tagged %s (floor 30), survivors L3 kept, "
+      "%d fresh named L4 defers, chart L3 %d (17 guard holds), rows %d, "
+      "L0/L1 = 0" % (len(_odt_tagged), _ODT_TAG, _odt_def, _odt_chart_l3,
+                     len(ledger)))
+
 # ------------------------------------------------------- totals-truth (fixed)
 # X-CTX2-LEDGER: aggregate from the FINAL ledger — after every merge — so the
 # `totals` field equals the row scan exactly (the pre-acts-merge snapshot
