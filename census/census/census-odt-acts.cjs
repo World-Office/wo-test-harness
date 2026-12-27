@@ -40,7 +40,7 @@
  * pinned; fuser -k in the finally). ~4-8 s per row; 94 rows ≈ 15-25 min — nohup it and
  * tail the log (one probe run per tool call; the long run hangs the pipe).
  *
- * Env: WO_SERVER_REPO            default /home/weiss/git/World-Office/server-leptos-port
+ * Env: WO_SERVER_REPO            default /home/weiss/git/World-Office/server (the merged main)
  *      OUT                       default census/census/census-odt-acts.json
  *      WO_ODT_ACTS_COPY          default tests/parity/odt-acts-results.json
  *      WO_ODT_ACTS_SKIP_BUILD    "1" reuses dist/ (refused when it predates the server HEAD)
@@ -63,7 +63,7 @@ const T = B.TOOLBOX;
 const BASE_ROWS = B.ROWS;
 const SEED_TEXT = B.SEED_TEXT;
 
-const REPO = process.env.WO_SERVER_REPO || "/home/weiss/git/World-Office/server-leptos-port";
+const REPO = process.env.WO_SERVER_REPO || "/home/weiss/git/World-Office/server";
 const CRATE = path.join(REPO, "apps", "web", "apps", "ribbon-leptos");
 const DIST = path.join(CRATE, "dist");
 const OUT = process.env.OUT || path.join(__dirname, "census-odt-acts.json");
@@ -74,7 +74,7 @@ const PINNED_PORT = parseInt(process.env.WO_ODT_ACTS_PORT || "0", 10);
 const ONLY = (process.env.WO_ODT_ACTS_ONLY || "").split(",").map((s) => s.trim()).filter(Boolean);
 const PERSIST = path.join(__dirname, "census-persist-acts.json");
 const sleep = T.sleep;
-const PROBE_TAG = "wo-odt-wire odt acts phase (local build)";
+const PROBE_TAG = "wo-odt-serde odt acts reprobe (merged main dist)";
 const SAVE_PREFIX = "wo-odt-saved-";
 const VIEWPORT = { width: 2400, height: 1400 }; // the tab-bar truth: the wide viewport keeps every tab id clickable
 const pageErrors = [];
@@ -531,7 +531,7 @@ const odtPkgFacts = (buf) => {
     const keep = touched.filter((k) => (results[k] || {}).verdict === "survives").length;
     const lost = touched.filter((k) => (results[k] || {}).verdict === "lost").length;
     const sess = touched.filter((k) => (results[k] || {}).verdict === "session-state").length;
-    const tagged = Object.entries(results).filter(([, v]) => String(v.via || "").includes("wo-odt-wire"));
+    const tagged = Object.entries(results).filter(([, v]) => String(v.via || "").includes("wo-odt-serde"));
     const byVerdict = {};
     for (const [, v] of tagged) byVerdict[v.verdict] = (byVerdict[v.verdict] || 0) + 1;
     const byRegister = {};
@@ -560,7 +560,7 @@ const odtPkgFacts = (buf) => {
           lost: lost,
           sessionState: sess,
           fraction: keep + "/" + touched.length,
-          note: "THE FINDING: the honest keep-rate of the docx-lane survivors through the ODT lane. The docx lane kept 95/95; the ODT bridge (serialize_document_to_odt → odf_to_docx_body) is thinner and its number was unknown until this walk. No floor was applied — this is the measurement. The base's 95th survivor is its own control row (control.seed-roundtrip, not a ROWS-table row); it is re-proven on this lane by control.pure-reload (typed text THROUGH the ODT save lane → reboot → survives) and not double-counted in this denominator.",
+          note: "THE FINDING: the honest keep-rate of the docx-lane survivors through the ODT lane, re-measured by wo-odt-serde after the X6-PAGE + X6-STYLES serializer work landed on server main (the base measurement, X-ODT-PROBE 2026-12-26, was 15/94). The docx lane kept 95/95; no floor was applied here — this fresh number is the measurement. The base's 95th survivor is its own control row (control.seed-roundtrip, not a ROWS-table row); it is re-proven on this lane by control.pure-reload (typed text THROUGH the ODT save lane → reboot → survives) and not double-counted in this denominator.",
           baseControlReprovenBy: "control.pure-reload",
         },
         rows: meta,
