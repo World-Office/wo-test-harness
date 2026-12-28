@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-28T17:46:50.621082",
+ "generated": "2026-12-28T18:37:12.037408",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -13176,7 +13176,7 @@
     {
      "surface": "spec:ledger/specs/visio-ribbon.ts (app's own editor-common ribbon contract)",
      "fields": [
-      "view 7/12 present"
+      "view 12/12 present"
      ]
     }
    ],
@@ -13186,15 +13186,12 @@
    },
    "level": 2,
    "evidence": [
-    "L2 ribbon census (presence 7/12 (58.3%) ok-acks 22/29 (75.9%) refusals 7 missing 5 extra-live 23 placement 1 shared 0) — surface + acts vs the vendored spec; honest gaps in findings[] of visio-ribbon-leptos.json",
-    "gap: view/toggle-editor-mode has no live pairing",
-    "gap: view/toggle-word-wrap has no live pairing",
-    "gap: view/show-toolbar has no live pairing",
-    "gap: view/show-statusbar has no live pairing",
-    "gap: view/show-left-panel has no live pairing",
-    "L2 effect-probe re-score (effect-probe.py over visio-leptos gate/effect-results.json): 28/30 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 2 controls assert their honest refusal instead (verdict gap, reasons below)",
+    "L2 ribbon census (presence 12/12 (100%) ok-acks 27/34 (79.4%) refusals 7 missing 0 extra-live 23 placement 0 shared 0) — surface + acts vs the vendored spec; honest gaps in findings[] of visio-ribbon-leptos.json",
+    "L2 effect-probe re-score (effect-probe.py over visio-leptos gate/effect-results.json): 31/35 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 4 controls assert their honest refusal instead (verdict gap, reasons below)",
     "gap (effect-probe) File:cmd-export-png: GAP (the server's own answer): the LIVE docserver has no vsdx→png conversion — POST /api/conversion/convert answers \"status UnsupportedFormat — Conversion from vsdx to png is not supported\", and no…",
-    "gap (effect-probe) File:cmd-export-svg: GAP (the server's own answer): the LIVE docserver has no vsdx→svg conversion — POST /api/conversion/convert answers \"status UnsupportedFormat — Conversion from vsdx to svg is not supported\", and no…",
+    "gap (effect-probe) View:cmd-export-svg: GAP (the server's own answer): the LIVE docserver has no vsdx→svg conversion — POST /api/conversion/convert answers \"status UnsupportedFormat — Conversion from vsdx to svg is not supported\", and no…",
+    "gap (effect-probe) View:cmd-show-left-panel: GAP (the honest refusal): no left-panel surface exists in this port to show — the click answers \"showLeftPanel — left panel — no left-panel surface exists in this port to show (the shapes palette l…",
+    "gap (effect-probe) View:cmd-toggle-editor-mode: GAP (the honest refusal): this port has no flowchart code-editor surface to toggle — the click answers \"toggleEditorMode — editor mode — this port has no flowchart code-editor surface to toggle (th…",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: not a word-document op (the visio-leptos live ribbon census (a different app's ribbon) — not a word-document control; no word affordance — nothing to write)"
    ]
   },
