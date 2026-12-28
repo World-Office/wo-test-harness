@@ -328,3 +328,21 @@ swept the gaps 214→207 — growth recorded, not regressed), oosurface height
 pair [116, 116]. Register: `knowledge/RIBBON-HEIGHT.md`; artifacts:
 `census/ledger/ribbon-height/` (verdict-<tab>.json ×10, capture-wo.json,
 ribbon-height-results.json, passTabs 10 of 10).
+
+### The review track (X16 wo-review-audit, 2026-12-28)
+
+The review artifact: `census/ledger/REVIEW.md` (+ machine form
+`census/ledger/review-audit-results.json`, driver `census/ledger/review-audit.py`,
+raw logs `census/ledger/review-audit-logs/`). Measured at server base bb4ae20fb,
+ZERO code changed. What it answers: 307 dead `pub fn`s named with crate +
+file:line (pinned rustc `-W unused` + repo-wide callers rule; test-only callers
+count as dead; wasm-bindgen JS exports separated — they are the census's own
+API); 6 core crates unreachable from any wasm app or service binary
+(wo-unicode, wo-core-math, wo-route, wo-slide, wo-webdav, wo-wopi — wo-unicode
+carries 32 tests and zero dependents); clippy's 10 remaining unused-dependency
+notices quoted verbatim and triaged FIX 7 / ACCEPT 3 (the roadmap's "13" minus
+the 3 removed at 7403faa62; the "33 warnings" measured 0 code lints — already
+fixed); top-40 files and top-20 fns by span with reasons; test health over the
+WHOLE tree (4,469 test attributes vs the core-only 2,831 figure; zero-test
+crates: none); the roundtrip/parity map. X17 tunes only what these numbers
+justify.
