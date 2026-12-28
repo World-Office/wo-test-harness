@@ -2590,3 +2590,37 @@ row's LATEST entry:
    (page.margins, formatting.font …); the named defers sit at L4 (insert.fractions,
    ctx.gridlines, review.accept, ctx.link, page.breaks …); chart L3 = 17; 544 rows;
    L0/L1 = 0; totals == scan. Every tagged row's provenance greps wo-odt-serde.
+
+## The pdf ribbon ledger — wo-app-pdf campaign (X7-PROBE + X7-LEDGER, 2026-12-28)
+
+The pdf-leptos ribbon census was re-walked on the merged dist and landed in the
+ledger. Numbers a gate can re-derive, all measured (never hand-tiered —
+`census/ledger/build.py`'s ribbon ladder decides):
+
+- **Fresh census** (`census/ledger/pdf-ribbon-leptos.json`, probe
+  `pdf-ribbon-leptos.test.mjs` + `ribbon-app-probes.cjs`, vendored spec
+  `ledger/specs/pdf-ribbon.ts` sha `f698aaad…`): **presence 57/57 spec controls
+  (100%), 0 missing, 0 absent**, ok-acks 34/67 (50.7%), 33 honest refusals,
+  12 extra-live controls (declared in findings[]), 0 missing spec tabs. The
+  insert/redact/forms tabs MOUNT this time (the edit-mode gate is entered —
+  the previous walk's "missing spec tabs: insert/redact/forms" is gone).
+- **Ladder outcome**: `pdf.ribbon.leptos` stays **L2** (presence 100% but
+  ok-acks 50.7% — full presence + full ok-acks + zero extra-live = the L4
+  ceiling, not reached). The row carries the fresh score string plus the
+  re-vendored effect cohort's verdicts — **the effect-probe snapshot was
+  re-vendored from `/home/weiss/git/World-Office/server`** (the campaign repo,
+  recorded in the artifact's `server_repo` field; the old default checkout
+  server-leptos-port still carries the legacy 20-control pdf cohort and is
+  NOT the ledger's source): pdf cohort now **65 controls, 40 PROVED, 25
+  honest refusals** (the Insert/Redact/Forms planes refuse loudly — page
+  content is immutable, no AcroForm field model, no redaction burn-in — each
+  refusal names the boundary and the model stays byte-identical).
+- **Campaign gate repo pin**: every wo-app-pdf ledger command runs with
+  `WO_SERVER_REPO=/home/weiss/git/World-Office/server` (build.py, the final
+  `effect-probe.py --check`). `census/ledger/test-no-parked.py`'s synthetic
+  build inherits that pin from the vendored snapshot's own `server_repo`
+  field — the parked-guard assertion tests the GUARD, not the repo pin.
+- **Ledger floors after the merge** (x7-ledger-check.py): 544 rows, L0 = 0,
+  L1 = 0, totals == scan, zero row regressions, `pdf.ribbon.leptos` ≥ L2
+  carrying the fresh evidence. Standing checks green: coverage-check.py,
+  test-no-parked.py, stale-evidence.check.py.
