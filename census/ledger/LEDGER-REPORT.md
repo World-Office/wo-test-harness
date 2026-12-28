@@ -31,13 +31,13 @@ The five L4 dialog rows with ZERO dialog-contract coverage are settled from OO's
 
 ## Effect-probe re-score (B-LEDGER, multi-editor truth 5/5)
 
-Re-scored from BROWSER-LEVEL acts evidence: ledger/effect-probe.py vendors the four non-docx editors' effect cohorts (166 command-bar controls) from the server repo's gate/effect-results.json files and build.py merges them into the four <app>.ribbon.leptos rows. Per control the probe arms the state through window.woSetup, drives the control through the REAL bus (click/selectOption) and reads the RESULT out of the engine with window.woProbe — verdict proved = the effect was asserted in the engine, verdict gap = the app's honest refusal is asserted instead (named in the row's evidence). Rows the cohorts did not measure keep their level.
+Re-scored from BROWSER-LEVEL acts evidence: ledger/effect-probe.py vendors the four non-docx editors' effect cohorts (211 command-bar controls) from the server repo's gate/effect-results.json files and build.py merges them into the four <app>.ribbon.leptos rows. Per control the probe arms the state through window.woSetup, drives the control through the REAL bus (click/selectOption) and reads the RESULT out of the engine with window.woProbe — verdict proved = the effect was asserted in the engine, verdict gap = the app's honest refusal is asserted instead (named in the row's evidence). Rows the cohorts did not measure keep their level.
 
 - sheet-leptos: **82/82** controls proved in the engine, 0 honest refusals → row sheet.ribbon.leptos keeps L2
 - presentation-leptos: **34/34** controls proved in the engine, 0 honest refusals → row presentation.ribbon.leptos re-scored L1→L2
 - visio-leptos: **28/30** controls proved in the engine, 2 honest refusals → row visio.ribbon.leptos keeps L2
-- pdf-leptos: **20/20** controls proved in the engine, 0 honest refusals → row pdf.ribbon.leptos re-scored L1→L2
-- 4 rows re-scored (only the rows actually measured); 164/166 controls across the four editors now carry browser-level acts proof; 2 controls assert honest refusals (docserver-conversion, unwired planes) — named per row in ledger.json.
+- pdf-leptos: **40/65** controls proved in the engine, 25 honest refusals → row pdf.ribbon.leptos keeps L2
+- 4 rows re-scored (only the rows actually measured); 184/211 controls across the four editors now carry browser-level acts proof; 27 controls assert honest refusals (docserver-conversion, unwired planes) — named per row in ledger.json.
 
 ## word-dom gate-flows re-score (W-RESCORE, word-dom wiring 4/4)
 

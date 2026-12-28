@@ -41,8 +41,20 @@ def main() -> int:
             anchor,
             'ledger["_t"] = {"feature": "_t", "park_reason": "parked?"}\n' + anchor, 1)
         (td / "ledger" / "build.py").write_text(src, encoding="utf-8")
+        # build.py re-checks effect-probe freshness before it writes (a stale
+        # snapshot fails the build). The synthetic run is here to prove the
+        # PARKED guard, not the campaign's repo pin — hand it the repo the
+        # vendored snapshot itself names (server_repo in
+        # effect-probe-results.json, i.e. the checkout the artifact is fresh
+        # against) unless the caller pinned one already.
+        import json as _json
+        import os as _os
+        _env = dict(_os.environ)
+        _env.setdefault("WO_SERVER_REPO", _json.loads(
+            (HERE / "effect-probe-results.json").read_text(encoding="utf-8")
+        ).get("server_repo") or "")
         p = subprocess.run([sys.executable, str(td / "ledger" / "build.py")],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, env=_env)
         assert p.returncode != 0 and "silently parked" in p.stdout + p.stderr, (
             f"build.py guard did not trip: rc={p.returncode} "
             f"out={p.stdout[-400:]} err={p.stderr[-400:]}")
