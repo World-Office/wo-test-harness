@@ -40,8 +40,10 @@
  * Final stdout line starts with "roundtrip:" (gate contract).
  *
  * Env: WO_CONVERT_URL (default staging docserver), WO_EDITOR_DIR (default the
- * Leptos editor's trunk dist — served statically, no docserver needed: the
- * seed and the round-trip bytes ride the stubbed docclient fetch).
+ * Leptos editor's LOCAL TRUNK DIST — /home/weiss/git/World-Office/server's
+ * ribbon-leptos dist, built from merged main by scripts/build-word-wasm.sh;
+ * served statically, no docserver needed: the seed and the round-trip bytes
+ * ride the stubbed docclient fetch).
  */
 
 'use strict';
@@ -58,11 +60,16 @@ const LEDGER_JSON = path.join(LEDGER_DIR, 'ledger.json');
 const RESULTS_JSON = path.join(LEDGER_DIR, 'roundtrip-results.json');
 const GAPS_MD = path.join(LEDGER_DIR, 'ROUNDTRIP-GAPS.md');
 
-// The CURRENT editor: the Leptos/wasm word app's trunk build (index.html +
-// wasm + js). Served statically; the boot contract is `?doc_id=<id>` with the
-// docclient fetch stubbed, exactly the seam gate/docroundtrip.cjs exercises.
+// The CURRENT editor: the Leptos/wasm word app's LOCAL TRUNK DIST — the
+// ribbon-leptos app in the server repo (/home/weiss/git/World-Office/server,
+// merged main), built by scripts/build-word-wasm.sh. This is the dist that
+// SHIPS (deployed as word/); the runner measures the app users actually run.
+// The X11 audit's caveat and the old default (the detached server-leptos-port
+// worktree dist — an unmerged dev tree, retired with the React editor) both
+// named an app that does not ship. WO_EDITOR_DIR still overrides (the audit
+// used it to pin a dist); the default is the trunk dist.
 const EDITOR_DIR = process.env.WO_EDITOR_DIR
-  || '/home/weiss/git/World-Office/server-leptos-port/apps/web/apps/ribbon-leptos/dist';
+  || '/home/weiss/git/World-Office/server/apps/web/apps/ribbon-leptos/dist';
 const CONVERT_URL = process.env.WO_CONVERT_URL
   || 'http://192.168.42.42:8086/api/conversion/convert';
 

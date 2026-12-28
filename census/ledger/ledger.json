@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-28T19:52:10.142495",
+ "generated": "2026-12-28T23:14:12.416542",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -514,7 +514,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): formatting.change-case asserted via parity runner",
-    "L3 roundtrip ok [changeCase]: leptos roundtrip 2026-12-11: marker /SENTINEL/ survived editor model -> canonical ODT save -> odt->html -> html->docx ->"
+    "L3 roundtrip ok [changeCase]: leptos roundtrip 2026-12-28: marker /SENTINEL/ survived editor model -> canonical ODT save -> odt->html -> html->docx ->"
    ]
   },
   {
@@ -535,7 +535,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:bold mutated #editor DOM: STRONG",
-    "L3 roundtrip ok [bold]: leptos roundtrip 2026-12-11: marker /\"bold\"\\s*:\\s*true/ survived editor model -> canonical ODT save -> odt->html -> html"
+    "L3 roundtrip ok [bold]: leptos roundtrip 2026-12-28: marker /\"bold\"\\s*:\\s*true/ survived editor model -> canonical ODT save -> odt->html -> html"
    ]
   },
   {
@@ -556,7 +556,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:italic mutated #editor DOM: H1:+SPAN",
-    "L3 roundtrip ok [italic]: leptos roundtrip 2026-12-11: marker /\"italic\"\\s*:\\s*true/ survived editor model -> canonical ODT save -> odt->html -> ht"
+    "L3 roundtrip ok [italic]: leptos roundtrip 2026-12-28: marker /\"italic\"\\s*:\\s*true/ survived editor model -> canonical ODT save -> odt->html -> ht"
    ]
   },
   {
@@ -577,7 +577,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:underline mutated #editor DOM: I:+U",
-    "L3 roundtrip ok [underline]: leptos roundtrip 2026-12-11: marker /\"underline\"\\s*:\\s*\"Single\"/ survived editor model -> canonical ODT save -> odt->htm"
+    "L3 roundtrip ok [underline]: leptos roundtrip 2026-12-28: marker /\"underline\"\\s*:\\s*\"Single\"/ survived editor model -> canonical ODT save -> odt->htm"
    ]
   },
   {
@@ -598,7 +598,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:strikeThrough mutated #editor DOM: U",
-    "L3 roundtrip ok [strikeThrough]: leptos roundtrip 2026-12-11: marker /\"strikethrough\"\\s*:\\s*true/ survived editor model -> canonical ODT save -> odt->htm"
+    "L3 roundtrip ok [strikeThrough]: leptos roundtrip 2026-12-28: marker /\"strikethrough\"\\s*:\\s*true/ survived editor model -> canonical ODT save -> odt->htm"
    ]
   },
   {
@@ -619,7 +619,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:superscript mutated #editor DOM: STRIKE:+SUP",
-    "L3 roundtrip ok [superscript]: leptos roundtrip 2026-12-11: marker /\"vertical_alignment\"\\s*:\\s*\"Superscript\"/ survived editor model -> canonical ODT sa"
+    "L3 roundtrip ok [superscript]: leptos roundtrip 2026-12-28: marker /\"vertical_alignment\"\\s*:\\s*\"Superscript\"/ survived editor model -> canonical ODT sa"
    ]
   },
   {
@@ -640,7 +640,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:subscript mutated #editor DOM: SUP",
-    "L3 roundtrip ok [subscript]: leptos roundtrip 2026-12-11: marker /\"vertical_alignment\"\\s*:\\s*\"Subscript\"/ survived editor model -> canonical ODT save"
+    "L3 roundtrip ok [subscript]: leptos roundtrip 2026-12-28: marker /\"vertical_alignment\"\\s*:\\s*\"Subscript\"/ survived editor model -> canonical ODT save"
    ]
   },
   {
@@ -717,7 +717,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:removeFormat mutated #editor DOM: P",
-    "L3 roundtrip ok [removeFormat]: leptos roundtrip 2026-12-11: marker /sentinel/ survived editor model -> canonical ODT save -> odt->html -> html->docx ->"
+    "L3 roundtrip ok [removeFormat]: leptos roundtrip 2026-12-28: marker /sentinel/ survived editor model -> canonical ODT save -> odt->html -> html->docx ->"
    ]
   },
   {
@@ -743,7 +743,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): formatting.bullets asserted via parity runner",
-    "L3 roundtrip ok [insertUnorderedList]: leptos roundtrip 2026-12-11: marker /\"num_id\"\\s*:\\s*[1-9]/ survived editor model -> canonical ODT save -> odt->html -> h"
+    "L3 roundtrip ok [insertUnorderedList]: leptos roundtrip 2026-12-28: marker /\"num_id\"\\s*:\\s*[1-9]/ survived editor model -> canonical ODT save -> odt->html -> h"
    ]
   },
   {
@@ -769,7 +769,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): formatting.numbering asserted via parity runner",
-    "L3 roundtrip ok [insertOrderedList]: leptos roundtrip 2026-12-11: marker /\"num_id\"\\s*:\\s*[1-9]/ survived editor model -> canonical ODT save -> odt->html -> h"
+    "L3 roundtrip ok [insertOrderedList]: leptos roundtrip 2026-12-28: marker /\"num_id\"\\s*:\\s*[1-9]/ survived editor model -> canonical ODT save -> odt->html -> h"
    ]
   },
   {
@@ -812,7 +812,8 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:outdent mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)",
-    "L3 roundtrip ok [persist]: docx save→reload keeps the mutation (wo-persist-wire census-persist-acts artifact, local leptos build): 1 changed path(s) re-read equal on the reloaded model: blocks[7].properties.ilvl: 1 → 0",
+    "L3 roundtrip ok [outdent]: leptos roundtrip 2026-12-28: marker /sentinel/ survived editor model -> canonical ODT save -> odt->html -> html->docx ->",
+    "L3 roundtrip ok [persist]: docx save→reload keeps the mutation (wo-persist-wire census-persist-acts artifact, local leptos build; level kept L3 — no level moves down, and L3 already carries the round-trip tier): 1 changed path(s) re-read equal on the reloaded model: blocks[7].properties.ilvl: 1 → 0",
     "L3 roundtrip ok [backclose]: docx save→reload keeps the mutation (wo-backclose-wire census-backclose-acts artifact, local leptos build; level kept L3 — the X-PERSIST survivor re-proved on the WIRE build, zero regressions): 1 changed path(s) re-read equal on the reloaded model: blocks[7].properties.ilvl: 1 → 0",
     "L3 persists [odt]: the mutation survives the CANONICAL ODT save→reboot (serialize_document_to_odt → ?doc=<saved>.odt → the odf_to_docx_body bridge) — quoted (wo-odt-serde odt acts reprobe census-odt-acts artifact, merged main dist @ c188d4d47 (the canonical ODT save→reboot)): the live model MUTATED (37546 → 37546 B; diff keys: blocks[7].properties.ilvl); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 1 ms, 2348 B, sha fb2486e1d1ae3dcb, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-formatting.decrease-indent-ctrl-shift-m.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (1 path(s) re-read: blocks[7].properties.ilvl=0) — the mutation survives the ODT save→reboot. — act + persist = L3 (the ledger's level rule); the docx-lane evidence above stands"
    ]
@@ -835,7 +836,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:indent mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)",
-    "L3 roundtrip ok [indent]: leptos roundtrip 2026-12-11: marker /\"ilvl\"\\s*:\\s*1|margin-left/ survived editor model -> canonical ODT save -> odt->htm"
+    "L3 roundtrip ok [indent]: leptos roundtrip 2026-12-28: marker /\"ilvl\"\\s*:\\s*1|margin-left/ survived editor model -> canonical ODT save -> odt->htm"
    ]
   },
   {
@@ -902,7 +903,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): formatting.align-left-ctrl-l asserted via parity runner",
-    "L3 roundtrip ok [justifyLeft]: leptos roundtrip 2026-12-11: marker /sentinel/ survived editor model -> canonical ODT save -> odt->html -> html->docx ->"
+    "L3 roundtrip ok [justifyLeft]: leptos roundtrip 2026-12-28: marker /sentinel/ survived editor model -> canonical ODT save -> odt->html -> html->docx ->"
    ]
   },
   {
@@ -923,7 +924,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): formatting.align-center-ctrl-e asserted via parity runner",
-    "L3 roundtrip ok [justifyCenter]: leptos roundtrip 2026-12-11: marker /\"alignment\"\\s*:\\s*\"Center\"/ survived editor model -> canonical ODT save -> odt->htm"
+    "L3 roundtrip ok [justifyCenter]: leptos roundtrip 2026-12-28: marker /\"alignment\"\\s*:\\s*\"Center\"/ survived editor model -> canonical ODT save -> odt->htm"
    ]
   },
   {
@@ -944,7 +945,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): formatting.align-right-ctrl-r asserted via parity runner",
-    "L3 roundtrip ok [justifyRight]: leptos roundtrip 2026-12-11: marker /\"alignment\"\\s*:\\s*\"Right\"/ survived editor model -> canonical ODT save -> odt->html"
+    "L3 roundtrip ok [justifyRight]: leptos roundtrip 2026-12-28: marker /\"alignment\"\\s*:\\s*\"Right\"/ survived editor model -> canonical ODT save -> odt->html"
    ]
   },
   {
@@ -965,7 +966,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): formatting.justified-ctrl-j asserted via parity runner",
-    "L3 roundtrip ok [justifyFull]: leptos roundtrip 2026-12-11: marker /\"alignment\"\\s*:\\s*\"Both\"/ survived editor model -> canonical ODT save -> odt->html "
+    "L3 roundtrip ok [justifyFull]: leptos roundtrip 2026-12-28: marker /\"alignment\"\\s*:\\s*\"Both\"/ survived editor model -> canonical ODT save -> odt->html "
    ]
   },
   {
@@ -1163,7 +1164,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): table.table asserted via parity runner",
-    "L3 roundtrip ok [btn-table]: leptos roundtrip 2026-12-11: marker /\"kind\"\\s*:\\s*\"table\"/ survived editor model -> canonical ODT save -> odt->html -> h"
+    "L3 roundtrip ok [btn-table]: leptos roundtrip 2026-12-28: marker /\"kind\"\\s*:\\s*\"table\"/ survived editor model -> canonical ODT save -> odt->html -> h"
    ]
   },
   {
@@ -1259,7 +1260,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): chart.chart asserted via parity runner",
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-chart' (label 'Chart') on tab:insert replaces retired React selector 'insertObject'; behaviour evidence is current (L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by t)",
     "already covered (wo-chart-wire census-chart-acts artifact, local leptos build; level L3 kept — the fresh measurement earns the level the row already has): clicked #insert-chart (tab:insert, 'Chart') — status 'insertChart ok (inserted the document's chart — a default column chart)'; 0→1 charts in woProbe('model'), charts[0] {\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":false,\"legend_position\":\"right\",\"axis_title\":\"\",\"ro…",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
@@ -1305,7 +1306,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 roundtrip ok [link]: leptos roundtrip 2026-12-11: marker /\"hyperlink_rid\"\\s*:\\s*\"rId|example\\.com/ survived editor model -> canonical ODT sav"
+    "L3 roundtrip ok [link]: leptos roundtrip 2026-12-28: marker /\"hyperlink_rid\"\\s*:\\s*\"rId|example\\.com/ survived editor model -> canonical ODT sav"
    ]
   },
   {
@@ -1331,7 +1332,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:insertHeaderFooter mutated #editor DOM: DIV:+HEADER",
-    "L3 roundtrip ok [insertHeaderFooter]: leptos roundtrip 2026-12-11: marker /WO RT header text/ survived editor model -> canonical ODT save -> odt->html -> html"
+    "L3 roundtrip ok [insertHeaderFooter]: leptos roundtrip 2026-12-28: marker /WO RT header text/ survived editor model -> canonical ODT save -> odt->html -> html"
    ]
   },
   {
@@ -1352,7 +1353,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:insertPageNumber mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)",
-    "L3 roundtrip ok [insertPageNumber]: leptos roundtrip 2026-12-11: marker /PAGE/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fre"
+    "L3 roundtrip ok [insertPageNumber]: leptos roundtrip 2026-12-28: marker /PAGE/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fre"
    ]
   },
   {
@@ -1441,8 +1442,8 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): insert.date-time asserted via parity runner",
-    "L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> canonical ODT save -> odt->html -> html->docx ",
-    "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='date-time-dialog' (label 'Date and time ...') on tab:insert replaces retired React selector 'btn-datetime'; behaviour evidence is current (L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> cano)"
+    "L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-28: marker /DATE|\\d{4}/ survived editor model -> canonical ODT save -> odt->html -> html->docx ",
+    "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='date-time-dialog' (label 'Date and time ...') on tab:insert replaces retired React selector 'btn-datetime'; behaviour evidence is current (L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-28: marker /DATE|\\d{4}/ survived editor model -> cano)"
    ]
   },
   {
@@ -1530,8 +1531,8 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): insert.symbol asserted via parity runner",
-    "L3 roundtrip ok [btn-symbol]: leptos roundtrip 2026-12-11: marker /©/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fresh ",
-    "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-symbol' (label 'Symbol') on tab:insert replaces retired React selector 'btn-symbol'; behaviour evidence is current (L3 roundtrip ok [btn-symbol]: leptos roundtrip 2026-12-11: marker /©/ survived editor model -> canonical ODT s)"
+    "L3 roundtrip ok [btn-symbol]: leptos roundtrip 2026-12-28: marker /©/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fresh ",
+    "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-symbol' (label 'Symbol') on tab:insert replaces retired React selector 'btn-symbol'; behaviour evidence is current (L3 roundtrip ok [btn-symbol]: leptos roundtrip 2026-12-28: marker /©/ survived editor model -> canonical ODT s)"
    ]
   },
   {
@@ -2090,7 +2091,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 roundtrip ok [link]: leptos roundtrip 2026-12-11: marker /\"hyperlink_rid\"\\s*:\\s*\"rId|example\\.com/ survived editor model -> canonical ODT sav"
+    "L3 roundtrip ok [link]: leptos roundtrip 2026-12-28: marker /\"hyperlink_rid\"\\s*:\\s*\"rId|example\\.com/ survived editor model -> canonical ODT sav"
    ]
   },
   {
@@ -3051,7 +3052,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): cmd:insertPageNumber mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)",
-    "L3 roundtrip ok [insertPageNumber]: leptos roundtrip 2026-12-11: marker /PAGE/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fre"
+    "L3 roundtrip ok [insertPageNumber]: leptos roundtrip 2026-12-28: marker /PAGE/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fre"
    ]
   },
   {
@@ -3072,8 +3073,8 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): headerfooter.date-time asserted via parity runner",
-    "L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> canonical ODT save -> odt->html -> html->docx ",
-    "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-date-time' (label 'Date & Time') on tab:layout replaces retired React selector 'btn-datetime'; behaviour evidence is current (L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> cano)"
+    "L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-28: marker /DATE|\\d{4}/ survived editor model -> canonical ODT save -> odt->html -> html->docx ",
+    "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-date-time' (label 'Date & Time') on tab:layout replaces retired React selector 'btn-datetime'; behaviour evidence is current (L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-28: marker /DATE|\\d{4}/ survived editor model -> cano)"
    ]
   },
   {
@@ -3265,7 +3266,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "already covered (wo-chart-wire census-chart-acts artifact, local leptos build; level L3 kept — the fresh measurement earns the level the row already has): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements — status 'chartElements ok (switched every chart element on: title, legend, axes, data labels)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":true,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":true,\"legend_positio…",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "L3 roundtrip ok [chart]: docx save→reload keeps the mutation (wo-chart3-wire census-chart3-acts artifact, local leptos build @ 53c3b5a94 (the chart-parts bridge)): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (elements-pair, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-chart-elements.docx (8505 B, sha 6d8acec1c15f8ebb, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-chart-elements.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys show_axes/show_legend: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)"
@@ -3294,7 +3295,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): chart.edit-data asserted via parity runner",
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "already covered (wo-chart-wire census-chart-acts artifact, local leptos build; level L3 kept — the fresh measurement earns the level the row already has): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #edit-chart-data — status 'editChartData ok (replaced the data table — categories Q1, Q2 over the Sales series)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":2,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":false,\"legend_posi…",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "L3 roundtrip ok [chart]: docx save→reload keeps the mutation (wo-chart3-wire census-chart3-acts artifact, local leptos build @ 53c3b5a94 (the chart-parts bridge)): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-button, status 'editChartData ok (the data table holds categories Category 1, Category 2, Category 3 over Series 1 — the chart's own, read back)', ok=true) — live model byte-unchanged; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-edit-data.docx (8532 B, sha d76e2b310b195303, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-edit-data.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys series/categories: ALL KEPT across the save→reload (the row's action wrote no delta — its ok answered from the chart's own state, so the persistence fact is the carrier's: the whole chart, including this row's subject keys, rides the save→reload)"
@@ -3340,7 +3341,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "already covered (wo-chart-wire census-chart-acts artifact, local leptos build; level L3 kept — the fresh measurement earns the level the row already has): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked 'bar' on select#chart-type (options [\"bar\",\"line\",\"pie\",\"area\"], was 'bar') — status 'chartType ok (the chart is now a bar chart)'; chart MUTATED: [{\"chart_type\":\"bar\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":fals…",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "L3 roundtrip ok [chart]: docx save→reload keeps the mutation (wo-chart3-wire census-chart3-acts artifact, local leptos build @ 53c3b5a94 (the chart-parts bridge)): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-select, status 'chartType ok (the chart is now a line chart)', ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-chart-type.docx (8519 B, sha 58499ee5e4e757ec, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-chart-type.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)"
@@ -3364,7 +3365,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): chart.advanced-settings asserted via parity runner",
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "documented gap (level kept; wo-chart-wire census-chart-acts artifact, local leptos build): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-advanced-settings (of 2 same-id twins, clicked #0) — status 'chartAdvancedSettings ok (applied the advanced settings: legend at the right)'; chart byte-unchanged, canvas pixels REPAINTED (differ from both pre-frames; no surface opened; session-only — the NEXT row's verified reloa…",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "L3 roundtrip ok [chart]: docx save→reload keeps the mutation (wo-chart3-wire census-chart3-acts artifact, local leptos build @ 53c3b5a94 (the chart-parts bridge)): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-button, status 'chartAdvancedSettings ok (applied the advanced settings: legend at the right)', ok=true) — live model byte-unchanged; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-advanced-settings.docx (8532 B, sha d76e2b310b195303, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-advanced-settings.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys legend_position: ALL KEPT across the save→reload (the row's action wrote no delta — its ok answered from the chart's own state, so the persistence fact is the carrier's: the whole chart, including this row's subject keys, rides the save→reload)"
@@ -3387,7 +3388,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "documented gap (level kept; wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal)): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked 'tight' on select#chart-wrapping (options [\"inline\",\"square\",\"tight\",\"top-and-bottom\"]; the select showed 'inline' while the fresh carrier's wrap_mode was 'square' — the select is not synced from the model) — status 'chartWrapping ok (text wraps the chart tightly (the square wrap))'; chart byte-unchanged, canvas bitmap unchanged; no surface opened — the pick LANDS (the first phase's 'tight' pick was refused: the control/engine list mismatch X-CHART2-WIRE fixed; tight parses onto the square wrap) and writes no delta: the fresh carrier's wrap_mode is already 'squa…",
     "documented gap (level kept; wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal), seeded variant): picked 'inline' on select#chart-wrapping (options [\"inline\",\"square\",\"tight\",\"top-and-bottom\"], the select showed 'inline' while the carrier was 'square') — status 'chartWrapping ok (text does not wrap the chart — it floats in flow)'; wrap_mode 'square'→'none', model MUTATED: 'dth_emu\":5486400,\"wrap_mode\":\"square\"}],\"comment_anchors\":[[\"1\",\"start\"],[\"1\",\"end\"],[\"1\",' -> 'dth_emu\":5486400,\"wrap_mode\":\"none\"}],\"comment_anchors\":[[\"1\",\"start\"],[\"1\",\"end\"],[\"1\",\"r'; the tight pick on THIS state is the next entry — the exact undo through the same select",
@@ -3413,7 +3414,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "already covered (wo-chart-wire census-chart-acts artifact, local leptos build; level L3 kept — the fresh measurement earns the level the row already has): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked '600' on select#chart-width (options [\"(empty)\",\"400\",\"600\",\"800\"], was '') — status 'chartWidth ok (the chart is 600 EMU wide)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":fal…",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "L3 roundtrip ok [chart]: docx save→reload keeps the mutation (wo-chart3-wire census-chart3-acts artifact, local leptos build @ 53c3b5a94 (the chart-parts bridge)): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-select, status 'chartWidth ok (the chart is 600 EMU wide)', ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-width.docx (8529 B, sha ee7a23eb071a1a4d, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-width.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas identical to the pre-save live bitmap (the chart is painted after the reload), Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys width_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)"
@@ -3436,7 +3437,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "already covered (wo-chart-wire census-chart-acts artifact, local leptos build; level L3 kept — the fresh measurement earns the level the row already has): seeded a fresh chart via #insert-chart, opened tab:chart-design, picked '500' on select#chart-height (options [\"(empty)\",\"300\",\"500\",\"700\"], was '') — status 'chartHeight ok (the chart is 500 EMU tall)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":f…",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "L3 roundtrip ok [chart]: docx save→reload keeps the mutation (wo-chart3-wire census-chart3-acts artifact, local leptos build @ 53c3b5a94 (the chart-parts bridge)): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-select, status 'chartHeight ok (the chart is 500 EMU tall)', ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-height.docx (8530 B, sha 6ca2edd7cc247033, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-height.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas identical to the pre-save live bitmap (the chart is painted after the reload), Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)"
@@ -3459,7 +3460,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "already covered (wo-chart-wire census-chart-acts artifact, local leptos build; level L3 kept — the fresh measurement earns the level the row already has): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-3d-rotation — status 'chart3DRotation ok (projected the 3-D view at rot-x/rot-y 30 20°)'; chart MUTATED: [{\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":false,\"legend_position\":\"right\",\"ax…",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "L3 roundtrip ok [chart]: docx save→reload keeps the mutation (wo-chart3-wire census-chart3-acts artifact, local leptos build @ 53c3b5a94 (the chart-parts bridge)): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-button, status 'chart3DRotation ok (projected the 3-D view at rot-x/rot-y 30 20°)', ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-3d-rotation.docx (8577 B, sha 46f5ea45f4f43be3, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-3d-rotation.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys rotation: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)"
@@ -3545,8 +3546,8 @@
    },
    "level": 3,
    "evidence": [
-    "L3 roundtrip ok [btn-table]: leptos roundtrip 2026-12-11: marker /\"kind\"\\s*:\\s*\"table\"/ survived editor model -> canonical ODT save -> odt->html -> h",
-    "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-table' (label 'Table') on tab:insert replaces retired React selector 'btn-table'; behaviour evidence is current (L3 roundtrip ok [btn-table]: leptos roundtrip 2026-12-11: marker /\"kind\"\\s*:\\s*\"table\"/ survived editor model )"
+    "L3 roundtrip ok [btn-table]: leptos roundtrip 2026-12-28: marker /\"kind\"\\s*:\\s*\"table\"/ survived editor model -> canonical ODT save -> odt->html -> h",
+    "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-table' (label 'Table') on tab:insert replaces retired React selector 'btn-table'; behaviour evidence is current (L3 roundtrip ok [btn-table]: leptos roundtrip 2026-12-28: marker /\"kind\"\\s*:\\s*\"table\"/ survived editor model )"
    ]
   },
   {
@@ -3606,7 +3607,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['convertTextToTable'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no Convert-Text-to-Table control on the Leptos ribbon (the React probe clicked cmd convertTextToTable + #ttt-sep dialog)); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['convertTextToTable'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no Convert-Text-to-Table control on the Leptos ribbon (the React probe clicked cmd convertTextToTable + #ttt-sep dialog)); level kept pending a drivable probe",
     "level reconcile (L-RESCORE, ledger truth 3/3): L3→L0: the LATEST evidence is the claim and it declares the roundtrip evidence STALE — probes ['convertTextToTable'] were never re-driven on the Leptos editor, and no Convert-Text-to-Table control exists on the current ribbon (measured: zero hits in ribbon-leptos/src; the sweep drives all 206 live controls). 'persists through the roundtrip' was measured only on the retired React editor (cmd convertTextToTable + the #ttt-sep dialog); claiming it today would overstate the engine — L0 missing pending a drivable probe (from L3)",
     "L2 acts (wo-l0-gaps census-l0-acts artifact, local leptos build): opens #dialog-text-to-table — prefill semicolons, columns 2, rows 1; OK → status 'convertTextToTable ok (1×2 table from 1 paragraph(s), semicolons)', the model MUTATED to T[1×2]{alpha|beta} P(\"\"); ONE Ctrl+Z restored 'P(\"alpha;beta\")'; 'Aut…",
     "L3 roundtrip ok [persist]: docx save→reload keeps the mutation (wo-persist-wire census-persist-acts artifact, local leptos build): 116 changed path(s) re-read equal on the reloaded model: blocks[5].fields[/]: 0 → null; blocks[5].kind: \"paragraph\" → \"table\"; blocks[5].properties.bidi: false → null; blocks[5].properties.contextual_spacing: false → null; blocks[5].properties.ilvl: null → null; blocks[5].properties.indent_first_line: null → null; (+6 more)",
@@ -3653,7 +3654,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): insert.more-symbols asserted via parity runner",
-    "L3 roundtrip ok [btn-symbol]: leptos roundtrip 2026-12-11: marker /©/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fresh "
+    "L3 roundtrip ok [btn-symbol]: leptos roundtrip 2026-12-28: marker /©/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fresh "
    ]
   },
   {
@@ -3674,7 +3675,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): insert.symbols asserted via parity runner",
-    "L3 roundtrip ok [btn-symbol]: leptos roundtrip 2026-12-11: marker /©/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fresh "
+    "L3 roundtrip ok [btn-symbol]: leptos roundtrip 2026-12-28: marker /©/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fresh "
    ]
   },
   {
@@ -4629,7 +4630,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "already covered (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal); level L3 kept — the fresh measurement earns the level the row already has): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=axes] '☑Axes' (aria-checked true→false, menu closed) — status 'chartElements ok (the chart's axes switched off — repainted)'; model show_axes true→false (MUTATED: '10.0,20.0,30.0]}],\"show_axes\":true,\"show_axis_titles\":false,\"show_data_labels\":false,\"show' -> '10.0,20.0,30.0]}],\"show_axes\":fals…",
     "L3 roundtrip ok [chart]: docx save→reload keeps the mutation (wo-chart3-wire census-chart3-acts artifact, local leptos build @ 53c3b5a94 (the chart-parts bridge)): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-axes.docx (8529 B, sha 5de370c613b9859f, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-axes.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)"
@@ -4652,7 +4653,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "already covered (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal); level L3 kept — the fresh measurement earns the level the row already has): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=axis-titles] '☐Axis Titles' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's axis titles switched on — carried by the chart model; the renderer paints no axis titles yet)'; model show_axis_titles false→true (MUTATED: 'axes\":true,\"show_axis_titles\":false,\"show_data…",
     "L3 roundtrip ok [chart]: docx save→reload keeps the mutation (wo-chart3-wire census-chart3-acts artifact, local leptos build @ 53c3b5a94 (the chart-parts bridge)): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-axis-titles.docx (8609 B, sha 096ed4b6087e6d1d, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-axis-titles.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)"
@@ -4675,7 +4676,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "already covered (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal); level L3 kept — the fresh measurement earns the level the row already has): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=title] '☐Chart Title' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's title switched on — repainted)'; model show_title false→true (MUTATED: 'w_percent\":false,\"show_title\":false,\"show_trendline\":false,\"show_up_down_bars\":false,\"titl' -> 'w_percent\":false,\"show_ti…",
     "L3 roundtrip ok [chart]: docx save→reload keeps the mutation (wo-chart3-wire census-chart3-acts artifact, local leptos build @ 53c3b5a94 (the chart-parts bridge)): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-chart-title.docx (8580 B, sha 3bd2ebb600e90ac7, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-chart-title.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)"
@@ -4698,7 +4699,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "already covered (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal); level L3 kept — the fresh measurement earns the level the row already has): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=data-labels] '☐Data Labels' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's data labels switched on — carried by the chart model; the renderer paints no data labels yet)'; model show_data_labels false→true (MUTATED: 'les\":false,\"show_data_labels\":false,\"show_erro…",
     "L3 roundtrip ok [chart]: docx save→reload keeps the mutation (wo-chart3-wire census-chart3-acts artifact, local leptos build @ 53c3b5a94 (the chart-parts bridge)): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-data-labels.docx (8585 B, sha e96c632b964e0673, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-data-labels.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)"
@@ -4721,7 +4722,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "already covered (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal); level L3 kept — the fresh measurement earns the level the row already has): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=error-bars] '☐Error Bars' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's error bars switched on — carried by the chart model; the renderer paints no error bars yet)'; model show_error_bars false→true (MUTATED: 'bels\":false,\"show_error_bars\":false,\"show_legend\":t…",
     "L3 roundtrip ok [chart]: docx save→reload keeps the mutation (wo-chart3-wire census-chart3-acts artifact, local leptos build @ 53c3b5a94 (the chart-parts bridge)): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-error-bars.docx (8576 B, sha 6f0c3071b985dc4c, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-error-bars.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)"
@@ -4767,7 +4768,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "already covered (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal); level L3 kept — the fresh measurement earns the level the row already has): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=legend] '☑Legend' (aria-checked true→false, menu closed) — status 'chartElements ok (the chart's legend switched off — repainted)'; model show_legend true→false (MUTATED: 'ror_bars\":false,\"show_legend\":true,\"show_percent\":false,\"show_title\":false,\"show_trendline' -> 'ror_bars\":false,\"show_lege…",
     "L3 roundtrip ok [chart]: docx save→reload keeps the mutation (wo-chart3-wire census-chart3-acts artifact, local leptos build @ 53c3b5a94 (the chart-parts bridge)): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-legend.docx (8507 B, sha 06d34adeeb27c5a4, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-legend.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)"
@@ -4790,7 +4791,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "already covered (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal); level L3 kept — the fresh measurement earns the level the row already has): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=trendline] '☐Trendline' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's trendline switched on — carried by the chart model; the renderer paints no trendline yet)'; model show_trendline false→true (MUTATED: 'title\":false,\"show_trendline\":false,\"show_up_down_bars\":…",
     "L3 roundtrip ok [chart]: docx save→reload keeps the mutation (wo-chart3-wire census-chart3-acts artifact, local leptos build @ 53c3b5a94 (the chart-parts bridge)): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-trendline.docx (8557 B, sha c2bc72d08e1f0a89, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-trendline.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)"
@@ -4813,7 +4814,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "already covered (wo-chart2-wire census-chart2-acts artifact, fixed local leptos build (eager OPEN_MENU signal); level L3 kept — the fresh measurement earns the level the row already has): seeded a fresh chart via #insert-chart, opened tab:chart-design, clicked #chart-elements (data-kind=dropdown, aria-haspopup=menu; 8 checklist rows: axes☑ axis-titles☐ title☐ data-labels☐ error-bars☐ legend☑ trendline☐ up-down-bars☐; open reads: +150ms=OPEN, +850ms=OPEN; the open itself left the model byte-unchanged), clicked the row [data-item=up-down-bars] '☐Up/Down Bars' (aria-checked false→true, menu closed) — status 'chartElements ok (the chart's up down bars switched on — carried by the chart model; the renderer paints no up down bars yet)'; model show_up_down_bars false→true (MUTATED: 'ne\":false,\"show_up_down_bars\":false,\"titl…",
     "L3 roundtrip ok [chart]: docx save→reload keeps the mutation (wo-chart3-wire census-chart3-acts artifact, local leptos build @ 53c3b5a94 (the chart-parts bridge)): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (element-toggle, ok=true) — live model MUTATED; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 1 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-up-down-bars.docx (8532 B, sha c78b9e8251cf4d27, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-up-down-bars.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/show_title/show_legend/show_axes/show_data_labels/show_axis_titles/show_error_bars/show_trendline/show_up_down_bars/legend_position/axis_title/wrap_mode/width_emu/height_emu: ALL KEPT across the save→reload (the row's mutation persists — the wire's serialize+parse legs act in the browser)"
@@ -5351,7 +5352,7 @@
    "evidence": [
     "1 OO fields: Update automatically",
     "L2 acts (contract PASS): headerfooter.dlg-date-time asserted via parity runner",
-    "L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> canonical ODT save -> odt->html -> html->docx ",
+    "L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-28: marker /DATE|\\d{4}/ survived editor model -> canonical ODT save -> odt->html -> html->docx ",
     "L4 re-score (leptos-contract:datetime): 2/2 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)",
     "surface re-point (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='date-time-dialog' (label 'Date and time ...') on tab:insert replaces retired React selector 'btn-datetime'; level kept on the row's leptos-contract evidence"
    ]
@@ -8799,7 +8800,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+Alt+1 mutated #editor DOM: DIV:+H1",
-    "L3 roundtrip ok [applyHeading1]: leptos roundtrip 2026-12-11: marker /\"outline_level\"\\s*:\\s*1/ survived editor model -> canonical ODT save -> odt->html -"
+    "L3 roundtrip ok [applyHeading1]: leptos roundtrip 2026-12-28: marker /\"outline_level\"\\s*:\\s*1/ survived editor model -> canonical ODT save -> odt->html -"
    ]
   },
   {
@@ -8821,7 +8822,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+Alt+2 mutated #editor DOM: DIV:+H2",
-    "L3 roundtrip ok [applyHeading2]: leptos roundtrip 2026-12-11: marker /\"outline_level\"\\s*:\\s*2/ survived editor model -> canonical ODT save -> odt->html -"
+    "L3 roundtrip ok [applyHeading2]: leptos roundtrip 2026-12-28: marker /\"outline_level\"\\s*:\\s*2/ survived editor model -> canonical ODT save -> odt->html -"
    ]
   },
   {
@@ -8843,8 +8844,8 @@
    "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+Alt+3 mutated #editor DOM: DIV:+H3",
-    "L3 roundtrip ok [applyHeading1-relevel]: leptos roundtrip 2026-12-11: marker /\"outline_level\"\\s*:\\s*3/ survived editor model -> canonical ODT save -> odt->html -",
-    "L3 roundtrip ok [applyHeading3]: leptos roundtrip 2026-12-11: marker /\"outline_level\"\\s*:\\s*3/ survived editor model -> canonical ODT save -> odt->html -"
+    "L3 roundtrip ok [applyHeading1-relevel]: leptos roundtrip 2026-12-28: marker /\"outline_level\"\\s*:\\s*3/ survived editor model -> canonical ODT save -> odt->html -",
+    "L3 roundtrip ok [applyHeading3]: leptos roundtrip 2026-12-28: marker /\"outline_level\"\\s*:\\s*3/ survived editor model -> canonical ODT save -> odt->html -"
    ]
   },
   {
@@ -9226,7 +9227,7 @@
    "evidence": [
     "OO style gallery Heading 1 + shortcut Ctrl+Alt+1 (census-shortcuts: matched); WO Home 'Heading 1' control (formatBlock) + applyHeading1 command",
     "L2 acts (contract PASS): formatting.heading-1 asserted via parity runner",
-    "L3 roundtrip ok [applyHeading1]: leptos roundtrip 2026-12-11: marker /\"outline_level\"\\s*:\\s*1/ survived editor model -> canonical ODT save -> odt->html -"
+    "L3 roundtrip ok [applyHeading1]: leptos roundtrip 2026-12-28: marker /\"outline_level\"\\s*:\\s*1/ survived editor model -> canonical ODT save -> odt->html -"
    ]
   },
   {
@@ -9248,8 +9249,8 @@
    "evidence": [
     "OO style gallery Heading 2 + shortcut Ctrl+Alt+2 (census-shortcuts: matched); WO Home 'Heading 2' control (formatBlock) + applyHeading2 command",
     "L2 acts (contract PASS): formatting.heading-2 asserted via parity runner",
-    "L3 roundtrip ok [applyHeading2]: leptos roundtrip 2026-12-11: marker /\"outline_level\"\\s*:\\s*2/ survived editor model -> canonical ODT save -> odt->html -",
-    "L3 roundtrip ok [applyHeading2-styled-run]: leptos roundtrip 2026-12-11: marker /(?=[\\s\\S]*\"outline_level\"\\s*:\\s*2)(?=[\\s\\S]*\"italic\"\\s*:\\s*true)/ survived editor m"
+    "L3 roundtrip ok [applyHeading2]: leptos roundtrip 2026-12-28: marker /\"outline_level\"\\s*:\\s*2/ survived editor model -> canonical ODT save -> odt->html -",
+    "L3 roundtrip ok [applyHeading2-styled-run]: leptos roundtrip 2026-12-28: marker /(?=[\\s\\S]*\"outline_level\"\\s*:\\s*2)(?=[\\s\\S]*\"italic\"\\s*:\\s*true)/ survived editor m"
    ]
   },
   {
@@ -9271,8 +9272,8 @@
    "evidence": [
     "OO style gallery Heading 3 + shortcut Ctrl+Alt+3 (census-shortcuts: matched); WO Home 'Heading 3' control (formatBlock) + applyHeading3 command",
     "L2 acts (contract PASS): formatting.heading-3 asserted via parity runner",
-    "L3 roundtrip ok [applyHeading1-relevel]: leptos roundtrip 2026-12-11: marker /\"outline_level\"\\s*:\\s*3/ survived editor model -> canonical ODT save -> odt->html -",
-    "L3 roundtrip ok [applyHeading3]: leptos roundtrip 2026-12-11: marker /\"outline_level\"\\s*:\\s*3/ survived editor model -> canonical ODT save -> odt->html -"
+    "L3 roundtrip ok [applyHeading1-relevel]: leptos roundtrip 2026-12-28: marker /\"outline_level\"\\s*:\\s*3/ survived editor model -> canonical ODT save -> odt->html -",
+    "L3 roundtrip ok [applyHeading3]: leptos roundtrip 2026-12-28: marker /\"outline_level\"\\s*:\\s*3/ survived editor model -> canonical ODT save -> odt->html -"
    ]
   },
   {
@@ -10521,7 +10522,7 @@
    },
    "level": 3,
    "evidence": [
-    "L3 roundtrip ok [insertHR]: leptos roundtrip 2026-12-11: marker /─{20,}/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> f",
+    "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['insertHR'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-28 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
     "unshipped, level kept (wo-ctx2-wire census-ctx2-acts artifact, local leptos build @ 13153f4ed (the X-CTX2-WIRE menu: 22 text + 20 object rows); the live menus enumerated this run ship no row for it — the enumeration + ops grep + deferral register are on the line): unshipped with the honest reason — the live TEXT menu (enumerated this run: cut,copy,paste,printSelection,pageBreak,keepLines,paragraphSettings,alignLeft,alignCenter,alignRight,alignJustify,bringForward,sendBackward,mergeShapes,acceptChange,rejectChange,addComment,link,insertCaption,editHeader,formattingAsStyle,ai-assistant) ships no row for it; ops grep [\"horizontalLineSettings\",\"horizontal-line-settings\",\"insertHorizontalLine\"] over the server src (441 files): horizontalLineSettings=0 horizontal-line-settings=0 insertHorizontalLine=0 — no op exists; X-CTX2-WIRE defers it: the ribbon's horizontal-line control owns this op; the ctx menu has no hrule target (stale L3 pointer re-measured in the honest register)"
    ]
   },

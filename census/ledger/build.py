@@ -5220,5 +5220,11 @@ for cl in sorted(by_cluster, key=lambda c: by_cluster[c]["L0"], reverse=True):
         md.append(f"- {icon} L{row['level']} **{row['feature']}** [{row['kind']}]{flds} {wo}{park}")
     md.append("")
 (HERE / "LEDGER-REPORT.md").write_text("\n".join(md))
+# The audit gates read the report at the CENSUS ROOT (census/LEDGER-REPORT.md
+# — the X13 re-bake gate's floor read `(\d+)/(\d+) commands survive`), not the
+# ledger/ copy. Emit BOTH paths from the same regenerated md — never a hand
+# copy: a gate that greps a stale report is worse than none.
+(HERE.parent / "LEDGER-REPORT.md").write_text("\n".join(md))
 print("wrote", out)
 print("wrote", HERE / "LEDGER-REPORT.md")
+print("wrote", HERE.parent / "LEDGER-REPORT.md")
