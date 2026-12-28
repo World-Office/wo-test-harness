@@ -62,8 +62,24 @@
 // Usage (defaults to the staged slide editor):
 //     node census/census-react-slide.cjs
 //     CENSUS_REACT_URL=http://192.168.42.42:8086/slide/ node census/census-react-slide.cjs
-// Output: census/census-slide-depth.json (next to this file — the committed
-// artifact; captured with playwright chromium, viewport 1600×1000).
+//     WO_SLIDE_DIST=/path/to/react-slide-dist node census/census-react-slide.cjs  (served statically)
+// Output: census/census-slide-depth.json (next to this file — the ledger emit
+// reader, complete-gate-emit.py depth("slide")) AND
+// census/census/census-slide-depth.json (the campaign gate's reader), same
+// bytes; captured with playwright chromium, viewport 1600×1000.
+//
+// BOUNDED (X14-BOUNDED — a vanished run is a bug, not a finding): the X11
+// audit recorded this walker TIMEOUT — the emit lane closed its page at 240 s
+// mid-walk (the full census measures ~370 s on the staged app, measured
+// 2026-12-28) and the run wrote NOTHING, so the committed artifact silently
+// stayed stale. Every page action now carries a timeout budget, a global
+// watchdog fires at 180 s (well under the lane's 240 s), and a
+// catch/finally path ALWAYS writes the artifact — pass, named fail, or
+// partial with the truncation named. The census order is budget-shaped:
+// gate-critical surfaces first (File menu on fresh pages, left-menu rail —
+// the measured overlay-bearing surfaces), then the exhaustive toolbar census
+// with whatever budget remains; a stopped walk records budget-exhausted as a
+// FINDING, never silently.
 const fs = require('fs');
 const path = require('path');
 
@@ -80,12 +96,29 @@ try {
 }
 
 const URL_BASE = process.env.CENSUS_REACT_URL || 'http://192.168.42.42:8086/slide/';
-const OUT = path.join(__dirname, 'census-slide-depth.json');
+// the app's dist: WO_SLIDE_DIST (the census's dist convention) points at a
+// built react slide editor dist and is served statically below; with no dist
+// the walker drives the staged editor the census has always driven (:8086)
+const DIST = (() => {
+  const d = process.env.WO_SLIDE_DIST;
+  return d && fs.existsSync(path.join(d, 'index.html')) ? d : null;
+})();
+const HERE = __dirname;
+const OUTS = [
+  path.join(HERE, 'census-slide-depth.json'), // the ledger emit reader (complete-gate-emit.py depth("slide"))
+  path.join(HERE, 'census', 'census-slide-depth.json'), // the campaign gate's reader
+];
 const VIEWPORT = { width: 1600, height: 1000 };
 const MAX_DEPTH = 3; // overlay layers we are willing to stack
 const MAX_DRILL_ITEMS = 6; // layer buttons probed per level
 const MAX_TABS = 8;
 const MIN_DIALOGS = 5; // gate: File-menu dialog surfaces that must be exercised
+// ── X14-BOUNDED budgets (the X11 run died at the lane's 240 s page close) ──
+const GLOBAL_BUDGET_MS = 180000; // whole-walk watchdog — fires 60 s before the lane's 240 s kill
+const EV_TIMEOUT_MS = 10000; // every page.evaluate: a stuck page main thread must not hang the walk
+const BOOT_TIMEOUT_MS = 30000; // goto / mount / toolbar-wait budget (per page)
+const ENTRY_TIMEOUT_MS = 45000; // one fresh-page File-menu entry (boot + open + drills)
+const STOP_RESERVE_MS = 15000; // do not START a step that cannot finish inside the budget
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // the slide build calls crypto.randomUUID() on boot (slide ids); headless
@@ -393,37 +426,184 @@ const isRibbonTab = (c) => c.tag === 'button' && RIBBON_TAB_LABELS.includes(c.la
 const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
 
 (async () => {
-  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  // a superseded evaluate (EV_TIMEOUT race lost) settles late and rejects —
+  // that must never crash the walk before the artifact lands
+  process.on('unhandledRejection', (e) =>
+    console.log(`unhandledRejection (a superseded page action settled late): ${String((e && e.message) || e).slice(0, 120)}`),
+  );
+
+  const t0 = Date.now();
+  const left = () => Math.max(0, GLOBAL_BUDGET_MS - (Date.now() - t0));
+  const stamp = (label) => console.log(`[t=${((Date.now() - t0) / 1000).toFixed(1)}s] ${label}`);
+
+  // ── walk state, hoisted so a fatal at ANY point still lands as a named
+  //    partial artifact (the X11 run wrote NOTHING when the lane killed it) ──
+  const rows = [];
+  let dialogs = [];
+  let tabs = [];
+  let mounted = false;
+  const pageerrors = [];
+  const checks = [];
+  const budget = { stoppedEarly: [] }; // named truncations, never silent
+  let fileMenuBefore = { present: false, display: 'absent', visible: false, items: [] };
+  let open = { steps: [], picked: null, rerender: 'not-run', state: { panel: 'absent' } };
+  let fileMenuAfter = { panel: 'absent' };
+  let fileMenuClosed = null;
+  let paintsOnTabClick = false;
+  let baselinePaneHeaders = [];
+  let closing = false;
+  let wrote = false;
+  let browser = null;
+  let serve = null;
+  let base = URL_BASE; // the dist serve URL when WO_SLIDE_DIST is set, else the staged app
+
+  const writeArtifact = (artifact) => {
+    for (const out of OUTS) {
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      const tmp = out + '.tmp';
+      fs.writeFileSync(tmp, JSON.stringify(artifact, null, 1) + '\n');
+      fs.renameSync(tmp, out); // atomic: a killed process never leaves a torn artifact
+    }
+    wrote = true;
+  };
+
+  // the artifact assembled from whatever the walk has measured SO FAR — the
+  // success path passes its full summary/findings, an emergency passes a reason
+  const assemble = (extra = {}) => {
+    const byKind = {};
+    for (const r of rows) byKind[r.kind] = (byKind[r.kind] || 0) + 1;
+    const maxOverlay = rows.reduce((m, r) => Math.max(m, r.overlayDepth), 0);
+    const dialogsExercised = dialogs.filter((d) => d.exercised).length;
+    const failed = checks.filter((c) => !c.ok).map((c) => c.check);
+    const ok = checks.length > 0 && failed.length === 0 && !extra.partial;
+    return {
+      ok,
+      gate: {
+        ok,
+        minDialogs: MIN_DIALOGS,
+        checks: checks.map(({ check, ok: pass, detail }) => ({ check, ok: pass, detail })),
+        failedChecks: failed,
+      },
+      engine: 'worldoffice-react-slide',
+      capturedAt: new Date().toISOString(),
+      url: base,
+      dist: DIST,
+      budget: { globalMs: GLOBAL_BUDGET_MS, evMs: EV_TIMEOUT_MS, entryMs: ENTRY_TIMEOUT_MS, stoppedEarly: budget.stoppedEarly },
+      viewport: VIEWPORT,
+      pageErrors: pageerrors,
+      mounted,
+      toolbarTabs: tabs.map((t) => t.label),
+      fileMenu: {
+        tab: tabs.some((t) => t.cls === 'prese-toolbar-tab'),
+        panelPresent: fileMenuBefore.present,
+        panelDisplay: { before: fileMenuBefore.display, after: fileMenuAfter.panel },
+        panelVisible: fileMenuAfter.panel === 'visible',
+        opened: open.state.panel === 'visible',
+        openTrigger: open.steps.join(' > '),
+        closedByBackClick: fileMenuClosed ? !fileMenuClosed.visible : null,
+        baselinePanes: baselinePaneHeaders,
+        items: fileMenuBefore.items,
+        dialogs,
+        dialogsExercised,
+        dialogsPainted: dialogs.filter((d) => d.painted).length,
+        minRequired: MIN_DIALOGS,
+      },
+      rows,
+      summary: {
+        surfaces: [...new Set(rows.map((r) => r.surface))],
+        controls: rows.length,
+        opened: rows.filter((r) => r.opened).length,
+        byKind,
+        maxOverlayDepth: maxOverlay,
+        fileMenuItems: fileMenuBefore.items.length,
+        fileMenuOpened: open.state.panel === 'visible',
+        fileMenuDialogsExercised: dialogsExercised,
+      },
+      findings: [],
+      ...extra,
+    };
+  };
+
+  // the bounded writer of last resort: a vanished run is a bug, not a finding
+  const emergencyWrite = (reason) => {
+    if (wrote) return;
+    try {
+      writeArtifact(assemble({ partial: true, partialReason: reason, findings: [`partial: ${reason}`] }));
+      console.log(`census-react-slide: PARTIAL artifact written (${reason}) — ${checks.length} gate checks evaluated so far, capturedAt ${new Date().toISOString()}`);
+    } catch (e) {
+      console.error(`census-react-slide: could not write the partial artifact: ${e.message}`);
+    }
+  };
+
+  // the watchdog fires 60 s before the emit lane's 240 s page close — the lane
+  // kill must never again be the thing that ends this walk
+  const watchdog = setTimeout(() => {
+    console.error(`census-react-slide: GLOBAL BUDGET ${GLOBAL_BUDGET_MS}ms exhausted — force-writing the partial artifact and exiting`);
+    emergencyWrite(`global-budget-exhausted at ${GLOBAL_BUDGET_MS}ms (bound X14-BOUNDED; the emit lane kills at 240 s)`);
+    closing = true;
+    process.exit(1);
+  }, GLOBAL_BUDGET_MS);
+
   const newPage = async () => {
     const ctx = await browser.newContext({ viewport: VIEWPORT });
     await ctx.addInitScript(UUID_POLYFILL);
     return ctx.newPage();
   };
-  const page = await newPage();
-  const pageerrors = [];
-  page.on('pageerror', (e) => pageerrors.push(String(e.message).slice(0, 160)));
-  // a renderer crash / browser disconnect mid-census looks exactly like a hang
-  // from the outside — say which one it was instead of dying silently (the
-  // deliberate close() at the end is NOT a disconnect)
-  let closing = false;
-  page.on('crash', () => console.log('!!! PAGE CRASH EVENT (renderer gone)'));
-  browser.on('disconnected', () => { if (!closing) console.log('!!! BROWSER DISCONNECTED'); });
 
-  await page.goto(URL_BASE, { waitUntil: 'domcontentloaded', timeout: 45000 });
-  const mounted = await page
-    .waitForSelector('.prese-viewport', { timeout: 25000 })
-    .then(() => true)
-    .catch(() => false);
-  await page
-    .waitForFunction(() => document.querySelectorAll('.prese-viewport-toolbar button').length > 3, {
-      timeout: 25000,
-    })
-    .catch(() => {});
-  await sleep(1200); // fluent ribbon + slide canvas settle
-  const T0 = Date.now();
-  const stamp = (label) => console.log(`[t=${((Date.now() - T0) / 1000).toFixed(1)}s] ${label}`);
+  try {
+    // the app's dist, served statically when WO_SLIDE_DIST points at one (the
+    // census's dist convention); otherwise the staged editor the census has
+    // always driven
+    if (DIST) {
+      const http = require('http');
+      const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.map': 'application/json', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
+      serve = http.createServer((req, res) => {
+        let p = decodeURIComponent((req.url || '/').split('?')[0]);
+        if (p === '/') p = '/index.html';
+        const file = path.join(DIST, path.normalize(p).replace(/^([/\\])+/, ''));
+        fs.readFile(file, (err, data) => {
+          if (err) { res.writeHead(404); res.end('not found'); return; }
+          res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' });
+          res.end(data);
+        });
+      });
+      await new Promise((r) => serve.listen(0, '127.0.0.1', r));
+    }
+    const BASE = serve ? `http://127.0.0.1:${serve.address().port}/` : URL_BASE;
+    base = BASE;
+    if (serve) console.log(`census-react-slide: serving dist ${DIST} at ${BASE}`);
 
-  const ev = (fn, arg) => page.evaluate(fn, arg);
+    browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+    const page = await newPage();
+    page.on('pageerror', (e) => pageerrors.push(String(e.message).slice(0, 160)));
+    // a renderer crash / browser disconnect mid-census looks exactly like a hang
+    // from the outside — say which one it was instead of dying silently (the
+    // deliberate close() at the end is NOT a disconnect)
+    page.on('crash', () => console.log('!!! PAGE CRASH EVENT (renderer gone)'));
+    browser.on('disconnected', () => { if (!closing) console.log('!!! BROWSER DISCONNECTED'); });
+
+    await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: BOOT_TIMEOUT_MS });
+    mounted = await page
+      .waitForSelector('.prese-viewport', { timeout: 25000 })
+      .then(() => true)
+      .catch(() => false);
+    await page
+      .waitForFunction(() => document.querySelectorAll('.prese-viewport-toolbar button').length > 3, {
+        timeout: 25000,
+      })
+      .catch(() => {});
+    await sleep(1200); // fluent ribbon + slide canvas settle
+
+    const ev = (fn, arg) => Promise.race([
+      page.evaluate(fn, arg),
+      sleep(EV_TIMEOUT_MS).then(() => { throw new Error(`page.evaluate exceeded ${EV_TIMEOUT_MS}ms — the page main thread is stuck; step skipped, walk continues`); }),
+    ]);
+    // the same budget for the fresh-page legs (a stuck entry page hangs, not
+    // the walk)
+    const evOn = (p, fn, arg) => Promise.race([
+      p.evaluate(fn, arg),
+      sleep(EV_TIMEOUT_MS).then(() => { throw new Error(`page.evaluate exceeded ${EV_TIMEOUT_MS}ms — the page main thread is stuck; step skipped, walk continues`); }),
+    ]);
   const layers = () => ev(PROBE_LAYERS);
   const dialogDepthOf = (ls) => ls.filter((l) => l.kind === 'dialog').length;
   // nth(idx) must match the enumeration (which filters invisible controls),
@@ -469,37 +649,37 @@ const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
     steps.push(`file-tab-click:${tab ? 'ok' : 'miss'}`);
     let picked = null;
     if (tab && entry) {
-      picked = await p.evaluate(PICK_FILE_MENU_ITEM, entry).catch(() => null);
+      picked = await evOn(p, PICK_FILE_MENU_ITEM, entry).catch(() => null);
       steps.push(`entry-click:${picked || 'miss'}`);
     }
     // F5 → Escape: the presentation toggle re-renders the App observer
     let rerender = 'none';
-    let state = await p.evaluate(FILE_MENU_DIALOGS);
+    let state = await evOn(p, FILE_MENU_DIALOGS);
     for (let attempt = 0; attempt < 3 && state.panel !== 'visible'; attempt++) {
       await p.keyboard.press('F5').catch(() => {});
       await sleep(450);
       await p.keyboard.press('Escape').catch(() => {});
       await sleep(350);
-      state = await p.evaluate(FILE_MENU_DIALOGS);
+      state = await evOn(p, FILE_MENU_DIALOGS);
       if (state.panel === 'visible') rerender = `present-toggle#${attempt + 1}`;
     }
     steps.push(`rerender:${rerender}`);
     return { steps, picked, rerender, state };
   };
 
-  // The File-menu check runs on its OWN page, AFTER the toolbar census: once
-  // the panel paints it covers the toolbar, and the Viewport's missing observer
-  // means no re-render will ever paint it away — real Playwright clicks on the
-  // toolbar would then time out behind it for the rest of the run.
-  const fileMenuBefore = await ev(FILE_MENU);
-  let paintsOnTabClick = false;
-  let open = { steps: [], picked: null, rerender: 'not-run', state: { panel: 'absent' } };
-  let fileMenuAfter = { panel: 'absent' };
-  let fileMenuClosed = null;
+  // The File-menu check runs on its OWN page (a fresh mount): once the panel
+  // paints it covers the toolbar, and the Viewport's missing observer means no
+  // re-render will ever paint it away — real Playwright clicks on the toolbar
+  // would then time out behind it for the rest of the run. X14-BOUNDED moves
+  // this leg BEFORE the exhaustive surface census (it is gate-critical and
+  // measured at ~10 s, while the toolbar census measures ~350 s) so a bounded
+  // walk always reaches it; the panel lives on the fresh page only, the main
+  // page's toolbar is untouched either way.
+  fileMenuBefore = await ev(FILE_MENU);
   const openFileMenuOnFreshPage = async () => {
     const fp = await newPage();
     fp.on('pageerror', (e) => pageerrors.push(`[file-menu] ${String(e.message).slice(0, 120)}`));
-    await fp.goto(URL_BASE, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await fp.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await fp.waitForSelector('.prese-viewport', { timeout: 25000 }).catch(() => {});
     await fp
       .waitForFunction(() => document.querySelectorAll('.prese-viewport-toolbar button').length > 3, {
@@ -513,7 +693,7 @@ const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
     try {
       await fp.click('button.prese-toolbar-tab', { timeout: 5000 });
       await sleep(350);
-      paintsOnTabClick = (await fp.evaluate(FILE_MENU)).visible === true;
+      paintsOnTabClick = (await evOn(fp, FILE_MENU)).visible === true;
       if (paintsOnTabClick) {
         // close again so openFileMenu below measures the same path from scratch
         await fp.locator('.prese-file-menu-panel [role="menuitem"]', { hasText: 'Back' }).first().click({ timeout: 4000 }).catch(() => {});
@@ -521,7 +701,7 @@ const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
       }
     } catch { paintsOnTabClick = false; }
     const res = await openFileMenu(fp, null);
-    const after = await fp.evaluate(FILE_MENU_DIALOGS);
+    const after = await evOn(fp, FILE_MENU_DIALOGS);
     let closed = null;
     if (res.state.panel === 'visible') {
       // a real click on the (now visible) Back entry must close it again
@@ -531,14 +711,13 @@ const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
         .click({ timeout: 4000 })
         .catch(() => {});
       await sleep(300);
-      closed = await fp.evaluate(FILE_MENU);
+      closed = await evOn(fp, FILE_MENU);
     }
     await fp.close();
     return { res, after, closed };
   };
 
   // ── click-through with depth drill ─────────────────────────────────────
-  const rows = [];
   const settle = async () => {
     // outside mousedown dismisses fluent popovers; Escape clears the rest
     await page.mouse.click(760, 520).catch(() => {});
@@ -556,6 +735,7 @@ const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
   // click the buttons of the topmost `kind` layer; keep the deepest stack found
   const drill = async (row, level) => {
     for (let i = 0; i < MAX_DRILL_ITEMS && level < MAX_DEPTH; i++) {
+      if (left() < 8000) { budget.stoppedEarly.push(`drill stopped at depth ${level} (${row.surface}/${row.control}) — global budget`); break; }
       let label = null;
       try {
         const loc = layerLocator(row.kind).nth(i);
@@ -578,80 +758,72 @@ const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
     }
   };
 
+  // one stuck control records its row and moves on — it must not kill the walk
   const censusControl = async (surface, sel, c) => {
-    await settle();
-    const before = await layers();
-    const stateBefore = await ev(CONTROL_STATE, [sel, c.idx]);
-    const clicked = await clickControl(sel, c.idx);
-    await sleep(500);
-    const after = await layers();
-    const stateAfter = await ev(CONTROL_STATE, [sel, c.idx]);
-    const fresh = after.filter((l) => !before.some((b) => b.kind === l.kind && b.label === l.label));
-    const opened = fresh.length > 0 && after.length >= before.length;
-    const row = {
-      surface,
-      control: c.label,
-      tag: c.tag,
-      clicked,
-      opened,
-      kind: opened ? fresh[0].kind : 'none',
-      dialogDepth: opened ? dialogDepthOf(after) : 0,
-      overlayDepth: opened ? after.length : 0,
-      toggled: !opened && JSON.stringify(stateAfter) !== JSON.stringify(stateBefore),
-      chain: [],
-      layer: opened
-        ? {
-            kind: fresh[0].kind,
-            label: fresh[0].label,
-            w: fresh[0].w,
-            h: fresh[0].h,
-            buttons: fresh[0].buttons.length,
-          }
-        : null,
-      note: clicked !== 'real' ? `click:${clicked}` : '',
-    };
-    if (opened) await drill(row, 1);
-    await settle();
-    return row;
+    try {
+      await settle();
+      const before = await layers();
+      const stateBefore = await ev(CONTROL_STATE, [sel, c.idx]);
+      const clicked = await clickControl(sel, c.idx);
+      await sleep(500);
+      const after = await layers();
+      const stateAfter = await ev(CONTROL_STATE, [sel, c.idx]);
+      const fresh = after.filter((l) => !before.some((b) => b.kind === l.kind && b.label === l.label));
+      const opened = fresh.length > 0 && after.length >= before.length;
+      const row = {
+        surface,
+        control: c.label,
+        tag: c.tag,
+        clicked,
+        opened,
+        kind: opened ? fresh[0].kind : 'none',
+        dialogDepth: opened ? dialogDepthOf(after) : 0,
+        overlayDepth: opened ? after.length : 0,
+        toggled: !opened && JSON.stringify(stateAfter) !== JSON.stringify(stateBefore),
+        chain: [],
+        layer: opened
+          ? {
+              kind: fresh[0].kind,
+              label: fresh[0].label,
+              w: fresh[0].w,
+              h: fresh[0].h,
+              buttons: fresh[0].buttons.length,
+            }
+          : null,
+        note: clicked !== 'real' ? `click:${clicked}` : '',
+      };
+      if (opened && (row.kind === 'dialog' || row.kind === 'menu')) await drill(row, 1);
+      // drill skipped for panel/widget rows BY CONSTRUCTION, not by policy:
+      // layerLocator only targets `dialog[open]` buttons and menu popovers, so
+      // a panel/widget row's drill can only ever miss — 6 × 2.5 s of measured
+      // dead time per row (the committed 2026-10-17 census shows every one of
+      // its 6 panel rows and its 1 menu row with chain=[] / overlayDepth=1,
+      // and this build reproduces exactly that). The recorded row is
+      // identical; only the wasted waits are gone.
+      await settle();
+      return row;
+    } catch (e) {
+      budget.stoppedEarly.push(`census-error at ${surface}/${c.label}: ${String((e && e.message) || e).slice(0, 120)}`);
+      return { surface, control: c.label, tag: c.tag, clicked: 'missing', opened: false, kind: 'none', dialogDepth: 0, overlayDepth: 0, toggled: false, chain: [], layer: null, note: `census-error:${String((e && e.message) || e).slice(0, 80)}` };
+    }
   };
 
-  // 1. ribbon — one pass per tab, enumerating that tab's visible controls
-  const tabs = await ev(TAB_LIST);
-  for (const t of tabs.filter((x) => x.cls === 'fui-Tab').slice(0, MAX_TABS)) {
-    await ev((label) => {
-      const b = [...document.querySelectorAll('.prese-viewport-toolbar .fui-Tab')].find((x) => {
-        const s = (x.textContent || '').trim();
-        return s === label || s === label + label;
-      });
-      if (b) b.click();
-    }, t.label);
-    await sleep(450);
-    const controls = (await ev(PROBE_CONTROLS, '.prese-viewport-toolbar')).filter((c) => !isRibbonTab(c));
-    for (const c of controls) {
-      rows.push(await censusControl(`toolbar:${t.label}`, '.prese-viewport-toolbar', c));
-    }
-  }
-
-  // 2. left menu rail, status bar
-  for (const [surface, sel] of [
-    ['left-menu', '.prese-left-menu-btns'],
-    ['statusbar', '.prese-viewport-statusbar'],
-  ]) {
-    for (const c of await ev(PROBE_CONTROLS, sel)) {
-      rows.push(await censusControl(surface, sel, c));
-    }
-  }
-
-  stamp(`toolbar + surface census (${rows.length} controls, ${rows.filter((r) => r.opened).length} opened)`);
+  // ── X14-BOUNDED census order: the gate-critical File-menu legs run FIRST
+  //    (measured ~10 s open check + ~15 s entry pool on the staged app) so a
+  //    bounded walk always reaches them; the exhaustive surface census
+  //    (~350 s measured on the staged app — the very reason the X11 run died
+  //    at the emit lane's 240 s page close) runs LAST with whatever budget
+  //    remains, and a census the budget stops is RECORDED, never silent. ──
+  tabs = await ev(TAB_LIST);
 
   // ── File menu: OPEN it (the slide twin of the census-react.cjs assertion),
-  //    on its own page so the panel cannot cover the census surface above ──
+  //    on its own page so the panel cannot cover the census surface ──
   ({ res: open, after: fileMenuAfter, closed: fileMenuClosed } = await openFileMenuOnFreshPage());
   stamp(`file-menu open check (opened=${open.state.panel === 'visible'})`);
   // BASELINE: which panes (if any) the panel activates when it opens with NO
   // entry clicked. An entry only proves it reached its own dialog surface if
   // it activates a pane that was NOT already active here.
-  const baselinePaneHeaders = ((fileMenuAfter && fileMenuAfter.activePanes) || []).map((x) => x.header);
+  baselinePaneHeaders = ((fileMenuAfter && fileMenuAfter.activePanes) || []).map((x) => x.header);
 
   // ── 3. File-menu dialogs — one FRESH page per entry (the pane only paints
   //       on the re-render that follows the entry click, so each entry needs
@@ -662,17 +834,19 @@ const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
       fileMenuBefore.items.filter((i) => !/^(←)?Back$/.test(i) && !SKIP_NAV_ITEMS.includes(i)),
     ),
   ];
-  const dialogs = [];
   const censusFileMenuEntry = async (item) => {
+    // per-entry budget: one stuck entry must not eat the walk's whole budget
+    const deadline = Date.now() + ENTRY_TIMEOUT_MS;
+    const entryLeft = () => Math.max(1000, deadline - Date.now());
     const p = await newPage();
     p.on('pageerror', (e) => pageerrors.push(`[${item}] ${String(e.message).slice(0, 120)}`));
     p.on('popup', (pp) => pp.close().catch(() => {})); // External Help opens a tab
     p.on('download', (d) => d.cancel().catch(() => {})); // export entries download
-    await p.goto(URL_BASE, { waitUntil: 'domcontentloaded', timeout: 45000 });
-    await p.waitForSelector('.prese-viewport', { timeout: 25000 }).catch(() => {});
+    await p.goto(BASE, { waitUntil: 'domcontentloaded', timeout: Math.min(BOOT_TIMEOUT_MS, entryLeft()) });
+    await p.waitForSelector('.prese-viewport', { timeout: Math.min(25000, entryLeft()) }).catch(() => {});
     await p
       .waitForFunction(() => document.querySelectorAll('.prese-viewport-toolbar button').length > 3, {
-        timeout: 25000,
+        timeout: Math.min(25000, entryLeft()),
       })
       .catch(() => {});
     await sleep(700);
@@ -723,17 +897,17 @@ const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
     // Only a painted surface is clickable — a mounted-but-hidden pane has no
     // user path, so its controls are enumerated, not clicked.
     if (entry.painted) {
-      const controls = await p.evaluate(DIALOG_SURFACE_CONTROLS).catch(() => null);
+      const controls = await evOn(p, DIALOG_SURFACE_CONTROLS).catch(() => null);
       for (const label of (controls ? controls.labels : []).slice(0, 3)) {
-        const before = await p.evaluate(FILE_MENU_DIALOGS);
+        const before = await evOn(p, FILE_MENU_DIALOGS);
         const clicked = await p
           .locator('dialog[open] button, .prese-file-menu-panel .prese-file-menu-content-box button', { hasText: label })
           .first()
           .click({ timeout: 2500 })
           .then(() => 'real')
-          .catch(async () => (await p.evaluate(CLICK_DIALOG_SURFACE_CONTROL, label).catch(() => false)) ? 'dom' : 'miss');
+          .catch(async () => (await evOn(p, CLICK_DIALOG_SURFACE_CONTROL, label).catch(() => false)) ? 'dom' : 'miss');
         await sleep(450);
-        const after = await p.evaluate(FILE_MENU_DIALOGS);
+        const after = await evOn(p, FILE_MENU_DIALOGS);
         const grew =
           after.dialogLayers.length > before.dialogLayers.length ||
           (after.activePane && before.activePane && after.activePane.header !== before.activePane.header);
@@ -758,13 +932,13 @@ const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
     // the pane's own controls portal a real `<dialog open>` (dialog depth).
     // Never counted as a user path, never as a `real` click.
     if (entry.exercised && !entry.painted && entry.paneHeader) {
-      const labels = await p.evaluate(PANE_CONTROL_LABELS).catch(() => null);
+      const labels = await evOn(p, PANE_CONTROL_LABELS).catch(() => null);
       for (const label of (labels || []).slice(0, 3)) {
-        const before = await p.evaluate(FILE_MENU_DIALOGS).catch(() => null);
+        const before = await evOn(p, FILE_MENU_DIALOGS).catch(() => null);
         if (!before) break;
-        const clicked = await p.evaluate(DOM_CLICK_PANE_CONTROL, label).catch(() => false);
+        const clicked = await evOn(p, DOM_CLICK_PANE_CONTROL, label).catch(() => false);
         await sleep(400);
-        const after = await p.evaluate(FILE_MENU_DIALOGS).catch(() => null);
+        const after = await evOn(p, FILE_MENU_DIALOGS).catch(() => null);
         if (!after) break; // the click navigated / killed the page
         entry.domDrill.push({
           control: label,
@@ -782,15 +956,31 @@ const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
   };
 
   // bounded pool over the entries (order preserved: results land at their
-  // queue index, so `dialogs` mirrors the menu's own order)
+  // queue index, so `dialogs` mirrors the menu's own order). Each entry is
+  // hard-raced against ENTRY_TIMEOUT_MS — a wedged entry returns a named
+  // census-error row and the walk goes on (the entry's page, if wedged, is
+  // reaped with the browser in the finally below).
   const POOL = 4;
   const runPool = async (items) => {
     const out = new Array(items.length).fill(null);
     const queue = items.map((_, i) => i);
     const workers = Array.from({ length: Math.min(POOL, queue.length) }, async () => {
       for (let i = queue.shift(); i !== undefined; i = queue.shift()) {
+        // budget drain: entries that cannot START inside the budget are named,
+        // never silently dropped
+        if (left() < ENTRY_TIMEOUT_MS + 5000) {
+          budget.stoppedEarly.push(`file-menu entries not run (global budget): ${[items[i], ...items.slice(i + 1)].join(', ')}`);
+          for (let j = i; j < items.length; j++) {
+            if (out[j]) continue;
+            out[j] = { item: items[j], exercised: false, painted: false, kind: 'none', dialogDepth: 0, surface: null, drill: [], domDrill: [], note: 'not-run:global-budget' };
+          }
+          return;
+        }
         try {
-          out[i] = await censusFileMenuEntry(items[i]);
+          out[i] = await Promise.race([
+            censusFileMenuEntry(items[i]),
+            sleep(ENTRY_TIMEOUT_MS + 5000).then(() => { throw new Error(`file-menu entry ${items[i]} exceeded its ${ENTRY_TIMEOUT_MS}ms budget`); }),
+          ]);
         } catch (e) {
           out[i] = {
             item: items[i],
@@ -823,16 +1013,19 @@ const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
 
   stamp(`file-menu dialogs (${dialogs.filter((d) => d.exercised).length}/${fileMenuItems.length} exercised)`);
 
-  // bounded retry, ONLY when the gate would otherwise fail: an entry that
-  // reached no surface because the presentation-toggle re-render never fired
-  // is flake, not a property of the build, and the >=5 gate must not fail on
-  // it. One extra pass over the unexercised entries; deterministic misses
-  // (entries that close the menu) simply fail again and are reported as
-  // measured.
+  // bounded retry, ONLY when the gate would otherwise fail AND the budget can
+  // still carry it: an entry that reached no surface because the
+  // presentation-toggle re-render never fired is flake, not a property of the
+  // build, and the >=5 gate must not fail on it. One extra pass over the
+  // unexercised entries; deterministic misses (entries that close the menu)
+  // simply fail again and are reported as measured.
   if (dialogs.filter((d) => d.exercised).length < MIN_DIALOGS) {
+    if (left() <= ENTRY_TIMEOUT_MS + 5000) {
+      budget.stoppedEarly.push(`file-menu retry not run (global budget would be exceeded) — ${dialogs.filter((d) => !d.exercised).length} unexercised entries stay as first measured`);
+    } else {
     const retryItems = dialogs.filter((d) => !d.exercised).map((d) => d.item);
     stamp(`retry: ${retryItems.length} entries reached no dialog surface (gate >=${MIN_DIALOGS})`);
-    for (const entry of (await runPool(retryItems)).entries()) {
+    for (const entry of await runPool(retryItems)) {
       if (!entry) continue;
       const at = dialogs.findIndex((d) => d.item === entry.item && !d.exercised);
       if (at >= 0) {
@@ -845,12 +1038,53 @@ const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
         );
       }
     }
+    }
   }
+
+  // ── 1+2. the exhaustive surface census (moved AFTER the gate-critical
+  //    File-menu legs — X14-BOUNDED budget order; the census the budget stops
+  //    is recorded in budget.stoppedEarly, never silent). The left-menu rail
+  //    and status bar run FIRST: they are the measured overlay-bearing
+  //    surfaces (5/6 left-menu buttons open a panel) and the surfaces the
+  //    ledger's L4 slide probe pairs against — so a bounded walk keeps them
+  //    complete and spends its tail on the ~75 toolbar controls. ────────────
+  // 2. left menu rail, status bar
+  for (const [surface, sel] of [
+    ['left-menu', '.prese-left-menu-btns'],
+    ['statusbar', '.prese-viewport-statusbar'],
+  ]) {
+    if (left() < STOP_RESERVE_MS) { budget.stoppedEarly.push(`surface census stopped before ${surface} — global budget`); break; }
+    for (const c of await ev(PROBE_CONTROLS, sel)) {
+      if (left() < STOP_RESERVE_MS) { budget.stoppedEarly.push(`surface census stopped inside ${surface} at ${rows.length} controls, next control ${c.label} — global budget`); break; }
+      rows.push(await censusControl(surface, sel, c));
+    }
+  }
+
+  // 1. ribbon — one pass per tab, enumerating that tab's visible controls
+  for (const t of tabs.filter((x) => x.cls === 'fui-Tab').slice(0, MAX_TABS)) {
+    if (left() < STOP_RESERVE_MS) { budget.stoppedEarly.push(`toolbar census stopped before tab ${t.label} — global budget`); break; }
+    await ev((label) => {
+      const b = [...document.querySelectorAll('.prese-viewport-toolbar .fui-Tab')].find((x) => {
+        const s = (x.textContent || '').trim();
+        return s === label || s === label + label;
+      });
+      if (b) b.click();
+    }, t.label);
+    await sleep(450);
+    const controls = (await ev(PROBE_CONTROLS, '.prese-viewport-toolbar')).filter((c) => !isRibbonTab(c));
+    for (const c of controls) {
+      if (left() < STOP_RESERVE_MS) { budget.stoppedEarly.push(`toolbar census stopped at ${rows.length} controls, tab ${t.label}, next control ${c.label} — global budget`); break; }
+      rows.push(await censusControl(`toolbar:${t.label}`, '.prese-viewport-toolbar', c));
+    }
+    if (left() < STOP_RESERVE_MS) break;
+  }
+
+  stamp(`toolbar + surface census (${rows.length} controls, ${rows.filter((r) => r.opened).length} opened)`);
 
   // ── summary + artifact ─────────────────────────────────────────────────
   const byKind = {};
   for (const r of rows) byKind[r.kind] = (byKind[r.kind] || 0) + 1;
-  const domDialogs = await page.evaluate(() => document.querySelectorAll('dialog').length);
+  const domDialogs = await ev(() => document.querySelectorAll('dialog').length);
   const maxOverlay = rows.reduce((m, r) => Math.max(m, r.overlayDepth), 0);
   const dialogsExercised = dialogs.filter((d) => d.exercised).length;
   const dialogsPainted = dialogs.filter((d) => d.painted).length;
@@ -961,6 +1195,9 @@ const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
         (noOverlay.length > 12 ? ' …' : ''),
     );
   }
+  // X14-BOUNDED: the census the budget stopped is a NAMED finding — a
+  // truncated surface must never look like a complete one
+  for (const s of budget.stoppedEarly) findings.push(`bounded-walk: ${s}`);
 
   // ── gate: the checks the artifact itself reports (`ok` + `gate.checks`) ──
   // Computed BEFORE the artifact is written so the committed JSON carries its
@@ -968,7 +1205,7 @@ const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
   // re-running the census. `ok: false` must never be committed — it means the
   // numbers above are a census artifact, not a measurement.
   const fileMenuOpened = open.state.panel === 'visible';
-  const checks = [
+  checks.push(
     {
       check: 'editor-mounted',
       ok: !!(mounted && summary.controls >= 1),
@@ -1000,50 +1237,14 @@ const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
         '      the dialog-depth numbers would be guesswork, not a census',
       ],
     },
-  ];
+  );
   const failedChecks = checks.filter((c) => !c.ok);
   const ok = failedChecks.length === 0;
 
-  const artifact = {
-    ok, // top-level verdict of the gate below — never commit ok:false
-    gate: {
-      ok,
-      minDialogs: MIN_DIALOGS,
-      checks: checks.map(({ check, ok: pass, detail }) => ({ check, ok: pass, detail })),
-      failedChecks: failedChecks.map((c) => c.check),
-    },
-    engine: 'worldoffice-react-slide',
-    capturedAt: new Date().toISOString(),
-    url: URL_BASE,
-    viewport: VIEWPORT,
-    pageErrors: pageerrors,
-    mounted,
-    toolbarTabs: tabs.map((t) => t.label),
-    fileMenu: {
-      tab: tabs.some((t) => t.cls === 'prese-toolbar-tab'),
-      panelPresent: fileMenuBefore.present,
-      panelDisplay: { before: fileMenuBefore.display, after: fileMenuAfter.panel },
-      panelVisible: fileMenuAfter.panel === 'visible',
-      opened: fileMenuOpened,
-      // how the census got it open: the Viewport has no mobx observer, so the
-      // panel paints on the App-observer re-render the F5/Escape presentation
-      // toggle forces, not on the File-tab click itself
-      openTrigger: open.steps.join(' > '),
-      closedByBackClick: fileMenuClosed ? !fileMenuClosed.visible : null,
-      // panes the panel activates with NO entry clicked — an entry only proves
-      // it reached its own dialog surface if it activates a pane beyond these
-      baselinePanes: baselinePaneHeaders,
-      items: fileMenuBefore.items,
-      dialogs,
-      dialogsExercised,
-      dialogsPainted,
-      minRequired: MIN_DIALOGS,
-    },
-    rows,
-    summary,
-    findings,
-  };
-  fs.writeFileSync(OUT, JSON.stringify(artifact, null, 1) + '\n');
+  // the artifact: assemble() carries the shared shape; the full summary +
+  // findings measured above override its reduced partial variants
+  const artifact = assemble({ summary, findings, partial: false });
+  writeArtifact(artifact);
 
   // ── report ─────────────────────────────────────────────────────────────
   console.log(
@@ -1065,19 +1266,22 @@ const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
     );
   }
   for (const f of findings) console.log(`FINDING ${f}`);
+  for (const s of budget.stoppedEarly) console.log(`PARTIAL ${s}`);
   closing = true;
-  await browser.close();
 
   let fail = 0;
   for (const c of failedChecks) {
     for (const line of c.fail) console.error(line);
     fail = 1;
   }
+  if (budget.stoppedEarly.length && !fail) {
+    console.error(`NOTE: the census completed its gate 4/4 but was bounded: ${budget.stoppedEarly.length} surface(s) not censused (named in budget.stoppedEarly)`);
+  }
   // the write is the one check that cannot be evaluated before the artifact
   // exists; it still flips the exit code (and ok:false would never be written)
   let written = false;
   try {
-    written = JSON.parse(fs.readFileSync(OUT, 'utf8')).ok === ok;
+    written = JSON.parse(fs.readFileSync(OUTS[0], 'utf8')).ok === ok;
   } catch {
     written = false;
   }
@@ -1085,9 +1289,27 @@ const SKIP_NAV_ITEMS = ['Go to Documents', 'Close Editor'];
     console.error('FAIL: artifact not written / unreadable');
     fail = 1;
   }
-  console.log(`artifact: ${OUT} ok=${ok} (${checks.length - failedChecks.length}/${checks.length} gate checks)`);
-  process.exit(fail);
-})().catch((e) => {
-  console.error('FAIL', e && e.message ? e.message : e);
-  process.exit(1);
-});
+  console.log(`artifact: ${OUTS.join(' + ')} ok=${ok} (${checks.length - failedChecks.length}/${checks.length} gate checks)`);
+  clearTimeout(watchdog);
+  process.exitCode = fail;
+  } catch (e) {
+    // a dead census must never look like a pass OR vanish: write the partial
+    // artifact with the reason, then exit 1
+    const fatal = String((e && e.message) || e).slice(0, 300);
+    console.error(`census-react-slide: FATAL — ${fatal}`);
+    emergencyWrite(`fatal: ${fatal}`);
+    closing = true;
+    process.exitCode = 1;
+  } finally {
+    clearTimeout(watchdog);
+    closing = true;
+    if (browser) await browser.close().catch(() => {});
+    if (serve) { try { serve.close(); } catch { /* already gone */ } }
+    if (!wrote) {
+      // the one path that should be unreachable: say so, loudly
+      console.error('census-react-slide: the walk ended without writing — emergency write now');
+      emergencyWrite('no-artifact-after-walk: the finally path found nothing written');
+      process.exitCode = 1;
+    }
+  }
+})();

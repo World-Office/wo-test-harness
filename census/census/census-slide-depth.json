@@ -1,0 +1,1286 @@
+{
+ "ok": true,
+ "gate": {
+  "ok": true,
+  "minDialogs": 5,
+  "checks": [
+   {
+    "check": "editor-mounted",
+    "ok": true,
+    "detail": ".prese-viewport mounted + 40 toolbar/surface controls censused"
+   },
+   {
+    "check": "overlay-seen",
+    "ok": true,
+    "detail": "7 controls opened an overlay ({\"panel\":6,\"none\":33,\"menu\":1})"
+   },
+   {
+    "check": "file-menu-open",
+    "ok": true,
+    "detail": "panel=visible via file-tab-click:ok > rerender:none"
+   },
+   {
+    "check": "file-menu-dialogs>=5",
+    "ok": true,
+    "detail": "13/16 entries reached their dialog surface (13 painted)"
+   }
+  ],
+  "failedChecks": []
+ },
+ "engine": "worldoffice-react-slide",
+ "capturedAt": "2026-12-28T23:18:30.879Z",
+ "url": "http://192.168.42.42:8086/slide/",
+ "dist": null,
+ "budget": {
+  "globalMs": 180000,
+  "evMs": 10000,
+  "entryMs": 45000,
+  "stoppedEarly": [
+   "toolbar census stopped at 40 controls, tab Home, next control Distrib V — global budget"
+  ]
+ },
+ "viewport": {
+  "width": 1600,
+  "height": 1000
+ },
+ "pageErrors": [],
+ "mounted": true,
+ "toolbarTabs": [
+  "File",
+  "Home",
+  "Transitions",
+  "Animation"
+ ],
+ "fileMenu": {
+  "tab": true,
+  "panelPresent": true,
+  "panelDisplay": {
+   "before": "none",
+   "after": "visible"
+  },
+  "panelVisible": true,
+  "opened": true,
+  "openTrigger": "file-tab-click:ok > rerender:none",
+  "closedByBackClick": true,
+  "baselinePanes": [],
+  "items": [
+   "←Back",
+   "Download as...",
+   "Export Wizard...",
+   "Save Copy as...",
+   "Save as...",
+   "Print",
+   "Print with Preview",
+   "Rename...",
+   "Document Info...",
+   "Access Rights...",
+   "Version History...",
+   "Advanced Settings...",
+   "Help...",
+   "Go to Documents",
+   "Close Editor",
+   "External Help",
+   "Suggest Feature",
+   "Create New",
+   "Open Recent"
+  ],
+  "dialogs": [
+   {
+    "item": "Download as...",
+    "picked": "Download as...",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Download as...",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": "Download as",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
+    "dialogDepth": 0,
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Download as",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 12,
+     "controlLabels": [
+      "PPTX",
+      "ODP",
+      "PPSX",
+      "PDF",
+      "POTX",
+      "PPTM",
+      "PDFA",
+      "PDF/A",
+      "OTP",
+      "JPG"
+     ]
+    },
+    "drill": [
+     {
+      "control": "PPTX",
+      "clicked": "real",
+      "dialogDepth": 0,
+      "stillOpen": false,
+      "deepened": false
+     }
+    ],
+    "domDrill": []
+   },
+   {
+    "item": "Export Wizard...",
+    "picked": "Export Wizard...",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Export Wizard...",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": null,
+    "paneActivated": false,
+    "exercised": true,
+    "painted": true,
+    "kind": "dialog",
+    "dialogDepth": 1,
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "dialog",
+     "title": "Download as",
+     "w": 458,
+     "h": 481,
+     "controls": 4,
+     "controlLabels": [
+      "✕",
+      "PPTXPowerPoint Presentat",
+      "ODPOpenDocument Presenta",
+      "PDFPortable Document For"
+     ]
+    },
+    "drill": [
+     {
+      "control": "✕",
+      "clicked": "real",
+      "dialogDepth": 0,
+      "stillOpen": false,
+      "deepened": null
+     }
+    ],
+    "domDrill": []
+   },
+   {
+    "item": "Save Copy as...",
+    "picked": "Save Copy as...",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Save Copy as...",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": "Save Copy as",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
+    "dialogDepth": 0,
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Save Copy as",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 0,
+     "controlLabels": []
+    },
+    "drill": [],
+    "domDrill": []
+   },
+   {
+    "item": "Save as...",
+    "picked": "Save as...",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Save as...",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": "Download as",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
+    "dialogDepth": 0,
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Download as",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 12,
+     "controlLabels": [
+      "PPTX",
+      "ODP",
+      "PPSX",
+      "PDF",
+      "POTX",
+      "PPTM",
+      "PDFA",
+      "PDF/A",
+      "OTP",
+      "JPG"
+     ]
+    },
+    "drill": [
+     {
+      "control": "PPTX",
+      "clicked": "real",
+      "dialogDepth": 0,
+      "stillOpen": false,
+      "deepened": false
+     }
+    ],
+    "domDrill": []
+   },
+   {
+    "item": "Print",
+    "picked": "Print",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Print",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": "Print Preview",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
+    "dialogDepth": 0,
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Print Preview",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 1,
+     "controlLabels": [
+      "Close"
+     ]
+    },
+    "drill": [
+     {
+      "control": "Close",
+      "clicked": "dom",
+      "dialogDepth": 0,
+      "stillOpen": false,
+      "deepened": null
+     }
+    ],
+    "domDrill": []
+   },
+   {
+    "item": "Print with Preview",
+    "picked": "Print with Preview",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Print with Preview",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": "Print Preview",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
+    "dialogDepth": 0,
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Print Preview",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 1,
+     "controlLabels": [
+      "Close"
+     ]
+    },
+    "drill": [
+     {
+      "control": "Close",
+      "clicked": "dom",
+      "dialogDepth": 0,
+      "stillOpen": false,
+      "deepened": null
+     }
+    ],
+    "domDrill": []
+   },
+   {
+    "item": "Rename...",
+    "picked": "Rename...",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Rename...",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": "Rename",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
+    "dialogDepth": 0,
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Rename",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 3,
+     "controlLabels": [
+      "Save",
+      "Cancel"
+     ]
+    },
+    "drill": [
+     {
+      "control": "Save",
+      "clicked": "real",
+      "dialogDepth": 0,
+      "stillOpen": false,
+      "deepened": null
+     }
+    ],
+    "domDrill": []
+   },
+   {
+    "item": "Document Info...",
+    "picked": "Document Info...",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Document Info...",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": "Document Info",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
+    "dialogDepth": 0,
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Document Info",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 1,
+     "controlLabels": [
+      "Close"
+     ]
+    },
+    "drill": [
+     {
+      "control": "Close",
+      "clicked": "real",
+      "dialogDepth": 0,
+      "stillOpen": false,
+      "deepened": null
+     }
+    ],
+    "domDrill": []
+   },
+   {
+    "item": "Access Rights...",
+    "picked": "Access Rights...",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Access Rights...",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": "Access Rights",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
+    "dialogDepth": 0,
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Access Rights",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 1,
+     "controlLabels": [
+      "Close"
+     ]
+    },
+    "drill": [
+     {
+      "control": "Close",
+      "clicked": "dom",
+      "dialogDepth": 0,
+      "stillOpen": false,
+      "deepened": null
+     }
+    ],
+    "domDrill": []
+   },
+   {
+    "item": "Version History...",
+    "picked": "Version History...",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Version History...",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": "Version History",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
+    "dialogDepth": 0,
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Version History",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 1,
+     "controlLabels": [
+      "Close"
+     ]
+    },
+    "drill": [
+     {
+      "control": "Close",
+      "clicked": "dom",
+      "dialogDepth": 0,
+      "stillOpen": false,
+      "deepened": null
+     }
+    ],
+    "domDrill": []
+   },
+   {
+    "item": "Advanced Settings...",
+    "picked": "Advanced Settings...",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Advanced Settings...",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": "Advanced Settings",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
+    "dialogDepth": 0,
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Advanced Settings",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 7,
+     "controlLabels": [
+      "EnglishDeutschFrançaisEs",
+      "StandardLightDarkDark Co",
+      "AutomaticWindows GDIGDIm",
+      "Close"
+     ]
+    },
+    "drill": [
+     {
+      "control": "EnglishDeutschFrançaisEs",
+      "clicked": "miss",
+      "dialogDepth": 0,
+      "stillOpen": false,
+      "deepened": false
+     }
+    ],
+    "domDrill": []
+   },
+   {
+    "item": "Help...",
+    "picked": "Help...",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Help...",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": "Help",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
+    "dialogDepth": 0,
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Help",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 0,
+     "controlLabels": []
+    },
+    "drill": [],
+    "domDrill": []
+   },
+   {
+    "item": "External Help",
+    "picked": "External Help",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:External Help",
+     "rerender:none"
+    ],
+    "fileMenuOpen": false,
+    "paneHeader": null,
+    "paneActivated": false,
+    "exercised": false,
+    "painted": false,
+    "kind": "none",
+    "dialogDepth": 0,
+    "paneContainerDisplay": "block",
+    "surface": null,
+    "drill": [],
+    "domDrill": [],
+    "note": "file-menu-panel:none"
+   },
+   {
+    "item": "Suggest Feature",
+    "picked": "Suggest Feature",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Suggest Feature",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": "Suggest a Feature",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
+    "dialogDepth": 0,
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Suggest a Feature",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 3,
+     "controlLabels": [
+      "Submit Feedback",
+      "Report a Bug",
+      "Contact Support"
+     ]
+    },
+    "drill": [
+     {
+      "control": "Submit Feedback",
+      "clicked": "real",
+      "dialogDepth": 0,
+      "stillOpen": false,
+      "deepened": false
+     }
+    ],
+    "domDrill": []
+   },
+   {
+    "item": "Create New",
+    "exercised": false,
+    "painted": false,
+    "kind": "none",
+    "dialogDepth": 0,
+    "surface": null,
+    "drill": [],
+    "domDrill": [],
+    "note": "census-error:file-menu entry Create New exceeded its 45000ms budget"
+   },
+   {
+    "item": "Open Recent",
+    "exercised": false,
+    "painted": false,
+    "kind": "none",
+    "dialogDepth": 0,
+    "surface": null,
+    "drill": [],
+    "domDrill": [],
+    "note": "census-error:page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"http://192.168"
+   }
+  ],
+  "dialogsExercised": 13,
+  "dialogsPainted": 13,
+  "minRequired": 5
+ },
+ "rows": [
+  {
+   "surface": "left-menu",
+   "control": "Search",
+   "tag": "button",
+   "clicked": "real",
+   "opened": true,
+   "kind": "panel",
+   "dialogDepth": 0,
+   "overlayDepth": 1,
+   "toggled": false,
+   "chain": [],
+   "layer": {
+    "kind": "panel",
+    "label": "search-panel",
+    "w": 249,
+    "h": 934,
+    "buttons": 3
+   },
+   "note": ""
+  },
+  {
+   "surface": "left-menu",
+   "control": "Slides",
+   "tag": "button",
+   "clicked": "real",
+   "opened": true,
+   "kind": "panel",
+   "dialogDepth": 0,
+   "overlayDepth": 1,
+   "toggled": false,
+   "chain": [],
+   "layer": {
+    "kind": "panel",
+    "label": "slides-panel",
+    "w": 249,
+    "h": 934,
+    "buttons": 6
+   },
+   "note": ""
+  },
+  {
+   "surface": "left-menu",
+   "control": "Comments",
+   "tag": "button",
+   "clicked": "real",
+   "opened": true,
+   "kind": "panel",
+   "dialogDepth": 0,
+   "overlayDepth": 1,
+   "toggled": false,
+   "chain": [],
+   "layer": {
+    "kind": "panel",
+    "label": "comments-panel",
+    "w": 249,
+    "h": 934,
+    "buttons": 1
+   },
+   "note": ""
+  },
+  {
+   "surface": "left-menu",
+   "control": "Chat",
+   "tag": "button",
+   "clicked": "real",
+   "opened": true,
+   "kind": "panel",
+   "dialogDepth": 0,
+   "overlayDepth": 1,
+   "toggled": false,
+   "chain": [],
+   "layer": {
+    "kind": "panel",
+    "label": "chat-panel",
+    "w": 249,
+    "h": 934,
+    "buttons": 1
+   },
+   "note": ""
+  },
+  {
+   "surface": "left-menu",
+   "control": "Support",
+   "tag": "button",
+   "clicked": "real",
+   "opened": true,
+   "kind": "panel",
+   "dialogDepth": 0,
+   "overlayDepth": 1,
+   "toggled": false,
+   "chain": [],
+   "layer": {
+    "kind": "panel",
+    "label": "support-panel",
+    "w": 249,
+    "h": 934,
+    "buttons": 5
+   },
+   "note": ""
+  },
+  {
+   "surface": "left-menu",
+   "control": "About",
+   "tag": "button",
+   "clicked": "real",
+   "opened": true,
+   "kind": "panel",
+   "dialogDepth": 0,
+   "overlayDepth": 1,
+   "toggled": false,
+   "chain": [],
+   "layer": {
+    "kind": "panel",
+    "label": "about",
+    "w": 1640,
+    "h": 934,
+    "buttons": 1
+   },
+   "note": ""
+  },
+  {
+   "surface": "statusbar",
+   "control": "Previous slide",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "statusbar",
+   "control": "Next slide",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "statusbar",
+   "control": "Slideshow",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "statusbar",
+   "control": "Language",
+   "tag": "select",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "statusbar",
+   "control": "Fit to page",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "statusbar",
+   "control": "Fit to width",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "statusbar",
+   "control": "Zoom Out",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "statusbar",
+   "control": "Zoom In",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Cut",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Copy",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Paste",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Painter",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "New Slide",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "First",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Previous",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Next",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Last",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Bold",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Italic",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Underline",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Strike",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Grow",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Shrink",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Color",
+   "tag": "button",
+   "clicked": "real",
+   "opened": true,
+   "kind": "menu",
+   "dialogDepth": 0,
+   "overlayDepth": 2,
+   "toggled": false,
+   "chain": [],
+   "layer": {
+    "kind": "menu",
+    "label": "menu",
+    "w": 246,
+    "h": 152,
+    "buttons": 0
+   },
+   "note": ""
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Highlight",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Bullets",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Numbering",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Left",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Center",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Right",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Top",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Middle",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Bottom",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "toolbar:Home",
+   "control": "Distrib H",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  }
+ ],
+ "summary": {
+  "surfaces": [
+   "left-menu",
+   "statusbar",
+   "toolbar:Home"
+  ],
+  "controls": 40,
+  "opened": 7,
+  "toggledOnly": 0,
+  "byKind": {
+   "panel": 6,
+   "none": 33,
+   "menu": 1
+  },
+  "dialogs": 0,
+  "domDialogElements": 0,
+  "maxDialogDepth": 1,
+  "maxOverlayDepth": 2,
+  "deepest": [
+   "toolbar:Home/Color -> menu"
+  ],
+  "fileMenuItems": 16,
+  "fileMenuOpened": true,
+  "fileMenuDialogsDeclared": 10,
+  "fileMenuDialogsExercised": 13,
+  "fileMenuDialogsPainted": 13,
+  "fileMenuDialogsDomDrilled": 0,
+  "maxFileMenuDialogDepth": 1
+ },
+ "findings": [
+  "33/40 controls open no overlay and expose no toggle state (direct-action or no-op — not decidable from the DOM): statusbar/Previous slide, statusbar/Next slide, statusbar/Slideshow, statusbar/Language, statusbar/Fit to page, statusbar/Fit to width, statusbar/Zoom Out, statusbar/Zoom In, toolbar:Home/Cut, toolbar:Home/Copy, toolbar:Home/Paste, toolbar:Home/Painter …",
+  "bounded-walk: toolbar census stopped at 40 controls, tab Home, next control Distrib V — global budget"
+ ],
+ "partial": false
+}
