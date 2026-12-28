@@ -1,0 +1,306 @@
+{
+ "campaign": "wo-complete-gate",
+ "task": "X11-AUDIT",
+ "measuredAt": "2026-12-28T18:56:32+00:00",
+ "basis": "merged HEAD 0dc617cb9 (harness) / server c188d4d47",
+ "ledger": {
+  "rows": 544,
+  "l0": 0,
+  "l1": 0,
+  "l2": 171,
+  "l3": 151,
+  "l4": 222,
+  "build_rc": 0,
+  "coverage_rc": 0,
+  "no_parked_rc": 0,
+  "stale_rc": 0
+ },
+ "terminal": {
+  "L1_zero": true,
+  "still_lost_deferred": true,
+  "totals_eq_scan": true,
+  "deploy_green": true
+ },
+ "odt": {
+  "survives": 57,
+  "lost": 37,
+  "measured": 94,
+  "sessionState": 0,
+  "fraction": "57/94",
+  "docxDenominator": {
+   "survives": 95,
+   "of": 95
+  }
+ },
+ "effects": {
+  "sheet": {
+   "proved": 89,
+   "gap": 11,
+   "verdictless": 0,
+   "committed": 89,
+   "holds": true
+  },
+  "presentation": {
+   "proved": 104,
+   "gap": 24,
+   "verdictless": 0,
+   "committed": 104,
+   "holds": true
+  },
+  "visio": {
+   "proved": 31,
+   "gap": 4,
+   "verdictless": 0,
+   "committed": 31,
+   "holds": true
+  },
+  "pdf": {
+   "proved": 40,
+   "gap": 25,
+   "verdictless": 0,
+   "committed": 40,
+   "holds": true
+  }
+ },
+ "gates": {
+  "ribbonGaps": {
+   "line": "GAPS 0 of 207 controls (ok 160) — full report: /tmp/x11-gaps.md",
+   "rc": 0
+  },
+  "ribbonSpec": {
+   "line": "gen-ribbon-spec: up to date (12 tabs, 56 groups, 217 controls)",
+   "rc": 0
+  },
+  "oosurface": {
+   "captureRc": 0,
+   "passTabs": 0,
+   "of": 10,
+   "tabs": [
+    {
+     "tab": "home",
+     "ok": false,
+     "coverage": 100.0,
+     "height": [
+      116,
+      142
+     ],
+     "missing": 0,
+     "extra": 6,
+     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+    },
+    {
+     "tab": "ins",
+     "ok": false,
+     "coverage": 92.86,
+     "height": [
+      116,
+      142
+     ],
+     "missing": 1,
+     "extra": 6,
+     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+    },
+    {
+     "tab": "draw",
+     "ok": false,
+     "coverage": 100.0,
+     "height": [
+      116,
+      142
+     ],
+     "missing": 0,
+     "extra": 12,
+     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+    },
+    {
+     "tab": "layout",
+     "ok": false,
+     "coverage": 100.0,
+     "height": [
+      116,
+      142
+     ],
+     "missing": 0,
+     "extra": 9,
+     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+    },
+    {
+     "tab": "links",
+     "ok": false,
+     "coverage": 100.0,
+     "height": [
+      116,
+      142
+     ],
+     "missing": 0,
+     "extra": 7,
+     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+    },
+    {
+     "tab": "review",
+     "ok": false,
+     "coverage": 92.86,
+     "height": [
+      116,
+      142
+     ],
+     "missing": 1,
+     "extra": 3,
+     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+    },
+    {
+     "tab": "protect",
+     "ok": false,
+     "coverage": 100.0,
+     "height": [
+      116,
+      142
+     ],
+     "missing": 0,
+     "extra": 0,
+     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+    },
+    {
+     "tab": "view",
+     "ok": false,
+     "coverage": 100.0,
+     "height": [
+      116,
+      142
+     ],
+     "missing": 0,
+     "extra": 7,
+     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+    },
+    {
+     "tab": "plugins",
+     "ok": false,
+     "coverage": 100.0,
+     "height": [
+      116,
+      142
+     ],
+     "missing": 0,
+     "extra": 12,
+     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+    },
+    {
+     "tab": "ai",
+     "ok": false,
+     "coverage": 100.0,
+     "height": [
+      116,
+      142
+     ],
+     "missing": 0,
+     "extra": 0,
+     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+    }
+   ],
+   "floor": "10/10 — MEASURED FAIL (height finding), recorded"
+  },
+  "fullframe": {
+   "line": "fullframe-diff: OO 827x1064 == WO 827x1064 · sampled 1553 px (masked 2 region(s)) · match 97.0% (tolerance 40)",
+   "rc": 0
+  },
+  "aiRoundtrip": {
+   "allPass": true,
+   "rc": 0
+  },
+  "wordDom": {
+   "committedFlows": 22,
+   "freshAcceptAll": true,
+   "freshFlowsOk": 22,
+   "parity": {
+    "dead": 0,
+    "err": 0,
+    "gaps": 0,
+    "ok": 16
+   }
+  },
+  "deployAppset": {
+   "ok": true,
+   "rc": 0
+  },
+  "parity": {
+   "lines": [
+    "PARITY ribbon-leptos controls=207 ok=160 err=1 dead=0 nodispatch=0 gaps=0",
+    "PARITY sheet-leptos controls=99 ok=67 err=0 dead=0 nodispatch=0 gaps=1",
+    "PARITY presentation-leptos controls=128 ok=65 err=0 dead=0 nodispatch=0 gaps=2",
+    "PARITY visio-leptos controls=29 ok=18 err=0 dead=0 nodispatch=1 gaps=1",
+    "PARITY pdf-leptos controls=40 ok=18 err=0 dead=0 nodispatch=14 gaps=0",
+    "PARITY word-dom controls=35 ok=35 err=0 dead=0 nodispatch=0 gaps=0"
+   ],
+   "totalGaps": 4,
+   "namedGaps": [
+    [
+     "sheet-leptos",
+     "Insert:cmd-insert-table («insertTable — not wired yet — the worksheet-table object lay»)"
+    ],
+    [
+     "presentation-leptos",
+     "Home:cmd-format-painter («formatPainter — formatPainter — a paint needs a source, then»); Insert:cmd-insert-icons («insertIcon — insertIcon — the icon library is an external se»)"
+    ],
+    [
+     "visio-leptos",
+     "View:cmd-toggle-editor-mode («toggleEditorMode — editor mode — this port has no flowchart »)"
+    ]
+   ]
+  },
+  "roundtrip": {
+   "committed": "28/29",
+   "freshWalk1": "roundtrip: 25/28 survived (commands 24/27), level3=25",
+   "freshWalk2": "roundtrip: 25/28 survived (commands 24/27), level3=25",
+   "freshRegressions": [
+    "indent",
+    "insertPageNumber",
+    "outdent"
+   ]
+  }
+ },
+ "prod": {
+  "url": "http://192.168.42.42:8082/word/",
+  "odt": "PROD-ODT-OK",
+  "deployedSha": "fa1d3a44",
+  "deployedBuiltAt": "2026-12-26",
+  "flipCarriersAncestral": [
+   {
+    "commit": "d2c517538",
+    "ancestor": false
+   },
+   {
+    "commit": "e5a7261a3",
+    "ancestor": false
+   }
+  ],
+  "flips": [
+   {
+    "row": "page.a3",
+    "verdict": "PROD-FLIP-STALE",
+    "detail": "PROD-FLIP-STALE page.a3 fa1d3a44",
+    "deployedSha": "fa1d3a44",
+    "changedPaths": [
+     "raw_sect_pr"
+    ]
+   },
+   {
+    "row": "page.custom-margins",
+    "verdict": "PROD-FLIP-STALE",
+    "detail": "PROD-FLIP-STALE page.custom-margins fa1d3a44",
+    "deployedSha": "fa1d3a44",
+    "changedPaths": [
+     "raw_sect_pr"
+    ]
+   },
+   {
+    "row": "page.us-letter",
+    "verdict": "PROD-FLIP-STALE",
+    "detail": "PROD-FLIP-STALE page.us-letter fa1d3a44",
+    "deployedSha": "fa1d3a44",
+    "changedPaths": [
+     "raw_sect_pr"
+    ]
+   }
+  ]
+ }
+}

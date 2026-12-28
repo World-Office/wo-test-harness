@@ -1,7 +1,7 @@
 {
  "probe": "census/census/census-odt-acts.cjs",
  "via": "wo-odt-serde odt acts reprobe (merged main dist)",
- "generated": "2026-12-27T23:34:28.218Z",
+ "generated": "2026-12-28T18:45:08.504Z",
  "results": {
   "control.zoom-session-state": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -108,7 +108,7 @@
     "name": "wo-odt-saved-formatting.highlight-color.odt",
     "bytes": 2316,
     "sha256": "65a83a4ff289d2bb",
-    "ms": 7,
+    "ms": 0,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -131,7 +131,7 @@
     "click #highlight-color",
     "click #ops-font.open button.color-btn"
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded textsel; click #highlight-color; click #ops-font.open button.color-btn — status 'highlight ok (#000000)' — the live model MUTATED (37594 → 37638 B; diff keys: blocks[0].runs[1].highlight, blocks[1].runs[3].highlight, blocks[2].runs[0].highlight, blocks[3].runs[0].highlight, blocks[4].runs[0].highlight, blocks[5].runs[0].highlight, … (+2 more)); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 7 ms, 2316 B, sha 65a83a4ff289d2bb, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-formatting.highlight-color.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (8 path(s) re-read: blocks[0].runs[1].highlight=\"000000\" | b"
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded textsel; click #highlight-color; click #ops-font.open button.color-btn — status 'highlight ok (#000000)' — the live model MUTATED (37594 → 37638 B; diff keys: blocks[0].runs[1].highlight, blocks[1].runs[3].highlight, blocks[2].runs[0].highlight, blocks[3].runs[0].highlight, blocks[4].runs[0].highlight, blocks[5].runs[0].highlight, … (+2 more)); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2316 B, sha 65a83a4ff289d2bb, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-formatting.highlight-color.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (8 path(s) re-read: blocks[0].runs[1].highlight=\"000000\" | b"
   },
   "formatting.font-color": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -224,7 +224,7 @@
     "name": "wo-odt-saved-formatting.shading.odt",
     "bytes": 2348,
     "sha256": "a92bffff5cb8c76a",
-    "ms": 1,
+    "ms": 0,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -247,7 +247,7 @@
     "click #shading",
     "click #ops-para-deco.open button.pd-swatch"
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded textsel; click #shading; click #ops-para-deco.open button.pd-swatch — status 'shading ok (#d9d9d9)' — the live model MUTATED (37594 → 37666 B; diff keys: blocks[0].properties.shading, blocks[1].properties.shading, blocks[2].properties.shading, blocks[3].properties.shading, blocks[4].properties.shading, blocks[5].properties.shading, … (+2 more)); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 1 ms, 2348 B, sha a92bffff5cb8c76a, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-formatting.shading.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (8 path(s) re-read: blocks[0].properties.shading=\"D9D9D9\" | blocks["
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded textsel; click #shading; click #ops-para-deco.open button.pd-swatch — status 'shading ok (#d9d9d9)' — the live model MUTATED (37594 → 37666 B; diff keys: blocks[0].properties.shading, blocks[1].properties.shading, blocks[2].properties.shading, blocks[3].properties.shading, blocks[4].properties.shading, blocks[5].properties.shading, … (+2 more)); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2348 B, sha a92bffff5cb8c76a, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-formatting.shading.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (8 path(s) re-read: blocks[0].properties.shading=\"D9D9D9\" | blocks["
   },
   "formatting.borders": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -1459,7 +1459,7 @@
     "name": "wo-odt-saved-page.us-legal.odt",
     "bytes": 2223,
     "sha256": "6d3216a7691895f6",
-    "ms": 0,
+    "ms": 1,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -1482,7 +1482,7 @@
     "click #page-size",
     "click .ps-btn[data-size=\"Legal\"]"
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded none; click #page-size; click .ps-btn[data-size=\"Legal\"] — status 'pageSize ok (Legal)' — the live model MUTATED (37523 → 37545 B; diff keys: raw_sect_pr); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2223 B, sha 6d3216a7691895f6, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-page.us-legal.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (1 path(s) re-read: raw_sect_pr=\"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6\\\"/><w:type w:val=\\\"nextPag…) — the mutation survives the ODT save→reboot."
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded none; click #page-size; click .ps-btn[data-size=\"Legal\"] — status 'pageSize ok (Legal)' — the live model MUTATED (37523 → 37545 B; diff keys: raw_sect_pr); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 1 ms, 2223 B, sha 6d3216a7691895f6, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-page.us-legal.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (1 path(s) re-read: raw_sect_pr=\"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6\\\"/><w:type w:val=\\\"nextPag…) — the mutation survives the ODT save→reboot."
   },
   "page.a5": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -1612,7 +1612,7 @@
     "name": "wo-odt-saved-page.envelope-10.odt",
     "bytes": 2225,
     "sha256": "4236003925aa1749",
-    "ms": 1,
+    "ms": 0,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -1635,7 +1635,7 @@
     "click #page-size",
     "click .ps-btn[data-size=\"Envelope #10\"]"
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded none; click #page-size; click .ps-btn[data-size=\"Envelope #10\"] — status 'pageSize ok (Envelope #10)' — the live model MUTATED (37523 → 37544 B; diff keys: raw_sect_pr); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 1 ms, 2225 B, sha 4236003925aa1749, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-page.envelope-10.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (1 path(s) re-read: raw_sect_pr=\"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6\\\"/><w:type w:val=\\\"nextPag…) — the mutation survives the ODT save→reboot."
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded none; click #page-size; click .ps-btn[data-size=\"Envelope #10\"] — status 'pageSize ok (Envelope #10)' — the live model MUTATED (37523 → 37544 B; diff keys: raw_sect_pr); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2225 B, sha 4236003925aa1749, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-page.envelope-10.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (1 path(s) re-read: raw_sect_pr=\"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6\\\"/><w:type w:val=\\\"nextPag…) — the mutation survives the ODT save→reboot."
   },
   "page.envelope-dl": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -1663,7 +1663,7 @@
     "name": "wo-odt-saved-page.envelope-dl.odt",
     "bytes": 2227,
     "sha256": "9a548094dc93150e",
-    "ms": 0,
+    "ms": 1,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -1686,7 +1686,7 @@
     "click #page-size",
     "click .ps-btn[data-size=\"Envelope DL\"]"
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded none; click #page-size; click .ps-btn[data-size=\"Envelope DL\"] — status 'pageSize ok (Envelope DL)' — the live model MUTATED (37523 → 37544 B; diff keys: raw_sect_pr); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2227 B, sha 9a548094dc93150e, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-page.envelope-dl.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (1 path(s) re-read: raw_sect_pr=\"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6\\\"/><w:type w:val=\\\"nextPag…) — the mutation survives the ODT save→reboot."
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded none; click #page-size; click .ps-btn[data-size=\"Envelope DL\"] — status 'pageSize ok (Envelope DL)' — the live model MUTATED (37523 → 37544 B; diff keys: raw_sect_pr); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 1 ms, 2227 B, sha 9a548094dc93150e, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-page.envelope-dl.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (1 path(s) re-read: raw_sect_pr=\"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6\\\"/><w:type w:val=\\\"nextPag…) — the mutation survives the ODT save→reboot."
   },
   "page.tabloid": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -2555,7 +2555,7 @@
     "name": "wo-odt-saved-ctx.insert-caption.odt",
     "bytes": 2316,
     "sha256": "f936fc78d4dae520",
-    "ms": 0,
+    "ms": 1,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -2579,7 +2579,7 @@
     "type 'Figure 1' into #field-value",
     "click #field-apply"
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded text; ctx-menu [insertCaption] 'Insert caption' (real right-click); type 'Figure 1' into #field-value; click #field-apply — status 'insertCaption ok (inserted \"Figure 1\" as a numbered caption after the caret)' — the live model MUTATED (37594 → 42214 B; diff keys: blocks[6].fields[/], blocks[6].runs[0].text, blocks[7].runs[0].comment_anchor.Start, blocks[7].runs[0].text, blocks[7].runs[1].all_caps, blocks[7].runs[1].alternate_content, … (+315 more)); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2316 B, sha f936fc78d4dae520, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-ctx.insert-caption.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY ch"
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded text; ctx-menu [insertCaption] 'Insert caption' (real right-click); type 'Figure 1' into #field-value; click #field-apply — status 'insertCaption ok (inserted \"Figure 1\" as a numbered caption after the caret)' — the live model MUTATED (37594 → 42214 B; diff keys: blocks[6].fields[/], blocks[6].runs[0].text, blocks[7].runs[0].comment_anchor.Start, blocks[7].runs[0].text, blocks[7].runs[1].all_caps, blocks[7].runs[1].alternate_content, … (+315 more)); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 1 ms, 2316 B, sha f936fc78d4dae520, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-ctx.insert-caption.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY ch"
   },
   "ctx.align-left": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -2657,7 +2657,7 @@
     "name": "wo-odt-saved-ctx.align-center.odt",
     "bytes": 2274,
     "sha256": "2ad26152628950ed",
-    "ms": 1,
+    "ms": 0,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -2679,7 +2679,7 @@
    "acts": [
     "ctx-menu [alignCenter] 'Align center' (real right-click)"
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded text; ctx-menu [alignCenter] 'Align center' (real right-click) — status 'alignCenter ok' — the live model MUTATED (37594 → 37598 B; diff keys: blocks[5].properties.alignment); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 1 ms, 2274 B, sha 2ad26152628950ed, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-ctx.align-center.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (1 path(s) re-read: blocks[5].properties.alignment=\"Center\") — the mutation survives the ODT save→reboot."
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded text; ctx-menu [alignCenter] 'Align center' (real right-click) — status 'alignCenter ok' — the live model MUTATED (37594 → 37598 B; diff keys: blocks[5].properties.alignment); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2274 B, sha 2ad26152628950ed, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-ctx.align-center.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (1 path(s) re-read: blocks[5].properties.alignment=\"Center\") — the mutation survives the ODT save→reboot."
   },
   "ctx.align-right": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -2931,7 +2931,7 @@
     "name": "wo-odt-saved-ctx.error-bars.odt",
     "bytes": 2218,
     "sha256": "1fb70462c0bf2ba4",
-    "ms": 1,
+    "ms": 0,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -2953,7 +2953,7 @@
    "acts": [
     "ctx-menu [chartElements:error-bars] 'Error Bars' (real right-click)"
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded fresh chart(s) 1 (selected=true); ctx-menu [chartElements:error-bars] 'Error Bars' (real right-click) — status 'chartElements ok (the chart's error bars switched on — carried by the chart model; the renderer paints no error bars yet)' — the live model MUTATED (38080 → 38079 B; diff keys: charts[0].show_error_bars); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 1 ms, 2218 B, sha 1fb70462c0bf2ba4, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-ctx.error-bars.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model LOST 1 changed path(s) — charts[0].show_error_bars: pre-save true → reloaded null — a named ODT-serializer/bridge gap, measured, never fixed here."
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded fresh chart(s) 1 (selected=true); ctx-menu [chartElements:error-bars] 'Error Bars' (real right-click) — status 'chartElements ok (the chart's error bars switched on — carried by the chart model; the renderer paints no error bars yet)' — the live model MUTATED (38080 → 38079 B; diff keys: charts[0].show_error_bars); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2218 B, sha 1fb70462c0bf2ba4, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-ctx.error-bars.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model LOST 1 changed path(s) — charts[0].show_error_bars: pre-save true → reloaded null — a named ODT-serializer/bridge gap, measured, never fixed here."
   },
   "ctx.gridlines": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -3364,7 +3364,7 @@
     "name": "wo-odt-saved-ctx.top-and-bottom.odt",
     "bytes": 2218,
     "sha256": "1fb70462c0bf2ba4",
-    "ms": 0,
+    "ms": 1,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -3386,7 +3386,7 @@
    "acts": [
     "ctx-menu [chartWrapping:top-and-bottom] 'Top and bottom' (real right-click)"
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded fresh chart(s) 1 (selected=true); ctx-menu [chartWrapping:top-and-bottom] 'Top and bottom' (real right-click) — status 'chartWrapping ok (text wraps the chart top-and-bottom)' — the live model MUTATED (38080 → 38088 B; diff keys: charts[0].wrap_mode); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2218 B, sha 1fb70462c0bf2ba4, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-ctx.top-and-bottom.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model LOST 1 changed path(s) — charts[0].wrap_mode: pre-save \"top-and-bottom\" → reloaded null — a named ODT-serializer/bridge gap, measured, never fixed here."
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded fresh chart(s) 1 (selected=true); ctx-menu [chartWrapping:top-and-bottom] 'Top and bottom' (real right-click) — status 'chartWrapping ok (text wraps the chart top-and-bottom)' — the live model MUTATED (38080 → 38088 B; diff keys: charts[0].wrap_mode); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 1 ms, 2218 B, sha 1fb70462c0bf2ba4, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-ctx.top-and-bottom.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model LOST 1 changed path(s) — charts[0].wrap_mode: pre-save \"top-and-bottom\" → reloaded null — a named ODT-serializer/bridge gap, measured, never fixed here."
   },
   "ctx.accept-change": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -8965,7 +8965,7 @@
     "name": "wo-odt-saved-formatting.decrease-indent-ctrl-shift-m.odt",
     "bytes": 2348,
     "sha256": "fb2486e1d1ae3dcb",
-    "ms": 0,
+    "ms": 1,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -8988,7 +8988,7 @@
     "click #indent",
     "click #outdent"
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded textsel; click #indent; click #outdent — status 'outdent ok' — the live model MUTATED (37546 → 37546 B; diff keys: blocks[7].properties.ilvl); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2348 B, sha fb2486e1d1ae3dcb, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-formatting.decrease-indent-ctrl-shift-m.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (1 path(s) re-read: blocks[7].properties.ilvl=0) — the mutation survives the ODT save→reboot."
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded textsel; click #indent; click #outdent — status 'outdent ok' — the live model MUTATED (37546 → 37546 B; diff keys: blocks[7].properties.ilvl); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 1 ms, 2348 B, sha fb2486e1d1ae3dcb, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-formatting.decrease-indent-ctrl-shift-m.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (1 path(s) re-read: blocks[7].properties.ilvl=0) — the mutation survives the ODT save→reboot."
   },
   "formatting.paragraph-line-spacing": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -9079,7 +9079,7 @@
     "name": "wo-odt-saved-formatting.text-direction.odt",
     "bytes": 2263,
     "sha256": "888d57222227e3e1",
-    "ms": 1,
+    "ms": 0,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -9101,7 +9101,7 @@
    "acts": [
     "select #text-direction → 'rtl'"
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded textsel; select #text-direction → 'rtl' — status 'setTextDirection ok (rtl — stored; text is still laid out left-to-right)' — the live model MUTATED (37594 → 37593 B; diff keys: blocks[7].properties.bidi); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 1 ms, 2263 B, sha 888d57222227e3e1, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-formatting.text-direction.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model LOST 1 changed path(s) — blocks[7].properties.bidi: pre-save true → reloaded false — a named ODT-serializer/bridge gap, measured, never fixed here."
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded textsel; select #text-direction → 'rtl' — status 'setTextDirection ok (rtl — stored; text is still laid out left-to-right)' — the live model MUTATED (37594 → 37593 B; diff keys: blocks[7].properties.bidi); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2263 B, sha 888d57222227e3e1, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-formatting.text-direction.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model LOST 1 changed path(s) — blocks[7].properties.bidi: pre-save true → reloaded false — a named ODT-serializer/bridge gap, measured, never fixed here."
   },
   "formatting.replace-ctrl-h": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -9388,7 +9388,7 @@
     "name": "wo-odt-saved-review.accept.odt",
     "bytes": 2282,
     "sha256": "3ade9f109760997d",
-    "ms": 0,
+    "ms": 1,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -9411,7 +9411,7 @@
     "click #accept-change",
     "(#revision-accept-all not visible — not clicked)"
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded track-changes on (#track-changes ok=true) + typed a revision; click #accept-change; (#revision-accept-all not visible — not clicked) — status 'acceptChange ok (accepted 1 change, none left)' — the live model MUTATED (53572 → 52348 B; diff keys: blocks[6].runs[1].revision.Start.author, blocks[6].runs[1].revision.Start.date, blocks[6].runs[1].revision.Start.id, blocks[6].runs[1].revision.Start.kind, blocks[6].runs[1].text, blocks[6].runs[2].text, … (+88 more)); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2282 B, sha 3ade9f109760997d, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-review.accept.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model LOST 30 cha"
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded track-changes on (#track-changes ok=true) + typed a revision; click #accept-change; (#revision-accept-all not visible — not clicked) — status 'acceptChange ok (accepted 1 change, none left)' — the live model MUTATED (53572 → 52348 B; diff keys: blocks[6].runs[1].revision.Start.author, blocks[6].runs[1].revision.Start.date, blocks[6].runs[1].revision.Start.id, blocks[6].runs[1].revision.Start.kind, blocks[6].runs[1].text, blocks[6].runs[2].text, … (+88 more)); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 1 ms, 2282 B, sha 3ade9f109760997d, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-review.accept.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model LOST 30 cha"
   },
   "review.reject": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -10355,7 +10355,7 @@
     "name": "wo-odt-saved-review.reject.odt",
     "bytes": 2263,
     "sha256": "888d57222227e3e1",
-    "ms": 0,
+    "ms": 1,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -10378,7 +10378,7 @@
     "click #reject-change",
     "(#revision-reject-all not visible — not clicked)"
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded track-changes on (#track-changes ok=true) + typed a revision; click #reject-change; (#revision-reject-all not visible — not clicked) — status 'rejectChange ok (rejected 1 change, none left)' — the live model MUTATED (53572 → 36640 B; diff keys: blocks[6].runs[1].revision.Start.author, blocks[6].runs[1].revision.Start.date, blocks[6].runs[1].revision.Start.id, blocks[6].runs[1].revision.Start.kind, blocks[6].runs[1].text, blocks[6].runs[2].all_caps, … (+900 more)); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2263 B, sha 888d57222227e3e1, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-review.reject.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model LOST 2"
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded track-changes on (#track-changes ok=true) + typed a revision; click #reject-change; (#revision-reject-all not visible — not clicked) — status 'rejectChange ok (rejected 1 change, none left)' — the live model MUTATED (53572 → 36640 B; diff keys: blocks[6].runs[1].revision.Start.author, blocks[6].runs[1].revision.Start.date, blocks[6].runs[1].revision.Start.id, blocks[6].runs[1].revision.Start.kind, blocks[6].runs[1].text, blocks[6].runs[2].all_caps, … (+900 more)); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 1 ms, 2263 B, sha 888d57222227e3e1, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-review.reject.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model LOST 2"
   },
   "table.table-of-figures": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -10704,7 +10704,7 @@
     "name": "wo-odt-saved-table.table-of-figures.odt",
     "bytes": 2264,
     "sha256": "77ab70165904f040",
-    "ms": 0,
+    "ms": 1,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -10728,7 +10728,7 @@
     "type 'Figure' into #toc-value",
     "click #toc-apply"
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded none; click #insert-table-of-figures; type 'Figure' into #toc-value; click #toc-apply — status 'insertTableOfFigures ok (table of figures — Figure)' — the live model MUTATED (37523 → 41074 B; diff keys: blocks[1].fields[0].cached_result, blocks[1].fields[0].instruction, blocks[1].runs[1].field.Instruction, blocks[1].runs[3].text, blocks[2].fields[/], blocks[2].properties.outline_level, … (+293 more)); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2264 B, sha 77ab70165904f040, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-table.table-of-figures.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (299 p"
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded none; click #insert-table-of-figures; type 'Figure' into #toc-value; click #toc-apply — status 'insertTableOfFigures ok (table of figures — Figure)' — the live model MUTATED (37523 → 41074 B; diff keys: blocks[1].fields[0].cached_result, blocks[1].fields[0].instruction, blocks[1].runs[1].field.Instruction, blocks[1].runs[3].text, blocks[2].fields[/], blocks[2].properties.outline_level, … (+293 more)); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 1 ms, 2264 B, sha 77ab70165904f040, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-table.table-of-figures.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (299 p"
   },
   "table.convert-text-to-table": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -10871,7 +10871,7 @@
     "name": "wo-odt-saved-table.convert-text-to-table.odt",
     "bytes": 2289,
     "sha256": "584dac7d70a814b2",
-    "ms": 0,
+    "ms": 1,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -10894,7 +10894,7 @@
     "click #convert-text-to-table",
     "click #dialog-ok"
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded textsemi; click #convert-text-to-table; click #dialog-ok — status 'convertTextToTable ok (1×1 table from 1 paragraph(s), paragraphs)' — the live model MUTATED (37556 → 37810 B; diff keys: blocks[5].fields[/], blocks[5].kind, blocks[5].properties.bidi, blocks[5].properties.contextual_spacing, blocks[5].properties.ilvl, blocks[5].properties.indent_first_line, … (+110 more)); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2289 B, sha 584dac7d70a814b2, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-table.convert-text-to-table.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (116 path(s) re-read: blocks[5"
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded textsemi; click #convert-text-to-table; click #dialog-ok — status 'convertTextToTable ok (1×1 table from 1 paragraph(s), paragraphs)' — the live model MUTATED (37556 → 37810 B; diff keys: blocks[5].fields[/], blocks[5].kind, blocks[5].properties.bidi, blocks[5].properties.contextual_spacing, blocks[5].properties.ilvl, blocks[5].properties.indent_first_line, … (+110 more)); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 1 ms, 2289 B, sha 584dac7d70a814b2, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-table.convert-text-to-table.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (116 path(s) re-read: blocks[5"
   },
   "file.insert": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -12284,7 +12284,7 @@
     "name": "wo-odt-saved-shortcut.deleterightchar.odt",
     "bytes": 2263,
     "sha256": "59f708c8d1cbf9ca",
-    "ms": 0,
+    "ms": 1,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -12306,7 +12306,7 @@
    "acts": [
     "key Delete"
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded text; key Delete — status 'key Delete ok' — the live model MUTATED (37594 → 37593 B; diff keys: blocks[5].runs[0].text); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2263 B, sha 59f708c8d1cbf9ca, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-shortcut.deleterightchar.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (1 path(s) re-read: blocks[5].runs[0].text=\"a ruPersist probe alpha bravo charlie delta. Echo foxtrot golf hotel india.ning footer…) — the mutation survives the ODT save→reboot."
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded text; key Delete — status 'key Delete ok' — the live model MUTATED (37594 → 37593 B; diff keys: blocks[5].runs[0].text); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 1 ms, 2263 B, sha 59f708c8d1cbf9ca, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-shortcut.deleterightchar.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (1 path(s) re-read: blocks[5].runs[0].text=\"a ruPersist probe alpha bravo charlie delta. Echo foxtrot golf hotel india.ning footer…) — the mutation survives the ODT save→reboot."
   },
   "shortcut.editundo": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -12334,7 +12334,7 @@
     "name": "wo-odt-saved-shortcut.editundo.odt",
     "bytes": 2262,
     "sha256": "7498344fe8e8c36a",
-    "ms": 0,
+    "ms": 1,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -12356,7 +12356,7 @@
    "acts": [
     "key Control+z"
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded text; key Control+z — status 'key z ok' — the live model MUTATED (37594 → 37593 B; diff keys: blocks[5].runs[0].text); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2262 B, sha 7498344fe8e8c36a, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-shortcut.editundo.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (1 path(s) re-read: blocks[5].runs[0].text=\"a ruPersist probe alpha bravo charlie delta. Echo foxtrot golf hotel indianning footer…) — the mutation survives the ODT save→reboot."
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded text; key Control+z — status 'key z ok' — the live model MUTATED (37594 → 37593 B; diff keys: blocks[5].runs[0].text); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 1 ms, 2262 B, sha 7498344fe8e8c36a, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-shortcut.editundo.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (1 path(s) re-read: blocks[5].runs[0].text=\"a ruPersist probe alpha bravo charlie delta. Echo foxtrot golf hotel indianning footer…) — the mutation survives the ODT save→reboot."
   },
   "shortcut.bold": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -12619,7 +12619,7 @@
     "name": "wo-odt-saved-shortcut.decreasefontsize.odt",
     "bytes": 2307,
     "sha256": "37c012629e137ede",
-    "ms": 0,
+    "ms": 2,
     "handle": 1000,
     "seamIsRead": true,
     "zipMagic": true,
@@ -12641,7 +12641,7 @@
    "acts": [
     "key Control+["
    ],
-   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded textsel; key Control+[ — status 'decreaseFontSize ok' — the live model MUTATED (37594 → 37572 B; diff keys: blocks[0].runs[1].font_size, blocks[1].runs[3].font_size, blocks[2].runs[0].font_size, blocks[3].runs[0].font_size, blocks[4].runs[0].font_size, blocks[5].runs[0].font_size, … (+2 more)); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 0 ms, 2307 B, sha 37c012629e137ede, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-shortcut.decreasefontsize.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (8 path(s) re-read: blocks[0].runs[1].font_size=22 | blocks[1].runs[3].font_size=22 | blocks[2].runs[0].font_siz"
+   "evidence": "wo-odt-serde odt acts reprobe (merged main dist): seeded textsel; key Control+[ — status 'decreaseFontSize ok' — the live model MUTATED (37594 → 37572 B; diff keys: blocks[0].runs[1].font_size, blocks[1].runs[3].font_size, blocks[2].runs[0].font_size, blocks[3].runs[0].font_size, blocks[4].runs[0].font_size, blocks[5].runs[0].font_size, … (+2 more)); THEN the ODT save lane (serialize_document_to_odt(handle 1000, 2 ms, 2307 B, sha 37c012629e137ede, zip magic=true, first entry 'mimetype', parts 5, carries mimetype,content.xml,styles.xml,meta.xml; the save left the canvas bitmap-identical — a pure read) → ?doc=wo-odt-saved-shortcut.decreasefontsize.odt reboot through the mimetype-sniff leg (status 'ready'): the reloaded model carries EVERY changed path equal to the pre-save model (8 path(s) re-read: blocks[0].runs[1].font_size=22 | blocks[1].runs[3].font_size=22 | blocks[2].runs[0].font_siz"
   },
   "shortcut.insertlinebreakmultilineform": {
    "via": "wo-odt-serde odt acts reprobe (merged main dist)",
@@ -14211,9 +14211,9 @@
   }
  },
  "odtActsProbe": {
-  "at": "2026-12-27T23:34:28.218Z",
+  "at": "2026-12-28T18:45:08.504Z",
   "via": "wo-odt-serde odt acts reprobe (merged main dist)",
-  "url": "http://127.0.0.1:45569/",
+  "url": "http://127.0.0.1:42425/",
   "base": {
    "artifact": "census/census/census-persist-acts.json",
    "probe": "census-persist-acts.cjs",
@@ -14222,19 +14222,19 @@
    "survivorsVerdict": "95/95 survives"
   },
   "serverRepo": "/home/weiss/git/World-Office/server",
-  "serverHead": "e5a7261a300f2dbdaceec35f886a09779820ba46",
+  "serverHead": "c188d4d476173ea13861d5475a27fbc1dd0eadda",
   "originMain": "fetch failed: TypeError: execFileSync(...).then is not a function",
   "originMainCarriesOdtOpen": null,
   "odtOpenFix": "0be97ac82816ccee642de9e30b07cf9d35620e0c Doc::open sniffs the ODT mimetype → create_odt_model (odf_to_docx_body bridge) — ONE seam for the ?doc= boot",
   "build": {
    "skipped": true,
-   "head": "e5a7261a300f2dbdaceec35f886a09779820ba46",
+   "head": "c188d4d476173ea13861d5475a27fbc1dd0eadda",
    "wasm": "wo-ribbon-leptos-db95c593551aaef1_bg.wasm",
    "wasmBytes": 8168268,
    "js": "wo-ribbon-leptos-fdf497e76a73702.js",
    "jsBytes": 195277,
-   "distMtime": "2026-12-27T23:22:40.000Z",
-   "headCommitTime": "2026-12-27T23:18:05.000Z",
+   "distMtime": "2026-12-28T18:26:22.000Z",
+   "headCommitTime": "2026-12-28T17:49:46.000Z",
    "distNewerThanHead": true,
    "jsHasOdtSave": true,
    "wasmHasOdtSniff": true
@@ -14255,565 +14255,565 @@
     "row": "formatting.highlight-color",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5903
+    "ms": 5890
    },
    {
     "row": "formatting.font-color",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5875
+    "ms": 6579
    },
    {
     "row": "formatting.shading",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5952
+    "ms": 5882
    },
    {
     "row": "formatting.borders",
     "verdict": "survives",
     "mutated": true,
-    "ms": 6325
+    "ms": 5834
    },
    {
     "row": "review.combine",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3690
+    "ms": 3703
    },
    {
     "row": "shortcut.endparagraph",
     "verdict": "lost",
     "mutated": true,
-    "ms": 5064
+    "ms": 5101
    },
    {
     "row": "page.margins",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3459
+    "ms": 3471
    },
    {
     "row": "page.orientation",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3042
+    "ms": 2994
    },
    {
     "row": "page.columns",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3947
+    "ms": 3977
    },
    {
     "row": "page.breaks",
     "verdict": "lost",
     "mutated": true,
-    "ms": 6039
+    "ms": 5980
    },
    {
     "row": "page.narrow",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3482
+    "ms": 3464
    },
    {
     "row": "page.wide",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3443
+    "ms": 3535
    },
    {
     "row": "page.custom-margins",
     "verdict": "survives",
     "mutated": true,
-    "ms": 4840
+    "ms": 4828
    },
    {
     "row": "page.us-letter",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3461
+    "ms": 3454
    },
    {
     "row": "page.us-legal",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3461
+    "ms": 3560
    },
    {
     "row": "page.a5",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3448
+    "ms": 3507
    },
    {
     "row": "page.b5",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3441
+    "ms": 3458
    },
    {
     "row": "page.envelope-10",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3555
+    "ms": 3443
    },
    {
     "row": "page.envelope-dl",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3535
+    "ms": 3431
    },
    {
     "row": "page.tabloid",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3466
+    "ms": 3481
    },
    {
     "row": "page.a3",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3447
+    "ms": 3551
    },
    {
     "row": "page.tabloid-oversize",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3458
+    "ms": 3464
    },
    {
     "row": "page.roc-16k",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3484
+    "ms": 3455
    },
    {
     "row": "page.envelope-choukei-3",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3450
+    "ms": 3445
    },
    {
     "row": "page.super-b-a3",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3462
+    "ms": 3466
    },
    {
     "row": "page.custom-page-size",
     "verdict": "survives",
     "mutated": true,
-    "ms": 4859
+    "ms": 4852
    },
    {
     "row": "page.two",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3935
+    "ms": 3909
    },
    {
     "row": "page.three",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3900
+    "ms": 3905
    },
    {
     "row": "page.custom-columns",
     "verdict": "survives",
     "mutated": true,
-    "ms": 4754
+    "ms": 4765
    },
    {
     "row": "ctx.insert-caption",
     "verdict": "survives",
     "mutated": true,
-    "ms": 6206
+    "ms": 6377
    },
    {
     "row": "ctx.align-left",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5521
+    "ms": 6277
    },
    {
     "row": "ctx.align-center",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5608
+    "ms": 5636
    },
    {
     "row": "ctx.align-right",
     "verdict": "survives",
     "mutated": true,
-    "ms": 6124
+    "ms": 5542
    },
    {
     "row": "ctx.axis-titles",
     "verdict": "lost",
     "mutated": true,
-    "ms": 5047
+    "ms": 5065
    },
    {
     "row": "ctx.chart-title",
     "verdict": "lost",
     "mutated": true,
-    "ms": 5037
+    "ms": 5060
    },
    {
     "row": "ctx.data-labels",
     "verdict": "lost",
     "mutated": true,
-    "ms": 5051
+    "ms": 5031
    },
    {
     "row": "ctx.error-bars",
     "verdict": "lost",
     "mutated": true,
-    "ms": 5031
+    "ms": 5021
    },
    {
     "row": "ctx.gridlines",
     "verdict": "lost",
     "mutated": true,
-    "ms": 5050
+    "ms": 5019
    },
    {
     "row": "ctx.legend",
     "verdict": "lost",
     "mutated": true,
-    "ms": 5059
+    "ms": 5041
    },
    {
     "row": "ctx.trendline",
     "verdict": "lost",
     "mutated": true,
-    "ms": 5033
+    "ms": 5049
    },
    {
     "row": "ctx.up-down-bars",
     "verdict": "lost",
     "mutated": true,
-    "ms": 5024
+    "ms": 5034
    },
    {
     "row": "ctx.bring-to-foreground",
     "verdict": "survives",
     "mutated": true,
-    "ms": 7015
+    "ms": 7230
    },
    {
     "row": "ctx.send-to-background",
     "verdict": "survives",
     "mutated": true,
-    "ms": 6049
+    "ms": 6025
    },
    {
     "row": "ctx.in-line-with-text",
     "verdict": "lost",
     "mutated": true,
-    "ms": 5133
+    "ms": 5029
    },
    {
     "row": "ctx.top-and-bottom",
     "verdict": "lost",
     "mutated": true,
-    "ms": 5031
+    "ms": 5038
    },
    {
     "row": "ctx.accept-change",
     "verdict": "lost",
     "mutated": true,
-    "ms": 7845
+    "ms": 7882
    },
    {
     "row": "ctx.reject-change",
     "verdict": "lost",
     "mutated": true,
-    "ms": 9271
+    "ms": 9280
    },
    {
     "row": "ctx.link",
     "verdict": "lost",
     "mutated": true,
-    "ms": 6995
+    "ms": 6969
    },
    {
     "row": "ctx.justify",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5586
+    "ms": 5694
    },
    {
     "row": "ctx.paragraph-advanced-settings",
     "verdict": "lost",
     "mutated": true,
-    "ms": 6199
+    "ms": 6364
    },
    {
     "row": "ctx.page-break-before",
     "verdict": "lost",
     "mutated": true,
-    "ms": 5543
+    "ms": 6250
    },
    {
     "row": "ctx.keep-lines-together",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5509
+    "ms": 5573
    },
    {
     "row": "insert.breaks",
     "verdict": "lost",
     "mutated": true,
-    "ms": 6125
+    "ms": 5531
    },
    {
     "row": "insert.text-box",
     "verdict": "survives",
     "mutated": true,
-    "ms": 6275
+    "ms": 6213
    },
    {
     "row": "insert.text-art",
     "verdict": "survives",
     "mutated": true,
-    "ms": 6138
+    "ms": 6198
    },
    {
     "row": "insert.fractions",
     "verdict": "lost",
     "mutated": true,
-    "ms": 6176
+    "ms": 6195
    },
    {
     "row": "insert.scripts",
     "verdict": "lost",
     "mutated": true,
-    "ms": 6211
+    "ms": 6200
    },
    {
     "row": "insert.radicals",
     "verdict": "lost",
     "mutated": true,
-    "ms": 6209
+    "ms": 6185
    },
    {
     "row": "insert.integrals",
     "verdict": "lost",
     "mutated": true,
-    "ms": 6166
+    "ms": 6179
    },
    {
     "row": "insert.large-operators",
     "verdict": "lost",
     "mutated": true,
-    "ms": 6130
+    "ms": 6181
    },
    {
     "row": "insert.brackets",
     "verdict": "lost",
     "mutated": true,
-    "ms": 6188
+    "ms": 6882
    },
    {
     "row": "insert.functions",
     "verdict": "lost",
     "mutated": true,
-    "ms": 6217
+    "ms": 6189
    },
    {
     "row": "insert.accents",
     "verdict": "lost",
     "mutated": true,
-    "ms": 6947
+    "ms": 6188
    },
    {
     "row": "insert.limits-and-logarithms",
     "verdict": "lost",
     "mutated": true,
-    "ms": 6210
+    "ms": 6157
    },
    {
     "row": "insert.operators",
     "verdict": "lost",
     "mutated": true,
-    "ms": 6154
+    "ms": 6158
    },
    {
     "row": "insert.matrices",
     "verdict": "lost",
     "mutated": true,
-    "ms": 6165
+    "ms": 6231
    },
    {
     "row": "formatting.font",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5305
+    "ms": 5323
    },
    {
     "row": "formatting.font-size",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5845
+    "ms": 5321
    },
    {
     "row": "formatting.increment-font-size-ctrl",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5391
+    "ms": 5307
    },
    {
     "row": "formatting.decrement-font-size-ctrl",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5324
+    "ms": 5321
    },
    {
     "row": "formatting.decrease-indent-ctrl-shift-m",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5845
+    "ms": 6450
    },
    {
     "row": "formatting.paragraph-line-spacing",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5330
+    "ms": 5409
    },
    {
     "row": "formatting.text-direction",
     "verdict": "lost",
     "mutated": true,
-    "ms": 5963
+    "ms": 5328
    },
    {
     "row": "formatting.replace-ctrl-h",
     "verdict": "lost",
     "mutated": true,
-    "ms": 6454
+    "ms": 6434
    },
    {
     "row": "review.accept",
     "verdict": "lost",
     "mutated": true,
-    "ms": 7364
+    "ms": 8372
    },
    {
     "row": "review.reject",
     "verdict": "lost",
     "mutated": true,
-    "ms": 7363
+    "ms": 10165
    },
    {
     "row": "table.table-of-figures",
     "verdict": "survives",
     "mutated": true,
-    "ms": 3695
+    "ms": 4077
    },
    {
     "row": "table.convert-text-to-table",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5029
+    "ms": 5364
    },
    {
     "row": "file.insert",
     "verdict": "lost",
     "mutated": true,
-    "ms": 3008
+    "ms": 3017
    },
    {
     "row": "references.caption",
     "verdict": "survives",
     "mutated": true,
-    "ms": 6186
+    "ms": 6387
    },
    {
     "row": "references.cross-reference",
     "verdict": "survives",
     "mutated": true,
-    "ms": 6382
+    "ms": 7552
    },
    {
     "row": "shortcut.insertlinebreak",
     "verdict": "lost",
     "mutated": true,
-    "ms": 5029
+    "ms": 5883
    },
    {
     "row": "shortcut.deleteleftchar",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5053
+    "ms": 5102
    },
    {
     "row": "shortcut.deleterightchar",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5733
+    "ms": 6194
    },
    {
     "row": "shortcut.editundo",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5050
+    "ms": 5413
    },
    {
     "row": "shortcut.bold",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5357
+    "ms": 6117
    },
    {
     "row": "shortcut.italic",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5287
+    "ms": 6341
    },
    {
     "row": "shortcut.underline",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5286
+    "ms": 5618
    },
    {
     "row": "shortcut.increasefontsize",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5324
+    "ms": 5783
    },
    {
     "row": "shortcut.decreasefontsize",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5392
+    "ms": 6890
    },
    {
     "row": "shortcut.insertlinebreakmultilineform",
     "verdict": "lost",
     "mutated": true,
-    "ms": 5038
+    "ms": 9707
    },
    {
     "row": "shortcut.cut",
     "verdict": "lost",
     "mutated": true,
-    "ms": 5359
+    "ms": 5658
    },
    {
     "row": "shortcut.paste",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5361
+    "ms": 6381
    },
    {
     "row": "shortcut.pastetextwithoutformat",
     "verdict": "survives",
     "mutated": true,
-    "ms": 5283
+    "ms": 6201
    }
   ],
   "verdicts": {
@@ -14843,102 +14843,9 @@
   "pageErrors": [],
   "pageErrorsNote": "none",
   "savedPackages": [
-   "wo-odt-saved-control-pure-reload.odt",
-   "wo-odt-saved-control-zoom.odt",
-   "wo-odt-saved-ctx.accept-change.odt",
-   "wo-odt-saved-ctx.align-center.odt",
-   "wo-odt-saved-ctx.align-left.odt",
-   "wo-odt-saved-ctx.align-right.odt",
-   "wo-odt-saved-ctx.axis-titles.odt",
-   "wo-odt-saved-ctx.bring-to-foreground.odt",
-   "wo-odt-saved-ctx.chart-title.odt",
-   "wo-odt-saved-ctx.data-labels.odt",
-   "wo-odt-saved-ctx.error-bars.odt",
-   "wo-odt-saved-ctx.gridlines.odt",
-   "wo-odt-saved-ctx.in-line-with-text.odt",
-   "wo-odt-saved-ctx.insert-caption.odt",
-   "wo-odt-saved-ctx.justify.odt",
-   "wo-odt-saved-ctx.keep-lines-together.odt",
-   "wo-odt-saved-ctx.legend.odt",
-   "wo-odt-saved-ctx.link.odt",
-   "wo-odt-saved-ctx.page-break-before.odt",
-   "wo-odt-saved-ctx.paragraph-advanced-settings.odt",
-   "wo-odt-saved-ctx.reject-change.odt",
-   "wo-odt-saved-ctx.send-to-background.odt",
-   "wo-odt-saved-ctx.top-and-bottom.odt",
-   "wo-odt-saved-ctx.trendline.odt",
-   "wo-odt-saved-ctx.up-down-bars.odt",
-   "wo-odt-saved-file.insert.odt",
-   "wo-odt-saved-formatting.borders.odt",
-   "wo-odt-saved-formatting.decrease-indent-ctrl-shift-m.odt",
-   "wo-odt-saved-formatting.decrement-font-size-ctrl.odt",
-   "wo-odt-saved-formatting.font-color.odt",
-   "wo-odt-saved-formatting.font-size.odt",
-   "wo-odt-saved-formatting.font.odt",
-   "wo-odt-saved-formatting.highlight-color.odt",
-   "wo-odt-saved-formatting.increment-font-size-ctrl.odt",
-   "wo-odt-saved-formatting.paragraph-line-spacing.odt",
-   "wo-odt-saved-formatting.replace-ctrl-h.odt",
-   "wo-odt-saved-formatting.shading.odt",
-   "wo-odt-saved-formatting.text-direction.odt",
-   "wo-odt-saved-insert.accents.odt",
-   "wo-odt-saved-insert.brackets.odt",
-   "wo-odt-saved-insert.breaks.odt",
-   "wo-odt-saved-insert.fractions.odt",
-   "wo-odt-saved-insert.functions.odt",
-   "wo-odt-saved-insert.integrals.odt",
-   "wo-odt-saved-insert.large-operators.odt",
-   "wo-odt-saved-insert.limits-and-logarithms.odt",
-   "wo-odt-saved-insert.matrices.odt",
-   "wo-odt-saved-insert.operators.odt",
-   "wo-odt-saved-insert.radicals.odt",
-   "wo-odt-saved-insert.scripts.odt",
-   "wo-odt-saved-insert.text-art.odt",
-   "wo-odt-saved-insert.text-box.odt",
-   "wo-odt-saved-page.a3.odt",
-   "wo-odt-saved-page.a5.odt",
-   "wo-odt-saved-page.b5.odt",
-   "wo-odt-saved-page.breaks.odt",
-   "wo-odt-saved-page.columns.odt",
-   "wo-odt-saved-page.custom-columns.odt",
-   "wo-odt-saved-page.custom-margins.odt",
-   "wo-odt-saved-page.custom-page-size.odt",
-   "wo-odt-saved-page.envelope-10.odt",
-   "wo-odt-saved-page.envelope-choukei-3.odt",
-   "wo-odt-saved-page.envelope-dl.odt",
-   "wo-odt-saved-page.margins.odt",
-   "wo-odt-saved-page.narrow.odt",
-   "wo-odt-saved-page.orientation.odt",
-   "wo-odt-saved-page.roc-16k.odt",
-   "wo-odt-saved-page.super-b-a3.odt",
-   "wo-odt-saved-page.tabloid-oversize.odt",
-   "wo-odt-saved-page.tabloid.odt",
-   "wo-odt-saved-page.three.odt",
-   "wo-odt-saved-page.two.odt",
-   "wo-odt-saved-page.us-legal.odt",
-   "wo-odt-saved-page.us-letter.odt",
-   "wo-odt-saved-page.wide.odt",
-   "wo-odt-saved-references.caption.odt",
-   "wo-odt-saved-references.cross-reference.odt",
-   "wo-odt-saved-review.accept.odt",
-   "wo-odt-saved-review.combine.odt",
-   "wo-odt-saved-review.reject.odt",
-   "wo-odt-saved-shortcut.bold.odt",
    "wo-odt-saved-shortcut.cut.odt",
-   "wo-odt-saved-shortcut.decreasefontsize.odt",
-   "wo-odt-saved-shortcut.deleteleftchar.odt",
-   "wo-odt-saved-shortcut.deleterightchar.odt",
-   "wo-odt-saved-shortcut.editundo.odt",
-   "wo-odt-saved-shortcut.endparagraph.odt",
-   "wo-odt-saved-shortcut.increasefontsize.odt",
-   "wo-odt-saved-shortcut.insertlinebreak.odt",
-   "wo-odt-saved-shortcut.insertlinebreakmultilineform.odt",
-   "wo-odt-saved-shortcut.italic.odt",
    "wo-odt-saved-shortcut.paste.odt",
-   "wo-odt-saved-shortcut.pastetextwithoutformat.odt",
-   "wo-odt-saved-shortcut.underline.odt",
-   "wo-odt-saved-table.convert-text-to-table.odt",
-   "wo-odt-saved-table.table-of-figures.odt"
+   "wo-odt-saved-shortcut.pastetextwithoutformat.odt"
   ]
  }
 }

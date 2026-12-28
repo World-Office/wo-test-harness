@@ -295,3 +295,18 @@ GATES.md "A gate that CANNOT START must fail loudly")
   promotion; rebuild byte-identical). See GATES.md for the two measured
   probe traps (empty-stack Ctrl+Z eats a character; caret/.sel chrome
   noise) and the S-WIRE hand-off.
+
+### Complete-gate (X11-AUDIT, 2026-12-28)
+
+Terminal audit MEASURED on merged HEAD: ledger 544 rows (L0 0 / L1 0 / L2 171 /
+L3 151 / L4 222, guards 0/0/0/0) — L1=0 HOLDS; ODT keep-rate 57/94 (the 37
+still-lost stay named L4 deferrals); effects proved sheet 89 / presentation 104 /
+visio 31 / pdf 40, 0 verdict-less, >= committed; word-dom **22/22** + `PARITY
+word-dom controls=35 ok=35 err=0 dead=0 gaps=0`; ribbon `GAPS 0 of 207 controls (ok 160) — full report: /tmp/x11-gaps.md`, spec --check clean,
+fullframe match 97.0% (tolerance 40), ai-roundtrip ALL PASS; oosurface FINDING 0/10 (uniform
++26px ribbon-height, coverage in-spec); roundtrip fresh walk 25/28 survived (commands 24/27), level3=25 (3 NAMED) vs
+committed 28/29 (KNOWN-STALE runner); deploy-appset rc 0, parity TOTAL gaps=4 all
+NAMED; PROD :8082/word/ PROD-ODT-OK + PROD-FLIP ×3 STALE fa1d3a44 (deploy predates the
+flip carriers — owner track). Registers:
+`census/ledger/COMPLETE-GATE.md` + `census/ledger/complete-gate-results.json`;
+walk logs `census/ledger/complete-gate-logs/`.

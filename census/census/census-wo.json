@@ -1,2092 +1,1925 @@
 {
  "engine": "worldoffice",
- "capturedAt": "2026-11-20T07:02:53.266Z",
+ "capturedAt": "2026-12-28T17:59:22.274Z",
  "viewport": "1440x900",
  "tabs": {
-  "home": {
-   "label": "Home",
+  "file": {
+   "label": "File",
    "buttons": [
     {
-     "id": "btn-cut",
-     "cmd": "cut",
-     "label": "Cut",
+     "id": "file-open",
+     "label": "Open",
      "enabled": true,
-     "x": 40,
-     "y": 43,
-     "w": 61,
-     "h": 32
+     "x": 37,
+     "y": 94,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-copy",
-     "cmd": "copy",
-     "label": "Copy",
+     "id": "file-save",
+     "label": "Save",
      "enabled": true,
-     "x": 36,
-     "y": 76,
-     "w": 70,
-     "h": 32
-    },
-    {
-     "id": "btn-paste",
-     "cmd": "paste",
-     "label": "Paste",
-     "enabled": true,
-     "x": 34,
-     "y": 109,
-     "w": 73,
-     "h": 32
-    },
-    {
-     "id": "btn-undo",
-     "cmd": "undo",
-     "label": "Undo",
-     "enabled": true,
-     "x": 35,
-     "y": 142,
-     "w": 71,
-     "h": 32
-    },
-    {
-     "id": "btn-redo",
-     "cmd": "redo",
-     "label": "Redo",
-     "enabled": true,
-     "x": 35,
-     "y": 175,
-     "w": 71,
-     "h": 32
-    },
-    {
-     "id": "btn-copy-style",
-     "cmd": "copyStyle",
-     "label": "Copy style",
-     "enabled": true,
-     "x": 36,
-     "y": 208,
-     "w": 70,
-     "h": 32
-    },
-    {
-     "id": "btn-increase-font-size",
-     "cmd": "increaseFontSize",
-     "label": "Increment font size",
-     "enabled": true,
-     "x": 184,
-     "y": 43,
-     "w": 143,
-     "h": 32
-    },
-    {
-     "id": "btn-decrease-font-size",
-     "cmd": "decreaseFontSize",
-     "label": "Decrement font size",
-     "enabled": true,
-     "x": 329,
-     "y": 43,
-     "w": 149,
-     "h": 32
-    },
-    {
-     "id": "btn-change-case",
-     "cmd": "changeCase",
-     "label": "Change case",
-     "enabled": true,
-     "x": 160,
-     "y": 76,
-     "w": 113,
-     "h": 32
-    },
-    {
-     "id": "btn-bold",
-     "cmd": "bold",
-     "label": "Bold",
-     "enabled": true,
-     "x": 274,
-     "y": 76,
-     "w": 66,
-     "h": 32
-    },
-    {
-     "id": "btn-italic",
-     "cmd": "italic",
-     "label": "Italic",
-     "enabled": true,
-     "x": 341,
-     "y": 76,
-     "w": 67,
-     "h": 32
-    },
-    {
-     "id": "btn-underline",
-     "cmd": "underline",
-     "label": "Underline",
-     "enabled": true,
-     "x": 409,
-     "y": 76,
-     "w": 93,
-     "h": 32
-    },
-    {
-     "id": "btn-strikethrough",
-     "cmd": "strike",
-     "label": "Strikethrough",
-     "enabled": true,
-     "x": 176,
-     "y": 109,
-     "w": 113,
-     "h": 32
-    },
-    {
-     "id": "btn-superscript",
-     "cmd": "superscript",
-     "label": "Superscript",
-     "enabled": true,
-     "x": 290,
-     "y": 109,
-     "w": 103,
-     "h": 32
-    },
-    {
-     "id": "btn-subscript",
-     "cmd": "subscript",
-     "label": "Subscript",
-     "enabled": true,
-     "x": 394,
-     "y": 109,
-     "w": 92,
-     "h": 32
-    },
-    {
-     "id": "btn-text-color",
-     "label": "Font color",
-     "enabled": true,
-     "x": 378,
-     "y": 142,
-     "w": 95,
-     "h": 32
-    },
-    {
-     "id": "btn-highlight-color",
-     "label": "Highlight color",
-     "enabled": true,
-     "x": 222,
-     "y": 175,
-     "w": 118,
-     "h": 32
-    },
-    {
-     "id": "btn-clear-formatting",
-     "cmd": "clearFormatting",
-     "label": "Clear style",
-     "enabled": true,
-     "x": 341,
-     "y": 175,
-     "w": 99,
-     "h": 32
-    },
-    {
-     "id": "btn-bullet-list",
-     "cmd": "bulletList",
-     "label": "Bullets",
-     "enabled": true,
-     "x": 553,
-     "y": 43,
-     "w": 78,
-     "h": 32
-    },
-    {
-     "id": "btn-ordered-list",
-     "cmd": "orderedList",
-     "label": "Numbering",
-     "enabled": true,
-     "x": 632,
-     "y": 43,
-     "w": 101,
-     "h": 32
-    },
-    {
-     "id": "btn-task-list",
-     "cmd": "taskList",
-     "label": "Tasks",
-     "enabled": true,
-     "x": 734,
-     "y": 43,
-     "w": 73,
-     "h": 32
-    },
-    {
-     "id": "btn-multilevel-list",
-     "cmd": "multilevelList",
-     "label": "Multilevel list",
-     "enabled": true,
-     "x": 807,
-     "y": 43,
-     "w": 110,
-     "h": 32
-    },
-    {
-     "id": "btn-outdent",
-     "cmd": "outdent",
-     "label": "Decrease indent",
-     "enabled": true,
-     "x": 568,
-     "y": 76,
-     "w": 129,
-     "h": 32
-    },
-    {
-     "id": "btn-indent",
-     "cmd": "indent",
-     "label": "Increase indent",
-     "enabled": true,
-     "x": 698,
-     "y": 76,
-     "w": 124,
-     "h": 32
-    },
-    {
-     "id": "btn-align-left",
-     "cmd": "alignLeft",
-     "label": "Align left",
-     "enabled": true,
-     "x": 694,
-     "y": 109,
-     "w": 88,
-     "h": 32
-    },
-    {
-     "id": "btn-align-center",
-     "cmd": "alignCenter",
-     "label": "Align center",
-     "enabled": true,
-     "x": 783,
-     "y": 109,
-     "w": 105,
-     "h": 32
-    },
-    {
-     "id": "btn-align-right",
-     "cmd": "alignRight",
-     "label": "Align right",
-     "enabled": true,
-     "x": 562,
-     "y": 142,
-     "w": 95,
-     "h": 32
-    },
-    {
-     "id": "btn-align-justify",
-     "cmd": "alignJustify",
-     "label": "Justified",
-     "enabled": true,
-     "x": 659,
-     "y": 142,
-     "w": 86,
-     "h": 32
-    },
-    {
-     "id": "btn-nonprinting",
-     "cmd": "toggleNonprinting",
-     "label": "Nonprinting characters",
-     "enabled": true,
-     "x": 746,
-     "y": 142,
-     "w": 163,
-     "h": 32
-    },
-    {
-     "id": "btn-shading",
-     "cmd": "shading",
-     "label": "Shading",
-     "enabled": true,
-     "x": 650,
-     "y": 175,
-     "w": 86,
-     "h": 32
-    },
-    {
-     "id": "btn-borders",
-     "cmd": "borders",
-     "label": "Borders",
-     "enabled": true,
-     "x": 737,
-     "y": 175,
-     "w": 84,
-     "h": 32
-    },
-    {
-     "id": "btn-heading1",
-     "cmd": "heading1",
-     "label": "H1",
-     "enabled": true,
-     "x": 964,
-     "y": 43,
-     "w": 57,
-     "h": 32
-    },
-    {
-     "id": "btn-heading2",
-     "cmd": "heading2",
-     "label": "H2",
-     "enabled": true,
-     "x": 964,
-     "y": 76,
-     "w": 57,
-     "h": 32
-    },
-    {
-     "id": "btn-heading3",
-     "cmd": "heading3",
-     "label": "H3",
-     "enabled": true,
-     "x": 964,
-     "y": 109,
-     "w": 57,
-     "h": 32
-    },
-    {
-     "id": "btn-blockquote",
-     "cmd": "blockquote",
-     "label": "Quote",
-     "enabled": true,
-     "x": 955,
-     "y": 142,
-     "w": 75,
-     "h": 32
-    },
-    {
-     "id": "btn-code-block",
-     "cmd": "codeBlock",
-     "label": "Code",
-     "enabled": true,
-     "x": 957,
-     "y": 175,
-     "w": 71,
-     "h": 32
-    },
-    {
-     "id": "btn-find",
-     "cmd": "find",
-     "label": "Find",
-     "enabled": true,
-     "x": 1062,
-     "y": 43,
-     "w": 65,
-     "h": 32
-    },
-    {
-     "id": "btn-replace",
-     "cmd": "replace",
-     "label": "Replace",
-     "enabled": true,
-     "x": 1051,
-     "y": 76,
-     "w": 86,
-     "h": 32
-    },
-    {
-     "id": "btn-select-all",
-     "cmd": "selectAll",
-     "label": "Select all",
-     "enabled": true,
-     "x": 1051,
-     "y": 109,
-     "w": 86,
-     "h": 32
-    },
-    {
-     "id": "btn-word-count",
-     "cmd": "wordCount",
-     "label": "Word count",
-     "enabled": true,
-     "x": 1171,
-     "y": 43,
-     "w": 103,
-     "h": 32
-    },
-    {
-     "id": "btn-set-document-language",
-     "cmd": "setDocumentLanguage",
-     "label": "English – United States",
-     "enabled": true,
-     "x": 1154,
-     "y": 76,
-     "w": 137,
-     "h": 32
-    },
-    {
-     "id": "btn-track-changes",
-     "cmd": "toggleTrackChanges",
-     "label": "Track changes",
-     "enabled": true,
-     "x": 1163,
-     "y": 142,
-     "w": 120,
-     "h": 32
-    },
-    {
-     "id": "btn-multiple-pages",
-     "cmd": "multiplePages",
-     "label": "Multiple pages",
-     "enabled": true,
-     "x": 1321,
-     "y": 43,
-     "w": 91,
-     "h": 32
-    },
-    {
-     "id": "btn-fit-to-page",
-     "cmd": "fitToPage",
-     "label": "Fit to page",
-     "enabled": true,
-     "x": 1317,
-     "y": 76,
-     "w": 99,
-     "h": 32
-    },
-    {
-     "id": "btn-fit-to-width",
-     "cmd": "fitToWidth",
-     "label": "Fit to width",
-     "enabled": true,
-     "x": 1330,
-     "y": 109,
-     "w": 72,
-     "h": 32
-    },
-    {
-     "id": "btn-zoom-out",
-     "cmd": "zoomOut",
-     "label": "Zoom out",
-     "enabled": true,
-     "x": 1320,
-     "y": 142,
-     "w": 93,
-     "h": 32
-    },
-    {
-     "id": "btn-zoom-in",
-     "cmd": "zoomIn",
-     "label": "Zoom in",
-     "enabled": true,
-     "x": 1324,
-     "y": 175,
-     "w": 85,
-     "h": 32
+     "x": 63,
+     "y": 94,
+     "w": 24,
+     "h": 24
     }
    ],
    "combos": [
     {
-     "id": "sel-font-family",
+     "id": "file-export",
+     "label": "Download As",
+     "w": 90
+    }
+   ]
+  },
+  "home": {
+   "label": "Home",
+   "buttons": [
+    {
+     "id": "cut",
+     "label": "Cut",
+     "enabled": true,
+     "x": 17,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "copy",
+     "label": "Copy",
+     "enabled": true,
+     "x": 43,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "paste",
+     "label": "Paste",
+     "enabled": true,
+     "x": 69,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "undo",
+     "label": "Undo",
+     "enabled": true,
+     "x": 95,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "redo",
+     "label": "Redo",
+     "enabled": true,
+     "x": 121,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "copy-style",
+     "label": "Copy style",
+     "enabled": true,
+     "x": 147,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "increase-font-size",
+     "label": "Increment font size",
+     "enabled": true,
+     "x": 186,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "decrease-font-size",
+     "label": "Decrement font size",
+     "enabled": true,
+     "x": 212,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "change-case",
+     "label": "Change case",
+     "enabled": true,
+     "x": 238,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "bold",
+     "label": "Bold",
+     "enabled": true,
+     "x": 231,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "italic",
+     "label": "Italic",
+     "enabled": true,
+     "x": 257,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "underline",
+     "label": "Underline",
+     "enabled": true,
+     "x": 283,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "strikethrough",
+     "label": "Durchgestrichen (Strikethrough)",
+     "enabled": true,
+     "x": 309,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "superscript",
+     "label": "Hochgestellt (Superscript)",
+     "enabled": true,
+     "x": 335,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "subscript",
+     "label": "Tiefgestellt (Subscript)",
+     "enabled": true,
+     "x": 361,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "text-color",
+     "label": "Font color",
+     "enabled": true,
+     "x": 387,
+     "y": 95,
+     "w": 20,
+     "h": 22
+    },
+    {
+     "id": "highlight-color",
+     "label": "Highlight color",
+     "enabled": true,
+     "x": 409,
+     "y": 95,
+     "w": 20,
+     "h": 22
+    },
+    {
+     "id": "clear-formatting",
+     "label": "Clear style",
+     "enabled": true,
+     "x": 431,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "bullet-list",
+     "label": "Bullets",
+     "enabled": true,
+     "x": 514,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "ordered-list",
+     "label": "Numbering",
+     "enabled": true,
+     "x": 540,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "multilevel-list",
+     "label": "Multilevel list",
+     "enabled": true,
+     "x": 566,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "outdent",
+     "label": "Decrease indent",
+     "enabled": true,
+     "x": 592,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "indent",
+     "label": "Increase indent",
+     "enabled": true,
+     "x": 618,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "task-list",
+     "label": "Tasks",
+     "enabled": true,
+     "x": 551,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "align-left",
+     "label": "Align left",
+     "enabled": true,
+     "x": 577,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "align-center",
+     "label": "Align center",
+     "enabled": true,
+     "x": 603,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "align-right",
+     "label": "Align right",
+     "enabled": true,
+     "x": 629,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "align-justify",
+     "label": "Justified",
+     "enabled": true,
+     "x": 655,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "nonprinting",
+     "label": "Nonprinting characters",
+     "enabled": true,
+     "x": 681,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "shading",
+     "label": "Shading",
+     "enabled": true,
+     "x": 707,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "borders",
+     "label": "Borders",
+     "enabled": true,
+     "x": 733,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "para-settings",
+     "label": "Paragraph ...",
+     "enabled": true,
+     "x": 759,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "list-settings-dialog",
+     "label": "List settings ...",
+     "enabled": true,
+     "x": 785,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "heading1",
+     "label": "H1",
+     "enabled": true,
+     "x": 860,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "heading2",
+     "label": "H2",
+     "enabled": true,
+     "x": 886,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "heading3",
+     "label": "H3",
+     "enabled": true,
+     "x": 912,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "blockquote",
+     "label": "Quote",
+     "enabled": true,
+     "x": 938,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "code-block",
+     "label": "Code",
+     "enabled": true,
+     "x": 964,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "replace",
+     "label": "Replace",
+     "enabled": true,
+     "x": 1016,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "find",
+     "label": "Find",
+     "enabled": true,
+     "x": 1003,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "select-all",
+     "label": "Select all",
+     "enabled": true,
+     "x": 1029,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "spell-checking",
+     "label": "Spell checking",
+     "enabled": true,
+     "x": 1068,
+     "y": 61,
+     "w": 102,
+     "h": 18
+    },
+    {
+     "id": "word-count",
+     "label": "Word count",
+     "enabled": true,
+     "x": 1081,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "set-document-language",
+     "label": "English – United States",
+     "enabled": true,
+     "x": 1107,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "track-changes",
+     "label": "Track changes",
+     "enabled": true,
+     "x": 1133,
+     "y": 94,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "multiple-pages",
+     "label": "Multiple pages",
+     "enabled": true,
+     "x": 1185,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "fit-to-page",
+     "label": "Fit to page",
+     "enabled": true,
+     "x": 1211,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "fit-to-width",
+     "label": "Fit to width",
+     "enabled": true,
+     "x": 1237,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "zoom-out",
+     "label": "Zoom out",
+     "enabled": true,
+     "x": 1263,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "zoom-in",
+     "label": "Zoom in",
+     "enabled": true,
+     "x": 1289,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    }
+   ],
+   "combos": [
+    {
+     "id": "font-family",
      "label": "Font",
-     "w": 108
+     "w": 143
     },
     {
-     "id": "sel-font-size",
+     "id": "font-size",
      "label": "Font size",
-     "w": 80
+     "w": 90
     },
     {
-     "id": "sel-line-spacing",
+     "id": "line-spacing",
      "label": "Paragraph line spacing",
-     "w": 80
+     "w": 90
     },
     {
-     "id": "sel-text-direction",
+     "id": "text-direction",
      "label": "Text direction",
-     "w": 110
+     "w": 109
     }
    ]
   },
   "insert": {
-   "label": "InsertInsert",
+   "label": "Insert",
    "buttons": [
     {
-     "id": "btn-blank-page",
-     "cmd": "blankPage",
+     "id": "blank-page",
      "label": "Blank Page",
      "enabled": true,
-     "x": 22,
-     "y": 43,
-     "w": 103,
-     "h": 32
+     "x": 17,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-page-break",
-     "cmd": "pageBreak",
+     "id": "page-break",
      "label": "Breaks",
      "enabled": true,
-     "x": 34,
-     "y": 76,
-     "w": 79,
-     "h": 32
+     "x": 43,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-insert-table",
-     "cmd": "insertTable",
+     "id": "insert-table",
      "label": "Table",
      "enabled": true,
-     "x": 148,
-     "y": 43,
-     "w": 71,
-     "h": 32
+     "x": 82,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-insert-image",
-     "cmd": "image",
+     "id": "convert-text-to-table",
+     "label": "Convert Text to Table ...",
+     "enabled": true,
+     "x": 108,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "insert-image",
      "label": "Image",
      "enabled": true,
-     "x": 257,
-     "y": 43,
-     "w": 75,
-     "h": 32
+     "x": 147,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-insert-shape",
-     "cmd": "insertShape",
-     "label": "Shape",
+     "id": "insert-shape",
+     "label": "Form (Shape)",
      "enabled": true,
-     "x": 333,
-     "y": 43,
-     "w": 77,
-     "h": 32
+     "x": 173,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-insert-smart-art",
-     "cmd": "insertSmartArt",
+     "id": "insert-smart-art",
      "label": "SmartArt",
      "enabled": true,
-     "x": 253,
-     "y": 76,
-     "w": 89,
-     "h": 32
+     "x": 199,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-insert-chart",
-     "cmd": "insertChart",
+     "id": "insert-chart",
      "label": "Chart",
      "enabled": true,
-     "x": 343,
-     "y": 76,
-     "w": 71,
-     "h": 32
+     "x": 225,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-insert-link",
-     "cmd": "link",
-     "label": "Link",
-     "enabled": true,
-     "x": 449,
-     "y": 43,
-     "w": 64,
-     "h": 32
-    },
-    {
-     "id": "btn-horizontal-rule",
-     "cmd": "horizontalRule",
-     "label": "HR",
-     "enabled": true,
-     "x": 543,
-     "y": 43,
-     "w": 59,
-     "h": 32
-    },
-    {
-     "id": "btn-insert-text-box",
-     "cmd": "textBox",
-     "label": "Text Box",
-     "enabled": true,
-     "x": 603,
-     "y": 43,
-     "w": 88,
-     "h": 32
-    },
-    {
-     "id": "btn-insert-text-art",
-     "cmd": "textArt",
-     "label": "Text Art",
-     "enabled": true,
-     "x": 692,
-     "y": 43,
-     "w": 82,
-     "h": 32
-    },
-    {
-     "id": "btn-insert-drop-cap",
-     "cmd": "dropCap",
-     "label": "Drop Cap",
-     "enabled": true,
-     "x": 569,
-     "y": 76,
-     "w": 65,
-     "h": 32
-    },
-    {
-     "id": "btn-text-from-file",
-     "cmd": "textFromFile",
-     "label": "Text from File",
-     "enabled": true,
-     "x": 635,
-     "y": 76,
-     "w": 114,
-     "h": 32
-    },
-    {
-     "id": "btn-insert-equation",
-     "cmd": "equation",
-     "label": "Equation",
-     "enabled": true,
-     "x": 813,
-     "y": 43,
-     "w": 89,
-     "h": 32
-    },
-    {
-     "id": "btn-insert-symbol",
-     "cmd": "symbol",
-     "label": "Symbol",
-     "enabled": true,
-     "x": 817,
-     "y": 76,
-     "w": 82,
-     "h": 32
-    },
-    {
-     "id": "btn-insert-content-control",
-     "label": "Content Controls▾",
-     "enabled": true,
-     "x": 929,
-     "y": 43,
-     "w": 89,
-     "h": 32
-    },
-    {
-     "id": "btn-insert-header-footer",
-     "cmd": "insertHeaderFooter",
-     "label": "Header & Footer",
-     "enabled": true,
-     "x": 1084,
-     "y": 43,
-     "w": 131,
-     "h": 32
-    },
-    {
-     "id": "btn-edit-header",
-     "cmd": "editHeader",
-     "label": "Header",
-     "enabled": true,
-     "x": 1216,
-     "y": 43,
-     "w": 81,
-     "h": 32
-    },
-    {
-     "id": "btn-edit-footer",
-     "cmd": "editFooter",
-     "label": "Footer",
-     "enabled": true,
-     "x": 1298,
-     "y": 43,
-     "w": 77,
-     "h": 32
-    },
-    {
-     "id": "btn-insert-page-number",
-     "cmd": "insertPageNumber",
-     "label": "Page Number",
-     "enabled": true,
-     "x": 1063,
-     "y": 76,
-     "w": 116,
-     "h": 32
-    },
-    {
-     "id": "btn-insert-date-time",
-     "cmd": "insertDateTime",
-     "label": "Date & Time",
-     "enabled": true,
-     "x": 1180,
-     "y": 76,
-     "w": 80,
-     "h": 32
-    },
-    {
-     "id": "btn-insert-field",
-     "cmd": "insertField",
-     "label": "Field",
-     "enabled": true,
-     "x": 1261,
-     "y": 76,
-     "w": 40,
-     "h": 32
-    },
-    {
-     "id": "btn-add-comment",
-     "cmd": "addComment",
+     "id": "insert-comment",
      "label": "Comment",
      "enabled": true,
-     "x": 1302,
-     "y": 76,
-     "w": 94,
-     "h": 32
+     "x": 279,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "insert-link",
+     "label": "Link",
+     "enabled": true,
+     "x": 334,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "insert-header-footer",
+     "label": "Header & Footer",
+     "enabled": true,
+     "x": 391,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "insert-page-number",
+     "label": "Page Number",
+     "enabled": true,
+     "x": 417,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "horizontal-rule",
+     "label": "HR",
+     "enabled": true,
+     "x": 472,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "insert-text-box",
+     "label": "Text Box",
+     "enabled": true,
+     "x": 498,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "insert-text-art",
+     "label": "Text Art",
+     "enabled": true,
+     "x": 524,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "insert-drop-cap",
+     "label": "Drop Cap",
+     "enabled": true,
+     "x": 550,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "date-time-dialog",
+     "label": "Date and time ...",
+     "enabled": true,
+     "x": 576,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "text-from-file",
+     "label": "Text from File",
+     "enabled": true,
+     "x": 602,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "insert-equation",
+     "label": "Equation",
+     "enabled": true,
+     "x": 641,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "insert-symbol",
+     "label": "Symbol",
+     "enabled": true,
+     "x": 667,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "insert-content-control",
+     "label": "Content Controls",
+     "enabled": true,
+     "x": 736,
+     "y": 61,
+     "w": 22,
+     "h": 18
     }
    ],
    "combos": []
   },
   "draw": {
-   "label": "DrawDraw",
+   "label": "Draw",
    "buttons": [
     {
-     "id": "btn-draw-cut",
-     "cmd": "cut",
+     "id": "draw-cut",
      "label": "Cut",
      "enabled": true,
-     "x": 42,
-     "y": 43,
-     "w": 61,
-     "h": 32
+     "x": 17,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-draw-copy",
-     "cmd": "copy",
+     "id": "draw-copy",
      "label": "Copy",
      "enabled": true,
-     "x": 104,
-     "y": 43,
-     "w": 70,
-     "h": 32
+     "x": 43,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-draw-paste",
-     "cmd": "paste",
+     "id": "draw-paste",
      "label": "Paste",
      "enabled": true,
-     "x": 175,
-     "y": 43,
-     "w": 73,
-     "h": 32
+     "x": 69,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-draw-copy-style",
-     "cmd": "copyStyle",
+     "id": "draw-copy-style",
      "label": "Copy style",
      "enabled": true,
-     "x": 96,
-     "y": 76,
-     "w": 98,
-     "h": 32
+     "x": 95,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-draw-select",
-     "cmd": "drawSelect",
-     "label": "Select",
+     "id": "draw-select",
+     "label": "Auswahl (Select)",
      "enabled": true,
-     "x": 309,
-     "y": 43,
-     "w": 47,
-     "h": 32
+     "x": 134,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-draw-eraser",
-     "cmd": "drawEraser",
+     "id": "draw-eraser",
      "label": "Eraser",
      "enabled": true,
-     "x": 308,
-     "y": 76,
-     "w": 49,
-     "h": 32
+     "x": 160,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-draw-word-count",
-     "cmd": "wordCount",
+     "id": "draw-word-count",
      "label": "Word count",
      "enabled": true,
-     "x": 391,
-     "y": 43,
-     "w": 88,
-     "h": 32
+     "x": 201,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-draw-set-language",
-     "cmd": "setDocumentLanguage",
+     "id": "draw-spell-checking",
+     "label": "Spell checking",
+     "enabled": true,
+     "x": 426,
+     "y": 61,
+     "w": 102,
+     "h": 18
+    },
+    {
+     "id": "draw-set-language",
      "label": "Set document language",
      "enabled": true,
-     "x": 672,
-     "y": 43,
-     "w": 169,
-     "h": 32
+     "x": 373,
+     "y": 94,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-draw-multiple-pages",
-     "cmd": "toggleMultiplePages",
+     "id": "draw-track-changes",
+     "label": "Track changes",
+     "enabled": true,
+     "x": 543,
+     "y": 61,
+     "w": 103,
+     "h": 18
+    },
+    {
+     "id": "draw-multiple-pages",
      "label": "Multiple pages",
      "enabled": true,
-     "x": 1031,
-     "y": 43,
-     "w": 91,
-     "h": 32
+     "x": 661,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-draw-fit-to-page",
-     "cmd": "fitToPage",
+     "id": "draw-fit-to-page",
      "label": "Fit to page",
      "enabled": true,
-     "x": 1123,
-     "y": 43,
-     "w": 99,
-     "h": 32
+     "x": 687,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-draw-fit-to-width",
-     "cmd": "fitToWidth",
+     "id": "draw-fit-to-width",
      "label": "Fit to width",
      "enabled": true,
-     "x": 1223,
-     "y": 43,
-     "w": 100,
-     "h": 32
+     "x": 713,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-draw-zoom-out",
-     "cmd": "zoomOut",
+     "id": "draw-zoom-out",
      "label": "Zoom out",
      "enabled": true,
-     "x": 1324,
-     "y": 43,
-     "w": 93,
-     "h": 32
+     "x": 739,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-draw-zoom-in",
-     "cmd": "zoomIn",
+     "id": "draw-zoom-in",
      "label": "Zoom in",
      "enabled": true,
-     "x": 1181,
-     "y": 76,
-     "w": 85,
-     "h": 32
+     "x": 765,
+     "y": 58,
+     "w": 24,
+     "h": 24
     }
    ],
    "combos": [
     {
-     "id": "sel-draw-language-select",
+     "id": "draw-language-select",
      "label": "English – United States",
-     "w": 141
+     "w": 182
     }
    ]
   },
   "layout": {
-   "label": "LayoutLayout",
+   "label": "Layout",
    "buttons": [
     {
-     "id": "btn-page-orientation",
-     "cmd": "pageOrientation",
+     "id": "page-orientation",
      "label": "Orientation",
      "enabled": true,
-     "x": 47,
-     "y": 43,
-     "w": 101,
-     "h": 32
+     "x": 17,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-page-size",
-     "cmd": "pageSize",
-     "label": "Size",
+     "id": "page-size",
+     "label": "Größe (Size)",
      "enabled": true,
-     "x": 148,
-     "y": 43,
-     "w": 65,
-     "h": 32
+     "x": 43,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-page-margins",
-     "cmd": "pageMargins",
+     "id": "page-margins",
      "label": "Margins",
      "enabled": true,
-     "x": 215,
-     "y": 43,
-     "w": 85,
-     "h": 32
+     "x": 69,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-columns",
-     "cmd": "columns",
+     "id": "page-margins-dialog",
+     "label": "Margins ...",
+     "enabled": true,
+     "x": 95,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "page-size-dialog",
+     "label": "Size ...",
+     "enabled": true,
+     "x": 121,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "columns",
      "label": "Columns",
      "enabled": true,
-     "x": 69,
-     "y": 76,
-     "w": 89,
-     "h": 32
+     "x": 147,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-line-numbers",
-     "cmd": "lineNumbers",
+     "id": "line-numbers",
      "label": "Line Numbers",
      "enabled": true,
-     "x": 160,
-     "y": 76,
-     "w": 117,
-     "h": 32
+     "x": 173,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-hyphenation",
-     "cmd": "hyphenation",
+     "id": "hyphenation",
      "label": "Hyphenation",
      "enabled": true,
-     "x": 71,
-     "y": 109,
-     "w": 109,
-     "h": 32
+     "x": 199,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-wrapping",
-     "cmd": "wrapping",
+     "id": "hyphenation-dialog",
+     "label": "Hyphenation ...",
+     "enabled": true,
+     "x": 225,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "wrapping",
      "label": "Wrapping",
      "enabled": true,
-     "x": 182,
-     "y": 109,
-     "w": 93,
-     "h": 32
+     "x": 251,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-bring-forward",
-     "cmd": "bringForward",
+     "id": "bring-forward",
      "label": "Bring Forward",
      "enabled": true,
-     "x": 409,
-     "y": 43,
-     "w": 117,
-     "h": 32
+     "x": 290,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-send-backward",
-     "cmd": "sendBackward",
+     "id": "send-backward",
      "label": "Send Backward",
      "enabled": true,
-     "x": 370,
-     "y": 76,
-     "w": 126,
-     "h": 32
+     "x": 316,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-align",
-     "cmd": "alignObjects",
+     "id": "align",
      "label": "Align",
      "enabled": true,
-     "x": 497,
-     "y": 76,
-     "w": 69,
-     "h": 32
+     "x": 342,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-group",
-     "cmd": "groupObjects",
+     "id": "group",
      "label": "Group",
      "enabled": true,
-     "x": 369,
-     "y": 109,
-     "w": 75,
-     "h": 32
+     "x": 368,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-merge-shapes",
-     "cmd": "mergeShapes",
+     "id": "merge-shapes",
      "label": "Merge Shapes",
      "enabled": true,
-     "x": 446,
-     "y": 109,
-     "w": 120,
-     "h": 32
+     "x": 394,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-watermark",
-     "cmd": "watermark",
+     "id": "watermark",
      "label": "Watermark",
      "enabled": true,
-     "x": 621,
-     "y": 43,
-     "w": 100,
-     "h": 32
+     "x": 439,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-page-color",
-     "cmd": "pageColor",
+     "id": "page-color",
      "label": "Page Color",
      "enabled": true,
-     "x": 620,
-     "y": 76,
-     "w": 102,
-     "h": 32
+     "x": 465,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-colors",
-     "cmd": "documentColors",
+     "id": "colors",
      "label": "Colors",
      "enabled": true,
-     "x": 633,
-     "y": 109,
-     "w": 77,
-     "h": 32
+     "x": 491,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-breaks",
-     "cmd": "openBreaksPanel",
+     "id": "breaks",
      "label": "Breaks",
      "enabled": true,
-     "x": 755,
-     "y": 43,
-     "w": 51,
-     "h": 32
+     "x": 541,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-document-theme",
-     "cmd": "openTheme",
+     "id": "document-theme",
      "label": "Theme",
      "enabled": true,
-     "x": 823,
-     "y": 43,
-     "w": 79,
-     "h": 32
+     "x": 590,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-edit-header",
-     "cmd": "editHeader",
+     "id": "different-first-page",
+     "label": "Different First Page",
+     "enabled": true,
+     "x": 634,
+     "y": 61,
+     "w": 130,
+     "h": 18
+    },
+    {
+     "id": "different-odd-even",
+     "label": "Different Odd & Even",
+     "enabled": true,
+     "x": 766,
+     "y": 61,
+     "w": 141,
+     "h": 18
+    },
+    {
+     "id": "edit-header",
      "label": "Header",
      "enabled": true,
-     "x": 936,
-     "y": 43,
-     "w": 81,
-     "h": 32
+     "x": 667,
+     "y": 94,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-edit-footer",
-     "cmd": "editFooter",
+     "id": "edit-footer",
      "label": "Footer",
      "enabled": true,
-     "x": 1018,
-     "y": 43,
-     "w": 77,
-     "h": 32
+     "x": 693,
+     "y": 94,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-insert-page-number",
-     "cmd": "insertPageNumber",
+     "id": "insert-page-number",
      "label": "Page Number",
      "enabled": true,
-     "x": 1096,
-     "y": 43,
-     "w": 116,
-     "h": 32
+     "x": 719,
+     "y": 94,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-insert-date-time",
-     "cmd": "insertDateTime",
+     "id": "insert-date-time",
      "label": "Date & Time",
      "enabled": true,
-     "x": 1213,
-     "y": 43,
-     "w": 80,
-     "h": 32
+     "x": 745,
+     "y": 94,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-insert-field",
-     "cmd": "insertField",
+     "id": "insert-field",
      "label": "Field",
      "enabled": true,
-     "x": 1294,
-     "y": 43,
-     "w": 40,
-     "h": 32
+     "x": 771,
+     "y": 94,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-close-header-footer",
-     "cmd": "closeHeaderFooter",
+     "id": "close-header-footer",
      "label": "Close",
      "enabled": true,
-     "x": 1335,
-     "y": 43,
-     "w": 73,
-     "h": 32
+     "x": 797,
+     "y": 94,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-remove-header",
-     "cmd": "removeHeader",
+     "id": "remove-header",
      "label": "Remove Header",
      "enabled": true,
-     "x": 1278,
-     "y": 76,
-     "w": 129,
-     "h": 32
+     "x": 823,
+     "y": 94,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-remove-footer",
-     "cmd": "removeFooter",
+     "id": "remove-footer",
      "label": "Remove Footer",
      "enabled": true,
-     "x": 1109,
-     "y": 109,
-     "w": 125,
-     "h": 32
+     "x": 849,
+     "y": 94,
+     "w": 24,
+     "h": 24
     }
    ],
    "combos": []
   },
   "references": {
-   "label": "ReferencesReferences",
+   "label": "References",
    "buttons": [
     {
-     "id": "btn-insert-toc",
-     "cmd": "insertToc",
+     "id": "toc-dialog",
+     "label": "Table of contents ...",
+     "enabled": true,
+     "x": 17,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "insert-toc",
      "label": "Table of Contents",
      "enabled": true,
-     "x": 50,
-     "y": 43,
-     "w": 135,
-     "h": 32
+     "x": 43,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-add-toc-text",
-     "cmd": "addTocText",
+     "id": "add-toc-text",
      "label": "Add Text",
      "enabled": true,
-     "x": 186,
-     "y": 43,
-     "w": 88,
-     "h": 32
+     "x": 69,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-update-toc",
-     "cmd": "updateToc",
+     "id": "update-toc",
      "label": "Update Table",
      "enabled": true,
-     "x": 106,
-     "y": 76,
-     "w": 113,
-     "h": 32
+     "x": 95,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-insert-footnote",
-     "cmd": "insertFootnote",
+     "id": "insert-footnote",
      "label": "Footnote",
      "enabled": true,
-     "x": 358,
-     "y": 43,
-     "w": 89,
-     "h": 32
+     "x": 134,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-insert-endnote",
-     "cmd": "insertEndnote",
+     "id": "insert-endnote",
      "label": "Endnote",
      "enabled": true,
-     "x": 359,
-     "y": 76,
-     "w": 87,
-     "h": 32
+     "x": 160,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-insert-bookmark",
-     "cmd": "insertBookmark",
-     "label": "Bookmark",
-     "enabled": true,
-     "x": 531,
-     "y": 43,
-     "w": 96,
-     "h": 32
-    },
-    {
-     "id": "btn-insert-caption",
-     "cmd": "insertCaption",
-     "label": "Caption",
-     "enabled": true,
-     "x": 628,
-     "y": 43,
-     "w": 83,
-     "h": 32
-    },
-    {
-     "id": "btn-insert-cross-reference",
-     "cmd": "insertCrossReference",
-     "label": "Cross-reference",
-     "enabled": true,
-     "x": 712,
-     "y": 43,
-     "w": 128,
-     "h": 32
-    },
-    {
-     "id": "btn-insert-table-of-figures",
-     "cmd": "insertTableOfFigures",
-     "label": "Table of Figures",
-     "enabled": true,
-     "x": 622,
-     "y": 76,
-     "w": 127,
-     "h": 32
-    },
-    {
-     "id": "btn-add-comment",
-     "cmd": "addComment",
-     "label": "Comment",
-     "enabled": true,
-     "x": 923,
-     "y": 43,
-     "w": 94,
-     "h": 32
-    },
-    {
-     "id": "btn-toggle-comment",
-     "cmd": "toggleComment",
-     "label": "Remove",
-     "enabled": true,
-     "x": 927,
-     "y": 76,
-     "w": 87,
-     "h": 32
-    },
-    {
-     "id": "btn-mark-index-entry",
-     "cmd": "insertIndexEntry",
-     "label": "Mark Entry",
-     "enabled": true,
-     "x": 1102,
-     "y": 43,
-     "w": 100,
-     "h": 32
-    },
-    {
-     "id": "btn-insert-index",
-     "cmd": "insertIndex",
-     "label": "Insert Index",
-     "enabled": true,
-     "x": 1203,
-     "y": 43,
-     "w": 105,
-     "h": 32
-    },
-    {
-     "id": "btn-update-index",
-     "cmd": "updateIndex",
-     "label": "Update Index",
-     "enabled": true,
-     "x": 1148,
-     "y": 76,
-     "w": 113,
-     "h": 32
-    },
-    {
-     "id": "btn-insert-link",
-     "cmd": "link",
+     "id": "insert-hyperlink",
      "label": "Link",
      "enabled": true,
-     "x": 1360,
-     "y": 43,
-     "w": 64,
-     "h": 32
+     "x": 201,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "insert-bookmark",
+     "label": "Bookmark",
+     "enabled": true,
+     "x": 242,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "bookmarks-dialog",
+     "label": "Bookmarks ...",
+     "enabled": true,
+     "x": 268,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "insert-caption",
+     "label": "Caption",
+     "enabled": true,
+     "x": 294,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "caption-dialog",
+     "label": "Caption ...",
+     "enabled": true,
+     "x": 320,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "insert-cross-reference",
+     "label": "Cross-reference",
+     "enabled": true,
+     "x": 346,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "crossref-dialog",
+     "label": "Cross-reference ...",
+     "enabled": true,
+     "x": 372,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "insert-table-of-figures",
+     "label": "Table of Figures",
+     "enabled": true,
+     "x": 398,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "add-comment",
+     "label": "Comment",
+     "enabled": true,
+     "x": 439,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "toggle-comment",
+     "label": "Remove",
+     "enabled": true,
+     "x": 465,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "mark-index-entry",
+     "label": "Mark Entry",
+     "enabled": true,
+     "x": 505,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "insert-index",
+     "label": "Insert Index",
+     "enabled": true,
+     "x": 531,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "update-index",
+     "label": "Update Index",
+     "enabled": true,
+     "x": 557,
+     "y": 58,
+     "w": 24,
+     "h": 24
     }
    ],
    "combos": []
   },
   "collaboration": {
-   "label": "CollaborationCollaboration",
+   "label": "Collaboration",
    "buttons": [
     {
-     "id": "btn-track-changes",
-     "cmd": "toggleTrackChanges",
+     "id": "track-changes",
      "label": "Track Changes",
      "enabled": true,
-     "x": 63,
-     "y": 43,
-     "w": 123,
-     "h": 32
+     "x": 26,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-co-editing-mode",
-     "cmd": "toggleCoEditingMode",
-     "label": "Co-editing Mode",
-     "enabled": true,
-     "x": 59,
-     "y": 76,
-     "w": 130,
-     "h": 32
-    },
-    {
-     "id": "btn-accept-change",
-     "cmd": "acceptChange",
+     "id": "accept-change",
      "label": "Accept",
      "enabled": true,
-     "x": 291,
-     "y": 43,
-     "w": 79,
-     "h": 32
+     "x": 74,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-reject-change",
-     "cmd": "rejectChange",
+     "id": "reject-change",
      "label": "Reject",
      "enabled": true,
-     "x": 371,
-     "y": 43,
-     "w": 76,
-     "h": 32
+     "x": 100,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-accept-all",
-     "cmd": "acceptAllChanges",
+     "id": "accept-all",
      "label": "Accept All",
      "enabled": true,
-     "x": 448,
-     "y": 43,
-     "w": 95,
-     "h": 32
+     "x": 126,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-reject-all",
-     "cmd": "rejectAllChanges",
+     "id": "reject-all",
      "label": "Reject All",
      "enabled": true,
-     "x": 543,
-     "y": 43,
-     "w": 92,
-     "h": 32
+     "x": 152,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-previous-change",
-     "cmd": "previousChange",
+     "id": "previous-change",
      "label": "Previous",
      "enabled": true,
-     "x": 385,
-     "y": 76,
-     "w": 89,
-     "h": 32
+     "x": 178,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-next-change",
-     "cmd": "nextChange",
+     "id": "next-change",
      "label": "Next",
      "enabled": true,
-     "x": 475,
-     "y": 76,
-     "w": 67,
-     "h": 32
+     "x": 204,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-add-comment",
-     "cmd": "addComment",
+     "id": "add-comment",
      "label": "Add Comment",
      "enabled": true,
-     "x": 716,
-     "y": 43,
-     "w": 119,
-     "h": 32
+     "x": 243,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-delete-comment",
-     "cmd": "deleteComment",
-     "label": "Delete",
+     "id": "delete-comment",
+     "label": "Entfernen (Delete)",
      "enabled": true,
-     "x": 836,
-     "y": 43,
-     "w": 77,
-     "h": 32
+     "x": 269,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-resolve-comment",
-     "cmd": "resolveComment",
+     "id": "resolve-comment",
      "label": "Resolve",
      "enabled": true,
-     "x": 913,
-     "y": 43,
-     "w": 85,
-     "h": 32
+     "x": 295,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-comments-panel",
-     "cmd": "toggleComment",
+     "id": "comments-panel",
      "label": "Comments",
      "enabled": true,
-     "x": 807,
-     "y": 76,
-     "w": 100,
-     "h": 32
+     "x": 321,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-display-mode",
-     "cmd": "displayMode",
+     "id": "display-mode",
      "label": "Display Mode",
      "enabled": true,
-     "x": 1038,
-     "y": 43,
-     "w": 74,
-     "h": 32
+     "x": 366,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-compare-documents",
-     "cmd": "compareDocuments",
+     "id": "compare-documents",
      "label": "Compare",
      "enabled": true,
-     "x": 1151,
-     "y": 43,
-     "w": 63,
-     "h": 32
+     "x": 411,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-combine-documents",
-     "cmd": "combineDocuments",
+     "id": "combine-documents",
      "label": "Combine",
      "enabled": true,
-     "x": 1151,
-     "y": 76,
-     "w": 62,
-     "h": 32
+     "x": 437,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-mail-merge",
-     "cmd": "mailMerge",
+     "id": "mail-merge",
      "label": "Mail Merge",
      "enabled": true,
-     "x": 1253,
-     "y": 43,
-     "w": 86,
-     "h": 32
+     "x": 491,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-chat-panel",
-     "cmd": "chat",
+     "id": "chat-panel",
      "label": "Chat",
      "enabled": true,
-     "x": 1357,
-     "y": 43,
-     "w": 67,
-     "h": 32
+     "x": 547,
+     "y": 58,
+     "w": 24,
+     "h": 24
     }
    ],
    "combos": []
   },
   "protection": {
-   "label": "ProtectionProtection",
+   "label": "Protection",
    "buttons": [
     {
-     "id": "btn-protect-document",
-     "cmd": "protect-document",
-     "label": "Protect Document",
+     "id": "protect-document",
+     "label": "Datei schützen (Protect Document)",
      "enabled": true,
-     "x": 16,
-     "y": 43,
-     "w": 138,
-     "h": 32
+     "x": 17,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-encrypt",
-     "cmd": "encrypt",
+     "id": "encrypt",
      "label": "Encrypt",
      "enabled": true,
-     "x": 155,
-     "y": 43,
-     "w": 55,
-     "h": 32
+     "x": 43,
+     "y": 58,
+     "w": 24,
+     "h": 24
     }
    ],
    "combos": []
   },
   "view": {
-   "label": "ViewView",
+   "label": "View",
    "buttons": [
     {
-     "id": "btn-multiple-pages",
-     "cmd": "toggleMultiplePages",
-     "label": "Multiple Pages",
-     "enabled": true,
-     "x": 76,
-     "y": 43,
-     "w": 93,
-     "h": 32
-    },
-    {
-     "id": "btn-zoom-in",
-     "cmd": "zoomIn",
+     "id": "zoom-in",
      "label": "Zoom In",
      "enabled": true,
-     "x": 170,
-     "y": 43,
-     "w": 86,
-     "h": 32
+     "x": 17,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-zoom-out",
-     "cmd": "zoomOut",
+     "id": "zoom-out",
      "label": "Zoom Out",
      "enabled": true,
-     "x": 257,
-     "y": 43,
-     "w": 95,
-     "h": 32
+     "x": 43,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-zoom-100",
-     "cmd": "zoomTo100",
+     "id": "zoom-100",
      "label": "Zoom to 100%",
      "enabled": true,
-     "x": 154,
-     "y": 76,
-     "w": 120,
-     "h": 32
+     "x": 69,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-macros",
-     "cmd": "macros",
+     "id": "view-fit-to-page",
+     "label": "Fit to page",
+     "enabled": true,
+     "x": 95,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "view-fit-to-width",
+     "label": "Fit to width",
+     "enabled": true,
+     "x": 121,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "view-multiple-pages",
+     "label": "Multiple pages",
+     "enabled": true,
+     "x": 147,
+     "y": 58,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "id": "spellcheck",
+     "label": "Spell Check",
+     "enabled": true,
+     "x": 186,
+     "y": 61,
+     "w": 87,
+     "h": 18
+    },
+    {
+     "id": "ruler",
+     "label": "Ruler",
+     "enabled": true,
+     "x": 275,
+     "y": 61,
+     "w": 49,
+     "h": 18
+    },
+    {
+     "id": "gridlines",
+     "label": "Gridlines",
+     "enabled": true,
+     "x": 326,
+     "y": 61,
+     "w": 69,
+     "h": 18
+    },
+    {
+     "id": "navigation",
+     "label": "Headings",
+     "enabled": true,
+     "x": 398,
+     "y": 61,
+     "w": 73,
+     "h": 18
+    },
+    {
+     "id": "dark-document",
+     "label": "Dark Document",
+     "enabled": true,
+     "x": 473,
+     "y": 61,
+     "w": 108,
+     "h": 18
+    },
+    {
+     "id": "macros",
      "label": "Macros",
      "enabled": true,
-     "x": 1157,
-     "y": 43,
-     "w": 81,
-     "h": 32
+     "x": 728,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-record-macro",
-     "cmd": "recordMacro",
+     "id": "record-macro",
      "label": "Record Macro",
      "enabled": true,
-     "x": 1240,
-     "y": 43,
-     "w": 117,
-     "h": 32
+     "x": 754,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-pause-recording",
-     "cmd": "pauseMacroRecording",
+     "id": "pause-recording",
      "label": "Pause Recording",
      "enabled": true,
-     "x": 1190,
-     "y": 76,
-     "w": 134,
-     "h": 32
+     "x": 780,
+     "y": 58,
+     "w": 24,
+     "h": 24
     }
    ],
    "combos": [
     {
-     "id": "sel-interface-theme",
+     "id": "interface-theme",
      "label": "Interface Theme",
-     "w": 86
+     "w": 117
     }
    ]
   },
   "plugins": {
-   "label": "PluginsPlugins",
+   "label": "Plugins",
    "buttons": [
     {
-     "id": "btn-plugins-cut",
-     "cmd": "cut",
+     "id": "plugins-cut",
      "label": "Cut",
      "enabled": true,
-     "x": 34,
-     "y": 43,
-     "w": 61,
-     "h": 32
+     "x": 17,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-plugins-copy",
-     "cmd": "copy",
+     "id": "plugins-copy",
      "label": "Copy",
      "enabled": true,
-     "x": 96,
-     "y": 43,
-     "w": 70,
-     "h": 32
+     "x": 43,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-plugins-paste",
-     "cmd": "paste",
+     "id": "plugins-paste",
      "label": "Paste",
      "enabled": true,
-     "x": 28,
-     "y": 76,
-     "w": 73,
-     "h": 32
+     "x": 69,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-copy-style",
-     "cmd": "copyStyle",
+     "id": "copy-style",
      "label": "Copy style",
      "enabled": true,
-     "x": 102,
-     "y": 76,
-     "w": 70,
-     "h": 32
+     "x": 95,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-plugin-manager",
-     "cmd": "pluginManager",
+     "id": "plugin-manager",
      "label": "PluginManager",
      "enabled": true,
-     "x": 228,
-     "y": 43,
-     "w": 123,
-     "h": 32
+     "x": 134,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-background-plugins",
-     "cmd": "backgroundPlugins",
-     "label": "Backgroundplugins",
+     "id": "background-plugins",
+     "label": "Plugins im Hintergrund (Background Plugins)",
      "enabled": true,
-     "x": 351,
-     "y": 43,
-     "w": 144,
-     "h": 32
+     "x": 160,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-photo-editor",
-     "cmd": "photoEditor",
+     "id": "photo-editor",
      "label": "PhotoEditor",
      "enabled": true,
-     "x": 496,
-     "y": 43,
-     "w": 105,
-     "h": 32
+     "x": 186,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-youtube",
-     "cmd": "youtube",
+     "id": "youtube",
      "label": "YouTube",
      "enabled": true,
-     "x": 602,
-     "y": 43,
-     "w": 61,
-     "h": 32
+     "x": 212,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-ocr",
-     "cmd": "ocr",
+     "id": "ocr",
      "label": "OCR",
      "enabled": true,
-     "x": 664,
-     "y": 43,
-     "w": 41,
-     "h": 32
+     "x": 238,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-translator",
-     "cmd": "translator",
+     "id": "translator",
      "label": "Translator",
      "enabled": true,
-     "x": 706,
-     "y": 43,
-     "w": 68,
-     "h": 32
+     "x": 264,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-mendeley",
-     "cmd": "mendeley",
+     "id": "mendeley",
      "label": "Mendeley",
      "enabled": true,
-     "x": 280,
-     "y": 76,
-     "w": 66,
-     "h": 32
+     "x": 290,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-thesaurus",
-     "cmd": "thesaurus",
+     "id": "thesaurus",
      "label": "Thesaurus",
      "enabled": true,
-     "x": 347,
-     "y": 76,
-     "w": 71,
-     "h": 32
+     "x": 316,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-highlight-code",
-     "cmd": "highlightCode",
+     "id": "highlight-code",
      "label": "Highlightcode",
      "enabled": true,
-     "x": 419,
-     "y": 76,
-     "w": 115,
-     "h": 32
+     "x": 342,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-zotero",
-     "cmd": "zotero",
+     "id": "zotero",
      "label": "Zotero",
      "enabled": true,
-     "x": 535,
-     "y": 76,
-     "w": 49,
-     "h": 32
+     "x": 368,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-speech",
-     "cmd": "speech",
-     "label": "Speech",
+     "id": "speech",
+     "label": "Rede (Speech)",
      "enabled": true,
-     "x": 584,
-     "y": 76,
-     "w": 55,
-     "h": 32
+     "x": 394,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-speech-input",
-     "cmd": "speechInput",
-     "label": "Speechinput",
+     "id": "speech-input",
+     "label": "→ Spracheingabe (Speech Input)",
      "enabled": true,
-     "x": 640,
-     "y": 76,
-     "w": 81,
-     "h": 32
+     "x": 420,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-word-count",
-     "cmd": "wordCount",
+     "id": "spell-checking",
+     "label": "Spell checking",
+     "enabled": true,
+     "x": 459,
+     "y": 61,
+     "w": 102,
+     "h": 18
+    },
+    {
+     "id": "word-count",
      "label": "Word count",
      "enabled": true,
-     "x": 842,
-     "y": 43,
-     "w": 103,
-     "h": 32
+     "x": 472,
+     "y": 94,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-set-document-language",
-     "cmd": "setDocumentLanguage",
+     "id": "set-document-language",
      "label": "English – United States",
      "enabled": true,
-     "x": 946,
-     "y": 43,
-     "w": 167,
-     "h": 32
+     "x": 498,
+     "y": 94,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-track-changes",
-     "cmd": "toggleTrackChanges",
+     "id": "track-changes",
      "label": "Track changes",
      "enabled": true,
-     "x": 985,
-     "y": 76,
-     "w": 120,
-     "h": 32
+     "x": 524,
+     "y": 94,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-multiple-pages",
-     "cmd": "multiplePages",
+     "id": "multiple-pages",
      "label": "Multiple pages",
      "enabled": true,
-     "x": 1157,
-     "y": 43,
-     "w": 91,
-     "h": 32
+     "x": 576,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-fit-to-page",
-     "cmd": "fitToPage",
+     "id": "fit-to-page",
      "label": "Fit to page",
      "enabled": true,
-     "x": 1250,
-     "y": 43,
-     "w": 99,
-     "h": 32
+     "x": 602,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-fit-to-width",
-     "cmd": "fitToWidth",
+     "id": "fit-to-width",
      "label": "Fit to width",
      "enabled": true,
-     "x": 1349,
-     "y": 43,
-     "w": 72,
-     "h": 32
+     "x": 628,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-zoom-out",
-     "cmd": "zoomOut",
+     "id": "zoom-out",
      "label": "Zoom out",
      "enabled": true,
-     "x": 1200,
-     "y": 76,
-     "w": 93,
-     "h": 32
+     "x": 654,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-zoom-in",
-     "cmd": "zoomIn",
+     "id": "zoom-in",
      "label": "Zoom in",
      "enabled": true,
-     "x": 1293,
-     "y": 76,
-     "w": 85,
-     "h": 32
+     "x": 680,
+     "y": 58,
+     "w": 24,
+     "h": 24
     }
    ],
    "combos": []
   },
   "ai": {
-   "label": "AIAI",
+   "label": "AI",
    "buttons": [
     {
-     "id": "btn-ai-settings",
-     "cmd": "aiSettings",
-     "label": "Settings",
+     "id": "ai-settings",
+     "label": "Einstellungen (Settings)",
      "enabled": true,
-     "x": 16,
-     "y": 43,
-     "w": 85,
-     "h": 32
+     "x": 17,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-ai-chatbot",
-     "cmd": "aiChatbot",
+     "id": "ai-chatbot",
      "label": "Chatbot",
      "enabled": true,
-     "x": 102,
-     "y": 43,
-     "w": 84,
-     "h": 32
+     "x": 43,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-ai-summarization",
-     "cmd": "aiSummarization",
-     "label": "Summarization",
+     "id": "ai-summarization",
+     "label": "Zusammenfassen (Summarization)",
      "enabled": true,
-     "x": 187,
-     "y": 43,
-     "w": 122,
-     "h": 32
+     "x": 69,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-ai-translation",
-     "cmd": "aiTranslation",
+     "id": "ai-translation",
      "label": "Translation",
      "enabled": true,
-     "x": 310,
-     "y": 43,
-     "w": 101,
-     "h": 32
+     "x": 95,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-ai-grammar-spelling",
-     "cmd": "aiGrammarSpelling",
+     "id": "ai-grammar-spelling",
      "label": "Grammar &Spelling",
      "enabled": true,
-     "x": 412,
-     "y": 43,
-     "w": 147,
-     "h": 32
+     "x": 121,
+     "y": 58,
+     "w": 24,
+     "h": 24
     },
     {
-     "id": "btn-ai-assistant-panel",
-     "cmd": "ai-assistant",
+     "id": "ai-assistant-panel",
      "label": "Create AIassistant",
      "enabled": true,
-     "x": 560,
-     "y": 43,
-     "w": 139,
-     "h": 32
+     "x": 147,
+     "y": 58,
+     "w": 24,
+     "h": 24
     }
    ],
    "combos": []
-  },
-  "chart-design": {
-   "label": "Chart DesignChart Design",
-   "buttons": [
-    {
-     "id": "btn-chart-elements",
-     "cmd": "chartElements",
-     "label": "ChartElements",
-     "enabled": true,
-     "x": 16,
-     "y": 43,
-     "w": 121,
-     "h": 32
-    },
-    {
-     "id": "btn-edit-chart-data",
-     "cmd": "editChartData",
-     "label": "EditData",
-     "enabled": true,
-     "x": 138,
-     "y": 43,
-     "w": 60,
-     "h": 32
-    },
-    {
-     "id": "btn-update-chart-data",
-     "cmd": "updateChartData",
-     "label": "UpdateData",
-     "enabled": true,
-     "x": 199,
-     "y": 43,
-     "w": 78,
-     "h": 32
-    },
-    {
-     "id": "btn-chart-advanced-settings",
-     "cmd": "chartAdvancedSettings",
-     "label": "Advanced settings",
-     "enabled": true,
-     "x": 391,
-     "y": 43,
-     "w": 140,
-     "h": 32
-    },
-    {
-     "id": "btn-chart-3d-rotation",
-     "cmd": "chart3DRotation",
-     "label": "3Drotation",
-     "enabled": true,
-     "x": 624,
-     "y": 43,
-     "w": 69,
-     "h": 32
-    },
-    {
-     "id": "btn-chart-advanced-settings",
-     "cmd": "chartAdvancedSettings",
-     "label": "Advanced settings",
-     "enabled": true,
-     "x": 710,
-     "y": 43,
-     "w": 140,
-     "h": 32
-    }
-   ],
-   "combos": [
-    {
-     "id": "sel-chart-type",
-     "label": "Chart type",
-     "w": 80
-    },
-    {
-     "id": "sel-chart-wrapping",
-     "label": "Wrapping",
-     "w": 90
-    },
-    {
-     "id": "sel-chart-width",
-     "label": "Width",
-     "w": 80
-    },
-    {
-     "id": "sel-chart-height",
-     "label": "Height",
-     "w": 80
-    }
-   ]
   }
  },
  "surfaces": {
   "menu-file": {
    "buttons": [
     {
-     "id": null,
-     "label": "Back",
+     "id": "file-open",
+     "label": "Open",
      "enabled": true
     },
     {
-     "id": "new",
-     "label": "Create New",
-     "enabled": true
-    },
-    {
-     "id": "open",
-     "label": "Open Recent",
-     "enabled": true
-    },
-    {
-     "id": null,
-     "label": "Browse Files",
-     "enabled": true
-    },
-    {
-     "id": null,
+     "id": "file-save",
      "label": "Save",
-     "enabled": true
-    },
-    {
-     "id": null,
-     "label": "Save Copy as...",
-     "enabled": true
-    },
-    {
-     "id": null,
-     "label": "Save as...",
-     "enabled": true
-    },
-    {
-     "id": "btn-export",
-     "label": "Download as...",
-     "enabled": true
-    },
-    {
-     "id": null,
-     "label": "Export Wizard...",
-     "enabled": true
-    },
-    {
-     "id": null,
-     "label": "Print",
-     "enabled": true
-    },
-    {
-     "id": null,
-     "label": "Print with Preview",
-     "enabled": true
-    },
-    {
-     "id": "fileinfo",
-     "label": "Document Info...",
-     "enabled": true
-    },
-    {
-     "id": null,
-     "label": "Access Rights...",
-     "enabled": true
-    },
-    {
-     "id": "fileprotect",
-     "label": "Protect Document",
-     "enabled": true
-    },
-    {
-     "id": null,
-     "label": "Share...",
-     "enabled": true
-    },
-    {
-     "id": null,
-     "label": "Version History...",
-     "enabled": true
-    },
-    {
-     "id": "filesettings",
-     "label": "Advanced Settings...",
-     "enabled": true
-    },
-    {
-     "id": null,
-     "label": "Rename...",
-     "enabled": true
-    },
-    {
-     "id": "filehelp",
-     "label": "Help...",
-     "enabled": true
-    },
-    {
-     "id": null,
-     "label": "External Help",
-     "enabled": true
-    },
-    {
-     "id": "filesuggest",
-     "label": "Suggest Feature",
-     "enabled": true
-    },
-    {
-     "id": null,
-     "label": "Go to Documents",
-     "enabled": true
-    },
-    {
-     "id": null,
-     "label": "Close Editor",
      "enabled": true
     }
    ]
@@ -2094,70 +1927,40 @@
   "statusbar": {
    "buttons": [
     {
-     "id": null,
-     "enabled": false,
-     "x": 10
-    },
-    {
-     "id": null,
-     "enabled": false,
-     "x": 125
-    },
-    {
-     "id": null,
+     "id": "status-words",
+     "label": "Wörter zählen",
      "enabled": true,
-     "x": 192
+     "x": 88
     },
     {
-     "id": null,
+     "id": "status-btn-multiple-pages",
+     "label": "Mehrere Seiten",
      "enabled": true,
-     "x": 249
+     "x": 1248
     },
     {
-     "id": "sb-lang",
-     "label": "English (United States)",
-     "enabled": true,
-     "x": 322
-    },
-    {
-     "id": null,
-     "enabled": true,
-     "x": 525
-    },
-    {
-     "id": null,
-     "enabled": true,
-     "x": 593
-    },
-    {
-     "id": null,
-     "enabled": true,
-     "x": 661
-    },
-    {
-     "id": null,
-     "enabled": true,
-     "x": 1103
-    },
-    {
-     "id": null,
-     "enabled": true,
-     "x": 1160
-    },
-    {
-     "id": null,
-     "enabled": true,
-     "x": 1217
-    },
-    {
-     "id": null,
+     "id": "status-fit-page",
+     "label": "Seite einpassen",
      "enabled": true,
      "x": 1274
     },
     {
-     "id": null,
+     "id": "status-fit-width",
+     "label": "An Breite anpassen",
      "enabled": true,
-     "x": 1377
+     "x": 1300
+    },
+    {
+     "id": "status-zoom-out",
+     "label": "Verkleinern",
+     "enabled": true,
+     "x": 1326
+    },
+    {
+     "id": "status-zoom-in",
+     "label": "Vergrößern",
+     "enabled": true,
+     "x": 1410
     }
    ],
    "combos": []

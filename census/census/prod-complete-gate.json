@@ -1,0 +1,130 @@
+{
+ "probe": "wo-complete-gate X11-AUDIT prod legs",
+ "prodUrl": "http://192.168.42.42:8082/word/",
+ "startedAt": "2026-12-28T18:39:04.220Z",
+ "results": {
+  "prodOdt": {
+   "verdict": "PROD-ODT-OK",
+   "status": "ready",
+   "modelBytes": 15626,
+   "typedTextCarried": true,
+   "canvas": {
+    "ok": true,
+    "nonWhitePx": 10369,
+    "w": 793,
+    "h": 1123
+   },
+   "pageErrors": 0,
+   "pageErrorsAll": [],
+   "fixture": {
+    "name": "wo-x11-fixture.odt",
+    "bytes": 2295,
+    "source": "wo-odt-saved-control-pure-reload.odt"
+   }
+  }
+ },
+ "flips": [
+  {
+   "row": "page.a3",
+   "acts": [
+    "tab layout:true",
+    "click #page-size",
+    "click .ps-btn[data-size=\"A3\"]"
+   ],
+   "mutated": true,
+   "savedName": "wo-x11-flip-page.a3.odt",
+   "savedBytes": 1708,
+   "changedPaths": [
+    "raw_sect_pr"
+   ],
+   "lostPaths": [
+    "raw_sect_pr: pre-save \"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6 → reloaded null"
+   ],
+   "reloadedParse": false,
+   "reloadedBytes": 9955,
+   "status": {
+    "post": "pageSize ok (A3)",
+    "reload": "ready"
+   },
+   "deployedSha": "fa1d3a44",
+   "deployedBuiltAt": "2026-12-26",
+   "verdict": "PROD-FLIP-STALE page.a3 fa1d3a44"
+  },
+  {
+   "row": "page.custom-margins",
+   "acts": [
+    "tab layout:true",
+    "click #page-margins",
+    "click .ps-btn[data-margin=\"0.5 in\"]",
+    "click #page-margins-dialog",
+    "type '3.00' into #margins-top",
+    "type '4.00' into #margins-left",
+    "click #dialog-ok"
+   ],
+   "mutated": true,
+   "savedName": "wo-x11-flip-page.custom-margins.odt",
+   "savedBytes": 1708,
+   "changedPaths": [
+    "raw_sect_pr"
+   ],
+   "lostPaths": [
+    "raw_sect_pr: pre-save \"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6 → reloaded null"
+   ],
+   "reloadedParse": false,
+   "reloadedBytes": 9955,
+   "status": {
+    "post": "marginsDialog ok (595 × 842 pt, margins 3 1.27 4 1.27 cm, gutter 0.00 cm)",
+    "reload": "ready"
+   },
+   "deployedSha": "fa1d3a44",
+   "deployedBuiltAt": "2026-12-26",
+   "verdict": "PROD-FLIP-STALE page.custom-margins fa1d3a44"
+  },
+  {
+   "row": "page.us-letter",
+   "acts": [
+    "tab layout:true",
+    "click #page-size",
+    "click .ps-btn[data-size=\"Letter\"]"
+   ],
+   "mutated": true,
+   "savedName": "wo-x11-flip-page.us-letter.odt",
+   "savedBytes": 1708,
+   "changedPaths": [
+    "raw_sect_pr"
+   ],
+   "lostPaths": [
+    "raw_sect_pr: pre-save \"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6 → reloaded null"
+   ],
+   "reloadedParse": false,
+   "reloadedBytes": 9955,
+   "status": {
+    "post": "pageSize ok (Letter)",
+    "reload": "ready"
+   },
+   "deployedSha": "fa1d3a44",
+   "deployedBuiltAt": "2026-12-26",
+   "verdict": "PROD-FLIP-STALE page.us-letter fa1d3a44"
+  }
+ ],
+ "deployed": {
+  "buildInfoStatus": 200,
+  "sha": "fa1d3a44",
+  "builtAt": "2026-12-26",
+  "wasm": "wo-ribbon-leptos-1c20bbbdb12d360_bg.wasm",
+  "indexStatus": 200,
+  "flipsCarriedByDeployed": [
+   {
+    "commit": "d2c517538",
+    "ancestor": false
+   },
+   {
+    "commit": "e5a7261a3",
+    "ancestor": false
+   }
+  ]
+ },
+ "finishedAt": "2026-12-28T18:39:17.781Z",
+ "ms": 13561,
+ "pageErrorsTotal": 0
+}

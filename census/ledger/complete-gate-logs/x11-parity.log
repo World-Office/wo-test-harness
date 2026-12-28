@@ -1,0 +1,822 @@
+2026-12-28T18:48:27.321139Z  INFO Starting trunk 0.22.2
+2026-12-28T18:48:27.321706Z  INFO Found an update of trunk: 0.22.2 -> 0.22.3
+2026-12-28T18:48:27.453901Z  INFO starting build
+2026-12-28T18:48:27.454042Z  INFO node packages []
+warning: type `OpenField` is more private than the item `parser::parts::document::<impl OoxmlParser>::revision_span`
+   --> /home/weiss/git/World-Office/server/core/crates/wo-ooxml/src/parser/parts/document.rs:814:5
+    |
+814 | /     pub(crate) fn revision_span(
+815 | |         &self,
+816 | |         span: &roxmltree::Node,
+817 | |         xml: &str,
+...   |
+820 | |         fields: &mut Vec<DocxField>,
+821 | |     ) {
+    | |_____^ method `parser::parts::document::<impl OoxmlParser>::revision_span` is reachable at visibility `pub(crate)`
+    |
+note: but type `OpenField` is only usable at visibility `pub(self)`
+   --> /home/weiss/git/World-Office/server/core/crates/wo-ooxml/src/parser/parts/document.rs:34:1
+    |
+ 34 | struct OpenField {
+    | ^^^^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `OpenField` is more private than the item `parser::parts::document::<impl OoxmlParser>::inline_sdt`
+   --> /home/weiss/git/World-Office/server/core/crates/wo-ooxml/src/parser/parts/document.rs:882:5
+    |
+882 | /     pub(crate) fn inline_sdt(
+883 | |         &self,
+884 | |         sdt: &roxmltree::Node,
+885 | |         xml: &str,
+...   |
+888 | |         fields: &mut Vec<DocxField>,
+889 | |     ) {
+    | |_____^ method `parser::parts::document::<impl OoxmlParser>::inline_sdt` is reachable at visibility `pub(crate)`
+    |
+note: but type `OpenField` is only usable at visibility `pub(self)`
+   --> /home/weiss/git/World-Office/server/core/crates/wo-ooxml/src/parser/parts/document.rs:34:1
+    |
+ 34 | struct OpenField {
+    | ^^^^^^^^^^^^^^^^
+
+warning: `wo-ooxml` (lib) generated 2 warnings
+warning: unnecessary trailing semicolon
+    --> /home/weiss/git/World-Office/server/core/crates/wo-odf/src/parser.rs:1549:18
+     |
+1549 |                 };
+     |                  ^ help: remove this semicolon
+     |
+     = note: `#[warn(redundant_semicolons)]` (part of `#[warn(unused)]`) on by default
+
+warning: `wo-odf` (lib) generated 1 warning
+warning: function `epoch_to_parts` is never used
+   --> /home/weiss/git/World-Office/server/core/crates/wo-renderer-wasm/src/ops/fields.rs:286:4
+    |
+286 | fn epoch_to_parts(secs: i64) -> DateTimeParts {
+    |    ^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `CoEdit`, `Incoming`, and `self`
+  --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/converge.rs:20:21
+   |
+20 | use crate::coedit::{self, CoEdit, Incoming};
+   |                     ^^^^  ^^^^^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated method `web_sys::RequestInit::headers`: Use `set_headers()` instead.
+   --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/docclient.rs:175:14
+    |
+175 |         init.headers(&headers.into());
+    |              ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: `wo-renderer-wasm` (lib) generated 1 warning
+warning: `wo-editor-shell` (lib) generated 2 warnings (run `cargo fix --lib -p wo-editor-shell` to apply 1 suggestion)
+warning: unused doc comment
+  --> src/ribbon/ops/clipboard.rs:78:1
+   |
+78 | / /// The honest `Err` text (lib.rs prefixes `"<command> failed — "`: it must not start with the
+79 | | /// command name itself).
+   | |_------------------------^
+   |   |
+   |   rustdoc does not generate documentation for macro invocations
+   |
+   = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+   = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Doc`
+  --> src/ribbon/ops/find_replace.rs:22:29
+   |
+22 | use crate::ribbon::engine::{Doc, SearchMatch};
+   |                             ^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused doc comment
+  --> src/ribbon/sidebar.rs:59:1
+   |
+59 | / /// The panel's open state, shared with the rail's active highlight and the host page
+60 | | /// (`window.woToggleSidebar`, so the host / a gate can open it). One global — a single
+61 | | /// document editor has one left panel.
+   | |_--------------------------------------^
+   |   |
+   |   rustdoc does not generate documentation for macro invocations
+   |
+   = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: unused doc comment
+   --> src/ribbon/sidebar.rs:289:1
+    |
+289 | / /// A tick counter every DOM zoom write bumps (`ops::view::write_dom_zoom`). The rulers redraw
+290 | | /// off it and the status bar's % reads it — a plain signal, so neither depends on the view
+291 | | /// panel's mount order. Created on first use from inside the reactive tree.
+    | |_---------------------------------------------------------------------------^
+    |   |
+    |   rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: use of deprecated method `web_sys::CanvasRenderingContext2d::set_stroke_style`
+   --> src/ribbon/sidebar.rs:126:21
+    |
+126 |         let _ = ctx.set_stroke_style(&"#8c8c8c".into());
+    |                     ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: unused variable: `command`
+   --> src/ribbon/ops/shapes.rs:390:24
+    |
+390 | fn distribute(ui: &Ui, command: &str) -> Result<String, String> {
+    |                        ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_command`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> src/ribbon/ops/coedit.rs:246:17
+    |
+246 |         let mut st = state.borrow_mut();
+    |             ----^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `on_pos`
+   --> src/ribbon/ops/paragraph.rs:546:9
+    |
+546 |     let on_pos = move |e: web_sys::Event| pos.set(event_target_value(&e));
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_on_pos`
+
+warning: unused variable: `ui`
+   --> src/ribbon/ops/find_replace.rs:400:14
+    |
+400 | pub fn Panel(ui: Ui) -> impl IntoView {
+    |              ^^ help: if this is intentional, prefix it with an underscore: `_ui`
+
+warning: unused variable: `ui`
+   --> src/ribbon/ops/hyphenation.rs:156:14
+    |
+156 | pub fn Panel(ui: Ui) -> impl IntoView {
+    |              ^^ help: if this is intentional, prefix it with an underscore: `_ui`
+
+warning: constant `FIXTURE_DOCX` is never used
+  --> src/lib.rs:31:18
+   |
+31 | pub(crate) const FIXTURE_DOCX: &[u8] = include_bytes!("../tests/fixture/rich-fixture.docx");
+   |                  ^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `set_app_handle` is never used
+  --> src/lib.rs:74:15
+   |
+74 | pub(crate) fn set_app_handle(h: u32) {
+   |               ^^^^^^^^^^^^^^
+
+warning: function `menu_height` is never used
+   --> src/ribbon/context_menu.rs:446:8
+    |
+446 | pub fn menu_height() -> f64 {
+    |        ^^^^^^^^^^^
+
+warning: function `is_open` is never used
+   --> src/ribbon/dialog.rs:117:8
+    |
+117 | pub fn is_open(id: &str) -> bool {
+    |        ^^^^^^^
+
+warning: function `owns` is never used
+  --> src/ribbon/ops/ai.rs:64:4
+   |
+64 | fn owns(command: &str) -> bool {
+   |    ^^^^
+
+warning: function `test_ui` is never used
+   --> src/ribbon/ops/ai.rs:403:8
+    |
+403 |     fn test_ui() -> Ui {
+    |        ^^^^^^^
+
+warning: field `version` is never read
+   --> src/ribbon/ops/tools.rs:210:5
+    |
+204 | struct PluginPanel {
+    |        ----------- field in this struct
+...
+210 |     version: RwSignal<u64>,
+    |     ^^^^^^^
+
+warning: function `panel_open` is never used
+  --> src/ribbon/sidebar.rs:67:8
+   |
+67 | pub fn panel_open() -> bool {
+   |        ^^^^^^^^^^
+
+warning: `wo-ribbon-leptos` (lib) generated 18 warnings (run `cargo fix --lib -p wo-ribbon-leptos` to apply 6 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.10s
+2026-12-28T18:48:37.063979Z  INFO applying new distribution
+2026-12-28T18:48:37.064367Z  INFO success
+build-editor-wasm: staged wasm ribbon-leptos in /tmp/tmp.8o97khJtpA/word (12 files)
+2026-12-28T18:48:37.116010Z  INFO Starting trunk 0.22.2
+2026-12-28T18:48:37.116517Z  INFO Found an update of trunk: 0.22.2 -> 0.22.3
+2026-12-28T18:48:37.223699Z  INFO starting build
+2026-12-28T18:48:37.223805Z  INFO node packages []
+warning: type `OpenField` is more private than the item `parser::parts::document::<impl OoxmlParser>::revision_span`
+   --> /home/weiss/git/World-Office/server/core/crates/wo-ooxml/src/parser/parts/document.rs:814:5
+    |
+814 | /     pub(crate) fn revision_span(
+815 | |         &self,
+816 | |         span: &roxmltree::Node,
+817 | |         xml: &str,
+...   |
+820 | |         fields: &mut Vec<DocxField>,
+821 | |     ) {
+    | |_____^ method `parser::parts::document::<impl OoxmlParser>::revision_span` is reachable at visibility `pub(crate)`
+    |
+note: but type `OpenField` is only usable at visibility `pub(self)`
+   --> /home/weiss/git/World-Office/server/core/crates/wo-ooxml/src/parser/parts/document.rs:34:1
+    |
+ 34 | struct OpenField {
+    | ^^^^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `OpenField` is more private than the item `parser::parts::document::<impl OoxmlParser>::inline_sdt`
+   --> /home/weiss/git/World-Office/server/core/crates/wo-ooxml/src/parser/parts/document.rs:882:5
+    |
+882 | /     pub(crate) fn inline_sdt(
+883 | |         &self,
+884 | |         sdt: &roxmltree::Node,
+885 | |         xml: &str,
+...   |
+888 | |         fields: &mut Vec<DocxField>,
+889 | |     ) {
+    | |_____^ method `parser::parts::document::<impl OoxmlParser>::inline_sdt` is reachable at visibility `pub(crate)`
+    |
+note: but type `OpenField` is only usable at visibility `pub(self)`
+   --> /home/weiss/git/World-Office/server/core/crates/wo-ooxml/src/parser/parts/document.rs:34:1
+    |
+ 34 | struct OpenField {
+    | ^^^^^^^^^^^^^^^^
+
+warning: `wo-ooxml` (lib) generated 2 warnings
+warning: unnecessary trailing semicolon
+    --> /home/weiss/git/World-Office/server/core/crates/wo-odf/src/parser.rs:1549:18
+     |
+1549 |                 };
+     |                  ^ help: remove this semicolon
+     |
+     = note: `#[warn(redundant_semicolons)]` (part of `#[warn(unused)]`) on by default
+
+warning: `wo-odf` (lib) generated 1 warning
+warning: unused imports: `CoEdit`, `Incoming`, and `self`
+  --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/converge.rs:20:21
+   |
+20 | use crate::coedit::{self, CoEdit, Incoming};
+   |                     ^^^^  ^^^^^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated method `web_sys::RequestInit::headers`: Use `set_headers()` instead.
+   --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/docclient.rs:175:14
+    |
+175 |         init.headers(&headers.into());
+    |              ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: `wo-editor-shell` (lib) generated 2 warnings (run `cargo fix --lib -p wo-editor-shell` to apply 1 suggestion)
+warning: unused doc comment
+   --> src/ops.rs:727:5
+    |
+727 |       /// The anchor cell's current flag (toggles read the REAL state, then flip it).
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+728 | /     let is_on = |field: &str| -> bool {
+729 | |         let (r, c) = ctx.active.get_untracked();
+730 | |         ctx.doc.with_untracked(|d| {
+731 | |             d.sheets
+...   |
+742 | |         })
+743 | |     };
+    | |______- rustdoc does not generate documentation for statements
+    |
+    = help: use `//` for a plain comment
+    = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused doc comment
+   --> src/ops.rs:744:5
+    |
+744 | /     /// Apply ONE style field across the selection: the engine's `SetStyle` merges per-field
+745 | |     /// but only touches EXISTING cells, so this first creates the empty cells the selection
+746 | |     /// names — a style command on an empty cell is a real change, never a silent no-op.
+    | |________________________________________________________________________________________^
+747 | /     let style_field = |name: &str, set: &dyn Fn(&mut CellStyle)| -> Result<String, String> {
+748 | |         let mut st = CellStyle::default();
+749 | |         set(&mut st);
+750 | |         let range = ctx.target_range();
+...   |
+770 | |         Ok(format!("{name} on {label}"))
+771 | |     };
+    | |______- rustdoc does not generate documentation for statements
+    |
+    = help: use `//` for a plain comment
+
+warning: unused import: `wo_editor_shell::command_bus::Command`
+  --> src/probe.rs:23:5
+   |
+23 | use wo_editor_shell::command_bus::Command;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `wo_formula::ast::CellValue`
+  --> src/raster.rs:14:5
+   |
+14 | use wo_formula::ast::CellValue;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `paint`
+  --> src/lib.rs:41:31
+   |
+41 | use wo_editor_shell::canvas::{paint, CanvasPageView, PagePixels};
+   |                               ^^^^^
+
+warning: unused variable: `count`
+   --> src/lib.rs:604:10
+    |
+604 |       let (count, names) = ctx.doc.with_untracked(|d| {
+    |            ^^^^^
+...
+614 | /     view! {
+615 | |         <div class="sheettabs">
+616 | |             <span class="sheettabs-label">Sheets ({count}):</span>
+617 | |             <For
+...   |
+666 | |         </div>
+667 | |     }
+    | |_____- you might have meant to use string interpolation in this string literal
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+help: string interpolation only works in `format!` invocations
+    |
+614 ~     format!(view! {
+615 |         <div class="sheettabs">
+...
+666 |         </div>
+667 ~     })
+    |
+help: if this is intentional, prefix it with an underscore
+    |
+604 |     let (_count, names) = ctx.doc.with_untracked(|d| {
+    |          +
+
+warning: unused variable: `replaced`
+   --> src/charts.rs:226:9
+    |
+226 |     let replaced = ctx
+    |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_replaced`
+
+warning: unused variable: `i`
+   --> src/xlsx.rs:217:10
+    |
+217 |     for (i, xs) in xw.sheets.iter().enumerate() {
+    |          ^ help: if this is intentional, prefix it with an underscore: `_i`
+
+warning: unused variable: `shared`
+   --> src/xlsx.rs:289:31
+    |
+289 | fn engine_value(x: &XlsxCell, shared: &[String]) -> Result<CellValue, String> {
+    |                               ^^^^^^ help: if this is intentional, prefix it with an underscore: `_shared`
+
+warning: unused variable: `x0`
+   --> src/raster.rs:702:17
+    |
+702 |             let x0 = head_w + (c as f64 * COL_W * sx).round() as i64;
+    |                 ^^ help: if this is intentional, prefix it with an underscore: `_x0`
+
+warning: value assigned to `rest` is never read
+  --> src/xlsx.rs:34:20
+   |
+34 |     let mut rest = r;
+   |                    ^ this value is reassigned later and never used
+...
+52 |     rest = &r[letters..];
+   |     -------------------- `rest` is overwritten here before the previous value is read
+   |
+   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `bar_control_id` is never used
+    --> src/ops.rs:2505:8
+     |
+2505 | pub fn bar_control_id(spec_id: &str) -> String {
+     |        ^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `CONTEXTUAL_TAB` is never used
+    --> src/ops.rs:2518:11
+     |
+2518 | pub const CONTEXTUAL_TAB: &str = "datatable";
+     |           ^^^^^^^^^^^^^^
+
+warning: function `all_modules` is never used
+    --> src/ops.rs:2764:8
+     |
+2764 | pub fn all_modules() -> Vec<OpModule<'static, AppCtx>> {
+     |        ^^^^^^^^^^^
+
+warning: `wo-sheet-leptos` (lib) generated 14 warnings (run `cargo fix --lib -p wo-sheet-leptos` to apply 8 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.27s
+2026-12-28T18:48:41.505226Z  INFO applying new distribution
+2026-12-28T18:48:41.505471Z  INFO success
+build-editor-wasm: staged wasm sheet-leptos in /tmp/tmp.8o97khJtpA/sheet (3 files)
+2026-12-28T18:48:41.637242Z  INFO Starting trunk 0.22.2
+2026-12-28T18:48:41.637957Z  INFO Found an update of trunk: 0.22.2 -> 0.22.3
+2026-12-28T18:48:41.747111Z  INFO starting build
+2026-12-28T18:48:41.747223Z  INFO node packages []
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling version_check v0.9.5
+   Compiling memchr v2.8.3
+   Compiling semver v1.0.28
+   Compiling thiserror v2.0.21
+   Compiling pin-project-lite v0.2.19
+   Compiling wasm-bindgen-shared v0.2.130
+   Compiling serde_core v1.0.229
+   Compiling cfg-if v1.0.5
+   Compiling futures-core v0.3.34
+   Compiling rustversion v1.0.23
+   Compiling futures-sink v0.3.34
+   Compiling serde v1.0.229
+   Compiling futures-task v0.3.34
+   Compiling rustc_version v0.4.1
+   Compiling futures-channel v0.3.34
+   Compiling slab v0.4.12
+   Compiling futures-io v0.3.34
+   Compiling bumpalo v3.20.4
+   Compiling stable_deref_trait v1.2.1
+   Compiling unicode-segmentation v1.13.3
+   Compiling zmij v1.0.23
+   Compiling proc-macro2-diagnostics v0.11.0
+   Compiling utf_types v1.0.0
+   Compiling writeable v0.6.4
+   Compiling serde_json v1.0.154
+   Compiling equivalent v1.0.3
+   Compiling litemap v0.8.3
+   Compiling hashbrown v0.17.2
+   Compiling itoa v1.0.19
+   Compiling generic-array v0.14.7
+   Compiling convert_case v0.11.0
+   Compiling utf8_iter v1.1.0
+   Compiling wasm-bindgen v0.2.130
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling icu_normalizer_data v2.4.0
+   Compiling unicode-xid v0.2.6
+   Compiling anyhow v1.0.105
+   Compiling icu_properties_data v2.4.0
+   Compiling smallvec v1.16.6
+   Compiling or_poisoned v0.1.0
+   Compiling paste v1.0.15
+   Compiling const_format_proc_macros v0.2.37
+   Compiling proc-macro-utils v0.10.0
+   Compiling slotmap v1.1.1
+   Compiling throw_error v0.3.1
+   Compiling event-listener v5.4.2
+   Compiling rstml v0.13.1
+   Compiling camino v1.2.6
+   Compiling konst_macro_rules v0.2.19
+   Compiling typenum v1.20.1
+   Compiling indexmap v2.14.2
+   Compiling event-listener-strategy v0.5.4
+   Compiling konst v0.2.20
+   Compiling server_fn_macro v0.8.12
+   Compiling reactive_graph v0.2.16
+   Compiling send_wrapper v0.6.0
+   Compiling async-lock v3.5.0
+   Compiling rustc-hash v2.1.4
+   Compiling percent-encoding v2.3.2
+   Compiling xxhash-rust v0.8.21
+   Compiling const_format v0.2.37
+   Compiling libc v0.2.191
+   Compiling either v1.19.0
+   Compiling thiserror v1.0.69
+   Compiling guardian v1.3.0
+   Compiling itertools v0.14.0
+   Compiling manyhow-macros v0.14.1
+   Compiling tachys v0.2.19
+   Compiling prettyplease v0.3.0
+   Compiling getrandom v0.4.3
+   Compiling winnow v1.0.5
+   Compiling bytes v1.12.2
+   Compiling crc32fast v1.5.6
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling http v1.6.0
+   Compiling form_urlencoded v1.2.3
+   Compiling either_of v0.1.9
+   Compiling server_fn v0.8.13
+   Compiling aho-corasick v1.1.5
+   Compiling next_tuple v0.1.0
+   Compiling html-escape v0.2.15
+   Compiling erased v0.1.2
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling collection_literals v1.0.3
+   Compiling simd-adler32 v0.3.10
+   Compiling synstructure v0.14.0
+   Compiling wasm-bindgen-macro-support v0.2.130
+   Compiling manyhow v0.14.1
+   Compiling const_str_slice_concat v0.1.0
+   Compiling serde_spanned v1.1.3
+   Compiling cpufeatures v0.2.17
+   Compiling same-file v1.0.6
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling interpolator v0.5.0
+   Compiling drain_filter_polyfill v0.1.3
+   Compiling regex-syntax v0.8.12
+   Compiling thiserror-impl v1.0.69
+   Compiling reactive_stores_macro v0.4.4
+   Compiling convert_case v0.6.0
+   Compiling typed-builder-macro v0.23.2
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling futures-macro v0.3.34
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling futures-util v0.3.34
+   Compiling derive-where v1.7.0
+   Compiling quote-use-macros v0.9.0
+   Compiling pin-project-internal v1.2.0
+   Compiling quote-use v0.9.0
+   Compiling async-trait v0.1.92
+   Compiling zerofrom v0.1.8
+   Compiling attribute-derive-macro v0.11.0
+   Compiling regex-automata v0.4.19
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling server_fn_macro_default v0.8.6
+   Compiling pin-project v1.2.0
+   Compiling walkdir v2.5.1
+   Compiling sha2 v0.10.9
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_locale_core v2.4.0
+   Compiling leptos_macro v0.8.20
+   Compiling const-str v1.1.0
+   Compiling base64 v0.22.1
+   Compiling pathdiff v0.2.3
+   Compiling base16 v0.2.1
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.9.1
+   Compiling icu_provider v2.4.0
+   Compiling wasm_split_macros v0.2.2
+   Compiling leptos_hot_reload v0.8.7
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling futures-executor v0.3.34
+   Compiling oco_ref v0.2.1
+   Compiling futures v0.3.34
+   Compiling hydration_context v0.3.2
+   Compiling wasm-bindgen-macro v0.2.130
+   Compiling serde_qs v0.15.0
+   Compiling regex v1.13.2
+   Compiling codee v0.3.5
+   Compiling config v0.15.27
+   Compiling attribute-derive v0.11.0
+   Compiling uuid v1.29.3
+   Compiling typed-builder v0.23.2
+   Compiling idna_adapter v1.2.2
+   Compiling convert_case_extras v0.2.0
+   Compiling leptos v0.8.23
+   Compiling idna v1.1.0
+   Compiling log v0.4.35
+   Compiling zip v2.6.1
+   Compiling async-once-cell v0.5.4
+   Compiling zopfli v0.8.4
+   Compiling leptos_config v0.8.10
+   Compiling flate2 v1.1.11
+   Compiling url v2.5.9
+   Compiling wasm_split_helpers v0.2.3
+   Compiling js-sys v0.3.107
+   Compiling wo-common v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-common)
+   Compiling roxmltree v0.20.0
+   Compiling console_error_panic_hook v0.1.7
+   Compiling wo-ooxml v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-ooxml)
+warning: type `OpenField` is more private than the item `parser::parts::document::<impl OoxmlParser>::revision_span`
+   --> /home/weiss/git/World-Office/server/core/crates/wo-ooxml/src/parser/parts/document.rs:814:5
+    |
+814 | /     pub(crate) fn revision_span(
+815 | |         &self,
+816 | |         span: &roxmltree::Node,
+817 | |         xml: &str,
+...   |
+820 | |         fields: &mut Vec<DocxField>,
+821 | |     ) {
+    | |_____^ method `parser::parts::document::<impl OoxmlParser>::revision_span` is reachable at visibility `pub(crate)`
+    |
+note: but type `OpenField` is only usable at visibility `pub(self)`
+   --> /home/weiss/git/World-Office/server/core/crates/wo-ooxml/src/parser/parts/document.rs:34:1
+    |
+ 34 | struct OpenField {
+    | ^^^^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `OpenField` is more private than the item `parser::parts::document::<impl OoxmlParser>::inline_sdt`
+   --> /home/weiss/git/World-Office/server/core/crates/wo-ooxml/src/parser/parts/document.rs:882:5
+    |
+882 | /     pub(crate) fn inline_sdt(
+883 | |         &self,
+884 | |         sdt: &roxmltree::Node,
+885 | |         xml: &str,
+...   |
+888 | |         fields: &mut Vec<DocxField>,
+889 | |     ) {
+    | |_____^ method `parser::parts::document::<impl OoxmlParser>::inline_sdt` is reachable at visibility `pub(crate)`
+    |
+note: but type `OpenField` is only usable at visibility `pub(self)`
+   --> /home/weiss/git/World-Office/server/core/crates/wo-ooxml/src/parser/parts/document.rs:34:1
+    |
+ 34 | struct OpenField {
+    | ^^^^^^^^^^^^^^^^
+
+   Compiling wasm-bindgen-futures v0.4.80
+   Compiling web-sys v0.3.107
+   Compiling any_spawner v0.3.0
+   Compiling gloo-utils v0.2.0
+   Compiling gloo-net v0.6.0
+   Compiling reactive_stores v0.4.4
+   Compiling wasm-streams v0.5.0
+warning: `wo-ooxml` (lib) generated 2 warnings
+   Compiling leptos_dom v0.8.8
+   Compiling leptos_server v0.8.8
+   Compiling wo-editor-shell v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-editor-shell)
+warning: unused imports: `CoEdit`, `Incoming`, and `self`
+  --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/converge.rs:20:21
+   |
+20 | use crate::coedit::{self, CoEdit, Incoming};
+   |                     ^^^^  ^^^^^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated method `web_sys::RequestInit::headers`: Use `set_headers()` instead.
+   --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/docclient.rs:175:14
+    |
+175 |         init.headers(&headers.into());
+    |              ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: `wo-editor-shell` (lib) generated 2 warnings (run `cargo fix --lib -p wo-editor-shell` to apply 1 suggestion)
+   Compiling wo-presentation-leptos v0.1.0 (/home/weiss/git/World-Office/server/apps/web/apps/presentation-leptos)
+warning: function `bar_control_id` is never used
+    --> src/ops.rs:2694:8
+     |
+2694 | pub fn bar_control_id(spec_id: &str) -> String {
+     |        ^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `wo-presentation-leptos` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 57.50s
+2026-12-28T18:49:41.658039Z  INFO applying new distribution
+2026-12-28T18:49:41.661041Z  INFO success
+build-editor-wasm: staged wasm presentation-leptos in /tmp/tmp.8o97khJtpA/slide (3 files)
+2026-12-28T18:49:41.749044Z  INFO Starting trunk 0.22.2
+2026-12-28T18:49:41.749746Z  INFO Found an update of trunk: 0.22.2 -> 0.22.3
+2026-12-28T18:49:41.859539Z  INFO starting build
+2026-12-28T18:49:41.859638Z  INFO node packages []
+warning: unused imports: `CoEdit`, `Incoming`, and `self`
+  --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/converge.rs:20:21
+   |
+20 | use crate::coedit::{self, CoEdit, Incoming};
+   |                     ^^^^  ^^^^^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated method `web_sys::RequestInit::headers`: Use `set_headers()` instead.
+   --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/docclient.rs:175:14
+    |
+175 |         init.headers(&headers.into());
+    |              ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: `wo-editor-shell` (lib) generated 2 warnings (run `cargo fix --lib -p wo-editor-shell` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.31s
+2026-12-28T18:49:43.711725Z  INFO applying new distribution
+2026-12-28T18:49:43.711910Z  INFO success
+build-editor-wasm: staged wasm visio-leptos in /tmp/tmp.8o97khJtpA/diagram (3 files)
+2026-12-28T18:49:43.768808Z  INFO Starting trunk 0.22.2
+2026-12-28T18:49:43.769441Z  INFO Found an update of trunk: 0.22.2 -> 0.22.3
+2026-12-28T18:49:43.895820Z  INFO starting build
+2026-12-28T18:49:43.895930Z  INFO node packages []
+   Compiling wo-editor-shell v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-editor-shell)
+warning: unused imports: `CoEdit`, `Incoming`, and `self`
+  --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/converge.rs:20:21
+   |
+20 | use crate::coedit::{self, CoEdit, Incoming};
+   |                     ^^^^  ^^^^^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated method `web_sys::RequestInit::headers`: Use `set_headers()` instead.
+   --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/docclient.rs:175:14
+    |
+175 |         init.headers(&headers.into());
+    |              ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: `wo-editor-shell` (lib) generated 2 warnings (run `cargo fix --lib -p wo-editor-shell` to apply 1 suggestion)
+   Compiling wo-pdf-leptos v0.1.0 (/home/weiss/git/World-Office/server/apps/web/apps/pdf-leptos)
+warning: function `bar_control_id` is never used
+    --> src/ops.rs:1415:8
+     |
+1415 | pub fn bar_control_id(spec_id: &str) -> String {
+     |        ^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `BAR_COMMANDS_BEFORE_SPEC` is never used
+    --> src/ops.rs:1610:11
+     |
+1610 | pub const BAR_COMMANDS_BEFORE_SPEC: usize = 20;
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `wo-pdf-leptos` (lib) generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 10.66s
+2026-12-28T18:49:55.772568Z  INFO applying new distribution
+2026-12-28T18:49:55.772677Z  INFO success
+build-editor-wasm: staged wasm pdf-leptos in /tmp/tmp.8o97khJtpA/pdf (4 files)
+2026-12-28T18:49:55.825149Z  INFO Starting trunk 0.22.2
+2026-12-28T18:49:55.825646Z  INFO Found an update of trunk: 0.22.2 -> 0.22.3
+2026-12-28T18:49:55.919442Z  INFO starting build
+2026-12-28T18:49:55.919555Z  INFO node packages []
+warning: type `OpenField` is more private than the item `parser::parts::document::<impl OoxmlParser>::revision_span`
+   --> /home/weiss/git/World-Office/server/core/crates/wo-ooxml/src/parser/parts/document.rs:814:5
+    |
+814 | /     pub(crate) fn revision_span(
+815 | |         &self,
+816 | |         span: &roxmltree::Node,
+817 | |         xml: &str,
+...   |
+820 | |         fields: &mut Vec<DocxField>,
+821 | |     ) {
+    | |_____^ method `parser::parts::document::<impl OoxmlParser>::revision_span` is reachable at visibility `pub(crate)`
+    |
+note: but type `OpenField` is only usable at visibility `pub(self)`
+   --> /home/weiss/git/World-Office/server/core/crates/wo-ooxml/src/parser/parts/document.rs:34:1
+    |
+ 34 | struct OpenField {
+    | ^^^^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `OpenField` is more private than the item `parser::parts::document::<impl OoxmlParser>::inline_sdt`
+   --> /home/weiss/git/World-Office/server/core/crates/wo-ooxml/src/parser/parts/document.rs:882:5
+    |
+882 | /     pub(crate) fn inline_sdt(
+883 | |         &self,
+884 | |         sdt: &roxmltree::Node,
+885 | |         xml: &str,
+...   |
+888 | |         fields: &mut Vec<DocxField>,
+889 | |     ) {
+    | |_____^ method `parser::parts::document::<impl OoxmlParser>::inline_sdt` is reachable at visibility `pub(crate)`
+    |
+note: but type `OpenField` is only usable at visibility `pub(self)`
+   --> /home/weiss/git/World-Office/server/core/crates/wo-ooxml/src/parser/parts/document.rs:34:1
+    |
+ 34 | struct OpenField {
+    | ^^^^^^^^^^^^^^^^
+
+warning: `wo-ooxml` (lib) generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 0.07s
+2026-12-28T18:49:58.240640Z  INFO applying new distribution
+2026-12-28T18:49:58.240743Z  INFO success
+build-editor-wasm: staged wasm word-dom in /tmp/tmp.8o97khJtpA/word-dom (3 files)
+  ribbon-leptos: sweep rc=1 (probe/consistency problem — not a parity gap)
+  sheet-leptos: sweep rc=1 (probe/consistency problem — not a parity gap)
+  visio-leptos: sweep rc=1 (probe/consistency problem — not a parity gap)
+  pdf-leptos: sweep rc=1 (probe/consistency problem — not a parity gap)
+FLOW gui: OK
+FLOW table: OK
+PARITY ribbon-leptos controls=207 ok=160 err=1 dead=0 nodispatch=0 gaps=0
+PARITY sheet-leptos controls=99 ok=67 err=0 dead=0 nodispatch=0 gaps=1
+GAPS sheet-leptos: Insert:cmd-insert-table («insertTable — not wired yet — the worksheet-table object lay»)
+PARITY presentation-leptos controls=128 ok=65 err=0 dead=0 nodispatch=0 gaps=2
+GAPS presentation-leptos: Home:cmd-format-painter («formatPainter — formatPainter — a paint needs a source, then»); Insert:cmd-insert-icons («insertIcon — insertIcon — the icon library is an external se»)
+PARITY visio-leptos controls=29 ok=18 err=0 dead=0 nodispatch=1 gaps=1
+GAPS visio-leptos: View:cmd-toggle-editor-mode («toggleEditorMode — editor mode — this port has no flowchart »)
+PARITY pdf-leptos controls=40 ok=18 err=0 dead=0 nodispatch=14 gaps=0
+PARITY word-dom controls=35 ok=35 err=0 dead=0 nodispatch=0 gaps=0
+TOTAL gaps=4 across 6 editors (0 = full parity)

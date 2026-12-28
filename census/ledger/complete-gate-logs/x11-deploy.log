@@ -1,0 +1,6 @@
+PASS the deploy derives its set and refuses to guess (no silent fallback)
+  derived set: word sheet slide diagram pdf word-dom  (6 apps)
+PASS word-dom is in the verified set
+PASS the derived set equals staging's declared apps (6)
+PASS a seventh staged app is verified automatically (no deploy-script edit)
+DEPLOY-APPSET OK — the deployed-sha check derives its app set from staging, picks up new apps, and fails loudly rather than verifying less
