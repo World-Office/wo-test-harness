@@ -2624,3 +2624,47 @@ ledger. Numbers a gate can re-derive, all measured (never hand-tiered —
   L1 = 0, totals == scan, zero row regressions, `pdf.ribbon.leptos` ≥ L2
   carrying the fresh evidence. Standing checks green: coverage-check.py,
   test-no-parked.py, stale-evidence.check.py.
+
+## The sheet ribbon ledger — wo-app-sheet campaign (X8-PROBE + X8-LEDGER, 2026-12-28)
+
+The sheet-leptos ribbon census was re-walked on the merged dist and landed in
+the ledger. Numbers a gate can re-derive, all measured (never hand-tiered —
+`census/ledger/build.py`'s ribbon ladder decides):
+
+- **Fresh census** (`census/ledger/sheet-ribbon-leptos.json`, probe
+  `sheet-ribbon-leptos.test.mjs` + `ribbon-app-probes.cjs`, vendored spec
+  `ledger/specs/spreadsheet-ribbon.ts` sha `526c2823…` unchanged): **presence
+  67/67 spec controls (100%), 0 missing, 0 absent** (was 49/67), every
+  per-tab row fully present (home 28/28, insert 18/18, layout 11/11, formula
+  10/10 — the insert/layout spec-gated tabs MOUNT this time), 0 missing spec
+  tabs, ok-acks 57/89 (64%), 32 honest refusals (each names its boundary),
+  0 silent (was 1), 0 placement drift (was 33), 0 shared ids (was 1), **32
+  extra-live controls** — real live buttons (cmd-new/cmd-save, the export
+  verbs, sort/filter/group, the formula bar's function inserts…) with no
+  counterpart in the pinned spec, declared in findings[] (kind
+  `extra-live`), never hidden.
+- **Ladder outcome**: `sheet.ribbon.leptos` stays **L2** — full presence, but
+  ok-acks 64% and 32 extra-live controls, so the L4 ceiling (full presence +
+  full ok-acks + zero missing AND zero extra-live) is not reached; presence
+  AND ok-acks both ≥ 50% is the L2 floor, both met. The row carries the fresh
+  score string plus the re-vendored effect cohort's verdicts — the
+  effect-probe snapshot was re-vendored from
+  `/home/weiss/git/World-Office/server` (the campaign repo, recorded in the
+  artifact's `server_repo` field; `effect-probe.py --check` fails the build
+  on any drift): sheet cohort now **100 controls, 89 PROVED, 11 honest
+  refusals** (was 82/82) — the ten unwired insert-plane/trace-arrow commands
+  (table/shape/picture/link/icons/header/footer, trace-precedents/-dependents:
+  the bus refuses them by name with the revision unchanged) plus
+  Home:cmd-clear-format, the control the pinned-spec reshape RETIRED (its
+  honest record is the asserted absence in `woProbe("bar")` and BAR_SPEC).
+- **Campaign gate repo pin**: every wo-app-sheet ledger command runs with
+  `WO_SERVER_REPO=/home/weiss/git/World-Office/server` (build.py, the final
+  `effect-probe.py --check`; the legacy default server-leptos-port is NOT the
+  ledger's source). `census/ledger/test-no-parked.py`'s synthetic build
+  inherits that pin from the vendored snapshot's own `server_repo` field.
+- **Ledger floors after the merge** (x8-ledger-check.py): 544 rows, L0 = 0,
+  L1 = 0, totals == scan, all four `<app>.ribbon.leptos` rows present,
+  `sheet.ribbon.leptos` ≥ L2 carrying fresh (≥40-char) evidence quoting the
+  fresh present/67, and `pdf.ribbon.leptos` ≥ L2 (the X7 outcome stays
+  landed). Standing checks green: coverage-check.py, test-no-parked.py,
+  stale-evidence.check.py.
