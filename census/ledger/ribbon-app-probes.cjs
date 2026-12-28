@@ -235,15 +235,13 @@ const APPS = {
       'cmd-delete-annotation': ['place highlight 300 417'],
     },
   },
-  /* CM-PDF-VISIO: the visio port ships a full file/home/view/edit bar while
-   * its editor-common spec is still the minimal View-tab contract (the spec
-   * header says so). Needs NO alias: fit-page/fit-width match by id,
-   * export-svg/interface-theme/toggle-minimap by live dispatch, zoom-level /
-   * snap-to-grid by label. toggleEditorMode/toggleWordWrap and the three
-   * show-* checkboxes are deliberately NOT in the live bar (the ops.rs
-   * comment explains why: wordWrap is a dead store toggle, editor mode would
-   * reveal a surface the port doesn't ship) — honest missing-control
-   * findings, not papered over. */
+  /* CM-PDF-VISIO vendored the React parity spec; X10-RIBBON then rendered it:
+   * the merged bar ships the spec ids VERBATIM at the spec's own view tab
+   * (ops.rs BAR_SPEC — cmd-<spec-id> for all twelve, export-svg re-homed
+   * File → View), so the base walk's 5 missing + 1 placement are closed — no
+   * alias needed: the join matches by id. extraLive stays honestly counted
+   * (the bar grew 30 → 35; the five new spec controls mount, the 23
+   * spec-unclaimed survivors STAND — the pdf precedent). */
   visio: {
     key: 'visio',
     app: 'visio-leptos',
@@ -255,6 +253,18 @@ const APPS = {
     out: path.join(LEDGER_DIR, 'visio-ribbon-leptos.json'),
     test: 'visio-ribbon-leptos.test.mjs',
     ALIAS: {},
+    /* X10-PROBE (merged-dist re-walk, post X10-RIBBON + X10-ACTS): the file
+     * verbs drive LAST — cmd-new is the async docserver round-trip that
+     * REPLACES the in-memory diagram (the app's own gate/visio-ribbon.cjs
+     * drives 'cmd-export-png, cmd-save, cmd-new' last for the same reason),
+     * so every ack before it measures the sample deck, not a fresh open. */
+    DRIVE_LAST: ['file'],
+    /* chrome-hiding drives are walked back at once (the app's own gate does
+     * the same: the toolbar must stay visible for the tab clicks that
+     * follow, the status bar for the ack reads — both stay mounted under
+     * the app's .no-toolbar / .no-statusbar classes, but a visible walk is
+     * the honest one). */
+    CHROME_HIDING: ['cmd-show-toolbar', 'cmd-show-statusbar'],
   },
 };
 
