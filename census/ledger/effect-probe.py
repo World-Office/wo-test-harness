@@ -29,8 +29,11 @@ rows. Rows the cohorts did not measure keep their level.
            file is missing · exit 2 bad usage/unreadable
   --self-test: offline — validator trips + deterministic serialization
 
-Env: WO_SERVER_REPO — server-leptos-port checkout carrying the four apps'
-     gate/effect-results.json (default /home/weiss/git/World-Office/server-leptos-port)
+Env: WO_SERVER_REPO — server checkout carrying the four apps'
+     gate/effect-results.json (default /home/weiss/git/World-Office/server —
+     the merged main; measured 2026-12-28: server-leptos-port is the retired
+     X5-era branch whose cohorts stopped at 166 controls, so a default there
+     re-vendors a stale snapshot the floors refuse)
 Reads: $WO_SERVER_REPO/apps/web/apps/<app>-leptos/gate/effect-results.json
        ledger/effect-probe-results.json (--check)
 Writes: ledger/effect-probe-results.json (vendor mode only)
@@ -42,7 +45,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_SERVER_REPO = "/home/weiss/git/World-Office/server-leptos-port"
+DEFAULT_SERVER_REPO = "/home/weiss/git/World-Office/server"
 VENDOR = HERE / "effect-probe-results.json"
 
 # app -> (ledger feature row, server-relative results file). Measured pairing,
@@ -252,7 +255,7 @@ def main(argv):
         return check_vendor(repo, live_apps(repo))
     if not repo.is_dir():
         fail("server repo %s absent — set WO_SERVER_REPO or clone "
-             "server-leptos-port (the four effect-results.json files live there)"
+             "/home/weiss/git/World-Office/server (the four effect-results.json files live on merged main)"
              % repo)
     apps = live_apps(repo)
     doc = build_vendor(apps, repo)
