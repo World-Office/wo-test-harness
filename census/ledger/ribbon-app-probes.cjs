@@ -112,18 +112,15 @@ const APPS = {
     docQuery: 'sample.xlsx',
     out: path.join(LEDGER_DIR, 'sheet-ribbon-leptos.json'),
     test: 'sheet-ribbon-leptos.test.mjs',
-    /* declared renames the matching ladder cannot derive (spec id -> live
-     * cmd-<suffix>); everything else must match by command/id/label or be
-     * reported missing. Kept minimal ON PURPOSE: an alias here is a declared
-     * judgment call, an absent alias is an honest gap. */
-    ALIAS: {
-      'currency-format': 'currency',
-      'percent-format': 'percent',
-      'decimal-format': 'decimal-plus',
-      'conditional-formatting': 'cond-format',
-      'size': 'page-size', // spec layout "Size" select -> live page-size control
-      'func-sum': 'sum', // spec formula func-sum -> the live Σ Sum button (dispatch 'sum')
-    },
+    /* X8-PROBE (merged-dist re-walk): the merged bar renders the spec ids
+     * VERBATIM (cmd-<spec-id> — cmd-func-sum, cmd-currency-format, cmd-size,
+     * …), so every declared rename below is obsolete and now HARMFUL: the
+     * func-sum -> sum alias paired the spec's formula-tab Sum to the home
+     * tab's Σ button (a placement + shared finding the merged bar does not
+     * actually carry). Empty table, X7-PROBE's pdf precedent: the join
+     * matches by command (each dispatch is unique across the bar — no ack
+     * reuse) / id / label; anything left is an honest gap. */
+    ALIAS: {},
   },
   presentation: {
     key: 'presentation',

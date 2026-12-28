@@ -40,28 +40,33 @@
       {
         "name": "wasm app mounted (command bar + ready status)",
         "pass": true,
-        "detail": "ready — blank workbook: 1 sheet(s), 0 cell(s) — zoom 100%"
+        "detail": "ready — ?doc= bytes: 2 sheet(s), 25 cell(s) — zoom 100%"
       },
       {
         "name": "booted (sample.xlsx query)",
         "pass": true,
-        "detail": "ready — blank workbook: 1 sheet(s), 0 cell(s) — zoom 100%"
+        "detail": "ready — ?doc= bytes: 2 sheet(s), 25 cell(s) — zoom 100%"
       },
       {
         "name": "live ribbon captured (tabs + controls)",
         "pass": true,
-        "detail": "6 tabs / 82 controls"
+        "detail": "9 tabs / 99 controls"
+      },
+      {
+        "name": "state-dependent acks armed (app woSetup hook / own search boxes)",
+        "pass": true,
+        "detail": "0 armed: "
       },
       {
         "name": "controls driven (click -> status-line ack)",
         "pass": true,
-        "detail": "75 clicked / 51 ok / 23 refused / 1 silent"
+        "detail": "89 clicked / 57 ok / 32 refused / 0 silent"
       }
     ]
   },
   "boot": {
     "query": "?doc=sample.xlsx",
-    "status": "ready — blank workbook: 1 sheet(s), 0 cell(s) — zoom 100%"
+    "status": "ready — ?doc= bytes: 2 sheet(s), 25 cell(s) — zoom 100%"
   },
   "summary": {
     "specControls": 78,
@@ -71,18 +76,18 @@
       "insert",
       "layout"
     ],
-    "present": 49,
-    "absent": 18,
-    "shared": 1,
-    "placement": 33,
-    "presentPct": 73.1,
-    "liveControls": 82,
-    "extraLive": 34,
-    "clicked": 75,
-    "ackedOk": 51,
-    "refused": 23,
-    "silent": 1,
-    "ackOkPct": 68,
+    "present": 67,
+    "absent": 0,
+    "shared": 0,
+    "placement": 0,
+    "presentPct": 100,
+    "liveControls": 99,
+    "extraLive": 32,
+    "clicked": 89,
+    "ackedOk": 57,
+    "refused": 32,
+    "silent": 0,
+    "ackOkPct": 64,
     "missingSpecTabs": []
   },
   "perTab": [
@@ -93,8 +98,8 @@
       "gated": null,
       "specControls": 28,
       "scored": 28,
-      "present": 25,
-      "missing": 3,
+      "present": 28,
+      "missing": 0,
       "liveTab": "home"
     },
     {
@@ -104,9 +109,9 @@
       "gated": "ctx",
       "specControls": 18,
       "scored": 18,
-      "present": 10,
-      "missing": 8,
-      "liveTab": null
+      "present": 18,
+      "missing": 0,
+      "liveTab": "insert"
     },
     {
       "tab": "layout",
@@ -115,9 +120,9 @@
       "gated": "ctx",
       "specControls": 11,
       "scored": 11,
-      "present": 10,
-      "missing": 1,
-      "liveTab": null
+      "present": 11,
+      "missing": 0,
+      "liveTab": "layout"
     },
     {
       "tab": "formula",
@@ -126,9 +131,9 @@
       "gated": null,
       "specControls": 10,
       "scored": 10,
-      "present": 4,
-      "missing": 6,
-      "liveTab": null
+      "present": 10,
+      "missing": 0,
+      "liveTab": "formula"
     },
     {
       "tab": "datatable",
@@ -153,7 +158,7 @@
       "contextual": false,
       "live": "cmd-cut",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "home",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -169,7 +174,7 @@
       "contextual": false,
       "live": "cmd-copy",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "home",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -185,7 +190,7 @@
       "contextual": false,
       "live": "cmd-paste",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "home",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -199,13 +204,13 @@
       "type": "button",
       "command": "formatPainter",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-format-painter",
+      "matchBy": "command",
+      "liveTab": "home",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "home",
@@ -263,7 +268,7 @@
       "type": "button",
       "command": "strikethrough",
       "contextual": false,
-      "live": "cmd-strike",
+      "live": "cmd-strikethrough",
       "matchBy": "command",
       "liveTab": "home",
       "shared": null,
@@ -279,7 +284,7 @@
       "type": "button",
       "command": "increaseFontSize",
       "contextual": false,
-      "live": "cmd-font-plus",
+      "live": "cmd-increase-font-size",
       "matchBy": "command",
       "liveTab": "home",
       "shared": null,
@@ -295,7 +300,7 @@
       "type": "button",
       "command": "decreaseFontSize",
       "contextual": false,
-      "live": "cmd-font-minus",
+      "live": "cmd-decrease-font-size",
       "matchBy": "command",
       "liveTab": "home",
       "shared": null,
@@ -391,7 +396,7 @@
       "type": "button",
       "command": "mergeCells",
       "contextual": false,
-      "live": "cmd-merge",
+      "live": "cmd-merge-cells",
       "matchBy": "command",
       "liveTab": "home",
       "shared": null,
@@ -407,9 +412,9 @@
       "type": "button",
       "command": "wrapText",
       "contextual": false,
-      "live": "cmd-wrap",
+      "live": "cmd-wrap-text",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "home",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -423,8 +428,8 @@
       "type": "button",
       "command": "currencyFormat",
       "contextual": false,
-      "live": "cmd-currency",
-      "matchBy": "alias",
+      "live": "cmd-currency-format",
+      "matchBy": "command",
       "liveTab": "home",
       "shared": null,
       "present": true,
@@ -439,8 +444,8 @@
       "type": "button",
       "command": "percentFormat",
       "contextual": false,
-      "live": "cmd-percent",
-      "matchBy": "alias",
+      "live": "cmd-percent-format",
+      "matchBy": "command",
       "liveTab": "home",
       "shared": null,
       "present": true,
@@ -455,8 +460,8 @@
       "type": "button",
       "command": "decimalFormat",
       "contextual": false,
-      "live": "cmd-decimal-plus",
-      "matchBy": "alias",
+      "live": "cmd-decimal-format",
+      "matchBy": "command",
       "liveTab": "home",
       "shared": null,
       "present": true,
@@ -471,13 +476,13 @@
       "type": "button",
       "command": "cellStyles",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-cell-styles",
+      "matchBy": "command",
+      "liveTab": "home",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "home",
@@ -487,8 +492,8 @@
       "type": "button",
       "command": "conditionalFormatting",
       "contextual": false,
-      "live": "cmd-cond-format",
-      "matchBy": "alias",
+      "live": "cmd-conditional-formatting",
+      "matchBy": "command",
       "liveTab": "home",
       "shared": null,
       "present": true,
@@ -505,7 +510,7 @@
       "contextual": false,
       "live": "cmd-insert-cells",
       "matchBy": "command",
-      "liveTab": "data",
+      "liveTab": "home",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -521,7 +526,7 @@
       "contextual": false,
       "live": "cmd-delete-cells",
       "matchBy": "command",
-      "liveTab": "data",
+      "liveTab": "home",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -535,13 +540,13 @@
       "type": "button",
       "command": "formatCells",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-format-cells",
+      "matchBy": "command",
+      "liveTab": "home",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "home",
@@ -553,7 +558,7 @@
       "contextual": false,
       "live": "cmd-find",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "home",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -569,7 +574,7 @@
       "contextual": false,
       "live": "cmd-replace",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "home",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -585,7 +590,7 @@
       "contextual": false,
       "live": "cmd-sum",
       "matchBy": "command",
-      "liveTab": "data",
+      "liveTab": "home",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -599,9 +604,9 @@
       "type": "button",
       "command": "pivotTable",
       "contextual": false,
-      "live": "cmd-pivot",
+      "live": "cmd-pivot-table",
       "matchBy": "command",
-      "liveTab": "data",
+      "liveTab": "insert",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -615,13 +620,13 @@
       "type": "button",
       "command": "insertTable",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-insert-table",
+      "matchBy": "command",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "insert",
@@ -631,9 +636,9 @@
       "type": "button",
       "command": "insertColumnChart",
       "contextual": false,
-      "live": "cmd-chart-col",
+      "live": "cmd-column-chart",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "insert",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -647,9 +652,9 @@
       "type": "button",
       "command": "insertLineChart",
       "contextual": false,
-      "live": "cmd-chart-line",
+      "live": "cmd-line-chart",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "insert",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -663,9 +668,9 @@
       "type": "button",
       "command": "insertPieChart",
       "contextual": false,
-      "live": "cmd-chart-pie",
+      "live": "cmd-pie-chart",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "insert",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -679,9 +684,9 @@
       "type": "button",
       "command": "insertBarChart",
       "contextual": false,
-      "live": "cmd-chart-bar",
+      "live": "cmd-bar-chart",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "insert",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -695,9 +700,9 @@
       "type": "button",
       "command": "insertAreaChart",
       "contextual": false,
-      "live": "cmd-chart-area",
+      "live": "cmd-area-chart",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "insert",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -711,9 +716,9 @@
       "type": "button",
       "command": "insertScatterChart",
       "contextual": false,
-      "live": "cmd-chart-scatter",
+      "live": "cmd-scatter-chart",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "insert",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -727,13 +732,13 @@
       "type": "button",
       "command": "insertPicture",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-insert-picture",
+      "matchBy": "command",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "insert",
@@ -743,13 +748,13 @@
       "type": "button",
       "command": "onlinePictures",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-online-pictures",
+      "matchBy": "command",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "insert",
@@ -759,13 +764,13 @@
       "type": "button",
       "command": "insertShape",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-insert-shape",
+      "matchBy": "command",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "insert",
@@ -775,13 +780,13 @@
       "type": "button",
       "command": "insertLink",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-insert-link",
+      "matchBy": "command",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "insert",
@@ -791,13 +796,13 @@
       "type": "button",
       "command": "insertHeader",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-insert-header",
+      "matchBy": "command",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "insert",
@@ -807,13 +812,13 @@
       "type": "button",
       "command": "insertFooter",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-insert-footer",
+      "matchBy": "command",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "insert",
@@ -823,9 +828,9 @@
       "type": "button",
       "command": "insertLineSparkline",
       "contextual": false,
-      "live": "cmd-spark-line",
+      "live": "cmd-line-sparkline",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "insert",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -839,9 +844,9 @@
       "type": "button",
       "command": "insertColumnSparkline",
       "contextual": false,
-      "live": "cmd-spark-col",
+      "live": "cmd-column-sparkline",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "insert",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -855,9 +860,9 @@
       "type": "button",
       "command": "insertWinLossSparkline",
       "contextual": false,
-      "live": "cmd-spark-winloss",
+      "live": "cmd-win-loss-sparkline",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "insert",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -871,13 +876,13 @@
       "type": "button",
       "command": "insertIcons",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-insert-icons",
+      "matchBy": "command",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "layout",
@@ -889,11 +894,11 @@
       "contextual": false,
       "live": "cmd-margins",
       "matchBy": "id",
-      "liveTab": "view",
+      "liveTab": "layout",
       "shared": null,
       "present": true,
       "expectedPresent": true,
-      "ackKind": "ok"
+      "ackKind": null
     },
     {
       "tab": "layout",
@@ -905,11 +910,11 @@
       "contextual": false,
       "live": "cmd-orientation",
       "matchBy": "id",
-      "liveTab": "view",
+      "liveTab": "layout",
       "shared": null,
       "present": true,
       "expectedPresent": true,
-      "ackKind": "ok"
+      "ackKind": null
     },
     {
       "tab": "layout",
@@ -919,13 +924,13 @@
       "type": "select",
       "command": null,
       "contextual": false,
-      "live": "cmd-page-size",
-      "matchBy": "alias",
-      "liveTab": "view",
+      "live": "cmd-size",
+      "matchBy": "id",
+      "liveTab": "layout",
       "shared": null,
       "present": true,
       "expectedPresent": true,
-      "ackKind": "ok"
+      "ackKind": null
     },
     {
       "tab": "layout",
@@ -937,7 +942,7 @@
       "contextual": false,
       "live": "cmd-gridlines",
       "matchBy": "id",
-      "liveTab": "view",
+      "liveTab": "layout",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -951,13 +956,13 @@
       "type": "checkbox",
       "command": null,
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-headings",
+      "matchBy": "id",
+      "liveTab": "layout",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "layout",
@@ -969,7 +974,7 @@
       "contextual": false,
       "live": "cmd-bring-forward",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "layout",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -985,7 +990,7 @@
       "contextual": false,
       "live": "cmd-send-backward",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "layout",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -999,9 +1004,9 @@
       "type": "button",
       "command": "bringToFront",
       "contextual": false,
-      "live": "cmd-bring-front",
+      "live": "cmd-bring-to-front",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "layout",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -1015,9 +1020,9 @@
       "type": "button",
       "command": "sendToBack",
       "contextual": false,
-      "live": "cmd-send-back",
+      "live": "cmd-send-to-back",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "layout",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -1031,9 +1036,9 @@
       "type": "button",
       "command": "alignObjects",
       "contextual": false,
-      "live": "cmd-align-objects",
+      "live": "cmd-align",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "layout",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -1049,7 +1054,7 @@
       "contextual": false,
       "live": "cmd-ungroup",
       "matchBy": "command",
-      "liveTab": "edit",
+      "liveTab": "layout",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -1063,10 +1068,10 @@
       "type": "button",
       "command": "funcSum",
       "contextual": false,
-      "live": "cmd-sum",
-      "matchBy": "alias",
-      "liveTab": "data",
-      "shared": "cmd-sum",
+      "live": "cmd-func-sum",
+      "matchBy": "command",
+      "liveTab": "formula",
+      "shared": null,
       "present": true,
       "expectedPresent": true,
       "ackKind": "ok"
@@ -1079,9 +1084,9 @@
       "type": "button",
       "command": "funcAverage",
       "contextual": false,
-      "live": "cmd-average",
+      "live": "cmd-func-average",
       "matchBy": "command",
-      "liveTab": "data",
+      "liveTab": "formula",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -1095,9 +1100,9 @@
       "type": "button",
       "command": "funcCount",
       "contextual": false,
-      "live": "cmd-count",
+      "live": "cmd-func-count",
       "matchBy": "command",
-      "liveTab": "data",
+      "liveTab": "formula",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -1111,9 +1116,9 @@
       "type": "button",
       "command": "funcVLookup",
       "contextual": false,
-      "live": "cmd-vlookup",
+      "live": "cmd-func-vlookup",
       "matchBy": "command",
-      "liveTab": "data",
+      "liveTab": "formula",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -1127,13 +1132,13 @@
       "type": "button",
       "command": "nameManager",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-name-manager",
+      "matchBy": "command",
+      "liveTab": "formula",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "formula",
@@ -1143,13 +1148,13 @@
       "type": "button",
       "command": "createFromSelection",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-create-from-selection",
+      "matchBy": "command",
+      "liveTab": "formula",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "formula",
@@ -1159,13 +1164,13 @@
       "type": "button",
       "command": "tracePrecedents",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-trace-precedents",
+      "matchBy": "command",
+      "liveTab": "formula",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "formula",
@@ -1175,13 +1180,13 @@
       "type": "button",
       "command": "traceDependents",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-trace-dependents",
+      "matchBy": "command",
+      "liveTab": "formula",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "formula",
@@ -1191,13 +1196,13 @@
       "type": "button",
       "command": "calcAutomatic",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-calculate-automatic",
+      "matchBy": "command",
+      "liveTab": "formula",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "formula",
@@ -1207,13 +1212,13 @@
       "type": "button",
       "command": "calcManual",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-calculate-manual",
+      "matchBy": "command",
+      "liveTab": "formula",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "datatable",
@@ -1434,7 +1439,7 @@
           "ack": {
             "kind": "ok",
             "dispatch": "exportOds",
-            "text": "exportOds ok — 1408 bytes written locally by wo-sheet (downloaded as sheet.ods)"
+            "text": "exportOds ok — 1504 bytes written locally by wo-sheet (downloaded as sheet.ods)"
           },
           "ackKind": "ok",
           "claimedBy": []
@@ -1459,6 +1464,70 @@
       "id": "home",
       "label": "Home",
       "controls": [
+        {
+          "id": "cmd-cut",
+          "kind": "button",
+          "label": "Cut",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "cut",
+            "text": "cut ok — cut 0 cell(s) from A1 into the session clipboard — the range is cleared"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/cut"
+          ]
+        },
+        {
+          "id": "cmd-copy",
+          "kind": "button",
+          "label": "Copy",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "copy",
+            "text": "copy ok — copied 0 cell(s) from A1 into the session clipboard (1×1 block)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/copy"
+          ]
+        },
+        {
+          "id": "cmd-paste",
+          "kind": "button",
+          "label": "Paste",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "paste",
+            "text": "paste ok — pasted a 1×1 block at A1 from the session clipboard"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/paste"
+          ]
+        },
+        {
+          "id": "cmd-format-painter",
+          "kind": "button",
+          "label": "Format Painter",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "formatPainter",
+            "text": "formatPainter ok — painted A1 with the anchor cell's style (1 cell(s))"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/format-painter"
+          ]
+        },
         {
           "id": "cmd-bold",
           "kind": "button",
@@ -1508,9 +1577,9 @@
           ]
         },
         {
-          "id": "cmd-strike",
+          "id": "cmd-strikethrough",
           "kind": "button",
-          "label": "Strikethrough",
+          "label": "Strike",
           "disabled": false,
           "options": null,
           "ack": {
@@ -1524,9 +1593,9 @@
           ]
         },
         {
-          "id": "cmd-font-plus",
+          "id": "cmd-increase-font-size",
           "kind": "button",
-          "label": "Font +1",
+          "label": "Increase size",
           "disabled": false,
           "options": null,
           "ack": {
@@ -1540,9 +1609,9 @@
           ]
         },
         {
-          "id": "cmd-font-minus",
+          "id": "cmd-decrease-font-size",
           "kind": "button",
-          "label": "Font −1",
+          "label": "Decrease size",
           "disabled": false,
           "options": null,
           "ack": {
@@ -1554,21 +1623,6 @@
           "claimedBy": [
             "home/decrease-font-size"
           ]
-        },
-        {
-          "id": "cmd-font-family",
-          "kind": "select",
-          "label": "Font",
-          "disabled": false,
-          "options": [
-            "Arial",
-            "Segoe UI",
-            "Times New Roman",
-            "Courier New"
-          ],
-          "ack": null,
-          "ackKind": null,
-          "claimedBy": []
         },
         {
           "id": "cmd-text-color",
@@ -1606,9 +1660,24 @@
           ]
         },
         {
+          "id": "cmd-font-family",
+          "kind": "select",
+          "label": "Font",
+          "disabled": false,
+          "options": [
+            "Arial",
+            "Segoe UI",
+            "Times New Roman",
+            "Courier New"
+          ],
+          "ack": null,
+          "ackKind": null,
+          "claimedBy": []
+        },
+        {
           "id": "cmd-align-left",
           "kind": "button",
-          "label": "Align left",
+          "label": "Left",
           "disabled": false,
           "options": null,
           "ack": {
@@ -1624,7 +1693,7 @@
         {
           "id": "cmd-align-center",
           "kind": "button",
-          "label": "Align center",
+          "label": "Center",
           "disabled": false,
           "options": null,
           "ack": {
@@ -1640,7 +1709,7 @@
         {
           "id": "cmd-align-right",
           "kind": "button",
-          "label": "Align right",
+          "label": "Right",
           "disabled": false,
           "options": null,
           "ack": {
@@ -1654,9 +1723,9 @@
           ]
         },
         {
-          "id": "cmd-merge",
+          "id": "cmd-merge-cells",
           "kind": "button",
-          "label": "Merge cells",
+          "label": "Merge & Center",
           "disabled": false,
           "options": null,
           "ack": {
@@ -1670,9 +1739,25 @@
           ]
         },
         {
+          "id": "cmd-wrap-text",
+          "kind": "button",
+          "label": "Wrap Text",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "wrapText",
+            "text": "wrapText ok — wrap ON for A1 — long values re-flow onto the lines that fit the cell"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/wrap-text"
+          ]
+        },
+        {
           "id": "cmd-unmerge",
           "kind": "button",
-          "label": "Unmerge cells",
+          "label": "Unmerge",
           "disabled": false,
           "options": null,
           "ack": {
@@ -1684,15 +1769,15 @@
           "claimedBy": []
         },
         {
-          "id": "cmd-currency",
+          "id": "cmd-currency-format",
           "kind": "button",
-          "label": "Currency format",
+          "label": "Currency",
           "disabled": false,
           "options": null,
           "ack": {
             "kind": "ok",
-            "dispatch": "numberFormatCurrency",
-            "text": "numberFormatCurrency ok — currency format on A1 — $#,##0.00"
+            "dispatch": "currencyFormat",
+            "text": "currencyFormat ok — currency format on A1 — $#,##0.00"
           },
           "ackKind": "ok",
           "claimedBy": [
@@ -1700,15 +1785,15 @@
           ]
         },
         {
-          "id": "cmd-percent",
+          "id": "cmd-percent-format",
           "kind": "button",
-          "label": "Percent format",
+          "label": "Percent",
           "disabled": false,
           "options": null,
           "ack": {
             "kind": "ok",
-            "dispatch": "numberFormatPercent",
-            "text": "numberFormatPercent ok — percent format on A1 — 0.00%"
+            "dispatch": "percentFormat",
+            "text": "percentFormat ok — percent format on A1 — 0.00%"
           },
           "ackKind": "ok",
           "claimedBy": [
@@ -1716,15 +1801,15 @@
           ]
         },
         {
-          "id": "cmd-decimal-plus",
+          "id": "cmd-decimal-format",
           "kind": "button",
-          "label": "Add decimal",
+          "label": "Decimal",
           "disabled": false,
           "options": null,
           "ack": {
             "kind": "ok",
-            "dispatch": "increaseDecimal",
-            "text": "increaseDecimal ok — 1-decimal format on A1 — #,##0.0"
+            "dispatch": "decimalFormat",
+            "text": "decimalFormat ok — decimal format on A1 — #,##0.00"
           },
           "ackKind": "ok",
           "claimedBy": [
@@ -1732,43 +1817,31 @@
           ]
         },
         {
-          "id": "cmd-decimal-minus",
+          "id": "cmd-cell-styles",
           "kind": "button",
-          "label": "Drop decimal",
+          "label": "Cell Styles",
           "disabled": false,
           "options": null,
           "ack": {
             "kind": "ok",
-            "dispatch": "decreaseDecimal",
-            "text": "decreaseDecimal ok — 0-decimal format on A1 — #,##0"
+            "dispatch": "cellStyles",
+            "text": "cellStyles ok — cell style Good applied to A1"
           },
           "ackKind": "ok",
-          "claimedBy": []
+          "claimedBy": [
+            "home/cell-styles"
+          ]
         },
         {
-          "id": "cmd-clear-format",
+          "id": "cmd-conditional-formatting",
           "kind": "button",
-          "label": "Clear formatting",
+          "label": "Conditional",
           "disabled": false,
           "options": null,
           "ack": {
             "kind": "ok",
-            "dispatch": "clearFormatting",
-            "text": "clearFormatting ok — formatting cleared on A1 (1 cell(s) had styles)"
-          },
-          "ackKind": "ok",
-          "claimedBy": []
-        },
-        {
-          "id": "cmd-cond-format",
-          "kind": "button",
-          "label": "Conditional format (above average)",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "conditionalFormat",
-            "text": "conditionalFormat ok — above-average cells of A1 get the green fill"
+            "dispatch": "conditionalFormatting",
+            "text": "conditionalFormatting ok — above-average cells of A1 get the green fill"
           },
           "ackKind": "ok",
           "claimedBy": [
@@ -1778,27 +1851,117 @@
         {
           "id": "cmd-cond-remove",
           "kind": "button",
-          "label": "Remove conditional format",
+          "label": "Remove conditional",
           "disabled": false,
           "options": null,
           "ack": {
-            "kind": "refusal",
+            "kind": "ok",
             "dispatch": "removeConditionalFormat",
-            "text": "removeConditionalFormat — no conditional-format fill to remove in A1 — nothing in the selection carries one (apply one first with conditionalFormat)"
+            "text": "removeConditionalFormat ok — removed the above-average fill from 1 cell(s) of A1"
           },
-          "ackKind": "refusal",
+          "ackKind": "ok",
           "claimedBy": []
-        }
-      ]
-    },
-    {
-      "id": "data",
-      "label": "Data",
-      "controls": [
+        },
+        {
+          "id": "cmd-insert-cells",
+          "kind": "button",
+          "label": "Insert cells",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "insertCells",
+            "text": "insertCells ok — inserted cells at A1, shift down — cells below slid down"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/insert-cells"
+          ]
+        },
+        {
+          "id": "cmd-delete-cells",
+          "kind": "button",
+          "label": "Delete cells",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "deleteCells",
+            "text": "deleteCells ok — deleted cells at A1, shift up — cells below slid up to close the gap"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/delete-cells"
+          ]
+        },
+        {
+          "id": "cmd-format-cells",
+          "kind": "button",
+          "label": "Format cells",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "formatCells",
+            "text": "formatCells ok — number format General applied to A1"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/format-cells"
+          ]
+        },
+        {
+          "id": "cmd-find",
+          "kind": "button",
+          "label": "Find",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "find",
+            "text": "find ok — searched Sheet1 — 1 cell(s) scanned, 0 match(es)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/find"
+          ]
+        },
+        {
+          "id": "cmd-replace",
+          "kind": "button",
+          "label": "Replace",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "replace",
+            "text": "replace ok — nothing matched — A1 is empty, 0 cell(s) rewritten"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/replace"
+          ]
+        },
+        {
+          "id": "cmd-sum",
+          "kind": "button",
+          "label": "Σ Sum",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "sum",
+            "text": "sum ok — SUM formula inserted into A1 over A1 — the engine stores it; display shows the formula text (no recalc pass in this app)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/sum"
+          ]
+        },
         {
           "id": "cmd-sort",
           "kind": "button",
-          "label": "Sort (by first column)",
+          "label": "Sort",
           "disabled": false,
           "options": null,
           "ack": {
@@ -1809,6 +1972,723 @@
           "ackKind": "ok",
           "claimedBy": []
         },
+        {
+          "id": "cmd-filter",
+          "kind": "button",
+          "label": "Filter",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "filter",
+            "text": "filter ok — autofilter on over A1 — dropdowns on the header row (click again to toggle off)"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        }
+      ]
+    },
+    {
+      "id": "insert",
+      "label": "Insert",
+      "controls": [
+        {
+          "id": "cmd-pivot-table",
+          "kind": "button",
+          "label": "PivotTable",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "pivotTable",
+            "text": "pivotTable — pivot needs a data block with a header row and rows to group (selection A1 is too small)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/pivot-table"
+          ]
+        },
+        {
+          "id": "cmd-insert-table",
+          "kind": "button",
+          "label": "Table",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertTable",
+            "text": "insertTable — not wired yet — the worksheet-table object layer (the wo-sheet model has no table object yet) is an unwired plane in this app (the control is rendered at its spec tab per the ribbon contract; the refusal is the honest answer)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/insert-table"
+          ]
+        },
+        {
+          "id": "cmd-column-chart",
+          "kind": "button",
+          "label": "Column",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertColumnChart",
+            "text": "insertColumnChart — no numeric values in A1:A1 — a Column chart needs numbers to chart"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/column-chart"
+          ]
+        },
+        {
+          "id": "cmd-line-chart",
+          "kind": "button",
+          "label": "Line",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertLineChart",
+            "text": "insertLineChart — no numeric values in A1:A1 — a Line chart needs numbers to chart"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/line-chart"
+          ]
+        },
+        {
+          "id": "cmd-pie-chart",
+          "kind": "button",
+          "label": "Pie",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertPieChart",
+            "text": "insertPieChart — no numeric values in A1:A1 — a Pie chart needs numbers to chart"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/pie-chart"
+          ]
+        },
+        {
+          "id": "cmd-bar-chart",
+          "kind": "button",
+          "label": "Bar",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertBarChart",
+            "text": "insertBarChart — no numeric values in A1:A1 — a Bar chart needs numbers to chart"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/bar-chart"
+          ]
+        },
+        {
+          "id": "cmd-area-chart",
+          "kind": "button",
+          "label": "Area",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertAreaChart",
+            "text": "insertAreaChart — no numeric values in A1:A1 — a Area chart needs numbers to chart"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/area-chart"
+          ]
+        },
+        {
+          "id": "cmd-scatter-chart",
+          "kind": "button",
+          "label": "Scatter",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertScatterChart",
+            "text": "insertScatterChart — no numeric values in A1:A1 — a Scatter chart needs numbers to chart"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/scatter-chart"
+          ]
+        },
+        {
+          "id": "cmd-insert-picture",
+          "kind": "button",
+          "label": "Picture",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertPicture",
+            "text": "insertPicture — not wired yet — the picture object layer (no image drawing part in this app's save leg) is an unwired plane in this app (the control is rendered at its spec tab per the ribbon contract; the refusal is the honest answer)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/insert-picture"
+          ]
+        },
+        {
+          "id": "cmd-online-pictures",
+          "kind": "button",
+          "label": "Online",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "onlinePictures",
+            "text": "onlinePictures — not wired yet — the online-pictures service (a stock-image provider this local boot has none of) is an unwired plane in this app (the control is rendered at its spec tab per the ribbon contract; the refusal is the honest an"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/online-pictures"
+          ]
+        },
+        {
+          "id": "cmd-insert-shape",
+          "kind": "button",
+          "label": "Shape",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertShape",
+            "text": "insertShape — not wired yet — the shape object layer (no vector shapes over the grid yet) is an unwired plane in this app (the control is rendered at its spec tab per the ribbon contract; the refusal is the honest answer)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/insert-shape"
+          ]
+        },
+        {
+          "id": "cmd-insert-link",
+          "kind": "button",
+          "label": "Link",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertLink",
+            "text": "insertLink — not wired yet — the hyperlink layer (wo-sheet cells carry no link field yet) is an unwired plane in this app (the control is rendered at its spec tab per the ribbon contract; the refusal is the honest answer)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/insert-link"
+          ]
+        },
+        {
+          "id": "cmd-insert-header",
+          "kind": "button",
+          "label": "Header",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertHeader",
+            "text": "insertHeader — not wired yet — the page header (print header text is a SheetPrint field this dialog-plane writes elsewhere) is an unwired plane in this app (the control is rendered at its spec tab per the ribbon contract; the refusal is the"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/insert-header"
+          ]
+        },
+        {
+          "id": "cmd-insert-footer",
+          "kind": "button",
+          "label": "Footer",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertFooter",
+            "text": "insertFooter — not wired yet — the page footer (print footer text is a SheetPrint field this dialog-plane writes elsewhere) is an unwired plane in this app (the control is rendered at its spec tab per the ribbon contract; the refusal is the"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/insert-footer"
+          ]
+        },
+        {
+          "id": "cmd-line-sparkline",
+          "kind": "button",
+          "label": "Line sparkline",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertLineSparkline",
+            "text": "insertLineSparkline — no numeric values in A1 — a Line sparkline needs numbers to chart"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/line-sparkline"
+          ]
+        },
+        {
+          "id": "cmd-column-sparkline",
+          "kind": "button",
+          "label": "Column sparkline",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertColumnSparkline",
+            "text": "insertColumnSparkline — no numeric values in A1 — a Column sparkline needs numbers to chart"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/column-sparkline"
+          ]
+        },
+        {
+          "id": "cmd-win-loss-sparkline",
+          "kind": "button",
+          "label": "Win/loss sparkline",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertWinLossSparkline",
+            "text": "insertWinLossSparkline — no numeric values in A1 — a Win/loss sparkline needs numbers to chart"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/win-loss-sparkline"
+          ]
+        },
+        {
+          "id": "cmd-insert-icons",
+          "kind": "button",
+          "label": "Icons",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertIcons",
+            "text": "insertIcons — not wired yet — the icon library (a stock-icon picker this local boot has none of) is an unwired plane in this app (the control is rendered at its spec tab per the ribbon contract; the refusal is the honest answer)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/insert-icons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "label": "Layout",
+      "controls": [
+        {
+          "id": "cmd-margins",
+          "kind": "select",
+          "label": "Margins",
+          "disabled": false,
+          "options": [
+            "normal",
+            "wide",
+            "narrow"
+          ],
+          "ack": null,
+          "ackKind": null,
+          "claimedBy": [
+            "layout/margins"
+          ]
+        },
+        {
+          "id": "cmd-orientation",
+          "kind": "select",
+          "label": "Orientation",
+          "disabled": false,
+          "options": [
+            "portrait",
+            "landscape"
+          ],
+          "ack": null,
+          "ackKind": null,
+          "claimedBy": [
+            "layout/orientation"
+          ]
+        },
+        {
+          "id": "cmd-size",
+          "kind": "select",
+          "label": "Size",
+          "disabled": false,
+          "options": [
+            "letter",
+            "legal",
+            "a4"
+          ],
+          "ack": null,
+          "ackKind": null,
+          "claimedBy": [
+            "layout/size"
+          ]
+        },
+        {
+          "id": "cmd-gridlines",
+          "kind": "button",
+          "label": "Gridlines",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleGridlines",
+            "text": "toggleGridlines ok — gridlines hidden"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "layout/gridlines"
+          ]
+        },
+        {
+          "id": "cmd-headings",
+          "kind": "button",
+          "label": "Headings",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleHeadings",
+            "text": "toggleHeadings ok — headings hidden — the header band no longer paints the raster"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "layout/headings"
+          ]
+        },
+        {
+          "id": "cmd-bring-forward",
+          "kind": "button",
+          "label": "Bring Forward",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "bringForward",
+            "text": "bringForward — the chart layer on sheet 1 is empty — insert a chart first; arrange reorders the sheet's floating charts"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "layout/bring-forward"
+          ]
+        },
+        {
+          "id": "cmd-send-backward",
+          "kind": "button",
+          "label": "Send Backward",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "sendBackward",
+            "text": "sendBackward — the chart layer on sheet 1 is empty — insert a chart first; arrange reorders the sheet's floating charts"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "layout/send-backward"
+          ]
+        },
+        {
+          "id": "cmd-bring-to-front",
+          "kind": "button",
+          "label": "Bring to Front",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "bringToFront",
+            "text": "bringToFront — the chart layer on sheet 1 is empty — insert a chart first; arrange reorders the sheet's floating charts"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "layout/bring-to-front"
+          ]
+        },
+        {
+          "id": "cmd-send-to-back",
+          "kind": "button",
+          "label": "Send to Back",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "sendToBack",
+            "text": "sendToBack — the chart layer on sheet 1 is empty — insert a chart first; arrange reorders the sheet's floating charts"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "layout/send-to-back"
+          ]
+        },
+        {
+          "id": "cmd-align",
+          "kind": "button",
+          "label": "Align",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "alignObjects",
+            "text": "alignObjects — the chart layer on sheet 1 is empty — insert a chart first; arrange aligns the sheet's floating charts"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "layout/align"
+          ]
+        },
+        {
+          "id": "cmd-group",
+          "kind": "button",
+          "label": "Group",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "groupObjects",
+            "text": "groupObjects — the chart layer on sheet 1 is empty — insert a chart first; arrange groups the sheet's floating charts"
+          },
+          "ackKind": "refusal",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-ungroup",
+          "kind": "button",
+          "label": "Ungroup",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "ungroupObjects",
+            "text": "ungroupObjects — the chart layer on sheet 1 is empty — nothing is grouped; arrange acts on the sheet's floating charts"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "layout/ungroup"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "label": "Formula",
+      "controls": [
+        {
+          "id": "cmd-func-sum",
+          "kind": "button",
+          "label": "Σ Sum",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "funcSum",
+            "text": "funcSum ok — SUM formula inserted into A1 over A1 — the engine stores it; display shows the formula text (no recalc pass in this app)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "formula/func-sum"
+          ]
+        },
+        {
+          "id": "cmd-func-average",
+          "kind": "button",
+          "label": "AVERAGE",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "funcAverage",
+            "text": "funcAverage ok — AVERAGE formula inserted into A1 over A1 — the engine stores it; display shows the formula text (no recalc pass in this app)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "formula/func-average"
+          ]
+        },
+        {
+          "id": "cmd-func-count",
+          "kind": "button",
+          "label": "COUNT",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "funcCount",
+            "text": "funcCount ok — COUNT formula inserted into A1 over A1 — the engine stores it; display shows the formula text (no recalc pass in this app)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "formula/func-count"
+          ]
+        },
+        {
+          "id": "cmd-func-min",
+          "kind": "button",
+          "label": "MIN",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "funcMin",
+            "text": "funcMin ok — MIN formula inserted into A1 over A1 — the engine stores it; display shows the formula text (no recalc pass in this app)"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-func-max",
+          "kind": "button",
+          "label": "MAX",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "funcMax",
+            "text": "funcMax ok — MAX formula inserted into A1 over A1 — the engine stores it; display shows the formula text (no recalc pass in this app)"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-func-if",
+          "kind": "button",
+          "label": "IF() (needs args)",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "funcIf",
+            "text": "funcIf ok — the IF() arguments host is open for A1 — set the test and both branches, then confirm in the panel"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-func-vlookup",
+          "kind": "button",
+          "label": "VLOOKUP() (needs args)",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "funcVLookup",
+            "text": "funcVLookup ok — the VLOOKUP() arguments host is open for A1 — lookup value, table, result column, match mode, then confirm in the panel"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "formula/func-vlookup"
+          ]
+        },
+        {
+          "id": "cmd-name-manager",
+          "kind": "button",
+          "label": "Name Manager",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "nameManager",
+            "text": "nameManager ok — 0 defined name(s) in the workbook — create one with create-from-selection"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "formula/name-manager"
+          ]
+        },
+        {
+          "id": "cmd-create-from-selection",
+          "kind": "button",
+          "label": "Create from Selection",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "createFromSelection",
+            "text": "createFromSelection ok — defined name Sheet1_A1 created over Sheet1!A1:A1 — the workbook holds 1 defined name(s)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "formula/create-from-selection"
+          ]
+        },
+        {
+          "id": "cmd-trace-precedents",
+          "kind": "button",
+          "label": "Trace Precedents",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "tracePrecedents",
+            "text": "tracePrecedents — not wired yet — the trace-arrow overlay (precedent/dependent visualization over the grid) is an unwired plane in this app; the control is rendered at its spec tab per the ribbon contract and this refusal is the honest answ"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "formula/trace-precedents"
+          ]
+        },
+        {
+          "id": "cmd-trace-dependents",
+          "kind": "button",
+          "label": "Trace Dependents",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "traceDependents",
+            "text": "traceDependents — not wired yet — the trace-arrow overlay (precedent/dependent visualization over the grid) is an unwired plane in this app; the control is rendered at its spec tab per the ribbon contract and this refusal is the honest answ"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "formula/trace-dependents"
+          ]
+        },
+        {
+          "id": "cmd-calculate-automatic",
+          "kind": "button",
+          "label": "Automatic",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "calcAutomatic",
+            "text": "calcAutomatic ok — calculation mode set to Automatic — the engine recalculates on every edit"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "formula/calculate-automatic"
+          ]
+        },
+        {
+          "id": "cmd-calculate-manual",
+          "kind": "button",
+          "label": "Manual",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "calcManual",
+            "text": "calcManual ok — calculation mode set to Manual — the engine recalculates only on demand"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "formula/calculate-manual"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Data",
+      "controls": [
         {
           "id": "cmd-sort-asc",
           "kind": "button",
@@ -1894,175 +2774,6 @@
           "claimedBy": []
         },
         {
-          "id": "cmd-sum",
-          "kind": "button",
-          "label": "Σ Sum",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "sum",
-            "text": "sum ok — SUM formula inserted into A1 over A1 — the engine stores it; display shows the formula text (no recalc pass in this app)"
-          },
-          "ackKind": "ok",
-          "claimedBy": [
-            "home/sum",
-            "formula/func-sum"
-          ]
-        },
-        {
-          "id": "cmd-average",
-          "kind": "button",
-          "label": "AVERAGE",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "funcAverage",
-            "text": "funcAverage ok — AVERAGE formula inserted into A1 over A1 — the engine stores it; display shows the formula text (no recalc pass in this app)"
-          },
-          "ackKind": "ok",
-          "claimedBy": [
-            "formula/func-average"
-          ]
-        },
-        {
-          "id": "cmd-count",
-          "kind": "button",
-          "label": "COUNT",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "funcCount",
-            "text": "funcCount ok — COUNT formula inserted into A1 over A1 — the engine stores it; display shows the formula text (no recalc pass in this app)"
-          },
-          "ackKind": "ok",
-          "claimedBy": [
-            "formula/func-count"
-          ]
-        },
-        {
-          "id": "cmd-min",
-          "kind": "button",
-          "label": "MIN",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "funcMin",
-            "text": "funcMin ok — MIN formula inserted into A1 over A1 — the engine stores it; display shows the formula text (no recalc pass in this app)"
-          },
-          "ackKind": "ok",
-          "claimedBy": []
-        },
-        {
-          "id": "cmd-max",
-          "kind": "button",
-          "label": "MAX",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "funcMax",
-            "text": "funcMax ok — MAX formula inserted into A1 over A1 — the engine stores it; display shows the formula text (no recalc pass in this app)"
-          },
-          "ackKind": "ok",
-          "claimedBy": []
-        },
-        {
-          "id": "cmd-func-if",
-          "kind": "button",
-          "label": "IF() (needs args)",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "funcIf",
-            "text": "funcIf ok — the IF() arguments host is open for A1 — set the test and both branches, then confirm in the panel"
-          },
-          "ackKind": "ok",
-          "claimedBy": []
-        },
-        {
-          "id": "cmd-vlookup",
-          "kind": "button",
-          "label": "VLOOKUP() (needs args)",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "funcVLookup",
-            "text": "funcVLookup ok — the VLOOKUP() arguments host is open for A1 — lookup value, table, result column, match mode, then confirm in the panel"
-          },
-          "ackKind": "ok",
-          "claimedBy": [
-            "formula/func-vlookup"
-          ]
-        },
-        {
-          "id": "cmd-filter",
-          "kind": "button",
-          "label": "Filter",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "filter",
-            "text": "filter ok — autofilter on over A1 — dropdowns on the header row (click again to toggle off)"
-          },
-          "ackKind": "ok",
-          "claimedBy": []
-        },
-        {
-          "id": "cmd-insert-cells",
-          "kind": "button",
-          "label": "Insert cells",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "insertCells",
-            "text": "insertCells ok — inserted cells at A1, shift down — cells below slid down"
-          },
-          "ackKind": "ok",
-          "claimedBy": [
-            "home/insert-cells"
-          ]
-        },
-        {
-          "id": "cmd-delete-cells",
-          "kind": "button",
-          "label": "Delete cells",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "deleteCells",
-            "text": "deleteCells ok — deleted cells at A1, shift up — cells below slid up to close the gap"
-          },
-          "ackKind": "ok",
-          "claimedBy": [
-            "home/delete-cells"
-          ]
-        },
-        {
-          "id": "cmd-pivot",
-          "kind": "button",
-          "label": "Pivot table",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "pivotTable",
-            "text": "pivotTable — pivot needs a data block with a header row and rows to group (selection A1 is too small)"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "insert/pivot-table"
-          ]
-        },
-        {
           "id": "cmd-validation",
           "kind": "button",
           "label": "Data validation",
@@ -2071,7 +2782,7 @@
           "ack": {
             "kind": "ok",
             "dispatch": "dataValidation",
-            "text": "dataValidation ok — whole number between 0 and 100 installed on A1 — 1 of 1 value cell(s) violate it (A1 holds =MAX(A1))"
+            "text": "dataValidation ok — whole number between 0 and 100 installed on A1 — 0 of 0 value cell(s) violate it"
           },
           "ackKind": "ok",
           "claimedBy": []
@@ -2103,11 +2814,11 @@
           "disabled": false,
           "options": null,
           "ack": {
-            "kind": "silent",
-            "dispatch": null,
-            "text": "paint page 2 failed — no sheet 2 (the workbook holds 1)"
+            "kind": "ok",
+            "dispatch": "deleteSheet",
+            "text": "deleteSheet ok — sheet Sheet1 removed — 1 sheet(s) left"
           },
-          "ackKind": "silent",
+          "ackKind": "ok",
           "claimedBy": []
         },
         {
@@ -2206,22 +2917,6 @@
           "claimedBy": []
         },
         {
-          "id": "cmd-gridlines",
-          "kind": "button",
-          "label": "Gridlines",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "toggleGridlines",
-            "text": "toggleGridlines ok — gridlines hidden"
-          },
-          "ackKind": "ok",
-          "claimedBy": [
-            "layout/gridlines"
-          ]
-        },
-        {
           "id": "cmd-col-width",
           "kind": "select",
           "label": "Column width",
@@ -2252,54 +2947,6 @@
           "ack": null,
           "ackKind": null,
           "claimedBy": []
-        },
-        {
-          "id": "cmd-margins",
-          "kind": "button",
-          "label": "Set margins",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "setMargins",
-            "text": "setMargins ok — L0.70 R0.70 T0.75 B0.75 in (header 0.30, footer 0.30) on A4"
-          },
-          "ackKind": "ok",
-          "claimedBy": [
-            "layout/margins"
-          ]
-        },
-        {
-          "id": "cmd-orientation",
-          "kind": "button",
-          "label": "Set orientation",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "setOrientation",
-            "text": "setOrientation ok — A4 landscape (297×210 mm)"
-          },
-          "ackKind": "ok",
-          "claimedBy": [
-            "layout/orientation"
-          ]
-        },
-        {
-          "id": "cmd-page-size",
-          "kind": "button",
-          "label": "Set page size",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "setPageSize",
-            "text": "setPageSize ok — A4 landscape (297×210 mm)"
-          },
-          "ackKind": "ok",
-          "claimedBy": [
-            "layout/size"
-          ]
         }
       ]
     },
@@ -2316,7 +2963,7 @@
           "ack": {
             "kind": "ok",
             "dispatch": "undo",
-            "text": "undo ok — restored the previous state — 2 sheet(s), 0 cell(s) — zoom 100%"
+            "text": "undo ok — restored the previous state — 1 sheet(s), 0 cell(s) — zoom 100%"
           },
           "ackKind": "ok",
           "claimedBy": []
@@ -2334,589 +2981,11 @@
           },
           "ackKind": "ok",
           "claimedBy": []
-        },
-        {
-          "id": "cmd-cut",
-          "kind": "button",
-          "label": "Cut",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "cut",
-            "text": "cut ok — cut 0 cell(s) from A1 into the session clipboard — the range is cleared"
-          },
-          "ackKind": "ok",
-          "claimedBy": [
-            "home/cut"
-          ]
-        },
-        {
-          "id": "cmd-copy",
-          "kind": "button",
-          "label": "Copy",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "copy",
-            "text": "copy ok — copied 0 cell(s) from A1 into the session clipboard (1×1 block)"
-          },
-          "ackKind": "ok",
-          "claimedBy": [
-            "home/copy"
-          ]
-        },
-        {
-          "id": "cmd-paste",
-          "kind": "button",
-          "label": "Paste",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "paste",
-            "text": "paste ok — pasted a 1×1 block at A1 from the session clipboard"
-          },
-          "ackKind": "ok",
-          "claimedBy": [
-            "home/paste"
-          ]
-        },
-        {
-          "id": "cmd-find",
-          "kind": "button",
-          "label": "Find (selection value, or value=term)",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "find",
-            "text": "find ok — searched Sheet3 — 1 cell(s) scanned, 0 match(es)"
-          },
-          "ackKind": "ok",
-          "claimedBy": [
-            "home/find"
-          ]
-        },
-        {
-          "id": "cmd-replace",
-          "kind": "button",
-          "label": "Replace (freeze active formula; value=old=new)",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "replace",
-            "text": "replace ok — nothing matched — A1 is empty, 0 cell(s) rewritten"
-          },
-          "ackKind": "ok",
-          "claimedBy": [
-            "home/replace"
-          ]
-        },
-        {
-          "id": "cmd-wrap",
-          "kind": "button",
-          "label": "Wrap text",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "ok",
-            "dispatch": "wrapText",
-            "text": "wrapText ok — wrap ON for A1 — long values re-flow onto the lines that fit the cell"
-          },
-          "ackKind": "ok",
-          "claimedBy": [
-            "home/wrap-text"
-          ]
-        },
-        {
-          "id": "cmd-chart-col",
-          "kind": "button",
-          "label": "Column chart",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "insertColumnChart",
-            "text": "insertColumnChart — charts are a wo-chart host — no chart op is wired into this app yet"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "insert/column-chart"
-          ]
-        },
-        {
-          "id": "cmd-chart-line",
-          "kind": "button",
-          "label": "Line chart",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "insertLineChart",
-            "text": "insertLineChart — charts are a wo-chart host — no chart op is wired into this app yet"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "insert/line-chart"
-          ]
-        },
-        {
-          "id": "cmd-chart-pie",
-          "kind": "button",
-          "label": "Pie chart",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "insertPieChart",
-            "text": "insertPieChart — charts are a wo-chart host — no chart op is wired into this app yet"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "insert/pie-chart"
-          ]
-        },
-        {
-          "id": "cmd-chart-bar",
-          "kind": "button",
-          "label": "Bar chart",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "insertBarChart",
-            "text": "insertBarChart — charts are a wo-chart host — no chart op is wired into this app yet"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "insert/bar-chart"
-          ]
-        },
-        {
-          "id": "cmd-chart-area",
-          "kind": "button",
-          "label": "Area chart",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "insertAreaChart",
-            "text": "insertAreaChart — charts are a wo-chart host — no chart op is wired into this app yet"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "insert/area-chart"
-          ]
-        },
-        {
-          "id": "cmd-chart-scatter",
-          "kind": "button",
-          "label": "Scatter chart",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "insertScatterChart",
-            "text": "insertScatterChart — charts are a wo-chart host — no chart op is wired into this app yet"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "insert/scatter-chart"
-          ]
-        },
-        {
-          "id": "cmd-spark-line",
-          "kind": "button",
-          "label": "Line sparkline",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "insertLineSparkline",
-            "text": "insertLineSparkline — no numeric values in A1 — a Line sparkline needs numbers to chart"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "insert/line-sparkline"
-          ]
-        },
-        {
-          "id": "cmd-spark-col",
-          "kind": "button",
-          "label": "Column sparkline",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "insertColumnSparkline",
-            "text": "insertColumnSparkline — no numeric values in A1 — a Column sparkline needs numbers to chart"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "insert/column-sparkline"
-          ]
-        },
-        {
-          "id": "cmd-spark-winloss",
-          "kind": "button",
-          "label": "Win/loss sparkline",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "insertWinLossSparkline",
-            "text": "insertWinLossSparkline — no numeric values in A1 — a Win/loss sparkline needs numbers to chart"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "insert/win-loss-sparkline"
-          ]
-        },
-        {
-          "id": "cmd-bring-forward",
-          "kind": "button",
-          "label": "Bring forward",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "bringForward",
-            "text": "bringForward — arrange verbs target floating objects — a spreadsheet grid has none"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "layout/bring-forward"
-          ]
-        },
-        {
-          "id": "cmd-send-backward",
-          "kind": "button",
-          "label": "Send backward",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "sendBackward",
-            "text": "sendBackward — arrange verbs target floating objects — a spreadsheet grid has none"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "layout/send-backward"
-          ]
-        },
-        {
-          "id": "cmd-bring-front",
-          "kind": "button",
-          "label": "Bring to front",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "bringToFront",
-            "text": "bringToFront — arrange verbs target floating objects — a spreadsheet grid has none"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "layout/bring-to-front"
-          ]
-        },
-        {
-          "id": "cmd-send-back",
-          "kind": "button",
-          "label": "Send to back",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "sendToBack",
-            "text": "sendToBack — arrange verbs target floating objects — a spreadsheet grid has none"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "layout/send-to-back"
-          ]
-        },
-        {
-          "id": "cmd-align-objects",
-          "kind": "button",
-          "label": "Align objects",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "alignObjects",
-            "text": "alignObjects — arrange verbs target floating objects — a spreadsheet grid has none"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "layout/align"
-          ]
-        },
-        {
-          "id": "cmd-group",
-          "kind": "button",
-          "label": "Group objects",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "groupObjects",
-            "text": "groupObjects — arrange verbs target floating objects — a spreadsheet grid has none"
-          },
-          "ackKind": "refusal",
-          "claimedBy": []
-        },
-        {
-          "id": "cmd-ungroup",
-          "kind": "button",
-          "label": "Ungroup objects",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "ungroupObjects",
-            "text": "ungroupObjects — arrange verbs target floating objects — a spreadsheet grid has none"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "layout/ungroup"
-          ]
         }
       ]
     }
   ],
   "findings": [
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "home",
-        "group": "clipboard",
-        "id": "format-painter",
-        "command": "formatPainter",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec home/format-painter (command formatPainter)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "home",
-        "group": "styles",
-        "id": "cell-styles",
-        "command": "cellStyles",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec home/cell-styles (command cellStyles)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "home",
-        "group": "cells",
-        "id": "format-cells",
-        "command": "formatCells",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec home/format-cells (command formatCells)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "tables",
-        "id": "insert-table",
-        "command": "insertTable",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/insert-table (command insertTable)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "images",
-        "id": "insert-picture",
-        "command": "insertPicture",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/insert-picture (command insertPicture)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "images",
-        "id": "online-pictures",
-        "command": "onlinePictures",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/online-pictures (command onlinePictures)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "shapes",
-        "id": "insert-shape",
-        "command": "insertShape",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/insert-shape (command insertShape)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "links",
-        "id": "insert-link",
-        "command": "insertLink",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/insert-link (command insertLink)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "text",
-        "id": "insert-header",
-        "command": "insertHeader",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/insert-header (command insertHeader)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "text",
-        "id": "insert-footer",
-        "command": "insertFooter",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/insert-footer (command insertFooter)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "icons",
-        "id": "insert-icons",
-        "command": "insertIcons",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/insert-icons (command insertIcons)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "layout",
-        "group": "sheet-options",
-        "id": "headings",
-        "command": null,
-        "type": "checkbox"
-      },
-      "live": null,
-      "note": "no live control matches spec layout/headings"
-    },
-    {
-      "kind": "shared-control",
-      "spec": {
-        "tab": "formula",
-        "group": "function-library",
-        "id": "func-sum",
-        "command": "funcSum",
-        "type": "button"
-      },
-      "live": "cmd-sum",
-      "note": "spec formula/func-sum is implemented by cmd-sum, already paired to an earlier spec control"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "formula",
-        "group": "defined-names",
-        "id": "name-manager",
-        "command": "nameManager",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec formula/name-manager (command nameManager)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "formula",
-        "group": "defined-names",
-        "id": "create-from-selection",
-        "command": "createFromSelection",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec formula/create-from-selection (command createFromSelection)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "formula",
-        "group": "formula-auditing",
-        "id": "trace-precedents",
-        "command": "tracePrecedents",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec formula/trace-precedents (command tracePrecedents)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "formula",
-        "group": "formula-auditing",
-        "id": "trace-dependents",
-        "command": "traceDependents",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec formula/trace-dependents (command traceDependents)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "formula",
-        "group": "calculation",
-        "id": "calculate-automatic",
-        "command": "calcAutomatic",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec formula/calculate-automatic (command calcAutomatic)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "formula",
-        "group": "calculation",
-        "id": "calculate-manual",
-        "command": "calcManual",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec formula/calculate-manual (command calcManual)"
-    },
     {
       "kind": "extra-live",
       "spec": null,
@@ -2956,18 +3025,6 @@
     {
       "kind": "extra-live",
       "spec": null,
-      "live": "cmd-decimal-minus",
-      "note": "live control cmd-decimal-minus (home) has no spec counterpart"
-    },
-    {
-      "kind": "extra-live",
-      "spec": null,
-      "live": "cmd-clear-format",
-      "note": "live control cmd-clear-format (home) has no spec counterpart"
-    },
-    {
-      "kind": "extra-live",
-      "spec": null,
       "live": "cmd-cond-remove",
       "note": "live control cmd-cond-remove (home) has no spec counterpart"
     },
@@ -2975,7 +3032,37 @@
       "kind": "extra-live",
       "spec": null,
       "live": "cmd-sort",
-      "note": "live control cmd-sort (data) has no spec counterpart"
+      "note": "live control cmd-sort (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-filter",
+      "note": "live control cmd-filter (home) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-group",
+      "note": "live control cmd-group (layout) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-func-min",
+      "note": "live control cmd-func-min (formula) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-func-max",
+      "note": "live control cmd-func-max (formula) has no spec counterpart"
+    },
+    {
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-func-if",
+      "note": "live control cmd-func-if (formula) has no spec counterpart"
     },
     {
       "kind": "extra-live",
@@ -3012,30 +3099,6 @@
       "spec": null,
       "live": "cmd-delete-col",
       "note": "live control cmd-delete-col (data) has no spec counterpart"
-    },
-    {
-      "kind": "extra-live",
-      "spec": null,
-      "live": "cmd-min",
-      "note": "live control cmd-min (data) has no spec counterpart"
-    },
-    {
-      "kind": "extra-live",
-      "spec": null,
-      "live": "cmd-max",
-      "note": "live control cmd-max (data) has no spec counterpart"
-    },
-    {
-      "kind": "extra-live",
-      "spec": null,
-      "live": "cmd-func-if",
-      "note": "live control cmd-func-if (data) has no spec counterpart"
-    },
-    {
-      "kind": "extra-live",
-      "spec": null,
-      "live": "cmd-filter",
-      "note": "live control cmd-filter (data) has no spec counterpart"
     },
     {
       "kind": "extra-live",
@@ -3114,408 +3177,6 @@
       "spec": null,
       "live": "cmd-redo",
       "note": "live control cmd-redo (edit) has no spec counterpart"
-    },
-    {
-      "kind": "extra-live",
-      "spec": null,
-      "live": "cmd-group",
-      "note": "live control cmd-group (edit) has no spec counterpart"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "home",
-        "group": "clipboard",
-        "id": "cut",
-        "command": "cut",
-        "type": "button"
-      },
-      "live": "cmd-cut",
-      "note": "spec home/cut is implemented by cmd-cut but on live tab edit (spec places it on home)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "home",
-        "group": "clipboard",
-        "id": "copy",
-        "command": "copy",
-        "type": "button"
-      },
-      "live": "cmd-copy",
-      "note": "spec home/copy is implemented by cmd-copy but on live tab edit (spec places it on home)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "home",
-        "group": "clipboard",
-        "id": "paste",
-        "command": "paste",
-        "type": "button"
-      },
-      "live": "cmd-paste",
-      "note": "spec home/paste is implemented by cmd-paste but on live tab edit (spec places it on home)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "home",
-        "group": "alignment",
-        "id": "wrap-text",
-        "command": "wrapText",
-        "type": "button"
-      },
-      "live": "cmd-wrap",
-      "note": "spec home/wrap-text is implemented by cmd-wrap but on live tab edit (spec places it on home)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "home",
-        "group": "cells",
-        "id": "insert-cells",
-        "command": "insertCells",
-        "type": "button"
-      },
-      "live": "cmd-insert-cells",
-      "note": "spec home/insert-cells is implemented by cmd-insert-cells but on live tab data (spec places it on home)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "home",
-        "group": "cells",
-        "id": "delete-cells",
-        "command": "deleteCells",
-        "type": "button"
-      },
-      "live": "cmd-delete-cells",
-      "note": "spec home/delete-cells is implemented by cmd-delete-cells but on live tab data (spec places it on home)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "home",
-        "group": "editing",
-        "id": "find",
-        "command": "find",
-        "type": "button"
-      },
-      "live": "cmd-find",
-      "note": "spec home/find is implemented by cmd-find but on live tab edit (spec places it on home)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "home",
-        "group": "editing",
-        "id": "replace",
-        "command": "replace",
-        "type": "button"
-      },
-      "live": "cmd-replace",
-      "note": "spec home/replace is implemented by cmd-replace but on live tab edit (spec places it on home)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "home",
-        "group": "editing",
-        "id": "sum",
-        "command": "sum",
-        "type": "button"
-      },
-      "live": "cmd-sum",
-      "note": "spec home/sum is implemented by cmd-sum but on live tab data (spec places it on home)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "insert",
-        "group": "tables",
-        "id": "pivot-table",
-        "command": "pivotTable",
-        "type": "button"
-      },
-      "live": "cmd-pivot",
-      "note": "spec insert/pivot-table is implemented by cmd-pivot but on live tab data (spec places it on insert)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "insert",
-        "group": "charts",
-        "id": "column-chart",
-        "command": "insertColumnChart",
-        "type": "button"
-      },
-      "live": "cmd-chart-col",
-      "note": "spec insert/column-chart is implemented by cmd-chart-col but on live tab edit (spec places it on insert)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "insert",
-        "group": "charts",
-        "id": "line-chart",
-        "command": "insertLineChart",
-        "type": "button"
-      },
-      "live": "cmd-chart-line",
-      "note": "spec insert/line-chart is implemented by cmd-chart-line but on live tab edit (spec places it on insert)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "insert",
-        "group": "charts",
-        "id": "pie-chart",
-        "command": "insertPieChart",
-        "type": "button"
-      },
-      "live": "cmd-chart-pie",
-      "note": "spec insert/pie-chart is implemented by cmd-chart-pie but on live tab edit (spec places it on insert)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "insert",
-        "group": "charts",
-        "id": "bar-chart",
-        "command": "insertBarChart",
-        "type": "button"
-      },
-      "live": "cmd-chart-bar",
-      "note": "spec insert/bar-chart is implemented by cmd-chart-bar but on live tab edit (spec places it on insert)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "insert",
-        "group": "charts",
-        "id": "area-chart",
-        "command": "insertAreaChart",
-        "type": "button"
-      },
-      "live": "cmd-chart-area",
-      "note": "spec insert/area-chart is implemented by cmd-chart-area but on live tab edit (spec places it on insert)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "insert",
-        "group": "charts",
-        "id": "scatter-chart",
-        "command": "insertScatterChart",
-        "type": "button"
-      },
-      "live": "cmd-chart-scatter",
-      "note": "spec insert/scatter-chart is implemented by cmd-chart-scatter but on live tab edit (spec places it on insert)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "insert",
-        "group": "sparklines",
-        "id": "line-sparkline",
-        "command": "insertLineSparkline",
-        "type": "button"
-      },
-      "live": "cmd-spark-line",
-      "note": "spec insert/line-sparkline is implemented by cmd-spark-line but on live tab edit (spec places it on insert)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "insert",
-        "group": "sparklines",
-        "id": "column-sparkline",
-        "command": "insertColumnSparkline",
-        "type": "button"
-      },
-      "live": "cmd-spark-col",
-      "note": "spec insert/column-sparkline is implemented by cmd-spark-col but on live tab edit (spec places it on insert)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "insert",
-        "group": "sparklines",
-        "id": "win-loss-sparkline",
-        "command": "insertWinLossSparkline",
-        "type": "button"
-      },
-      "live": "cmd-spark-winloss",
-      "note": "spec insert/win-loss-sparkline is implemented by cmd-spark-winloss but on live tab edit (spec places it on insert)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "layout",
-        "group": "page-setup",
-        "id": "margins",
-        "command": null,
-        "type": "select"
-      },
-      "live": "cmd-margins",
-      "note": "spec layout/margins is implemented by cmd-margins but on live tab view (spec places it on layout)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "layout",
-        "group": "page-setup",
-        "id": "orientation",
-        "command": null,
-        "type": "select"
-      },
-      "live": "cmd-orientation",
-      "note": "spec layout/orientation is implemented by cmd-orientation but on live tab view (spec places it on layout)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "layout",
-        "group": "page-setup",
-        "id": "size",
-        "command": null,
-        "type": "select"
-      },
-      "live": "cmd-page-size",
-      "note": "spec layout/size is implemented by cmd-page-size but on live tab view (spec places it on layout)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "layout",
-        "group": "sheet-options",
-        "id": "gridlines",
-        "command": null,
-        "type": "checkbox"
-      },
-      "live": "cmd-gridlines",
-      "note": "spec layout/gridlines is implemented by cmd-gridlines but on live tab view (spec places it on layout)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "layout",
-        "group": "arrange",
-        "id": "bring-forward",
-        "command": "bringForward",
-        "type": "button"
-      },
-      "live": "cmd-bring-forward",
-      "note": "spec layout/bring-forward is implemented by cmd-bring-forward but on live tab edit (spec places it on layout)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "layout",
-        "group": "arrange",
-        "id": "send-backward",
-        "command": "sendBackward",
-        "type": "button"
-      },
-      "live": "cmd-send-backward",
-      "note": "spec layout/send-backward is implemented by cmd-send-backward but on live tab edit (spec places it on layout)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "layout",
-        "group": "arrange",
-        "id": "bring-to-front",
-        "command": "bringToFront",
-        "type": "button"
-      },
-      "live": "cmd-bring-front",
-      "note": "spec layout/bring-to-front is implemented by cmd-bring-front but on live tab edit (spec places it on layout)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "layout",
-        "group": "arrange",
-        "id": "send-to-back",
-        "command": "sendToBack",
-        "type": "button"
-      },
-      "live": "cmd-send-back",
-      "note": "spec layout/send-to-back is implemented by cmd-send-back but on live tab edit (spec places it on layout)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "layout",
-        "group": "arrange",
-        "id": "align",
-        "command": "alignObjects",
-        "type": "button"
-      },
-      "live": "cmd-align-objects",
-      "note": "spec layout/align is implemented by cmd-align-objects but on live tab edit (spec places it on layout)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "layout",
-        "group": "arrange",
-        "id": "ungroup",
-        "command": "ungroupObjects",
-        "type": "button"
-      },
-      "live": "cmd-ungroup",
-      "note": "spec layout/ungroup is implemented by cmd-ungroup but on live tab edit (spec places it on layout)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "formula",
-        "group": "function-library",
-        "id": "func-sum",
-        "command": "funcSum",
-        "type": "button"
-      },
-      "live": "cmd-sum",
-      "note": "spec formula/func-sum is implemented by cmd-sum but on live tab data (spec places it on formula)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "formula",
-        "group": "function-library",
-        "id": "func-average",
-        "command": "funcAverage",
-        "type": "button"
-      },
-      "live": "cmd-average",
-      "note": "spec formula/func-average is implemented by cmd-average but on live tab data (spec places it on formula)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "formula",
-        "group": "function-library",
-        "id": "func-count",
-        "command": "funcCount",
-        "type": "button"
-      },
-      "live": "cmd-count",
-      "note": "spec formula/func-count is implemented by cmd-count but on live tab data (spec places it on formula)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "formula",
-        "group": "function-library",
-        "id": "func-vlookup",
-        "command": "funcVLookup",
-        "type": "button"
-      },
-      "live": "cmd-vlookup",
-      "note": "spec formula/func-vlookup is implemented by cmd-vlookup but on live tab data (spec places it on formula)"
     }
   ]
 }

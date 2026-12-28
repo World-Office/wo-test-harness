@@ -411,38 +411,14 @@
    "proved": 34
   },
   "sheet": {
-   "controls": 82,
+   "controls": 100,
    "controls_map": {
-    "Data:cmd-average": {
-     "effect": "A2:A4 = 2,3,4 with A1:A4 anchored — one click — A1 holds =AVERAGE(A1:A4) (stored; range-arg evaluation is not wired into this app)",
-     "verdict": "proved"
-    },
-    "Data:cmd-count": {
-     "effect": "A2:A4 = 2,3,4 with A1:A4 anchored — one click — A1 holds =COUNT(A1:A4) (stored; range-arg evaluation is not wired into this app)",
-     "verdict": "proved"
-    },
-    "Data:cmd-delete-cells": {
-     "effect": "A1:A3 = 1,2,3, selection A2 — one click, shift up — the old A3 is at A2 and A3 is empty in the engine",
-     "verdict": "proved"
-    },
     "Data:cmd-delete-col": {
      "effect": "row A1:D1 = 1,2,3,4, active C1 — one click — the old column D is at column C in the engine",
      "verdict": "proved"
     },
     "Data:cmd-delete-row": {
      "effect": "rows A1:A4 = 1,2,3,4, active A3 — one click — the old row 4 is at row 3 in the engine (row 3 is gone)",
-     "verdict": "proved"
-    },
-    "Data:cmd-filter": {
-     "effect": "header + 2 data rows — one click puts autofilter range A1:B3 in the engine, a second click removes it",
-     "verdict": "proved"
-    },
-    "Data:cmd-func-if": {
-     "effect": "B2=12 — host filled B2>10,1,0 and confirmed — cell A1 holds formula IF(B2>10,1,0), evaluated to 1",
-     "verdict": "proved"
-    },
-    "Data:cmd-insert-cells": {
-     "effect": "A1:A3 = 1,2,3, selection A2 — one click, shift down — the old A3 is at A4 and A2 is empty in the engine",
      "verdict": "proved"
     },
     "Data:cmd-insert-col": {
@@ -453,22 +429,6 @@
      "effect": "rows A1:A3 = 1,2,3, active A2 — one click — the old row 3 is at row 4 in the engine (a row went in)",
      "verdict": "proved"
     },
-    "Data:cmd-max": {
-     "effect": "A2:A4 = 2,3,4 with A1:A4 anchored — one click — A1 holds =MAX(A1:A4) (stored; range-arg evaluation is not wired into this app)",
-     "verdict": "proved"
-    },
-    "Data:cmd-min": {
-     "effect": "A2:A4 = 2,3,4 with A1:A4 anchored — one click — A1 holds =MIN(A1:A4) (stored; range-arg evaluation is not wired into this app)",
-     "verdict": "proved"
-    },
-    "Data:cmd-pivot": {
-     "effect": "Item/Qty block with Apples 2+4 — after one click the engine holds a pivot block below the data whose Sum of Qty is 6",
-     "verdict": "proved"
-    },
-    "Data:cmd-sort": {
-     "effect": "column d,c,a,b — after one click the engine holds a,b,c,d in A1:A4",
-     "verdict": "proved"
-    },
     "Data:cmd-sort-asc": {
      "effect": "column d,c,a,b — one click — the engine holds a,b,c,d in A1:A4 (ascending)",
      "verdict": "proved"
@@ -477,112 +437,16 @@
      "effect": "column a,b,c,d — one click — the engine holds d,c,b,a in A1:A4 (descending)",
      "verdict": "proved"
     },
-    "Data:cmd-sum": {
-     "effect": "A2:A4 = 2,3,4 with A1:A4 anchored — after one click A1 holds formula =SUM(A1:A4) stored (the wo-formula evaluator collapses range args to Empty — the recalc pass that would evaluate it is not wired into this app; named as a gap)",
-     "verdict": "proved"
-    },
     "Data:cmd-validation": {
      "effect": "A1=Qty, A2=5 — after one click the engine holds a whole-number validation over A1:A2",
-     "verdict": "proved"
-    },
-    "Data:cmd-vlookup": {
-     "effect": "A2=Pads, B2=7 — host filled Pads, A2:B2, 2, EXACT and confirmed — cell A1 stores the VLOOKUP formula (the wo-formula evaluator has no VLOOKUP — the app evaluates the lookup at confirm time)",
-     "verdict": "proved"
-    },
-    "Edit:cmd-align-objects": {
-     "effect": "charts at A1 and E5 (different rows), both selected — one click — both anchors land in column A (E5 folds left to A5), rows stay; a same-row pair would fold onto one anchor and the command refuses (one chart per anchor)",
-     "verdict": "proved"
-    },
-    "Edit:cmd-bring-forward": {
-     "effect": "A1,E1 charts, A1 selected — one click — the draw order flips to E1,A1 (z(A1) 0→1); the pixel claim behind it (the later entry paints over the earlier one, a z-move flips the overlap ink) is host-test-pinned in raster.rs",
-     "verdict": "proved"
-    },
-    "Edit:cmd-bring-front": {
-     "effect": "A1,E1,I1 charts, A1 selected — one click — A1 jumps the whole stack to the front: draw order E1,I1,A1 (with two charts indistinguishable from one step; three pins the whole-stack semantics)",
-     "verdict": "proved"
-    },
-    "Edit:cmd-chart-area": {
-     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds an Area chart (ChartKind \"area\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
-     "verdict": "proved"
-    },
-    "Edit:cmd-chart-bar": {
-     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds a Bar chart (ChartKind \"bar\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
-     "verdict": "proved"
-    },
-    "Edit:cmd-chart-col": {
-     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds a Column chart (ChartKind \"column\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
-     "verdict": "proved"
-    },
-    "Edit:cmd-chart-line": {
-     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds a Line chart (ChartKind \"line\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
-     "verdict": "proved"
-    },
-    "Edit:cmd-chart-pie": {
-     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds a Pie chart (ChartKind \"pie\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
-     "verdict": "proved"
-    },
-    "Edit:cmd-chart-scatter": {
-     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds a Scatter chart (ChartKind \"scatter\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
-     "verdict": "proved"
-    },
-    "Edit:cmd-copy": {
-     "effect": "A1=9, A2=8, range A1:A2 — one click — the clipboard holds a 2x1 block (first 9) and the cells are intact",
-     "verdict": "proved"
-    },
-    "Edit:cmd-cut": {
-     "effect": "A1=9, A2=8, range A1:A2 — one click — both cells are empty in the engine and the clipboard holds the block",
-     "verdict": "proved"
-    },
-    "Edit:cmd-find": {
-     "effect": "A1=zz, C9=zz, active C9 — one click — the engine reports A1 active (the first match)",
-     "verdict": "proved"
-    },
-    "Edit:cmd-group": {
-     "effect": "A1,E1 grouped into g1 (members read back through the probe), then a pie in front and ONE bring-forward click on a member moves the group as one unit: draw order I1,A1,E1 with member order preserved",
-     "verdict": "proved"
-    },
-    "Edit:cmd-paste": {
-     "effect": "copy A1:A2 (9,8), active B5 — one paste click — B5=9 and B6=8 in the engine",
      "verdict": "proved"
     },
     "Edit:cmd-redo": {
      "effect": "undo click then redo click — A2=6 is back in the engine",
      "verdict": "proved"
     },
-    "Edit:cmd-replace": {
-     "effect": "A1==1+1 — one click — the engine holds the literal 2, formula null",
-     "verdict": "proved"
-    },
-    "Edit:cmd-send-back": {
-     "effect": "A1,E1,I1 charts, I1 selected — one click — I1 jumps to the back: draw order I1,A1,E1",
-     "verdict": "proved"
-    },
-    "Edit:cmd-send-backward": {
-     "effect": "A1,E1 charts, E1 selected (z1) — one click — E1 steps over A1 toward the back: draw order E1,A1 (z(E1) 1→0)",
-     "verdict": "proved"
-    },
-    "Edit:cmd-spark-col": {
-     "effect": "A1:A3 = 1,2,3 — one click — the engine holds a Column sparkline at A1 over A1:A3",
-     "verdict": "proved"
-    },
-    "Edit:cmd-spark-line": {
-     "effect": "A1:A3 = 1,2,3 — one click — the engine holds a Line sparkline at A1 over A1:A3 and the canvas paints more ink",
-     "verdict": "proved"
-    },
-    "Edit:cmd-spark-winloss": {
-     "effect": "A1:A3 = 1,2,3 — one click — the engine holds a Win/loss sparkline at A1 over A1:A3",
-     "verdict": "proved"
-    },
     "Edit:cmd-undo": {
      "effect": "typed A1=5 then A2=6 — one undo click — A2 is empty in the engine again, A1 still 5",
-     "verdict": "proved"
-    },
-    "Edit:cmd-ungroup": {
-     "effect": "A1,E1 grouped into g1 — one ungroup click on a member dissolves g1 (the probe reads groups = []), the charts keep their anchors and their draw order",
-     "verdict": "proved"
-    },
-    "Edit:cmd-wrap": {
-     "effect": "long A1 — one click puts 0!A1 in the wrapped set, a second click removes it",
      "verdict": "proved"
     },
     "File:cmd-export-ods": {
@@ -601,6 +465,58 @@
      "effect": "docserver-backed save: a live docserver document seeded with the fixture xlsx is booted via ?doc_id=, A1 edited, one click — saveDocument PUTs the app's serialized xlsx through the live server, the bytes read back differ from the boot snapshot (a zip), and the reload from the same ?doc_id= re-opens the SAVED document with the edit in the engine (A1=4242)",
      "verdict": "proved"
     },
+    "Formula:cmd-calculate-automatic": {
+     "effect": "a real calc-manual click first (calc_mode Manual in the engine) — one calc-automatic click — calc_mode is back to Automatic",
+     "verdict": "proved"
+    },
+    "Formula:cmd-calculate-manual": {
+     "effect": "the workbook starts Automatic — one click — woProbe(\"model\").calc_mode is Manual in the engine",
+     "verdict": "proved"
+    },
+    "Formula:cmd-create-from-selection": {
+     "effect": "A1:A2 anchored — one click — the engine holds a defined name whose refs are Sheet1!A1:A2 (the selected range became a named range, read back through woProbe(\"model\").defined_names)",
+     "verdict": "proved"
+    },
+    "Formula:cmd-func-average": {
+     "effect": "A2:A4 = 2,3,4 with A1:A4 anchored — one click — A1 holds =AVERAGE(A1:A4) (stored; range-arg evaluation is not wired into this app)",
+     "verdict": "proved"
+    },
+    "Formula:cmd-func-count": {
+     "effect": "A2:A4 = 2,3,4 with A1:A4 anchored — one click — A1 holds =COUNT(A1:A4) (stored; range-arg evaluation is not wired into this app)",
+     "verdict": "proved"
+    },
+    "Formula:cmd-func-if": {
+     "effect": "B2=12 — host filled B2>10,1,0 and confirmed — cell A1 holds formula IF(B2>10,1,0), evaluated to 1",
+     "verdict": "proved"
+    },
+    "Formula:cmd-func-max": {
+     "effect": "A2:A4 = 2,3,4 with A1:A4 anchored — one click — A1 holds =MAX(A1:A4) (stored; range-arg evaluation is not wired into this app)",
+     "verdict": "proved"
+    },
+    "Formula:cmd-func-min": {
+     "effect": "A2:A4 = 2,3,4 with A1:A4 anchored — one click — A1 holds =MIN(A1:A4) (stored; range-arg evaluation is not wired into this app)",
+     "verdict": "proved"
+    },
+    "Formula:cmd-func-sum": {
+     "effect": "A2:A4 = 2,3,4 with A1:A4 anchored — one click — A1 holds =SUM(A1:A4) (stored; range-arg evaluation is not wired into this app)",
+     "verdict": "proved"
+    },
+    "Formula:cmd-func-vlookup": {
+     "effect": "A2=Pads, B2=7 — host filled Pads, A2:B2, 2, EXACT and confirmed — cell A1 stores the VLOOKUP formula (the wo-formula evaluator has no VLOOKUP — the app evaluates the lookup at confirm time)",
+     "verdict": "proved"
+    },
+    "Formula:cmd-name-manager": {
+     "effect": "a real create-from-selection click first, then one name-manager click — the report names exactly the defined name the engine holds (woProbe(\"model\").defined_names), i.e. the control reports the workbook's REAL list, not a canned string",
+     "verdict": "proved"
+    },
+    "Formula:cmd-trace-dependents": {
+     "effect": "GAP: not wired yet — the trace-arrow overlay (precedent/dependent visualization over the grid). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, asserts the honest refusal names the unwired plane, and asserts the engine is untouched (revision unchanged)",
+     "verdict": "gap"
+    },
+    "Formula:cmd-trace-precedents": {
+     "effect": "GAP: not wired yet — the trace-arrow overlay (precedent/dependent visualization over the grid). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, asserts the honest refusal names the unwired plane, and asserts the engine is untouched (revision unchanged)",
+     "verdict": "gap"
+    },
     "Home:cmd-align-center": {
      "effect": "one click — cell A1 style.horizontal_align is center in the engine",
      "verdict": "proved"
@@ -617,60 +533,108 @@
      "effect": "typed A1, clicked bold twice — cell A1 style.bold flips true then false in the engine",
      "verdict": "proved"
     },
-    "Home:cmd-clear-format": {
-     "effect": "bold + fill via clicks, then clear-format — the cell style is back to default in the engine",
+    "Home:cmd-cell-styles": {
+     "effect": "A1:A2 armed with values — one cell-styles click — both cells hold style.background_color #e2efda (the Good fill) and style.bold=true in the engine",
      "verdict": "proved"
     },
-    "Home:cmd-cond-format": {
-     "effect": "block 1,2,3,10 — after one click cell A4 (above the 4-average) carries background #e2efda in the engine, A1 carries none",
-     "verdict": "proved"
+    "Home:cmd-clear-format": {
+     "effect": "GAP: the pinned-spec reshape (spreadsheet-ribbon.ts sha256 526c2823…) retired the clear-formatting control — the probe reads woProbe(\"bar\") and asserts no tab carries cmd-clear-format and BAR_SPEC has no clear-format row, i.e. no live command clears a cell’s style; the honest answer is the named absence",
+     "verdict": "gap"
     },
     "Home:cmd-cond-remove": {
      "effect": "cond-format click then remove click — cell A4 background #e2efda is gone from the engine",
      "verdict": "proved"
     },
-    "Home:cmd-currency": {
+    "Home:cmd-conditional-formatting": {
+     "effect": "block 1,2,3,10 — after one click cell A4 (above the 4-average) carries background #e2efda in the engine, A1 carries none",
+     "verdict": "proved"
+    },
+    "Home:cmd-copy": {
+     "effect": "A1=9, A2=8, range A1:A2 — one click — the clipboard holds a 2x1 block (first 9) and the cells are intact",
+     "verdict": "proved"
+    },
+    "Home:cmd-currency-format": {
      "effect": "A1=5 — one click — cell A1 style.number_format is $#,##0.00 in the engine",
      "verdict": "proved"
     },
-    "Home:cmd-decimal-minus": {
-     "effect": "decimal-plus then decimal-minus — cell A1 style.number_format is #,##0 in the engine",
+    "Home:cmd-cut": {
+     "effect": "A1=9, A2=8, range A1:A2 — one click — both cells are empty in the engine and the clipboard holds the block",
      "verdict": "proved"
     },
-    "Home:cmd-decimal-plus": {
-     "effect": "one click on the blank default — cell A1 style.number_format is #,##0.0 in the engine",
+    "Home:cmd-decimal-format": {
+     "effect": "one click on the blank default — cell A1 style.number_format is #,##0.00 in the engine (the spec’s one decimal command; the retired increase/decrease-decimal stepper pair it replaces is recorded honestly below)",
+     "verdict": "proved"
+    },
+    "Home:cmd-decrease-font-size": {
+     "effect": "increase then decrease — cell A1 style.font_size is back to 11 pt in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-delete-cells": {
+     "effect": "A1:A3 = 1,2,3, selection A2 — one click, shift up — the old A3 is at A2 and A3 is empty in the engine",
      "verdict": "proved"
     },
     "Home:cmd-fill-color": {
      "effect": "select value=#cfe0f5 — cell A1 style.background_color is #cfe0f5 in the engine",
      "verdict": "proved"
     },
+    "Home:cmd-filter": {
+     "effect": "header + 2 data rows — one click puts autofilter range A1:B3 in the engine, a second click removes it",
+     "verdict": "proved"
+    },
+    "Home:cmd-find": {
+     "effect": "A1=zz, C9=zz, active C9 — one click — the engine reports A1 active (the first match)",
+     "verdict": "proved"
+    },
     "Home:cmd-font-family": {
      "effect": "select value=Times New Roman — cell A1 style.font_family is Times in the engine (the bar dispatch truncates multi-word values at the space — honest finding)",
      "verdict": "proved"
     },
-    "Home:cmd-font-minus": {
-     "effect": "font-plus then font-minus — cell A1 style.font_size is back to 11 pt in the engine",
+    "Home:cmd-format-cells": {
+     "effect": "A1 carries 0.00% from a real percent click — one format-cells click — cell A1 style.number_format is General in the engine",
      "verdict": "proved"
     },
-    "Home:cmd-font-plus": {
+    "Home:cmd-format-painter": {
+     "effect": "A1 filled #cfe0f5 by a real select, A1:A2 anchored (the styled cell is the active anchor) — one format-painter click — A2 holds style.background_color #cfe0f5 in the engine (the anchor cell's full style painted across the selection)",
+     "verdict": "proved"
+    },
+    "Home:cmd-increase-font-size": {
      "effect": "one click on the blank default — cell A1 style.font_size is 12 pt in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-insert-cells": {
+     "effect": "A1:A3 = 1,2,3, selection A2 — one click, shift down — the old A3 is at A4 and A2 is empty in the engine",
      "verdict": "proved"
     },
     "Home:cmd-italic": {
      "effect": "typed A1, clicked italic twice — cell A1 style.italic flips true then false in the engine",
      "verdict": "proved"
     },
-    "Home:cmd-merge": {
+    "Home:cmd-merge-cells": {
      "effect": "A1:B2 anchored via setup, one click — the engine holds merges [\"A1:B2\"]",
      "verdict": "proved"
     },
-    "Home:cmd-percent": {
+    "Home:cmd-paste": {
+     "effect": "copy A1:A2 (9,8), active B5 — one paste click — B5=9 and B6=8 in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-percent-format": {
      "effect": "one click — cell A1 style.number_format is 0.00% in the engine",
      "verdict": "proved"
     },
-    "Home:cmd-strike": {
+    "Home:cmd-replace": {
+     "effect": "A1==1+1 — one click — the engine holds the literal 2, formula null",
+     "verdict": "proved"
+    },
+    "Home:cmd-sort": {
+     "effect": "column d,c,a,b — after one click the engine holds a,b,c,d in A1:A4",
+     "verdict": "proved"
+    },
+    "Home:cmd-strikethrough": {
      "effect": "one click — cell A1 style.strikethrough=true in the engine",
+     "verdict": "proved"
+    },
+    "Home:cmd-sum": {
+     "effect": "A2:A4 = 2,3,4 with A1:A4 anchored — after one click A1 holds formula =SUM(A1:A4) stored (the wo-formula evaluator collapses range args to Empty — the recalc pass that would evaluate it is not wired into this app; named as a gap)",
      "verdict": "proved"
     },
     "Home:cmd-text-color": {
@@ -683,6 +647,130 @@
     },
     "Home:cmd-unmerge": {
      "effect": "merge click then unmerge click over A1:B2 — the engine holds merges [] again",
+     "verdict": "proved"
+    },
+    "Home:cmd-wrap-text": {
+     "effect": "long A1 — one click puts 0!A1 in the wrapped set, a second click removes it",
+     "verdict": "proved"
+    },
+    "Insert:cmd-area-chart": {
+     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds an Area chart (ChartKind \"area\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
+     "verdict": "proved"
+    },
+    "Insert:cmd-bar-chart": {
+     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds a Bar chart (ChartKind \"bar\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
+     "verdict": "proved"
+    },
+    "Insert:cmd-column-chart": {
+     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds a Column chart (ChartKind \"column\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
+     "verdict": "proved"
+    },
+    "Insert:cmd-column-sparkline": {
+     "effect": "A1:A3 = 1,2,3 — one click — the engine holds a Column sparkline at A1 over A1:A3",
+     "verdict": "proved"
+    },
+    "Insert:cmd-insert-footer": {
+     "effect": "GAP: not wired yet — the page footer (print footer text is a SheetPrint field this dialog-plane writes elsewhere). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, asserts the honest refusal names the unwired plane, and asserts the engine is untouched (revision unchanged)",
+     "verdict": "gap"
+    },
+    "Insert:cmd-insert-header": {
+     "effect": "GAP: not wired yet — the page header (print header text is a SheetPrint field this dialog-plane writes elsewhere). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, asserts the honest refusal names the unwired plane, and asserts the engine is untouched (revision unchanged)",
+     "verdict": "gap"
+    },
+    "Insert:cmd-insert-icons": {
+     "effect": "GAP: not wired yet — the icon library (a stock-icon picker this local boot has none of). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, asserts the honest refusal names the unwired plane, and asserts the engine is untouched (revision unchanged)",
+     "verdict": "gap"
+    },
+    "Insert:cmd-insert-link": {
+     "effect": "GAP: not wired yet — the hyperlink layer (wo-sheet cells carry no link field yet). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, asserts the honest refusal names the unwired plane, and asserts the engine is untouched (revision unchanged)",
+     "verdict": "gap"
+    },
+    "Insert:cmd-insert-picture": {
+     "effect": "GAP: not wired yet — the picture object layer (no image drawing part in this app's save leg). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, asserts the honest refusal names the unwired plane, and asserts the engine is untouched (revision unchanged)",
+     "verdict": "gap"
+    },
+    "Insert:cmd-insert-shape": {
+     "effect": "GAP: not wired yet — the shape object layer (no vector shapes over the grid yet). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, asserts the honest refusal names the unwired plane, and asserts the engine is untouched (revision unchanged)",
+     "verdict": "gap"
+    },
+    "Insert:cmd-insert-table": {
+     "effect": "GAP: not wired yet — the worksheet-table object layer (the wo-sheet model has no table object yet). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, asserts the honest refusal names the unwired plane, and asserts the engine is untouched (revision unchanged)",
+     "verdict": "gap"
+    },
+    "Insert:cmd-line-chart": {
+     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds a Line chart (ChartKind \"line\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
+     "verdict": "proved"
+    },
+    "Insert:cmd-line-sparkline": {
+     "effect": "A1:A3 = 1,2,3 — one click — the engine holds a Line sparkline at A1 over A1:A3 and the canvas paints more ink",
+     "verdict": "proved"
+    },
+    "Insert:cmd-online-pictures": {
+     "effect": "GAP: not wired yet — the online-pictures service (a stock-image provider this local boot has none of). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, asserts the honest refusal names the unwired plane, and asserts the engine is untouched (revision unchanged)",
+     "verdict": "gap"
+    },
+    "Insert:cmd-pie-chart": {
+     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds a Pie chart (ChartKind \"pie\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
+     "verdict": "proved"
+    },
+    "Insert:cmd-pivot-table": {
+     "effect": "Item/Qty block with Apples 2+4 — after one click the engine holds a pivot block below the data whose Sum of Qty is 6",
+     "verdict": "proved"
+    },
+    "Insert:cmd-scatter-chart": {
+     "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds a Scatter chart (ChartKind \"scatter\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
+     "verdict": "proved"
+    },
+    "Insert:cmd-win-loss-sparkline": {
+     "effect": "A1:A3 = 1,2,3 — one click — the engine holds a Win/loss sparkline at A1 over A1:A3",
+     "verdict": "proved"
+    },
+    "Layout:cmd-align": {
+     "effect": "charts at A1 and E5 (different rows), both selected — one click — both anchors land in column A (E5 folds left to A5), rows stay; a same-row pair would fold onto one anchor and the command refuses (one chart per anchor)",
+     "verdict": "proved"
+    },
+    "Layout:cmd-bring-forward": {
+     "effect": "A1,E1 charts, A1 selected — one click — the draw order flips to E1,A1 (z(A1) 0→1); the pixel claim behind it (the later entry paints over the earlier one, a z-move flips the overlap ink) is host-test-pinned in raster.rs",
+     "verdict": "proved"
+    },
+    "Layout:cmd-bring-to-front": {
+     "effect": "A1,E1,I1 charts, A1 selected — one click — A1 jumps the whole stack to the front: draw order E1,I1,A1 (with two charts indistinguishable from one step; three pins the whole-stack semantics)",
+     "verdict": "proved"
+    },
+    "Layout:cmd-gridlines": {
+     "effect": "one click — layout.gridlines false; a second click — true again",
+     "verdict": "proved"
+    },
+    "Layout:cmd-group": {
+     "effect": "A1,E1 grouped into g1 (members read back through the probe), then a pie in front and ONE bring-forward click on a member moves the group as one unit: draw order I1,A1,E1 with member order preserved",
+     "verdict": "proved"
+    },
+    "Layout:cmd-headings": {
+     "effect": "the header band starts shown — one click — layout.headings false in the render probe; a second click brings it back to true",
+     "verdict": "proved"
+    },
+    "Layout:cmd-margins": {
+     "effect": "select value=wide — the engine holds the per-sheet margins model (pageSetup material)",
+     "verdict": "proved"
+    },
+    "Layout:cmd-orientation": {
+     "effect": "select value=landscape — the engine holds print.orientation landscape",
+     "verdict": "proved"
+    },
+    "Layout:cmd-send-backward": {
+     "effect": "A1,E1 charts, E1 selected (z1) — one click — E1 steps over A1 toward the back: draw order E1,A1 (z(E1) 1→0)",
+     "verdict": "proved"
+    },
+    "Layout:cmd-send-to-back": {
+     "effect": "A1,E1,I1 charts, I1 selected — one click — I1 jumps to the back: draw order I1,A1,E1",
+     "verdict": "proved"
+    },
+    "Layout:cmd-size": {
+     "effect": "select value=a4 — the engine holds the per-sheet paper model (pageSetup material)",
+     "verdict": "proved"
+    },
+    "Layout:cmd-ungroup": {
+     "effect": "A1,E1 grouped into g1 — one ungroup click on a member dissolves g1 (the probe reads groups = []), the charts keep their anchors and their draw order",
      "verdict": "proved"
     },
     "Sheets:cmd-sheet-add": {
@@ -709,22 +797,6 @@
      "effect": "select value=12 with A1 active — the engine holds col_widths A = 84 pt",
      "verdict": "proved"
     },
-    "View:cmd-gridlines": {
-     "effect": "one click — layout.gridlines false; a second click — true again",
-     "verdict": "proved"
-    },
-    "View:cmd-margins": {
-     "effect": "one click — the engine holds the per-sheet margins model (pageSetup material)",
-     "verdict": "proved"
-    },
-    "View:cmd-orientation": {
-     "effect": "one click — the engine holds print.orientation landscape",
-     "verdict": "proved"
-    },
-    "View:cmd-page-size": {
-     "effect": "one click — the engine holds the per-sheet paper model (pageSetup material)",
-     "verdict": "proved"
-    },
     "View:cmd-row-height": {
      "effect": "select value=20 with A1 active — the engine holds row_heights 1 = 20 pt",
      "verdict": "proved"
@@ -742,8 +814,8 @@
      "verdict": "proved"
     }
    },
-   "gap": 0,
-   "proved": 82
+   "gap": 11,
+   "proved": 89
   },
   "visio": {
    "controls": 30,
@@ -898,8 +970,8 @@
   "sheet": {
    "file": "apps/web/apps/sheet-leptos/gate/effect-results.json",
    "generated_by": "gate/effect.sh — the sheet-leptos effect cohort (gate/effects.cjs)",
-   "note": "sheet-leptos EFFECT results — one probe per command-bar control. Each probe sets the state the control needs through window.woSetup (the app's own op path), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (model / sheet / selected / cell:<ref> / render / layout / charts). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist in this app and the probe asserts the honest refusal instead (the six chart inserts are real session-held wo-chart models with the xlsx drawing leg DECLARED deferred — the save/reload loss is host-test-pinned; the seven arrange verbs are REAL since G-SHEET-ARRANGE: they move the sheet's chart-object layer (draw order = list order, read back through woProbe(\"charts\")); save/pdf need the docserver). With WO_DOCSERVER_URL set the file-path controls drive the LIVE docserver — save is proved through the real save/reload round-trip, and the pdf export is proved by its RESULT: the app serialises the workbook to ODS (wo-sheet's own writer) and sends source_format=ods (xlsx→pdf has no chain), the server's chain finder (ods → wo-spreadsheet → pdf) answers, and the sheet.pdf download's bytes carry the %PDF- magic; without the URL they assert the honest refusal.",
-   "sha256": "1a65500353e9a680211d41df57f72706731652a09abc512f63ba9f86e2379796"
+   "note": "sheet-leptos EFFECT results — one probe per command-bar control of the reshaped bar's FULL command set (X8-RIBBON's pinned 78-control spec plus the survivor tabs). Each probe sets the state the control needs through window.woSetup (the app's own op path), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (model / sheet / selected / cell:<ref> / render / layout / charts / bar). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist in this app and the probe asserts the honest refusal instead (the six chart inserts are real session-held wo-chart models with the xlsx drawing leg DECLARED deferred — the save/reload loss is host-test-pinned; the seven arrange verbs are REAL since G-SHEET-ARRANGE: they move the sheet's chart-object layer (draw order = list order, read back through woProbe(\"charts\")); save/pdf need the docserver; the ten insert-plane/trace-arrow commands are UNWIRED — the bus refuses them by name and the probes assert that refusal over a real data block with the revision unchanged; Home:cmd-clear-format is the control the pinned-spec reshape RETIRED — its honest record is the asserted absence in woProbe(\"bar\") and BAR_SPEC). With WO_DOCSERVER_URL set the file-path controls drive the LIVE docserver — save is proved through the real save/reload round-trip, and the pdf export is proved by its RESULT: the app serialises the workbook to ODS (wo-sheet's own writer) and sends source_format=ods (xlsx→pdf has no chain), the server's chain finder (ods → wo-spreadsheet → pdf) answers, and the sheet.pdf download's bytes carry the %PDF- magic; without the URL they assert the honest refusal.",
+   "sha256": "0928cf06f00c3b93ee1421b4ea16432e20e0eb43302c01ec4e43f9e01c88c562"
   },
   "visio": {
    "file": "apps/web/apps/visio-leptos/gate/effect-results.json",
