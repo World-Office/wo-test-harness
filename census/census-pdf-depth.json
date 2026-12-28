@@ -1,7 +1,7 @@
 {
- "ok": false,
+ "ok": true,
  "gate": {
-  "ok": false,
+  "ok": true,
   "minDialogs": 5,
   "checks": [
    {
@@ -12,7 +12,7 @@
    {
     "check": "overlay-seen",
     "ok": true,
-    "detail": "9 controls opened an overlay ({\"none\":34,\"panel\":8,\"widget\":1})"
+    "detail": "9 controls opened an overlay ({\"panel\":8,\"none\":34,\"widget\":1})"
    },
    {
     "check": "file-menu-open",
@@ -21,17 +21,22 @@
    },
    {
     "check": "file-menu-dialogs>=5",
-    "ok": false,
-    "detail": "1/9 entries reached their dialog surface (1 painted)"
+    "ok": true,
+    "detail": "9/9 entries reached their dialog surface (9 painted)"
    }
   ],
-  "failedChecks": [
-   "file-menu-dialogs>=5"
-  ]
+  "failedChecks": []
  },
  "engine": "worldoffice-react-pdf",
- "capturedAt": "2026-12-28T23:01:19.496Z",
+ "capturedAt": "2026-12-28T23:15:15.078Z",
  "url": "http://192.168.42.42:8086/pdf/",
+ "dist": null,
+ "budget": {
+  "globalMs": 180000,
+  "evMs": 10000,
+  "entryMs": 45000,
+  "stoppedEarly": []
+ },
  "viewport": {
   "width": 1600,
   "height": 1000
@@ -72,118 +77,305 @@
   "dialogs": [
    {
     "item": "New...",
-    "picked": null,
+    "picked": "New...",
     "steps": [
-     "file-tab-click:miss",
+     "file-tab-click:ok",
+     "entry-click:New...",
      "rerender:none"
     ],
-    "fileMenuOpen": false,
-    "paneHeader": null,
-    "paneActivated": false,
-    "exercised": false,
-    "painted": false,
-    "kind": "none",
+    "fileMenuOpen": true,
+    "paneHeader": "Create New",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
     "dialogDepth": 0,
-    "paneContainerDisplay": "absent",
-    "surface": null,
-    "drill": [],
-    "domDrill": [],
-    "note": "file-menu-panel:absent"
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Create New",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 3,
+     "controlLabels": [
+      "📄Blank PDFEmpty PDF doc",
+      "📋FormFillable form temp",
+      "📊ReportBusiness report "
+     ]
+    },
+    "drill": [
+     {
+      "control": "📄Blank PDFEmpty PDF doc",
+      "clicked": "dom",
+      "dialogDepth": 0,
+      "stillOpen": false,
+      "deepened": null
+     }
+    ],
+    "domDrill": []
    },
    {
     "item": "Download as...",
-    "picked": null,
+    "picked": "Download as...",
     "steps": [
-     "file-tab-click:miss",
+     "file-tab-click:ok",
+     "entry-click:Download as...",
      "rerender:none"
     ],
-    "fileMenuOpen": false,
-    "paneHeader": null,
-    "paneActivated": false,
-    "exercised": false,
-    "painted": false,
-    "kind": "none",
+    "fileMenuOpen": true,
+    "paneHeader": "Download as",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
     "dialogDepth": 0,
-    "paneContainerDisplay": "absent",
-    "surface": null,
-    "drill": [],
-    "domDrill": [],
-    "note": "file-menu-panel:absent"
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Download as",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 7,
+     "controlLabels": [
+      "PDF",
+      "PNG",
+      "JPG",
+      "PDF/A",
+      "XPS",
+      "DjVu",
+      "Cancel"
+     ]
+    },
+    "drill": [
+     {
+      "control": "PDF",
+      "clicked": "dom",
+      "dialogDepth": 0,
+      "stillOpen": false,
+      "deepened": null
+     }
+    ],
+    "domDrill": []
    },
    {
     "item": "Export Wizard...",
-    "exercised": false,
-    "painted": false,
-    "kind": "none",
-    "dialogDepth": 0,
-    "surface": null,
-    "drill": [],
-    "domDrill": [],
-    "note": "census-error:page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"http://192.168"
+    "picked": "Export Wizard...",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Export Wizard...",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": null,
+    "paneActivated": false,
+    "exercised": true,
+    "painted": true,
+    "kind": "dialog",
+    "dialogDepth": 1,
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "dialog",
+     "title": "Download as",
+     "w": 458,
+     "h": 358,
+     "controls": 2,
+     "controlLabels": [
+      "✕",
+      "PDFPortable Document For"
+     ]
+    },
+    "drill": [
+     {
+      "control": "✕",
+      "clicked": "real",
+      "dialogDepth": 0,
+      "stillOpen": false,
+      "deepened": null
+     }
+    ],
+    "domDrill": []
    },
    {
     "item": "Save Copy as...",
-    "picked": null,
+    "picked": "Save Copy as...",
     "steps": [
-     "file-tab-click:miss",
+     "file-tab-click:ok",
+     "entry-click:Save Copy as...",
      "rerender:none"
     ],
-    "fileMenuOpen": false,
-    "paneHeader": null,
-    "paneActivated": false,
-    "exercised": false,
-    "painted": false,
-    "kind": "none",
+    "fileMenuOpen": true,
+    "paneHeader": "Save Copy as",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
     "dialogDepth": 0,
-    "paneContainerDisplay": "absent",
-    "surface": null,
-    "drill": [],
-    "domDrill": [],
-    "note": "file-menu-panel:absent"
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Save Copy as",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 3,
+     "controlLabels": [
+      "Save Copy",
+      "Cancel"
+     ]
+    },
+    "drill": [
+     {
+      "control": "Save Copy",
+      "clicked": "dom",
+      "dialogDepth": 0,
+      "stillOpen": false,
+      "deepened": null
+     }
+    ],
+    "domDrill": []
    },
    {
     "item": "Print",
-    "exercised": false,
-    "painted": false,
-    "kind": "none",
+    "picked": "Print",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Print",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": "Print Preview",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
     "dialogDepth": 0,
-    "surface": null,
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Print Preview",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 0,
+     "controlLabels": []
+    },
     "drill": [],
-    "domDrill": [],
-    "note": "census-error:page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"http://192.168"
+    "domDrill": []
    },
    {
     "item": "Rename...",
-    "exercised": false,
-    "painted": false,
-    "kind": "none",
+    "picked": "Rename...",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Rename...",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": "Rename",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
     "dialogDepth": 0,
-    "surface": null,
-    "drill": [],
-    "domDrill": [],
-    "note": "census-error:page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"http://192.168"
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Rename",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 3,
+     "controlLabels": [
+      "Save",
+      "Cancel"
+     ]
+    },
+    "drill": [
+     {
+      "control": "Save",
+      "clicked": "dom",
+      "dialogDepth": 0,
+      "stillOpen": false,
+      "deepened": null
+     }
+    ],
+    "domDrill": []
    },
    {
     "item": "Document Info...",
-    "exercised": false,
-    "painted": false,
-    "kind": "none",
+    "picked": "Document Info...",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Document Info...",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": "Document Info",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
     "dialogDepth": 0,
-    "surface": null,
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Document Info",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 0,
+     "controlLabels": []
+    },
     "drill": [],
-    "domDrill": [],
-    "note": "census-error:page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"http://192.168"
+    "domDrill": []
    },
    {
     "item": "Advanced Settings...",
-    "exercised": false,
-    "painted": false,
-    "kind": "none",
+    "picked": "Advanced Settings...",
+    "steps": [
+     "file-tab-click:ok",
+     "entry-click:Advanced Settings...",
+     "rerender:none"
+    ],
+    "fileMenuOpen": true,
+    "paneHeader": "Advanced Settings",
+    "paneActivated": true,
+    "exercised": true,
+    "painted": true,
+    "kind": "pane",
     "dialogDepth": 0,
-    "surface": null,
-    "drill": [],
-    "domDrill": [],
-    "note": "census-error:page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"http://192.168"
+    "paneContainerDisplay": "block",
+    "surface": {
+     "where": "pane",
+     "header": "Advanced Settings",
+     "display": "block",
+     "painted": true,
+     "w": 1040,
+     "h": 1000,
+     "controls": 3,
+     "controlLabels": [
+      "EnglishDeutschFrançaisEs",
+      "StandardLightDarkDark Co"
+     ]
+    },
+    "drill": [
+     {
+      "control": "EnglishDeutschFrançaisEs",
+      "clicked": "miss",
+      "dialogDepth": 0,
+      "stillOpen": false,
+      "deepened": false
+     }
+    ],
+    "domDrill": []
    },
    {
     "item": "Help...",
@@ -215,11 +407,263 @@
     "domDrill": []
    }
   ],
-  "dialogsExercised": 1,
-  "dialogsPainted": 1,
+  "dialogsExercised": 9,
+  "dialogsPainted": 9,
   "minRequired": 5
  },
  "rows": [
+  {
+   "surface": "left-menu",
+   "control": "Search",
+   "tag": "button",
+   "clicked": "real",
+   "opened": true,
+   "kind": "panel",
+   "dialogDepth": 0,
+   "overlayDepth": 1,
+   "toggled": false,
+   "chain": [],
+   "layer": {
+    "kind": "panel",
+    "label": "search-panel",
+    "w": 0,
+    "h": 934,
+    "buttons": 3
+   },
+   "note": ""
+  },
+  {
+   "surface": "left-menu",
+   "control": "Comments",
+   "tag": "button",
+   "clicked": "real",
+   "opened": true,
+   "kind": "panel",
+   "dialogDepth": 0,
+   "overlayDepth": 1,
+   "toggled": false,
+   "chain": [],
+   "layer": {
+    "kind": "panel",
+    "label": "comments-panel",
+    "w": 0,
+    "h": 934,
+    "buttons": 1
+   },
+   "note": ""
+  },
+  {
+   "surface": "left-menu",
+   "control": "Chat",
+   "tag": "button",
+   "clicked": "real",
+   "opened": true,
+   "kind": "panel",
+   "dialogDepth": 0,
+   "overlayDepth": 1,
+   "toggled": false,
+   "chain": [],
+   "layer": {
+    "kind": "panel",
+    "label": "chat-panel",
+    "w": 0,
+    "h": 934,
+    "buttons": 1
+   },
+   "note": ""
+  },
+  {
+   "surface": "left-menu",
+   "control": "Navigation",
+   "tag": "button",
+   "clicked": "real",
+   "opened": true,
+   "kind": "panel",
+   "dialogDepth": 0,
+   "overlayDepth": 1,
+   "toggled": false,
+   "chain": [],
+   "layer": {
+    "kind": "panel",
+    "label": "navigation-panel",
+    "w": 0,
+    "h": 934,
+    "buttons": 5
+   },
+   "note": ""
+  },
+  {
+   "surface": "left-menu",
+   "control": "Thumbnails",
+   "tag": "button",
+   "clicked": "real",
+   "opened": true,
+   "kind": "panel",
+   "dialogDepth": 0,
+   "overlayDepth": 1,
+   "toggled": false,
+   "chain": [],
+   "layer": {
+    "kind": "panel",
+    "label": "thumbnails-panel",
+    "w": 16,
+    "h": 950,
+    "buttons": 0
+   },
+   "note": ""
+  },
+  {
+   "surface": "left-menu",
+   "control": "Support",
+   "tag": "button",
+   "clicked": "real",
+   "opened": true,
+   "kind": "panel",
+   "dialogDepth": 0,
+   "overlayDepth": 1,
+   "toggled": false,
+   "chain": [],
+   "layer": {
+    "kind": "panel",
+    "label": "support-panel",
+    "w": 0,
+    "h": 934,
+    "buttons": 6
+   },
+   "note": ""
+  },
+  {
+   "surface": "left-menu",
+   "control": "About",
+   "tag": "button",
+   "clicked": "real",
+   "opened": true,
+   "kind": "panel",
+   "dialogDepth": 0,
+   "overlayDepth": 1,
+   "toggled": false,
+   "chain": [],
+   "layer": {
+    "kind": "panel",
+    "label": "about",
+    "w": 1640,
+    "h": 934,
+    "buttons": 1
+   },
+   "note": ""
+  },
+  {
+   "surface": "statusbar",
+   "control": "Previous page",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "statusbar",
+   "control": "Next page",
+   "tag": "button",
+   "clicked": true,
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": "click:true"
+  },
+  {
+   "surface": "statusbar",
+   "control": "Select Tool",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "statusbar",
+   "control": "Hand Tool",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": true,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "statusbar",
+   "control": "Fit to page",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "statusbar",
+   "control": "Fit to width",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "statusbar",
+   "control": "Zoom Out",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
+  {
+   "surface": "statusbar",
+   "control": "Zoom In",
+   "tag": "button",
+   "clicked": "real",
+   "opened": false,
+   "kind": "none",
+   "dialogDepth": 0,
+   "overlayDepth": 0,
+   "toggled": false,
+   "chain": [],
+   "layer": null,
+   "note": ""
+  },
   {
    "surface": "toolbar:Home",
    "control": "Go to first page",
@@ -623,279 +1067,27 @@
    "chain": [],
    "layer": null,
    "note": ""
-  },
-  {
-   "surface": "left-menu",
-   "control": "Search",
-   "tag": "button",
-   "clicked": "real",
-   "opened": true,
-   "kind": "panel",
-   "dialogDepth": 0,
-   "overlayDepth": 1,
-   "toggled": false,
-   "chain": [],
-   "layer": {
-    "kind": "panel",
-    "label": "search-panel",
-    "w": 0,
-    "h": 934,
-    "buttons": 3
-   },
-   "note": ""
-  },
-  {
-   "surface": "left-menu",
-   "control": "Comments",
-   "tag": "button",
-   "clicked": "real",
-   "opened": true,
-   "kind": "panel",
-   "dialogDepth": 0,
-   "overlayDepth": 1,
-   "toggled": false,
-   "chain": [],
-   "layer": {
-    "kind": "panel",
-    "label": "comments-panel",
-    "w": 0,
-    "h": 934,
-    "buttons": 1
-   },
-   "note": ""
-  },
-  {
-   "surface": "left-menu",
-   "control": "Chat",
-   "tag": "button",
-   "clicked": "real",
-   "opened": true,
-   "kind": "panel",
-   "dialogDepth": 0,
-   "overlayDepth": 1,
-   "toggled": false,
-   "chain": [],
-   "layer": {
-    "kind": "panel",
-    "label": "chat-panel",
-    "w": 0,
-    "h": 934,
-    "buttons": 1
-   },
-   "note": ""
-  },
-  {
-   "surface": "left-menu",
-   "control": "Navigation",
-   "tag": "button",
-   "clicked": "real",
-   "opened": true,
-   "kind": "panel",
-   "dialogDepth": 0,
-   "overlayDepth": 1,
-   "toggled": false,
-   "chain": [],
-   "layer": {
-    "kind": "panel",
-    "label": "navigation-panel",
-    "w": 0,
-    "h": 934,
-    "buttons": 5
-   },
-   "note": ""
-  },
-  {
-   "surface": "left-menu",
-   "control": "Thumbnails",
-   "tag": "button",
-   "clicked": "real",
-   "opened": true,
-   "kind": "panel",
-   "dialogDepth": 0,
-   "overlayDepth": 1,
-   "toggled": false,
-   "chain": [],
-   "layer": {
-    "kind": "panel",
-    "label": "thumbnails-panel",
-    "w": 16,
-    "h": 950,
-    "buttons": 0
-   },
-   "note": ""
-  },
-  {
-   "surface": "left-menu",
-   "control": "Support",
-   "tag": "button",
-   "clicked": "real",
-   "opened": true,
-   "kind": "panel",
-   "dialogDepth": 0,
-   "overlayDepth": 1,
-   "toggled": false,
-   "chain": [],
-   "layer": {
-    "kind": "panel",
-    "label": "support-panel",
-    "w": 0,
-    "h": 934,
-    "buttons": 6
-   },
-   "note": ""
-  },
-  {
-   "surface": "left-menu",
-   "control": "About",
-   "tag": "button",
-   "clicked": "real",
-   "opened": true,
-   "kind": "panel",
-   "dialogDepth": 0,
-   "overlayDepth": 1,
-   "toggled": false,
-   "chain": [],
-   "layer": {
-    "kind": "panel",
-    "label": "about",
-    "w": 1640,
-    "h": 934,
-    "buttons": 1
-   },
-   "note": ""
-  },
-  {
-   "surface": "statusbar",
-   "control": "Previous page",
-   "tag": "button",
-   "clicked": true,
-   "opened": false,
-   "kind": "none",
-   "dialogDepth": 0,
-   "overlayDepth": 0,
-   "toggled": false,
-   "chain": [],
-   "layer": null,
-   "note": "click:true"
-  },
-  {
-   "surface": "statusbar",
-   "control": "Next page",
-   "tag": "button",
-   "clicked": true,
-   "opened": false,
-   "kind": "none",
-   "dialogDepth": 0,
-   "overlayDepth": 0,
-   "toggled": false,
-   "chain": [],
-   "layer": null,
-   "note": "click:true"
-  },
-  {
-   "surface": "statusbar",
-   "control": "Select Tool",
-   "tag": "button",
-   "clicked": "real",
-   "opened": false,
-   "kind": "none",
-   "dialogDepth": 0,
-   "overlayDepth": 0,
-   "toggled": false,
-   "chain": [],
-   "layer": null,
-   "note": ""
-  },
-  {
-   "surface": "statusbar",
-   "control": "Hand Tool",
-   "tag": "button",
-   "clicked": "real",
-   "opened": false,
-   "kind": "none",
-   "dialogDepth": 0,
-   "overlayDepth": 0,
-   "toggled": true,
-   "chain": [],
-   "layer": null,
-   "note": ""
-  },
-  {
-   "surface": "statusbar",
-   "control": "Fit to page",
-   "tag": "button",
-   "clicked": "real",
-   "opened": false,
-   "kind": "none",
-   "dialogDepth": 0,
-   "overlayDepth": 0,
-   "toggled": false,
-   "chain": [],
-   "layer": null,
-   "note": ""
-  },
-  {
-   "surface": "statusbar",
-   "control": "Fit to width",
-   "tag": "button",
-   "clicked": "real",
-   "opened": false,
-   "kind": "none",
-   "dialogDepth": 0,
-   "overlayDepth": 0,
-   "toggled": false,
-   "chain": [],
-   "layer": null,
-   "note": ""
-  },
-  {
-   "surface": "statusbar",
-   "control": "Zoom Out",
-   "tag": "button",
-   "clicked": "real",
-   "opened": false,
-   "kind": "none",
-   "dialogDepth": 0,
-   "overlayDepth": 0,
-   "toggled": false,
-   "chain": [],
-   "layer": null,
-   "note": ""
-  },
-  {
-   "surface": "statusbar",
-   "control": "Zoom In",
-   "tag": "button",
-   "clicked": "real",
-   "opened": false,
-   "kind": "none",
-   "dialogDepth": 0,
-   "overlayDepth": 0,
-   "toggled": false,
-   "chain": [],
-   "layer": null,
-   "note": ""
   }
  ],
  "summary": {
   "surfaces": [
+   "left-menu",
+   "statusbar",
    "toolbar:Home",
    "toolbar:Comment",
-   "toolbar:View",
-   "left-menu",
-   "statusbar"
+   "toolbar:View"
   ],
   "controls": 43,
   "opened": 9,
   "toggledOnly": 1,
   "byKind": {
-   "none": 34,
    "panel": 8,
+   "none": 34,
    "widget": 1
   },
   "dialogs": 0,
   "domDialogElements": 0,
-  "maxDialogDepth": 0,
+  "maxDialogDepth": 1,
   "maxOverlayDepth": 2,
   "deepest": [
    "toolbar:Home/Find -> panel"
@@ -903,15 +1095,14 @@
   "fileMenuItems": 9,
   "fileMenuOpened": true,
   "fileMenuDialogsDeclared": 8,
-  "fileMenuDialogsExercised": 1,
-  "fileMenuDialogsPainted": 1,
+  "fileMenuDialogsExercised": 9,
+  "fileMenuDialogsPainted": 9,
   "fileMenuDialogsDomDrilled": 0,
-  "maxFileMenuDialogDepth": 0
+  "maxFileMenuDialogDepth": 1
  },
  "findings": [
-  "file-menu-dead-entries: 7 dialog-declaring entries reach no dialog surface (New...[file-menu-panel:absent], Download as...[file-menu-panel:absent], Export Wizard...[census-error:page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"http://192.168], Save Copy as...[file-menu-panel:absent], Rename...[census-error:page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"http://192.168], Document Info...[census-error:page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"http://192.168], Advanced Settings...[census-error:page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"http://192.168]) — they either close the menu (non-pane action) or declare a pane the build never renders (the pdf FileMenu ships no save-copy/rename pane at all)",
-  "no-modal-dialogs: dialogDepth is 0 across all 43 censused controls and all 1 File-menu dialogs — the pdf React UI exposes no reachable modal <dialog>",
   "toggle-without-overlay: 1 controls flip their own active/pressed state but open nothing (statusbar/Hand Tool)",
-  "33/43 controls open no overlay and expose no toggle state (direct-action or no-op — not decidable from the DOM): toolbar:Home/Go to first page, toolbar:Home/Go to previous page, toolbar:Home/Go to next page, toolbar:Home/Go to last page, toolbar:Home/Zoom level, toolbar:Home/Fit the page to the viewport, toolbar:Home/Fit to the width of the viewport, toolbar:Home/Toggle edit mode, toolbar:Home/Select tool, toolbar:Home/Hand tool for panning, toolbar:Home/Cut, toolbar:Home/Copy …"
- ]
+  "33/43 controls open no overlay and expose no toggle state (direct-action or no-op — not decidable from the DOM): statusbar/Previous page, statusbar/Next page, statusbar/Select Tool, statusbar/Fit to page, statusbar/Fit to width, statusbar/Zoom Out, statusbar/Zoom In, toolbar:Home/Go to first page, toolbar:Home/Go to previous page, toolbar:Home/Go to next page, toolbar:Home/Go to last page, toolbar:Home/Zoom level …"
+ ],
+ "partial": false
 }
