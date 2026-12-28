@@ -1,7 +1,7 @@
 {
  "apps": {
   "pdf": {
-   "controls": 20,
+   "controls": 65,
    "controls_map": {
     "Annotate:cmd-clear-annotations": {
      "effect": "fixture annotation + a placed one — one click — the engine holds 0 annotations across both pages while the page text stays; the empty-document refusal is honest",
@@ -35,6 +35,10 @@
      "effect": "toggle arms the underline tool and a page click places a REAL Underline annotation in the engine (rect 300,387→412.5,417 pt, quadPoints, the tool color)",
      "verdict": "proved"
     },
+    "Comment:cmd-shape-comment": {
+     "effect": "toggle arms the shape-comment tool and a page click places a REAL Square annotation in the engine (rect 300,387→412.5,417 pt, the tool color #a854f7, empty editable text, no markup quad points) with its overlay marker",
+     "verdict": "proved"
+    },
     "Edit:cmd-redo": {
      "effect": "place then undo — one redo click — the Highlight is back in the engine with the same rect and redo is exhausted; the nothing-to-redo refusal is honest",
      "verdict": "proved"
@@ -59,6 +63,158 @@
      "effect": "docserver-backed save (G-PDFSAVE): the app boots the docserver document via ?doc_id=, places a highlight, and one click runs its pdf → wo-pdf-document → merge → pdf round-trip on the LIVE conversion service and PUTs the annotated pdf through the docserver; the probe then RE-OPENS the persisted bytes off the docserver and asserts the round trip is lossless — 2 pages and both annotations (the fixture's + the placed highlight) come back out of the engine",
      "verdict": "proved"
     },
+    "Forms:cmd-form-checkbox": {
+     "effect": "GAP (forms plane, honest refusal): addFormField — the engine parses no AcroForm widgets and the annotation layer carries no field model, the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Forms:cmd-form-combobox": {
+     "effect": "GAP (forms plane, honest refusal): addFormField — the engine parses no AcroForm widgets and the annotation layer carries no field model, the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Forms:cmd-form-credit": {
+     "effect": "GAP (forms plane, honest refusal): addFormField — the engine parses no AcroForm widgets and the annotation layer carries no field model, the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Forms:cmd-form-datetime": {
+     "effect": "GAP (forms plane, honest refusal): addFormField — the engine parses no AcroForm widgets and the annotation layer carries no field model, the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Forms:cmd-form-dropdown": {
+     "effect": "GAP (forms plane, honest refusal): addFormField — the engine parses no AcroForm widgets and the annotation layer carries no field model, the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Forms:cmd-form-email": {
+     "effect": "GAP (forms plane, honest refusal): addFormField — the engine parses no AcroForm widgets and the annotation layer carries no field model, the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Forms:cmd-form-phone": {
+     "effect": "GAP (forms plane, honest refusal): addFormField — the engine parses no AcroForm widgets and the annotation layer carries no field model, the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Forms:cmd-form-picture": {
+     "effect": "GAP (forms plane, honest refusal): addFormField — the engine parses no AcroForm widgets and the annotation layer carries no field model, the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Forms:cmd-form-radio": {
+     "effect": "GAP (forms plane, honest refusal): addFormField — the engine parses no AcroForm widgets and the annotation layer carries no field model, the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Forms:cmd-form-text": {
+     "effect": "GAP (forms plane, honest refusal): addFormField — the engine parses no AcroForm widgets and the annotation layer carries no field model, the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Forms:cmd-form-zipcode": {
+     "effect": "GAP (forms plane, honest refusal): addFormField — the engine parses no AcroForm widgets and the annotation layer carries no field model, the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Home:cmd-copy": {
+     "effect": "a placed highlight selected — one click copies it to the clipboard (engine answer names \"wo-annot-1\" on page 1) while the model holds its 2 annotations untouched; the nothing-selected refusal is honest",
+     "verdict": "proved"
+    },
+    "Home:cmd-cut": {
+     "effect": "a placed highlight selected — one click copies it AND deletes it through the one undoable mutation path: the engine holds the fixture Text annotation only and the answer names both halves (copied …; deleted …)",
+     "verdict": "proved"
+    },
+    "Home:cmd-find": {
+     "effect": "the search term travels with the dispatch (the bar enriches find with the box's term): \"searchable\" finds page 1 (1 match) + page 2 (1 match) and the ENGINE holds the query; the empty box refuses honestly",
+     "verdict": "proved"
+    },
+    "Home:cmd-first-page": {
+     "effect": "setup parks the 2-page fixture on page 2 — one First click — the engine current page is 1 again (0-based 0, read back through the layout AND doc arms) and stays stable on repeat",
+     "verdict": "proved"
+    },
+    "Home:cmd-fit-page": {
+     "effect": "one Fit-to-Page click computes the fit from the 612×792 pt page and the 1600×1000 px viewport — engine zoom 80 (width 188 vs height 80, the min), transform 1.067 px/pt; the second click returns zoom 100",
+     "verdict": "proved"
+    },
+    "Home:cmd-fit-width": {
+     "effect": "one Fit-to-Width click fits the 612 pt page into the 1600 px viewport — engine zoom 188, transform 2.507 px/pt; the second click returns zoom 100 / 1.333 px/pt",
+     "verdict": "proved"
+    },
+    "Home:cmd-last-page": {
+     "effect": "one Last click from page 1 — the engine current page is 2 (the last, 0-based 1) and the answer names page 2 of 2; the doc arm agrees and the click repeats honestly at the edge",
+     "verdict": "proved"
+    },
+    "Home:cmd-paste": {
+     "effect": "copy then paste — a REAL Highlight lands in the engine on the current page through the one mutation path (name wo-annot-2, footprint nudged 12 pt down-right to rect 312,375→424.5,405) and is selected",
+     "verdict": "proved"
+    },
+    "Home:cmd-replace": {
+     "effect": "with the fixture annotation selected and a replacement typed in the box, one click rewrites the note IN THE ENGINE (annot 1:0 contents read back changed) through the one undoable mutation; nothing-selected refuses honestly",
+     "verdict": "proved"
+    },
+    "Home:cmd-select-tool": {
+     "effect": "with the highlight tool armed through its own control, one Select click disarms it in the engine (render.tool null) and a page click places NOTHING — clicks hit-test and select again (the model keeps 2 annotations)",
+     "verdict": "proved"
+    },
+    "Home:cmd-toggle-edit-mode": {
+     "effect": "one click flips the app edit-mode state (the bar probe reads it) and the spec-gated Insert/Redact/Forms tabs mount in the DOM; the second click turns it off and all three unmount",
+     "verdict": "proved"
+    },
+    "Home:cmd-zoom-level": {
+     "effect": "select value=150 on the Home combo — the layout reports zoom 150, the viewport transform moves to 2.0 px/pt and the canvas is exactly 1224×1584 px (the View combo is the same setZoom lane, proved at View:cmd-zoom)",
+     "verdict": "proved"
+    },
+    "Insert:cmd-insert-chart": {
+     "effect": "GAP (insert plane, honest refusal): insertChart — page content is immutable in this editor (annotations are the only editable layer — the raw bytes never change), the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Insert:cmd-insert-equation": {
+     "effect": "GAP (insert plane, honest refusal): insertEquation — page content is immutable in this editor (annotations are the only editable layer — the raw bytes never change), the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Insert:cmd-insert-hyperlink": {
+     "effect": "GAP (insert plane, honest refusal): insertHyperlink — page content is immutable in this editor (annotations are the only editable layer — the raw bytes never change), the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Insert:cmd-insert-image": {
+     "effect": "GAP (insert plane, honest refusal): insertImage — page content is immutable in this editor (annotations are the only editable layer — the raw bytes never change), the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Insert:cmd-insert-shape": {
+     "effect": "GAP (insert plane, honest refusal): insertShape — page content is immutable in this editor (annotations are the only editable layer — the raw bytes never change), the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Insert:cmd-insert-smartart": {
+     "effect": "GAP (insert plane, honest refusal): insertSmartArt — page content is immutable in this editor (annotations are the only editable layer — the raw bytes never change), the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Insert:cmd-insert-symbol": {
+     "effect": "GAP (insert plane, honest refusal): insertSymbol — page content is immutable in this editor (annotations are the only editable layer — the raw bytes never change), the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Insert:cmd-insert-table": {
+     "effect": "GAP (insert plane, honest refusal): insertTable — page content is immutable in this editor (annotations are the only editable layer — the raw bytes never change), the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Insert:cmd-insert-text": {
+     "effect": "GAP (insert plane, honest refusal): insertText — page content is immutable in this editor (annotations are the only editable layer — the raw bytes never change), the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Insert:cmd-insert-textart": {
+     "effect": "GAP (insert plane, honest refusal): insertTextArt — page content is immutable in this editor (annotations are the only editable layer — the raw bytes never change), the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Redact:cmd-apply-redactions": {
+     "effect": "GAP (redact plane, honest refusal): applyRedactions — burn-in needs page-stream edits and page content is immutable here, the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Redact:cmd-find-redact": {
+     "effect": "GAP (redact plane, honest refusal): findRedact — burn-in needs page-stream edits and page content is immutable here, the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Redact:cmd-mark-redaction": {
+     "effect": "GAP (redact plane, honest refusal): markRedaction — burn-in needs page-stream edits and page content is immutable here, the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "Redact:cmd-redact-pages-btn": {
+     "effect": "GAP (redact plane, honest refusal): redactPages — burn-in needs page-stream edits and page content is immutable here, the dispatch refuses loudly naming that boundary and the model is untouched",
+     "verdict": "gap"
+    },
+    "View:cmd-interface-theme": {
+     "effect": "one click flips the ENGINE theme flag (chrome probe reads dark) AND <html> really carries data-theme=dark; the second click returns light and removes the attribute",
+     "verdict": "proved"
+    },
     "View:cmd-next-page": {
      "effect": "a 2-page document on page 1 — one click — the engine current page is 2 (0-based 1); at the last page the refusal is honest",
      "verdict": "proved"
@@ -67,8 +223,32 @@
      "effect": "page 2 current (setup) — one click — the engine current page is 1 again; at the first page the refusal is honest",
      "verdict": "proved"
     },
+    "View:cmd-show-left-panel": {
+     "effect": "one click shows the left panel — the thumbnails rail IS that panel here: the engine flag flips on AND 2 real thumbnail canvases mount in the DOM (one per page); the second click removes both",
+     "verdict": "proved"
+    },
+    "View:cmd-show-statusbar": {
+     "effect": "one click hides the status bar — the chrome probe reads the flag and .app really carries no-statusbar; the hidden control still dispatches through a DOM click and the bar line comes back",
+     "verdict": "proved"
+    },
+    "View:cmd-show-toolbar": {
+     "effect": "one click hides the command bar — the chrome probe reads the flag and .app really carries no-toolbar; the hidden control still dispatches through a DOM click (the ribbon-gate idiom) and the bar comes back",
+     "verdict": "proved"
+    },
+    "View:cmd-toggle-minimap": {
+     "effect": "the minimap mapping is real (the React store maps toggleMinimap to the same left panel): one click shows the thumbnails rail — engine flag on, 2 thumbs in the DOM, the answer names the mapping; the second click hides",
+     "verdict": "proved"
+    },
     "View:cmd-toggle-thumbnails": {
      "effect": "one click — the layout flag flips on AND 2 real thumbnail canvases mount in the DOM (one per page); the second click removes both",
+     "verdict": "proved"
+    },
+    "View:cmd-view-fit-page": {
+     "effect": "the spec's View fit-to-page drives the SAME real fit lane as Home: one click computes engine zoom 80 (the 1600×1000 viewport over the 612×792 pt page), transform 1.067 px/pt; the second click returns zoom 100",
+     "verdict": "proved"
+    },
+    "View:cmd-view-fit-width": {
+     "effect": "the spec's View fit-to-width: one click fits the 612 pt page into the 1600 px viewport — engine zoom 188, transform 2.507 px/pt; the second click returns zoom 100 / 1.333 px/pt",
      "verdict": "proved"
     },
     "View:cmd-zoom": {
@@ -84,8 +264,8 @@
      "verdict": "proved"
     }
    },
-   "gap": 0,
-   "proved": 20
+   "gap": 25,
+   "proved": 40
   },
   "presentation": {
    "controls": 34,
@@ -701,13 +881,13 @@
  },
  "note": "Vendored snapshot of the four non-docx editors' browser-level effect-probe results (B-LEDGER, multi-editor truth 5/5). Deterministic — no timestamps — so a re-run does not churn the file; ledger/effect-probe.py --check reconciles it against the live server files and build.py merges it into the four <app>.ribbon.leptos ledger rows.",
  "scorer": "census/ledger/effect-probe.py",
- "server_repo": "/home/weiss/git/World-Office/server-leptos-port",
+ "server_repo": "/home/weiss/git/World-Office/server",
  "source": {
   "pdf": {
    "file": "apps/web/apps/pdf-leptos/gate/effect-results.json",
    "generated_by": "gate/effect.sh — the pdf-leptos effect cohort (gate/effects.cjs)",
-   "note": "pdf-leptos EFFECT results — one probe per command-bar control (20). Each probe sets the state the control needs through window.woSetup (the fixture the boot opened, page moves, placements through the click handler's own path), drives the control through the REAL bus (a click / selectOption / the armed page-canvas click), and reads the RESULT out of the engine with window.woProbe (doc / page / annot: p:i / selection / layout / render). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist without the docserver (save / annotated-pdf export / png export are conversion round-trips) — the probe asserts the honest refusal and an untouched model instead. With WO_DOCSERVER_URL set save and the annotated-pdf export drive the LIVE docserver (proved through the real conversion round-trip) and the png export quotes the server's own UnsupportedFormat answer (no pdf→png pair); without the URL they assert the honest refusal.",
-   "sha256": "4030c69ddbbdf3f13094201e783005d818037c795a17de9cba1bf22055cf7e7b"
+   "note": "pdf-leptos EFFECT results — one probe per command-bar control (the full X7-RIBBON command set: the legacy 20 + the spec cohort; four single-refusal chrome rows — Home hand-tool and select-all, View right-panel and word-wrap — sit OUTSIDE the cohort as named declared divergences, honestly refused in the engine and asserted by the bus tests). Each probe sets the state the control needs through window.woSetup (the fixture the boot opened, page moves, placements through the click handler's own path, selections), drives the control through the REAL bus (a click / selectOption / the armed page-canvas click; the Insert/Redact/Forms tabs first through the spec's own edit-mode switch), and reads the RESULT out of the engine with window.woProbe (doc / page / annot: p:i / selection / layout / render / chrome / bar). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's honest refusal asserted instead — the Insert/Redact/Forms planes are unwired by the engine's nature (page content is immutable: no insert objects, no AcroForm field model, no redaction burn-in) and every refusal NAMES that boundary with the model untouched. The File verbs (save / annotated-pdf export / png export) are conversion round-trips: with WO_DOCSERVER_URL set they drive the LIVE docserver and are proved through the real conversion round-trip; without the URL they assert the honest refusal.",
+   "sha256": "304e3bc7281b046ebdf8824cc3d2cd90aa05febd1e2bccc3c9c2b22de081ed72"
   },
   "presentation": {
    "file": "apps/web/apps/presentation-leptos/gate/effect-results.json",
