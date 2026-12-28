@@ -1,7 +1,7 @@
 # Feature Ledger v1 — real completeness map
 
 Generated from: census-oo-deep + census-oo-dialogs + census-wo-deep. 
-L3 layer: ledger/roundtrip.cjs (28/29 commands survive editor -> canonical save -> odt->html -> html->docx -> fresh editor; see ROUNDTRIP-GAPS.md).
+L3 layer: ledger/roundtrip.cjs (28/28 commands survive editor -> canonical save -> odt->html -> html->docx -> fresh editor; see ROUNDTRIP-GAPS.md).
 L4 layer: ledger/dialog-parity.py (1/1 dialogs carry the OO field contract).
 L4 re-score: ledger/leptos-contract.py re-scores the dialog rows from the Leptos editor's dialog contract results (19/22 dialog rows at parity across 17 dialogs; these supersede the legacy census join per ledger row).
 Levels: **L0** missing · **L1** surface exists (visual parity — the old
@@ -18,7 +18,7 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - re-pointed onto live census-wo-leptos controls: 55 (of which 31 dropped to L1: their L2/L3 evidence probed the retired editor — contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the current editor until re-probed)
 - leptos-contract L4 rows re-pointed, level kept: 2
 - unresolved on the current editor (written reason in the row; level per L-RESCORE's reconcile: statusbar.status-btn-multiple-pages L4): 1 — statusbar.status-btn-multiple-pages
-- level counts before → after: L0 0→0 · L1 222→253 · L2 226→195 · L3 52→52 · L4 44→44.
+- level counts before → after: L0 0→0 · L1 222→253 · L2 225→194 · L3 53→53 · L4 44→44.
 - rows still citing a retired React selector in wo.match: 1
 
 ## Dialog contract truth (L-CONTRACT, ledger truth 2/3)
