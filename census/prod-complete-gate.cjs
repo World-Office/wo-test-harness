@@ -114,7 +114,8 @@ const git = (args) => { try { return execFileSync("git", args, { cwd: REPO }).to
       await sleep(600);
     };
     // prod's own bindings (the js bundle index.html imports) + the LIVE handle
-    const bindingsUrl = "/" + ((html.match(/src="([^"]+\.js)"/) || [])[1] || "").replace(/^\//, "");
+    const jsRef = (html.match(/import\s+[^'"]*from\s*['"]([^'"]+\.js)['"]/) || html.match(/src="([^"]+\.js)"/) || html.match(/href="([^"]+\.js)"/) || [])[1] || "";
+    const bindingsUrl = new URL(jsRef, PROD_URL).href;
     const discoverHandle = async () => page.evaluate(async (url) => {
       const live = window.woProbe ? window.woProbe("model") : null;
       const m = await import(url);
