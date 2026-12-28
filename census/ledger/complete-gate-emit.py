@@ -201,7 +201,9 @@ A("- PASS census-wo.cjs vs prod :8082/word/ (CENSUS_WO_URL): %d tabs captured, c
 A("- %s census-odt-acts.cjs (the fresh keep-rate): %s — %d measured / %d survives / %d lost / %d session-state; the X6 base 57/94 reproduced exactly — census/census/census-odt-acts.json (generated %s)." % (pf(kr["survives"] == 57), kr["fraction"], kr["measured"], kr["survives"], kr["lost"], kr["sessionState"], odt.get("generated", "?")))
 A("- PASS census-persist-acts.cjs (the docx denominator, committed walk): survives %d — census/census/census-persist-acts.json (the fresh odt walk reused the same base table: base survivors 95, rows with a definition 94, per its log census/ledger/complete-gate-logs/x11-odt-acts3.log)." % per.get("survives"))
 A("- PASS depth walkers sheet 4/4 ok + visio 4/4 ok — census/census-sheet-depth.json, census/census-visio-depth.json.")
-A("- FAIL FINDING depth walker word: ok=false 0/4 (the walker's React-era gate checks vs the live leptos /word/) — census/census-word-depth.json, recorded never re-tiered.")
+wd = depths.get("word") or {}
+wd_n = (wd.get("passed") or 0) + (wd.get("failed") or 0)
+A("- %s depth walker word: %s/%s checks ok, capturedAt %s (the leptos walker census-word-leptos-depth.cjs on the SHIPPED ribbon app — the X11 ok=false 0/4 React-era finding closed; it was recorded, never re-tiered) — census/census-word-depth.json + census/census/census-word-depth.json." % (pf(wd.get("ok") is True), wd.get("passed", "?"), wd_n, wd.get("capturedAt", "?")))
 A("- FAIL FINDING depth walkers slide + pdf: TIMEOUT (page closed at 240 s, no fresh artifact written by the timed-out run) — the committed census/census-slide-depth.json / census/census-pdf-depth.json stay as-is; owner track.")
 A("")
 A("## GATES (read-only runs in the server tree, results quoted)")

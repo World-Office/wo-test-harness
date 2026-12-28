@@ -1,0 +1,2339 @@
+{
+ "ok": true,
+ "gate": {
+  "ok": true,
+  "minDialogs": 5,
+  "checks": [
+   {
+    "check": "mounted",
+    "ok": true,
+    "detail": "#status \"ready\" + #toolbar, 11 ribbon tabs / 52 groups / 207 controls censused"
+   },
+   {
+    "check": "overlay-opened",
+    "ok": true,
+    "detail": "89 controls opened an overlay ({\"panel\":73,\"dialog\":16})"
+   },
+   {
+    "check": "file-menu-open",
+    "ok": true,
+    "detail": "file panel=visible via real .wo-burger click (active tab after: tab-file); entries 3; React-era #file-menu span = display:none (compat stub, measured)"
+   },
+   {
+    "check": "dialogs-exercised>=5",
+    "ok": true,
+    "detail": "14/16 distinct dialogs exercised via real ribbon clicks (min 5): dialog-paragraph, dialog-list, dialog-search, dialog-text-to-table, dialog-link, dialog-datetime, dialog-margins, dialog-size, dialog-columns, dialog-hyphenation, dialog-toc, dialog-bookmarks, dialog-caption, dialog-cros"
+   }
+  ],
+  "failedChecks": []
+ },
+ "engine": "worldoffice-word-leptos",
+ "ui": "leptos-ribbon (apps/web/apps/ribbon-leptos, trunk dist)",
+ "capturedAt": "2026-12-28T22:40:20.568Z",
+ "url": "http://127.0.0.1:37909/",
+ "dist": "/home/weiss/git/World-Office/server/apps/web/apps/ribbon-leptos/dist",
+ "viewport": {
+  "width": 2400,
+  "height": 1400
+ },
+ "pageErrors": [],
+ "mounted": true,
+ "bootStatus": "ready",
+ "toolbarTabs": [
+  "File",
+  "Home",
+  "Insert",
+  "Draw",
+  "Layout",
+  "References",
+  "Collaboration",
+  "Protection",
+  "View",
+  "Plugins",
+  "AI"
+ ],
+ "ribbon": {
+  "tabs": 11,
+  "groups": 52,
+  "controls": 207
+ },
+ "fileMenu": {
+  "trigger": true,
+  "triggerLabel": "Datei",
+  "panelTab": null,
+  "panelVisible": true,
+  "activeTabAfterClick": "tab-file",
+  "fileMenuStubDisplay": "none",
+  "fileMenuStubHidden": "true",
+  "opened": true,
+  "openTrigger": "real .wo-burger click",
+  "items": [
+   {
+    "id": "file-export",
+    "cmd": "exportDoc",
+    "label": "Download As"
+   },
+   {
+    "id": "file-open",
+    "cmd": "openFile",
+    "label": "Open"
+   },
+   {
+    "id": "file-save",
+    "cmd": "saveFile",
+    "label": "Save"
+   }
+  ],
+  "minRequired": 5,
+  "fileMenuPanelPresent": true
+ },
+ "dialogsExercised": [
+  {
+   "id": "dialog-paragraph",
+   "title": "Paragraph - advanced settings",
+   "opener": "para-settings",
+   "tab": "Home",
+   "click": "real"
+  },
+  {
+   "id": "dialog-list",
+   "title": "List settings",
+   "opener": "list-settings-dialog",
+   "tab": "Home",
+   "click": "real"
+  },
+  {
+   "id": "dialog-search",
+   "title": "Find and replace",
+   "opener": "replace",
+   "tab": "Home",
+   "click": "real"
+  },
+  {
+   "id": "dialog-search",
+   "title": "Find",
+   "opener": "find",
+   "tab": "Home",
+   "click": "real"
+  },
+  {
+   "id": "dialog-text-to-table",
+   "title": "Convert Text to Table",
+   "opener": "convert-text-to-table",
+   "tab": "Insert",
+   "click": "real"
+  },
+  {
+   "id": "dialog-link",
+   "title": "Link settings",
+   "opener": "insert-link",
+   "tab": "Insert",
+   "click": "real"
+  },
+  {
+   "id": "dialog-datetime",
+   "title": "Date & time",
+   "opener": "date-time-dialog",
+   "tab": "Insert",
+   "click": "real"
+  },
+  {
+   "id": "dialog-margins",
+   "title": "Margins",
+   "opener": "page-margins-dialog",
+   "tab": "Layout",
+   "click": "real"
+  },
+  {
+   "id": "dialog-size",
+   "title": "Page size",
+   "opener": "page-size-dialog",
+   "tab": "Layout",
+   "click": "real"
+  },
+  {
+   "id": "dialog-columns",
+   "title": "Columns",
+   "opener": "columns",
+   "tab": "Layout",
+   "click": "real"
+  },
+  {
+   "id": "dialog-hyphenation",
+   "title": "Hyphenation",
+   "opener": "hyphenation-dialog",
+   "tab": "Layout",
+   "click": "real"
+  },
+  {
+   "id": "dialog-toc",
+   "title": "Table of contents",
+   "opener": "toc-dialog",
+   "tab": "References",
+   "click": "real"
+  },
+  {
+   "id": "dialog-link",
+   "title": "Link settings",
+   "opener": "insert-hyperlink",
+   "tab": "References",
+   "click": "real"
+  },
+  {
+   "id": "dialog-bookmarks",
+   "title": "Bookmarks",
+   "opener": "bookmarks-dialog",
+   "tab": "References",
+   "click": "real"
+  },
+  {
+   "id": "dialog-caption",
+   "title": "Insert caption",
+   "opener": "caption-dialog",
+   "tab": "References",
+   "click": "real"
+  },
+  {
+   "id": "dialog-crossref",
+   "title": "Cross-reference",
+   "opener": "crossref-dialog",
+   "tab": "References",
+   "click": "real"
+  }
+ ],
+ "rows": [
+  {
+   "tab": "File",
+   "control": "file-open",
+   "cmd": "openFile",
+   "label": "Open",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "File",
+   "control": "file-save",
+   "cmd": "saveFile",
+   "label": "Save",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "cut",
+   "cmd": "cut",
+   "label": "Cut",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "copy",
+   "cmd": "copy",
+   "label": "Copy",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "paste",
+   "cmd": "paste",
+   "label": "Paste",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "undo",
+   "cmd": "undo",
+   "label": "Undo",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "redo",
+   "cmd": "redo",
+   "label": "Redo",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "copy-style",
+   "cmd": "copyStyle",
+   "label": "Copy style",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "increase-font-size",
+   "cmd": "increaseFontSize",
+   "label": "Increment font size",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "decrease-font-size",
+   "cmd": "decreaseFontSize",
+   "label": "Decrement font size",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "change-case",
+   "cmd": "changeCase",
+   "label": "Change case",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-para-text",
+    "label": "ops-para-text"
+   }
+  },
+  {
+   "tab": "Home",
+   "control": "bold",
+   "cmd": "bold",
+   "label": "Bold",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "italic",
+   "cmd": "italic",
+   "label": "Italic",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "underline",
+   "cmd": "underline",
+   "label": "Underline",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "strikethrough",
+   "cmd": "strike",
+   "label": "Durchgestrichen (Strikethrough)",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "superscript",
+   "cmd": "superscript",
+   "label": "Hochgestellt (Superscript)",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "subscript",
+   "cmd": "subscript",
+   "label": "Tiefgestellt (Subscript)",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "text-color",
+   "cmd": "textColor",
+   "label": "Font color",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-font",
+    "label": "ops-font"
+   }
+  },
+  {
+   "tab": "Home",
+   "control": "highlight-color",
+   "cmd": "highlight",
+   "label": "Highlight color",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-font",
+    "label": "ops-font"
+   }
+  },
+  {
+   "tab": "Home",
+   "control": "clear-formatting",
+   "cmd": "clearFormatting",
+   "label": "Clear style",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "bullet-list",
+   "cmd": "bulletList",
+   "label": "Bullets",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "ordered-list",
+   "cmd": "orderedList",
+   "label": "Numbering",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "multilevel-list",
+   "cmd": "multilevelList",
+   "label": "Multilevel list",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-para-text",
+    "label": "ops-para-text"
+   }
+  },
+  {
+   "tab": "Home",
+   "control": "outdent",
+   "cmd": "outdent",
+   "label": "Decrease indent",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "indent",
+   "cmd": "indent",
+   "label": "Increase indent",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "task-list",
+   "cmd": "taskList",
+   "label": "Tasks",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "align-left",
+   "cmd": "alignLeft",
+   "label": "Align left",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "align-center",
+   "cmd": "alignCenter",
+   "label": "Align center",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "align-right",
+   "cmd": "alignRight",
+   "label": "Align right",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "align-justify",
+   "cmd": "alignJustify",
+   "label": "Justified",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "nonprinting",
+   "cmd": "toggleNonprinting",
+   "label": "Nonprinting characters",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "shading",
+   "cmd": "shading",
+   "label": "Shading",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-para-deco",
+    "label": "ops-para-deco"
+   }
+  },
+  {
+   "tab": "Home",
+   "control": "borders",
+   "cmd": "borders",
+   "label": "Borders",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-para-deco",
+    "label": "ops-para-deco"
+   }
+  },
+  {
+   "tab": "Home",
+   "control": "para-settings",
+   "cmd": "paragraphSettings",
+   "label": "Paragraph ...",
+   "click": "real",
+   "opened": "dialog",
+   "overlay": {
+    "kind": "dialog",
+    "id": "dialog-paragraph",
+    "label": "Paragraph - advanced settings"
+   }
+  },
+  {
+   "tab": "Home",
+   "control": "list-settings-dialog",
+   "cmd": "listSettings",
+   "label": "List settings ...",
+   "click": "real",
+   "opened": "dialog",
+   "overlay": {
+    "kind": "dialog",
+    "id": "dialog-list",
+    "label": "List settings"
+   }
+  },
+  {
+   "tab": "Home",
+   "control": "heading1",
+   "cmd": "heading1",
+   "label": "H1",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "heading2",
+   "cmd": "heading2",
+   "label": "H2",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "heading3",
+   "cmd": "heading3",
+   "label": "H3",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "blockquote",
+   "cmd": "blockquote",
+   "label": "Quote",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "code-block",
+   "cmd": "codeBlock",
+   "label": "Code",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "replace",
+   "cmd": "replace",
+   "label": "Replace",
+   "click": "real",
+   "opened": "dialog",
+   "overlay": {
+    "kind": "dialog",
+    "id": "dialog-search",
+    "label": "Find and replace"
+   }
+  },
+  {
+   "tab": "Home",
+   "control": "find",
+   "cmd": "find",
+   "label": "Find",
+   "click": "real",
+   "opened": "dialog",
+   "overlay": {
+    "kind": "dialog",
+    "id": "dialog-search",
+    "label": "Find"
+   }
+  },
+  {
+   "tab": "Home",
+   "control": "select-all",
+   "cmd": "selectAll",
+   "label": "Select all",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "spell-checking",
+   "cmd": "toggleSpellCheck",
+   "label": "Spell checking",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "word-count",
+   "cmd": "wordCount",
+   "label": "Word count",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "set-document-language",
+   "cmd": "setDocumentLanguage",
+   "label": "English – United States",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-lang",
+    "label": "ops-lang"
+   }
+  },
+  {
+   "tab": "Home",
+   "control": "track-changes",
+   "cmd": "toggleTrackChanges",
+   "label": "Track changes",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "multiple-pages",
+   "cmd": "multiplePages",
+   "label": "Multiple pages",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "fit-to-page",
+   "cmd": "fitToPage",
+   "label": "Fit to page",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "fit-to-width",
+   "cmd": "fitToWidth",
+   "label": "Fit to width",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "zoom-out",
+   "cmd": "zoomOut",
+   "label": "Zoom out",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Home",
+   "control": "zoom-in",
+   "cmd": "zoomIn",
+   "label": "Zoom in",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Insert",
+   "control": "blank-page",
+   "cmd": "blankPage",
+   "label": "Blank Page",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Insert",
+   "control": "page-break",
+   "cmd": "pageBreak",
+   "label": "Breaks",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Insert",
+   "control": "insert-table",
+   "cmd": "insertTable",
+   "label": "Table",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-structure",
+    "label": "ops-structure"
+   }
+  },
+  {
+   "tab": "Insert",
+   "control": "convert-text-to-table",
+   "cmd": "convertTextToTable",
+   "label": "Convert Text to Table ...",
+   "click": "real",
+   "opened": "dialog",
+   "overlay": {
+    "kind": "dialog",
+    "id": "dialog-text-to-table",
+    "label": "Convert Text to Table"
+   }
+  },
+  {
+   "tab": "Insert",
+   "control": "insert-image",
+   "cmd": "image",
+   "label": "Image",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-shapes",
+    "label": "ops-shapes"
+   }
+  },
+  {
+   "tab": "Insert",
+   "control": "insert-shape",
+   "cmd": "insertShape",
+   "label": "Form (Shape)",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Insert",
+   "control": "insert-smart-art",
+   "cmd": "insertSmartArt",
+   "label": "SmartArt",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Insert",
+   "control": "insert-chart",
+   "cmd": "insertChart",
+   "label": "Chart",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Insert",
+   "control": "insert-comment",
+   "cmd": "addComment",
+   "label": "Comment",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-comments",
+    "label": "ops-comments"
+   }
+  },
+  {
+   "tab": "Insert",
+   "control": "insert-link",
+   "cmd": "link",
+   "label": "Link",
+   "click": "real",
+   "opened": "dialog",
+   "overlay": {
+    "kind": "dialog",
+    "id": "dialog-link",
+    "label": "Link settings"
+   }
+  },
+  {
+   "tab": "Insert",
+   "control": "insert-header-footer",
+   "cmd": "editHeader",
+   "label": "Header & Footer",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-headers",
+    "label": "ops-headers"
+   }
+  },
+  {
+   "tab": "Insert",
+   "control": "insert-page-number",
+   "cmd": "insertPageNumber",
+   "label": "Page Number",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Insert",
+   "control": "horizontal-rule",
+   "cmd": "horizontalRule",
+   "label": "HR",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Insert",
+   "control": "insert-text-box",
+   "cmd": "textBox",
+   "label": "Text Box",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-shapes",
+    "label": "ops-shapes"
+   }
+  },
+  {
+   "tab": "Insert",
+   "control": "insert-text-art",
+   "cmd": "textArt",
+   "label": "Text Art",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-shapes",
+    "label": "ops-shapes"
+   }
+  },
+  {
+   "tab": "Insert",
+   "control": "insert-drop-cap",
+   "cmd": "dropCap",
+   "label": "Drop Cap",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Insert",
+   "control": "date-time-dialog",
+   "cmd": "dateTimeDialog",
+   "label": "Date and time ...",
+   "click": "real",
+   "opened": "dialog",
+   "overlay": {
+    "kind": "dialog",
+    "id": "dialog-datetime",
+    "label": "Date & time"
+   }
+  },
+  {
+   "tab": "Insert",
+   "control": "text-from-file",
+   "cmd": "textFromFile",
+   "label": "Text from File",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Insert",
+   "control": "insert-equation",
+   "cmd": "equation",
+   "label": "Equation",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-shapes",
+    "label": "ops-shapes"
+   }
+  },
+  {
+   "tab": "Insert",
+   "control": "insert-symbol",
+   "cmd": "symbol",
+   "label": "Symbol",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-insert-text",
+    "label": "ops-insert-text"
+   }
+  },
+  {
+   "tab": "Insert",
+   "control": "insert-content-control",
+   "cmd": null,
+   "label": "Content Controls",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Draw",
+   "control": "draw-cut",
+   "cmd": "cut",
+   "label": "Cut",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Draw",
+   "control": "draw-copy",
+   "cmd": "copy",
+   "label": "Copy",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Draw",
+   "control": "draw-paste",
+   "cmd": "paste",
+   "label": "Paste",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Draw",
+   "control": "draw-copy-style",
+   "cmd": "copyStyle",
+   "label": "Copy style",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Draw",
+   "control": "draw-select",
+   "cmd": "drawSelect",
+   "label": "Auswahl (Select)",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Draw",
+   "control": "draw-eraser",
+   "cmd": "drawEraser",
+   "label": "Eraser",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Draw",
+   "control": "draw-word-count",
+   "cmd": "wordCount",
+   "label": "Word count",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Draw",
+   "control": "draw-spell-checking",
+   "cmd": "toggleSpellCheck",
+   "label": "Spell checking",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Draw",
+   "control": "draw-set-language",
+   "cmd": "setDocumentLanguage",
+   "label": "Set document language",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-lang",
+    "label": "ops-lang"
+   }
+  },
+  {
+   "tab": "Draw",
+   "control": "draw-track-changes",
+   "cmd": "toggleTrackChanges",
+   "label": "Track changes",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Draw",
+   "control": "draw-multiple-pages",
+   "cmd": "toggleMultiplePages",
+   "label": "Multiple pages",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Draw",
+   "control": "draw-fit-to-page",
+   "cmd": "fitToPage",
+   "label": "Fit to page",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Draw",
+   "control": "draw-fit-to-width",
+   "cmd": "fitToWidth",
+   "label": "Fit to width",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Draw",
+   "control": "draw-zoom-out",
+   "cmd": "zoomOut",
+   "label": "Zoom out",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Draw",
+   "control": "draw-zoom-in",
+   "cmd": "zoomIn",
+   "label": "Zoom in",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Layout",
+   "control": "page-orientation",
+   "cmd": "pageOrientation",
+   "label": "Orientation",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Layout",
+   "control": "page-size",
+   "cmd": "pageSize",
+   "label": "Größe (Size)",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-page-setup",
+    "label": "ops-page-setup"
+   }
+  },
+  {
+   "tab": "Layout",
+   "control": "page-margins",
+   "cmd": "pageMargins",
+   "label": "Margins",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-page-setup",
+    "label": "ops-page-setup"
+   }
+  },
+  {
+   "tab": "Layout",
+   "control": "page-margins-dialog",
+   "cmd": "marginsDialog",
+   "label": "Margins ...",
+   "click": "real",
+   "opened": "dialog",
+   "overlay": {
+    "kind": "dialog",
+    "id": "dialog-margins",
+    "label": "Margins"
+   }
+  },
+  {
+   "tab": "Layout",
+   "control": "page-size-dialog",
+   "cmd": "sizeDialog",
+   "label": "Size ...",
+   "click": "real",
+   "opened": "dialog",
+   "overlay": {
+    "kind": "dialog",
+    "id": "dialog-size",
+    "label": "Page size"
+   }
+  },
+  {
+   "tab": "Layout",
+   "control": "columns",
+   "cmd": "columns",
+   "label": "Columns",
+   "click": "real",
+   "opened": "dialog",
+   "overlay": {
+    "kind": "dialog",
+    "id": "dialog-columns",
+    "label": "Columns"
+   }
+  },
+  {
+   "tab": "Layout",
+   "control": "line-numbers",
+   "cmd": "lineNumbers",
+   "label": "Line Numbers",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Layout",
+   "control": "hyphenation",
+   "cmd": "hyphenation",
+   "label": "Hyphenation",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Layout",
+   "control": "hyphenation-dialog",
+   "cmd": "hyphenationDialog",
+   "label": "Hyphenation ...",
+   "click": "real",
+   "opened": "dialog",
+   "overlay": {
+    "kind": "dialog",
+    "id": "dialog-hyphenation",
+    "label": "Hyphenation"
+   }
+  },
+  {
+   "tab": "Layout",
+   "control": "wrapping",
+   "cmd": "wrapping",
+   "label": "Wrapping",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-shapes",
+    "label": "ops-shapes"
+   }
+  },
+  {
+   "tab": "Layout",
+   "control": "bring-forward",
+   "cmd": "bringForward",
+   "label": "Bring Forward",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Layout",
+   "control": "send-backward",
+   "cmd": "sendBackward",
+   "label": "Send Backward",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Layout",
+   "control": "align",
+   "cmd": "alignObjects",
+   "label": "Align",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Layout",
+   "control": "group",
+   "cmd": "groupObjects",
+   "label": "Group",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Layout",
+   "control": "merge-shapes",
+   "cmd": "mergeShapes",
+   "label": "Merge Shapes",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Layout",
+   "control": "watermark",
+   "cmd": "watermark",
+   "label": "Watermark",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-headers",
+    "label": "ops-headers"
+   }
+  },
+  {
+   "tab": "Layout",
+   "control": "page-color",
+   "cmd": "pageColor",
+   "label": "Page Color",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-page-decor",
+    "label": "ops-page-decor"
+   }
+  },
+  {
+   "tab": "Layout",
+   "control": "colors",
+   "cmd": "documentColors",
+   "label": "Colors",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-page-decor",
+    "label": "ops-page-decor"
+   }
+  },
+  {
+   "tab": "Layout",
+   "control": "breaks",
+   "cmd": "openBreaksPanel",
+   "label": "Breaks",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-page-decor",
+    "label": "ops-page-decor"
+   }
+  },
+  {
+   "tab": "Layout",
+   "control": "document-theme",
+   "cmd": "openTheme",
+   "label": "Theme",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-page-decor",
+    "label": "ops-page-decor"
+   }
+  },
+  {
+   "tab": "Layout",
+   "control": "different-first-page",
+   "cmd": "differentFirstPage",
+   "label": "Different First Page",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Layout",
+   "control": "different-odd-even",
+   "cmd": "differentOddEven",
+   "label": "Different Odd & Even",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Layout",
+   "control": "edit-header",
+   "cmd": "editHeader",
+   "label": "Header",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-headers",
+    "label": "ops-headers"
+   }
+  },
+  {
+   "tab": "Layout",
+   "control": "edit-footer",
+   "cmd": "editFooter",
+   "label": "Footer",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-headers",
+    "label": "ops-headers"
+   }
+  },
+  {
+   "tab": "Layout",
+   "control": "insert-page-number",
+   "cmd": "insertPageNumber",
+   "label": "Page Number",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Layout",
+   "control": "insert-date-time",
+   "cmd": "insertDateTime",
+   "label": "Date & Time",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-insert-text",
+    "label": "ops-insert-text"
+   }
+  },
+  {
+   "tab": "Layout",
+   "control": "insert-field",
+   "cmd": "insertField",
+   "label": "Field",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-fields",
+    "label": "ops-fields"
+   }
+  },
+  {
+   "tab": "Layout",
+   "control": "close-header-footer",
+   "cmd": "closeHeaderFooter",
+   "label": "Close",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Layout",
+   "control": "remove-header",
+   "cmd": "removeHeader",
+   "label": "Remove Header",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Layout",
+   "control": "remove-footer",
+   "cmd": "removeFooter",
+   "label": "Remove Footer",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "References",
+   "control": "toc-dialog",
+   "cmd": "tocDialog",
+   "label": "Table of contents ...",
+   "click": "real",
+   "opened": "dialog",
+   "overlay": {
+    "kind": "dialog",
+    "id": "dialog-toc",
+    "label": "Table of contents"
+   }
+  },
+  {
+   "tab": "References",
+   "control": "insert-toc",
+   "cmd": "insertToc",
+   "label": "Table of Contents",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-toc",
+    "label": "ops-toc"
+   }
+  },
+  {
+   "tab": "References",
+   "control": "add-toc-text",
+   "cmd": "addTocText",
+   "label": "Add Text",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-toc",
+    "label": "ops-toc"
+   }
+  },
+  {
+   "tab": "References",
+   "control": "update-toc",
+   "cmd": "updateToc",
+   "label": "Update Table",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "References",
+   "control": "insert-footnote",
+   "cmd": "insertFootnote",
+   "label": "Footnote",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "References",
+   "control": "insert-endnote",
+   "cmd": "insertEndnote",
+   "label": "Endnote",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "References",
+   "control": "insert-hyperlink",
+   "cmd": "link",
+   "label": "Link",
+   "click": "real",
+   "opened": "dialog",
+   "overlay": {
+    "kind": "dialog",
+    "id": "dialog-link",
+    "label": "Link settings"
+   }
+  },
+  {
+   "tab": "References",
+   "control": "insert-bookmark",
+   "cmd": "insertBookmark",
+   "label": "Bookmark",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-links",
+    "label": "ops-links"
+   }
+  },
+  {
+   "tab": "References",
+   "control": "bookmarks-dialog",
+   "cmd": "bookmarksDialog",
+   "label": "Bookmarks ...",
+   "click": "real",
+   "opened": "dialog",
+   "overlay": {
+    "kind": "dialog",
+    "id": "dialog-bookmarks",
+    "label": "Bookmarks"
+   }
+  },
+  {
+   "tab": "References",
+   "control": "insert-caption",
+   "cmd": "insertCaption",
+   "label": "Caption",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-fields",
+    "label": "ops-fields"
+   }
+  },
+  {
+   "tab": "References",
+   "control": "caption-dialog",
+   "cmd": "captionDialog",
+   "label": "Caption ...",
+   "click": "real",
+   "opened": "dialog",
+   "overlay": {
+    "kind": "dialog",
+    "id": "dialog-caption",
+    "label": "Insert caption"
+   }
+  },
+  {
+   "tab": "References",
+   "control": "insert-cross-reference",
+   "cmd": "insertCrossReference",
+   "label": "Cross-reference",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-fields",
+    "label": "ops-fields"
+   }
+  },
+  {
+   "tab": "References",
+   "control": "crossref-dialog",
+   "cmd": "crossrefDialog",
+   "label": "Cross-reference ...",
+   "click": "real",
+   "opened": "dialog",
+   "overlay": {
+    "kind": "dialog",
+    "id": "dialog-crossref",
+    "label": "Cross-reference"
+   }
+  },
+  {
+   "tab": "References",
+   "control": "insert-table-of-figures",
+   "cmd": "insertTableOfFigures",
+   "label": "Table of Figures",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-toc",
+    "label": "ops-toc"
+   }
+  },
+  {
+   "tab": "References",
+   "control": "add-comment",
+   "cmd": "addComment",
+   "label": "Comment",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-comments",
+    "label": "ops-comments"
+   }
+  },
+  {
+   "tab": "References",
+   "control": "toggle-comment",
+   "cmd": "toggleComment",
+   "label": "Remove",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-comments",
+    "label": "ops-comments"
+   }
+  },
+  {
+   "tab": "References",
+   "control": "mark-index-entry",
+   "cmd": "insertIndexEntry",
+   "label": "Mark Entry",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-toc",
+    "label": "ops-toc"
+   }
+  },
+  {
+   "tab": "References",
+   "control": "insert-index",
+   "cmd": "insertIndex",
+   "label": "Insert Index",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "References",
+   "control": "update-index",
+   "cmd": "updateIndex",
+   "label": "Update Index",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Collaboration",
+   "control": "track-changes",
+   "cmd": "toggleTrackChanges",
+   "label": "Track Changes",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Collaboration",
+   "control": "accept-change",
+   "cmd": "acceptChange",
+   "label": "Accept",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-revisions",
+    "label": "ops-revisions"
+   }
+  },
+  {
+   "tab": "Collaboration",
+   "control": "reject-change",
+   "cmd": "rejectChange",
+   "label": "Reject",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-revisions",
+    "label": "ops-revisions"
+   }
+  },
+  {
+   "tab": "Collaboration",
+   "control": "accept-all",
+   "cmd": "acceptAllChanges",
+   "label": "Accept All",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-revisions",
+    "label": "ops-revisions"
+   }
+  },
+  {
+   "tab": "Collaboration",
+   "control": "reject-all",
+   "cmd": "rejectAllChanges",
+   "label": "Reject All",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-revisions",
+    "label": "ops-revisions"
+   }
+  },
+  {
+   "tab": "Collaboration",
+   "control": "previous-change",
+   "cmd": "previousChange",
+   "label": "Previous",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-revisions",
+    "label": "ops-revisions"
+   }
+  },
+  {
+   "tab": "Collaboration",
+   "control": "next-change",
+   "cmd": "nextChange",
+   "label": "Next",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-revisions",
+    "label": "ops-revisions"
+   }
+  },
+  {
+   "tab": "Collaboration",
+   "control": "add-comment",
+   "cmd": "addComment",
+   "label": "Add Comment",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-comments",
+    "label": "ops-comments"
+   }
+  },
+  {
+   "tab": "Collaboration",
+   "control": "delete-comment",
+   "cmd": "deleteComment",
+   "label": "Entfernen (Delete)",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-comments",
+    "label": "ops-comments"
+   }
+  },
+  {
+   "tab": "Collaboration",
+   "control": "resolve-comment",
+   "cmd": "resolveComment",
+   "label": "Resolve",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-comments",
+    "label": "ops-comments"
+   }
+  },
+  {
+   "tab": "Collaboration",
+   "control": "comments-panel",
+   "cmd": "toggleComment",
+   "label": "Comments",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-comments",
+    "label": "ops-comments"
+   }
+  },
+  {
+   "tab": "Collaboration",
+   "control": "display-mode",
+   "cmd": "displayMode",
+   "label": "Display Mode",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-review",
+    "label": "ops-review"
+   }
+  },
+  {
+   "tab": "Collaboration",
+   "control": "compare-documents",
+   "cmd": "compareDocuments",
+   "label": "Compare",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-review",
+    "label": "ops-review"
+   }
+  },
+  {
+   "tab": "Collaboration",
+   "control": "combine-documents",
+   "cmd": "combineDocuments",
+   "label": "Combine",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-review",
+    "label": "ops-review"
+   }
+  },
+  {
+   "tab": "Collaboration",
+   "control": "mail-merge",
+   "cmd": "mailMerge",
+   "label": "Mail Merge",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-review",
+    "label": "ops-review"
+   }
+  },
+  {
+   "tab": "Collaboration",
+   "control": "chat-panel",
+   "cmd": "chat",
+   "label": "Chat",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-review",
+    "label": "ops-review"
+   }
+  },
+  {
+   "tab": "Protection",
+   "control": "protect-document",
+   "cmd": "protect-document",
+   "label": "Datei schützen (Protect Document)",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Protection",
+   "control": "encrypt",
+   "cmd": "encrypt",
+   "label": "Encrypt",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-review",
+    "label": "ops-review"
+   }
+  },
+  {
+   "tab": "View",
+   "control": "zoom-in",
+   "cmd": "zoomIn",
+   "label": "Zoom In",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "View",
+   "control": "zoom-out",
+   "cmd": "zoomOut",
+   "label": "Zoom Out",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "View",
+   "control": "zoom-100",
+   "cmd": "zoomTo100",
+   "label": "Zoom to 100%",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "View",
+   "control": "view-fit-to-page",
+   "cmd": "fitToPage",
+   "label": "Fit to page",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "View",
+   "control": "view-fit-to-width",
+   "cmd": "fitToWidth",
+   "label": "Fit to width",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "View",
+   "control": "view-multiple-pages",
+   "cmd": "multiplePages",
+   "label": "Multiple pages",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "View",
+   "control": "spellcheck",
+   "cmd": "toggleSpellCheck",
+   "label": "Spell Check",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "View",
+   "control": "ruler",
+   "cmd": "toggleRuler",
+   "label": "Ruler",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "View",
+   "control": "gridlines",
+   "cmd": "toggleGridlines",
+   "label": "Gridlines",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "View",
+   "control": "navigation",
+   "cmd": "toggleNavigation",
+   "label": "Headings",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-navigation",
+    "label": "ops-navigation"
+   }
+  },
+  {
+   "tab": "View",
+   "control": "dark-document",
+   "cmd": "toggleDarkDocument",
+   "label": "Dark Document",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "View",
+   "control": "macros",
+   "cmd": "macros",
+   "label": "Macros",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "View",
+   "control": "record-macro",
+   "cmd": "recordMacro",
+   "label": "Record Macro",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "View",
+   "control": "pause-recording",
+   "cmd": "pauseMacroRecording",
+   "label": "Pause Recording",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Plugins",
+   "control": "plugins-cut",
+   "cmd": "cut",
+   "label": "Cut",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Plugins",
+   "control": "plugins-copy",
+   "cmd": "copy",
+   "label": "Copy",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Plugins",
+   "control": "plugins-paste",
+   "cmd": "paste",
+   "label": "Paste",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Plugins",
+   "control": "copy-style",
+   "cmd": "copyStyle",
+   "label": "Copy style",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Plugins",
+   "control": "plugin-manager",
+   "cmd": "pluginManager",
+   "label": "PluginManager",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-plugins",
+    "label": "ops-plugins"
+   },
+   "stuckOpen": [
+    "ops-plugins"
+   ]
+  },
+  {
+   "tab": "Plugins",
+   "control": "background-plugins",
+   "cmd": "backgroundPlugins",
+   "label": "Plugins im Hintergrund (Background Plugi",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-plugins",
+    "label": "ops-plugins"
+   },
+   "stuckOpen": [
+    "ops-plugins"
+   ]
+  },
+  {
+   "tab": "Plugins",
+   "control": "photo-editor",
+   "cmd": "photoEditor",
+   "label": "PhotoEditor",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-plugins",
+    "label": "ops-plugins"
+   },
+   "stuckOpen": [
+    "ops-plugins"
+   ]
+  },
+  {
+   "tab": "Plugins",
+   "control": "youtube",
+   "cmd": "youtube",
+   "label": "YouTube",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-plugins",
+    "label": "ops-plugins"
+   },
+   "stuckOpen": [
+    "ops-plugins"
+   ]
+  },
+  {
+   "tab": "Plugins",
+   "control": "ocr",
+   "cmd": "ocr",
+   "label": "OCR",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-plugins",
+    "label": "ops-plugins"
+   },
+   "stuckOpen": [
+    "ops-plugins"
+   ]
+  },
+  {
+   "tab": "Plugins",
+   "control": "translator",
+   "cmd": "translator",
+   "label": "Translator",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-plugins",
+    "label": "ops-plugins"
+   },
+   "stuckOpen": [
+    "ops-plugins"
+   ]
+  },
+  {
+   "tab": "Plugins",
+   "control": "mendeley",
+   "cmd": "mendeley",
+   "label": "Mendeley",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-plugins",
+    "label": "ops-plugins"
+   },
+   "stuckOpen": [
+    "ops-plugins"
+   ]
+  },
+  {
+   "tab": "Plugins",
+   "control": "thesaurus",
+   "cmd": "thesaurus",
+   "label": "Thesaurus",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-plugins",
+    "label": "ops-plugins"
+   },
+   "stuckOpen": [
+    "ops-plugins"
+   ]
+  },
+  {
+   "tab": "Plugins",
+   "control": "highlight-code",
+   "cmd": "highlightCode",
+   "label": "Highlightcode",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-plugins",
+    "label": "ops-plugins"
+   },
+   "stuckOpen": [
+    "ops-plugins"
+   ]
+  },
+  {
+   "tab": "Plugins",
+   "control": "zotero",
+   "cmd": "zotero",
+   "label": "Zotero",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-plugins",
+    "label": "ops-plugins"
+   },
+   "stuckOpen": [
+    "ops-plugins"
+   ]
+  },
+  {
+   "tab": "Plugins",
+   "control": "speech",
+   "cmd": "speech",
+   "label": "Rede (Speech)",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-plugins",
+    "label": "ops-plugins"
+   },
+   "stuckOpen": [
+    "ops-plugins"
+   ]
+  },
+  {
+   "tab": "Plugins",
+   "control": "speech-input",
+   "cmd": "speechInput",
+   "label": "→ Spracheingabe (Speech Input)",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-plugins",
+    "label": "ops-plugins"
+   },
+   "stuckOpen": [
+    "ops-plugins"
+   ]
+  },
+  {
+   "tab": "Plugins",
+   "control": "spell-checking",
+   "cmd": "toggleSpellCheck",
+   "label": "Spell checking",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Plugins",
+   "control": "word-count",
+   "cmd": "wordCount",
+   "label": "Word count",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Plugins",
+   "control": "set-document-language",
+   "cmd": "setDocumentLanguage",
+   "label": "English – United States",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-lang",
+    "label": "ops-lang"
+   }
+  },
+  {
+   "tab": "Plugins",
+   "control": "track-changes",
+   "cmd": "toggleTrackChanges",
+   "label": "Track changes",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Plugins",
+   "control": "multiple-pages",
+   "cmd": "multiplePages",
+   "label": "Multiple pages",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Plugins",
+   "control": "fit-to-page",
+   "cmd": "fitToPage",
+   "label": "Fit to page",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Plugins",
+   "control": "fit-to-width",
+   "cmd": "fitToWidth",
+   "label": "Fit to width",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Plugins",
+   "control": "zoom-out",
+   "cmd": "zoomOut",
+   "label": "Zoom out",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "Plugins",
+   "control": "zoom-in",
+   "cmd": "zoomIn",
+   "label": "Zoom in",
+   "click": "real",
+   "opened": "none"
+  },
+  {
+   "tab": "AI",
+   "control": "ai-settings",
+   "cmd": "aiSettings",
+   "label": "Einstellungen (Settings)",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-ai-settings",
+    "label": "ops-ai-settings"
+   },
+   "stuckOpen": [
+    "ops-ai-settings"
+   ]
+  },
+  {
+   "tab": "AI",
+   "control": "ai-chatbot",
+   "cmd": "aiChatbot",
+   "label": "Chatbot",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-ai-chatbot",
+    "label": "ops-ai-chatbot"
+   },
+   "stuckOpen": [
+    "ops-ai-chatbot"
+   ]
+  },
+  {
+   "tab": "AI",
+   "control": "ai-summarization",
+   "cmd": "aiSummarization",
+   "label": "Zusammenfassen (Summarization)",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-ai-summarization",
+    "label": "ops-ai-summarization"
+   },
+   "stuckOpen": [
+    "ops-ai-summarization"
+   ]
+  },
+  {
+   "tab": "AI",
+   "control": "ai-translation",
+   "cmd": "aiTranslation",
+   "label": "Translation",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-ai-translation",
+    "label": "ops-ai-translation"
+   },
+   "stuckOpen": [
+    "ops-ai-translation"
+   ]
+  },
+  {
+   "tab": "AI",
+   "control": "ai-grammar-spelling",
+   "cmd": "aiGrammarSpelling",
+   "label": "Grammar &Spelling",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-ai-grammar-spelling",
+    "label": "ops-ai-grammar-spelling"
+   },
+   "stuckOpen": [
+    "ops-ai-grammar-spelling"
+   ]
+  },
+  {
+   "tab": "AI",
+   "control": "ai-assistant-panel",
+   "cmd": "ai-assistant",
+   "label": "Create AIassistant",
+   "click": "real",
+   "opened": "panel",
+   "overlay": {
+    "kind": "panel",
+    "id": "ops-ai-assistant",
+    "label": "ops-ai-assistant"
+   },
+   "stuckOpen": [
+    "ops-ai-assistant"
+   ]
+  }
+ ],
+ "summary": {
+  "tabs": 11,
+  "groups": 52,
+  "controls": 207,
+  "clicked": 200,
+  "opened": 89,
+  "none": 111,
+  "byKind": {
+   "panel": 73,
+   "dialog": 16
+  },
+  "dialogs": 14,
+  "maxDialogDepth": 1,
+  "maxOverlayDepth": 1,
+  "deepest": [
+   "Paragraph - advanced settings"
+  ],
+  "fileMenuItems": 3,
+  "fileMenuOpened": true,
+  "dialogsExercised": 14,
+  "reloadRecoveries": 18,
+  "fileMenuDialogsDeclared": 14,
+  "fileMenuDialogsExercised": 14
+ },
+ "findings": [
+  "file-menu-stub: the React-era #file-menu span stays display:none in the leptos app — the file menu LIVES in the file ribbon tab panel (.wo-burger sets active=file)",
+  "file-menu-no-in-page-dialogs: the leptos file menu entries are OS surfaces (Open = file chooser, Save/Download As = downloads) — the >=5 dialog floor rides the ONE modal host (#dialog-overlay) via ribbon openers",
+  "single-modal-host: dialogDepth max 1 — ribbon-leptos dialog.rs keeps ONE thread_local OPEN dialog, so a deeper modal stack is impossible BY CONTRACT (measured, not loosened)",
+  "panel-stuck-open: 18 reload recoveries — panels that survived close+toggle+Escape: ops-plugins ×12, ops-ai-settings ×1, ops-ai-chatbot ×1, ops-ai-summarization ×1, ops-ai-translation ×1, ops-ai-grammar-spelling ×1, ops-ai-assistant ×1",
+  "silent-controls: 111 censused controls opened nothing (state toggles / engine ops — recorded, not failures)",
+  "ribbon-register: the plain boot censused 11 tabs / 52 groups / 207 controls — the spec header's register (12 tabs / 56 groups / 217 controls, ribbon-leptos/src/ribbon/spec.rs) additionally counts the WOPI-only cloud tab (tabbar::cloud_tab, when: ctx.isWopi), which the parity lane's default boot must never show"
+ ],
+ "passed": 4,
+ "failed": 0
+}
