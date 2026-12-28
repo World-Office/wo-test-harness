@@ -8,12 +8,16 @@ on your worktree alone — merged-state scoring is the only claim that counts.
 ```sh
 # 1. Command dispatch density (the "gaps" gate)
 cd apps/web/apps/ribbon-leptos && bash gate/gaps.sh
-#    expect: GAPS 0 of 214 controls (ok 157, err 19, DEAD 0)
+#    expect: GAPS 0 of 207 controls (ok 160, err 1, DEAD 0)
+#    (sweep 214→207: the X9/X10 command-set reshape, measured on merged
+#    HEAD — COMPLETE-GATE.md:18; growth recorded, not regressed)
 #    full report lands in /tmp/wo-gaps.md  (env WO_GAPS_OUT/WO_GAPS_LOG override)
 
 # 2. Generated ribbon spec is authoritative + up to date
 node tools/gen-ribbon-spec.mjs --check
-#    expect: "up to date (12 tabs, 56 groups, 205 controls)"
+#    expect: "up to date (12 tabs, 56 groups, 217 controls)"
+#    (spec 205→217: the X9/X10 command-set reshape, measured on merged
+#    HEAD — COMPLETE-GATE.md:19; growth recorded, not regressed)
 
 # 3. Surface parity vs OO — one log per tab, all must PASS
 #    (gate/oosurface/parity.sh per tab; score-tab.sh OO vs WO)
@@ -21,7 +25,7 @@ for tab in home ins draw layout links review protect view plugins ai; do
   bash apps/web/apps/ribbon-leptos/gate/oosurface/score-tab.sh "$tab"
 done
 #    PASS = coverage reports, 0 findings; 8 tabs at 100%, ins/review 93%
-#    (1 missing each — declared, in-spec), height [116, 108]
+#    (1 missing each — declared, in-spec), height [116, 116]
 
 # 4. Fullframe pixel parity (perceptual leg, L3)
 bash apps/web/apps/ribbon-leptos/gate/oosurface/fullframe.sh --min 90
@@ -2799,3 +2803,33 @@ register: `census/ledger/complete-gate-results.json`; human register:
   page.us-letter each PROD-FLIP-STALE fa1d3a44 — the deployed dist predates the
   X6 flip carriers (d2c517538, e5a7261a3); DEPLOY-FRESHNESS FINDING for the
   owner track, recorded with the sha, never a faked OK.
+
+## Ribbon-height closure (X12 wo-ribbon-height, 2026-12-28)
+
+The X11 audit's one gate finding is CLOSED: oosurface went 0/10 → **10/10
+PASS**, fresh on the merged dist (server main
+`5fa10f21543935fce65a7338cce2a123a12087a8`, X12-WIRE's box-model fix, measured
+by X12-PROBE 2026-12-28T21:07:43Z). The drift was uniform — every tab measured
+height [116, 142] (WO ribbon bottom 142px vs the 116px OO golden, +26px of
+document space); the fix moved every tab's pair to **[116, 116]** with the
+baselines held (coverage 100.0 on home/draw/layout/links/protect/view/plugins/
+ai, 92.86 on ins/review — the declared 1 missing each; extra-live ceilings and
+per-tab rows unchanged). The height was a GATE finding, never a ledger row:
+the ledger comes out of X12 byte-stable (544 rows, L0 0 / L1 0 / L2 171 /
+L3 151 / L4 222; build.py / coverage-check.py / test-no-parked.py /
+stale-evidence.check.py all rc 0, `ledger.json` untouched — a loosened line or
+a re-tier here is a defect, not a win).
+
+- Register: `knowledge/RIBBON-HEIGHT.md` (the before/after register; the
+  per-tab table is generated from the vendored verdicts, no hand-copied
+  numbers).
+- Artifacts: `census/ledger/ribbon-height/` — `verdict-<tab>.json` ×10,
+  `capture-wo.json` (capturedAt = the freshness evidence),
+  `ribbon-height-results.json` (passTabs 10 of 10, floor "10/10 — fresh PASS
+  on the merged dist"), emitted by `census/ledger/ribbon-height/emit.py`.
+- Gate: `gate/oosurface/height-floor.sh` (one capture + score-tab ×10, the
+  scorer's own bar — finding fires only above OO bottom + 6px, diff.py:263;
+  the landed state is the measured-good 116, not a tolerance-riding 122).
+- Campaign plan (server repo):
+  `server docs/superpowers/plans/2026-12-28-wo-ribbon-height-campaign.md`
+  (owner track of `2026-12-24-completion-roadmap.md` §X12).
