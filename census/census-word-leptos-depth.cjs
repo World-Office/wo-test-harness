@@ -573,6 +573,9 @@ const TAB_LIST = () =>
     const silent = artifacts.rows.filter((r) => r.opened === 'none').map((r) => r.control);
     if (silent.length)
       artifacts.findings.push(`silent-controls: ${silent.length} censused controls opened nothing (state toggles / engine ops — recorded, not failures)`);
+    artifacts.findings.push(
+      `ribbon-register: the plain boot censused ${tabs.length} tabs / ${groupsTotal} groups / ${controlsTotal} controls — the spec header's register (12 tabs / 56 groups / 217 controls, ribbon-leptos/src/ribbon/spec.rs) additionally counts the WOPI-only cloud tab (tabbar::cloud_tab, when: ctx.isWopi), which the parity lane's default boot must never show`,
+    );
     if (pageerrors.length) artifacts.findings.push(`page-errors: ${pageerrors.length} recorded verbatim in pageErrors`);
 
     artifacts.gate.checks = checks;
