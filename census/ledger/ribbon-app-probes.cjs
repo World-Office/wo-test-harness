@@ -132,10 +132,48 @@ const APPS = {
     docQuery: 'sample.pptx',
     out: path.join(LEDGER_DIR, 'presentation-ribbon-leptos.json'),
     test: 'presentation-ribbon-leptos.test.mjs',
-    ALIAS: {
-      'zoom-level': 'zoom',
-      'fit-to-page': 'fit-slide',
-      'effect-fade': 'transition-fade',
+    /* X9-PROBE (merged-dist re-walk, post X9-RIBBON): the merged bar renders
+     * the spec ids VERBATIM (ops.rs bar_control_id — `cmd-<spec-id>`, the
+     * app's own gate/presentation-ribbon.cjs pairs exactly that), so the
+     * three CM-SHEET-PRES renames are obsolete: their targets (cmd-zoom,
+     * cmd-fit-slide, cmd-transition-fade) no longer exist anywhere on the
+     * bar. Empty table, the X7/X8 precedent: the join matches by tab-id /
+     * command / id / label; anything left is an honest gap. */
+    ALIAS: {},
+    /* the bar legitimately renders the spec's duration family on BOTH tabs
+     * (cmd-duration-fast/normal/slow/very-slow exist on transitions AND
+     * animation — distinct controls, distinct dispatches), so a global
+     * suffix/id join would pair the animation rows to the transitions tab
+     * (phantom shared + placement). TAB_ID_FIRST pairs AT THE SPEC'S OWN TAB
+     * first — the same placement truth the app's gate asserts — and only a
+     * tab-scoped miss falls through to the global ladder. */
+    TAB_ID_FIRST: true,
+    /* the file verbs drive LAST: cmd-new reopens the deck (the app's own gate
+     * orders the file verbs last for the same reason) — every ack before it
+     * measures the sample deck, not a fresh reopen. */
+    DRIVE_LAST: ['file'],
+    /* State-dependent acks are ARMED through the app's own setup hook: the
+     * animation rows answer only with exactly one selected shape (the app's
+     * gate arms 'insert shape' before its animation walk; insert auto-
+     * selects). The four duration ids arm on the transitions walk too — a
+     * selected shape changes nothing about a transition-duration ack, and it
+     * leaves the shape armed for the animation drives that follow. An arming
+     * that fails still leaves the drive honest — the artifact records the ack
+     * exactly as the app answered it. */
+    ARM: {
+      'cmd-anim-none': ['insert shape'],
+      'cmd-anim-entrance': ['insert shape'],
+      'cmd-anim-emphasis': ['insert shape'],
+      'cmd-anim-exit': ['insert shape'],
+      'cmd-anim-motion-path': ['insert shape'],
+      'cmd-anim-pane': ['insert shape'],
+      'cmd-timing-onclick': ['insert shape'],
+      'cmd-timing-with-previous': ['insert shape'],
+      'cmd-timing-after-previous': ['insert shape'],
+      'cmd-duration-fast': ['insert shape'],
+      'cmd-duration-normal': ['insert shape'],
+      'cmd-duration-slow': ['insert shape'],
+      'cmd-duration-very-slow': ['insert shape'],
     },
   },
   /* CM-PDF-VISIO vendored the React parity spec; X7-RIBBON then rendered it:
@@ -441,6 +479,10 @@ async function runRibbonCensus(appKey) {
   /* 1. live census: click through every tab, capture the control inventory */
   const liveTabs = [];
   const liveIndex = new Map(); // suffix -> control record (first tab that carries it)
+  /* per-tab index (X9-PROBE): a live id can mount on TWO tabs (the
+   * presentation bar's duration family) — the TAB_ID_FIRST join needs the
+   * per-tab view to pair at the spec's own tab. */
+  const liveByTab = new Map(); // tab id -> Map(suffix -> control record)
   const tabEls = await page.$$('.bar-tab');
   for (const tabEl of tabEls) {
     const tabId = await tabEl.evaluate((e) => e.id);
@@ -463,6 +505,8 @@ async function runRibbonCensus(appKey) {
       };
       t.controls.push(rec);
       if (!liveIndex.has(rec.suffix)) liveIndex.set(rec.suffix, rec);
+      if (!liveByTab.has(t.id)) liveByTab.set(t.id, new Map());
+      liveByTab.get(t.id).set(rec.suffix, rec);
     }
     liveTabs.push(t);
   }
@@ -586,9 +630,10 @@ async function runRibbonCensus(appKey) {
   await browser.close();
   staged.close();
 
-  /* 3. join: every spec control -> live control (alias > command > id > label),
-   * one claimant each; a second spec control hitting an already-claimed live
-   * control is PRESENT-via-shared (loud finding), not a miss. */
+  /* 3. join: every spec control -> live control (alias > tab-id > command >
+   * id > label), one claimant each; a second spec control hitting an
+   * already-claimed live CONTROL (a record — the same id may mount on two
+   * tabs) is PRESENT-via-shared (loud finding), not a miss. */
   const findings = [];
   const perTab = [];
   const specControls = [];
@@ -599,13 +644,13 @@ async function runRibbonCensus(appKey) {
       }
     }
   }
-  const claimed = new Set();
+  const claimed = new Set(); // live control RECORDS a spec row claimed
   for (const sc of specControls) {
     if (sc.contextual) continue; // scored separately (expected absent)
-    const hit = matchOne(sc, cfg, liveIndex);
+    const hit = matchOne(sc, cfg, liveIndex, liveByTab);
     if (hit) {
-      sc.ctl._match = { suffix: hit.suffix, matchBy: hit.matchBy, liveTab: liveIndex.get(hit.suffix).tab };
-      if (claimed.has(hit.suffix)) {
+      sc.ctl._match = { suffix: hit.suffix, matchBy: hit.matchBy, liveTab: hit.rec.tab, rec: hit.rec };
+      if (claimed.has(hit.rec)) {
         sc.ctl._shared = hit.suffix;
         findings.push({
           kind: 'shared-control', spec: specRef(sc), live: 'cmd-' + hit.suffix,
@@ -613,7 +658,7 @@ async function runRibbonCensus(appKey) {
             ', already paired to an earlier spec control',
         });
       }
-      claimed.add(hit.suffix);
+      claimed.add(hit.rec);
     } else {
       sc.ctl._missing = true;
       findings.push({
@@ -626,7 +671,7 @@ async function runRibbonCensus(appKey) {
   const extras = [];
   for (const t of liveTabs) {
     for (const rec of t.controls) {
-      if (!claimed.has(rec.suffix)) {
+      if (!claimed.has(rec)) {
         extras.push(rec);
         findings.push({
           kind: 'extra-live', spec: null, live: 'cmd-' + rec.suffix,
@@ -678,15 +723,15 @@ async function runRibbonCensus(appKey) {
     shared: s.ctl._shared ? ('cmd-' + s.ctl._shared) : null,
     present: !!(s.ctl._match || s.contextual),
     expectedPresent: !s.contextual,
-    ackKind: (s.ctl._match && liveIndex.get(s.ctl._match.suffix) || {}).ack ?
-      liveIndex.get(s.ctl._match.suffix).ack.kind : null,
+    ackKind: (s.ctl._match ? s.ctl._match.rec.ack : null)
+      ? s.ctl._match.rec.ack.kind : null,
   }));
   const liveTabsOut = liveTabs.map((t) => ({
     id: t.id, label: t.label,
     controls: t.controls.map((r) => ({
       id: r.id, kind: r.kind, label: r.label, disabled: r.disabled,
       options: r.options, ack: r.ack, ackKind: r.ack ? r.ack.kind : null,
-      claimedBy: claimed.has(r.suffix) ? claimsOf(r.suffix, specControls) : [],
+      claimedBy: claimed.has(r) ? claimsOf(r, specControls) : [],
     })),
   }));
 
@@ -741,16 +786,16 @@ async function statusText(page) {
 function specRef(sc) {
   return { tab: sc.tab.id, group: sc.group.id, id: sc.ctl.id, command: sc.ctl.command, type: sc.ctl.type };
 }
-function claimsOf(suffix, specControls) {
+function claimsOf(rec, specControls) {
   return specControls
-    .filter((s) => s.ctl._match && s.ctl._match.suffix === suffix)
+    .filter((s) => s.ctl._match && s.ctl._match.rec === rec)
     .map((s) => s.tab.id + '/' + s.ctl.id);
 }
-function matchOne(sc, cfg, liveIndex) {
+function matchOne(sc, cfg, liveIndex, liveByTab) {
   const ctl = sc.ctl;
   /* 1. declared alias */
   const alias = cfg.ALIAS[ctl.id];
-  if (alias && liveIndex.has(alias)) return { suffix: alias, matchBy: 'alias' };
+  if (alias && liveIndex.has(alias)) return { suffix: alias, matchBy: 'alias', rec: liveIndex.get(alias) };
   /* 0. cfg.ID_FIRST (pdf on the merged bar): the live ids ARE the spec ids
    * (cmd-<spec-id>), and the bar reuses dispatches across tabs (the two fit
    * toggles, the eleven addFormField form buttons) — id equality must
@@ -758,22 +803,37 @@ function matchOne(sc, cfg, liveIndex) {
    * tab carrying the dispatch (a phantom shared/placement finding). */
   if (cfg.ID_FIRST) {
     const nid0 = norm(ctl.id);
-    for (const [suffix] of liveIndex) {
-      if (norm(suffix) === nid0) return { suffix, matchBy: 'id' };
+    for (const [suffix, rec] of liveIndex) {
+      if (norm(suffix) === nid0) return { suffix, matchBy: 'id', rec };
+    }
+  }
+  /* 0b. cfg.TAB_ID_FIRST (presentation on the merged bar): the bar renders
+   * the spec ids verbatim AT THE SPEC'S OWN TAB — including the duration
+   * family, which legitimately mounts on BOTH transitions and animation
+   * (cmd-duration-fast exists twice, with distinct dispatches). Pairing at
+   * the spec's tab first is the placement truth the app's own gate asserts;
+   * only a tab-scoped miss falls through to the global ladder below. */
+  if (cfg.TAB_ID_FIRST) {
+    const nid0 = norm(ctl.id);
+    const byTab = liveByTab.get(sc.tab.id);
+    if (byTab) {
+      for (const [suffix, rec] of byTab) {
+        if (norm(suffix) === nid0) return { suffix, matchBy: 'tab-id', rec };
+      }
     }
   }
   /* 2. command == live dispatch (learned from the LIVE ack, ci) */
   if (ctl.command) {
     for (const [suffix, rec] of liveIndex) {
       if (rec.ack && rec.ack.dispatch && rec.ack.dispatch.toLowerCase() === ctl.command.toLowerCase()) {
-        return { suffix, matchBy: 'command' };
+        return { suffix, matchBy: 'command', rec };
       }
     }
   }
   /* 3. id: dash-insensitive spec id == live cmd-<suffix> */
   const nid = norm(ctl.id);
-  for (const [suffix] of liveIndex) {
-    if (norm(suffix) === nid) return { suffix, matchBy: 'id' };
+  for (const [suffix, rec] of liveIndex) {
+    if (norm(suffix) === nid) return { suffix, matchBy: 'id', rec };
   }
   /* 4. label — LAST RESORT and only for command-less spec controls
    * (selects/color-pickers): a spec control that DECLARES a command must not
@@ -782,7 +842,7 @@ function matchOne(sc, cfg, liveIndex) {
   if (!ctl.command && ctl.label) {
     const nl = norm(ctl.label);
     for (const [suffix, rec] of liveIndex) {
-      if (rec.label && norm(rec.label) === nl) return { suffix, matchBy: 'label' };
+      if (rec.label && norm(rec.label) === nl) return { suffix, matchBy: 'label', rec };
     }
   }
   return null;
