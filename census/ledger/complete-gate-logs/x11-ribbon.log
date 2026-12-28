@@ -1,0 +1,61 @@
+== ribbon gaps.sh ==
+GAPS 0 of 207 controls (ok 160) — full report: /tmp/x11-gaps.md
+DIAGNOSTIC ONLY — a gap count is never a done condition (AGENTS.md: Done means user outcomes)
+gaps rc=0
+== gen-ribbon-spec --check ==
+gen-ribbon-spec: up to date (12 tabs, 56 groups, 217 controls)
+spec rc=0
+== oosurface capture + score-tab x10 ==
+capture: OK /tmp/x11-oosurface.mHSt
+capture rc=0
+FAIL home coverage 100% missing 0 extra 6 findings 1 height [116, 142]
+  surfaces: gap — context menu missing OO items: ai, pagebreakbefore; no sidebar panels found in WO at census width (OO exposes contextual sidebars)
+score-tab home rc=1
+FAIL ins coverage 93% missing 1 extra 6 findings 1 height [116, 142]
+  surfaces: gap — context menu missing OO items: ai, pagebreakbefore; no sidebar panels found in WO at census width (OO exposes contextual sidebars)
+score-tab ins rc=1
+FAIL draw coverage 100% missing 0 extra 12 findings 1 height [116, 142]
+  surfaces: gap — context menu missing OO items: ai, pagebreakbefore; no sidebar panels found in WO at census width (OO exposes contextual sidebars)
+score-tab draw rc=1
+FAIL layout coverage 100% missing 0 extra 9 findings 1 height [116, 142]
+  surfaces: gap — context menu missing OO items: ai, pagebreakbefore; no sidebar panels found in WO at census width (OO exposes contextual sidebars)
+score-tab layout rc=1
+FAIL links coverage 100% missing 0 extra 7 findings 1 height [116, 142]
+  surfaces: gap — context menu missing OO items: ai, pagebreakbefore; no sidebar panels found in WO at census width (OO exposes contextual sidebars)
+score-tab links rc=1
+FAIL review coverage 93% missing 1 extra 3 findings 1 height [116, 142]
+  surfaces: gap — context menu missing OO items: ai, pagebreakbefore; no sidebar panels found in WO at census width (OO exposes contextual sidebars)
+score-tab review rc=1
+FAIL protect coverage 100% missing 0 extra 0 findings 1 height [116, 142]
+  surfaces: gap — context menu missing OO items: ai, pagebreakbefore; no sidebar panels found in WO at census width (OO exposes contextual sidebars)
+score-tab protect rc=1
+FAIL view coverage 100% missing 0 extra 7 findings 1 height [116, 142]
+  surfaces: gap — context menu missing OO items: ai, pagebreakbefore; no sidebar panels found in WO at census width (OO exposes contextual sidebars)
+score-tab view rc=1
+FAIL plugins coverage 100% missing 0 extra 12 findings 1 height [116, 142]
+  surfaces: gap — context menu missing OO items: ai, pagebreakbefore; no sidebar panels found in WO at census width (OO exposes contextual sidebars)
+score-tab plugins rc=1
+FAIL ai coverage 100% missing 0 extra 0 findings 1 height [116, 142]
+  surfaces: gap — context menu missing OO items: ai, pagebreakbefore; no sidebar panels found in WO at census width (OO exposes contextual sidebars)
+score-tab ai rc=1
+== fullframe --min 90 ==
+fullframe-diff: OO 827x1064 == WO 827x1064 · sampled 1553 px (masked 2 region(s)) · match 97.0% (tolerance 40)
+fullframe rc=0
+== ai-roundtrip ==
+2026-12-28T18:46:29.157605Z  INFO success
+gate: wasm 8168268 B (3147483 B gzip)
+PASS ai-roundtrip: wired: panel names the resolved backend — Backend: http://127.0.0.1:42261
+PASS ai-roundtrip: wired: #status answers the applied value path — aiChatbot ok (AI text applied successfully)
+PASS ai-roundtrip: wired: returned markdown lands in the document — "hello ## AI roundtrip ok\n\n- prompt: summarize this document"
+PASS ai-roundtrip: wired: document carries the typed prompt (round-trip, not canned) — "hello ## AI roundtrip ok\n\n- prompt: summarize this document"
+PASS ai-roundtrip: wired: seed text still present before the insert — "hello ## AI roundtrip ok\n\n- prompt: summarize this document"
+PASS ai-roundtrip: wired: no page errors
+PASS ai-roundtrip: unwired: panel names the resolved backend — Backend: http://127.0.0.1:38279
+PASS ai-roundtrip: unwired: #status keeps the honest "AI not wired" answer — aiSummarization failed — AI not wired — http://127.0.0.1:38279/ai/generate answers 404; set window.AI_BASE_URL to a backend that implements POST /ai/generate
+PASS ai-roundtrip: unwired: no success is faked — aiSummarization failed — AI not wired — http://127.0.0.1:38279/ai/generate answers 404; set window.AI_BASE_URL to a backend that implements POST /ai/generate
+PASS ai-roundtrip: unwired: document is NOT mutated — "hello "
+PASS ai-roundtrip: unwired: no markdown leaked into the document — "hello "
+PASS ai-roundtrip: unwired: no page errors
+ai-roundtrip: ALL PASS
+ai-roundtrip rc=0
+== driver done ==

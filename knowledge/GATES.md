@@ -2765,3 +2765,37 @@ in the ledger. Numbers a gate can re-derive, all measured (never hand-tiered
   fresh present/12, and `pdf.ribbon.leptos` ≥ L2 (the X7 outcome stays
   landed). Standing checks green: coverage-check.py, test-no-parked.py,
   stale-evidence.check.py.
+
+## Complete-gate (X11-AUDIT, 2026-12-28)
+
+The completion roadmap's terminal audit, MEASURED on merged HEAD. Machine
+register: `census/ledger/complete-gate-results.json`; human register:
+`census/ledger/COMPLETE-GATE.md`; walk logs:
+`census/ledger/complete-gate-logs/`.
+
+- Ledger: 544 rows, L0 0 / L1 0 / L2 171 / L3 151 / L4 222 — the L1=0 terminal
+  condition HOLDS; guards build/coverage/no-parked/stale rc
+  0/0/0/0 (re-run at emit time).
+- ODT lane: keep-rate 57/94 (57 survives / 37 lost / 0 session-state) — the X6
+  base reproduced; the 37 still-lost stay the named structural register
+  (ODT-PLANE.md §4). census/census/census-odt-acts.json.
+- Effect cohorts (proved/committed): sheet 89/89 · presentation 104/104 ·
+  visio 31/31 · pdf 40/40 — 0 verdict-less, floors held
+  (census/ledger/effect-probe-results.json).
+- Ribbon: `GAPS 0 of 207 controls (ok 160) — full report: /tmp/x11-gaps.md` (rc 0); `gen-ribbon-spec: up to date (12 tabs, 56 groups, 217 controls)` (rc 0); fullframe match 97.0% (tolerance 40) (rc 0); ai-roundtrip ALL
+  PASS (rc 0). FINDING: oosurface 0/10 — a uniform +26px ribbon-height
+  finding (WO 142px vs OO 116px), coverage in-spec; owner track.
+- word-dom: accept.sh --all ACCEPT --all: OK (22 flows) — **22/22** held;
+  `PARITY word-dom controls=35 ok=35 err=0 dead=0 gaps=0`.
+- Deploy: DEPLOY-APPSET OK (rc 0); parity-report TOTAL gaps=4 across 6
+  editors, every gap NAMED (sheet-leptos Insert:cmd-insert-table (; presentation-leptos Home:cmd-format-painter (; visio-leptos View:cmd-toggle-editor-mode () — FINDING recorded, word-dom's enforced
+  line is gaps=0.
+- Roundtrip: committed evidence 28/29 (KNOWN-STALE runner, INDEX.md caveat);
+  the re-pointed fresh walk on the merged dist measured 25/28 survived (commands 24/27), level3=25 — 3 NAMED
+  (indent, insertPageNumber, outdent); feeding it to build.py trips the L3>=187 plugins floor (rc=1,
+  recorded, never loosened).
+- PROD :8082/word/: PROD-ODT-OK (fixture .odt through prod's own open leg,
+  canvas paints, 0 page errors); PROD-FLIP page.a3 / page.custom-margins /
+  page.us-letter each PROD-FLIP-STALE fa1d3a44 — the deployed dist predates the
+  X6 flip carriers (d2c517538, e5a7261a3); DEPLOY-FRESHNESS FINDING for the
+  owner track, recorded with the sha, never a faked OK.
