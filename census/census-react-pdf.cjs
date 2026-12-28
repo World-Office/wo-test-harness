@@ -1341,6 +1341,3 @@ const SKIP_NAV_ITEMS = ['Go to Documents'];
     }
   }
 })();
-```
-
-Hmm wait, I need to give the actual content. Let me redo the edit properly:
