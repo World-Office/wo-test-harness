@@ -310,3 +310,21 @@ NAMED; PROD :8082/word/ PROD-ODT-OK + PROD-FLIP ×3 STALE fa1d3a44 (deploy preda
 flip carriers — owner track). Registers:
 `census/ledger/COMPLETE-GATE.md` + `census/ledger/complete-gate-results.json`;
 walk logs `census/ledger/complete-gate-logs/`.
+
+### Ribbon-height closure (X12 wo-ribbon-height, 2026-12-28)
+
+The X11 audit's one gate finding (oosurface 0/10 — every tab measured height
+[116, 142], a uniform +26px ribbon-height drift vs the 116px OO golden) is
+CLOSED: X12-WIRE fixed the ribbon row's box model in the server and
+X12-PROBE re-measured the merged dist fresh — **oosurface 10/10 PASS, every
+tab's height pair [116, 116]**, coverage/extra-live/rows baselines held
+(campaign plan: `server docs/superpowers/plans/2026-12-28-wo-ribbon-height-
+campaign.md`). It was a GATE finding, never a ledger row: the ledger is
+byte-stable at 544 rows (L0 0 / L1 0 / L2 171 / L3 151 / L4 222) with all
+four truth guards green and `ledger.json` untouched. §Command strings in
+GATES.md refreshed from the vendored artifacts: gaps expect 0 of 207 (ok 160),
+spec --check 217 controls (the X9/X10 reshape grew the spec 205→217 and
+swept the gaps 214→207 — growth recorded, not regressed), oosurface height
+pair [116, 116]. Register: `knowledge/RIBBON-HEIGHT.md`; artifacts:
+`census/ledger/ribbon-height/` (verdict-<tab>.json ×10, capture-wo.json,
+ribbon-height-results.json, passTabs 10 of 10).
