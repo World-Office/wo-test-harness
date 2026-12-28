@@ -19,15 +19,15 @@ generated from the vendored verdicts (no hand-copied numbers).
 
 ## After — the fresh X12-PROBE measurement
 
-- Server main `c02b1386f596acdcc9bebf2f0ab7c685e0ebf5fc` (X12-WIRE merged),
-  one `gate/oosurface/height-floor.sh` capture into `/tmp/x12-probe`, scored
+- Server main `16fad113d583092169d1823419ef559027b8f942` (X12-WIRE merged), one
+  `gate/oosurface/height-floor.sh` capture into `/tmp/x12-probe`, scored
   per tab by `score-tab.sh`; capture measuredAt
-  `2026-12-28T20:30:52.863Z` (`capture-wo.json` capturedAt — strictly after
+  `2026-12-28T20:45:35.553Z` (`capture-wo.json` capturedAt — strictly after
   the audit's measuredAt; the verdict files carry no timestamp, so the
   capture dir's wo.json is the freshness evidence).
 - Verdict: **HEIGHT-FLOOR PASS 10/10** — WO ribbon bottom ≤ 122px everywhere
   (the scorer's > 6px tolerance over the 116px OO golden, diff.py:263);
-  fresh pairs all `[116, 116]`.
+  fresh pairs all [116, 116].
 - Per-tab table, generated from the vendored verdicts
   (`census/ledger/ribbon-height/verdict-<tab>.json`):
 
@@ -43,7 +43,6 @@ generated from the vendored verdicts (no hand-copied numbers).
 | view | PASS | 100.00 | [116, 116] | 0 | 7 |
 | plugins | PASS | 100.00 | [116, 116] | 0 | 12 |
 | ai | PASS | 100.00 | [116, 116] | 0 | 0 |
-
 - Baselines held against the audit: coverage 100.0 on
   home/draw/layout/links/protect/view/plugins/ai and 92.86 on ins/review
   (floor 92.5); extra-live within the audit ceilings
@@ -58,4 +57,5 @@ generated from the vendored verdicts (no hand-copied numbers).
   (capturedAt = the freshness evidence).
 - `census/ledger/ribbon-height/ribbon-height-results.json` — the audit's
   gates.oosurface shape (campaign, task, measuredAt, serverHead, captureRc,
-  passTabs, of, tabs[], floor "10/10 — fresh PASS on the merged dist").
+  passTabs, of, tabs[], floor "10/10 - fresh PASS on the merged dist"),
+  emitted by `census/ledger/ribbon-height/emit.py`.
