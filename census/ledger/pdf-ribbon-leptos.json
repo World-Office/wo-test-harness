@@ -41,28 +41,38 @@
       {
         "name": "wasm app mounted (command bar + ready status)",
         "pass": true,
-        "detail": "ready — blank pdf: 1 page(s), 0 annotation(s) — zoom 100%"
+        "detail": "ready — ?doc= bytes: 2 page(s), 1 annotation(s) — zoom 100%"
       },
       {
         "name": "booted (sample.pdf query)",
         "pass": true,
-        "detail": "ready — blank pdf: 1 page(s), 0 annotation(s) — zoom 100%"
+        "detail": "ready — ?doc= bytes: 2 page(s), 1 annotation(s) — zoom 100%"
+      },
+      {
+        "name": "edit-mode gate entered (spec insert/redact/forms mount)",
+        "pass": true,
+        "detail": "toggleEditMode ok — edit mode on — the Insert, Redact and Forms tabs are live"
       },
       {
         "name": "live ribbon captured (tabs + controls)",
         "pass": true,
-        "detail": "4 tabs / 20 controls"
+        "detail": "8 tabs / 69 controls"
+      },
+      {
+        "name": "state-dependent acks armed (app woSetup hook / own search boxes)",
+        "pass": true,
+        "detail": "9 armed: cmd-prev-page cmd-next-page cmd-last-page cmd-cut cmd-copy cmd-find cmd-replace cmd-undo cmd-delete-annotation"
       },
       {
         "name": "controls driven (click -> status-line ack)",
         "pass": true,
-        "detail": "19 clicked / 9 ok / 10 refused / 0 silent"
+        "detail": "67 clicked / 34 ok / 33 refused / 0 silent"
       }
     ]
   },
   "boot": {
     "query": "?doc=sample.pdf",
-    "status": "ready — blank pdf: 1 page(s), 0 annotation(s) — zoom 100%"
+    "status": "ready — ?doc= bytes: 2 page(s), 1 annotation(s) — zoom 100%"
   },
   "summary": {
     "specControls": 57,
@@ -73,23 +83,19 @@
       "redact",
       "forms"
     ],
-    "present": 9,
-    "absent": 48,
-    "shared": 1,
-    "placement": 8,
-    "presentPct": 15.8,
-    "liveControls": 20,
+    "present": 57,
+    "absent": 0,
+    "shared": 0,
+    "placement": 0,
+    "presentPct": 100,
+    "liveControls": 69,
     "extraLive": 12,
-    "clicked": 19,
-    "ackedOk": 9,
-    "refused": 10,
+    "clicked": 67,
+    "ackedOk": 34,
+    "refused": 33,
     "silent": 0,
-    "ackOkPct": 47.4,
-    "missingSpecTabs": [
-      "insert",
-      "redact",
-      "forms"
-    ]
+    "ackOkPct": 50.7,
+    "missingSpecTabs": []
   },
   "perTab": [
     {
@@ -99,9 +105,9 @@
       "gated": null,
       "specControls": 16,
       "scored": 16,
-      "present": 3,
-      "missing": 13,
-      "liveTab": null
+      "present": 16,
+      "missing": 0,
+      "liveTab": "home"
     },
     {
       "tab": "comment",
@@ -110,9 +116,9 @@
       "gated": null,
       "specControls": 6,
       "scored": 6,
-      "present": 5,
-      "missing": 1,
-      "liveTab": null
+      "present": 6,
+      "missing": 0,
+      "liveTab": "comment"
     },
     {
       "tab": "insert",
@@ -121,9 +127,9 @@
       "gated": "ctx",
       "specControls": 10,
       "scored": 10,
-      "present": 0,
-      "missing": 10,
-      "liveTab": null
+      "present": 10,
+      "missing": 0,
+      "liveTab": "insert"
     },
     {
       "tab": "redact",
@@ -132,9 +138,9 @@
       "gated": "ctx",
       "specControls": 4,
       "scored": 4,
-      "present": 0,
-      "missing": 4,
-      "liveTab": null
+      "present": 4,
+      "missing": 0,
+      "liveTab": "redact"
     },
     {
       "tab": "forms",
@@ -143,9 +149,9 @@
       "gated": "ctx",
       "specControls": 11,
       "scored": 11,
-      "present": 0,
-      "missing": 11,
-      "liveTab": null
+      "present": 11,
+      "missing": 0,
+      "liveTab": "forms"
     },
     {
       "tab": "view",
@@ -154,8 +160,8 @@
       "gated": null,
       "specControls": 10,
       "scored": 10,
-      "present": 1,
-      "missing": 9,
+      "present": 10,
+      "missing": 0,
       "liveTab": "view"
     }
   ],
@@ -168,13 +174,13 @@
       "type": "button",
       "command": "goToFirstPage",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-first-page",
+      "matchBy": "id",
+      "liveTab": "home",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "home",
@@ -186,11 +192,11 @@
       "contextual": false,
       "live": "cmd-prev-page",
       "matchBy": "id",
-      "liveTab": "view",
+      "liveTab": "home",
       "shared": null,
       "present": true,
       "expectedPresent": true,
-      "ackKind": "refusal"
+      "ackKind": "ok"
     },
     {
       "tab": "home",
@@ -202,11 +208,11 @@
       "contextual": false,
       "live": "cmd-next-page",
       "matchBy": "id",
-      "liveTab": "view",
+      "liveTab": "home",
       "shared": null,
       "present": true,
       "expectedPresent": true,
-      "ackKind": "refusal"
+      "ackKind": "ok"
     },
     {
       "tab": "home",
@@ -216,13 +222,13 @@
       "type": "button",
       "command": "goToLastPage",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-last-page",
+      "matchBy": "id",
+      "liveTab": "home",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "home",
@@ -232,9 +238,9 @@
       "type": "select",
       "command": null,
       "contextual": false,
-      "live": "cmd-zoom",
-      "matchBy": "label",
-      "liveTab": "view",
+      "live": "cmd-zoom-level",
+      "matchBy": "id",
+      "liveTab": "home",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -248,13 +254,13 @@
       "type": "button",
       "command": "toggleFitToPage",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-fit-page",
+      "matchBy": "id",
+      "liveTab": "home",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "home",
@@ -264,13 +270,13 @@
       "type": "button",
       "command": "toggleFitToWidth",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-fit-width",
+      "matchBy": "id",
+      "liveTab": "home",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "home",
@@ -280,13 +286,13 @@
       "type": "button",
       "command": "toggleEditMode",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-toggle-edit-mode",
+      "matchBy": "id",
+      "liveTab": "home",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "home",
@@ -296,13 +302,13 @@
       "type": "button",
       "command": "toggleSelect",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-select-tool",
+      "matchBy": "id",
+      "liveTab": "home",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "home",
@@ -312,13 +318,13 @@
       "type": "button",
       "command": "toggleHand",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-hand-tool",
+      "matchBy": "id",
+      "liveTab": "home",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "home",
@@ -328,13 +334,13 @@
       "type": "button",
       "command": "cut",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-cut",
+      "matchBy": "id",
+      "liveTab": "home",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "home",
@@ -344,13 +350,13 @@
       "type": "button",
       "command": "copy",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-copy",
+      "matchBy": "id",
+      "liveTab": "home",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "home",
@@ -360,13 +366,13 @@
       "type": "button",
       "command": "paste",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-paste",
+      "matchBy": "id",
+      "liveTab": "home",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "home",
@@ -376,13 +382,13 @@
       "type": "button",
       "command": "find",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-find",
+      "matchBy": "id",
+      "liveTab": "home",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "home",
@@ -392,13 +398,13 @@
       "type": "button",
       "command": "replace",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-replace",
+      "matchBy": "id",
+      "liveTab": "home",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "home",
@@ -408,13 +414,13 @@
       "type": "button",
       "command": "selectAll",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-select-all",
+      "matchBy": "id",
+      "liveTab": "home",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "comment",
@@ -424,9 +430,9 @@
       "type": "button",
       "command": "annotationTextComment",
       "contextual": false,
-      "live": "cmd-toggle-textnote",
-      "matchBy": "alias",
-      "liveTab": "annotate",
+      "live": "cmd-text-comment",
+      "matchBy": "id",
+      "liveTab": "comment",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -440,9 +446,9 @@
       "type": "button",
       "command": "annotationStamp",
       "contextual": false,
-      "live": "cmd-toggle-stamp",
-      "matchBy": "alias",
-      "liveTab": "annotate",
+      "live": "cmd-stamp",
+      "matchBy": "id",
+      "liveTab": "comment",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -456,13 +462,13 @@
       "type": "button",
       "command": "annotationShapeComment",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-shape-comment",
+      "matchBy": "id",
+      "liveTab": "comment",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "comment",
@@ -472,9 +478,9 @@
       "type": "button",
       "command": "annotationHighlight",
       "contextual": false,
-      "live": "cmd-toggle-highlight",
-      "matchBy": "alias",
-      "liveTab": "annotate",
+      "live": "cmd-highlight",
+      "matchBy": "id",
+      "liveTab": "comment",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -488,9 +494,9 @@
       "type": "button",
       "command": "annotationStrikeout",
       "contextual": false,
-      "live": "cmd-toggle-strikeout",
-      "matchBy": "alias",
-      "liveTab": "annotate",
+      "live": "cmd-strikeout",
+      "matchBy": "id",
+      "liveTab": "comment",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -504,9 +510,9 @@
       "type": "button",
       "command": "annotationUnderline",
       "contextual": false,
-      "live": "cmd-toggle-underline",
-      "matchBy": "alias",
-      "liveTab": "annotate",
+      "live": "cmd-underline-annotation",
+      "matchBy": "id",
+      "liveTab": "comment",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -520,13 +526,13 @@
       "type": "button",
       "command": "insertTable",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-insert-table",
+      "matchBy": "id",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "insert",
@@ -536,13 +542,13 @@
       "type": "button",
       "command": "insertImage",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-insert-image",
+      "matchBy": "id",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "insert",
@@ -552,13 +558,13 @@
       "type": "button",
       "command": "insertShape",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-insert-shape",
+      "matchBy": "id",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "insert",
@@ -568,13 +574,13 @@
       "type": "button",
       "command": "insertText",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-insert-text",
+      "matchBy": "id",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "insert",
@@ -584,13 +590,13 @@
       "type": "button",
       "command": "insertEquation",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-insert-equation",
+      "matchBy": "id",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "insert",
@@ -600,13 +606,13 @@
       "type": "button",
       "command": "insertChart",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-insert-chart",
+      "matchBy": "id",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "insert",
@@ -616,13 +622,13 @@
       "type": "button",
       "command": "insertSmartArt",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-insert-smartart",
+      "matchBy": "id",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "insert",
@@ -632,13 +638,13 @@
       "type": "button",
       "command": "insertTextArt",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-insert-textart",
+      "matchBy": "id",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "insert",
@@ -648,13 +654,13 @@
       "type": "button",
       "command": "insertSymbol",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-insert-symbol",
+      "matchBy": "id",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "insert",
@@ -664,13 +670,13 @@
       "type": "button",
       "command": "insertHyperlink",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-insert-hyperlink",
+      "matchBy": "id",
+      "liveTab": "insert",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "redact",
@@ -680,13 +686,13 @@
       "type": "button",
       "command": "markRedaction",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-mark-redaction",
+      "matchBy": "id",
+      "liveTab": "redact",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "redact",
@@ -696,13 +702,13 @@
       "type": "button",
       "command": "redactPages",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-redact-pages-btn",
+      "matchBy": "id",
+      "liveTab": "redact",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "redact",
@@ -712,13 +718,13 @@
       "type": "button",
       "command": "applyRedactions",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-apply-redactions",
+      "matchBy": "id",
+      "liveTab": "redact",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "redact",
@@ -728,13 +734,13 @@
       "type": "button",
       "command": "findRedact",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-find-redact",
+      "matchBy": "id",
+      "liveTab": "redact",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "forms",
@@ -744,13 +750,13 @@
       "type": "button",
       "command": "addFormField",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-form-text",
+      "matchBy": "id",
+      "liveTab": "forms",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "forms",
@@ -760,13 +766,13 @@
       "type": "button",
       "command": "addFormField",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-form-combobox",
+      "matchBy": "id",
+      "liveTab": "forms",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "forms",
@@ -776,13 +782,13 @@
       "type": "button",
       "command": "addFormField",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-form-dropdown",
+      "matchBy": "id",
+      "liveTab": "forms",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "forms",
@@ -792,13 +798,13 @@
       "type": "button",
       "command": "addFormField",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-form-checkbox",
+      "matchBy": "id",
+      "liveTab": "forms",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "forms",
@@ -808,13 +814,13 @@
       "type": "button",
       "command": "addFormField",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-form-radio",
+      "matchBy": "id",
+      "liveTab": "forms",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "forms",
@@ -824,13 +830,13 @@
       "type": "button",
       "command": "addFormField",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-form-picture",
+      "matchBy": "id",
+      "liveTab": "forms",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "forms",
@@ -840,13 +846,13 @@
       "type": "button",
       "command": "addFormField",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-form-email",
+      "matchBy": "id",
+      "liveTab": "forms",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "forms",
@@ -856,13 +862,13 @@
       "type": "button",
       "command": "addFormField",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-form-phone",
+      "matchBy": "id",
+      "liveTab": "forms",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "forms",
@@ -872,13 +878,13 @@
       "type": "button",
       "command": "addFormField",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-form-datetime",
+      "matchBy": "id",
+      "liveTab": "forms",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "forms",
@@ -888,13 +894,13 @@
       "type": "button",
       "command": "addFormField",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-form-zipcode",
+      "matchBy": "id",
+      "liveTab": "forms",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "forms",
@@ -904,13 +910,13 @@
       "type": "button",
       "command": "addFormField",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-form-credit",
+      "matchBy": "id",
+      "liveTab": "forms",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "view",
@@ -920,10 +926,10 @@
       "type": "select",
       "command": null,
       "contextual": false,
-      "live": "cmd-zoom",
-      "matchBy": "label",
+      "live": "cmd-view-zoom-level",
+      "matchBy": "id",
       "liveTab": "view",
-      "shared": "cmd-zoom",
+      "shared": null,
       "present": true,
       "expectedPresent": true,
       "ackKind": null
@@ -936,13 +942,13 @@
       "type": "button",
       "command": "toggleFitToPage",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-view-fit-page",
+      "matchBy": "id",
+      "liveTab": "view",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "view",
@@ -952,13 +958,13 @@
       "type": "button",
       "command": "toggleFitToWidth",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-view-fit-width",
+      "matchBy": "id",
+      "liveTab": "view",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "view",
@@ -968,13 +974,13 @@
       "type": "button",
       "command": "toggleTheme",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-interface-theme",
+      "matchBy": "id",
+      "liveTab": "view",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "view",
@@ -984,13 +990,13 @@
       "type": "checkbox",
       "command": null,
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-show-toolbar",
+      "matchBy": "id",
+      "liveTab": "view",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "view",
@@ -1000,13 +1006,13 @@
       "type": "checkbox",
       "command": null,
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-show-statusbar",
+      "matchBy": "id",
+      "liveTab": "view",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "view",
@@ -1016,13 +1022,13 @@
       "type": "checkbox",
       "command": null,
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-show-left-panel",
+      "matchBy": "id",
+      "liveTab": "view",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "view",
@@ -1032,13 +1038,13 @@
       "type": "checkbox",
       "command": null,
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-show-right-panel",
+      "matchBy": "id",
+      "liveTab": "view",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "view",
@@ -1048,13 +1054,13 @@
       "type": "button",
       "command": "toggleWordWrap",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-toggle-word-wrap",
+      "matchBy": "id",
+      "liveTab": "view",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "view",
@@ -1064,13 +1070,13 @@
       "type": "button",
       "command": "toggleMinimap",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-toggle-minimap",
+      "matchBy": "id",
+      "liveTab": "view",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     }
   ],
   "liveTabs": [
@@ -1087,7 +1093,7 @@
           "ack": {
             "kind": "refusal",
             "dispatch": "newDocument",
-            "text": "newDocument — docserver unreachable (http://127.0.0.1:<port>/api/documents/new: status 404); opened a blank local pdf (1 page(s), 0 annotation(s) — zoom 100%)"
+            "text": "newDocument — docserver unreachable (http://127.0.0.1:<port>/api/documents/new: status 404); opened a blank local pdf (1 page(s), 0 annotation(s) — zoom 150%)"
           },
           "ackKind": "refusal",
           "claimedBy": []
@@ -1137,67 +1143,284 @@
       ]
     },
     {
-      "id": "annotate",
-      "label": "Annotate",
+      "id": "home",
+      "label": "Home",
       "controls": [
         {
-          "id": "cmd-toggle-highlight",
+          "id": "cmd-first-page",
           "kind": "button",
-          "label": "Highlight",
+          "label": "First",
           "disabled": false,
           "options": null,
           "ack": {
             "kind": "ok",
-            "dispatch": "toggleHighlight",
-            "text": "toggleHighlight ok — highlight tool active — click a page to place a highlight (112.5×30 pt)"
+            "dispatch": "goToFirstPage",
+            "text": "goToFirstPage ok — page 1 of 2 is current"
           },
           "ackKind": "ok",
           "claimedBy": [
-            "comment/highlight"
+            "home/first-page"
           ]
         },
         {
-          "id": "cmd-toggle-strikeout",
+          "id": "cmd-prev-page",
           "kind": "button",
-          "label": "Strikeout",
+          "label": "Previous",
           "disabled": false,
           "options": null,
           "ack": {
             "kind": "ok",
-            "dispatch": "toggleStrikeout",
-            "text": "toggleStrikeout ok — strikeout tool active — click a page to place a strikeout (112.5×30 pt)"
+            "dispatch": "goToPrevPage",
+            "text": "goToPrevPage ok — page 1 of 2 is current"
           },
           "ackKind": "ok",
           "claimedBy": [
-            "comment/strikeout"
+            "home/prev-page"
           ]
         },
         {
-          "id": "cmd-toggle-underline",
+          "id": "cmd-next-page",
           "kind": "button",
-          "label": "Underline",
+          "label": "Next",
           "disabled": false,
           "options": null,
           "ack": {
             "kind": "ok",
-            "dispatch": "toggleUnderline",
-            "text": "toggleUnderline ok — underline tool active — click a page to place a underline (112.5×30 pt)"
+            "dispatch": "goToNextPage",
+            "text": "goToNextPage ok — page 2 of 2 is current"
           },
           "ackKind": "ok",
           "claimedBy": [
-            "comment/underline-annotation"
+            "home/next-page"
           ]
         },
         {
-          "id": "cmd-toggle-textnote",
+          "id": "cmd-last-page",
           "kind": "button",
-          "label": "Text note",
+          "label": "Last",
           "disabled": false,
           "options": null,
           "ack": {
             "kind": "ok",
-            "dispatch": "toggleTextNote",
-            "text": "toggleTextNote ok — text note tool active — click a page to place a text note (112.5×30 pt)"
+            "dispatch": "goToLastPage",
+            "text": "goToLastPage ok — page 2 of 2 is current"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/last-page"
+          ]
+        },
+        {
+          "id": "cmd-zoom-level",
+          "kind": "select",
+          "label": "Zoom",
+          "disabled": false,
+          "options": [
+            "50",
+            "75",
+            "100",
+            "125",
+            "150",
+            "200"
+          ],
+          "ack": null,
+          "ackKind": null,
+          "claimedBy": [
+            "home/zoom-level"
+          ]
+        },
+        {
+          "id": "cmd-fit-page",
+          "kind": "button",
+          "label": "Fit to Page",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleFitToPage",
+            "text": "toggleFitToPage ok — fit to page on — zoom 80% (the page fits the 1600×1000 px viewport)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/fit-page"
+          ]
+        },
+        {
+          "id": "cmd-fit-width",
+          "kind": "button",
+          "label": "Fit to Width",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleFitToWidth",
+            "text": "toggleFitToWidth ok — fit to width on — zoom 188% (the page fits the 1600×1000 px viewport)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/fit-width"
+          ]
+        },
+        {
+          "id": "cmd-toggle-edit-mode",
+          "kind": "button",
+          "label": "Edit Mode",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleEditMode",
+            "text": "toggleEditMode ok — edit mode off — the Insert/Redact/Forms tabs hide (annotations still work)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/toggle-edit-mode"
+          ]
+        },
+        {
+          "id": "cmd-select-tool",
+          "kind": "button",
+          "label": "Select",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleSelect",
+            "text": "toggleSelect ok — select tool active — clicks select annotations"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/select-tool"
+          ]
+        },
+        {
+          "id": "cmd-hand-tool",
+          "kind": "button",
+          "label": "Hand",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "toggleHand",
+            "text": "toggleHand — toggleHand — no pan plane in this port (the canvas is click-driven; scroll the page rail or use the thumbnails to move around)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "home/hand-tool"
+          ]
+        },
+        {
+          "id": "cmd-cut",
+          "kind": "button",
+          "label": "Cut",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "cut",
+            "text": "cut ok — copied \"wo-annot-1\" from page 2 — paste re-places it on the current page; \"wo-annot-1\" on page 2 deleted — 1 annotation(s) left"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/cut"
+          ]
+        },
+        {
+          "id": "cmd-copy",
+          "kind": "button",
+          "label": "Copy",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "copy",
+            "text": "copy ok — copied \"wo-annot-1\" from page 2 — paste re-places it on the current page"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/copy"
+          ]
+        },
+        {
+          "id": "cmd-paste",
+          "kind": "button",
+          "label": "Paste",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "paste",
+            "text": "paste ok — pasted \"wo-annot-2\" onto page 2 — 3 annotation(s) total"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/paste"
+          ]
+        },
+        {
+          "id": "cmd-find",
+          "kind": "button",
+          "label": "Find",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "find",
+            "text": "find ok — \"searchable\" found: page 1 (1 match), page 2 (1 match) — 2 matches in total"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/find"
+          ]
+        },
+        {
+          "id": "cmd-replace",
+          "kind": "button",
+          "label": "Replace",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "replace",
+            "text": "replace ok — \"Text\" on page 1 now reads \"census replace\""
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "home/replace"
+          ]
+        },
+        {
+          "id": "cmd-select-all",
+          "kind": "button",
+          "label": "Select All",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "selectAll",
+            "text": "selectAll — selectAll — this editor keeps a single-annotation selection (click one on the page; delete/cut/replace act on it, clearAnnotations empties the document)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "home/select-all"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comment",
+      "label": "Comment",
+      "controls": [
+        {
+          "id": "cmd-text-comment",
+          "kind": "button",
+          "label": "Text Comment",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "annotationTextComment",
+            "text": "annotationTextComment ok — text note tool active — click a page to place a text note (112.5×30 pt)"
           },
           "ackKind": "ok",
           "claimedBy": [
@@ -1205,19 +1428,83 @@
           ]
         },
         {
-          "id": "cmd-toggle-stamp",
+          "id": "cmd-stamp",
           "kind": "button",
           "label": "Stamp",
           "disabled": false,
           "options": null,
           "ack": {
             "kind": "ok",
-            "dispatch": "toggleStamp",
-            "text": "toggleStamp ok — stamp tool active — click a page to place a stamp (112.5×30 pt)"
+            "dispatch": "annotationStamp",
+            "text": "annotationStamp ok — stamp tool active — click a page to place a stamp (112.5×30 pt)"
           },
           "ackKind": "ok",
           "claimedBy": [
             "comment/stamp"
+          ]
+        },
+        {
+          "id": "cmd-shape-comment",
+          "kind": "button",
+          "label": "Shape Comment",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "annotationShapeComment",
+            "text": "annotationShapeComment ok — shape tool active — click a page to place a shape (112.5×30 pt)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "comment/shape-comment"
+          ]
+        },
+        {
+          "id": "cmd-highlight",
+          "kind": "button",
+          "label": "Highlight",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "annotationHighlight",
+            "text": "annotationHighlight ok — highlight tool active — click a page to place a highlight (112.5×30 pt)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "comment/highlight"
+          ]
+        },
+        {
+          "id": "cmd-strikeout",
+          "kind": "button",
+          "label": "Strikeout",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "annotationStrikeout",
+            "text": "annotationStrikeout ok — strikeout tool active — click a page to place a strikeout (112.5×30 pt)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "comment/strikeout"
+          ]
+        },
+        {
+          "id": "cmd-underline-annotation",
+          "kind": "button",
+          "label": "Underline",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "annotationUnderline",
+            "text": "annotationUnderline ok — underline tool active — click a page to place a underline (112.5×30 pt)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "comment/underline-annotation"
           ]
         },
         {
@@ -1233,34 +1520,424 @@
           },
           "ackKind": "ok",
           "claimedBy": []
-        },
+        }
+      ]
+    },
+    {
+      "id": "insert",
+      "label": "Insert",
+      "controls": [
         {
-          "id": "cmd-delete-annotation",
+          "id": "cmd-insert-table",
           "kind": "button",
-          "label": "Delete selected annotation",
+          "label": "Table",
           "disabled": false,
           "options": null,
           "ack": {
             "kind": "refusal",
-            "dispatch": "deleteAnnotation",
-            "text": "deleteAnnotation — deleteAnnotation — select an annotation first (click it on the page)"
+            "dispatch": "insertTable",
+            "text": "insertTable — insertTable — no insert plane — page content is immutable in this editor (annotations are the only editable layer; the raw bytes never change)"
           },
           "ackKind": "refusal",
-          "claimedBy": []
+          "claimedBy": [
+            "insert/insert-table"
+          ]
         },
         {
-          "id": "cmd-clear-annotations",
+          "id": "cmd-insert-image",
           "kind": "button",
-          "label": "Clear all annotations",
+          "label": "Image",
           "disabled": false,
           "options": null,
           "ack": {
             "kind": "refusal",
-            "dispatch": "clearAnnotations",
-            "text": "clearAnnotations — clearAnnotations — the document has no annotations"
+            "dispatch": "insertImage",
+            "text": "insertImage — insertImage — no insert plane — page content is immutable in this editor (annotations are the only editable layer; the raw bytes never change)"
           },
           "ackKind": "refusal",
-          "claimedBy": []
+          "claimedBy": [
+            "insert/insert-image"
+          ]
+        },
+        {
+          "id": "cmd-insert-shape",
+          "kind": "button",
+          "label": "Shape",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertShape",
+            "text": "insertShape — insertShape — no insert plane — page content is immutable in this editor (annotations are the only editable layer; the raw bytes never change)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/insert-shape"
+          ]
+        },
+        {
+          "id": "cmd-insert-text",
+          "kind": "button",
+          "label": "Text",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertText",
+            "text": "insertText — insertText — no insert plane — page content is immutable in this editor (annotations are the only editable layer; the raw bytes never change)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/insert-text"
+          ]
+        },
+        {
+          "id": "cmd-insert-equation",
+          "kind": "button",
+          "label": "Equation",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertEquation",
+            "text": "insertEquation — insertEquation — no insert plane — page content is immutable in this editor (annotations are the only editable layer; the raw bytes never change)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/insert-equation"
+          ]
+        },
+        {
+          "id": "cmd-insert-chart",
+          "kind": "button",
+          "label": "Chart",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertChart",
+            "text": "insertChart — insertChart — no insert plane — page content is immutable in this editor (annotations are the only editable layer; the raw bytes never change)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/insert-chart"
+          ]
+        },
+        {
+          "id": "cmd-insert-smartart",
+          "kind": "button",
+          "label": "SmartArt",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertSmartArt",
+            "text": "insertSmartArt — insertSmartArt — no insert plane — page content is immutable in this editor (annotations are the only editable layer; the raw bytes never change)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/insert-smartart"
+          ]
+        },
+        {
+          "id": "cmd-insert-textart",
+          "kind": "button",
+          "label": "TextArt",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertTextArt",
+            "text": "insertTextArt — insertTextArt — no insert plane — page content is immutable in this editor (annotations are the only editable layer; the raw bytes never change)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/insert-textart"
+          ]
+        },
+        {
+          "id": "cmd-insert-symbol",
+          "kind": "button",
+          "label": "Symbol",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertSymbol",
+            "text": "insertSymbol — insertSymbol — no insert plane — page content is immutable in this editor (annotations are the only editable layer; the raw bytes never change)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/insert-symbol"
+          ]
+        },
+        {
+          "id": "cmd-insert-hyperlink",
+          "kind": "button",
+          "label": "Hyperlink",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "insertHyperlink",
+            "text": "insertHyperlink — insertHyperlink — no insert plane — page content is immutable in this editor (annotations are the only editable layer; the raw bytes never change)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "insert/insert-hyperlink"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redact",
+      "label": "Redact",
+      "controls": [
+        {
+          "id": "cmd-mark-redaction",
+          "kind": "button",
+          "label": "Mark for Redaction",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "markRedaction",
+            "text": "markRedaction — markRedaction — no redaction plane — marking and applying redaction burn content into the page stream, and page content is immutable here"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "redact/mark-redaction"
+          ]
+        },
+        {
+          "id": "cmd-redact-pages-btn",
+          "kind": "button",
+          "label": "Redact Pages",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "redactPages",
+            "text": "redactPages — redactPages — no redaction plane — marking and applying redaction burn content into the page stream, and page content is immutable here"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "redact/redact-pages-btn"
+          ]
+        },
+        {
+          "id": "cmd-apply-redactions",
+          "kind": "button",
+          "label": "Apply Redactions",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "applyRedactions",
+            "text": "applyRedactions — applyRedactions — no redaction plane — marking and applying redaction burn content into the page stream, and page content is immutable here"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "redact/apply-redactions"
+          ]
+        },
+        {
+          "id": "cmd-find-redact",
+          "kind": "button",
+          "label": "Find to Redact",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "findRedact",
+            "text": "findRedact — findRedact — no redaction plane — marking and applying redaction burn content into the page stream, and page content is immutable here"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "redact/find-redact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "label": "Forms",
+      "controls": [
+        {
+          "id": "cmd-form-text",
+          "kind": "button",
+          "label": "Text Field",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "addFormField",
+            "text": "addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets and the annotation layer carries no field model"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "forms/form-text"
+          ]
+        },
+        {
+          "id": "cmd-form-combobox",
+          "kind": "button",
+          "label": "Combo",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "addFormField",
+            "text": "addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets and the annotation layer carries no field model"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "forms/form-combobox"
+          ]
+        },
+        {
+          "id": "cmd-form-dropdown",
+          "kind": "button",
+          "label": "Dropdown",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "addFormField",
+            "text": "addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets and the annotation layer carries no field model"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "forms/form-dropdown"
+          ]
+        },
+        {
+          "id": "cmd-form-checkbox",
+          "kind": "button",
+          "label": "Checkbox",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "addFormField",
+            "text": "addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets and the annotation layer carries no field model"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "forms/form-checkbox"
+          ]
+        },
+        {
+          "id": "cmd-form-radio",
+          "kind": "button",
+          "label": "Radio",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "addFormField",
+            "text": "addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets and the annotation layer carries no field model"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "forms/form-radio"
+          ]
+        },
+        {
+          "id": "cmd-form-picture",
+          "kind": "button",
+          "label": "Image",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "addFormField",
+            "text": "addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets and the annotation layer carries no field model"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "forms/form-picture"
+          ]
+        },
+        {
+          "id": "cmd-form-email",
+          "kind": "button",
+          "label": "Email",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "addFormField",
+            "text": "addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets and the annotation layer carries no field model"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "forms/form-email"
+          ]
+        },
+        {
+          "id": "cmd-form-phone",
+          "kind": "button",
+          "label": "Phone",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "addFormField",
+            "text": "addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets and the annotation layer carries no field model"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "forms/form-phone"
+          ]
+        },
+        {
+          "id": "cmd-form-datetime",
+          "kind": "button",
+          "label": "DateTime",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "addFormField",
+            "text": "addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets and the annotation layer carries no field model"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "forms/form-datetime"
+          ]
+        },
+        {
+          "id": "cmd-form-zipcode",
+          "kind": "button",
+          "label": "ZipCode",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "addFormField",
+            "text": "addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets and the annotation layer carries no field model"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "forms/form-zipcode"
+          ]
+        },
+        {
+          "id": "cmd-form-credit",
+          "kind": "button",
+          "label": "Credit Card",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "addFormField",
+            "text": "addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets and the annotation layer carries no field model"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "forms/form-credit"
+          ]
         }
       ]
     },
@@ -1269,7 +1946,7 @@
       "label": "View",
       "controls": [
         {
-          "id": "cmd-zoom",
+          "id": "cmd-view-zoom-level",
           "kind": "select",
           "label": "Zoom",
           "disabled": false,
@@ -1284,8 +1961,151 @@
           "ack": null,
           "ackKind": null,
           "claimedBy": [
-            "home/zoom-level",
             "view/view-zoom-level"
+          ]
+        },
+        {
+          "id": "cmd-view-fit-page",
+          "kind": "button",
+          "label": "Fit to Page",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleFitToPage",
+            "text": "toggleFitToPage ok — fit to page on — zoom 80% (the page fits the 1600×1000 px viewport)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "view/view-fit-page"
+          ]
+        },
+        {
+          "id": "cmd-view-fit-width",
+          "kind": "button",
+          "label": "Fit to Width",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleFitToWidth",
+            "text": "toggleFitToWidth ok — fit to width on — zoom 188% (the page fits the 1600×1000 px viewport)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "view/view-fit-width"
+          ]
+        },
+        {
+          "id": "cmd-interface-theme",
+          "kind": "button",
+          "label": "Interface Theme",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleTheme",
+            "text": "toggleTheme ok — interface theme — dark (data-theme=dark on <html>)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "view/interface-theme"
+          ]
+        },
+        {
+          "id": "cmd-show-toolbar",
+          "kind": "button",
+          "label": "Always show toolbar",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleCompactToolbar",
+            "text": "toggleCompactToolbar ok — toolbar hidden — click View > Always show toolbar again to bring it back"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "view/show-toolbar"
+          ]
+        },
+        {
+          "id": "cmd-show-statusbar",
+          "kind": "button",
+          "label": "Status Bar",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleStatusbar",
+            "text": "toggleStatusbar ok — status bar hidden — commands still report; the sentence is just not visible"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "view/show-statusbar"
+          ]
+        },
+        {
+          "id": "cmd-show-left-panel",
+          "kind": "button",
+          "label": "Left Panel",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleLeftPanel",
+            "text": "toggleLeftPanel ok — left panel (the thumbnails rail) shown — click one to make its page current"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "view/show-left-panel"
+          ]
+        },
+        {
+          "id": "cmd-show-right-panel",
+          "kind": "button",
+          "label": "Right Panel",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "toggleRightPanel",
+            "text": "toggleRightPanel — toggleRightPanel — no right-panel plane in this port (the React app's annotation properties panel; edit the selection through the search lane and the tools)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "view/show-right-panel"
+          ]
+        },
+        {
+          "id": "cmd-toggle-word-wrap",
+          "kind": "button",
+          "label": "Toggle Word Wrap",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "toggleWordWrap",
+            "text": "toggleWordWrap — toggleWordWrap — no code-editor plane (the pdf port has no Monaco host; the text layer is read-only)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "view/toggle-word-wrap"
+          ]
+        },
+        {
+          "id": "cmd-toggle-minimap",
+          "kind": "button",
+          "label": "Toggle Minimap",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleMinimap",
+            "text": "toggleMinimap ok — minimap (the thumbnails rail — the React mapping) hidden"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "view/toggle-minimap"
           ]
         },
         {
@@ -1297,7 +2117,7 @@
           "ack": {
             "kind": "ok",
             "dispatch": "zoomIn",
-            "text": "zoomIn ok — zoom 125%"
+            "text": "zoomIn ok — zoom 200%"
           },
           "ackKind": "ok",
           "claimedBy": []
@@ -1311,42 +2131,10 @@
           "ack": {
             "kind": "ok",
             "dispatch": "zoomOut",
-            "text": "zoomOut ok — zoom 100%"
+            "text": "zoomOut ok — zoom 150%"
           },
           "ackKind": "ok",
           "claimedBy": []
-        },
-        {
-          "id": "cmd-prev-page",
-          "kind": "button",
-          "label": "Previous page",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "prevPage",
-            "text": "prevPage — prevPage — page 1 is already the first (1 page(s) in the document)"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "home/prev-page"
-          ]
-        },
-        {
-          "id": "cmd-next-page",
-          "kind": "button",
-          "label": "Next page",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "nextPage",
-            "text": "nextPage — nextPage — page 1 is already the last (1 page(s) in the document)"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "home/next-page"
-          ]
         },
         {
           "id": "cmd-toggle-thumbnails",
@@ -1357,7 +2145,7 @@
           "ack": {
             "kind": "ok",
             "dispatch": "toggleThumbnails",
-            "text": "toggleThumbnails ok — thumbnails on — click one to make its page current"
+            "text": "toggleThumbnails ok — thumbnails shown — click one to make its page current"
           },
           "ackKind": "ok",
           "claimedBy": []
@@ -1375,11 +2163,11 @@
           "disabled": false,
           "options": null,
           "ack": {
-            "kind": "refusal",
+            "kind": "ok",
             "dispatch": "undo",
-            "text": "undo — undo — nothing to undo (no annotation changed yet)"
+            "text": "undo ok — one step back — 3 annotation(s) now"
           },
-          "ackKind": "refusal",
+          "ackKind": "ok",
           "claimedBy": []
         },
         {
@@ -1389,605 +2177,45 @@
           "disabled": false,
           "options": null,
           "ack": {
-            "kind": "refusal",
+            "kind": "ok",
             "dispatch": "redo",
-            "text": "redo — redo — nothing to redo (undo first)"
+            "text": "redo ok — one step forward — 4 annotation(s) now"
           },
-          "ackKind": "refusal",
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-delete-annotation",
+          "kind": "button",
+          "label": "Delete selected annotation",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "deleteAnnotation",
+            "text": "deleteAnnotation ok — \"wo-annot-4\" on page 2 deleted — 4 annotation(s) left"
+          },
+          "ackKind": "ok",
+          "claimedBy": []
+        },
+        {
+          "id": "cmd-clear-annotations",
+          "kind": "button",
+          "label": "Clear all annotations",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "clearAnnotations",
+            "text": "clearAnnotations ok — 4 annotation(s) cleared — the pages themselves are untouched"
+          },
+          "ackKind": "ok",
           "claimedBy": []
         }
       ]
     }
   ],
   "findings": [
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "home",
-        "group": "navigation",
-        "id": "first-page",
-        "command": "goToFirstPage",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec home/first-page (command goToFirstPage)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "home",
-        "group": "navigation",
-        "id": "last-page",
-        "command": "goToLastPage",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec home/last-page (command goToLastPage)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "home",
-        "group": "zoom",
-        "id": "fit-page",
-        "command": "toggleFitToPage",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec home/fit-page (command toggleFitToPage)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "home",
-        "group": "zoom",
-        "id": "fit-width",
-        "command": "toggleFitToWidth",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec home/fit-width (command toggleFitToWidth)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "home",
-        "group": "edit-mode",
-        "id": "toggle-edit-mode",
-        "command": "toggleEditMode",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec home/toggle-edit-mode (command toggleEditMode)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "home",
-        "group": "tools",
-        "id": "select-tool",
-        "command": "toggleSelect",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec home/select-tool (command toggleSelect)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "home",
-        "group": "tools",
-        "id": "hand-tool",
-        "command": "toggleHand",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec home/hand-tool (command toggleHand)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "home",
-        "group": "clipboard",
-        "id": "cut",
-        "command": "cut",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec home/cut (command cut)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "home",
-        "group": "clipboard",
-        "id": "copy",
-        "command": "copy",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec home/copy (command copy)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "home",
-        "group": "clipboard",
-        "id": "paste",
-        "command": "paste",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec home/paste (command paste)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "home",
-        "group": "editing",
-        "id": "find",
-        "command": "find",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec home/find (command find)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "home",
-        "group": "editing",
-        "id": "replace",
-        "command": "replace",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec home/replace (command replace)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "home",
-        "group": "editing",
-        "id": "select-all",
-        "command": "selectAll",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec home/select-all (command selectAll)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "comment",
-        "group": "annotations",
-        "id": "shape-comment",
-        "command": "annotationShapeComment",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec comment/shape-comment (command annotationShapeComment)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "insert-objects",
-        "id": "insert-table",
-        "command": "insertTable",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/insert-table (command insertTable)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "insert-objects",
-        "id": "insert-image",
-        "command": "insertImage",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/insert-image (command insertImage)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "insert-objects",
-        "id": "insert-shape",
-        "command": "insertShape",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/insert-shape (command insertShape)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "insert-text",
-        "id": "insert-text",
-        "command": "insertText",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/insert-text (command insertText)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "insert-text",
-        "id": "insert-equation",
-        "command": "insertEquation",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/insert-equation (command insertEquation)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "insert-illustrations",
-        "id": "insert-chart",
-        "command": "insertChart",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/insert-chart (command insertChart)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "insert-illustrations",
-        "id": "insert-smartart",
-        "command": "insertSmartArt",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/insert-smartart (command insertSmartArt)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "insert-special",
-        "id": "insert-textart",
-        "command": "insertTextArt",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/insert-textart (command insertTextArt)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "insert-special",
-        "id": "insert-symbol",
-        "command": "insertSymbol",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/insert-symbol (command insertSymbol)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "insert",
-        "group": "insert-special",
-        "id": "insert-hyperlink",
-        "command": "insertHyperlink",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec insert/insert-hyperlink (command insertHyperlink)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "redact",
-        "group": "redact-mark",
-        "id": "mark-redaction",
-        "command": "markRedaction",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec redact/mark-redaction (command markRedaction)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "redact",
-        "group": "redact-pages",
-        "id": "redact-pages-btn",
-        "command": "redactPages",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec redact/redact-pages-btn (command redactPages)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "redact",
-        "group": "redact-apply",
-        "id": "apply-redactions",
-        "command": "applyRedactions",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec redact/apply-redactions (command applyRedactions)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "redact",
-        "group": "redact-search",
-        "id": "find-redact",
-        "command": "findRedact",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec redact/find-redact (command findRedact)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "forms",
-        "group": "form-fields",
-        "id": "form-text",
-        "command": "addFormField",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec forms/form-text (command addFormField)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "forms",
-        "group": "form-fields",
-        "id": "form-combobox",
-        "command": "addFormField",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec forms/form-combobox (command addFormField)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "forms",
-        "group": "form-fields",
-        "id": "form-dropdown",
-        "command": "addFormField",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec forms/form-dropdown (command addFormField)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "forms",
-        "group": "form-fields",
-        "id": "form-checkbox",
-        "command": "addFormField",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec forms/form-checkbox (command addFormField)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "forms",
-        "group": "form-fields",
-        "id": "form-radio",
-        "command": "addFormField",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec forms/form-radio (command addFormField)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "forms",
-        "group": "form-fields",
-        "id": "form-picture",
-        "command": "addFormField",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec forms/form-picture (command addFormField)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "forms",
-        "group": "form-fields",
-        "id": "form-email",
-        "command": "addFormField",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec forms/form-email (command addFormField)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "forms",
-        "group": "form-fields",
-        "id": "form-phone",
-        "command": "addFormField",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec forms/form-phone (command addFormField)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "forms",
-        "group": "form-fields",
-        "id": "form-datetime",
-        "command": "addFormField",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec forms/form-datetime (command addFormField)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "forms",
-        "group": "form-fields",
-        "id": "form-zipcode",
-        "command": "addFormField",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec forms/form-zipcode (command addFormField)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "forms",
-        "group": "form-fields",
-        "id": "form-credit",
-        "command": "addFormField",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec forms/form-credit (command addFormField)"
-    },
-    {
-      "kind": "shared-control",
-      "spec": {
-        "tab": "view",
-        "group": "view-zoom",
-        "id": "view-zoom-level",
-        "command": null,
-        "type": "select"
-      },
-      "live": "cmd-zoom",
-      "note": "spec view/view-zoom-level is implemented by cmd-zoom, already paired to an earlier spec control"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "view",
-        "group": "view-zoom",
-        "id": "view-fit-page",
-        "command": "toggleFitToPage",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec view/view-fit-page (command toggleFitToPage)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "view",
-        "group": "view-zoom",
-        "id": "view-fit-width",
-        "command": "toggleFitToWidth",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec view/view-fit-width (command toggleFitToWidth)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "view",
-        "group": "view-theme",
-        "id": "interface-theme",
-        "command": "toggleTheme",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec view/interface-theme (command toggleTheme)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "view",
-        "group": "view-show-hide",
-        "id": "show-toolbar",
-        "command": null,
-        "type": "checkbox"
-      },
-      "live": null,
-      "note": "no live control matches spec view/show-toolbar"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "view",
-        "group": "view-show-hide",
-        "id": "show-statusbar",
-        "command": null,
-        "type": "checkbox"
-      },
-      "live": null,
-      "note": "no live control matches spec view/show-statusbar"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "view",
-        "group": "view-show-hide",
-        "id": "show-left-panel",
-        "command": null,
-        "type": "checkbox"
-      },
-      "live": null,
-      "note": "no live control matches spec view/show-left-panel"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "view",
-        "group": "view-show-hide",
-        "id": "show-right-panel",
-        "command": null,
-        "type": "checkbox"
-      },
-      "live": null,
-      "note": "no live control matches spec view/show-right-panel"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "view",
-        "group": "view-code",
-        "id": "toggle-word-wrap",
-        "command": "toggleWordWrap",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec view/toggle-word-wrap (command toggleWordWrap)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "view",
-        "group": "view-code",
-        "id": "toggle-minimap",
-        "command": "toggleMinimap",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec view/toggle-minimap (command toggleMinimap)"
-    },
     {
       "kind": "extra-live",
       "spec": null,
@@ -2016,19 +2244,7 @@
       "kind": "extra-live",
       "spec": null,
       "live": "cmd-toggle-freetext",
-      "note": "live control cmd-toggle-freetext (annotate) has no spec counterpart"
-    },
-    {
-      "kind": "extra-live",
-      "spec": null,
-      "live": "cmd-delete-annotation",
-      "note": "live control cmd-delete-annotation (annotate) has no spec counterpart"
-    },
-    {
-      "kind": "extra-live",
-      "spec": null,
-      "live": "cmd-clear-annotations",
-      "note": "live control cmd-clear-annotations (annotate) has no spec counterpart"
+      "note": "live control cmd-toggle-freetext (comment) has no spec counterpart"
     },
     {
       "kind": "extra-live",
@@ -2061,100 +2277,16 @@
       "note": "live control cmd-redo (edit) has no spec counterpart"
     },
     {
-      "kind": "placement",
-      "spec": {
-        "tab": "home",
-        "group": "navigation",
-        "id": "prev-page",
-        "command": "goToPrevPage",
-        "type": "button"
-      },
-      "live": "cmd-prev-page",
-      "note": "spec home/prev-page is implemented by cmd-prev-page but on live tab view (spec places it on home)"
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-delete-annotation",
+      "note": "live control cmd-delete-annotation (edit) has no spec counterpart"
     },
     {
-      "kind": "placement",
-      "spec": {
-        "tab": "home",
-        "group": "navigation",
-        "id": "next-page",
-        "command": "goToNextPage",
-        "type": "button"
-      },
-      "live": "cmd-next-page",
-      "note": "spec home/next-page is implemented by cmd-next-page but on live tab view (spec places it on home)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "home",
-        "group": "zoom",
-        "id": "zoom-level",
-        "command": null,
-        "type": "select"
-      },
-      "live": "cmd-zoom",
-      "note": "spec home/zoom-level is implemented by cmd-zoom but on live tab view (spec places it on home)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "comment",
-        "group": "annotations",
-        "id": "text-comment",
-        "command": "annotationTextComment",
-        "type": "button"
-      },
-      "live": "cmd-toggle-textnote",
-      "note": "spec comment/text-comment is implemented by cmd-toggle-textnote but on live tab annotate (spec places it on comment)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "comment",
-        "group": "annotations",
-        "id": "stamp",
-        "command": "annotationStamp",
-        "type": "button"
-      },
-      "live": "cmd-toggle-stamp",
-      "note": "spec comment/stamp is implemented by cmd-toggle-stamp but on live tab annotate (spec places it on comment)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "comment",
-        "group": "markup",
-        "id": "highlight",
-        "command": "annotationHighlight",
-        "type": "button"
-      },
-      "live": "cmd-toggle-highlight",
-      "note": "spec comment/highlight is implemented by cmd-toggle-highlight but on live tab annotate (spec places it on comment)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "comment",
-        "group": "text-markup",
-        "id": "strikeout",
-        "command": "annotationStrikeout",
-        "type": "button"
-      },
-      "live": "cmd-toggle-strikeout",
-      "note": "spec comment/strikeout is implemented by cmd-toggle-strikeout but on live tab annotate (spec places it on comment)"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "comment",
-        "group": "text-markup",
-        "id": "underline-annotation",
-        "command": "annotationUnderline",
-        "type": "button"
-      },
-      "live": "cmd-toggle-underline",
-      "note": "spec comment/underline-annotation is implemented by cmd-toggle-underline but on live tab annotate (spec places it on comment)"
+      "kind": "extra-live",
+      "spec": null,
+      "live": "cmd-clear-annotations",
+      "note": "live control cmd-clear-annotations (edit) has no spec counterpart"
     }
   ]
 }

@@ -141,15 +141,10 @@ const APPS = {
       'effect-fade': 'transition-fade',
     },
   },
-  /* CM-PDF-VISIO: the pdf port drives pdf.js over its own command bar
-   * (file/annotate/view/edit) — the editor-common pdf spec is the React
-   * parity contract (home/comment/insert/redact/forms/view) and MOST of it is
-   * honestly absent in the wasm port. The declared ALIAS entries below pair
-   * the spec's Comment-tab annotation TOOLS with the live Annotate tab's
-   * tool checkboxes: same feature, the port models "pick the highlight tool"
-   * as a toggle-highlight checkbox where the spec declares a toggleable
-   * annotationHighlight button. Everything else (page stepping excepted)
-   * must match by command/id/label or be reported missing. */
+  /* CM-PDF-VISIO vendored the React parity spec; X7-RIBBON then rendered it:
+   * the merged bar ships the spec ids VERBATIM (cmd-<spec-id> — ops.rs calls
+   * that "the probes' contract"), so the old Annotate-tab alias pairs are
+   * obsolete — the join runs id-first (ID_FIRST below) and matches by id. */
   pdf: {
     key: 'pdf',
     app: 'pdf-leptos',
@@ -160,12 +155,49 @@ const APPS = {
     docQuery: 'sample.pdf',
     out: path.join(LEDGER_DIR, 'pdf-ribbon-leptos.json'),
     test: 'pdf-ribbon-leptos.test.mjs',
-    ALIAS: {
-      'text-comment': 'toggle-textnote', // spec "Text Comment" tool == live "Text note" tool checkbox
-      'stamp': 'toggle-stamp',
-      'highlight': 'toggle-highlight',
-      'strikeout': 'toggle-strikeout',
-      'underline-annotation': 'toggle-underline',
+    ALIAS: {},
+    /* X7-PROBE (merged-dist re-walk): the merged bar renders the spec's OWN
+     * edit-mode gate — insert/redact/forms mount only while ctx.edit_mode is
+     * on (the spec's visible: (ctx) => ctx.isEditMode). The census enters
+     * edit mode through the app's OWN switch before the walk (the same
+     * discipline gate/pdf-ribbon.cjs uses) and walks it back ON whenever a
+     * drive flips it, so the gated tabs stay live for the whole census. */
+    EDIT_MODE: { tab: 'home', switch: 'cmd-toggle-edit-mode' },
+    /* The spec ids are live ids on the merged bar, and the bar legitimately
+     * reuses one dispatch across tabs (the two fit toggles on home+view, the
+     * eleven addFormField form buttons) — a command-first join would pair the
+     * view/forms spec rows to the FIRST tab carrying the dispatch, a phantom
+     * shared/placement finding. Id equality is the strongest signal here. */
+    ID_FIRST: true,
+    /* chrome-hiding drives are walked back at once (the toolbar must stay
+     * visible for the tab clicks that follow, the status bar for the reads) */
+    CHROME_HIDING: ['cmd-show-toolbar', 'cmd-show-statusbar'],
+    /* Drive order: the File tab LAST — its newDocument verb replaces the
+     * in-memory document with a blank local pdf, and every ack after it would
+     * measure the wrong document (the app's own gate orders home last / the
+     * file verbs last for the same reason). Any FIXED order is byte-stable. */
+    DRIVE_LAST: ['file'],
+    /* State-dependent acks are ARMED through the app's own surfaces before
+     * the drive: a `window.woSetup(request)` string (the gate's published
+     * setup hook — placement runs the canvas click handler's own path and
+     * selects what it placed, page moves ride the thumbnails' setter) or a
+     * {fill:[selector, value]} into the bar's own search boxes (the Editing
+     * group's find/replace drive the same lane those boxes drive). An arming
+     * that fails still leaves the drive honest — the artifact records the
+     * ack exactly as the app answered it. NO 'fixture'/'reset' arms: they
+     * would flip the edit-mode gate the walk is riding. */
+    ARM: {
+      'cmd-prev-page': ['page 2'], // page 2 current — one click back to page 1
+      'cmd-next-page': ['page 1'], // page 1 current — one click to page 2
+      'cmd-last-page': ['page 1'], // Last from page 1 lands on the last page
+      'cmd-cut': ['place highlight 300 417'],
+      'cmd-copy': ['place highlight 300 417'],
+      /* paste rides the clipboard the copy drive filled */
+      'cmd-find': [{ fill: ['#search-input', 'searchable'] }],
+      'cmd-replace': [{ fill: ['#replace-input', 'census replace'] }, 'select 0,0'],
+      'cmd-undo': ['place highlight 300 417'], // a mutation to undo
+      /* redo rides the undo drive's history; clear needs a non-empty doc */
+      'cmd-delete-annotation': ['place highlight 300 417'],
     },
   },
   /* CM-PDF-VISIO: the visio port ships a full file/home/view/edit bar while
@@ -390,6 +422,25 @@ async function runRibbonCensus(appKey) {
   const bootStatus = sanitize(await statusText(page));
   check('booted (' + cfg.docQuery + ' query)', /ready/.test(bootStatus), bootStatus);
 
+  /* pdf on the merged dist: the spec gates insert/redact/forms on the app's
+   * own edit mode — enter it through the switch so the gated tabs mount and
+   * the census can walk them (a drive that flips it is walked back below). */
+  if (cfg.EDIT_MODE) {
+    let em = null;
+    try {
+      await page.click('.bar-tab#' + cfg.EDIT_MODE.tab, { timeout: 8000 });
+      await sleep(250);
+      await page.click('#' + cfg.EDIT_MODE.switch, { timeout: 8000 });
+      await page.waitForFunction(
+        () => /edit mode on/.test((document.querySelector('.statusbar') || {}).textContent || ''),
+        { timeout: 10000 },
+      );
+      em = sanitize(await statusText(page));
+    } catch (e) { em = null; }
+    check('edit-mode gate entered (spec insert/redact/forms mount)', !!em,
+      em || 'the toggle-edit-mode switch did not ack "edit mode on"');
+  }
+
   /* 1. live census: click through every tab, capture the control inventory */
   const liveTabs = [];
   const liveIndex = new Map(); // suffix -> control record (first tab that carries it)
@@ -426,13 +477,50 @@ async function runRibbonCensus(appKey) {
    * Order: tab order, DOM order — fixed so the artifact is byte-stable.
    * SELECTs contribute their option set (captured above), no click. */
   let clicked = 0; let ackedOk = 0; let refused = 0; let silent = 0;
-  for (const t of liveTabs) {
-    await page.click('.bar-tab#' + t.id);
+  /* pdf discipline: the File tab drives LAST (its newDocument verb blanks the
+   * in-memory document — everything after it would measure the wrong doc) */
+  const orderedTabs = cfg.DRIVE_LAST
+    ? [...liveTabs.filter((t) => !cfg.DRIVE_LAST.includes(t.id)),
+       ...liveTabs.filter((t) => cfg.DRIVE_LAST.includes(t.id))]
+    : liveTabs;
+  const armedIds = [];
+  /* the previous drive's REAL ack — the repeated-identical-answer rule below
+   * keys on the dispatch it names */
+  let prevAck = null;
+  for (const t of orderedTabs) {
+    try {
+      await page.click('.bar-tab#' + t.id, { timeout: 4000 });
+    } catch (e) {
+      /* the strip may have remounted under a chrome-hiding drive — a DOM
+       * click on the tab is the same handler, honestly */
+      await page.$eval('.bar-tab#' + t.id, (el) => el.click()).catch(() => {});
+    }
     await sleep(250);
     for (const rec of t.controls) {
       if (rec.kind !== 'button') continue;
+      /* arm this control's ack precondition through the app's own surfaces
+       * (the woSetup gate hook / the bar's own search boxes) — BEFORE the
+       * `before` snapshot, so the ack wait reads only this control's answer */
+      const arm = (cfg.ARM || {})[rec.id];
+      if (arm) {
+        armedIds.push(rec.id);
+        for (const step of arm) {
+          try {
+            if (step && typeof step === 'object' && step.fill) {
+              await page.fill(step.fill[0], step.fill[1], { timeout: 4000 });
+            } else {
+              const out = await page.evaluate((r) => window.woSetup(r), step);
+              if (!/setup ok/.test(String(out))) console.error('arm ' + rec.id + ': ' + out);
+            }
+          } catch (e) { /* drive it anyway — the artifact keeps the real ack */ }
+        }
+      }
       const before = await statusText(page);
-      try { await page.click('#' + rec.id, { timeout: 4000 }); } catch (e) { /* overlaid */ }
+      try { await page.click('#' + rec.id, { timeout: 4000 }); } catch (e) {
+        /* a control inside chrome an earlier drive hid still dispatches
+         * through a DOM click — the same handler, honestly */
+        await page.$eval('#' + rec.id, (el) => el.click()).catch(() => {});
+      }
       /* wait for the status line to move off the previous value (the ack IS
        * the evidence); cap the wait so a silent control stays honest */
       let after = before;
@@ -441,16 +529,60 @@ async function runRibbonCensus(appKey) {
         after = await statusText(page);
         if (after !== before) break;
       }
-      /* an unchanged status line is a SILENT control — attribute nothing (the
-       * text on screen belongs to the previous control's answer) */
-      rec.ack = after !== before ? parseAck(after) : { kind: 'silent', dispatch: null, text: '' };
+      /* a repeated command can answer the IDENTICAL sentence — the pdf app's
+       * own gate documents the case: the Forms tab drives eleven controls
+       * through ONE addFormField dispatch whose refusal sentence is constant
+       * (and the effect cohort proves each button dispatches through the
+       * real bus). An unchanged line that names the SAME dispatch the
+       * previous drive just answered is that dispatch's answer repeated —
+       * an answer, not silence. Anything else unchanged stays honest-silent
+       * (the text on screen belongs to an earlier control's answer). */
+      if (after !== before) {
+        rec.ack = parseAck(after);
+      } else {
+        await sleep(400);
+        const settled = await statusText(page);
+        const again = parseAck(settled);
+        rec.ack = (settled === before && prevAck && prevAck.dispatch &&
+          again.dispatch === prevAck.dispatch)
+          ? again
+          : { kind: 'silent', dispatch: null, text: '' };
+      }
       if (rec.ack.text) rec.ack.text = sanitize(rec.ack.text);
+      prevAck = rec.ack.kind === 'silent' ? null : rec.ack;
       clicked += 1;
       if (rec.ack.kind === 'ok') ackedOk += 1;
       else if (rec.ack.kind === 'refusal') refused += 1;
       else silent += 1;
+      /* the edit-mode switch remounts the whole bar (the spec's gate) and
+       * resets the active tab — drive it once for its ack, then walk it back
+       * ON so the gated tabs stay live: re-activate THIS tab first (the
+       * remount left the file tab's panel mounted — the switch lives in this
+       * tab's panel), flip it back, then re-activate the tab again for the
+       * remaining drives of the walk */
+      if (cfg.EDIT_MODE && rec.id === cfg.EDIT_MODE.switch) {
+        try {
+          await page.click('.bar-tab#' + t.id, { timeout: 8000 });
+          await page.$eval('#' + rec.id, (el) => el.click());
+          await page.waitForFunction(
+            () => /edit mode on/.test((document.querySelector('.statusbar') || {}).textContent || ''),
+            { timeout: 10000 },
+          );
+          await page.click('.bar-tab#' + t.id, { timeout: 8000 });
+          await sleep(250);
+        } catch (e) { /* the walk reports whatever acks it saw */ }
+      }
+      /* chrome-hiding drives are walked back at once (the toolbar must be
+       * visible for the tab clicks that follow, the status bar for the reads) */
+      if ((cfg.CHROME_HIDING || []).includes(rec.id) && rec.ack.kind === 'ok') {
+        await page.$eval('#' + rec.id, (el) => el.click()).catch(() => {});
+        await sleep(150);
+      }
     }
   }
+  check('state-dependent acks armed (app woSetup hook / own search boxes)',
+    !cfg.ARM || armedIds.length > 0,
+    armedIds.length + ' armed: ' + armedIds.join(' '));
   check('controls driven (click -> status-line ack)', clicked > 0,
     clicked + ' clicked / ' + ackedOk + ' ok / ' + refused + ' refused / ' + silent + ' silent');
 
@@ -622,6 +754,17 @@ function matchOne(sc, cfg, liveIndex) {
   /* 1. declared alias */
   const alias = cfg.ALIAS[ctl.id];
   if (alias && liveIndex.has(alias)) return { suffix: alias, matchBy: 'alias' };
+  /* 0. cfg.ID_FIRST (pdf on the merged bar): the live ids ARE the spec ids
+   * (cmd-<spec-id>), and the bar reuses dispatches across tabs (the two fit
+   * toggles, the eleven addFormField form buttons) — id equality must
+   * outrank the ack-dispatch match or the view/forms rows pair to the FIRST
+   * tab carrying the dispatch (a phantom shared/placement finding). */
+  if (cfg.ID_FIRST) {
+    const nid0 = norm(ctl.id);
+    for (const [suffix] of liveIndex) {
+      if (norm(suffix) === nid0) return { suffix, matchBy: 'id' };
+    }
+  }
   /* 2. command == live dispatch (learned from the LIVE ack, ci) */
   if (ctl.command) {
     for (const [suffix, rec] of liveIndex) {
