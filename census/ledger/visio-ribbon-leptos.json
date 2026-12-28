@@ -37,46 +37,51 @@
       {
         "name": "wasm app mounted (command bar + ready status)",
         "pass": true,
-        "detail": "ready — blank diagram: 1 page(s), 0 shape(s) — zoom 100%"
+        "detail": "ready — ?doc= bytes: 1 page(s), 4 shape(s) — zoom 100%"
       },
       {
         "name": "booted (sample.vsdx query)",
         "pass": true,
-        "detail": "ready — blank diagram: 1 page(s), 0 shape(s) — zoom 100%"
+        "detail": "ready — ?doc= bytes: 1 page(s), 4 shape(s) — zoom 100%"
       },
       {
         "name": "live ribbon captured (tabs + controls)",
         "pass": true,
-        "detail": "4 tabs / 30 controls"
+        "detail": "4 tabs / 35 controls"
+      },
+      {
+        "name": "state-dependent acks armed (app woSetup hook / own search boxes)",
+        "pass": true,
+        "detail": "0 armed: "
       },
       {
         "name": "controls driven (click -> status-line ack)",
         "pass": true,
-        "detail": "29 clicked / 22 ok / 7 refused / 0 silent"
+        "detail": "34 clicked / 27 ok / 7 refused / 0 silent"
       }
     ]
   },
   "boot": {
     "query": "?doc=sample.vsdx",
-    "status": "ready — blank diagram: 1 page(s), 0 shape(s) — zoom 100%"
+    "status": "ready — ?doc= bytes: 1 page(s), 4 shape(s) — zoom 100%"
   },
   "summary": {
     "specControls": 12,
     "specVisible": 12,
     "specContextual": 0,
     "specGatedTabs": [],
-    "present": 7,
-    "absent": 5,
+    "present": 12,
+    "absent": 0,
     "shared": 0,
-    "placement": 1,
-    "presentPct": 58.3,
-    "liveControls": 30,
+    "placement": 0,
+    "presentPct": 100,
+    "liveControls": 35,
     "extraLive": 23,
-    "clicked": 29,
-    "ackedOk": 22,
+    "clicked": 34,
+    "ackedOk": 27,
     "refused": 7,
     "silent": 0,
-    "ackOkPct": 75.9,
+    "ackOkPct": 79.4,
     "missingSpecTabs": []
   },
   "perTab": [
@@ -87,8 +92,8 @@
       "gated": null,
       "specControls": 12,
       "scored": 12,
-      "present": 7,
-      "missing": 5,
+      "present": 12,
+      "missing": 0,
       "liveTab": "view"
     }
   ],
@@ -101,8 +106,8 @@
       "type": "select",
       "command": null,
       "contextual": false,
-      "live": "cmd-zoom",
-      "matchBy": "label",
+      "live": "cmd-zoom-level",
+      "matchBy": "id",
       "liveTab": "view",
       "shared": null,
       "present": true,
@@ -149,13 +154,13 @@
       "type": "button",
       "command": "toggleEditorMode",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-toggle-editor-mode",
+      "matchBy": "command",
+      "liveTab": "view",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     },
     {
       "tab": "view",
@@ -167,7 +172,7 @@
       "contextual": false,
       "live": "cmd-export-svg",
       "matchBy": "command",
-      "liveTab": "file",
+      "liveTab": "view",
       "shared": null,
       "present": true,
       "expectedPresent": true,
@@ -181,8 +186,8 @@
       "type": "checkbox",
       "command": null,
       "contextual": false,
-      "live": "cmd-snap",
-      "matchBy": "label",
+      "live": "cmd-snap-to-grid",
+      "matchBy": "id",
       "liveTab": "view",
       "shared": null,
       "present": true,
@@ -197,7 +202,7 @@
       "type": "button",
       "command": "toggleThemeVisio",
       "contextual": false,
-      "live": "cmd-theme",
+      "live": "cmd-interface-theme",
       "matchBy": "command",
       "liveTab": "view",
       "shared": null,
@@ -213,7 +218,7 @@
       "type": "button",
       "command": "toggleMinimap",
       "contextual": false,
-      "live": "cmd-minimap",
+      "live": "cmd-toggle-minimap",
       "matchBy": "command",
       "liveTab": "view",
       "shared": null,
@@ -229,13 +234,13 @@
       "type": "button",
       "command": "toggleWordWrap",
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-toggle-word-wrap",
+      "matchBy": "command",
+      "liveTab": "view",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "view",
@@ -245,13 +250,13 @@
       "type": "checkbox",
       "command": null,
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-show-toolbar",
+      "matchBy": "id",
+      "liveTab": "view",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "view",
@@ -261,13 +266,13 @@
       "type": "checkbox",
       "command": null,
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-show-statusbar",
+      "matchBy": "id",
+      "liveTab": "view",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "ok"
     },
     {
       "tab": "view",
@@ -277,13 +282,13 @@
       "type": "checkbox",
       "command": null,
       "contextual": false,
-      "live": null,
-      "matchBy": null,
-      "liveTab": null,
+      "live": "cmd-show-left-panel",
+      "matchBy": "id",
+      "liveTab": "view",
       "shared": null,
-      "present": false,
+      "present": true,
       "expectedPresent": true,
-      "ackKind": null
+      "ackKind": "refusal"
     }
   ],
   "liveTabs": [
@@ -300,7 +305,7 @@
           "ack": {
             "kind": "refusal",
             "dispatch": "newDocument",
-            "text": "newDocument — docserver unreachable (http://127.0.0.1:<port>/api/documents/new: status 404); opened a blank local diagram (1 page(s), 0 shape(s) — zoom 100%)"
+            "text": "newDocument — docserver unreachable (http://127.0.0.1:<port>/api/documents/new: status 404); opened a blank local diagram (1 page(s), 0 shape(s) — zoom 176%)"
           },
           "ackKind": "refusal",
           "claimedBy": []
@@ -318,22 +323,6 @@
           },
           "ackKind": "refusal",
           "claimedBy": []
-        },
-        {
-          "id": "cmd-export-svg",
-          "kind": "button",
-          "label": "Export SVG",
-          "disabled": false,
-          "options": null,
-          "ack": {
-            "kind": "refusal",
-            "dispatch": "exportSvg",
-            "text": "exportSvg — http://127.0.0.1:<port>/api/conversion/convert: status 404"
-          },
-          "ackKind": "refusal",
-          "claimedBy": [
-            "view/export-svg"
-          ]
         },
         {
           "id": "cmd-export-png",
@@ -364,7 +353,7 @@
           "ack": {
             "kind": "ok",
             "dispatch": "insertRectangle",
-            "text": "insertRectangle ok — shape Rectangle.1 (#1) on page 1 at (4.25, 5.50) in — selected"
+            "text": "insertRectangle ok — shape Rectangle.1 (#5) on page 1 at (4.25, 10.30) in — selected"
           },
           "ackKind": "ok",
           "claimedBy": []
@@ -378,7 +367,7 @@
           "ack": {
             "kind": "ok",
             "dispatch": "insertProcess",
-            "text": "insertProcess ok — shape Process.1 (#2) on page 1 at (4.25, 6.70) in — selected"
+            "text": "insertProcess ok — shape Process.3 (#6) on page 1 at (4.25, 5.50) in — selected"
           },
           "ackKind": "ok",
           "claimedBy": []
@@ -392,7 +381,7 @@
           "ack": {
             "kind": "ok",
             "dispatch": "insertDecision",
-            "text": "insertDecision ok — shape Decision.1 (#3) on page 1 at (4.25, 7.90) in — selected"
+            "text": "insertDecision ok — shape Decision.2 (#7) on page 1 at (4.25, 6.70) in — selected"
           },
           "ackKind": "ok",
           "claimedBy": []
@@ -406,7 +395,7 @@
           "ack": {
             "kind": "ok",
             "dispatch": "insertEllipse",
-            "text": "insertEllipse ok — shape Ellipse.1 (#4) on page 1 at (4.25, 9.10) in — selected"
+            "text": "insertEllipse ok — shape Ellipse.1 (#8) on page 1 at (4.25, 7.90) in — selected"
           },
           "ackKind": "ok",
           "claimedBy": []
@@ -420,7 +409,7 @@
           "ack": {
             "kind": "ok",
             "dispatch": "duplicateShape",
-            "text": "duplicateShape ok — duplicated as Ellipse.1 (copy) — page 1 now has 5 shapes"
+            "text": "duplicateShape ok — duplicated as Ellipse.1 (copy) — page 1 now has 9 shapes"
           },
           "ackKind": "ok",
           "claimedBy": []
@@ -434,7 +423,7 @@
           "ack": {
             "kind": "ok",
             "dispatch": "moveShape",
-            "text": "moveShape ok — Ellipse.1 (copy) → (6.00, 8.50) in"
+            "text": "moveShape ok — Ellipse.1 (copy) → (6.00, 7.30) in"
           },
           "ackKind": "ok",
           "claimedBy": []
@@ -476,7 +465,7 @@
           "ack": {
             "kind": "ok",
             "dispatch": "selectAll",
-            "text": "selectAll ok — 1 page: 4 shape(s) selected"
+            "text": "selectAll ok — 1 page: 8 shape(s) selected"
           },
           "ackKind": "ok",
           "claimedBy": []
@@ -490,7 +479,7 @@
           "ack": {
             "kind": "ok",
             "dispatch": "clearSelection",
-            "text": "clearSelection ok — selection cleared (had 4)"
+            "text": "clearSelection ok — selection cleared (had 8)"
           },
           "ackKind": "ok",
           "claimedBy": []
@@ -504,7 +493,7 @@
           "ack": {
             "kind": "ok",
             "dispatch": "undo",
-            "text": "undo ok — restored the previous state — 1 page(s), 5 shape(s) — zoom 100%"
+            "text": "undo ok — restored the previous state — 1 page(s), 9 shape(s) — zoom 100%"
           },
           "ackKind": "ok",
           "claimedBy": []
@@ -518,7 +507,7 @@
           "ack": {
             "kind": "ok",
             "dispatch": "redo",
-            "text": "redo ok — re-applied the undone state — 1 page(s), 4 shape(s) — zoom 100%"
+            "text": "redo ok — re-applied the undone state — 1 page(s), 8 shape(s) — zoom 100%"
           },
           "ackKind": "ok",
           "claimedBy": []
@@ -530,7 +519,7 @@
       "label": "View",
       "controls": [
         {
-          "id": "cmd-zoom",
+          "id": "cmd-zoom-level",
           "kind": "select",
           "label": "Zoom",
           "disabled": false,
@@ -609,23 +598,39 @@
           ]
         },
         {
-          "id": "cmd-minimap",
+          "id": "cmd-toggle-editor-mode",
           "kind": "button",
-          "label": "Toggle Minimap",
+          "label": "Toggle Mode",
           "disabled": false,
           "options": null,
           "ack": {
-            "kind": "ok",
-            "dispatch": "toggleMinimap",
-            "text": "toggleMinimap ok — minimap shown"
+            "kind": "refusal",
+            "dispatch": "toggleEditorMode",
+            "text": "toggleEditorMode — editor mode — this port has no flowchart code-editor surface to toggle (the React app's editor mode reveals a Monaco-based code editor over the flowchart; the canvas diagram editor is the only mode here)"
           },
-          "ackKind": "ok",
+          "ackKind": "refusal",
           "claimedBy": [
-            "view/toggle-minimap"
+            "view/toggle-editor-mode"
           ]
         },
         {
-          "id": "cmd-snap",
+          "id": "cmd-export-svg",
+          "kind": "button",
+          "label": "Export SVG",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "exportSvg",
+            "text": "exportSvg — http://127.0.0.1:<port>/api/conversion/convert: status 404"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "view/export-svg"
+          ]
+        },
+        {
+          "id": "cmd-snap-to-grid",
           "kind": "button",
           "label": "Snap to Grid",
           "disabled": false,
@@ -641,7 +646,7 @@
           ]
         },
         {
-          "id": "cmd-theme",
+          "id": "cmd-interface-theme",
           "kind": "button",
           "label": "Interface Theme",
           "disabled": false,
@@ -654,6 +659,86 @@
           "ackKind": "ok",
           "claimedBy": [
             "view/interface-theme"
+          ]
+        },
+        {
+          "id": "cmd-toggle-minimap",
+          "kind": "button",
+          "label": "Toggle Minimap",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleMinimap",
+            "text": "toggleMinimap ok — minimap shown"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "view/toggle-minimap"
+          ]
+        },
+        {
+          "id": "cmd-toggle-word-wrap",
+          "kind": "button",
+          "label": "Toggle Word Wrap",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "toggleWordWrap",
+            "text": "toggleWordWrap ok — word wrap off — the Monaco code-editor surface is not mounted in this port, so the flag wraps nothing yet (the React app's own toggle is store-only)"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "view/toggle-word-wrap"
+          ]
+        },
+        {
+          "id": "cmd-show-toolbar",
+          "kind": "button",
+          "label": "Always show toolbar",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "showToolbar",
+            "text": "showToolbar ok — command bar hidden — click Always show toolbar again to bring it back"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "view/show-toolbar"
+          ]
+        },
+        {
+          "id": "cmd-show-statusbar",
+          "kind": "button",
+          "label": "Status Bar",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "ok",
+            "dispatch": "showStatusbar",
+            "text": "showStatusbar ok — status bar hidden — commands still report; the sentence is just not visible"
+          },
+          "ackKind": "ok",
+          "claimedBy": [
+            "view/show-statusbar"
+          ]
+        },
+        {
+          "id": "cmd-show-left-panel",
+          "kind": "button",
+          "label": "Left Panel",
+          "disabled": false,
+          "options": null,
+          "ack": {
+            "kind": "refusal",
+            "dispatch": "showLeftPanel",
+            "text": "showLeftPanel — left panel — no left-panel surface exists in this port to show (the shapes palette lives on the Home tab; the minimap is the Code Editor group's own control)"
+          },
+          "ackKind": "refusal",
+          "claimedBy": [
+            "view/show-left-panel"
           ]
         }
       ]
@@ -711,11 +796,11 @@
           "disabled": false,
           "options": null,
           "ack": {
-            "kind": "refusal",
+            "kind": "ok",
             "dispatch": "find",
-            "text": "find — no text find host — shape labels are edited through the engine model, not a find bar (yet)"
+            "text": "find ok — found 1 match(es) for \"Start\" in 8 shape(s) across 1 page(s) — selected 1: 1"
           },
-          "ackKind": "refusal",
+          "ackKind": "ok",
           "claimedBy": []
         },
         {
@@ -727,7 +812,7 @@
           "ack": {
             "kind": "ok",
             "dispatch": "replace",
-            "text": "replace ok — relabelled 4 shape(s) from their model names in the whole document (nothing selected): Rectangle.1 (#1), Process.1 (#2), Decision.1 (#3), Ellipse.1 (#4)"
+            "text": "replace ok — relabelled 1 shape(s) from their model names in the selection: Start.1 (#1)"
           },
           "ackKind": "ok",
           "claimedBy": []
@@ -739,77 +824,17 @@
           "disabled": false,
           "options": null,
           "ack": {
-            "kind": "refusal",
+            "kind": "ok",
             "dispatch": "formatDocument",
-            "text": "formatDocument — no document-wide format op — shapes carry their own fill/stroke"
+            "text": "formatDocument ok — formatted 8 shape(s) across 1 page(s): fill #4472c4 stroke #1f1f1f width 0.01"
           },
-          "ackKind": "refusal",
+          "ackKind": "ok",
           "claimedBy": []
         }
       ]
     }
   ],
   "findings": [
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "view",
-        "group": "editor-mode",
-        "id": "toggle-editor-mode",
-        "command": "toggleEditorMode",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec view/toggle-editor-mode (command toggleEditorMode)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "view",
-        "group": "view-code",
-        "id": "toggle-word-wrap",
-        "command": "toggleWordWrap",
-        "type": "button"
-      },
-      "live": null,
-      "note": "no live control matches spec view/toggle-word-wrap (command toggleWordWrap)"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "view",
-        "group": "view-show",
-        "id": "show-toolbar",
-        "command": null,
-        "type": "checkbox"
-      },
-      "live": null,
-      "note": "no live control matches spec view/show-toolbar"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "view",
-        "group": "view-show",
-        "id": "show-statusbar",
-        "command": null,
-        "type": "checkbox"
-      },
-      "live": null,
-      "note": "no live control matches spec view/show-statusbar"
-    },
-    {
-      "kind": "missing-control",
-      "spec": {
-        "tab": "view",
-        "group": "view-show",
-        "id": "show-left-panel",
-        "command": null,
-        "type": "checkbox"
-      },
-      "live": null,
-      "note": "no live control matches spec view/show-left-panel"
-    },
     {
       "kind": "extra-live",
       "spec": null,
@@ -947,18 +972,6 @@
       "spec": null,
       "live": "cmd-format",
       "note": "live control cmd-format (edit) has no spec counterpart"
-    },
-    {
-      "kind": "placement",
-      "spec": {
-        "tab": "view",
-        "group": "export",
-        "id": "export-svg",
-        "command": "exportSvg",
-        "type": "button"
-      },
-      "live": "cmd-export-svg",
-      "note": "spec view/export-svg is implemented by cmd-export-svg but on live tab file (spec places it on view)"
     }
   ]
 }
