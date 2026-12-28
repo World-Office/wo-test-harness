@@ -19,20 +19,20 @@ generated from the vendored verdicts (no hand-copied numbers).
 
 ## After — the fresh X12-PROBE measurement
 
-- Server main `7403faa624fb37a864abf881471fba33be9b0133` (X12-WIRE merged), one
+- Server main `5fa10f21543935fce65a7338cce2a123a12087a8` (X12-WIRE merged), one
   `gate/oosurface/height-floor.sh` capture into `/tmp/x12-probe`, scored
   per tab by `score-tab.sh`; capture measuredAt
-  `2026-12-28T20:52:55.509Z` (`capture-wo.json` capturedAt — strictly after
+  `2026-12-28T21:07:43.293Z` (`capture-wo.json` capturedAt — strictly after
   the audit's measuredAt; the verdict files carry no timestamp, so the
   capture dir's wo.json is the freshness evidence).
-- Provenance: the gate was run from the server checkout
-  (`cd /home/weiss/git/World-Office/server` + `bash apps/web/apps/ribbon-leptos/gate/oosurface/height-floor.sh
-  /tmp/x12-probe`) — the campaign's own RUN line; the gate scripts resolve
-  their repo root via `git rev-parse --show-toplevel` from the CWD, so a
-  harness-side CWD cannot run them (the af accept's absolute-path invocation
-  from the harness worktree reads HEIGHT-FLOOR PASS 0/10 (capture failed)
-  before any dist is built — environment defect, not a dist verdict; the
-  same command from the server checkout measures PASS 10/10 on this HEAD).
+- Provenance: the gate scripts resolve their repo root via `git rev-parse
+  --show-toplevel` from the CWD, so the af accept's absolute-path invocation
+  (harness worktree as CWD) reaches the pinned server checkout
+  (repos.json `wo-server`) through the worktree's `apps` wire — an ignored,
+  never-tracked symlink to `/home/weiss/git/World-Office/server/apps`. The
+  accept re-captures into `/tmp/x12-probe` and re-vendors the verdicts
+  itself; the same gate run verbatim from the server checkout prints the
+  identical HEIGHT-FLOOR lines on this HEAD (measured, see below).
 - Verdict: **HEIGHT-FLOOR PASS 10/10** — WO ribbon bottom ≤ 122px everywhere
   (the scorer's > 6px tolerance over the 116px OO golden, diff.py:263);
   fresh pairs all [116, 116].

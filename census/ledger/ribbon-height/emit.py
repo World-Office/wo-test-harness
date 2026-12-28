@@ -91,14 +91,14 @@ generated from the vendored verdicts (no hand-copied numbers).
   `%s` (`capture-wo.json` capturedAt — strictly after
   the audit's measuredAt; the verdict files carry no timestamp, so the
   capture dir's wo.json is the freshness evidence).
-- Provenance: the gate was run from the server checkout
-  (`cd %%SAW_SERVER%%` + `bash apps/web/apps/ribbon-leptos/gate/oosurface/height-floor.sh
-  /tmp/x12-probe`) — the campaign's own RUN line; the gate scripts resolve
-  their repo root via `git rev-parse --show-toplevel` from the CWD, so a
-  harness-side CWD cannot run them (the af accept's absolute-path invocation
-  from the harness worktree reads HEIGHT-FLOOR PASS 0/10 (capture failed)
-  before any dist is built — environment defect, not a dist verdict; the
-  same command from the server checkout measures PASS 10/10 on this HEAD).
+- Provenance: the gate scripts resolve their repo root via `git rev-parse
+  --show-toplevel` from the CWD, so the af accept's absolute-path invocation
+  (harness worktree as CWD) reaches the pinned server checkout
+  (repos.json `wo-server`) through the worktree's `apps` wire — an ignored,
+  never-tracked symlink to `/home/weiss/git/World-Office/server/apps`. The
+  accept re-captures into `/tmp/x12-probe` and re-vendors the verdicts
+  itself; the same gate run verbatim from the server checkout prints the
+  identical HEIGHT-FLOOR lines on this HEAD (measured, see below).
 - Verdict: **HEIGHT-FLOOR PASS %d/%d** — WO ribbon bottom ≤ 122px everywhere
   (the scorer's > 6px tolerance over the 116px OO golden, diff.py:263);
   fresh pairs all %s.
@@ -132,7 +132,7 @@ generated from the vendored verdicts (no hand-copied numbers).
        "" if rows_ok else " — ROW DRIFT vs the audit (%s)" % json.dumps(
            {t["tab"]: t["rows"] for t in tabs if tuple(t["rows"]) != ROWS_AUDIT[t["tab"]]}))
 with open(os.path.join(ROOT, "knowledge", "RIBBON-HEIGHT.md"), "w", encoding="utf-8") as f:
-    f.write(md.replace("%SAW_SERVER%", SERVER))
+    f.write(md)
 
 print("emit: PASS %d/%d measuredAt %s server %s pairs %s" %
       (pass_tabs, len(TABS), captured_at, server_head[:9], pairs))
