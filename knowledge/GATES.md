@@ -2715,3 +2715,53 @@ hand-tiered — `census/ledger/build.py`'s ribbon ladder decides):
   quoting the fresh present/111, and `pdf.ribbon.leptos` / `sheet.ribbon.leptos`
   ≥ L2 (the X7/X8 outcomes stay landed). Standing checks green:
   coverage-check.py, test-no-parked.py, stale-evidence.check.py.
+
+## The visio ribbon ledger — wo-app-visio campaign (X10-PROBE + X10-LEDGER, 2026-12-28)
+
+The visio-leptos ribbon census was re-walked on the merged dist (trunk build
+--release, `?doc=sample.vsdx` fixture boot: 1 page(s), 4 shape(s)) and landed
+in the ledger. Numbers a gate can re-derive, all measured (never hand-tiered
+— `census/ledger/build.py`'s ribbon ladder decides):
+
+- **Fresh census** (`census/ledger/visio-ribbon-leptos.json`, probe
+  `visio-ribbon-leptos.test.mjs` + `ribbon-app-probes.cjs`, vendored spec
+  `ledger/specs/visio-ribbon.ts` sha `ff1e6fe0…`): **presence 12/12 spec
+  controls (100%), 0 missing, 0 absent** (was 7/12 — the five X10-RIBBON spec
+  controls mount: editor-mode, word-wrap, show-toolbar/statusbar/left-panel),
+  every per-tab row fully present (view 12/12), 0 missing spec tabs,
+  **placement 0** (was 1 — cmd-export-svg now mounts on the spec's own view
+  tab, ops.rs BAR_SPEC), **0 silent** (was 1), ok-acks 27/34 (79.4%),
+  7 honest refusals (each names its reason ≥ 30 chars: docserver-unreachable
+  new/save round-trips, the conversion matrix's 404 for svg/png, editor-mode /
+  left-panel naming the unshipped surfaces, connect's 0-selected plane),
+  0 shared ids, **23 honest extra-live controls** (the spec-unclaimed
+  survivors the X10-RIBBON bar grew 30 → 35 with: file verbs, home
+  palette/selection/history, zoom steps, edit clipboard/text — the app's
+  declared-divergence register; real live controls with no counterpart in the
+  pinned spec, declared in findings[], never hidden; the cloud tab stays
+  excluded from the census contract as the declared WOPI-gated divergence).
+- **Ladder outcome**: `visio.ribbon.leptos` stays **L2** — full presence
+  (100%) and ok-acks 79.4% both ≥ 50% (the L2 floor, both met), but the 23
+  extra-live findings and 7 refusals keep the L4 ceiling (full presence +
+  full ok-acks + zero missing AND zero extra-live) out of reach. The row
+  carries the fresh score string plus the re-vendored effect cohort's
+  verdicts — the effect-probe snapshot is vendored from
+  `/home/weiss/git/World-Office/server` (the campaign repo, recorded in the
+  artifact's `server_repo` field; `effect-probe.py --check` fails the build
+  on any drift): visio cohort **35 controls, 31 PROVED, 4 honest refusals**
+  (was 30/30) — cmd-export-png/svg (the LIVE docserver has no vsdx→png/svg
+  conversion), cmd-show-left-panel and cmd-toggle-editor-mode (no such
+  surface exists in this port to show/toggle — each refusal is asserted
+  through woProbe with the model byte-identical).
+- **Campaign gate repo pin**: every wo-app-visio ledger command runs
+  with `WO_SERVER_REPO=/home/weiss/git/World-Office/server` (build.py, the
+  final `effect-probe.py --check`; the legacy default server-leptos-port is
+  NOT the ledger's source). `census/ledger/test-no-parked.py`'s synthetic
+  build inherits that pin from the vendored snapshot's own `server_repo`
+  field.
+- **Ledger floors after the merge** (x10-ledger-check.py): 544 rows, L0 = 0,
+  L1 = 0, totals == scan, all four `<app>.ribbon.leptos` rows present,
+  `visio.ribbon.leptos` ≥ L2 carrying fresh (≥40-char) evidence quoting the
+  fresh present/12, and `pdf.ribbon.leptos` ≥ L2 (the X7 outcome stays
+  landed). Standing checks green: coverage-check.py, test-no-parked.py,
+  stale-evidence.check.py.
