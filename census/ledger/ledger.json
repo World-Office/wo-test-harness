@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-28T09:24:38.043680",
+ "generated": "2026-12-28T12:46:43.345768",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -13041,10 +13041,10 @@
     {
      "surface": "spec:ledger/specs/spreadsheet-ribbon.ts (app's own editor-common ribbon contract)",
      "fields": [
-      "home 25/28 present",
-      "insert [spec-gated:ctx] 10/18 present — no live tab",
-      "layout [spec-gated:ctx] 10/11 present — no live tab",
-      "formula 4/10 present — no live tab",
+      "home 28/28 present",
+      "insert [spec-gated:ctx] 18/18 present",
+      "layout [spec-gated:ctx] 11/11 present",
+      "formula 10/10 present",
       "datatable (contextual) 0/0 present — no live tab"
      ]
     }
@@ -13055,26 +13055,19 @@
    },
    "level": 2,
    "evidence": [
-    "L2 ribbon census (presence 49/67 (73.1%) ok-acks 51/75 (68%) refusals 23 missing 18 extra-live 34 placement 33 shared 1) — surface + acts vs the vendored spec; honest gaps in findings[] of sheet-ribbon-leptos.json",
-    "gap: home/format-painter has no live pairing",
-    "gap: home/cell-styles has no live pairing",
-    "gap: home/format-cells has no live pairing",
-    "gap: insert/insert-table has no live pairing",
-    "gap: insert/insert-picture has no live pairing",
-    "gap: insert/online-pictures has no live pairing",
-    "gap: insert/insert-shape has no live pairing",
-    "gap: insert/insert-link has no live pairing",
-    "gap: insert/insert-header has no live pairing",
-    "gap: insert/insert-footer has no live pairing",
-    "gap: insert/insert-icons has no live pairing",
-    "gap: layout/headings has no live pairing",
-    "gap: formula/name-manager has no live pairing",
-    "gap: formula/create-from-selection has no live pairing",
-    "gap: formula/trace-precedents has no live pairing",
-    "gap: formula/trace-dependents has no live pairing",
-    "gap: formula/calculate-automatic has no live pairing",
-    "gap: formula/calculate-manual has no live pairing",
-    "L2 effect-probe re-score (effect-probe.py over sheet-leptos gate/effect-results.json): 82/82 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 0 controls assert their honest refusal instead (verdict gap, reasons below)",
+    "L2 ribbon census (presence 67/67 (100%) ok-acks 57/89 (64%) refusals 32 missing 0 extra-live 32 placement 0 shared 0) — surface + acts vs the vendored spec; honest gaps in findings[] of sheet-ribbon-leptos.json",
+    "L2 effect-probe re-score (effect-probe.py over sheet-leptos gate/effect-results.json): 89/100 command-bar controls PROVED to act in the engine — window.woSetup arms the state, the real bus (click/selectOption) drives the control, window.woProbe reads the engine back; 11 controls assert their honest refusal instead (verdict gap, reasons below)",
+    "gap (effect-probe) Formula:cmd-trace-dependents: GAP: not wired yet — the trace-arrow overlay (precedent/dependent visualization over the grid). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data blo…",
+    "gap (effect-probe) Formula:cmd-trace-precedents: GAP: not wired yet — the trace-arrow overlay (precedent/dependent visualization over the grid). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data blo…",
+    "gap (effect-probe) Home:cmd-clear-format: GAP: the pinned-spec reshape (spreadsheet-ribbon.ts sha256 526c2823…) retired the clear-formatting control — the probe reads woProbe(\"bar\") and asserts no tab carries cmd-clear-format and BAR_SPEC …",
+    "gap (effect-probe) Insert:cmd-insert-footer: GAP: not wired yet — the page footer (print footer text is a SheetPrint field this dialog-plane writes elsewhere). The control renders at its spec tab per the ribbon contract; the probe drives it w…",
+    "gap (effect-probe) Insert:cmd-insert-header: GAP: not wired yet — the page header (print header text is a SheetPrint field this dialog-plane writes elsewhere). The control renders at its spec tab per the ribbon contract; the probe drives it w…",
+    "gap (effect-probe) Insert:cmd-insert-icons: GAP: not wired yet — the icon library (a stock-icon picker this local boot has none of). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block arme…",
+    "gap (effect-probe) Insert:cmd-insert-link: GAP: not wired yet — the hyperlink layer (wo-sheet cells carry no link field yet). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, ass…",
+    "gap (effect-probe) Insert:cmd-insert-picture: GAP: not wired yet — the picture object layer (no image drawing part in this app's save leg). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block…",
+    "gap (effect-probe) Insert:cmd-insert-shape: GAP: not wired yet — the shape object layer (no vector shapes over the grid yet). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, asse…",
+    "gap (effect-probe) Insert:cmd-insert-table: GAP: not wired yet — the worksheet-table object layer (the wo-sheet model has no table object yet). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data…",
+    "gap (effect-probe) Insert:cmd-online-pictures: GAP: not wired yet — the online-pictures service (a stock-image provider this local boot has none of). The control renders at its spec tab per the ribbon contract; the probe drives it with a real d…",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: not a word-document op (the sheet-leptos live ribbon census (a different app's ribbon, ?doc=sample.xlsx) — not a word-document control; no word affordance — nothing to write)"
    ]
   },
