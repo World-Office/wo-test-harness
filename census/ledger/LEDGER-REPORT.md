@@ -10,9 +10,9 @@ census ceiling, 'deficit 3' lives here) · **L2** acts (behavior probe) ·
 registered park: a deliberately deferred capability plane, declared
 LOUD as a divergence row (never a silent stub).
 
-## Leptos surface re-score (P-LEDGER, capture 2026-12-11T10:50:01.021Z)
+## Leptos surface re-score (P-LEDGER, capture 2026-12-28T17:59:22.274Z)
 
-Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (census-wo.cjs CENSUS_WO_URL capture of live prod, 11 tabs / 211 live ribbon+statusbar controls). The old join matched the retired React editor (census-wo-deep 2026-11-01), so rows cited btn-*/tab:*/toggleInk/insertObject/objectOp selectors that no longer exist.
+Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (census-wo.cjs CENSUS_WO_URL capture of live prod, 11 tabs / 213 live ribbon+statusbar controls). The old join matched the retired React editor (census-wo-deep 2026-11-01), so rows cited btn-*/tab:*/toggleInk/insertObject/objectOp selectors that no longer exist.
 
 - retired-selector rows found: 58
 - re-pointed onto live census-wo-leptos controls: 55 (of which 31 dropped to L1: their L2/L3 evidence probed the retired editor — contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the current editor until re-probed)

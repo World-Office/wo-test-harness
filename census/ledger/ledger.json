@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-28T18:58:46.444543",
+ "generated": "2026-12-28T18:59:48.503286",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -34,7 +34,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): file.file asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-file' (label 'File') on ribbon-tabs replaces retired React selector 'btn-textfile' — the prior evidence ('L2 acts (contract PASS): file.file asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='tab-file' (label 'File') on ribbon-tabs replaces retired React selector 'btn-textfile' — the prior evidence ('L2 acts (contract PASS): file.file asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; — status 'ready' → 'ready'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → file. Verdict DIALOG — the affordance opened its surface (tab:file). Note: the File tab IS the row's surface — the backstage opens (file-open/file-save/file-export).",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: tab/backstage navigation (the tab move is view state; the model untouched)"
    ]
@@ -58,7 +58,7 @@
    "evidence": [
     "WO backstage open/new/history panes cover recents",
     "L2 acts (contract PASS): file.home asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-home' (label 'Home') on ribbon-tabs replaces retired React selector 'tab:home' — the prior evidence ('WO backstage open/new/history panes cover recents…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='tab-home' (label 'Home') on ribbon-tabs replaces retired React selector 'tab:home' — the prior evidence ('WO backstage open/new/history panes cover recents…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "measured noop (level kept L1; wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; — status 'ready' → 'ready'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → home. Verdict NOOP — no document delta (the affordance ran without writing the model).",
     "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): the row's own affordance drove the op; status 'ready' → 'ready'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the active tab moved file → home; woProbe('model') BYTE-IDENTICAL across the op)",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: tab/backstage navigation (the tab move is view state; the model untouched)"
@@ -104,7 +104,7 @@
    },
    "level": 2,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-draw' (label 'Draw') on ribbon-tabs replaces retired React selector 'toggleInk'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='tab-draw' (label 'Draw') on ribbon-tabs replaces retired React selector 'toggleInk'",
     "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; — status 'ready' → 'ready'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → draw. Verdict DIALOG — the affordance opened its surface (tab:draw).",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: tab/backstage navigation (the tab move is view state; the model untouched)"
    ]
@@ -128,7 +128,7 @@
    "evidence": [
     "WO Layout tab (margins/orientation/size/columns) + page-setup-dialog",
     "L2 acts (contract PASS): file.layout asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-layout' (label 'Layout') on ribbon-tabs replaces retired React selector 'tab:layout' — the prior evidence ('WO Layout tab (margins/orientation/size/columns) + page-setup-dialog…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='tab-layout' (label 'Layout') on ribbon-tabs replaces retired React selector 'tab:layout' — the prior evidence ('WO Layout tab (margins/orientation/size/columns) + page-setup-dialog…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; — status 'ready' → 'ready'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → layout. Verdict DIALOG — the affordance opened its surface (tab:layout).",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: tab/backstage navigation (the tab move is view state; the model untouched)"
    ]
@@ -152,7 +152,7 @@
    "evidence": [
     "WO References tab (TOC/footnotes/endnotes/captions/crossrefs)",
     "L2 acts (contract PASS): file.references asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-references' (label 'References') on ribbon-tabs replaces retired React selector 'tab:references' — the prior evidence ('WO References tab (TOC/footnotes/endnotes/captions/crossrefs)…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='tab-references' (label 'References') on ribbon-tabs replaces retired React selector 'tab:references' — the prior evidence ('WO References tab (TOC/footnotes/endnotes/captions/crossrefs)…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; — status 'ready' → 'ready'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → references. Verdict DIALOG — the affordance opened its surface (tab:references).",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: tab/backstage navigation (the tab move is view state; the model untouched)"
    ]
@@ -176,7 +176,7 @@
    "evidence": [
     "WO Collaboration tab (co-editing/track-changes/chat/compare)",
     "L2 acts (contract PASS): file.collaboration asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='tab-collaboration' (label 'Collaboration') on ribbon-tabs replaces retired React selector 'tab:collaboration' — the prior evidence ('WO Collaboration tab (co-editing/track-changes/chat/compare)…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='tab-collaboration' (label 'Collaboration') on ribbon-tabs replaces retired React selector 'tab:collaboration' — the prior evidence ('WO Collaboration tab (co-editing/track-changes/chat/compare)…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded none; — status 'ready' → 'ready'; woProbe('model') BYTE-IDENTICAL across the op (37523 B = the boot model); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → collaboration. Verdict DIALOG — the affordance opened its surface (tab:collaboration).",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ready'; register: tab/backstage navigation (the tab move is view state; the model untouched)"
    ]
@@ -306,7 +306,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): file.find-ctrl-f asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='find' (label 'Find') on tab:home replaces retired React selector 'btn-find' — the prior evidence ('L2 acts (contract PASS): file.find-ctrl-f asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='find' (label 'Find') on tab:home replaces retired React selector 'btn-find' — the prior evidence ('L2 acts (contract PASS): file.find-ctrl-f asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "measured noop (level kept L1; wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded text; key Control+f — status 'insert ok' → 'insert ok'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → home. Verdict NOOP — no document delta (the affordance ran without writing the model). Note: the combo itself is the row (Ctrl+F — the engine's find lane).",
     "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire reprobe census-l1-reprobe artifact, local leptos build (X1-WIRE dist)): seeded text, key Control+f pressed through the #ime-bridge keydown surface — status 'insert ok' → 'find ok (0 of 0)' (the op's own ack, was 'insert ok' on the pre-wire build); #dialog-search OPEN (title 'Find'); woProbe('model') BYTE-IDENTICAL across the op (37591 B — a panel open, not a mutation). The X1-MEASURE verdict for this row was noop (the combo ran, nothing listened) — the wire dispatched ops::find_replace's `find` and the shell's Find dialog now answers.",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'find ok (0 of 0)'; register: no document delta (the op answered without writing the model)"
@@ -330,7 +330,7 @@
    "level": 4,
    "evidence": [
     "L2 acts (contract PASS): file.copy-ctrl-insert asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='copy' (label 'Copy') on tab:home replaces retired React selector 'btn-copy' — the prior evidence ('L2 acts (contract PASS): file.copy-ctrl-insert asserted via parity run…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='copy' (label 'Copy') on tab:home replaces retired React selector 'btn-copy' — the prior evidence ('L2 acts (contract PASS): file.copy-ctrl-insert asserted via parity run…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "measured noop (level kept L1; wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded textsel; click #copy — status 'selectAll ok' → 'copy failed — JsValue(NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied. NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied.)'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"alpha beta gamma\\nFirst chapt → \"alpha beta gamma\\nFirst chapt; zoom 100% → 100%; open panels (none) → (none); tab home → home. Verdict…",
     "L4 deferred [l1]: the control exists but produces no measured change (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #copy; status 'selectAll ok' → 'copy failed — JsValue(NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied. NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied.)'; woProbe('model') 37594 → 37594 B; no measured change (the affordance ran; the model is byte-identical and status/panels/selection/zoom all stayed put)"
    ]
@@ -353,7 +353,7 @@
    "level": 4,
    "evidence": [
     "L2 acts (contract PASS): file.paste-ctrl-v asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='paste' (label 'Paste') on tab:home replaces retired React selector 'btn-paste' — the prior evidence ('L2 acts (contract PASS): file.paste-ctrl-v asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='paste' (label 'Paste') on tab:home replaces retired React selector 'btn-paste' — the prior evidence ('L2 acts (contract PASS): file.paste-ctrl-v asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "measured noop (level kept L1; wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded textsel; click #paste — status 'selectAll ok' → 'paste failed — JsValue(NotAllowedError: Failed to execute 'readText' on 'Clipboard': Read permission denied. NotAllowedError: Failed to execute 'readText' on 'Clipboard': Read permission denied.)'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"alpha beta gamma\\nFirst chapt → \"alpha beta gamma\\nFirst chapt; zoom 100% → 100%; open panels (none) → (none); tab home → home. Verdict NO…",
     "L4 deferred [l1]: the control exists but produces no measured change (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #paste; status 'selectAll ok' → 'paste failed — JsValue(NotAllowedError: Failed to execute 'readText' on 'Clipboard': Read permission denied. NotAllowedError: Failed to execute 'readText' on 'Clipboard': Read permission denied.)'; woProbe('model') 37594 → 37594 B; no measured change (the affordance ran; the model is byte-identical and status/panels/selection/zoom all stayed put)"
    ]
@@ -376,7 +376,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): file.cut-ctrl-x asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='cut' (label 'Cut') on tab:home replaces retired React selector 'btn-cut' — the prior evidence ('L2 acts (contract PASS): file.cut-ctrl-x asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='cut' (label 'Cut') on tab:home replaces retired React selector 'btn-cut' — the prior evidence ('L2 acts (contract PASS): file.cut-ctrl-x asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "measured noop (level kept L1; wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded textsel; click #cut — status 'selectAll ok' → 'cut failed — JsValue(NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied. NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied.)'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"alpha beta gamma\\nFirst chapt → \"alpha beta gamma\\nFirst chapt; zoom 100% → 100%; open panels (none) → (none); tab home → home. Verdict NO…",
     "L2 acts [l1]: the constraint is the census's, not the control's — the headless census cannot observe the effect; the feature ships (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #cut; status 'selectAll ok' → 'cut failed — JsValue(NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied. NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied.)'; woProbe('model') 37594 → 37594 B; the control fires but the headless census cannot observe the effect: the clipboard is not readable here — navigator.clipboard is undefined on insecure http origins and a headless conte…",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'cut failed — JsValue(NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied. NotAllowedError: Failed to execute 'writeText' on ''; register: op refused (the status quotes the engine's refusal — nothing written)"
@@ -399,7 +399,7 @@
    },
    "level": 4,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='copy-style' (label 'Copy style') on tab:home replaces retired React selector 'btn-copy'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='copy-style' (label 'Copy style') on tab:home replaces retired React selector 'btn-copy'",
     "measured noop (level kept L1; wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded textsel; click #copy-style — status 'selectAll ok' → 'copyStyle ok (nothing to copy: the caret run has no formatting)'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"alpha beta gamma\\nFirst chapt → \"alpha beta gamma\\nFirst chapt; zoom 100% → 100%; open panels (none) → (none); tab home → home. Verdict NOOP — acked (status moved) with no document delta.",
     "L4 deferred [l1]: the control exists but produces no measured change (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #copy-style; status 'selectAll ok' → 'copyStyle ok (nothing to copy: the caret run has no formatting)'; woProbe('model') 37594 → 37594 B; no measured change (the affordance ran; the model is byte-identical and status/panels/selection/zoom all stayed put)"
    ]
@@ -991,7 +991,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): formatting.nonprinting-characters-ctrl-shift-8 asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='nonprinting' (label 'Nonprinting characters') on tab:home replaces retired React selector 'btn-home-formatmarks' — the prior evidence ('L2 acts (contract PASS): formatting.nonprinting-characters-ctrl-shift-…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='nonprinting' (label 'Nonprinting characters') on tab:home replaces retired React selector 'btn-home-formatmarks' — the prior evidence ('L2 acts (contract PASS): formatting.nonprinting-characters-ctrl-shift-…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #nonprinting — status 'toggleNonprinting ok (shown)', aria-pressed null→null, model byte-unchanged",
     "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #nonprinting; status 'ready' → 'toggleNonprinting ok (shown)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the page canvas re-rendered (62606:-171842328 → 64058:-101032984); woProbe('model') BYTE-IDENTICAL across the op)",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'toggleNonprinting ok (shown)'; register: no document delta (the op answered without writing the model)"
@@ -1071,7 +1071,7 @@
    "level": 4,
    "evidence": [
     "L2 acts (contract PASS): formatting.replace-ctrl-h asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='replace' (label 'Replace') on tab:home replaces retired React selector 'btn-replace' — the prior evidence ('L2 acts (contract PASS): formatting.replace-ctrl-h asserted via parity…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='replace' (label 'Replace') on tab:home replaces retired React selector 'btn-replace' — the prior evidence ('L2 acts (contract PASS): formatting.replace-ctrl-h asserted via parity…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L2 acts (wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #replace — status 'find ok (0 of 0)', model byte-unchanged; OPENED: dialog-overlay, dialog-search, dialog-title, find-what, find-count, find-prev — dialog fields find-what=true replace-with=true",
     "L3 roundtrip ok [persist]: docx save→reload keeps the mutation (wo-persist-wire census-persist-acts artifact, local leptos build): 31 changed path(s) re-read equal on the reloaded model: blocks[5].runs[0].text: \"a ruPersist probe alpha bravo charlie…\" → \"a ruPersist probe alpha \"; blocks[5].runs[1].all_caps: null → false; blocks[5].runs[1].alternate_content: null → null; blocks[5].runs[1].bold: null → false; blocks[5].runs[1].bookmark: null → null; blocks[5].runs[1].color: null → null; (+6 more)",
     "L3 roundtrip ok [backclose]: docx save→reload keeps the mutation (wo-backclose-wire census-backclose-acts artifact, local leptos build; level kept L3 — the X-PERSIST survivor re-proved on the WIRE build, zero regressions): 31 changed path(s) re-read equal on the reloaded model: blocks[5].runs[0].text: \"a ruPersist probe alpha bravo charlie…\" → \"a ruPersist probe alpha \"; blocks[5].runs[1].all_caps: null → false; blocks[5].runs[1].alternate_content: null → null; blocks[5].runs[1].bold: null → false; blocks[5].runs[1].bookmark: null → null; blocks[5].runs[1].color: null → null; (+6 more)",
@@ -1118,7 +1118,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): insert.blank-page asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='blank-page' (label 'Blank Page') on tab:insert replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): insert.blank-page asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='blank-page' (label 'Blank Page') on tab:insert replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): insert.blank-page asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L3 roundtrip ok [backclose]: docx save→reload keeps the mutation (wo-backclose-wire census-backclose-acts artifact, local leptos build): 400 changed path(s) re-read equal on the reloaded model: blocks[1].fields[0].cached_result: \"First chapter\" → null; blocks[1].fields[0].complex: true → null; blocks[1].fields[0].dirty: false → null; blocks[1].fields[0].instruction: \" TOC \\o \"1-3\" \\h \\z \\u \" → null; blocks[1].fields[0].kind: \"Toc\" → null; blocks[1].fields[0].locked: false → null; (+6 more)"
    ]
   },
@@ -1188,7 +1188,7 @@
    },
    "level": 2,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-image' (label 'Image') on tab:insert replaces retired React selector 'btn-hf-image'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-image' (label 'Image') on tab:insert replaces retired React selector 'btn-hf-image'",
     "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #insert-image; status 'ready' → 'image ok (paste the picture as a data URL or base64 PNG, JPEG, GIF or BMP)'; woProbe('model') 37523 → 37523 B; panels opened ops-shapes.open; the affordance opened its surface (ops-shapes.open)",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'image ok (paste the picture as a data URL or base64 PNG, JPEG, GIF or BMP)'; register: no document delta (the op answered without writing the model)"
    ]
@@ -1211,7 +1211,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): insert.shape asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-shape' (label 'Form (Shape)') on tab:insert replaces retired React selector 'insertObject' — the prior evidence ('L2 acts (contract PASS): insert.shape asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-shape' (label 'Form (Shape)') on tab:insert replaces retired React selector 'insertObject' — the prior evidence ('L2 acts (contract PASS): insert.shape asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented serializer gap (level L1→L2 — the mutation is real and the row honestly earns the acts tier; wo-backclose-wire census-backclose-acts artifact, local leptos build; the honest false — the mutation is real pre-save and gone on the reload; a NAMED FOLLOW-UP for the serializer campaign via the still-lost register in knowledge/GATES.md, measured and recorded, never fixed here): 12 of 12 changed path(s) dropped on the save→reload: shapes[/]: never written on the reload (0); shapes[0].fill: \"2E74B5\" → null; shapes[0].float.align: \"left\" → null; shapes[0].float.offset_x: 0 → null; shapes[0].float.offset_y: 300000 → null; shapes[0].height_emu: 762000 → null; (+2 more)",
     "defer-x3 (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the row's round-trip is the X3 campaign's scope — the shape part: the docx serializer lacks the shape parts (the X3 campaign's scope — insert.shape seeds and round-trips shapes there; judged there, not here) (no walk on this lane, no verdict on the serializer's behalf)",
     "L3 persists [shape]: the shape survives the docx save+reboot — kind+geometry quoted from census-shape-acts.json (wo-shape-wire probe census-shape-acts artifact, local leptos build (X3-WIRE dist)): 1 shape(s) re-read EQUAL on the rebooted model — rect 1143000x762000 EMU, float left/0/300000, fill \"2E74B5\", wrap \"square\"; the package carries 1 <wp:anchor>/<wps:wsp> (the generated shape drawing reaches the docx; save 8057 B sha 07f84595eaf15ea2)"
@@ -1235,7 +1235,7 @@
    "level": 4,
    "evidence": [
     "L2 acts (contract PASS): insert.smartart asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-smart-art' (label 'SmartArt') on tab:insert replaces retired React selector 'btn-smartart' — the prior evidence ('L2 acts (contract PASS): insert.smartart asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-smart-art' (label 'SmartArt') on tab:insert replaces retired React selector 'btn-smartart' — the prior evidence ('L2 acts (contract PASS): insert.smartart asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented serializer gap (level L1→L2 — the mutation is real and the row honestly earns the acts tier; wo-backclose-wire census-backclose-acts artifact, local leptos build; the honest false — the mutation is real pre-save and gone on the reload; a NAMED FOLLOW-UP for the serializer campaign via the still-lost register in knowledge/GATES.md, measured and recorded, never fixed here): 199 of 199 changed path(s) dropped on the save→reload: shapes[/]: never written on the reload (0); shapes[0].fill: \"2E74B5\" → null; shapes[0].float.align: \"left\" → null; shapes[0].float.offset_x: 0 → null; shapes[0].float.offset_y: 0 → null; shapes[0].height_emu: 200000 → null; (+2 more)",
     "defer-x3 (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the row's round-trip is the X3 campaign's scope — the smartart part: the docx serializer lacks the shape/diagram parts (the X3 campaign's scope — insert.smartart round-trips there; judged there, not here) (no walk on this lane, no verdict on the serializer's behalf)",
     "L4 deferred [shape]: the diagram model + layout engine is a product of its own (OO's diagram data model + layout engine — a product-sized engine, named here, never faked); the measured drop is quoted — the register keeps the diff (wo-shape-wire probe census-shape-acts artifact, local leptos build (X3-WIRE dist)): 3 of 195 changed path(s) dropped on the save→reboot — THE DROP DIFF: shapes[3].members[0]: 0 → null; shapes[3].members[1]: 1 → null; shapes[3].members[2]: 2 → null; the 4 shapes (1 group + 3 roundRect) DO reach the package (4 <wp:anchor>/<4 wps:wsp>) and round-trip as shapes — what drops is the group's member bindings (the diagram reloads as loose shapes, no longer one unit)"
@@ -1260,7 +1260,7 @@
    "evidence": [
     "L2 acts (contract PASS): chart.chart asserted via parity runner",
     "L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by the leptos roundtrip 2026-12-11 run — no drivable Leptos counterpart recorded); level kept pending a drivable probe",
-    "surface re-point, level kept (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-chart' (label 'Chart') on tab:insert replaces retired React selector 'insertObject'; behaviour evidence is current (L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by t)",
+    "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-chart' (label 'Chart') on tab:insert replaces retired React selector 'insertObject'; behaviour evidence is current (L3 evidence STALE (pre-Leptos React-editor roundtrip; probes ['chart'] not re-driven on the Leptos editor by t)",
     "already covered (wo-chart-wire census-chart-acts artifact, local leptos build; level L3 kept — the fresh measurement earns the level the row already has): clicked #insert-chart (tab:insert, 'Chart') — status 'insertChart ok (inserted the document's chart — a default column chart)'; 0→1 charts in woProbe('model'), charts[0] {\"chart_type\":\"column\",\"title\":\"Chart\",\"series\":1,\"categories\":3,\"show_title\":false,\"show_legend\":true,\"show_axes\":true,\"show_data_labels\":false,\"legend_position\":\"right\",\"axis_title\":\"\",\"ro…",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "L3 roundtrip ok [chart]: docx save→reload keeps the mutation (wo-chart3-wire census-chart3-acts artifact, local leptos build @ 53c3b5a94 (the chart-parts bridge)): seeded a fresh chart via #insert-chart (Chart Design tab open, selected=true); applied the row's action (chart-insert, ok=true) — live model byte-unchanged; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (serialize 10 ms, handle 1000; the save left the canvas bitmap-identical — a pure read); saved package wo-chart3-saved-chart.docx (8532 B, sha d76e2b310b195303, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-chart.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot) — subject keys chart_type/title/series/categories/width_emu/height_emu/wrap_mode: ALL KEPT across the save→reload (the row's action wrote no delta, so the persistence fact is the carrier's: the whole chart, the row's action IS the insert (the seed's #insert-chart click), rides the save→reload)"
@@ -1442,7 +1442,7 @@
    "evidence": [
     "L2 acts (contract PASS): insert.date-time asserted via parity runner",
     "L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> canonical ODT save -> odt->html -> html->docx ",
-    "surface re-point, level kept (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='date-time-dialog' (label 'Date and time ...') on tab:insert replaces retired React selector 'btn-datetime'; behaviour evidence is current (L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> cano)"
+    "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='date-time-dialog' (label 'Date and time ...') on tab:insert replaces retired React selector 'btn-datetime'; behaviour evidence is current (L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> cano)"
    ]
   },
   {
@@ -1463,7 +1463,7 @@
    "level": 4,
    "evidence": [
     "L2 acts (contract PASS): insert.text-from-file asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='text-from-file' (label 'Text from File') on tab:insert replaces retired React selector 'btn-textfile' — the prior evidence ('L2 acts (contract PASS): insert.text-from-file asserted via parity run…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='text-from-file' (label 'Text from File') on tab:insert replaces retired React selector 'btn-textfile' — the prior evidence ('L2 acts (contract PASS): insert.text-from-file asserted via parity run…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "measured noop (level kept L1; wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded text; click #text-from-file — status 'insert ok' → 'textFromFile: pick a text file'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → insert. Verdict NOOP — acked (status moved) with no document delta. Note: OO Insert > Text from File — a host file-picker; headless it cannot open one (the status is the verdict).",
     "L4 deferred [l1]: the control exists but produces no measured change (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #text-from-file; status 'insert ok' → 'textFromFile: pick a text file'; woProbe('model') 37594 → 37594 B; no measured change (the affordance ran; the model is byte-identical and status/panels/selection/zoom all stayed put)"
    ]
@@ -1485,7 +1485,7 @@
    },
    "level": 2,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-field' (label 'Field') on tab:layout replaces retired React selector 'btn-field'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-field' (label 'Field') on tab:layout replaces retired React selector 'btn-field'",
     "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded text; click #insert-field — status 'insert ok' → 'insertField ok (type the field name)'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → ops-fields.open; tab home → layout. Verdict DIALOG — the affordance opened its surface (ops-fields.open).",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'insertField ok (type the field name)'; register: no document delta (the op answered without writing the model)"
    ]
@@ -1508,7 +1508,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): insert.equation asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-equation' (label 'Equation') on tab:insert replaces retired React selector 'btn-equation' — the prior evidence ('L2 acts (contract PASS): insert.equation asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-equation' (label 'Equation') on tab:insert replaces retired React selector 'btn-equation' — the prior evidence ('L2 acts (contract PASS): insert.equation asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L3 roundtrip ok [backclose]: docx save→reload keeps the mutation (wo-backclose-wire census-backclose-acts artifact, local leptos build): 189 changed path(s) re-read equal on the reloaded model: blocks[6].runs[0].math: null → null; blocks[6].runs[0].text: \"a field table of contents for update-…\" → \"e=mc^2\"; blocks[7].runs[0].comment_anchor.Start: \"2\" → null; blocks[7].runs[0].text: \"\" → \"a field table of contents for update-…\"; blocks[7].runs[1].all_caps: false → null; blocks[7].runs[1].alternate_content: null → null; (+6 more)"
    ]
   },
@@ -1531,7 +1531,7 @@
    "evidence": [
     "L2 acts (contract PASS): insert.symbol asserted via parity runner",
     "L3 roundtrip ok [btn-symbol]: leptos roundtrip 2026-12-11: marker /©/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fresh ",
-    "surface re-point, level kept (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-symbol' (label 'Symbol') on tab:insert replaces retired React selector 'btn-symbol'; behaviour evidence is current (L3 roundtrip ok [btn-symbol]: leptos roundtrip 2026-12-11: marker /©/ survived editor model -> canonical ODT s)"
+    "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-symbol' (label 'Symbol') on tab:insert replaces retired React selector 'btn-symbol'; behaviour evidence is current (L3 roundtrip ok [btn-symbol]: leptos roundtrip 2026-12-11: marker /©/ survived editor model -> canonical ODT s)"
    ]
   },
   {
@@ -1552,7 +1552,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): insert.content-controls asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-content-control' (label 'Content Controls') on tab:insert replaces retired React selector 'btn-contentcontrol' — the prior evidence ('L2 acts (contract PASS): insert.content-controls asserted via parity r…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-content-control' (label 'Content Controls') on tab:insert replaces retired React selector 'btn-contentcontrol' — the prior evidence ('L2 acts (contract PASS): insert.content-controls asserted via parity r…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L3 roundtrip ok [backclose]: docx save→reload keeps the mutation (wo-backclose-wire census-backclose-acts artifact, local leptos build): 4 changed path(s) re-read equal on the reloaded model: sdt_wraps[/]: 0 → null; sdt_wraps[0].end: null → 5; sdt_wraps[0].pr: null → \"<w:sdtPr><w:id w:val=\"1\"/></w:sdtPr>\"; sdt_wraps[0].start: null → 5"
    ]
   },
@@ -1594,7 +1594,7 @@
    },
    "level": 4,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='draw-eraser' (label 'Eraser') on tab:draw replaces retired React selector 'toggleInk'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='draw-eraser' (label 'Eraser') on tab:draw replaces retired React selector 'toggleInk'",
     "measured noop (level kept L1; wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded text; click #draw-eraser — status 'insert ok' → 'drawEraser ok (erased the selected shapes)'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → (none); tab home → draw. Verdict NOOP — acked (status moved) with no document delta.",
     "L4 deferred [l1]: the control exists but produces no measured change (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #draw-eraser; status 'insert ok' → 'drawEraser ok (erased the selected shapes)'; woProbe('model') 37594 → 37594 B; no measured change (the affordance ran; the model is byte-identical and status/panels/selection/zoom all stayed put)"
    ]
@@ -1809,7 +1809,7 @@
    },
    "level": 3,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='bring-forward' (label 'Bring Forward') on tab:layout replaces retired React selector 'objectOp'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='bring-forward' (label 'Bring Forward') on tab:layout replaces retired React selector 'objectOp'",
     "documented gap (level kept; wo-page-wire census-page-acts artifact, local leptos build): seeded a shape but NONE is selected (info {\"n\":0,\"sel\":[],\"rects\":[]}) — the op target is the selection",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
     "L2 acts [l1]: the control acts through its own affordance (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #send-backward; click #bring-forward; status 'sendBackward ok (moved the selected shape backward in the z-order)' → 'bringForward ok (moved the selected shape forward in the z-order)'; woProbe('model') 37912 → 37912 B; MODEL MUTATED (37912 → 37912 B; 4 path(s): shapes[0].float.offset_y, shapes[0].selected, shapes[1].float.offset_y, shapes[1].selected)",
@@ -1834,7 +1834,7 @@
    },
    "level": 3,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='send-backward' (label 'Send Backward') on tab:layout replaces retired React selector 'objectOp'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='send-backward' (label 'Send Backward') on tab:layout replaces retired React selector 'objectOp'",
     "documented gap (level kept; wo-page-wire census-page-acts artifact, local leptos build): seeded a shape but NONE is selected (info {\"n\":0,\"sel\":[],\"rects\":[]}) — the op target is the selection",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
     "L2 acts [l1]: the control acts through its own affordance (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #send-backward; status 'insertShape ok (inserted a rect on the page)' → 'sendBackward ok (moved the selected shape backward in the z-order)'; woProbe('model') 37912 → 37912 B; MODEL MUTATED (37912 → 37912 B; 4 path(s): shapes[0].float.offset_y, shapes[0].selected, shapes[1].float.offset_y, shapes[1].selected)",
@@ -1881,7 +1881,7 @@
    },
    "level": 4,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='group' (label 'Group') on tab:layout replaces retired React selector 'objectOp'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='group' (label 'Group') on tab:layout replaces retired React selector 'objectOp'",
     "L1 surface (wo-page-wire census-page-acts artifact, local leptos build; wired/acked surface control — no model or dialog act, level kept L1): seeded 2 shapes; selection  of 0 (Shift-click FAILED: no shapes in the tree — the one-insert selection stands), clicked #group — status 'groupObjects ok (grouped the selected shapes into one unit)', model byte-unchanged — the engine's group op is a documented no-op below two selected shapes (shapes.rs: 'One selected shape is a no-op Ok')",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
     "L4 deferred [l1]: the control exists but produces no measured change (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #group; status 'shape selected' → 'groupObjects ok (grouped the selected shapes into one unit)'; woProbe('model') 37912 → 37912 B; no measured change (the affordance ran; the model is byte-identical and status/panels/selection/zoom all stayed put)"
@@ -1904,7 +1904,7 @@
    },
    "level": 4,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='merge-shapes' (label 'Merge Shapes') on tab:layout replaces retired React selector 'btn-mergeshapes'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='merge-shapes' (label 'Merge Shapes') on tab:layout replaces retired React selector 'btn-mergeshapes'",
     "L1 surface (wo-page-wire census-page-acts artifact, local leptos build; wired/acked surface control — no model or dialog act, level kept L1): seeded 2 shapes; selection  of 0 (Shift-click FAILED: no shapes in the tree — the one-insert selection stands), clicked #merge-shapes — status 'mergeShapes ok (merged the selected shapes into one shape)', model byte-unchanged — the engine's merge-shapes op is a documented no-op below two selected shapes (shapes.rs: 'One selected shape is a no-op Ok')",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
     "L4 deferred [l1]: the control exists but produces no measured change (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #merge-shapes; status 'shape selected' → 'mergeShapes ok (merged the selected shapes into one shape)'; woProbe('model') 37912 → 37912 B; no measured change (the affordance ran; the model is byte-identical and status/panels/selection/zoom all stayed put)"
@@ -1950,7 +1950,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): page.page-color asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='page-color' (label 'Page Color') on tab:layout replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): page.page-color asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='page-color' (label 'Page Color') on tab:layout replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): page.page-color asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): clicked #page-color — OPENED #ops-page-decor (8+ .pd-sw swatches: C00000, ED7D31, FFC000, 70AD47, 4472C4, 7030A0…), clicked the first swatch — status 'pageColor failed — the engine has no page background — a page color is <w:background> in document.xml, which the model does not keep yet', model byte-unchanged — the engine's set-page-color refuses (page-decor…",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: op refused (the status quotes the engine's refusal — nothing written))",
@@ -2019,7 +2019,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): references.add-text asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='add-toc-text' (label 'Add Text') on tab:references replaces retired React selector 'btn-addtext' — the prior evidence ('L2 acts (contract PASS): references.add-text asserted via parity runne…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='add-toc-text' (label 'Add Text') on tab:references replaces retired React selector 'btn-addtext' — the prior evidence ('L2 acts (contract PASS): references.add-text asserted via parity runne…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #add-toc-text; status 'ready' → 'addTocText ok (type the text to add)'; woProbe('model') 37523 → 37523 B; panels opened ops-toc.open; the affordance opened its surface (ops-toc.open)",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'addTocText ok (type the text to add)'; register: no document delta (the op answered without writing the model)"
    ]
@@ -2223,7 +2223,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): review.add-comment asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='add-comment' (label 'Add Comment') on tab:collaboration replaces retired React selector 'btn-comment' — the prior evidence ('L2 acts (contract PASS): review.add-comment asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='add-comment' (label 'Add Comment') on tab:collaboration replaces retired React selector 'btn-comment' — the prior evidence ('L2 acts (contract PASS): review.add-comment asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L2 acts [l1]: the control acts through its own affordance (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #add-comment; type 'L1 acts probe comment' into #comment-value; click #comment-add; status 'selectAll ok' → 'addComment ok (comment \"L1 acts probe comment\" on \"alpha beta gamma First chapter First cha…\")'; woProbe('model') 37594 → 38904 B; panels opened ops-comments.open; MODEL MUTATED (37594 → 38904 B; 83 path(s): blocks[0].runs[0].comment_anchor.Start, blocks[0].runs[1].comment_anchor, blocks[0].runs[1].comment_anchor.Start, blocks[0].runs[1].…",
     "L3 persists [l2]: the mutation survives the docx save+reboot — quoted diff (wo-l2-term census-l2-acts artifact, local leptos build): 76 changed path(s) re-read equal on the rebooted model: blocks[0].runs[0].comment_anchor.Start: \"1\" → \"3\"; blocks[0].runs[1].all_caps: false → null; blocks[0].runs[1].bold: false → null; blocks[0].runs[1].color: null → null; blocks[0].runs[1].comment_anchor: null → null; blocks[0].runs[1].double_strikethrough: false → null; (+6 more); save 38908 B → reboot 39483 B (rebootSameDocument=true)"
    ]
@@ -2289,7 +2289,7 @@
    },
    "level": 3,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='track-changes' (label 'Track Changes') on tab:collaboration replaces retired React selector 'btn-track-changes'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='track-changes' (label 'Track Changes') on tab:collaboration replaces retired React selector 'btn-track-changes'",
     "L2 acts [l1]: the control acts through its own affordance (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #track-changes; status 'insert ok' → 'toggleTrackChanges ok (tracking on)'; woProbe('model') 37594 → 36080 B; MODEL MUTATED (37594 → 36080 B; 2 path(s): settings.raw_xml, settings.track_changes)",
     "L3 persists [l2]: the mutation survives the docx save+reboot — quoted diff (wo-l2-term census-l2-acts artifact, local leptos build): 1 changed path(s) re-read equal on the rebooted model: settings.track_changes: null → true; save 36080 B → reboot 36296 B (rebootSameDocument=true)"
    ]
@@ -2556,7 +2556,7 @@
    },
    "level": 2,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='navigation' (label 'Headings') on tab:view replaces retired React selector 'btn-view-headings'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='navigation' (label 'Headings') on tab:view replaces retired React selector 'btn-view-headings'",
     "L2 acts (wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #navigation — status 'toggleNavigation ok (shown — 2 headings)', model byte-unchanged; OPENED: ops-navigation, ops-navigation-list",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'toggleNavigation ok (shown — 2 headings)'; register: view-state / read-only surface"
@@ -2580,7 +2580,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): view.fit-to-page asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-fit-to-page' (label 'Fit to page') on tab:view replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): view.fit-to-page asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='view-fit-to-page' (label 'Fit to page') on tab:view replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): view.fit-to-page asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #view-fit-to-page — status 'zoom 69% (fit to page)', #status-zoom 100%→69%, view fingerprint moved, model byte-unchanged; fresh surfaces: ops-view",
     "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #view-fit-to-page; status 'ready' → 'zoom 105% (fit to page)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 105%; woProbe('model') BYTE-IDENTICAL across the op)",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); zoom 100% → 105% across the op and reads 100% after the reboot (view state — the file never carried it); status 'zoom 105% (fit to page)'; register: view-state / read-only surface"
@@ -2603,7 +2603,7 @@
    },
    "level": 2,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-fit-to-width' (label 'Fit to width') on tab:view replaces retired React selector 'btn-view-fit-width'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='view-fit-to-width' (label 'Fit to width') on tab:view replaces retired React selector 'btn-view-fit-width'",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #view-fit-to-width — status 'zoom 181% (fit to width)', #status-zoom 100%→181%, view fingerprint moved, model byte-unchanged",
     "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #view-fit-to-width; status 'ready' → 'zoom 282% (fit to width)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 282%; woProbe('model') BYTE-IDENTICAL across the op)",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); zoom 100% → 282% across the op and reads 100% after the reboot (view state — the file never carried it); status 'zoom 282% (fit to width)'; register: view-state / read-only surface"
@@ -2626,7 +2626,7 @@
    },
    "level": 2,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='zoom-100' (label 'Zoom to 100%') on tab:view replaces retired React selector 'btn-zoom-reset'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='zoom-100' (label 'Zoom to 100%') on tab:view replaces retired React selector 'btn-zoom-reset'",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): seeded #status-zoom-out 100%→90%, clicked #zoom-100 — status 'zoom 100%', #status-zoom 90%→100%, model byte-unchanged",
     "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #status-zoom-out; click #zoom-100; status 'zoom 90%' → 'zoom 100%'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 90% → 100%; woProbe('model') BYTE-IDENTICAL across the op)",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); zoom 90% → 100% across the op and reads 100% after the reboot (view state — the file never carried it); status 'zoom 100%'; register: view-state / read-only surface"
@@ -2650,7 +2650,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): view.multiple-pages asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='view-multiple-pages' (label 'Multiple pages') on tab:view replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): view.multiple-pages asserted via parity runne…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='view-multiple-pages' (label 'Multiple pages') on tab:view replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): view.multiple-pages asserted via parity runne…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #view-multiple-pages — status 'multiplePages ok (2 columns — the document has one page)', #status-zoom 100%→100%, view fingerprint moved, model byte-unchanged; no OFF dispatch ships (only toggleMultiplePages sets false and no button…",
     "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #view-multiple-pages; status 'ready' → 'multiplePages ok (2 columns — the document has one page)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the pages class moved 'pages' → 'pages multi'; the aria-pressed toggle(s) flipped: #status-btn-multiple-pages false→true; woProbe('model') BYTE-IDENTICAL across the op)",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'multiplePages ok (2 columns — the document has one page)'; register: view-state / read-only surface"
@@ -2695,7 +2695,7 @@
    },
    "level": 2,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='dark-document' (label 'Dark Document') on tab:view replaces retired React selector 'btn-view-darkdoc'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='dark-document' (label 'Dark Document') on tab:view replaces retired React selector 'btn-view-darkdoc'",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #dark-document — status 'dark document on', body class 'dark-document', aria-pressed false→true, woProbe('dark') dark-pixel count now 6203 (unchanged from boot 6203 — the repaint does not flip page-0 pixels), model byte-unchanged",
     "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #dark-document; status 'ready' → 'dark document on'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the body class moved '' → 'dark-document'; woProbe('model') BYTE-IDENTICAL across the op)",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'dark document on'; register: view-state / read-only surface"
@@ -2720,7 +2720,7 @@
    "evidence": [
     "L2 acts (contract PASS): macros.macros asserted via parity runner",
     "registered park (plan C12): btn-macro-menu emits wo:macro event markers only — no macro engine",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='macros' (label 'Macros') on tab:view replaces retired React selector 'btn-macro-menu' — the prior evidence ('L2 acts (contract PASS): macros.macros asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='macros' (label 'Macros') on tab:view replaces retired React selector 'btn-macro-menu' — the prior evidence ('L2 acts (contract PASS): macros.macros asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L4 deferred [l1]: the control exists but produces no measured change (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #macros; status 'ready' → 'macros failed — there is no macro recorded to replay'; woProbe('model') 37523 → 37523 B; no measured change (the affordance ran; the model is byte-identical and status/panels/selection/zoom all stayed put)"
    ],
    "divergence": "registered"
@@ -3006,7 +3006,7 @@
    },
    "level": 2,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='speech' (label 'Rede (Speech)') on tab:plugins replaces retired React selector 'btn-speech'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='speech' (label 'Rede (Speech)') on tab:plugins replaces retired React selector 'btn-speech'",
     "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #speech; status 'ready' → 'speech ok (Speech — reads the document aloud — the speech panel (no speech engine is wired))'; woProbe('model') 37523 → 37523 B; panels opened ops-plugins.open; the affordance opened its surface (ops-plugins.open)",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'speech ok (Speech — reads the document aloud — the speech panel (no speech engine is wired))'; register: no document delta (the op answered without writing the model)",
     "wo-plugin-ai probe (census-plugin-acts artifact, tier walk): NOT in this walk's measured set — the walk drove the live plugins (translator, thesaurus, ocr) end-to-end through /ai/generate, the manager's listing and the external defers; this row's evidence above is its standing claim (level kept L2)"
@@ -3073,7 +3073,7 @@
    "evidence": [
     "L2 acts (contract PASS): headerfooter.date-time asserted via parity runner",
     "L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> canonical ODT save -> odt->html -> html->docx ",
-    "surface re-point, level kept (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-date-time' (label 'Date & Time') on tab:layout replaces retired React selector 'btn-datetime'; behaviour evidence is current (L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> cano)"
+    "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-date-time' (label 'Date & Time') on tab:layout replaces retired React selector 'btn-datetime'; behaviour evidence is current (L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> cano)"
    ]
   },
   {
@@ -3093,7 +3093,7 @@
    },
    "level": 2,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-field' (label 'Field') on tab:layout replaces retired React selector 'btn-field'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-field' (label 'Field') on tab:layout replaces retired React selector 'btn-field'",
     "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #insert-field; status 'ready' → 'insertField ok (type the field name)'; woProbe('model') 37523 → 37523 B; panels opened ops-fields.open; the affordance opened its surface (ops-fields.open)",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'insertField ok (type the field name)'; register: no document delta (the op answered without writing the model)"
    ]
@@ -3116,7 +3116,7 @@
    "level": 4,
    "evidence": [
     "L2 acts (contract PASS): headerfooter.close asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='close-header-footer' (label 'Close') on tab:layout replaces retired React selector 'btn-hf-close' — the prior evidence ('L2 acts (contract PASS): headerfooter.close asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='close-header-footer' (label 'Close') on tab:layout replaces retired React selector 'btn-hf-close' — the prior evidence ('L2 acts (contract PASS): headerfooter.close asserted via parity runner…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L4 deferred [l1]: the control exists but produces no measured change (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #close-header-footer; status 'ready' → 'closeHeaderFooter ok (the header/footer editor is closed)'; woProbe('model') 37523 → 37523 B; no measured change (the affordance ran; the model is byte-identical and status/panels/selection/zoom all stayed put)"
    ]
   },
@@ -3159,7 +3159,7 @@
    },
    "level": 2,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='ai-chatbot' (label 'Chatbot') on tab:ai replaces retired React selector 'btn-ai-assistant'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='ai-chatbot' (label 'Chatbot') on tab:ai replaces retired React selector 'btn-ai-assistant'",
     "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #ai-chatbot; status 'ready' → 'ai-chatbot panel opened'; woProbe('model') 37523 → 37523 B; panels opened ops-ai-chatbot.open; the affordance opened its surface (ops-ai-chatbot.open)",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ai-chatbot panel opened'; register: view-state / read-only surface"
    ]
@@ -3223,7 +3223,7 @@
    },
    "level": 2,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='ai-grammar-spelling' (label 'Grammar &Spelling') on tab:ai replaces retired React selector 'btn-ai-grammar'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='ai-grammar-spelling' (label 'Grammar &Spelling') on tab:ai replaces retired React selector 'btn-ai-grammar'",
     "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #ai-grammar-spelling; status 'ready' → 'ai-grammar-spelling panel opened'; woProbe('model') 37523 → 37523 B; panels opened ops-ai-grammar-spelling.open; the affordance opened its surface (ops-ai-grammar-spelling.open)",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'ai-grammar-spelling panel opened'; register: view-state / read-only surface"
    ]
@@ -3483,7 +3483,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): insert.insert-page-break asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='page-break' (label 'Breaks') on tab:insert replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): insert.insert-page-break asserted via parity …') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='page-break' (label 'Breaks') on tab:insert replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): insert.insert-page-break asserted via parity …') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L3 roundtrip ok [backclose]: docx save→reload keeps the mutation (wo-backclose-wire census-backclose-acts artifact, local leptos build): 186 changed path(s) re-read equal on the reloaded model: blocks[6].properties.page_break_before: false → true; blocks[6].runs[0].text: \"a field table of contents for update-…\" → \"\"; blocks[7].runs[0].comment_anchor.Start: \"2\" → null; blocks[7].runs[0].text: \"\" → \"a field table of contents for update-…\"; blocks[7].runs[1].all_caps: false → null; blocks[7].runs[1].alternate_content: null → null; (+6 more)"
    ]
   },
@@ -3546,7 +3546,7 @@
    "level": 3,
    "evidence": [
     "L3 roundtrip ok [btn-table]: leptos roundtrip 2026-12-11: marker /\"kind\"\\s*:\\s*\"table\"/ survived editor model -> canonical ODT save -> odt->html -> h",
-    "surface re-point, level kept (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='insert-table' (label 'Table') on tab:insert replaces retired React selector 'btn-table'; behaviour evidence is current (L3 roundtrip ok [btn-table]: leptos roundtrip 2026-12-11: marker /\"kind\"\\s*:\\s*\"table\"/ survived editor model )"
+    "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-table' (label 'Table') on tab:insert replaces retired React selector 'btn-table'; behaviour evidence is current (L3 roundtrip ok [btn-table]: leptos roundtrip 2026-12-11: marker /\"kind\"\\s*:\\s*\"table\"/ survived editor model )"
    ]
   },
   {
@@ -4399,7 +4399,7 @@
    "level": 3,
    "evidence": [
     "L2 acts (contract PASS): page.custom-page-size asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='page-size' (label 'Größe (Size)') on tab:layout replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): page.custom-page-size asserted via parity run…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='page-size' (label 'Größe (Size)') on tab:layout replaces retired React selector 'btn-multipage' — the prior evidence ('L2 acts (contract PASS): page.custom-page-size asserted via parity run…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #dialog-size via #page-size-dialog — #size-preset offers [A4, A3, Letter, Legal, A5, B5, Envelope #10, Envelope DL, Tabloid, Tabloid Oversize, ROC 16K, Envelope Choukei 3, Super B/A3, custom] (built FROM the engine's paper table), selected 'Tabloid' → the fields prefill 27.94 × 43.18 cm, OK → status 'sizeDialog ok (792 × 1224 pt)', geometry 792×1224pt…",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
     "L3 roundtrip ok [persist]: docx save→reload keeps the mutation (wo-persist-wire census-persist-acts artifact, local leptos build): 1 changed path(s) re-read equal on the reloaded model: raw_sect_pr: \"<w:sectPr><w:footerReference w:type=\"…\" → \"<w:sectPr><w:footerReference w:type=\"…\"",
@@ -4744,7 +4744,7 @@
    },
    "level": 4,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='gridlines' (label 'Gridlines') on tab:view replaces retired React selector 'btn-gridlines'",
+    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='gridlines' (label 'Gridlines') on tab:view replaces retired React selector 'btn-gridlines'",
     "prod-bundle confirmed (2026-12-28, deploy-freshness green at 6663c774; insert-chart paints a selected column chart, Chart Design appears, click-flip works — exercised on editor.cloud.graphwiz.ai)",
     "documented gap (level kept; wo-chart3-wire census-chart3-acts artifact, local leptos build @ 53c3b5a94 (the chart-parts bridge); the honest false): (the ledger's tab:view pointer, judged as what it is — a VIEW preference, not chart model state): seeded a fresh chart, clicked #gridlines on tab:view (aria → \"true\", status 'gridlines on', ok=true); the chart model itself stayed byte-unchanged; THEN SAVE = serialize_document(<live handle>) → dist/<saved>.docx → unzip → RELOAD ?doc=<saved> (the app's own boot path) (1 ms — the save serializes the DOCUMENT, which carries no gridlines field); saved package wo-chart3-saved-gridlines.docx (8532 B, sha d76e2b310b195303, 14 parts): word/charts/chart1.xml PRESENT (c:ser 1, c:val 1), document.xml carries the <c:chart r:id=\"rIdChart1\"> drawing, rels carry the chart rel, [Content_Types] has the drawingml.chart+xml Override; RELOAD: the app booted ?doc=wo-chart3-saved-gridlines.docx (status 'ready') — the reloaded model carries 1 chart(s), canvas DIFFERS from the pre-save live bitmap, Chart Design tab after reload closed (nothing selects a chart on boot); then a REAL reload of ?doc=rich-fixture.docx: the toggle boots OFF again; woProbe('model') carries NO gridlines key at all — a view preference, not document state — VERDICT survives=false: nothing serializes the toggle: it is session UI state, and the row's persistence claim would be a lie; the chart CARRIER's own persistence is measured by the element rows",
     "L4 deferred [l1]: the control exists but produces no measured change (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #gridlines; status 'ready' → 'gridlines on'; woProbe('model') 37523 → 37523 B; no measured change (the affordance ran; the model is byte-identical and status/panels/selection/zoom all stayed put)"
@@ -5006,7 +5006,7 @@
     "3 OO fields: Preset, Width, Height",
     "L2 acts (contract PASS): page.dlg-page-size asserted via parity runner",
     "L4 re-score (leptos-contract:size): 5/5 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)",
-    "surface re-point (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='page-size-dialog' (label 'Size ...') on tab:layout replaces retired React selector 'btn-multipage'; level kept on the row's leptos-contract evidence"
+    "surface re-point (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='page-size-dialog' (label 'Size ...') on tab:layout replaces retired React selector 'btn-multipage'; level kept on the row's leptos-contract evidence"
    ]
   },
   {
@@ -5319,7 +5319,7 @@
     "1 OO fields: Autostart",
     "L2 acts (contract PASS): macros.dlg-macros asserted via parity runner",
     "registered park (plan C12): OO Macros modal is not implemented (marker stub only)",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='macros' (label 'Macros') on tab:view replaces retired React selector 'btn-macro-menu' — the prior evidence ('1 OO fields: Autostart…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='macros' (label 'Macros') on tab:view replaces retired React selector 'btn-macro-menu' — the prior evidence ('1 OO fields: Autostart…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "L4 deferred [l1]: the control exists but produces no measured change (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #macros; status 'ready' → 'macros failed — there is no macro recorded to replay'; woProbe('model') 37523 → 37523 B; no measured change (the affordance ran; the model is byte-identical and status/panels/selection/zoom all stayed put)"
    ],
    "divergence": "registered"
@@ -5353,7 +5353,7 @@
     "L2 acts (contract PASS): headerfooter.dlg-date-time asserted via parity runner",
     "L3 roundtrip ok [btn-datetime]: leptos roundtrip 2026-12-11: marker /DATE|\\d{4}/ survived editor model -> canonical ODT save -> odt->html -> html->docx ",
     "L4 re-score (leptos-contract:datetime): 2/2 dialog-contract golden fields carried, behaviour pass; no deferred fields (supersedes the legacy dialog-parity.py census join for this row)",
-    "surface re-point (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='date-time-dialog' (label 'Date and time ...') on tab:insert replaces retired React selector 'btn-datetime'; level kept on the row's leptos-contract evidence"
+    "surface re-point (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='date-time-dialog' (label 'Date and time ...') on tab:insert replaces retired React selector 'btn-datetime'; level kept on the row's leptos-contract evidence"
    ]
   },
   {
@@ -5764,7 +5764,7 @@
    "level": 4,
    "evidence": [
     "L2 acts (contract PASS): statusbar.status-btn-multiple-pages asserted via parity runner",
-    "surface re-score UNRESOLVED (census-wo-leptos 2026-12-11T10:50:01.021Z: 11 tabs / 211 live ribbon+statusbar controls): retired React selector 'btn-multipage' has no counterpart in the current editor — surface unproven, level kept with the retired selector for traceability",
+    "surface re-score UNRESOLVED (census-wo-leptos 2026-12-28T17:59:22.274Z: 11 tabs / 213 live ribbon+statusbar controls): retired React selector 'btn-multipage' has no counterpart in the current editor — surface unproven, level kept with the retired selector for traceability",
     "level reconcile (L-RESCORE, ledger truth 3/3): L2→L0: the LATEST evidence is the claim and it is the P-LEDGER UNRESOLVED verdict — the retired React statusbar selector has no counterpart on the current Leptos editor (statusbar.rs ships status/statusbar/status-fit-page/status-fit-width/status-page/status-words/status-zoom/status-zoom-in/status-zoom-out only; the word ribbon sweep GAPS 0 of 206 confirms no multiple-pages item). The capability lives on the VIEW tab (view-multiple-pages, spec.rs) and the view.multiple-pages row claims it — this row claimed the statusbar item, which is gone; L0 missing is the honest level, the retired match kept only for traceability (from L2)",
     "L1 surface (wo-l0-gaps census-l0-acts artifact, local leptos build): clicked: status 'toggleMultiplePages ok (2 columns — the document has one page)', aria-pressed false→true, .pages.multi=true; clicked again: 'toggleMultiplePages ok (1 column)', aria-pressed false, .pages.multi=false; model byte-unchanged",
     "L4 deferred [l1]: the control does not exist in this build (wo-l1-wire census-l1-acts artifact, local leptos build): acts NO control matching /^status-[a-z-]*(multipage|multi-page|btn-multipage)/i outside the tab bar (72 visible controls scanned); status 'ready' → 'ready'; woProbe('model') 37523 → 37523 B; 0 controls match /^status-[a-z-]*(multipage|multi-page|btn-multipage)/i (72 visible controls scanned outside the tab bar); no affordance on this build — the absence is enumerated (72 visible controls scanned outside the tab bar, 0 matching /^status-[a-z-]*(multipage|mu…"
@@ -5787,7 +5787,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): statusbar.btn-zoom-topage asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-fit-page' (label 'Seite einpassen') on statusbar replaces retired React selector 'btn-zoom-fit' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-topage asserted via parity…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='status-fit-page' (label 'Seite einpassen') on statusbar replaces retired React selector 'btn-zoom-fit' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-topage asserted via parity…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #status-fit-page — status 'zoom 69% (fit to page)', #status-zoom 100%→69%, view fingerprint moved, model byte-unchanged; fresh surfaces: ops-view",
     "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #status-fit-page; status 'ready' → 'zoom 105% (fit to page)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 105%; woProbe('model') BYTE-IDENTICAL across the op)",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); zoom 100% → 105% across the op and reads 100% after the reboot (view state — the file never carried it); status 'zoom 105% (fit to page)'; register: view-state / read-only surface"
@@ -5810,7 +5810,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): statusbar.btn-zoom-towidth asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-fit-width' (label 'An Breite anpassen') on statusbar replaces retired React selector 'btn-zoom-fit' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-towidth asserted via parit…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='status-fit-width' (label 'An Breite anpassen') on statusbar replaces retired React selector 'btn-zoom-fit' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-towidth asserted via parit…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #status-fit-width — status 'zoom 181% (fit to width)', #status-zoom 100%→181%, view fingerprint moved, model byte-unchanged",
     "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #status-fit-width; status 'ready' → 'zoom 282% (fit to width)'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 282%; woProbe('model') BYTE-IDENTICAL across the op)",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); zoom 100% → 282% across the op and reads 100% after the reboot (view state — the file never carried it); status 'zoom 282% (fit to width)'; register: view-state / read-only surface"
@@ -5833,7 +5833,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): statusbar.btn-zoom-down asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-zoom-out' (label 'Verkleinern') on statusbar replaces retired React selector 'btn-zoom-out' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-down asserted via parity r…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='status-zoom-out' (label 'Verkleinern') on statusbar replaces retired React selector 'btn-zoom-out' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-down asserted via parity r…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #status-zoom-out — status 'zoom 90%', #status-zoom 100%→90%, view fingerprint moved, model byte-unchanged; fresh surfaces: ops-view",
     "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #status-zoom-out; status 'ready' → 'zoom 90%'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 90%; woProbe('model') BYTE-IDENTICAL across the op)",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); zoom 100% → 90% across the op and reads 100% after the reboot (view state — the file never carried it); status 'zoom 90%'; register: view-state / read-only surface"
@@ -5856,7 +5856,7 @@
    "level": 2,
    "evidence": [
     "L2 acts (contract PASS): statusbar.btn-zoom-up asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-11T10:50:01.021Z): live control id='status-zoom-in' (label 'Vergrößern') on statusbar replaces retired React selector 'btn-zoom-in' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-up asserted via parity run…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
+    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='status-zoom-in' (label 'Vergrößern') on statusbar replaces retired React selector 'btn-zoom-in' — the prior evidence ('L2 acts (contract PASS): statusbar.btn-zoom-up asserted via parity run…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
     "documented gap (level kept; wo-l0-gaps census-l0-acts artifact, local leptos build): clicked #status-zoom-in — status 'zoom 110%', #status-zoom 100%→110%, view fingerprint moved, model byte-unchanged; fresh surfaces: ops-view",
     "L2 acts [l1]: the op answered in UI state (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #status-zoom-in; status 'ready' → 'zoom 110%'; woProbe('model') 37523 → 37523 B; the op answered in UI state only (the zoom readout moved 100% → 110%; woProbe('model') BYTE-IDENTICAL across the op)",
     "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); zoom 100% → 110% across the op and reads 100% after the reboot (view state — the file never carried it); status 'zoom 110%'; register: view-state / read-only surface"
