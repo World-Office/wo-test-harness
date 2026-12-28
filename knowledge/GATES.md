@@ -2668,3 +2668,50 @@ the ledger. Numbers a gate can re-derive, all measured (never hand-tiered —
   fresh present/67, and `pdf.ribbon.leptos` ≥ L2 (the X7 outcome stays
   landed). Standing checks green: coverage-check.py, test-no-parked.py,
   stale-evidence.check.py.
+
+## The presentation ribbon ledger — wo-app-presentation campaign (X9-PROBE + X9-LEDGER, 2026-12-28)
+
+The presentation-leptos ribbon census was re-walked on the merged dist and
+landed in the ledger. Numbers a gate can re-derive, all measured (never
+hand-tiered — `census/ledger/build.py`'s ribbon ladder decides):
+
+- **Fresh census** (`census/ledger/presentation-ribbon-leptos.json`, probe
+  `presentation-ribbon-leptos.test.mjs` + `ribbon-app-probes.cjs`, vendored
+  spec `ledger/specs/presentation-ribbon.ts` sha `91bb1e3b…`): **presence
+  111/111 spec controls (100%), 0 missing, 0 absent** (was 20/111 — the
+  insert/design spec-gated tabs MOUNT this time and the animation tab is no
+  longer missing), every per-tab row fully present (home 40/40, insert 22/22,
+  design 13/13, transitions 22/22, animation 14/14), 0 missing spec tabs,
+  ok-acks 68/120 (56.7%), 52 honest refusals, 0 silent (was 5),
+  0 placement drift (was 5), 0 shared ids (was 2), **17 extra-live controls**
+  (the state-dependent animation/timing option rows the woSetup hook arms —
+  real live controls with no counterpart in the pinned spec, declared in
+  findings[], never hidden; the cloud tab stays excluded from the census
+  contract as the declared WOPI-gated divergence).
+- **Ladder outcome**: `presentation.ribbon.leptos` stays **L2** — full
+  presence, but ok-acks 56.7% and 17 extra-live controls, so the L4 ceiling
+  (full presence + full ok-acks + zero missing AND zero extra-live) is not
+  reached; presence AND ok-acks both ≥ 50% is the L2 floor, both met. The row
+  carries the fresh score string plus the re-vendored effect cohort's
+  verdicts — the effect-probe snapshot is vendored from
+  `/home/weiss/git/World-Office/server` (the campaign repo, recorded in the
+  artifact's `server_repo` field; `effect-probe.py --check` fails the build
+  on any drift): presentation cohort **128 controls, 104 PROVED, 24 honest
+  refusals** (was 34/34) — the unwired planes refuse by name with the deck
+  byte-identical (bullets/numbering need the a:buChar/a:buAutoNum body this
+  flat TextBody does not install; vertical align/distribute ride the bodyPr
+  anchor/algn="dist" planes; insert-link needs the slide relationship part
+  the writer does not emit yet; the animation pane, format painter and the
+  slideshow player have no lane — each refusal is asserted through woProbe).
+- **Campaign gate repo pin**: every wo-app-presentation ledger command runs
+  with `WO_SERVER_REPO=/home/weiss/git/World-Office/server` (build.py, the
+  final `effect-probe.py --check`; the legacy default server-leptos-port is
+  NOT the ledger's source). `census/ledger/test-no-parked.py`'s synthetic
+  build inherits that pin from the vendored snapshot's own `server_repo`
+  field.
+- **Ledger floors after the merge** (x9-ledger-check.py): 544 rows, L0 = 0,
+  L1 = 0, totals == scan, all four `<app>.ribbon.leptos` rows present,
+  `presentation.ribbon.leptos` ≥ L2 carrying fresh (≥40-char) evidence
+  quoting the fresh present/111, and `pdf.ribbon.leptos` / `sheet.ribbon.leptos`
+  ≥ L2 (the X7/X8 outcomes stay landed). Standing checks green:
+  coverage-check.py, test-no-parked.py, stale-evidence.check.py.
