@@ -287,6 +287,11 @@ const PROBES = [
     tab: 'home',
     clicks: [{ click: '#indent' }],
     ack: '^indent ok',
+    // X13-REGRESS: the ilvl marker is scoped to the model's BLOCKS (see
+    // blocksRegion below). The typed numbering part (P2-05) legitimately
+    // defines levels 0..8 for every generated list, and a DEFINITION level
+    // must never stand in for the paragraph property the probe means.
+    scope: 'blocks',
     expect: '"ilvl"\\s*:\\s*1',
     htmlExpect: 'margin-left|text:indent',
     survive: '"ilvl"\\s*:\\s*1|margin-left',
@@ -298,6 +303,11 @@ const PROBES = [
     tab: 'home',
     clicks: [{ click: '#indent' }, { select: 'all' }, { click: '#outdent' }],
     ack: '^outdent ok',
+    // X13-REGRESS: same blocks scoping as indent. The raw-string notSurvive
+    // measured UNSATISFIABLE: the round-tripped docx always carries a
+    // generated bullet numbering whose DEFINITIONS serialize "ilvl": 0..8,
+    // so the veto tripped on a definition, never on a paragraph.
+    scope: 'blocks',
     midExpect: '"ilvl"\\s*:\\s*1',
     expect: 'sentinel',
     notExpect: '"ilvl"\\s*:\\s*1',
@@ -559,6 +569,22 @@ function snippet(s) {
   return String(s || '').replace(/\s+/g, ' ').slice(0, 600);
 }
 
+/* X13-REGRESS: the model JSON's BLOCKS region — everything before the typed
+ * numbering part. Since P2-05 the engine model carries `numbering`
+ * (word/numbering.xml), whose level DEFINITIONS serialize `"ilvl": 0..8` for
+ * every generated list. The ilvl probes mean the PARAGRAPHS' levels, so the
+ * probes that opt in (`scope: 'blocks'`) are tested against this region only:
+ * a definition level can neither satisfy an expect nor trip a notSurvive.
+ * Falls back to the whole string when the part is absent. */
+function blocksRegion(modelJson) {
+  const i = String(modelJson || '').indexOf('"numbering"');
+  return i >= 0 ? String(modelJson).slice(0, i) : String(modelJson || '');
+}
+
+function scoped(modelJson, probe) {
+  return probe.scope === 'blocks' ? blocksRegion(modelJson) : String(modelJson || '');
+}
+
 /* -------------- probe runner -------------- */
 
 async function runProbe(browser, base, seedB64, probe, runTag) {
@@ -598,8 +624,13 @@ async function runProbe(browser, base, seedB64, probe, runTag) {
       // the parallel pool; a fixed sleep raced it, measured).
       if (i === 0 && probe.midExpect) {
         const midOk = await page.waitForFunction(
-          (re) => new RegExp(re).test(window.woProbe ? window.woProbe('model') : ''),
-          probe.midExpect, { timeout: 6000 },
+          (re, scope) => {
+            const m = window.woProbe ? window.woProbe('model') : '';
+            // blocksRegion, in-page (the waitFunction runs in the document)
+            const i = scope === 'blocks' ? m.indexOf('"numbering"') : -1;
+            return new RegExp(re).test(i >= 0 ? m.slice(0, i) : m);
+          },
+          probe.midExpect, probe.scope, { timeout: 6000 },
         ).then(() => true).catch(() => false);
         if (!midOk) {
           const st = await page.textContent('#status');
@@ -620,7 +651,8 @@ async function runProbe(browser, base, seedB64, probe, runTag) {
       await a.ctx.close();
       return out;
     }
-    const model1 = await page.evaluate(() => window.woProbe('model'));
+    const model1Raw = await page.evaluate(() => window.woProbe('model'));
+    const model1 = scoped(model1Raw, probe);
     out.html1 = snippet(model1);
     // (midExpect was already checked on the model right after the first click —
     // the final model legitimately LACKS the mid marker for outdent/clear/relevel.)
@@ -707,7 +739,8 @@ async function runProbe(browser, base, seedB64, probe, runTag) {
 
     // -- survive phase: a FRESH editor boots the round-tripped docx --
     const v = await bootEditor(browser, base, docx2.toString('base64'), `wo-rt-${process.pid}-b-${probe.key}`);
-    const model2 = await v.page.evaluate(() => window.woProbe('model'));
+    const model2Raw = await v.page.evaluate(() => window.woProbe('model'));
+    const model2 = scoped(model2Raw, probe);
     out.html3 = snippet(model2);
     await v.ctx.close();
 
