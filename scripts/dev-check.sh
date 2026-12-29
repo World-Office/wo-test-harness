@@ -5,10 +5,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=/usr/bin/python3
 
-echo "[1/3] py_compile census + harness-graph"
+echo "[1/4] py_compile census + harness-graph"
 $PY -m py_compile census/*.py harness-graph/*.py
 
-echo "[2/3] offline self-tests (ledger-gap, visual-triage, reconcile)"
+echo "[2/4] offline self-tests (ledger-gap, visual-triage, reconcile)"
 $PY census/ledger-gap.py --self-test >/dev/null
 $PY census/visual-triage.py --self-test >/dev/null
 $PY census/reconcile.py --self-test >/dev/null
@@ -35,8 +35,14 @@ for fid in ("formatting.heading-1", "formatting.heading-2", "formatting.heading-
 EOF
 echo "  heading rows: pass"
 
-echo "[3/3] register drift (seed.py --check)"
+echo "[3/4] register drift (seed.py --check)"
 : "${WO_SERVER_DIR:=../server}"
 WO_SERVER_DIR="$WO_SERVER_DIR" $PY harness-graph/seed.py --check >/dev/null
+
+# X28-HARNESS: audit-premise probe — re-runs the premises behind every
+# .cargo/audit.toml allow entry; FAILS when a premise breaks (an allow whose
+# premise no longer holds is a void waiver).
+echo "[4/4] audit premises (.cargo/audit.toml waivers)"
+bash scripts/audit-premises.sh
 
 echo "dev-check: OK"

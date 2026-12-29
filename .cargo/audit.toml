@@ -1,0 +1,65 @@
+# wo-test-harness advisory disposition — audit 2026-12-29 (X28-HARNESS).
+#
+# The ALLOW-LIST RULE: an allow entry is a CONTROL, not a conclusion. Every
+# entry below names the advisory ID, the reason, a premise a future reader can
+# RE-RUN verbatim, and a probe (scripts/audit-premises.sh) that FAILS when the
+# premise breaks. An allow without a re-runnable premise is a time-limited
+# waiver and must say so — all six entries below are time-limited: they expire
+# when the vendored server pin moves past zip = "2".
+#
+# Measured 2026-12-29, `cargo audit` on this workspace BEFORE disposition:
+#   error: 14 vulnerabilities found!
+# 8 of the 14 were FIXED in-tree (no waiver):
+#   rsa 0.9.10 (RUSTSEC-2023-0071), crypto-bigint 0.5.5 (RUSTSEC-2026-0387),
+#   curve25519-dalek 4.1.3 (RUSTSEC-2026-0620) — dropped from the graph by
+#   switching jsonwebtoken 10.4.0 from the `rust_crypto` provider (rsa/p256/
+#   p384/ed25519-dalek) to `aws_lc_rs`; the harness only signs HS256
+#   (conformance/src/adapters/onlyoffice.rs, `Header::new(Algorithm::HS256)`).
+#   serde_json 1.0.151 (RUSTSEC-2026-0659/-0649/-0650 -> 1.0.157),
+#   url 2.5.8 (RUSTSEC-2026-0592 -> 2.5.9),
+#   rustls-webpki 0.103.15 (RUSTSEC-2026-0382 -> 0.103.17).
+# The remaining 6 are the zip@2.6.1 family — TRANSITIVE, unpinnable from the
+# harness (see docs/audit/2026-12-29-X28-HARNESS.md, FINDING F1).
+
+[advisories]
+ignore = [
+    # RUSTSEC-2026-0369 — ZipArchive::extract() applies Unix permissions
+    # through symlinks without confining the target (fixed >= 9.0.0).
+    # Premise (re-run): the harness never calls any zip extract path —
+    #   grep -rnE 'ZipArchive::extract|ZipStreamReader::extract|zip::read' conformance/src conformance/tests conformance-docx/src sheet-oracle --include='*.rs'
+    # returns nothing (measured 2026-12-29). Probe: scripts/audit-premises.sh P1.
+    # TIME-LIMITED (FINDING F1): vulnerable zip@2.6.1 is vendored from the
+    # server pin — drop this allow when the server moves past zip = "2".
+    "RUSTSEC-2026-0369",
+    # RUSTSEC-2026-0367 — insecure preservation of SUID/SGID bits during ZIP
+    # extraction (fixed >= 9.0.0). Same extract-family premise and probe P1.
+    # TIME-LIMITED (FINDING F1), as above.
+    "RUSTSEC-2026-0367",
+    # RUSTSEC-2026-0368 — ZipArchive::extract creates symlinks whose
+    # attacker-controlled targets escape the destination dir (fixed >= 9.0.0).
+    # Extract-family premise, probe P1. TIME-LIMITED (FINDING F1).
+    "RUSTSEC-2026-0368",
+    # RUSTSEC-2026-0429 — ZipArchive::extract aborts the process on a symlink
+    # entry with a large declared size (fixed >= 9.0.0). Extract-family
+    # premise, probe P1. TIME-LIMITED (FINDING F1).
+    "RUSTSEC-2026-0429",
+    # RUSTSEC-2026-0548 — ZipStreamReader extracts entries under local-header
+    # names that can differ from the central directory (fixed >= 9.0.5).
+    # Extract-family premise, probe P1. TIME-LIMITED (FINDING F1).
+    "RUSTSEC-2026-0548",
+    # RUSTSEC-2026-0545 — AES entries returned without checking their
+    # authentication code when the data ends early or is empty (fixed
+    # >= 9.0.0). A READ-path advisory, so a STRONGER premise than the extract
+    # family: the harness never READS zip entries at all — it only writes
+    # fixture archives via zip::ZipWriter. Premise (re-run):
+    #   grep -rnE 'ZipArchive|by_name\(|by_index\(' conformance/src conformance/tests conformance-docx/src sheet-oracle --include='*.rs'
+    # returns nothing (measured 2026-12-29). Probe: scripts/audit-premises.sh P2.
+    # TIME-LIMITED (FINDING F1).
+    "RUSTSEC-2026-0545",
+]
+
+# Acknowledged warnings (cargo audit does NOT fail on these; recorded in
+# docs/audit/2026-12-29-X28-HARNESS.md, FINDING F2 — no fixed upgrade exists):
+#   chrono 0.4.45    RUSTSEC-2026-0543 unmaintained (harness direct dep, workspace chrono = "0.4")
+#   rustybuzz 0.20.1 RUSTSEC-2026-0206 unmaintained (transitive of the vendored server font stack)
+#   ttf-parser       RUSTSEC-2026-0192 unmaintained, two copies (0.20.0 / 0.25.1, same transitive origin)
