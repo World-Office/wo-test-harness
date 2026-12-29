@@ -69,3 +69,39 @@ by the golden filename.
 Image docs gate looser (engine metric/DPI shifts misalign the picture block):
 27.5%% vs the text page's 7.9%% is expected. The ink flood line still catches
 a silently dropped image (it carries most of the page's ink -> INK-FAIL).
+
+## Audit allow-list premise probes (X29-PREMISE, 2026-12-29)
+
+An allow entry in a `.cargo/audit.toml` is a **CONTROL, not a conclusion**:
+every waiver carries the advisory ID, the reason, a premise a reviewer can
+RE-RUN as a command, and a probe that **fails when the premise breaks**. An
+allow without a re-runnable premise is a **TIME-LIMITED waiver** and must say
+so — it may not expire silently.
+
+```sh
+bash census/audit-allow-probes.sh          # rc 0 = premises hold; rc 1 = a waiver is VOID
+X29_REQUIRE_SERVER=1 bash census/audit-allow-probes.sh   # strict: no server checkout -> exit 2
+```
+
+What it guards (the exact grep each allow cites, re-run every time):
+
+- **A1** — harness `.cargo/audit.toml` extract-family allows
+  (RUSTSEC-2026-0369/-0367/-0368/-0429/-0548): no
+  `ZipArchive::extract` / `ZipStreamReader::extract` / `zip::read` in
+  `conformance/src`, `conformance/tests`, `conformance-docx/src`,
+  `sheet-oracle`.
+- **A2** — harness RUSTSEC-2026-0545 read-path allow: no `ZipArchive` /
+  `by_name(` / `by_index(` anywhere (fixtures are write-only `ZipWriter`).
+- **S1** — the **server's** `.cargo/audit.toml` extract-family allows
+  (X23 audit, same five IDs): the extract grep against the server tree
+  (`$WO_SERVER_DIR` | `../server` | CI's `$GITHUB_WORKSPACE/server`). In a
+  checkout without the server it records FINDING X29-F1, named, and stays
+  green on the premises it can see.
+
+**Negative tests built in** (`NEG-A1`/`NEG-A2`/`NEG-S1`): each probe is also
+run against a scratch copy of the scanned tree with a deliberately added
+`extract()`/read call and must FAIL there — a probe that cannot fail is not a
+probe. Scratch trees are mktemp'd and deleted on exit.
+
+Rule source: `knowledge/GATES.md` → "Every allow-list entry gets a probe
+(X29-PREMISE)". Companion: `scripts/audit-premises.sh` (X28, dev-check [4/4]).
