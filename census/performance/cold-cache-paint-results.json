@@ -1,0 +1,204 @@
+{
+  "_meta": {
+    "generator": "census/performance/cold-cache-paint.cjs",
+    "task": "X20-COLDPAINT",
+    "runs_per_app_encoding": 5,
+    "p90_method": "linear interpolation between closest ranks over the sorted samples",
+    "timing": "wall clock ms: just before page.goto -> the house boot check passes (#status ^(ready|engine) on word; .statusbar includes \"ready\" on sheet/pdf)",
+    "cold_guarantees": [
+      "a fresh browser per (app, encoding) launched with --disable-http-cache and --disable-features=WebAssemblyCodeCache (no HTTP cache, no compiled-wasm cache)",
+      "a fresh browser.newContext() per run with an explicitly EMPTY storage state (cookies [], origins [])",
+      "ZERO cache hits asserted POSITIVELY: the server records every path it served and every successful page response must map to a real server hit (a cache-served response never reaches the server); fromServiceWorker() asserted false on every response",
+      "the expected Content-Encoding asserted on EVERY response (raw lane: none; gzip/br lanes: the exact encoding)"
+    ],
+    "encodings": {
+      "raw": "identity — no Content-Encoding",
+      "gzip": "every response Content-Encoding: gzip, precompressed at serve time (wasm via `gzip -9`, the build tool)",
+      "br": "every response Content-Encoding: br, precompressed at serve time (wasm via `brotli -q 11`, the build tool)"
+    },
+    "byte_tools": "gzip -9 -c / brotli -q 11 -c on the shipped *_bg.wasm — the exact commands scripts/build-word-wasm.sh emits the variants with",
+    "warm_baseline_ms": {
+      "raw": 648,
+      "runtime_gzip": 1635,
+      "precompressed": 246,
+      "source": "census/ledger/REVIEW.md §6 (X17, 3-run medians, WARM profile — quoted for comparison, not the answer)"
+    }
+  },
+  "apps": {
+    "word": {
+      "label": "word (ribbon-leptos)",
+      "dist": "apps/web/apps/ribbon-leptos/dist",
+      "wasm": "wo-ribbon-leptos-1f3fa9b2a2ba0375_bg.wasm",
+      "bytes": {
+        "raw": 8178890,
+        "gz": 3142754,
+        "br": 2207358
+      },
+      "boot_check": "#status matches ^\\s*(ready|engine)",
+      "cold_ms": {
+        "unit": "ms",
+        "runs": 5,
+        "median": 189,
+        "p90": 193,
+        "per_encoding": {
+          "raw": {
+            "median": 182,
+            "p90": 195.4,
+            "samples": [
+              197,
+              180,
+              193,
+              182,
+              177
+            ]
+          },
+          "gzip": {
+            "median": 179,
+            "p90": 191.6,
+            "samples": [
+              196,
+              174,
+              179,
+              177,
+              185
+            ]
+          },
+          "br": {
+            "median": 189,
+            "p90": 193,
+            "samples": [
+              195,
+              188,
+              190,
+              182,
+              189
+            ]
+          }
+        }
+      },
+      "shipped_lane": "br",
+      "warm_baseline_ms": {
+        "raw": 648,
+        "runtime_gzip": 1635,
+        "precompressed": 246,
+        "source": "census/ledger/REVIEW.md §6 (warm profile)"
+      },
+      "cold_vs_warm": {
+        "warm_precompressed_ms": 246,
+        "cold_br_median_ms": 189,
+        "ratio": 0.77,
+        "verdict": "cold 189 ms vs warm 246 ms — WITHIN NOISE (ratio 0.77); that IS the finding: the precompressed lane's warm number holds cold"
+      }
+    },
+    "sheet": {
+      "label": "sheet (sheet-leptos)",
+      "dist": "apps/web/apps/sheet-leptos/dist",
+      "wasm": "wo-sheet-leptos-1a0cc2a02a8e0cb0_bg.wasm",
+      "bytes": {
+        "raw": 2371589,
+        "gz": 824419,
+        "br": 611899
+      },
+      "boot_check": ".statusbar includes \"ready\"",
+      "cold_ms": {
+        "unit": "ms",
+        "runs": 5,
+        "median": 69,
+        "p90": 71.2,
+        "per_encoding": {
+          "raw": {
+            "median": 75,
+            "p90": 90.2,
+            "samples": [
+              97,
+              71,
+              73,
+              75,
+              80
+            ]
+          },
+          "gzip": {
+            "median": 70,
+            "p90": 73,
+            "samples": [
+              73,
+              68,
+              70,
+              63,
+              73
+            ]
+          },
+          "br": {
+            "median": 69,
+            "p90": 71.2,
+            "samples": [
+              72,
+              70,
+              69,
+              69,
+              67
+            ]
+          }
+        }
+      },
+      "shipped_lane": "br",
+      "warm_baseline_ms": null,
+      "warm_baseline_note": "no warm baseline was ever measured for this app — X17's 246 ms is word's; these cold numbers are this app's FIRST boot measurement"
+    },
+    "pdf": {
+      "label": "pdf (pdf-leptos)",
+      "dist": "apps/web/apps/pdf-leptos/dist",
+      "wasm": "wo-pdf-leptos-b86a8e025f37c3dd_bg.wasm",
+      "bytes": {
+        "raw": 722584,
+        "gz": 268483,
+        "br": 208511
+      },
+      "boot_check": ".statusbar includes \"ready\"",
+      "cold_ms": {
+        "unit": "ms",
+        "runs": 5,
+        "median": 47,
+        "p90": 51,
+        "per_encoding": {
+          "raw": {
+            "median": 48,
+            "p90": 52.2,
+            "samples": [
+              53,
+              48,
+              48,
+              48,
+              51
+            ]
+          },
+          "gzip": {
+            "median": 50,
+            "p90": 54.2,
+            "samples": [
+              57,
+              49,
+              50,
+              50,
+              47
+            ]
+          },
+          "br": {
+            "median": 47,
+            "p90": 51,
+            "samples": [
+              51,
+              51,
+              47,
+              47,
+              47
+            ]
+          }
+        }
+      },
+      "shipped_lane": "br",
+      "warm_baseline_ms": null,
+      "warm_baseline_note": "no warm baseline was ever measured for this app — X17's 246 ms is word's; these cold numbers are this app's FIRST boot measurement"
+    }
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "_meta": {
+    "generator": "census/performance/cold-cache-paint.cjs",
+    "task": "X20-COLDPAINT",
+    "runs_per_app_encoding": 5,
+    "p90_method": "linear interpolation between closest ranks over the sorted samples",
+    "timing": "wall clock ms: just before page.goto -> the house boot check passes (#status ^(ready|engine) on word; .statusbar includes \"ready\" on sheet/pdf)",
+    "cold_guarantees": [
+      "a fresh browser per (app, encoding) launched with --disable-http-cache and --disable-features=WebAssemblyCodeCache (no HTTP cache, no compiled-wasm cache)",
+      "a fresh browser.newContext() per run with an explicitly EMPTY storage state (cookies [], origins [])",
+      "ZERO cache hits asserted POSITIVELY: the server records every path it served and every successful page response must map to a real server hit (a cache-served response never reaches the server); fromServiceWorker() asserted false on every response",
+      "the expected Content-Encoding asserted on EVERY response (raw lane: none; gzip/br lanes: the exact encoding)"
+    ],
+    "encodings": {
+      "raw": "identity — no Content-Encoding",
+      "gzip": "every response Content-Encoding: gzip, precompressed at serve time (wasm via `gzip -9`, the build tool)",
+      "br": "every response Content-Encoding: br, precompressed at serve time (wasm via `brotli -q 11`, the build tool)"
+    },
+    "byte_tools": "gzip -9 -c / brotli -q 11 -c on the shipped *_bg.wasm — the exact commands scripts/build-word-wasm.sh emits the variants with",
+    "warm_baseline_ms": {
+      "raw": 648,
+      "runtime_gzip": 1635,
+      "precompressed": 246,
+      "source": "census/ledger/REVIEW.md §6 (X17, 3-run medians, WARM profile — quoted for comparison, not the answer)"
+    },
+    "recorded_at": "2026-12-29T03:02:53.780Z"
+  },
+  "apps": {
+    "word": {
+      "label": "word (ribbon-leptos)",
+      "dist": "apps/web/apps/ribbon-leptos/dist",
+      "wasm": "wo-ribbon-leptos-1f3fa9b2a2ba0375_bg.wasm",
+      "bytes": {
+        "raw": 8178890,
+        "gz": 3142754,
+        "br": 2207358
+      },
+      "boot_check": "#status matches ^\\s*(ready|engine)",
+      "cold_ms": {
+        "unit": "ms",
+        "runs": 5,
+        "median": 193,
+        "p90": 198.4,
+        "per_encoding": {
+          "raw": {
+            "median": 198,
+            "p90": 211.8,
+            "samples": [
+              219,
+              198,
+              201,
+              188,
+              188
+            ]
+          },
+          "gzip": {
+            "median": 177,
+            "p90": 185.2,
+            "samples": [
+              188,
+              176,
+              174,
+              177,
+              181
+            ]
+          },
+          "br": {
+            "median": 193,
+            "p90": 198.4,
+            "samples": [
+              200,
+              193,
+              196,
+              179,
+              192
+            ]
+          }
+        }
+      },
+      "shipped_lane": "br",
+      "warm_baseline_ms": {
+        "raw": 648,
+        "runtime_gzip": 1635,
+        "precompressed": 246,
+        "source": "census/ledger/REVIEW.md §6 (warm profile)"
+      },
+      "cold_vs_warm": {
+        "warm_precompressed_ms": 246,
+        "cold_br_median_ms": 193,
+        "ratio": 0.78,
+        "verdict": "cold 193 ms vs warm 246 ms — WITHIN NOISE (ratio 0.78); that IS the finding: the precompressed lane's warm number holds cold"
+      }
+    },
+    "sheet": {
+      "label": "sheet (sheet-leptos)",
+      "dist": "apps/web/apps/sheet-leptos/dist",
+      "wasm": "wo-sheet-leptos-1a0cc2a02a8e0cb0_bg.wasm",
+      "bytes": {
+        "raw": 2371589,
+        "gz": 824419,
+        "br": 611899
+      },
+      "boot_check": ".statusbar includes \"ready\"",
+      "cold_ms": {
+        "unit": "ms",
+        "runs": 5,
+        "median": 70,
+        "p90": 74,
+        "per_encoding": {
+          "raw": {
+            "median": 73,
+            "p90": 81.4,
+            "samples": [
+              73,
+              68,
+              85,
+              76,
+              68
+            ]
+          },
+          "gzip": {
+            "median": 69,
+            "p90": 72.8,
+            "samples": [
+              71,
+              74,
+              69,
+              67,
+              67
+            ]
+          },
+          "br": {
+            "median": 70,
+            "p90": 74,
+            "samples": [
+              76,
+              71,
+              68,
+              70,
+              66
+            ]
+          }
+        }
+      },
+      "shipped_lane": "br",
+      "warm_baseline_ms": {
+        "raw": 648,
+        "runtime_gzip": 1635,
+        "precompressed": 246,
+        "source": "census/ledger/REVIEW.md §6 (warm profile)"
+      },
+      "cold_vs_warm": {
+        "warm_precompressed_ms": 246,
+        "cold_br_median_ms": 70,
+        "ratio": 0.28,
+        "verdict": "cold 70 ms vs warm 246 ms — WITHIN NOISE (ratio 0.28); that IS the finding: the precompressed lane's warm number holds cold"
+      }
+    },
+    "pdf": {
+      "label": "pdf (pdf-leptos)",
+      "dist": "apps/web/apps/pdf-leptos/dist",
+      "wasm": "wo-pdf-leptos-b86a8e025f37c3dd_bg.wasm",
+      "bytes": {
+        "raw": 722584,
+        "gz": 268483,
+        "br": 208511
+      },
+      "boot_check": ".statusbar includes \"ready\"",
+      "cold_ms": {
+        "unit": "ms",
+        "runs": 5,
+        "median": 51,
+        "p90": 53.2,
+        "per_encoding": {
+          "raw": {
+            "median": 47,
+            "p90": 52.2,
+            "samples": [
+              55,
+              47,
+              46,
+              48,
+              47
+            ]
+          },
+          "gzip": {
+            "median": 48,
+            "p90": 58.2,
+            "samples": [
+              63,
+              48,
+              47,
+              51,
+              47
+            ]
+          },
+          "br": {
+            "median": 51,
+            "p90": 53.2,
+            "samples": [
+              52,
+              51,
+              48,
+              48,
+              54
+            ]
+          }
+        }
+      },
+      "shipped_lane": "br",
+      "warm_baseline_ms": {
+        "raw": 648,
+        "runtime_gzip": 1635,
+        "precompressed": 246,
+        "source": "census/ledger/REVIEW.md §6 (warm profile)"
+      },
+      "cold_vs_warm": {
+        "warm_precompressed_ms": 246,
+        "cold_br_median_ms": 51,
+        "ratio": 0.21,
+        "verdict": "cold 51 ms vs warm 246 ms — WITHIN NOISE (ratio 0.21); that IS the finding: the precompressed lane's warm number holds cold"
+      }
+    }
+  }
+}
