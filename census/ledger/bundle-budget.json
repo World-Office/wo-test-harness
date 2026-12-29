@@ -2,7 +2,7 @@
   "_meta": {
     "generator": "census/performance/cold-cache-paint.cjs",
     "task": "X20-COLDPAINT",
-    "runs_per_app_encoding": 5,
+    "runs_per_app_encoding": 3,
     "p90_method": "linear interpolation between closest ranks over the sorted samples",
     "timing": "wall clock ms: just before page.goto -> the house boot check passes (#status ^(ready|engine) on word; .statusbar includes \"ready\" on sheet/pdf)",
     "cold_guarantees": [
@@ -23,56 +23,50 @@
       "precompressed": 246,
       "source": "census/ledger/REVIEW.md §6 (X17, 3-run medians, WARM profile — quoted for comparison, not the answer)"
     },
-    "recorded_at": "2026-12-29T03:02:53.780Z"
+    "recorded_at": "2026-12-29T07:34:37.683Z"
   },
   "apps": {
     "word": {
       "label": "word (ribbon-leptos)",
       "dist": "apps/web/apps/ribbon-leptos/dist",
-      "wasm": "wo-ribbon-leptos-1f3fa9b2a2ba0375_bg.wasm",
+      "wasm": "wo-ribbon-leptos-55f10a7a11b5e3be_bg.wasm",
       "bytes": {
-        "raw": 8178890,
-        "gz": 3142754,
-        "br": 2207358
+        "raw": 8169182,
+        "gz": 3147124,
+        "br": 2211824
       },
       "boot_check": "#status matches ^\\s*(ready|engine)",
       "cold_ms": {
         "unit": "ms",
-        "runs": 5,
-        "median": 193,
-        "p90": 198.4,
+        "runs": 3,
+        "median": 187,
+        "p90": 197.4,
         "per_encoding": {
           "raw": {
-            "median": 198,
-            "p90": 211.8,
+            "median": 189,
+            "p90": 204.2,
             "samples": [
-              219,
-              198,
-              201,
-              188,
-              188
+              208,
+              189,
+              186
             ]
           },
           "gzip": {
-            "median": 177,
-            "p90": 185.2,
+            "median": 196,
+            "p90": 220,
             "samples": [
-              188,
-              176,
-              174,
-              177,
-              181
+              196,
+              191,
+              226
             ]
           },
           "br": {
-            "median": 193,
-            "p90": 198.4,
+            "median": 187,
+            "p90": 197.4,
             "samples": [
               200,
-              193,
-              196,
-              179,
-              192
+              183,
+              187
             ]
           }
         }
@@ -86,9 +80,9 @@
       },
       "cold_vs_warm": {
         "warm_precompressed_ms": 246,
-        "cold_br_median_ms": 193,
-        "ratio": 0.78,
-        "verdict": "cold 193 ms vs warm 246 ms — WITHIN NOISE (ratio 0.78); that IS the finding: the precompressed lane's warm number holds cold"
+        "cold_br_median_ms": 187,
+        "ratio": 0.76,
+        "verdict": "cold 187 ms vs warm 246 ms — WITHIN NOISE (ratio 0.76); that IS the finding: the precompressed lane's warm number holds cold"
       }
     },
     "sheet": {

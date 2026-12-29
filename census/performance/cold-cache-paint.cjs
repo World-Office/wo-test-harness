@@ -457,8 +457,20 @@ async function measureGroup(dist, appSpec, enc, runs, appName) {
   if (args.write) {
     result._meta.recorded_at = new Date().toISOString();
     fs.mkdirSync(path.dirname(args.budget), { recursive: true });
+    // MERGE, do not replace: --apps word --write-budget must not silently delete
+    // sheet's and pdf's budget entries (2026-12-29: the first re-record wiped both,
+    // turning a one-app update into a two-app regression on the next check).
+    let prev = null;
+    try { prev = JSON.parse(fs.readFileSync(args.budget, 'utf8')); } catch (e) { prev = null; }
+    if (prev && prev.apps && typeof prev.apps === 'object') {
+      for (const [name, entry] of Object.entries(prev.apps)) {
+        if (!(name in result.apps)) result.apps[name] = entry;
+      }
+      const kept = Object.keys(prev.apps).filter((n) => !(n in result.apps));
+      if (kept.length) console.log(`cold-paint: budget MERGED — kept ${kept.join(', ')} from the previous record`);
+    }
     fs.writeFileSync(args.budget, JSON.stringify(result, null, 2) + '\n');
-    console.log(`cold-paint: budget written -> ${args.budget}`);
+    console.log(`cold-paint: budget written -> ${args.budget} (${Object.keys(result.apps).length} apps)`);
   } else {
     const out = path.join(REPO, 'census', 'performance', 'cold-cache-paint-results.json');
     fs.writeFileSync(out, JSON.stringify(result, null, 2) + '\n');
