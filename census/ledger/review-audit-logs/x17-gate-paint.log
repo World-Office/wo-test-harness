@@ -1,0 +1,13 @@
+precompressed-paint: serving /home/weiss/.local/state/agentflow/campaigns/wo-review-tune/worktrees/X17-COMPRESS/apps/web/apps/ribbon-leptos/dist at http://127.0.0.1:37475 — bundle wo-ribbon-leptos-b0bdcbf06948347c_bg.wasm raw 8181796 B
+PASS precompressed-paint: build emitted <name>.wasm.gz (gzip -9) beside the bundle — 3142638 B = 38.4% of raw
+PASS precompressed-paint: staged .gz is <= 45% of raw — 38.4% (floor 45%)
+PASS precompressed-paint: the staged .gz gunzips to the byte-identical bundle — 8181796 B === 8181796 B
+PASS precompressed-paint: gzip-offering request: Content-Encoding: gzip + Vary + wire <= 45% of raw — 200 enc=gzip wire=3142638 B (38.4%)
+PASS precompressed-paint: the served variant gunzips to the byte-identical bundle
+PASS precompressed-paint: non-offering client: byte-identical raw bundle, no Content-Encoding — 200 enc=none 8181796 B
+PASS precompressed-paint: explicit gzip;q=0 refusal gets raw too
+PASS precompressed-paint: renamed bundle (raw gone, orphaned .gz present) is a 404, never the stale .gz — 404
+PASS precompressed-paint: median ms-to-ready over 3 runs <= 450 — runs=99 / 100 / 195 median=100 ms (measured: raw 648, precompressed 246)
+PASS precompressed-paint: the boots fetched the wasm COMPRESSED through the serving lane (real browser request) — gzip:3142638B gzip:3142638B gzip:3142638B
+PASS precompressed-paint: zero page errors across the boots
+PAINT-OK — precompressed serving holds every floor: wire 38.4% of raw, median to ready 100 ms over 3 runs
