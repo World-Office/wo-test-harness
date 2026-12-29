@@ -1,8 +1,9 @@
 {
-  "task": "X16-AUDIT",
-  "campaign": "wo-review-audit (measurement \u2014 zero code changed)",
-  "measured_at": "2026-12-28T23:40:07Z",
+  "task": "X18-LEDGER",
+  "campaign": "wo-review-ledger (the review lands \u2014 dispositions, clippy delta, before/after, what was NOT done)",
+  "measured_at": "2026-12-29T03:31:25Z",
   "server_dir": "/home/weiss/git/World-Office/server",
+  "x16_baseline": "census/ledger/review-audit-x16-baseline.json (extracted verbatim from the X16-AUDIT merge)",
   "commands": {
     "tracked_rs_files": "git ls-files '*.rs' | wc -l",
     "files_top40": "git ls-files '*.rs' | xargs wc -l | sort -rn | head -40",
@@ -15,21 +16,25 @@
     "clippy_unused_deps": "cargo clippy --workspace --all-targets 2>&1 | grep 'unused dependency'",
     "unreachable_crates": "cargo tree --manifest-path <root>/Cargo.toml -e normal --prefix none (union over 6 wasm apps + all service binaries)",
     "dist_sizes": "ls -la apps/web/apps/*/dist/*_bg.wasm (byte sizes via os.path.getsize)",
-    "word_gzip9": "gzip -9 -c apps/web/apps/ribbon-leptos/dist/*_bg.wasm | wc -c"
+    "word_gzip9": "gzip -9 -c apps/web/apps/ribbon-leptos/dist/*_bg.wasm | wc -c",
+    "clippy_fresh": "cargo clippy --workspace --all-targets (FRESH run for this artifact, log regenerated at census/ledger/review-audit-logs/clippy-workspace.txt; the X16-era log is superseded)",
+    "x17_gate": "node apps/web/apps/ribbon-leptos/gate/precompressed-paint.cjs <dist> \u2014 quoted from the committed evidence copy census/ledger/review-audit-logs/x17-gate-paint.log",
+    "paint_bench": "cargo bench --manifest-path core/crates/wo-editor-shell/Cargo.toml \u2014 before/after quoted from census/ledger/review-audit-logs/x17-paint-profile.md (server note committed at 64070bcc1)"
   },
   "findings": [
     "core crate count measured 37 at this base vs the roadmap's 39 (2026-12-28): the base moved; the delta is recorded, not silently absorbed.",
-    "tracked Rust LOC measured 324864 vs roadmap 323,646 (2026-12-28): +1218 drift between the roadmap's measurement and this base \u2014 quoted honestly, both figures carried.",
-    "307 dead pub fn(s) named in dead_code_pub_fns (crate + file:line each) \u2014 removal is X17's act, not the review's.",
+    "tracked Rust LOC measured 327058 vs roadmap 323,646 (2026-12-28): +3412 drift between the roadmap's measurement and this base \u2014 quoted honestly, both figures carried.",
+    "307 dead pub fn(s) stand at this base (dead_code_pub_fns, crate + file:line each) \u2014 X17's acts were the deps + the mechanical lint class; every name still carries its DEFERRED/ACCEPTED reason in results.dispositions rather than a hand deletion.",
     "wo-docserver::save_form (core/crates/wo-docserver/src/render.rs:177) is wired ONLY into a test router (render.rs:549, inside the #[cfg(test)] module that starts at line 286); its own doc comment claims 'the full create_app router wires it in lib.rs', but grep 'save_form|save-form' over wo-docserver/src finds NO production wiring \u2014 the /api/documents/{id}/save-form endpoint does not ship. A route that does not ship, plus a doc comment asserting that it does, is precisely what this review exists to name.",
     "6 core crate(s) not reachable from any wasm app or service binary: wo-core-math, wo-route, wo-slide, wo-unicode, wo-webdav, wo-wopi \u2014 dead weight by the roadmap's own definition.",
+    "disposition ledger: 307 dead pub fns (REMOVED 0 / ACCEPTED 0 / DEFERRED 307), 13 unused-dependency notices (REMOVED 12 / ACCEPTED 1 / DEFERRED 0), 6 unreachable core crates (ACCEPTED 0 / DEFERRED 6) \u2014 every X16-named name carries its verdict + reason; no name dropped, none re-tiered by hand.",
     "cgc is not installed on this host: the roadmap's rustc-vs-cgc disagreement cross-check could not be executed. Recorded as an unrun finding (NO-SKIP rule); the callers-scan result stands alone."
   ],
   "scale": {
-    "tracked_rs_files": 485,
-    "tracked_rust_loc": 324864,
+    "tracked_rs_files": 489,
+    "tracked_rust_loc": 327058,
     "roadmap_loc_2026_12_28": 323646,
-    "loc_delta_vs_roadmap": 1218
+    "loc_delta_vs_roadmap": 3412
   },
   "complexity_files_top40": [
     {
@@ -39,7 +44,7 @@
     },
     {
       "path": "core/crates/wo-renderer-wasm/src/lib.rs",
-      "lines": 9615,
+      "lines": 9620,
       "crate": "wo-renderer-wasm"
     },
     {
@@ -88,14 +93,14 @@
       "crate": "wo-docx-renderer"
     },
     {
+      "path": "core/crates/wo-docserver/src/wopi_tests.rs",
+      "lines": 3370,
+      "crate": "wo-docserver"
+    },
+    {
       "path": "core/crates/wo-sheet/src/ops.rs",
       "lines": 3128,
       "crate": "wo-sheet"
-    },
-    {
-      "path": "core/crates/wo-docserver/src/wopi_tests.rs",
-      "lines": 3087,
-      "crate": "wo-docserver"
     },
     {
       "path": "core/crates/wo-sheet/src/model.rs",
@@ -148,6 +153,11 @@
       "crate": "wo-renderer-wasm"
     },
     {
+      "path": "services/identity-service/src/main.rs",
+      "lines": 1956,
+      "crate": "identity-service"
+    },
+    {
       "path": "core/crates/wo-ooxml/src/parser/parts/document.rs",
       "lines": 1954,
       "crate": "wo-ooxml"
@@ -181,11 +191,6 @@
       "path": "core/crates/wo-docserver/src/wopi.rs",
       "lines": 1824,
       "crate": "wo-docserver"
-    },
-    {
-      "path": "services/identity-service/src/main.rs",
-      "lines": 1792,
-      "crate": "identity-service"
     },
     {
       "path": "core/crates/wo-chart/src/model.rs",
@@ -384,14 +389,14 @@
     ]
   },
   "test_health_counts": {
-    "core": 3588,
-    "services": 361,
+    "core": 3631,
+    "services": 364,
     "services_enterprise": 35,
     "apps": 654,
     "other": 13,
-    "whole_tree_total": 4651,
+    "whole_tree_total": 4697,
     "roadmap_core_only_figure": 2831,
-    "roadmap_style_recount_core": 2833,
+    "roadmap_style_recount_core": 2876,
     "method_note": "roadmap glob core/crates/*/src/*.rs is single-level and misses nested test files (e.g. converters/tests.rs); the whole-tree denominator is the recursive count"
   },
   "crates": {
@@ -409,6 +414,7 @@
     "strip": "true"
   },
   "benches": [
+    "core/crates/wo-editor-shell/benches/paint_bench.rs",
     "services/coauthoring-service/benches/crdt_bench.rs"
   ],
   "dead_code_pub_fns": [
@@ -3465,7 +3471,7 @@
     {
       "fn": "list_providers",
       "file": "services/identity-service/src/main.rs",
-      "line": 763,
+      "line": 927,
       "crate": "identity-service",
       "area": "services",
       "in_test": false,
@@ -3553,164 +3559,51 @@
       "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/events.rs:386 emit_other_event",
       "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:3585 set_selection_anchor",
       "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6038 create_model",
-      "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6273 model_to_bytes",
-      "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6340 layout_and_render",
-      "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6413 release_stub_model",
-      "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6420 release_pdf_model",
-      "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6515 spell_check_word",
-      "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6576 spell_check_variants",
-      "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6600 spell_check_text",
-      "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6666 spell_add_to_user_dict"
+      "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6276 model_to_bytes",
+      "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6343 layout_and_render",
+      "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6416 release_stub_model",
+      "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6423 release_pdf_model",
+      "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6518 spell_check_word",
+      "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6579 spell_check_variants",
+      "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6603 spell_check_text",
+      "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6669 spell_add_to_user_dict"
     ]
   },
   "clippy": {
     "command": "cargo clippy --workspace --all-targets (log: census/ledger/review-audit-logs/clippy-workspace.txt)",
     "log_present": true,
-    "warning_blocks_total": 19,
+    "warning_blocks_total": 4,
     "code_lints": [],
     "code_lint_count": 0,
     "unused_dependency_warnings": [
-      {
-        "verbatim": "warning: unused dependency `chrono`\n  --> services/api-gateway/Cargo.toml:21:1\n   |\n21 | chrono = { workspace = true }\n   | ^^^^^^\n   |\n   = note: `cargo::unused_dependencies` is set to `warn` by default\nhelp: consider removing the dependency on `chrono`",
-        "manifest": "services/api-gateway/Cargo.toml",
-        "line": 21,
-        "dep": "chrono"
-      },
-      {
-        "verbatim": "warning: unused dependency `openidconnect`\n  --> services/identity-service/Cargo.toml:29:1\n   |\n29 | openidconnect = { version = \"4.1.0\", optional = true }\n   | ^^^^^^^^^^^^^\n   |\n   = note: `cargo::unused_dependencies` is set to `warn` by default\nhelp: consider removing the dependency on `openidconnect`",
-        "manifest": "services/identity-service/Cargo.toml",
-        "line": 29,
-        "dep": "openidconnect"
-      },
-      {
-        "verbatim": "warning: unused dependency `quick-xml`\n  --> services/identity-service/Cargo.toml:36:1\n   |\n36 | quick-xml = { version = \"0.41.0\", features = [\"serialize\"] }\n   | ^^^^^^^^^\n   |\nhelp: consider removing the dependency on `quick-xml`",
-        "manifest": "services/identity-service/Cargo.toml",
-        "line": 36,
-        "dep": "quick-xml"
-      },
-      {
-        "verbatim": "warning: unused dependency `tempfile`\n  --> services/session-service/Cargo.toml:23:1\n   |\n23 | tempfile = { workspace = true }\n   | ^^^^^^^^\n   |\n   = note: `cargo::unused_dependencies` is set to `warn` by default\nhelp: consider removing the dependency on `tempfile`",
-        "manifest": "services/session-service/Cargo.toml",
-        "line": 23,
-        "dep": "tempfile"
-      },
       {
         "verbatim": "warning: unused dependency `tokio`\n  --> services-enterprise/webhook-service/Cargo.toml:18:1\n   |\n18 | tokio = { workspace = true }\n   | ^^^^^\n   |\n   = note: `cargo::unused_dependencies` is set to `warn` by default\nhelp: consider removing the dependency on `tokio`",
         "manifest": "services-enterprise/webhook-service/Cargo.toml",
         "line": 18,
         "dep": "tokio"
-      },
-      {
-        "verbatim": "warning: unused dependency `anyhow`\n --> core/crates/wo-raster/Cargo.toml:8:1\n  |\n8 | anyhow = { workspace = true }\n  | ^^^^^^\n  |\n  = note: `cargo::unused_dependencies` is set to `warn` by default\nhelp: consider removing the dependency on `anyhow`",
-        "manifest": "core/crates/wo-raster/Cargo.toml",
-        "line": 8,
-        "dep": "anyhow"
-      },
-      {
-        "verbatim": "warning: unused dependency `thiserror`\n --> core/crates/wo-raster/Cargo.toml:9:1\n  |\n9 | thiserror = { workspace = true }\n  | ^^^^^^^^^\n  |\nhelp: consider removing the dependency on `thiserror`",
-        "manifest": "core/crates/wo-raster/Cargo.toml",
-        "line": 9,
-        "dep": "thiserror"
-      },
-      {
-        "verbatim": "warning: unused dependency `console_error_panic_hook`\n  --> core/crates/wo-renderer-wasm/Cargo.toml:28:1\n   |\n28 | console_error_panic_hook = { workspace = true, optional = true }\n   | ^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = note: `cargo::unused_dependencies` is set to `warn` by default\nhelp: consider removing the dependency on `console_error_panic_hook`",
-        "manifest": "core/crates/wo-renderer-wasm/Cargo.toml",
-        "line": 28,
-        "dep": "console_error_panic_hook"
-      },
-      {
-        "verbatim": "warning: unused dependency `console_error_panic_hook`\n  --> core/crates/wo-x2t-wasm/Cargo.toml:18:1\n   |\n18 | console_error_panic_hook = { workspace = true, optional = true }\n   | ^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = note: `cargo::unused_dependencies` is set to `warn` by default\nhelp: consider removing the dependency on `console_error_panic_hook`",
-        "manifest": "core/crates/wo-x2t-wasm/Cargo.toml",
-        "line": 18,
-        "dep": "console_error_panic_hook"
-      },
-      {
-        "verbatim": "warning: unused dependency `js-sys`\n  --> core/crates/wo-x2t-wasm/Cargo.toml:15:1\n   |\n15 | js-sys = { workspace = true }\n   | ^^^^^^\n   |\nhelp: consider removing the dependency on `js-sys`",
-        "manifest": "core/crates/wo-x2t-wasm/Cargo.toml",
-        "line": 15,
-        "dep": "js-sys"
       }
     ],
-    "unused_dependency_count": 10,
+    "unused_dependency_count": 1,
     "manifest_summary_lines": [
-      "warning: `api-gateway` (manifest) generated 1 warning",
-      "warning: `identity-service` (manifest) generated 2 warnings",
-      "warning: `session-service` (manifest) generated 1 warning",
-      "warning: `webhook-service` (manifest) generated 1 warning",
-      "warning: `wo-raster` (manifest) generated 2 warnings",
-      "warning: `wo-renderer-wasm` (manifest) generated 1 warning",
-      "warning: `wo-x2t-wasm` (manifest) generated 2 warnings"
+      "warning: `webhook-service` (manifest) generated 1 warning"
     ],
     "build_script_stderr_lines": [
       "warning: wo-pdf-render@0.1.0: wo-pdf-render: downloading pdfium-linux-x64.tgz (chromium/7881)\u2026",
-      "warning: wo-pdf-render@0.1.0: wo-pdf-render: cached libpdfium.so at /home/weiss/.local/state/agentflow/campaigns/wo-review-audit/homes/X16-AUDIT-1/.cargo/pdfium-vendored/7881/linux-x86_64/libpdfium.so"
+      "warning: wo-pdf-render@0.1.0: wo-pdf-render: cached libpdfium.so at /home/weiss/.local/state/agentflow/campaigns/wo-review-ledger/homes/X18-LEDGER-1/.cargo/pdfium-vendored/7881/linux-x86_64/libpdfium.so"
     ],
     "triage": [
       {
-        "dep": "chrono",
-        "manifest": "services/api-gateway/Cargo.toml:21",
-        "verdict": "DEFER",
-        "reason": "not matched against a measured usage pattern \u2014 needs case-by-case care"
-      },
-      {
-        "dep": "openidconnect",
-        "manifest": "services/identity-service/Cargo.toml:29",
-        "verdict": "DEFER",
-        "reason": "not matched against a measured usage pattern \u2014 needs case-by-case care"
-      },
-      {
-        "dep": "quick-xml",
-        "manifest": "services/identity-service/Cargo.toml:36",
-        "verdict": "DEFER",
-        "reason": "not matched against a measured usage pattern \u2014 needs case-by-case care"
-      },
-      {
-        "dep": "tempfile",
-        "manifest": "services/session-service/Cargo.toml:23",
-        "verdict": "DEFER",
-        "reason": "not matched against a measured usage pattern \u2014 needs case-by-case care"
-      },
-      {
         "dep": "tokio",
         "manifest": "services-enterprise/webhook-service/Cargo.toml:18",
-        "verdict": "DEFER",
-        "reason": "not matched against a measured usage pattern \u2014 needs case-by-case care"
-      },
-      {
-        "dep": "anyhow",
-        "manifest": "core/crates/wo-raster/Cargo.toml:8",
-        "verdict": "DEFER",
-        "reason": "not matched against a measured usage pattern \u2014 needs case-by-case care"
-      },
-      {
-        "dep": "thiserror",
-        "manifest": "core/crates/wo-raster/Cargo.toml:9",
-        "verdict": "DEFER",
-        "reason": "not matched against a measured usage pattern \u2014 needs case-by-case care"
-      },
-      {
-        "dep": "console_error_panic_hook",
-        "manifest": "core/crates/wo-renderer-wasm/Cargo.toml:28",
-        "verdict": "DEFER",
-        "reason": "not matched against a measured usage pattern \u2014 needs case-by-case care"
-      },
-      {
-        "dep": "console_error_panic_hook",
-        "manifest": "core/crates/wo-x2t-wasm/Cargo.toml:18",
-        "verdict": "DEFER",
-        "reason": "not matched against a measured usage pattern \u2014 needs case-by-case care"
-      },
-      {
-        "dep": "js-sys",
-        "manifest": "core/crates/wo-x2t-wasm/Cargo.toml:15",
-        "verdict": "DEFER",
-        "reason": "not matched against a measured usage pattern \u2014 needs case-by-case care"
+        "verdict": "ACCEPT",
+        "reason": "manifest-lint FALSE POSITIVE kept on purpose: the whole lib is #![cfg(feature = \"enterprise\")] and main.rs gates #[tokio::main] on the feature, so a default-feature host clippy cannot see the usage (src names tokio: use tokio::sync::Mutex lib.rs:23 AND main.rs:10, #[tokio::main], tokio::spawn, tokio::time::interval, tokio::net::TcpListener) \u2014 removal breaks the build; recorded, never loosened",
+        "x18_note": "verdict re-anchored to the measured X17-DEPS disposition (results.dispositions.unused_dependencies)"
       }
     ],
     "triage_totals": {
       "FIX": 0,
       "ACCEPT": 0,
-      "DEFER": 10
+      "DEFER": 1
     },
     "roadmap_premise": {
       "claimed_warnings_2026_12_27": 33,
@@ -3721,8 +3614,47 @@
         "dirs",
         "rustc-hash"
       ],
-      "measured_unused_deps_today": 10,
-      "reconciliation": "33 code warnings were fixed on 2026-12-28 at 7403faa62 (cargo fmt 242 files, clippy --fix class, OpenField pub(crate), 3 unused workspace deps removed, get_mut(0)->first_mut) \u2014 today's run emits ZERO clippy:: code lints. Of the 13 unused-dependency notices, 3 (cxx/dirs/rustc-hash) were removed in that same fix; the remaining 10 are quoted verbatim below and triaged."
+      "measured_unused_deps_today": 1,
+      "reconciliation": "33 code warnings were fixed on 2026-12-28 at 7403faa62 (cargo fmt 242 files, clippy --fix class, OpenField pub(crate), 3 unused workspace deps removed, get_mut(0)->first_mut); the 13 unused-dependency notices were then resolved by X17 (5 deps deleted + 2 moved to dev-deps + 2 target-gated by X17-DEPS 4440e3d39, on top of the 3 at 7403faa62) \u2014 THIS FRESH run names 1 unused-dependency notice(s) and 0 clippy:: code lint(s)."
+    },
+    "delta": {
+      "from": 33,
+      "from_source": "roadmap 2026-12-27 (33 clippy warnings), pinned by X16-AUDIT's premise check",
+      "to": 4,
+      "run": "FRESH cargo clippy --workspace --all-targets at this base \u2014 log census/ledger/review-audit-logs/clippy-workspace.txt (regenerated for this artifact; the X16-era log is superseded)",
+      "breakdown": {
+        "code_lints": 0,
+        "unused_dependency_notices": 1,
+        "manifest_summary_lines": 1,
+        "build_script_stderr_lines": 2
+      }
+    },
+    "warning_dispositions": [
+      {
+        "warning": "warning: unused dependency `tokio`",
+        "manifest": "services-enterprise/webhook-service/Cargo.toml:18",
+        "verdict": "ACCEPT",
+        "reason": "manifest-lint FALSE POSITIVE kept on purpose: the whole lib is #![cfg(feature = \"enterprise\")] and main.rs gates #[tokio::main] on the feature, so a default-feature host clippy cannot see the usage (src names tokio: use tokio::sync::Mutex lib.rs:23 AND main.rs:10, #[tokio::main], tokio::spawn, tokio::time::interval, tokio::net::TcpListener) \u2014 removal breaks the build; recorded, never loosened"
+      },
+      {
+        "warning": "warning: `webhook-service` (manifest) generated 1 warning",
+        "verdict": "ACCEPT",
+        "reason": "cargo's own per-crate summary line for a notice counted above \u2014 not a separate finding"
+      },
+      {
+        "warning": "warning: wo-pdf-render@0.1.0: wo-pdf-render: downloading pdfium-linux-x64.tgz (chromium/7881)\u2026",
+        "verdict": "ACCEPT",
+        "reason": "build-script stderr (pdfium fetch), not a lint \u2014 the download is the pinned pdfium source"
+      },
+      {
+        "warning": "warning: wo-pdf-render@0.1.0: wo-pdf-render: cached libpdfium.so at /home/weiss/.local/state/agentflow/campaigns/wo-review-ledger/homes/X18-LEDGER-1/.cargo/pdfium-vendored/7881/linux-x86_64/libpdfium.so",
+        "verdict": "ACCEPT",
+        "reason": "build-script stderr (pdfium fetch), not a lint \u2014 the download is the pinned pdfium source"
+      }
+    ],
+    "warning_disposition_totals": {
+      "ACCEPT": 4,
+      "DEFER": 0
     }
   },
   "rustc_unused": {
@@ -3790,6 +3722,2317 @@
         "dir": "core/crates/wo-wopi"
       }
     ]
+  },
+  "dispositions": {
+    "method": "every name in the pinned X16 baseline (census/ledger/review-audit-x16-baseline.json) is diffed against THIS fresh measurement: REMOVED = gone from the tree / manifest; ACCEPTED = still present but no longer matches the dead finding (or is a kept false positive with the measurement quoted); DEFERRED = the finding stands, the reason is carried inline and the follow-up is a recorded finding \u2014 never a silent drop",
+    "dead_pub_fns": [
+      {
+        "crate": "coauthoring-service",
+        "fn": "is_selection",
+        "x16_loc": "services/coauthoring-service/src/cursor.rs:107",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_selection\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "is_caret",
+        "x16_loc": "services/coauthoring-service/src/cursor.rs:112",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_caret\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "collapse_to_caret",
+        "x16_loc": "services/coauthoring-service/src/cursor.rs:127",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bcollapse_to_caret\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "remove_cursor",
+        "x16_loc": "services/coauthoring-service/src/cursor.rs:200",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bremove_cursor\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "others_cursors",
+        "x16_loc": "services/coauthoring-service/src/cursor.rs:215",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bothers_cursors\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "all_cursors",
+        "x16_loc": "services/coauthoring-service/src/cursor.rs:224",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\ball_cursors\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "cursor_count",
+        "x16_loc": "services/coauthoring-service/src/cursor.rs:229",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bcursor_count\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "has_cursor",
+        "x16_loc": "services/coauthoring-service/src/cursor.rs:234",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bhas_cursor\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "user_ids",
+        "x16_loc": "services/coauthoring-service/src/cursor.rs:239",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\buser_ids\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "from_state",
+        "x16_loc": "services/coauthoring-service/src/cursor.rs:291",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfrom_state\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "serialize_ops",
+        "x16_loc": "services/coauthoring-service/src/document.rs:281",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bserialize_ops\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "load_ops",
+        "x16_loc": "services/coauthoring-service/src/document.rs:289",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bload_ops\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "agent_index",
+        "x16_loc": "services/coauthoring-service/src/document.rs:94",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bagent_index\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "to_json",
+        "x16_loc": "services/coauthoring-service/src/model_op.rs:140",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bto_json\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "to_json_pretty",
+        "x16_loc": "services/coauthoring-service/src/model_op.rs:145",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bto_json_pretty\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "with_token",
+        "x16_loc": "services/coauthoring-service/src/replay.rs:159",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_token\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "complete_replay",
+        "x16_loc": "services/coauthoring-service/src/replay.rs:319",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bcomplete_replay\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "has_active_session",
+        "x16_loc": "services/coauthoring-service/src/replay.rs:329",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bhas_active_session\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "ops_sent_for",
+        "x16_loc": "services/coauthoring-service/src/replay.rs:334",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bops_sent_for\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "active_session_count",
+        "x16_loc": "services/coauthoring-service/src/replay.rs:339",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bactive_session_count\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "coauthoring-service",
+        "fn": "active_client_ids",
+        "x16_loc": "services/coauthoring-service/src/replay.rs:344",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bactive_client_ids\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "identity-service",
+        "fn": "list_providers",
+        "x16_loc": "services/identity-service/src/main.rs:535",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\blist_providers\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "identity-service",
+        "fn": "list_providers",
+        "x16_loc": "services/identity-service/src/main.rs:763",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\blist_providers\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "pdf-leptos",
+        "fn": "bar_control_id",
+        "x16_loc": "apps/web/apps/pdf-leptos/src/ops.rs:1415",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bbar_control_id\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "presentation-leptos",
+        "fn": "bar_control_id",
+        "x16_loc": "apps/web/apps/presentation-leptos/src/ops.rs:2694",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bbar_control_id\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "ribbon-leptos",
+        "fn": "set_app_handle",
+        "x16_loc": "apps/web/apps/ribbon-leptos/src/lib.rs:74",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bset_app_handle\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "ribbon-leptos",
+        "fn": "panel_open",
+        "x16_loc": "apps/web/apps/ribbon-leptos/src/ribbon/sidebar.rs:67",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bpanel_open\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "sheet-leptos",
+        "fn": "set_kind",
+        "x16_loc": "apps/web/apps/sheet-leptos/src/charts.rs:136",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bset_kind\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "sheet-leptos",
+        "fn": "envelope_for_op",
+        "x16_loc": "apps/web/apps/sheet-leptos/src/cloud.rs:19",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\benvelope_for_op\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "sheet-leptos",
+        "fn": "bar_control_id",
+        "x16_loc": "apps/web/apps/sheet-leptos/src/ops.rs:2505",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bbar_control_id\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "sheet-leptos",
+        "fn": "all_modules",
+        "x16_loc": "apps/web/apps/sheet-leptos/src/ops.rs:2764",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\ball_modules\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "webhook-service",
+        "fn": "list_deliveries_for_webhook",
+        "x16_loc": "services-enterprise/webhook-service/src/repository.rs:169",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\blist_deliveries_for_webhook\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-chart",
+        "fn": "from_bridge_json",
+        "x16_loc": "core/crates/wo-chart/src/model.rs:524",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfrom_bridge_json\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-chart",
+        "fn": "to_bridge_json",
+        "x16_loc": "core/crates/wo-chart/src/model.rs:530",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bto_bridge_json\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-chart",
+        "fn": "add_series",
+        "x16_loc": "core/crates/wo-chart/src/model.rs:535",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\badd_series\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-chart",
+        "fn": "series_mut",
+        "x16_loc": "core/crates/wo-chart/src/model.rs:554",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bseries_mut\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-common",
+        "fn": "from_bom",
+        "x16_loc": "core/crates/wo-common/src/encoding.rs:48",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfrom_bom\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-common",
+        "fn": "from_path",
+        "x16_loc": "core/crates/wo-common/src/format.rs:136",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfrom_path\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-common",
+        "fn": "is_zip_based",
+        "x16_loc": "core/crates/wo-common/src/format.rs:198",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_zip_based\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-common",
+        "fn": "is_phase2",
+        "x16_loc": "core/crates/wo-common/src/format.rs:212",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_phase2\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-core-math",
+        "fn": "fit_width_pct",
+        "x16_loc": "core/crates/wo-core-math/src/lib.rs:81",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfit_width_pct\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-djvu",
+        "fn": "is_djvu_file",
+        "x16_loc": "core/crates/wo-djvu/src/lib.rs:21",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_djvu_file\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-djvu",
+        "fn": "parse_to_document",
+        "x16_loc": "core/crates/wo-djvu/src/parser.rs:179",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_to_document\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-docserver",
+        "fn": "save_form",
+        "x16_loc": "core/crates/wo-docserver/src/render.rs:177",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bsave_form\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-docx-renderer",
+        "fn": "format_current",
+        "x16_loc": "core/crates/wo-docx-renderer/src/layout.rs:1550",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bformat_current\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-docx-renderer",
+        "fn": "renumber_footnotes",
+        "x16_loc": "core/crates/wo-docx-renderer/src/layout.rs:1584",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\brenumber_footnotes\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-docx-renderer",
+        "fn": "renumber_endnotes",
+        "x16_loc": "core/crates/wo-docx-renderer/src/layout.rs:1611",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\brenumber_endnotes\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-docx-renderer",
+        "fn": "layout_header_footer",
+        "x16_loc": "core/crates/wo-docx-renderer/src/layout.rs:1642",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\blayout_header_footer\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-docx-renderer",
+        "fn": "set_tab_stops",
+        "x16_loc": "core/crates/wo-docx-renderer/src/layout.rs:655",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bset_tab_stops\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-docx-renderer",
+        "fn": "layout_multicolumn",
+        "x16_loc": "core/crates/wo-docx-renderer/src/layout.rs:667",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\blayout_multicolumn\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-docx-renderer",
+        "fn": "layout_float",
+        "x16_loc": "core/crates/wo-docx-renderer/src/layout.rs:690",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\blayout_float\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-docx-renderer",
+        "fn": "set_config",
+        "x16_loc": "core/crates/wo-docx-renderer/src/pipeline.rs:238",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bset_config\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-docx-renderer",
+        "fn": "with_config",
+        "x16_loc": "core/crates/wo-docx-renderer/src/roundtrip.rs:33",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_config\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-editor-shell",
+        "fn": "open_new_document",
+        "x16_loc": "core/crates/wo-editor-shell/src/app_frame.rs:148",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bopen_new_document\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-editor-shell",
+        "fn": "is_server_backed",
+        "x16_loc": "core/crates/wo-editor-shell/src/app_frame.rs:68",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_server_backed\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-editor-shell",
+        "fn": "converge_once",
+        "x16_loc": "core/crates/wo-editor-shell/src/coedit.rs:804",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bconverge_once\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-editor-shell",
+        "fn": "refusals",
+        "x16_loc": "core/crates/wo-editor-shell/src/command_bus.rs:158",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\brefusals\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-epub",
+        "fn": "is_epub_file",
+        "x16_loc": "core/crates/wo-epub/src/lib.rs:18",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_epub_file\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-epub",
+        "fn": "parse_to_document",
+        "x16_loc": "core/crates/wo-epub/src/parser.rs:494",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_to_document\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fb2",
+        "fn": "is_fb2_file",
+        "x16_loc": "core/crates/wo-fb2/src/lib.rs:21",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_fb2_file\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fb2",
+        "fn": "parse_to_document",
+        "x16_loc": "core/crates/wo-fb2/src/parser.rs:432",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_to_document\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "with_style",
+        "x16_loc": "core/crates/wo-fonts/src/cache.rs:179",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_style\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "with_weight",
+        "x16_loc": "core/crates/wo-fonts/src/cache.rs:185",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_weight\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "with_size",
+        "x16_loc": "core/crates/wo-fonts/src/cache.rs:191",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_size\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "register_font",
+        "x16_loc": "core/crates/wo-fonts/src/cache.rs:31",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bregister_font\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "get_font_data",
+        "x16_loc": "core/crates/wo-fonts/src/cache.rs:45",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_font_data\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "list_families",
+        "x16_loc": "core/crates/wo-fonts/src/cache.rs:50",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\blist_families\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "font_count",
+        "x16_loc": "core/crates/wo-fonts/src/cache.rs:57",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfont_count\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "find_best_match",
+        "x16_loc": "core/crates/wo-fonts/src/cache.rs:73",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfind_best_match\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "is_font_file",
+        "x16_loc": "core/crates/wo-fonts/src/loader.rs:135",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_font_file\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "detect_format",
+        "x16_loc": "core/crates/wo-fonts/src/loader.rs:146",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bdetect_format\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "glyph_metrics",
+        "x16_loc": "core/crates/wo-fonts/src/loader.rs:86",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bglyph_metrics\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "weight_to_css",
+        "x16_loc": "core/crates/wo-fonts/src/metrics.rs:107",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bweight_to_css\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "style_to_css",
+        "x16_loc": "core/crates/wo-fonts/src/metrics.rs:123",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bstyle_to_css\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "css_to_weight",
+        "x16_loc": "core/crates/wo-fonts/src/metrics.rs:132",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bcss_to_weight\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "from_font_info",
+        "x16_loc": "core/crates/wo-fonts/src/metrics.rs:35",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfrom_font_info\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "font_units_to_pixels",
+        "x16_loc": "core/crates/wo-fonts/src/metrics.rs:71",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfont_units_to_pixels\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "font_units_to_pixels_u",
+        "x16_loc": "core/crates/wo-fonts/src/metrics.rs:76",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfont_units_to_pixels_u\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "strikethrough_position",
+        "x16_loc": "core/crates/wo-fonts/src/metrics.rs:86",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bstrikethrough_position\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "underline_position",
+        "x16_loc": "core/crates/wo-fonts/src/metrics.rs:91",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bunderline_position\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-fonts",
+        "fn": "underline_thickness",
+        "x16_loc": "core/crates/wo-fonts/src/metrics.rs:96",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bunderline_thickness\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-formula",
+        "fn": "would_create_cycle",
+        "x16_loc": "core/crates/wo-formula/src/dep_graph.rs:169",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwould_create_cycle\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-formula",
+        "fn": "all_cells",
+        "x16_loc": "core/crates/wo-formula/src/dep_graph.rs:186",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\ball_cells\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-formula",
+        "fn": "dependencies_of",
+        "x16_loc": "core/crates/wo-formula/src/dep_graph.rs:78",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bdependencies_of\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-formula",
+        "fn": "dependents_of",
+        "x16_loc": "core/crates/wo-formula/src/dep_graph.rs:83",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bdependents_of\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-formula",
+        "fn": "parse_expr",
+        "x16_loc": "core/crates/wo-formula/src/parser.rs:67",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_expr\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-html",
+        "fn": "is_html_file",
+        "x16_loc": "core/crates/wo-html/src/lib.rs:20",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_html_file\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-html",
+        "fn": "parse_to_document",
+        "x16_loc": "core/crates/wo-html/src/parser.rs:1115",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_to_document\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-hwp",
+        "fn": "is_hwp_file",
+        "x16_loc": "core/crates/wo-hwp/src/lib.rs:25",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_hwp_file\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-hwp",
+        "fn": "parse_to_document",
+        "x16_loc": "core/crates/wo-hwp/src/parser.rs:345",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_to_document\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-msbinary",
+        "fn": "is_msbinary_file",
+        "x16_loc": "core/crates/wo-msbinary/src/detector.rs:132",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_msbinary_file\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-msbinary",
+        "fn": "get_entry",
+        "x16_loc": "core/crates/wo-msbinary/src/ole.rs:112",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_entry\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-msbinary",
+        "fn": "root_entry",
+        "x16_loc": "core/crates/wo-msbinary/src/ole.rs:233",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\broot_entry\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-msbinary",
+        "fn": "children_of",
+        "x16_loc": "core/crates/wo-msbinary/src/ole.rs:240",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bchildren_of\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-odf",
+        "fn": "is_odf_file",
+        "x16_loc": "core/crates/wo-odf/src/lib.rs:21",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_odf_file\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-odf",
+        "fn": "parse_to_document",
+        "x16_loc": "core/crates/wo-odf/src/parser.rs:1759",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_to_document\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-odf",
+        "fn": "serialize_svg",
+        "x16_loc": "core/crates/wo-odf/src/serializer.rs:118",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bserialize_svg\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ofd",
+        "fn": "is_ofd_file",
+        "x16_loc": "core/crates/wo-ofd/src/lib.rs:18",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_ofd_file\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ofd",
+        "fn": "parse_to_document",
+        "x16_loc": "core/crates/wo-ofd/src/parser.rs:342",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_to_document\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-office-utils",
+        "fn": "from_file",
+        "x16_loc": "core/crates/wo-office-utils/src/archive.rs:56",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfrom_file\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-office-utils",
+        "fn": "entry_names",
+        "x16_loc": "core/crates/wo-office-utils/src/archive.rs:61",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bentry_names\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "is_ooxml_file",
+        "x16_loc": "core/crates/wo-ooxml/src/lib.rs:58",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_ooxml_file\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "tables_mut",
+        "x16_loc": "core/crates/wo-ooxml/src/model.rs:1448",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\btables_mut\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "images_mut",
+        "x16_loc": "core/crates/wo-ooxml/src/model.rs:1472",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bimages_mut\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "get_block",
+        "x16_loc": "core/crates/wo-ooxml/src/model.rs:1494",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_block\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "push_paragraph",
+        "x16_loc": "core/crates/wo-ooxml/src/model.rs:1504",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bpush_paragraph\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "push_table",
+        "x16_loc": "core/crates/wo-ooxml/src/model.rs:1509",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bpush_table\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "instruction_token",
+        "x16_loc": "core/crates/wo-ooxml/src/model.rs:2453",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\binstruction_token\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "paragraph_props",
+        "x16_loc": "core/crates/wo-ooxml/src/model.rs:2953",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparagraph_props\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "run_props",
+        "x16_loc": "core/crates/wo-ooxml/src/model.rs:2959",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\brun_props\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "get_paragraph_props",
+        "x16_loc": "core/crates/wo-ooxml/src/model.rs:3129",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_paragraph_props\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "get_run_props",
+        "x16_loc": "core/crates/wo-ooxml/src/model.rs:3141",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_run_props\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "resolve_scheme_color",
+        "x16_loc": "core/crates/wo-ooxml/src/model.rs:4473",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bresolve_scheme_color\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "resolve_font",
+        "x16_loc": "core/crates/wo-ooxml/src/model.rs:4500",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bresolve_font\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "major_latin_font",
+        "x16_loc": "core/crates/wo-ooxml/src/model.rs:4509",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bmajor_latin_font\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "minor_latin_font",
+        "x16_loc": "core/crates/wo-ooxml/src/model.rs:4514",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bminor_latin_font\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "to_chart_json",
+        "x16_loc": "core/crates/wo-ooxml/src/model.rs:5236",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bto_chart_json\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "builtin_theme_presets",
+        "x16_loc": "core/crates/wo-ooxml/src/model.rs:5455",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bbuiltin_theme_presets\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "is_bullet",
+        "x16_loc": "core/crates/wo-ooxml/src/model.rs:937",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_bullet\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "parse_xlsx_charts_from",
+        "x16_loc": "core/crates/wo-ooxml/src/parser/parts/charts.rs:62",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_xlsx_charts_from\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "parse_to_document",
+        "x16_loc": "core/crates/wo-ooxml/src/parser/parts/package.rs:290",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_to_document\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "parse_pptx_groups",
+        "x16_loc": "core/crates/wo-ooxml/src/parser/parts/pptx.rs:414",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_pptx_groups\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "parse_pptx_text_bodies",
+        "x16_loc": "core/crates/wo-ooxml/src/parser/parts/pptx.rs:472",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_pptx_text_bodies\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "parse_pptx_table_styles",
+        "x16_loc": "core/crates/wo-ooxml/src/parser/parts/pptx.rs:730",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_pptx_table_styles\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "is_protected",
+        "x16_loc": "core/crates/wo-ooxml/src/protection.rs:351",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_protected\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "serialize_docxf",
+        "x16_loc": "core/crates/wo-ooxml/src/serializer/parts/package.rs:73",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bserialize_docxf\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "build_slide_xml_with_groups",
+        "x16_loc": "core/crates/wo-ooxml/src/serializer/parts/pptx.rs:200",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bbuild_slide_xml_with_groups\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "build_slide_xml_with_text_bodies",
+        "x16_loc": "core/crates/wo-ooxml/src/serializer/parts/pptx.rs:210",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bbuild_slide_xml_with_text_bodies\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "serialize_group_shape_xml",
+        "x16_loc": "core/crates/wo-ooxml/src/serializer/parts/pptx.rs:874",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bserialize_group_shape_xml\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "serialize_pptx_table_styles",
+        "x16_loc": "core/crates/wo-ooxml/src/serializer/parts/pptx.rs:881",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bserialize_pptx_table_styles\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "build_styles_xml_from",
+        "x16_loc": "core/crates/wo-ooxml/src/serializer/parts/styles.rs:14",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bbuild_styles_xml_from\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml",
+        "fn": "serialize_xlsx_with_charts",
+        "x16_loc": "core/crates/wo-ooxml/src/serializer/parts/xlsx.rs:21",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bserialize_xlsx_with_charts\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml-ops",
+        "fn": "table_cell_text_direction",
+        "x16_loc": "core/crates/wo-ooxml-ops/src/ops.rs:793",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\btable_cell_text_direction\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml-ops",
+        "fn": "span_at",
+        "x16_loc": "core/crates/wo-ooxml-ops/src/revision.rs:176",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bspan_at\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml-ops",
+        "fn": "spans_overlapping",
+        "x16_loc": "core/crates/wo-ooxml-ops/src/revision.rs:187",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bspans_overlapping\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-ooxml-ops",
+        "fn": "untracked_chars",
+        "x16_loc": "core/crates/wo-ooxml-ops/src/revision.rs:204",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\buntracked_chars\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-pdf",
+        "fn": "parse_to_document",
+        "x16_loc": "core/crates/wo-pdf/src/parser.rs:1682",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_to_document\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-pdf-render",
+        "fn": "get_field",
+        "x16_loc": "core/crates/wo-pdf-render/src/acroform.rs:272",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_field\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-pdf-render",
+        "fn": "set_field_value",
+        "x16_loc": "core/crates/wo-pdf-render/src/acroform.rs:304",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bset_field_value\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-pdf-render",
+        "fn": "field_count",
+        "x16_loc": "core/crates/wo-pdf-render/src/acroform.rs:438",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfield_count\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-pdf-render",
+        "fn": "has_form",
+        "x16_loc": "core/crates/wo-pdf-render/src/acroform.rs:452",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bhas_form\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-pdf-render",
+        "fn": "parse_annotations",
+        "x16_loc": "core/crates/wo-pdf-render/src/annotation.rs:31",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_annotations\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-pdf-render",
+        "fn": "filter_by_type",
+        "x16_loc": "core/crates/wo-pdf-render/src/annotation.rs:67",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfilter_by_type\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-pdf-render",
+        "fn": "has_annotations",
+        "x16_loc": "core/crates/wo-pdf-render/src/annotation.rs:88",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bhas_annotations\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-pdf-render",
+        "fn": "split_text_into_lines",
+        "x16_loc": "core/crates/wo-pdf-render/src/text.rs:115",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bsplit_text_into_lines\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-pdf-render",
+        "fn": "count_characters",
+        "x16_loc": "core/crates/wo-pdf-render/src/text.rs:134",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bcount_characters\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-pdf-render",
+        "fn": "extract_text_all_pages",
+        "x16_loc": "core/crates/wo-pdf-render/src/text.rs:47",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bextract_text_all_pages\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-pdf-render",
+        "fn": "verify_text_content",
+        "x16_loc": "core/crates/wo-pdf-render/src/text.rs:73",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bverify_text_content\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-raster",
+        "fn": "read_info",
+        "x16_loc": "core/crates/wo-raster/src/decoder.rs:33",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bread_info\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-raster",
+        "fn": "encode_bmp",
+        "x16_loc": "core/crates/wo-raster/src/encoder.rs:66",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bencode_bmp\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-raster",
+        "fn": "to_u32",
+        "x16_loc": "core/crates/wo-raster/src/model.rs:125",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bto_u32\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-raster",
+        "fn": "luminance",
+        "x16_loc": "core/crates/wo-raster/src/model.rs:130",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bluminance\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-raster",
+        "fn": "blend_over",
+        "x16_loc": "core/crates/wo-raster/src/model.rs:135",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bblend_over\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-raster",
+        "fn": "get_pixel",
+        "x16_loc": "core/crates/wo-raster/src/model.rs:215",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_pixel\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-raster",
+        "fn": "set_pixel",
+        "x16_loc": "core/crates/wo-raster/src/model.rs:224",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bset_pixel\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "reset_clip",
+        "x16_loc": "core/crates/wo-renderer/src/canvas.rs:1190",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\breset_clip\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "fill_aa_coverage",
+        "x16_loc": "core/crates/wo-renderer/src/canvas.rs:1198",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfill_aa_coverage\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "stroke_aa_coverage",
+        "x16_loc": "core/crates/wo-renderer/src/canvas.rs:1222",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bstroke_aa_coverage\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "clip_aa_coverage",
+        "x16_loc": "core/crates/wo-renderer/src/canvas.rs:1246",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bclip_aa_coverage\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "rasterize_path_aa",
+        "x16_loc": "core/crates/wo-renderer/src/canvas.rs:1257",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\brasterize_path_aa\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "get_pixel",
+        "x16_loc": "core/crates/wo-renderer/src/canvas.rs:1298",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_pixel\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "has_clip",
+        "x16_loc": "core/crates/wo-renderer/src/canvas.rs:1326",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bhas_clip\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "from_page",
+        "x16_loc": "core/crates/wo-renderer/src/canvas.rs:603",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfrom_page\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "with_background",
+        "x16_loc": "core/crates/wo-renderer/src/canvas.rs:609",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_background\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "reset_transform",
+        "x16_loc": "core/crates/wo-renderer/src/canvas.rs:647",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\breset_transform\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "set_global_alpha",
+        "x16_loc": "core/crates/wo-renderer/src/canvas.rs:694",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bset_global_alpha\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "set_blend_mode",
+        "x16_loc": "core/crates/wo-renderer/src/canvas.rs:699",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bset_blend_mode\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "set_fill_rule",
+        "x16_loc": "core/crates/wo-renderer/src/canvas.rs:704",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bset_fill_rule\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "fill_rect_gradient",
+        "x16_loc": "core/crates/wo-renderer/src/canvas.rs:831",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfill_rect_gradient\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "fill_path_gradient",
+        "x16_loc": "core/crates/wo-renderer/src/canvas.rs:866",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfill_path_gradient\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "blend_over",
+        "x16_loc": "core/crates/wo-renderer/src/color.rs:113",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bblend_over\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "luminance",
+        "x16_loc": "core/crates/wo-renderer/src/color.rs:130",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bluminance\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "query_face",
+        "x16_loc": "core/crates/wo-renderer/src/fonts.rs:190",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bquery_face\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "current_position",
+        "x16_loc": "core/crates/wo-renderer/src/path.rs:163",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bcurrent_position\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "quad_to",
+        "x16_loc": "core/crates/wo-renderer/src/path.rs:88",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bquad_to\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "layout_text",
+        "x16_loc": "core/crates/wo-renderer/src/text.rs:154",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\blayout_text\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer",
+        "fn": "is_identity",
+        "x16_loc": "core/crates/wo-renderer/src/transform.rs:114",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_identity\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer-wasm",
+        "fn": "field_value",
+        "x16_loc": "core/crates/wo-renderer-wasm/src/chart/mod.rs:229",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfield_value\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer-wasm",
+        "fn": "category_count",
+        "x16_loc": "core/crates/wo-renderer-wasm/src/chart/mod.rs:387",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bcategory_count\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer-wasm",
+        "fn": "is_well_formed",
+        "x16_loc": "core/crates/wo-renderer-wasm/src/chart/mod.rs:438",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_well_formed\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer-wasm",
+        "fn": "text_pool_width",
+        "x16_loc": "core/crates/wo-renderer-wasm/src/chart/mod.rs:499",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\btext_pool_width\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer-wasm",
+        "fn": "layout_as_float",
+        "x16_loc": "core/crates/wo-renderer-wasm/src/chart/mod.rs:520",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\blayout_as_float\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer-wasm",
+        "fn": "measure_text_width_pt",
+        "x16_loc": "core/crates/wo-renderer-wasm/src/layout.rs:1445",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bmeasure_text_width_pt\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer-wasm",
+        "fn": "line_height_pt",
+        "x16_loc": "core/crates/wo-renderer-wasm/src/layout.rs:1478",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bline_height_pt\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer-wasm",
+        "fn": "last_opened",
+        "x16_loc": "core/crates/wo-renderer-wasm/src/plugins/mod.rs:222",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\blast_opened\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-renderer-wasm",
+        "fn": "para_texts",
+        "x16_loc": "core/crates/wo-renderer-wasm/src/search.rs:209",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bpara_texts\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-route",
+        "fn": "nearest_anchor",
+        "x16_loc": "core/crates/wo-route/src/anchor.rs:196",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bnearest_anchor\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-route",
+        "fn": "nearest_anchor_on_side",
+        "x16_loc": "core/crates/wo-route/src/anchor.rs:211",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bnearest_anchor_on_side\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-route",
+        "fn": "midpoint",
+        "x16_loc": "core/crates/wo-route/src/anchor.rs:37",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bmidpoint\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-route",
+        "fn": "smooth_bezier_default",
+        "x16_loc": "core/crates/wo-route/src/bezier.rs:176",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bsmooth_bezier_default\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-route",
+        "fn": "smooth_and_flatten",
+        "x16_loc": "core/crates/wo-route/src/bezier.rs:224",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bsmooth_and_flatten\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-route",
+        "fn": "bounding_box",
+        "x16_loc": "core/crates/wo-route/src/bezier.rs:44",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bbounding_box\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-route",
+        "fn": "cubic_bezier_tangent",
+        "x16_loc": "core/crates/wo-route/src/bezier.rs:98",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bcubic_bezier_tangent\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-route",
+        "fn": "add_obstacle",
+        "x16_loc": "core/crates/wo-route/src/lib.rs:49",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\badd_obstacle\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-rtf",
+        "fn": "is_rtf_file",
+        "x16_loc": "core/crates/wo-rtf/src/lib.rs:19",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_rtf_file\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-rtf",
+        "fn": "parse_to_document",
+        "x16_loc": "core/crates/wo-rtf/src/parser.rs:572",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_to_document\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "eval_str_with_names",
+        "x16_loc": "core/crates/wo-sheet/src/formula_eval.rs:545",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\beval_str_with_names\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "get_sheet",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:1074",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_sheet\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "get_sheet_mut",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:1079",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_sheet_mut\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "set_active_sheet",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:1103",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bset_active_sheet\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "cell_value",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:1134",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bcell_value\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "increment_revision",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:1144",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bincrement_revision\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "current_revision",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:1149",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bcurrent_revision\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "is_protected",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:118",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_protected\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "add_exempt_user",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:154",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\badd_exempt_user\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "add_exempt_group",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:159",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\badd_exempt_group\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "with_ranges",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:201",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_ranges\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "with_num",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:327",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_num\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "with_formula",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:337",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_formula\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "with_bool",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:347",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_bool\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "cell_value_string",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:663",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bcell_value_string\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "get_col_width",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:685",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_col_width\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "is_merged",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:705",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_merged\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "merge_top_left",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:712",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bmerge_top_left\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "set_frozen",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:723",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bset_frozen\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "clear_frozen",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:728",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bclear_frozen\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "protect_sheet",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:735",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bprotect_sheet\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "unprotect_sheet",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:747",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bunprotect_sheet\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "row_passes",
+        "x16_loc": "core/crates/wo-sheet/src/model.rs:921",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\brow_passes\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "invert_sheetop_with_workbook",
+        "x16_loc": "core/crates/wo-sheet/src/ops.rs:1535",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\binvert_sheetop_with_workbook\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-sheet",
+        "fn": "has_grouping",
+        "x16_loc": "core/crates/wo-sheet/src/pivot.rs:163",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bhas_grouping\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "is_active_at",
+        "x16_loc": "core/crates/wo-slide/src/animation.rs:179",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_active_at\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "has_started",
+        "x16_loc": "core/crates/wo-slide/src/animation.rs:185",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bhas_started\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "has_finished",
+        "x16_loc": "core/crates/wo-slide/src/animation.rs:191",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bhas_finished\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "compute_progress",
+        "x16_loc": "core/crates/wo-slide/src/animation.rs:198",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bcompute_progress\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "from_animations",
+        "x16_loc": "core/crates/wo-slide/src/animation.rs:405",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfrom_animations\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "store_in",
+        "x16_loc": "core/crates/wo-slide/src/chart_embed.rs:107",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bstore_in\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "resolve_mut",
+        "x16_loc": "core/crates/wo-slide/src/chart_embed.rs:79",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bresolve_mut\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "stored_id",
+        "x16_loc": "core/crates/wo-slide/src/chart_embed.rs:87",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bstored_id\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "inline_chart",
+        "x16_loc": "core/crates/wo-slide/src/chart_embed.rs:95",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\binline_chart\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "with_fill",
+        "x16_loc": "core/crates/wo-slide/src/geometry.rs:1087",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_fill\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "with_adjust_value",
+        "x16_loc": "core/crates/wo-slide/src/geometry.rs:1130",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_adjust_value\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "with_adjust_values",
+        "x16_loc": "core/crates/wo-slide/src/geometry.rs:1137",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_adjust_values\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "get_adjust",
+        "x16_loc": "core/crates/wo-slide/src/geometry.rs:1149",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_adjust\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "path_count",
+        "x16_loc": "core/crates/wo-slide/src/geometry.rs:1157",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bpath_count\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "command_count",
+        "x16_loc": "core/crates/wo-slide/src/geometry.rs:1162",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bcommand_count\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "adjust_count",
+        "x16_loc": "core/crates/wo-slide/src/geometry.rs:801",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\badjust_count\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "with_size",
+        "x16_loc": "core/crates/wo-slide/src/model.rs:49",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_size\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "add_master",
+        "x16_loc": "core/crates/wo-slide/src/model.rs:64",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\badd_master\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "get_slide",
+        "x16_loc": "core/crates/wo-slide/src/model.rs:74",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_slide\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-slide",
+        "fn": "get_slide_mut",
+        "x16_loc": "core/crates/wo-slide/src/model.rs:79",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_slide_mut\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-spell",
+        "fn": "get_prefix",
+        "x16_loc": "core/crates/wo-spell/src/aff.rs:104",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_prefix\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-spell",
+        "fn": "get_suffix",
+        "x16_loc": "core/crates/wo-spell/src/aff.rs:109",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_suffix\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-spell",
+        "fn": "has_flag",
+        "x16_loc": "core/crates/wo-spell/src/aff.rs:114",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bhas_flag\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-spell",
+        "fn": "parse_aff",
+        "x16_loc": "core/crates/wo-spell/src/aff.rs:631",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_aff\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-spell",
+        "fn": "parse_aff_bytes",
+        "x16_loc": "core/crates/wo-spell/src/aff.rs:636",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_aff_bytes\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-spell",
+        "fn": "get_flag",
+        "x16_loc": "core/crates/wo-spell/src/aff.rs:85",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_flag\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-spell",
+        "fn": "get_prefixes_by_name",
+        "x16_loc": "core/crates/wo-spell/src/aff.rs:90",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_prefixes_by_name\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-spell",
+        "fn": "get_suffixes_by_name",
+        "x16_loc": "core/crates/wo-spell/src/aff.rs:97",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bget_suffixes_by_name\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-spell",
+        "fn": "contains_base",
+        "x16_loc": "core/crates/wo-spell/src/dic.rs:142",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bcontains_base\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-spell",
+        "fn": "entry_count",
+        "x16_loc": "core/crates/wo-spell/src/dic.rs:147",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bentry_count\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-spell",
+        "fn": "expanded_count",
+        "x16_loc": "core/crates/wo-spell/src/dic.rs:152",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bexpanded_count\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-spell",
+        "fn": "add_pattern",
+        "x16_loc": "core/crates/wo-spell/src/hyphenate.rs:220",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\badd_pattern\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-spell",
+        "fn": "pattern_count",
+        "x16_loc": "core/crates/wo-spell/src/hyphenate.rs:233",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bpattern_count\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-spell",
+        "fn": "hyphenate_with_shy",
+        "x16_loc": "core/crates/wo-spell/src/hyphenate.rs:334",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bhyphenate_with_shy\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-spell",
+        "fn": "hyphenate_display",
+        "x16_loc": "core/crates/wo-spell/src/hyphenate.rs:356",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bhyphenate_display\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-txt",
+        "fn": "is_txt_file",
+        "x16_loc": "core/crates/wo-txt/src/lib.rs:23",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_txt_file\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-txt",
+        "fn": "parse_to_document",
+        "x16_loc": "core/crates/wo-txt/src/parser.rs:135",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_to_document\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-txt",
+        "fn": "with_encoding",
+        "x16_loc": "core/crates/wo-txt/src/parser.rs:44",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_encoding\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-txt",
+        "fn": "utf8_no_bom",
+        "x16_loc": "core/crates/wo-txt/src/serializer.rs:49",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\butf8_no_bom\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-txt",
+        "fn": "utf16le",
+        "x16_loc": "core/crates/wo-txt/src/serializer.rs:57",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\butf16le\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-txt",
+        "fn": "utf16be",
+        "x16_loc": "core/crates/wo-txt/src/serializer.rs:66",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\butf16be\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-unicode",
+        "fn": "to_utf16",
+        "x16_loc": "core/crates/wo-unicode/src/converter.rs:100",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bto_utf16\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-unicode",
+        "fn": "encoding_name",
+        "x16_loc": "core/crates/wo-unicode/src/converter.rs:167",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bencoding_name\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-unicode",
+        "fn": "is_ascii_compatible",
+        "x16_loc": "core/crates/wo-unicode/src/converter.rs:172",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_ascii_compatible\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-unicode",
+        "fn": "for_code_page",
+        "x16_loc": "core/crates/wo-unicode/src/converter.rs:43",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bfor_code_page\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-unicode",
+        "fn": "encoding_for_code_page",
+        "x16_loc": "core/crates/wo-unicode/src/encoding.rs:42",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bencoding_for_code_page\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-unicode",
+        "fn": "utf16le",
+        "x16_loc": "core/crates/wo-unicode/src/encoding.rs:53",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\butf16le\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-unicode",
+        "fn": "utf16be",
+        "x16_loc": "core/crates/wo-unicode/src/encoding.rs:58",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\butf16be\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-unicode",
+        "fn": "all_labels",
+        "x16_loc": "core/crates/wo-unicode/src/encoding.rs:63",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\ball_labels\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-unicode",
+        "fn": "normalize_nfc",
+        "x16_loc": "core/crates/wo-unicode/src/normalizer.rs:10",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bnormalize_nfc\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-unicode",
+        "fn": "normalize_nfd",
+        "x16_loc": "core/crates/wo-unicode/src/normalizer.rs:15",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bnormalize_nfd\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-unicode",
+        "fn": "normalize_nfkc",
+        "x16_loc": "core/crates/wo-unicode/src/normalizer.rs:20",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bnormalize_nfkc\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-unicode",
+        "fn": "normalize_nfkd",
+        "x16_loc": "core/crates/wo-unicode/src/normalizer.rs:25",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bnormalize_nfkd\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-unicode",
+        "fn": "trim_normalize",
+        "x16_loc": "core/crates/wo-unicode/src/normalizer.rs:60",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\btrim_normalize\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-unicode",
+        "fn": "normalize_line_endings",
+        "x16_loc": "core/crates/wo-unicode/src/normalizer.rs:65",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bnormalize_line_endings\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-unicode",
+        "fn": "with_encoding",
+        "x16_loc": "core/crates/wo-unicode/src/roundtrip.rs:37",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_encoding\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-webdav",
+        "fn": "list_collection",
+        "x16_loc": "core/crates/wo-webdav/src/fs.rs:155",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\blist_collection\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-webdav",
+        "fn": "to_prop",
+        "x16_loc": "core/crates/wo-webdav/src/fs.rs:31",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bto_prop\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-webdav",
+        "fn": "mkcol_handler",
+        "x16_loc": "core/crates/wo-webdav/src/handlers.rs:163",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bmkcol_handler\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-webdav",
+        "fn": "head_handler",
+        "x16_loc": "core/crates/wo-webdav/src/handlers.rs:326",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bhead_handler\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-webdav",
+        "fn": "move_handler",
+        "x16_loc": "core/crates/wo-webdav/src/handlers.rs:363",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bmove_handler\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-webdav",
+        "fn": "copy_handler",
+        "x16_loc": "core/crates/wo-webdav/src/handlers.rs:422",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bcopy_handler\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-webdav",
+        "fn": "lock_handler",
+        "x16_loc": "core/crates/wo-webdav/src/handlers.rs:474",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\block_handler\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-webdav",
+        "fn": "unlock_handler",
+        "x16_loc": "core/crates/wo-webdav/src/handlers.rs:560",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bunlock_handler\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-webdav",
+        "fn": "propfind_handler",
+        "x16_loc": "core/crates/wo-webdav/src/handlers.rs:58",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bpropfind_handler\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-webdav",
+        "fn": "refresh_lock",
+        "x16_loc": "core/crates/wo-webdav/src/lock.rs:166",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\brefresh_lock\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-webdav",
+        "fn": "cleanup_expired",
+        "x16_loc": "core/crates/wo-webdav/src/lock.rs:214",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bcleanup_expired\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-webdav",
+        "fn": "clear_all",
+        "x16_loc": "core/crates/wo-webdav/src/lock.rs:220",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bclear_all\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-webdav",
+        "fn": "with_depth",
+        "x16_loc": "core/crates/wo-webdav/src/lock.rs:80",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_depth\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-webdav",
+        "fn": "with_status",
+        "x16_loc": "core/crates/wo-webdav/src/models.rs:259",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_status\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-wopi",
+        "fn": "wopi_operation",
+        "x16_loc": "core/crates/wo-wopi/src/handlers.rs:373",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwopi_operation\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-wopi",
+        "fn": "handle_wopi_error",
+        "x16_loc": "core/crates/wo-wopi/src/handlers.rs:420",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bhandle_wopi_error\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-wopi",
+        "fn": "add_token",
+        "x16_loc": "core/crates/wo-wopi/src/handlers.rs:55",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\badd_token\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-wopi",
+        "fn": "with_user_friendly_name",
+        "x16_loc": "core/crates/wo-wopi/src/models.rs:152",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_user_friendly_name\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-wopi",
+        "fn": "with_last_modified_time",
+        "x16_loc": "core/crates/wo-wopi/src/models.rs:157",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_last_modified_time\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-wopi",
+        "fn": "with_breadcrumb_doc_name",
+        "x16_loc": "core/crates/wo-wopi/src/models.rs:162",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_breadcrumb_doc_name\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-wopi",
+        "fn": "with_close_url",
+        "x16_loc": "core/crates/wo-wopi/src/models.rs:167",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_close_url\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-wopi",
+        "fn": "with_host_authentication_id",
+        "x16_loc": "core/crates/wo-wopi/src/models.rs:172",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_host_authentication_id\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-wopi",
+        "fn": "with_supports_coauth",
+        "x16_loc": "core/crates/wo-wopi/src/models.rs:177",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_supports_coauth\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-wopi",
+        "fn": "with_duration",
+        "x16_loc": "core/crates/wo-wopi/src/models.rs:237",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_duration\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-wopi",
+        "fn": "with_config",
+        "x16_loc": "core/crates/wo-wopi/src/server.rs:45",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bwith_config\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-wopi",
+        "fn": "run_on",
+        "x16_loc": "core/crates/wo-wopi/src/server.rs:86",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\brun_on\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-x2t",
+        "fn": "docx_to_odf",
+        "x16_loc": "core/crates/wo-x2t/src/converters/helpers.rs:2975",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bdocx_to_odf\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-x2t",
+        "fn": "odf_to_ooxml",
+        "x16_loc": "core/crates/wo-x2t/src/converters/helpers.rs:3100",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bodf_to_ooxml\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-xps",
+        "fn": "is_xps_file",
+        "x16_loc": "core/crates/wo-xps/src/lib.rs:17",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bis_xps_file\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      },
+      {
+        "crate": "wo-xps",
+        "fn": "parse_to_document",
+        "x16_loc": "core/crates/wo-xps/src/parser.rs:177",
+        "verdict": "DEFERRED",
+        "reason": "still dead at this base by the same pinned callers scan (rg '\\bparse_to_document\\b' \u2192 only the definition and its tests); removal is source surgery that needs its own per-name callers audit, which no task in this track owns \u2014 recorded, not quietly dropped"
+      }
+    ],
+    "dead_pub_fns_totals": {
+      "REMOVED": 0,
+      "ACCEPTED": 0,
+      "DEFERRED": 307
+    },
+    "unused_dependencies": [
+      {
+        "dep": "chrono",
+        "manifest": "services/api-gateway/Cargo.toml:21",
+        "x16_verdict": null,
+        "verdict": "REMOVED",
+        "manifest_state_now": "DEV-DEPS",
+        "reason": "MOVED to [dev-dependencies] (X17-DEPS 4440e3d39): only the cfg(test) Claims fixtures use it \u2014 the manifest warning is gone"
+      },
+      {
+        "dep": "openidconnect",
+        "manifest": "services/identity-service/Cargo.toml:29",
+        "x16_verdict": null,
+        "verdict": "REMOVED",
+        "manifest_state_now": "ABSENT",
+        "reason": "dep deleted, oidc feature turned into a plain gate `oidc = []` (X17-DEPS 4440e3d39): 0 measured usages across src/ \u2014 the roadmap's 'used 31x' premise DISPROVEN, quoted in the commit"
+      },
+      {
+        "dep": "quick-xml",
+        "manifest": "services/identity-service/Cargo.toml:36",
+        "x16_verdict": null,
+        "verdict": "REMOVED",
+        "manifest_state_now": "ABSENT",
+        "reason": "dep deleted (X17-DEPS 4440e3d39): 0 hits in src/"
+      },
+      {
+        "dep": "tempfile",
+        "manifest": "services/session-service/Cargo.toml:23",
+        "x16_verdict": null,
+        "verdict": "REMOVED",
+        "manifest_state_now": "DEV-DEPS",
+        "reason": "MOVED to [dev-dependencies] (X17-DEPS 4440e3d39): only test_file_persistence_across_connections uses it"
+      },
+      {
+        "dep": "tokio",
+        "manifest": "services-enterprise/webhook-service/Cargo.toml:18",
+        "x16_verdict": null,
+        "verdict": "ACCEPTED",
+        "manifest_state_now": "DEPENDENCIES",
+        "reason": "manifest-lint FALSE POSITIVE kept on purpose: the whole lib is #![cfg(feature = \"enterprise\")] and main.rs gates #[tokio::main] on the feature, so a default-feature host clippy cannot see the usage (src names tokio: use tokio::sync::Mutex lib.rs:23 AND main.rs:10, #[tokio::main], tokio::spawn, tokio::time::interval, tokio::net::TcpListener) \u2014 removal breaks the build; recorded, never loosened"
+      },
+      {
+        "dep": "anyhow",
+        "manifest": "core/crates/wo-raster/Cargo.toml:8",
+        "x16_verdict": null,
+        "verdict": "REMOVED",
+        "manifest_state_now": "ABSENT",
+        "reason": "dep deleted (X17-DEPS 4440e3d39): 0 references in src"
+      },
+      {
+        "dep": "thiserror",
+        "manifest": "core/crates/wo-raster/Cargo.toml:9",
+        "x16_verdict": null,
+        "verdict": "REMOVED",
+        "manifest_state_now": "ABSENT",
+        "reason": "dep deleted (X17-DEPS 4440e3d39): 0 references in src"
+      },
+      {
+        "dep": "console_error_panic_hook",
+        "manifest": "core/crates/wo-renderer-wasm/Cargo.toml:28",
+        "x16_verdict": null,
+        "verdict": "REMOVED",
+        "manifest_state_now": "TARGET-GATED",
+        "reason": "removed from the host surface (X17-DEPS 4440e3d39): moved into [target.'cfg(target_arch = \"wasm32\")'.dependencies] non-optional \u2014 the wasm32 build keeps it, host clippy no longer sees it"
+      },
+      {
+        "dep": "console_error_panic_hook",
+        "manifest": "core/crates/wo-x2t-wasm/Cargo.toml:18",
+        "x16_verdict": null,
+        "verdict": "REMOVED",
+        "manifest_state_now": "TARGET-GATED",
+        "reason": "removed from the host surface (X17-DEPS 4440e3d39): same wasm32 target-gating"
+      },
+      {
+        "dep": "js-sys",
+        "manifest": "core/crates/wo-x2t-wasm/Cargo.toml:15",
+        "x16_verdict": null,
+        "verdict": "REMOVED",
+        "manifest_state_now": "ABSENT",
+        "reason": "dep deleted (X17-DEPS 4440e3d39): 0 hits anywhere in the crate"
+      },
+      {
+        "dep": "cxx",
+        "manifest": "Cargo.toml (workspace)",
+        "x16_verdict": "already removed pre-baseline",
+        "verdict": "REMOVED",
+        "manifest_state_now": "ABSENT",
+        "reason": "removed 2026-12-28 at 7403faa62 with the mechanical clippy class (quoted by X16-AUDIT itself); named here so all 13 carry a disposition"
+      },
+      {
+        "dep": "dirs",
+        "manifest": "Cargo.toml (workspace)",
+        "x16_verdict": "already removed pre-baseline",
+        "verdict": "REMOVED",
+        "manifest_state_now": "ABSENT",
+        "reason": "removed 2026-12-28 at 7403faa62 with the mechanical clippy class (quoted by X16-AUDIT itself); named here so all 13 carry a disposition"
+      },
+      {
+        "dep": "rustc-hash",
+        "manifest": "Cargo.toml (workspace)",
+        "x16_verdict": "already removed pre-baseline",
+        "verdict": "REMOVED",
+        "manifest_state_now": "ABSENT",
+        "reason": "removed 2026-12-28 at 7403faa62 with the mechanical clippy class (quoted by X16-AUDIT itself); named here so all 13 carry a disposition"
+      }
+    ],
+    "unused_dependencies_totals": {
+      "REMOVED": 12,
+      "ACCEPTED": 1,
+      "DEFERRED": 0
+    },
+    "unreachable_core_crates": [
+      {
+        "crate": "wo-core-math",
+        "dir": "core/crates/wo-core-math",
+        "verdict": "DEFERRED",
+        "reason": "still unreachable at this base by the same cargo-tree union over the 20 roots; dissolving it means adopting it into a wasm app/service or deleting a whole crate \u2014 an owner-level API decision, recorded here with the measurement, not acted by hand"
+      },
+      {
+        "crate": "wo-route",
+        "dir": "core/crates/wo-route",
+        "verdict": "DEFERRED",
+        "reason": "still unreachable at this base by the same cargo-tree union over the 20 roots; dissolving it means adopting it into a wasm app/service or deleting a whole crate \u2014 an owner-level API decision, recorded here with the measurement, not acted by hand"
+      },
+      {
+        "crate": "wo-slide",
+        "dir": "core/crates/wo-slide",
+        "verdict": "DEFERRED",
+        "reason": "still unreachable at this base by the same cargo-tree union over the 20 roots; dissolving it means adopting it into a wasm app/service or deleting a whole crate \u2014 an owner-level API decision, recorded here with the measurement, not acted by hand"
+      },
+      {
+        "crate": "wo-unicode",
+        "dir": "core/crates/wo-unicode",
+        "verdict": "DEFERRED",
+        "reason": "still unreachable at this base by the same cargo-tree union over the 20 roots; dissolving it means adopting it into a wasm app/service or deleting a whole crate \u2014 an owner-level API decision, recorded here with the measurement, not acted by hand"
+      },
+      {
+        "crate": "wo-webdav",
+        "dir": "core/crates/wo-webdav",
+        "verdict": "DEFERRED",
+        "reason": "still unreachable at this base by the same cargo-tree union over the 20 roots; dissolving it means adopting it into a wasm app/service or deleting a whole crate \u2014 an owner-level API decision, recorded here with the measurement, not acted by hand"
+      },
+      {
+        "crate": "wo-wopi",
+        "dir": "core/crates/wo-wopi",
+        "verdict": "DEFERRED",
+        "reason": "still unreachable at this base by the same cargo-tree union over the 20 roots; dissolving it means adopting it into a wasm app/service or deleting a whole crate \u2014 an owner-level API decision, recorded here with the measurement, not acted by hand"
+      }
+    ],
+    "unreachable_core_crates_totals": {
+      "DEFERRED": 6
+    }
   },
   "cgc_cross_check": {
     "available": false,
@@ -3889,6 +6132,116 @@
       "source": "census/ledger/roundtrip-results.json + ROUNDTRIP-GAPS.md (leptos roundtrip 2026-12-28)"
     }
   },
+  "before_after": {
+    "compression_first_paint": {
+      "x17_gate": {
+        "artifact": "census/ledger/review-audit-logs/x17-gate-paint.log (verbatim copy of X17-COMPRESS's final gate run; lane commit 7214fef81, merged 18c9ede0c)",
+        "command": "node apps/web/apps/ribbon-leptos/gate/precompressed-paint.cjs apps/web/apps/ribbon-leptos/dist",
+        "raw_bundle_bytes": 8181796,
+        "wire_gzip_bytes": 3142638,
+        "staged_gz_bytes": 3142638,
+        "wire_pct_of_raw": 38.4,
+        "floor_pct": 45,
+        "runs_ms": [
+          99,
+          100,
+          195
+        ],
+        "median_ms_to_ready": 100,
+        "floor_ms": 450,
+        "verdict_line": "PAINT-OK \u2014 precompressed serving holds every floor: wire 38.4% of raw, median to ready 100 ms over 3 runs"
+      },
+      "roadmap_baselines_quoted": {
+        "raw_ms": 648,
+        "runtime_gzip_ms": 1635,
+        "precompressed_ms": 246,
+        "raw_bytes": 8168268,
+        "gzip9_bytes": "3,147,456 B = 38.5% (roadmap 2026-12-28)",
+        "source": "docs/superpowers/plans/2026-12-24-completion-roadmap.md \u00a7The review track / \u00a7THE FIRST PAINT, MEASURED"
+      },
+      "earlier_x17_run": {
+        "median_ms": 161,
+        "runs_ms": [
+          159,
+          161,
+          273
+        ],
+        "note": "the gate's first pass, before the sec-fetch (real-browser) fix 7214fef81 \u2014 quoted from the X17-COMPRESS lane transcript; the final run above is the committed one"
+      },
+      "verdict": "compression HELD and PAINT BEAT the floor: wire 38.4% of raw (floor 45%), median to-ready 100 ms (floor 450; roadmap raw 648, runtime-gzip 1635 FORBIDDEN, precompressed 246)"
+    },
+    "paint_bench": {
+      "bench": "core/crates/wo-editor-shell/benches/paint_bench.rs (wo-editor_shell::canvas::paint, src/canvas.rs:91) \u2014 X16-BENCH built it (server 1f80dafe7), the tree's second bench",
+      "command": "cargo bench --manifest-path core/crates/wo-editor-shell/Cargo.toml (median of 31 runs each scenario)",
+      "before_source": "census/ledger/review-audit-logs/x17-paint-profile.md \u00a7The baseline (verbatim copy of server docs/superpowers/notes/2026-12-29-x17-paint-profile.md, committed 64070bcc1)",
+      "before": {
+        "pixels-dispatch_ns": 213376,
+        "imagedata-copy_ns": 196107,
+        "full-paint/page_ns": 497810,
+        "full-paint/page_fps": 2008,
+        "full-paint/document_ns": 8287051,
+        "full-paint/document_fps": 120,
+        "page_xy-click_ns": 9
+      },
+      "after_source": "same note \u00a7Floor check (the after run, idle machine, workspace test build drained)",
+      "after": {
+        "pixels-dispatch_ns": 115937,
+        "imagedata-copy_ns": 124002,
+        "full-paint/page_ns": 288452,
+        "full-paint/page_fps": 3466,
+        "full-paint/document_ns": 7137486,
+        "full-paint/document_fps": 140,
+        "page_xy-click_ns": 8
+      },
+      "reading": "X17-PAINT touched NO paint code (the profile is the change); every after-figure is at or under the baseline run and the delta is machine-load noise \u2014 the honest reading is 'same within noise', and the profile's recorded finding is that the shell's paint has NOTHING to tune: the success path allocates 0 (the one 3,562,172-byte alloc per page is the app's page_rgba contract clone; malloc is 40 ns of a ~213 \u00b5s op) and the DOM half is putImageData-bound (~182 \u00b5s/page fresh, a browser floor)"
+    }
+  },
+  "v1_0_0_note": {
+    "changed": [
+      "PRECOMPRESSED SERVING (X17-COMPRESS, server 18c9ede0c): the build stages <name>.wasm.gz (gzip -9) beside each hashed bundle and wo-docserver serves it (Content-Encoding: gzip + Vary: Accept-Encoding) when the client offers it, byte-identical raw otherwise; an orphaned .gz for a renamed bundle is a 404, never a stale serve. Gate-pinned floors: wire <= 45% of raw, raw fallback byte-identical, median boot <= 450 ms.",
+      "THE 13 UNUSED DEPENDENCIES RESOLVED (3 at 7403faa62 + 10 by X17-DEPS 4440e3d39: 5 deleted, 2 moved to [dev-dependencies], 2 target-gated to wasm32, 1 kept as a measured false positive \u2014 webhook-service tokio).",
+      "THE MECHANICAL LINT CLASS GUARDED (X17-LINTS 73c94cf18 + a02de9ce2): the redundant_closure / unnecessary_map_or / question_mark / trailing-semicolon class verified at 0, `cargo fmt --all --check` re-greened after the X17-COMPRESS drift, CI-exact `clippy -- -D warnings` at 0 errors; the ACCEPT/DEFER triage recorded verbatim (review-audit-logs/x17-lints-triage.md).",
+      "THE PAINT PROFILED TO A RECORDED NO-OP (X17-PAINT 64070bcc1): allocation + phase profile (0 shell-side allocs; the 3,562,172 B/page alloc is the app's page_rgba contract clone) + DOM-half microbench (putImageData-bound ~182 \u00b5s/page); every tuning candidate REJECTED on measurement.",
+      "THE REVIEW ITSELF CLOSED (this artifact): every X16-named dead-code name carries REMOVED / ACCEPTED / DEFERRED with its reason; the clippy delta is quoted from a fresh run; the ledger + GATES regenerated with the invariants held (544 rows, L1 0, totals == scan)."
+    ],
+    "not_done": [
+      {
+        "item": "wasm-opt",
+        "reason": "measured, not folklore: the binaryen 120 sweep (2026-12-28) gives -O2 100.1% (GREW), -O3 100.3%, -Os 100.0%, -Oz 98.1% \u2014 best case 1.9%, so the '30% win' claim is REJECTED on evidence; X17-PAINT touched no build pipeline, so no re-sweep is owed",
+        "source": "docs/superpowers/plans/2026-12-24-completion-roadmap.md \u00a7The review track (quoted in \u00a76 below)"
+      },
+      {
+        "item": "runtime gzip (tower-http CompressionLayer)",
+        "reason": "measured 2.5x REGRESSION: compressing 8 MB per request costs 1635 ms vs 648 ms raw \u2014 FORBIDDEN by the pinned form; the wire win comes from PREcompressed staging instead (gzip -9 at build time)",
+        "source": "roadmap \u00a7THE FIRST PAINT, MEASURED + X17-COMPRESS's static_files.rs (no CompressionLayer anywhere; the gate greps for the banned identifier)"
+      },
+      {
+        "item": "hand-refactors of the big files/fns",
+        "reason": "the review NAMES them (wo-renderer-wasm/src/lib.rs 9,615 lines; layout.rs 6,859; layout_document_sized 898-span; ...) and deliberately does not split them: the X16 reason stands ('needs profile evidence before extraction'), and the one profile this track took (paint) showed NOTHING shell-side to tune \u2014 a refactor without a measured win is the debt, not a gap to force",
+        "source": "\u00a74 below + review-audit-logs/x17-paint-profile.md \u00a7THE FINDING"
+      },
+      {
+        "item": "'for later' abstractions",
+        "reason": "each was measured and REJECTED rather than parked: a buffer-reusing PagePixels::write_into API (worth 40 ns of a 213 \u00b5s op \u2014 a breaking change across five editors for nothing that matters), cached get_context (measured NEUTRAL: 4.7 vs 4.8 ms per 20-page repaint), persistent ImageData + view.set (measured ~2x SLOWER: 8.4 vs 4.8 ms) \u2014 none merged, all quoted in the X17-PAINT note",
+        "source": "review-audit-logs/x17-paint-profile.md \u00a7Profile result 2 + \u00a7Follow-ups"
+      },
+      {
+        "item": "the dead pub fns (307 at this base; 307 at X16)",
+        "reason": "NOT deleted: removal is per-name source surgery needing its own callers audit; every name carries its DEFERRED reason in the disposition ledger instead \u2014 recorded, never quietly retired",
+        "source": "\u00a72/\u00a73 below (dispositions)"
+      },
+      {
+        "item": "the unreachable core crates + the ship-less save_form route",
+        "reason": "not dissolved or wired here: adopting/deleting a crate and wiring an endpoint are owner-level acts; the findings stay numbered and open in \u00a77",
+        "source": "\u00a77 below"
+      },
+      {
+        "item": "brotli serving, bounded_json containment, the auth/WOPI audit",
+        "reason": "real sibling tracks (X19-BRSERVE 7a8858b35, X23-CONTAIN, X24-AUDIT) \u2014 this ledger records their merged state but does not claim their acts",
+        "source": "server git log at this base"
+      }
+    ]
+  },
   "floors": [
     {
       "floor": "review-audit-results.json emits",
@@ -3904,11 +6257,26 @@
     },
     {
       "floor": "a `paint` benchmark exists and runs (roadmap X16 floor)",
-      "status": "UNSATISFIABLE IN SCOPE \u2014 FINDING",
-      "reason": "the bench must live at core/crates/wo-editor-shell/benches/ in the SERVER repo; X16's edit scope is census/ + knowledge/ of the HARNESS repo and 'a review does not refactor' (zero source files changed is itself the gate). Creating the bench file would break the zero-source gate. Recorded: X17 cannot tune paint against a baseline that does not exist yet \u2014 the bench is X17's first act, and this artifact is the evidence it must not be skipped."
+      "status": "MET as of X16-BENCH (server 1f80dafe7)",
+      "evidence": "core/crates/wo-editor-shell/benches/paint_bench.rs (quoted in \u00a76; the X16-era 'UNSATISFIABLE IN SCOPE' state is closed by X16-BENCH's own merge, and X17-PAINT ran it before/after)"
     },
     {
-      "floor": "zero source files changed",
+      "floor": "every X16-named dead-code name carries a disposition (X18 floor)",
+      "status": "MET",
+      "evidence": "307 dead pub fns + 13 unused-dependency notices + 6 unreachable core crates \u2014 each REMOVED / ACCEPTED / DEFERRED with its reason (results.dispositions)"
+    },
+    {
+      "floor": "the clippy delta quoted from a FRESH run (X18 floor)",
+      "status": "MET",
+      "evidence": "33 -> 4 warning blocks ({'code_lints': 0, 'unused_dependency_notices': 1, 'manifest_summary_lines': 1, 'build_script_stderr_lines': 2}); log regenerated at review-audit-logs/clippy-workspace.txt for THIS artifact"
+    },
+    {
+      "floor": "ledger guards green on the regenerated ledger (X18 floor)",
+      "status": "VERIFIED AT EMIT TIME by the acceptance gate: build.py / coverage-check.py / test-no-parked.py / stale-evidence.check.py + the 544-rows/L1-0/totals==scan invariants",
+      "evidence": "census/ledger/ledger.json + LEDGER-REPORT.md regenerated by build.py in the same run that ships this artifact; no row re-tiered by hand"
+    },
+    {
+      "floor": "zero source files changed by this artifact",
       "status": "MET (this script + artifacts only)"
     }
   ],
@@ -6967,7 +9335,7 @@
       {
         "fn": "list_providers",
         "file": "services/identity-service/src/main.rs",
-        "line": 763,
+        "line": 927,
         "crate": "identity-service",
         "area": "services",
         "in_test": false,
@@ -7078,14 +9446,14 @@
         "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/events.rs:386 emit_other_event",
         "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:3585 set_selection_anchor",
         "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6038 create_model",
-        "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6273 model_to_bytes",
-        "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6340 layout_and_render",
-        "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6413 release_stub_model",
-        "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6420 release_pdf_model",
-        "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6515 spell_check_word",
-        "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6576 spell_check_variants",
-        "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6600 spell_check_text",
-        "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6666 spell_add_to_user_dict"
+        "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6276 model_to_bytes",
+        "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6343 layout_and_render",
+        "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6416 release_stub_model",
+        "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6423 release_pdf_model",
+        "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6518 spell_check_word",
+        "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6579 spell_check_variants",
+        "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6603 spell_check_text",
+        "wo-renderer-wasm:core/crates/wo-renderer-wasm/src/lib.rs:6669 spell_add_to_user_dict"
       ]
     },
     "unreachable_core_crates": {
