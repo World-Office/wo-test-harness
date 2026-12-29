@@ -5036,6 +5036,154 @@ print("  odt lane floors: %d rows tagged %s (floor 30), survivors L3 kept, "
       "L0/L1 = 0" % (len(_odt_tagged), _ODT_TAG, _odt_def, _odt_chart_l3,
                      len(ledger)))
 
+# --------------------------------------- security property tier (X27-SECLEDGER)
+# The X24 auth/WOPI audit (the server repo's docs/auth-wopi-security-properties
+# .md) left its five property classes with NO ledger row — measured 2026-12-29:
+# jq '[.features[] | select(.feature|test("X24-F"))] | length' = 0 over the
+# 544-row ledger, and no auth/wopi/security feature row at all. The findings
+# were documented and pinned by tests, but the ledger is the artifact every
+# audit re-emits and every verdict quotes — a finding that is not in it
+# disappears at the next re-tier. This merge lands ONE ROW PER SECURITY
+# PROPERTY CLASS from the committed transcription (security-properties.json):
+# the verdict (HOLDS / FINDING-closed / FINDING-open), the evidence (the
+# pinning test names + the doc section), and the level rules applied HONESTLY:
+#   * L2 security-acts — the class is pinned by passing tests that fail the
+#     crate if the property regresses (the security analogue of "acts");
+#   * NOT L3/L4 — the ledger's L3 is the document round-trip (flatHtml ->
+#     docx -> reload) and L4 the OO-output fidelity; neither applies to the
+#     auth surface. A CLOSED hole is a security property WITH its proof, not
+#     an L3 feature;
+#   * an OPEN hole is not a feature at all — the build refuses to score one
+#     (fix it and flip the pin to a rejection proof, the X25/X26 pattern, or
+#     record the decision — never a scored row).
+_SEC_ART = HERE / "security-properties.json"
+if not _SEC_ART.exists():
+    raise SystemExit("ledger: %s missing — the X24 security property classes "
+                     "are a committed measurement (transcribed from the "
+                     "server repo's docs/auth-wopi-security-properties.md); "
+                     "restore it — a silent drop is exactly the gap this "
+                     "tier closes (findings disappearing at the next "
+                     "re-tier)" % _SEC_ART.name)
+_SEC = json.load(open(_SEC_ART))
+_SEC_CLASSES = _SEC.get("classes") or []
+if len(_SEC_CLASSES) != 5:
+    raise SystemExit("ledger: security-properties.json carries %d classes "
+                     "(need 5 — P1..P5, the X24 audit's property classes, "
+                     "zero skipped)" % len(_SEC_CLASSES))
+_SEC_EVWORDS = ("X24", "auth-wopi")
+for _sc in _SEC_CLASSES:
+    _fid = str(_sc.get("feature") or "")
+    _verdict = str(_sc.get("verdict") or "")
+    _pins = [str(p) for p in (_sc.get("pins") or [])]
+    _docsec = str(_sc.get("doc_section") or "")
+    _claim = str(_sc.get("claim") or "")
+    _fnd = _sc.get("findings") or []
+    if not _fid or _verdict not in ("HOLDS", "FINDING-closed", "FINDING-open") \
+            or not _pins or not _docsec or not _claim:
+        raise SystemExit("ledger: security class %r malformed (feature/"
+                         "verdict/pins/doc_section/claim) — fix the "
+                         "artifact, never guess" % _sc.get("class"))
+    if _verdict == "FINDING-open":
+        raise SystemExit("ledger: security class %s (%s) is FINDING-open — "
+                         "an open hole is NOT a feature: close it and flip "
+                         "its pin to a rejection proof (the X25-TRAVERSAL/"
+                         "X26-AUTHGAPS pattern) or record the decision; the "
+                         "ledger will not score an open hole"
+                         % (_fid, _sc.get("class")))
+    if _verdict == "FINDING-closed" and not any(
+            str(f.get("state")) == "closed" for f in _fnd):
+        raise SystemExit("ledger: security class %s says FINDING-closed but "
+                         "carries no closed finding — verdict and findings "
+                         "disagree, fix the artifact" % _fid)
+    if _verdict == "HOLDS" and any(
+            str(f.get("state")) == "closed" for f in _fnd):
+        raise SystemExit("ledger: security class %s says HOLDS but carries "
+                         "a closed finding — the class verdict must stay "
+                         "FINDING-closed so the history stays quotable"
+                         % _fid)
+    if _fid in ledger:
+        raise SystemExit("ledger: security row %s already exists — the "
+                         "security tier is one row per CLASS created by "
+                         "this merge; a collision would re-tier someone "
+                         "else's row" % _fid)
+    _ev = ["L2 security-acts [X24] property class %s %s — verdict %s: %s "
+           "Pinned by %s — doc: docs/auth-wopi-security-properties.md %s "
+           "(%s)" % (_sc.get("class"), _sc.get("title"), _verdict, _claim,
+                     ", ".join(_pins), _docsec, _SEC.get("measured"))]
+    for f in _fnd:
+        _ev.append("%s (%s) — %s: %s" % (f.get("id"), f.get("route"),
+                                         f.get("closed_by"),
+                                         f.get("note")))
+    if _fnd:
+        _closed = ", ".join(sorted(str(f.get("id")) for f in _fnd))
+        _ev.append("finding register for this class: %s — recorded, not "
+                   "silently dropped; the class verdict stays %s so the "
+                   "closure history is quotable by the re-emit"
+                   % (_closed, _verdict))
+    _ev.append("NOT L3/L4: the ledger's L3 is the document round-trip "
+               "(flatHtml -> docx -> reload) and L4 the OO-output fidelity — "
+               "neither applies to the auth surface; a CLOSED hole is this "
+               "security property WITH its proof, not an L3 feature — the "
+               "row stays L2 (the pins fail the crate if the property "
+               "regresses)")
+    ledger[_fid] = {
+        "feature": _fid, "cluster": "security", "kind": "security-property",
+        "oo": [{"surface": "audit:server docs/auth-wopi-security-properties.md %s "
+                            "(the X24-AUDIT artifact — the server's own "
+                            "enumerated security properties)" % _docsec,
+                "fields": [_claim]}],
+        "wo": {"match": "server auth/WOPI test pins (%s; %s)" % (
+                   ", ".join(_pins[:2]) + ("… +%d more" % (len(_pins) - 2)
+                                          if len(_pins) > 2 else ""),
+                   "28 lib tests in core/crates/wo-docserver/src/"
+                   "auth_audit.rs + 3 identity-service bin tests")},
+        "level": 2,
+        "evidence": _ev,
+    }
+_sec_rows = [r for r in ledger.values() if r["cluster"] == "security"]
+if len(_sec_rows) != len(_SEC_CLASSES):
+    raise SystemExit("ledger: the security merge landed %d rows for %d "
+                     "classes — drift inside the tier itself"
+                     % (len(_sec_rows), len(_SEC_CLASSES)))
+for _sr in _sec_rows:
+    if _sr.get("level") != 2:
+        raise SystemExit("ledger: security row %s landed at L%d (a closed "
+                         "hole is the property with its proof, NOT an L3 "
+                         "feature; L1 = 0 is terminal)"
+                         % (_sr["feature"], _sr.get("level")))
+    _jev = " ".join(str(e) for e in (_sr.get("evidence") or []))
+    if not any(w in _jev for w in _SEC_EVWORDS) or any(
+            not str(e).strip() for e in _sr["evidence"]):
+        raise SystemExit("ledger: security row %s evidence lost its X24/"
+                         "auth-wopi provenance or carries an empty line"
+                         % _sr["feature"])
+_sec_ev = [str(e) for _sr in _sec_rows for e in (_sr.get("evidence") or [])]
+_sec_named = sorted({str(f.get("id")) for _sc in _SEC_CLASSES
+                     for f in (_sc.get("findings") or [])})
+if len(_sec_named) != 5:
+    raise SystemExit("ledger: the security tier names %d findings (need "
+                     "exactly the five X24 findings F1..F5, none dropped)"
+                     % len(_sec_named))
+for _sfn in _sec_named:
+    if not any(_sfn in e for e in _sec_ev):
+        raise SystemExit("ledger: X24 finding %s is in the artifact but its "
+                         "closure never made it into any ledger row's "
+                         "evidence — a finding not quotable from the ledger "
+                         "disappears" % _sfn)
+print("  security tier (X27): %d property-class rows P1..P5 landed (L2 "
+      "security-acts, verdicts %s), the five X24 findings F1..F5 all named "
+      "in evidence" % (len(_sec_rows), ", ".join(
+          sorted({str(_sc.get("verdict")) for _sc in _SEC_CLASSES}))))
+if len(ledger) != 549:
+    raise SystemExit("ledger: row count drifted to %d after the security "
+                     "merge (544 is the measured UI/document plane + "
+                     "exactly the 5 security property-class rows = 549; "
+                     "the growth must be the security tier and nothing "
+                     "else)" % len(ledger))
+if any(r.get("level") in (0, 1) for r in ledger.values()):
+    raise SystemExit("ledger: the security merge regressed a row to L0/L1 "
+                     "— L0 = 0 and L1 = 0 are terminal (X1's)")
+
 # ------------------------------------------------------- totals-truth (fixed)
 # X-CTX2-LEDGER: aggregate from the FINAL ledger — after every merge — so the
 # `totals` field equals the row scan exactly (the pre-acts-merge snapshot

@@ -1,0 +1,148 @@
+{
+ "what": "security property classes — the X24 auth/WOPI audit becomes LEDGER rows (X27-SECLEDGER)",
+ "why": "the 2026-12-29 audit measured 0 X24/security rows in the 544-row ledger: the five X24 findings were documented in the server repo's docs/auth-wopi-security-properties.md and pinned by tests, but the ledger is the artifact every audit re-emits and every verdict quotes — a finding not in it disappears at the next re-tier. One row per security PROPERTY CLASS (not per test, not per route).",
+ "source_doc": "server repo docs/auth-wopi-security-properties.md (the X24-AUDIT artifact; this worktree's measured copy: /home/weiss/git/World-Office/server/docs/auth-wopi-security-properties.md, 248 lines, sha256 2ec136787406d72b5bd806323888b121d7b00e2b87dce548d3b3e040b05f8be6)",
+ "measured": "audit 2026-12-28; closures X25-TRAVERSAL + X26-AUTHGAPS 2026-12-29 (server git log cd75feb91/f29e9c33f/cbb39f1e2 — quoted, not re-run here)",
+ "verdict_vocabulary": {
+  "HOLDS": "the property is true today and the named test fails if it regresses",
+  "FINDING-closed": "the class carried an X24 finding; the hole is closed with its pin flipped in place to a rejection/containment proof (X25/X26 pattern) — the class HOLDS with its proof, and the history stays quotable",
+  "FINDING-open": "the property is false today — the build REFUSES to score an open hole as a feature (build.py raises; the doc must carry the pin, the fix is owed)"
+ },
+ "level_rule": "L2 security-acts for every class: the class is pinned by passing tests that fail the crate if the property regresses. NOT L3/L4 — the ledger's L3 is the document round-trip (flatHtml -> docx -> reload) and L4 the OO-output fidelity; neither applies to the auth surface. A CLOSED hole is a security property WITH its proof, not an L3 feature; an OPEN hole is not a feature at all. L1 stays 0 (terminal, X1's).",
+ "surface_measured": {
+  "auth_module": "core/crates/wo-docserver/src/auth.rs 291 lines / 4 pre-existing tests; wopi.rs 1,824 lines / 0 (lock-proxy pins in wopi_tests.rs); identity-service main.rs 1,792 lines / 14 bin tests; api-gateway main.rs 697 lines / 13 — wc -l at audit time, quoted from the source doc",
+  "pins_total": "31 pins (28 in wo-docserver src/auth_audit.rs lib tests + 3 in identity-service bin tests), at least one per enumerated property, zero skipped"
+ },
+ "classes": [
+  {
+   "class": "P1",
+   "feature": "security.auth.required",
+   "title": "AUTHENTICATION REQUIRED (every mutating route, not a sample)",
+   "verdict": "FINDING-closed",
+   "level": 2,
+   "doc_section": "P1 — AUTHENTICATION REQUIRED (every mutating route, not a sample)",
+   "claim": "the walk parses the real route table out of lib.rs at test time (auth_audit::parse_route_table), so a newly added mutating route joins the audit the moment it is registered; audit-time parse measured 61 route registrations, 29 mutating; current state (X26-AUTHGAPS): 24 gated mutations — the 23 /api/* legs plus POST /ai/generate by exact path match — and the three /wopi/files/* proxy legs answer 401 to the forged-token probe; only /hosting/wopi/{*path} stays public, by the recorded decision under X24-F3",
+   "pins": [
+    "wo-docserver::auth_audit::p1_every_mutating_route_rejects_unauthenticated_request",
+    "wo-docserver::auth_audit::p1_login_rejects_invalid_credentials",
+    "wo-docserver::auth_audit::p1_api_gate_exempts_only_the_bootstrap_prefix",
+    "wo-docserver::auth_audit::p1_route_table_parser_handles_macros_and_method_chains",
+    "wo-docserver::auth_audit::p1_ai_generate_sits_under_the_auth_gate",
+    "wo-docserver::auth_audit::p1_hosting_wopi_stays_public_by_decision_and_is_state_bounded"
+   ],
+   "findings": [
+    {
+     "id": "X24-F1",
+     "route": "/ai/generate",
+     "state": "closed",
+     "closed_by": "X26-AUTHGAPS (2026-12-29, server f29e9c33f)",
+     "note": "as measured at audit time the route was registered OUTSIDE the /api/ prefix require_api_auth enforced, so with the gate fully ON an unauthenticated POST was processed — the measured answer was 415 (the Json extractor rejecting the empty body), i.e. the LLM-spend route was not access-controlled. Closed WITHOUT moving the route (external contract: the WASM plugins and the helm chart call POST /ai/generate verbatim): require_api_auth now gates auth::GATED_NON_API_ROUTES ([\"/ai/generate\"], exact path match). Pin p1_ai_generate_sits_under_the_auth_gate: gate ON + no credential => 401 before the route is reached; gate ON + valid shared token => the gate passes; gate OFF => reachable, the dev contract unchanged."
+    },
+    {
+     "id": "X24-F3",
+     "route": "/hosting/wopi/{*path}",
+     "state": "recorded-decision",
+     "closed_by": "X26-AUTHGAPS (2026-12-29, server cd75feb91)",
+     "note": "RECORDED DECISION, not a waiver: the leg stays deliberately public because its caller is the user's BROWSER redirected from the OpenCloud Web UI carrying the WOPI access_token in the form body — a browser holds no service bearer to satisfy require_api_auth. The evidence it exposes nothing sensitive: the handler returns only an HTML redirect shell (caller input + a fixed route table), reads no server-side state, and the WOPI access_token is validated where the resource is served (/wopi/files/* proxy legs; OCIS upstream). The one thing it DID expose is FIXED, not waived: wopi_docs.register minted an unbounded unauthenticated registry entry per caller-supplied file_id — the store is now a bounded ring (wopi_doc::MAX_WOPI_DOC_SESSIONS = 1024, oldest first-registered evicted). Pin p1_hosting_wopi_stays_public_by_decision_and_is_state_bounded asserts both the 200-by-decision under the fully-ON gate (it flips => re-audit) and the bound at cap + 25 registrations."
+    }
+   ]
+  },
+  {
+   "class": "P2",
+   "feature": "security.token.validation",
+   "title": "TOKEN VALIDATION (session JWTs + WOPI access tokens)",
+   "verdict": "FINDING-closed",
+   "level": 2,
+   "doc_section": "P2 — TOKEN VALIDATION",
+   "claim": "session JWTs (auth.rs, HS256 with JWT_SECRET) and WOPI access tokens (wopi.rs::WopiClient::validate_token, HS256 with the shared secret) are pinned against jsonwebtoken 12.0.0 Validation::default(): wrong signature, tampered payload, expiry, alg:none, algorithm confusion (validly-signed HS512 refused), issuer and strict-when-present audience checks on BOTH token kinds",
+   "pins": [
+    "wo-docserver::auth_audit::p2_session_token_wrong_signature_is_rejected",
+    "wo-docserver::auth_audit::p2_session_token_tampered_payload_is_rejected",
+    "wo-docserver::auth_audit::p2_session_token_expired_is_rejected",
+    "wo-docserver::auth_audit::p2_session_token_alg_none_is_rejected",
+    "wo-docserver::auth_audit::p2_session_token_alg_confusion_hs512_is_rejected",
+    "wo-docserver::auth_audit::p2_session_token_foreign_issuer_is_rejected",
+    "wo-docserver::auth_audit::p2_session_token_foreign_audience_claim_is_rejected",
+    "wo-docserver::auth_audit::p2_wopi_token_expired_is_rejected",
+    "wo-docserver::auth_audit::p2_wopi_token_wrong_secret_is_rejected",
+    "wo-docserver::auth_audit::p2_wopi_token_alg_none_is_rejected",
+    "wo-docserver::auth_audit::p2_wopi_token_foreign_audience_claim_is_rejected",
+    "wo-docserver::auth_audit::p2_wopi_token_foreign_issuer_is_rejected"
+   ],
+   "findings": [
+    {
+     "id": "X24-F2",
+     "route": "WOPI access token (wopi.rs::WopiClient::validate_token)",
+     "state": "closed",
+     "closed_by": "X26-AUTHGAPS (2026-12-29, server cbb39f1e2)",
+     "note": "as measured at audit time Claims had no iss field and the validation set no expected issuer, so a token minted by ANY issuer under the same shared secret was accepted (measured: validate_token returned Ok for \"iss\":\"https://attacker.example\"). Closed by issuer agreement: Claims gains iss: Option<String> and the verifier rejects any token that PRESENTS a different issuer than the module constant WOPI_TOKEN_ISSUER (\"wo-docserver\", the only issuer the provider mint encode_token stamps). Strict-when-present — the same compatibility rule audience pin P2.11 records: real OCIS collaboration tokens omit iss, so demanding it unconditionally would 401 every real OCIS-issued WOPI token; an issuer-less token still needs a valid signature + unexpired exp. Pin p2_wopi_token_foreign_issuer_is_rejected: foreign issuer under our own secret => rejected; agreed issuer => accepted; provider mint round-trips; the issuer-less OCIS shape stays valid."
+    }
+   ]
+  },
+  {
+   "class": "P3",
+   "feature": "security.wopi.locks",
+   "title": "WOPI CORRECTNESS (lock lifecycle + discovery shape)",
+   "verdict": "HOLDS",
+   "level": 2,
+   "doc_section": "P3 — WOPI CORRECTNESS (lock lifecycle + discovery shape)",
+   "claim": "this docserver is the lock authority (WopiLockStore, 15-min TTL): a conflicting live holder cannot LOCK/UNLOCK/REFRESH; UNLOCK requires the holder's id and unlocking an unlocked file is a Conflict (never silent success); a stale lock lazily stops binding the file (fresh-holder takeover succeeds); re-LOCK by the same holder reaffirms and extends (MS-WOPI idempotency); a bytes-level stale-lock bypass is closed (upload under a live lock with another holder's lock => 409 + X-WOPI-Lock + reason, decided locally BEFORE any upstream write); discovery payload declares <Locks/> and requires=\"locks,update\" on every edit action",
+   "pins": [
+    "wo-docserver::auth_audit::p3_conflicting_holder_cannot_lock_unlock_or_refresh",
+    "wo-docserver::auth_audit::p3_release_requires_the_holder_and_frees_the_file",
+    "wo-docserver::auth_audit::p3_stale_lock_expires_and_stops_binding_the_file",
+    "wo-docserver::auth_audit::p3_reacquire_by_same_holder_refreshes_the_expiry",
+    "wo-docserver::auth_audit::p3_putfile_under_a_live_lock_requires_the_holder_lock",
+    "wo-docserver::auth_audit::p3_discovery_payload_shape_declares_policy_locks_and_update_requirements"
+   ],
+   "findings": [],
+   "note": "endpoint-level lock pins pre-date the audit: wopi_tests.rs wopi_lock_acquire_returns_200_and_echoes_lock_id, wopi_lock_conflicting_lock_is_409_with_failure_reason, wopi_unlock_validates_the_lock_id, wopi_refresh_lock_extends_but_never_takes_over, wopi_lock_store_expires_stale_locks, wopi_put_file_validates_lock_and_reports_size_and_etag"
+  },
+  {
+   "class": "P4",
+   "feature": "security.path.traversal",
+   "title": "PATH TRAVERSAL (every file-serving leg)",
+   "verdict": "FINDING-closed",
+   "level": 2,
+   "doc_section": "P4 — PATH TRAVERSAL (every file-serving leg)",
+   "claim": "/dictionaries/{*path} rejects .. segments raw, percent-encoded and embedded (all 403) and cannot be walked out of its root with an absolute target; the editor-asset legs cannot be walked out of the UI root with an absolute target; the UI fallback (ServeDir replacement) rejects .. (raw + encoded) and neutralizes absolute targets (//etc/hosts, %2fetc%2fhosts degrade to in-root misses) while an in-root control file still serves 200",
+   "pins": [
+    "wo-docserver::auth_audit::p4_dictionary_rejects_dotdot_traversal",
+    "wo-docserver::auth_audit::p4_dictionary_absolute_targets_are_contained_in_the_root",
+    "wo-docserver::auth_audit::p4_editor_assets_absolute_targets_are_contained_in_the_ui_root",
+    "wo-docserver::auth_audit::p4_ui_fallback_rejects_traversal_and_absolute_targets"
+   ],
+   "findings": [
+    {
+     "id": "X24-F4",
+     "route": "/dictionaries/{*path}",
+     "state": "closed",
+     "closed_by": "X25-TRAVERSAL (2026-12-29)",
+     "note": "as measured at audit time the .. guard existed but Path::join was not canonicalized, so a percent-encoded absolute target made join DISCARD the dictionaries root and GET /dictionaries/%2fetc%2fhosts served /etc/hosts with 200 and the exact file bytes. Closed by the P4.4 pattern: after the join the handler canonicalizes both the root and the joined path and refuses anything resolving outside (editor_serve::contained_under — resolved-outside => 403, missing => 404). The pin was verified to FAIL against the pre-fix handler (with the vulnerable editor_serve.rs stashed both absolute-target pins answered 200 with the out-of-root bytes and the test panicked) — the hole can neither come back nor have been fixed on paper only."
+    },
+    {
+     "id": "X24-F5",
+     "route": "/editors/{type}/{*asset_path}",
+     "state": "closed",
+     "closed_by": "X25-TRAVERSAL (2026-12-29)",
+     "note": "same join-without-canonicalization class in serve_editor_assets: the capture is percent-decoded by the Path extractor, the .. guard passed an absolute target untouched, and editor_ui_dir/word.join(\"/etc/hosts\") resolved to /etc/hosts with 200 (X24 measurement). Same containment as F4 on the app's UI directory; the index leg (/editors/{type}/) carries it for defense in depth; the sibling /word/assets/{*asset_path} leg prepends assets/ so its join stays relative — that variant stays neutral and is pinned in the same test. The pin was verified to FAIL against the pre-fix handler, and keeps the in-root index/asset controls serving 200."
+    }
+   ]
+  },
+  {
+   "class": "P5",
+   "feature": "security.identity.sessions",
+   "title": "IDENTITY / SESSIONS (services/identity-service, OIDC flow)",
+   "verdict": "HOLDS",
+   "level": 2,
+   "doc_section": "P5 — IDENTITY / SESSIONS (services/identity-service, OIDC flow)",
+   "claim": "GET /oidc/login issues a 303 authorize-redirect carrying a fresh state AND registers it; a state the server never issued is 401; a redeemed state is REMOVED from the registry (single-use — replay in a second callback is 401); a session backdated past the 10-minute window is pruned at the next login and cannot starve fresh sessions. Pins live in the oidc_mod::audit_session_tests bin-test module (the crate is bin-only, run with cargo test -p identity-service); the issuer URL is a closed port so the callback's discovery fetch fails fast and the private session registry stays fully observable without network",
+   "pins": [
+    "oidc_mod::audit_session_tests::p5_login_registers_a_session_and_unknown_state_is_rejected",
+    "oidc_mod::audit_session_tests::p5_session_state_is_single_use",
+    "oidc_mod::audit_session_tests::p5_sessions_expire_after_ten_minutes"
+   ],
+   "findings": []
+  }
+ ]
+}
