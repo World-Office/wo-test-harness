@@ -346,3 +346,20 @@ fixed); top-40 files and top-20 fns by span with reasons; test health over the
 WHOLE tree (4,469 test attributes vs the core-only 2,831 figure; zero-test
 crates: none); the roundtrip/parity map. X17 tunes only what these numbers
 justify.
+
+### The cold-cache first paint + the bundle budget (X20-COLDPAINT, 2026-12-29)
+
+X17's first-paint figures (raw 648 / runtime-gzip 1635 / precompressed 246 ms)
+were WARM-profile numbers; the COLD first impression is now measured:
+`census/performance/cold-cache-paint.cjs` — fresh browser per (app, encoding)
+with `--disable-http-cache` (+ WebAssemblyCodeCache off), fresh EMPTY-storage
+context per run, the zero-cache-hit assertion proven POSITIVELY (every
+response must map to a real server hit), expected Content-Encoding asserted on
+every response, 5 runs x raw/gzip/br, median AND p90, on word AND sheet AND
+pdf. Cold word brotli median 193 ms vs the warm 246 ms baseline = ratio 0.78 —
+WITHIN NOISE, that IS the finding: the warm number holds cold; encoding barely
+matters at loopback (compile dominates the boot). The committed budget
+`census/ledger/bundle-budget.json` (raw/gz/br bytes + the three boot timings
+per app) is CHECKED on every harness re-run: byte growth fails with zero
+headroom, boot regressions fail beyond 1.5x/+75 ms with one documented
+re-measure per timing violation. Full note: `knowledge/COLD-PAINT.md`.
