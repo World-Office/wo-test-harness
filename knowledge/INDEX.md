@@ -18,7 +18,8 @@ GATES.md "A gate that CANNOT START must fail loudly")
 | Behavioral inventory | `census/behavioral-inventory.md` | BEH-01..16+ behavioral test types (live-editor input → asserted state); status flips are obvious PRs |
 | Gap triage | `census/ledger-gap.py`, `census/visual-triage.py` | Advisory AI/vision-LLM escalations; flip deliberately WITH the register row |
 | Architecture | `server/docs/arc42/` (13 docs) + `docs/arc42/` (harness) | The drawn architecture, decisions (09), risks (11), glossary (12) |
-| Roadmap | `server-leptos-port/ROADMAP.md` (mirror: codeberg/World-Office/server) | Phases, honesty notes, 2026-12-04 close-out |
+| Roadmap | `/home/weiss/git/World-Office/server/ROADMAP.md` (mirror: codeberg/World-Office/server) | Phases, honesty notes, 2026-12-04 close-out |
+| v1.0.0 verdict | `knowledge/ROADMAP-VERDICT.md` (X15-VERDICT) | The post-track verdict: what passes NOW (from the fresh audit), the named findings, the owner decisions — §6 is the paste-ready server ROADMAP.md status section |
 
 ## The gate vocabulary (say it once, say it right)
 
@@ -411,3 +412,18 @@ fresh (X11's word 0/4 and slide+pdf TIMEOUT findings stay closed); PROD
 freshness finding carried). Registers:
 `census/ledger/COMPLETE-GATE.md` + `census/ledger/complete-gate-results.json`;
 walk logs `census/ledger/complete-gate-logs/x15-*.log`.
+
+### The v1.0.0 verdict (X15-VERDICT, 2026-12-29)
+
+The verdict those numbers force, in one place — `knowledge/ROADMAP-VERDICT.md`:
+the terminal checklist **PASSES** on the post-track merged HEAD (72f9795b0 /
+ccf402df8) with zero regressions vs X11 and one closure credited
+(oosurface.tenOfTen false → true); what remains is the audit's four NAMED
+findings (PROD-FLIP-STALE ×3 on dist fa1d3a44 · parity TOTAL gaps=4, all
+NAMED · the stale staging :8086 converter 26/28 vs the local 28/28 · the
+recorded 205→217 spec GROWTH), and seven explicit OWNER decisions before a
+tag (prod freshness · ship-with-named-refusals or wire · the 37 ODT
+deferrals carried or reopened · staging converter currency · mirror sync ·
+Phase 4 stays deferred · the post-v1.0.0 cut line). §6 of that file is the
+paste-ready server ROADMAP.md status-section replacement — the roadmap file
+lives in the server repo, outside the harness scope.
