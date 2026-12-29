@@ -2885,3 +2885,73 @@ a re-tier here is a defect, not a win).
 - Campaign plan (server repo):
   `server docs/superpowers/plans/2026-12-28-wo-ribbon-height-campaign.md`
   (owner track of `2026-12-24-completion-roadmap.md` §X12).
+
+## The review lands — dispositions, clippy delta, before/after, what was NOT done (X18-LEDGER, 2026-12-29)
+
+X16-AUDIT named the findings; the tune track (wo-review-tune, X17) acted; this
+ledger closes the review: every X16-named dead-code name now carries
+REMOVED / ACCEPTED / DEFERRED **with its reason**, the clippy delta is quoted
+from a FRESH run, the before/after is measured, and what the track deliberately
+did NOT do is named with the measurement that closed it. Regenerated artifacts:
+`census/ledger/REVIEW.md` + `census/ledger/review-audit-results.json` (driver
+`census/ledger/review-audit.py`, X18 edition) at server base 7a8858b35 (post
+X17/X19/X23/X24); the pinned pre-tuning lists live in
+`census/ledger/review-audit-x16-baseline.json` (extracted verbatim from the X16
+merge — every disposition diffs against that pin, none re-tiered by hand).
+
+- **Dispositions** (REVIEW.md §2 + `results.dispositions`): 307 dead `pub fn`s —
+  0 REMOVED / 0 ACCEPTED / **307 DEFERRED**, each "still dead at this base by
+  the same pinned callers scan; removal is per-name source surgery no task in
+  this track owns — recorded, not quietly dropped"; **13 unused-dependency
+  notices: 12 REMOVED / 1 ACCEPTED** — each verified against the CURRENT
+  manifest state (5 ABSENT, 2 DEV-DEPS, 2 TARGET-GATED to wasm32, 3
+  workspace-level ABSENT since 7403faa62, 1 kept: webhook-service `tokio`, the
+  measured `cargo::unused_dependencies` false positive whose removal breaks the
+  build); **6 unreachable core crates DEFERRED** (still unreachable by the same
+  cargo-tree union — dissolving a crate is an owner-level act).
+- **Clippy delta 33 -> 4** (REVIEW.md §3, FRESH
+  `cargo clippy --workspace --all-targets`, log regenerated at
+  `census/ledger/review-audit-logs/clippy-workspace.txt`): 0 code lints + 1
+  unused-dep notice + 1 manifest summary line + 2 pdfium build-script stderr
+  lines — every one ACCEPTed with its reason (the tokio false positive
+  evidence quoted inline). The 33 → 0-code-lints story: fixed at 7403faa62,
+  deps resolved by X17-DEPS 4440e3d39 (5 deleted, 2 moved to dev-deps, 2
+  target-gated), triage record verbatim at
+  `review-audit-logs/x17-lints-triage.md`.
+- **Before/after, measured** (REVIEW.md §6a, from X17's committed artifacts —
+  evidence copies under `census/ledger/review-audit-logs/`):
+  - compression + first paint (X17-COMPRESS gate output, `x17-gate-paint.log`):
+    wire **3,142,638 B = 38.4% of raw 8,181,796 B** (floor ≤ 45%), median to
+    ready **100 ms** over 3 runs 99/100/195 (floor ≤ 450; roadmap medians raw
+    648, runtime-gzip 1635 = the FORBIDDEN 2.5x regression, precompressed 246);
+    the gate's earlier pre-fix pass measured median 161 ms, quoted for the
+    record.
+  - paint bench (`x17-paint-profile.md`, X16-BENCH baseline vs X17-PAINT
+    re-run): pixels-dispatch 213,376 → 115,937 ns; imagedata-copy 196,107 →
+    124,002 ns; full-paint/page 497,810 → 288,452 ns (2008 → 3466 fps);
+    full-paint/document 8,287,051 → 7,137,486 ns (120 → 140 fps, 20-page
+    repaint); page_xy-click 9 → 8 ns. No paint code was touched — the honest
+    reading is "same within machine-load noise", and the profile's recorded
+    FINDING is that the shell's paint has nothing to tune (0 shell-side
+    allocs; the 3,562,172 B/page alloc is the app's `page_rgba` contract
+    clone; the DOM half is putImageData-bound, ~182 µs/page browser floor).
+- **The v1.0.0 note — what was deliberately NOT done** (REVIEW.md §6b, each
+  with its measurement): **wasm-opt** (binaryen sweep best case 1.9% at -Oz —
+  the "30% win" folklore REJECTED on evidence; no re-sweep owed, the build
+  pipeline untouched); **runtime gzip / CompressionLayer** (measured 2.5x
+  first-paint regression, FORBIDDEN — the wire win is PREcompressed staging);
+  **hand-refactors** of the big files/fns (named in §4, split needs profile
+  evidence, and the one profile taken showed nothing shell-side); **"for
+  later" abstractions** (buffer-reusing `PagePixels::write_into` — 40 ns of a
+  213 µs op; cached `get_context` — measured NEUTRAL; persistent ImageData +
+  `view.set` — measured ~2x SLOWER: all REJECTED on measurement, none
+  parked); the 307 dead fns + 6 unreachable crates (dispositioned, never
+  quietly retired); brotli/bounded_json/auth-audit are sibling tracks' acts
+  (X19/X23/X24), recorded but not claimed here.
+- **Ledger guards green on the regenerated state**: `/usr/bin/python3
+  census/ledger/build.py` rc 0 — **544 rows, L1 0, totals == scan** (the
+  campaign's invariants gate), coverage-check / test-no-parked /
+  stale-evidence all rc 0; the ledger diff is build.py's own freshness stamps
+  only — no row re-tiered by hand. X16's "paint bench missing" floor finding
+  is CLOSED (X16-BENCH built `core/crates/wo-editor-shell/benches/paint_bench.rs`,
+  the tree's second bench; measured in §6a).
