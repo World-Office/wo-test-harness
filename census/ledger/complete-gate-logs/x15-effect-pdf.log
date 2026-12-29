@@ -1,0 +1,546 @@
+== effect cohort pdf (WO_DOCSERVER_URL=:8082) ==
+effect: docserver http://192.168.42.42:8082 health ok — the file-path controls drive the live server
+effect: wasm 722690 B
+effects: docserver http://192.168.42.42:8082 health ok — the file-path controls drive the live server
+PASS the app booted from the live docserver document (status: ready — docserver document: 2 page(s), 1 annotation(s) — zoom 100%)
+PASS the edit is live in the engine (2 annotations)
+PASS one click saved the ANNOTATED pdf through the live docserver (saveDocument ok — 833 annotated bytes → docserver document new-1798530956054)
+PASS the persisted bytes on the docserver are a pdf (%PDF-)
+PASS the persisted bytes differ from the boot snapshot (the annotated pdf was saved)
+PASS the reload booted the SAVED bytes off the docserver (ready — docserver document: 2 page(s), 2 annotation(s) — zoom 100%)
+PASS the saved document re-opens with its pages (2 pages)
+PASS the saved annotations survive the reopen (2 annotations)
+DONE File:cmd-save → proved
+PASS the seeded model is live (2 annotations)
+PASS the live conversion round-trip produced the annotated pdf (exportPdf ok — 833 annotated bytes downloaded as annotated.pdf)
+PASS the download is annotated.pdf (annotated.pdf)
+PASS the downloaded bytes are a pdf (%PDF-)
+PASS the annotated pdf is a real document (833 bytes)
+PASS the model is untouched by the export (2 pages, 2 annotations)
+DONE File:cmd-export-pdf → proved
+PASS the seeded model is live (2 annotations)
+PASS the live pdf→png conversion produced the download (exportPng ok — docserver converted 1606 → 91889 bytes (downloaded as page.png))
+PASS the download is page.png (page.png)
+PASS the downloaded bytes are a real PNG (signature)
+PASS the png is a rendered page raster, not a stub (91889 bytes)
+PASS the model is untouched by the export (2 pages, 2 annotations)
+DONE File:cmd-export-png → proved
+PASS the seeded model is live (2 pages, 2 annots)
+PASS the fallback is honest ("newDocument — docserver unreachable (http://127.0.0.1:8712/api/documents/new: st")
+PASS one page (1)
+PASS the engine holds NO annotations (0)
+PASS the fresh document has no history
+PASS the blank pdf is unsaved (no docserver session)
+DONE File:cmd-new → proved
+PASS no tool is active at boot
+PASS the engine holds the armed tool ("highlight")
+PASS the toggle shows pressed
+PASS the click placed honestly ("addhighlight ok — highlight 112.5×30 pt at (300.0, 417.1) on page 1 — ")
+PASS the fixture annot + the placed one (2)
+PASS the engine holds the Highlight annotation (Highlight)
+PASS the 112.5×30 pt footprint (112.5×30)
+PASS anchored at the click, y up (300, 417.14)
+PASS the tool's color (#ffeb3b)
+PASS authored by the editor (User)
+PASS the markup quad points travel with it
+PASS the overlay paints the marker
+PASS the second click disarms the tool
+DONE Annotate:cmd-toggle-highlight → proved
+PASS no tool is active at boot
+PASS the engine holds the armed tool ("strikeout")
+PASS the toggle shows pressed
+PASS the click placed honestly ("addstrikeout ok — strikeout 112.5×30 pt at (300.0, 417.1) on page 1 — ")
+PASS the fixture annot + the placed one (2)
+PASS the engine holds the StrikeOut annotation (StrikeOut)
+PASS the 112.5×30 pt footprint (112.5×30)
+PASS anchored at the click, y up (300, 417.14)
+PASS the tool's color (#f54236)
+PASS authored by the editor (User)
+PASS the markup quad points travel with it
+PASS the second click disarms the tool
+DONE Annotate:cmd-toggle-strikeout → proved
+PASS no tool is active at boot
+PASS the engine holds the armed tool ("underline")
+PASS the toggle shows pressed
+PASS the click placed honestly ("addunderline ok — underline 112.5×30 pt at (300.0, 417.1) on page 1 — ")
+PASS the fixture annot + the placed one (2)
+PASS the engine holds the Underline annotation (Underline)
+PASS the 112.5×30 pt footprint (112.5×30)
+PASS anchored at the click, y up (300, 417.14)
+PASS the tool's color (#2196f2)
+PASS authored by the editor (User)
+PASS the markup quad points travel with it
+PASS the second click disarms the tool
+DONE Annotate:cmd-toggle-underline → proved
+PASS no tool is active at boot
+PASS the engine holds the armed tool ("text note")
+PASS the toggle shows pressed
+PASS the click placed honestly ("addtext note ok — text note 112.5×30 pt at (300.0, 417.1) on page 1 — ")
+PASS the fixture annot + the placed one (2)
+PASS the engine holds the Text annotation (Text)
+PASS the 112.5×30 pt footprint (112.5×30)
+PASS anchored at the click, y up (300, 417.14)
+PASS the tool's color (#ff9900)
+PASS authored by the editor (User)
+PASS the note starts empty (editable)
+PASS a Text annot carries no markup quad points
+PASS the second click disarms the tool
+DONE Annotate:cmd-toggle-textnote → proved
+PASS no tool is active at boot
+PASS the engine holds the armed tool ("stamp")
+PASS the toggle shows pressed
+PASS the click placed honestly ("addstamp ok — stamp 112.5×30 pt at (300.0, 417.1) on page 1 — "wo-anno")
+PASS the fixture annot + the placed one (2)
+PASS the engine holds the Stamp annotation (Stamp)
+PASS the 112.5×30 pt footprint (112.5×30)
+PASS anchored at the click, y up (300, 417.14)
+PASS the tool's color (#9c26b0)
+PASS authored by the editor (User)
+PASS a Stamp annot carries no markup quad points
+PASS the second click disarms the tool
+DONE Annotate:cmd-toggle-stamp → proved
+PASS no tool is active at boot
+PASS the engine holds the armed tool ("free text")
+PASS the toggle shows pressed
+PASS the click placed honestly ("addfree text ok — free text 112.5×30 pt at (300.0, 417.1) on page 1 — ")
+PASS the fixture annot + the placed one (2)
+PASS the engine holds the FreeText annotation (FreeText)
+PASS the 112.5×30 pt footprint (112.5×30)
+PASS anchored at the click, y up (300, 417.14)
+PASS the tool's color (#4db04f)
+PASS authored by the editor (User)
+PASS the text starts empty (editable)
+PASS FreeText carries its border
+PASS the second click disarms the tool
+DONE Annotate:cmd-toggle-freetext → proved
+PASS the empty selection refuses honestly ("deleteAnnotation — deleteAnnotation — select an annotation first (clic")
+PASS the refused delete left the model untouched
+PASS the placed annotation is in the model
+PASS the placement selected it (like a click)
+PASS the placed annotation is gone (1 left)
+PASS the SURVIVOR is the fixture Text annotation
+PASS index 1 no longer exists
+PASS the selection pointer stays at (0,1) (0,1)
+PASS the stale pointer refuses honestly ("deleteAnnotation — deleteAnnotation — the selected annotation is gone ")
+PASS still exactly the fixture annotation
+DONE Annotate:cmd-delete-annotation → proved
+PASS the seed model holds 2 annotations
+PASS the annotation layer is empty (0)
+PASS the pages stay
+PASS the page text stays (page content is immutable)
+PASS the empty case refuses honestly ("clearAnnotations — clearAnnotations — the document has no annotations")
+PASS still empty, nothing faked
+DONE Annotate:cmd-clear-annotations → proved
+PASS the layout starts at zoom 100
+PASS the transform starts at 1.333 px/pt (1.333)
+PASS the canvas starts at 816 px wide
+PASS zoom 150 in the layout (150)
+PASS the transform moved to 2.0 px/pt (2)
+PASS the canvas really is 1224×1584 px (1224,1584)
+DONE View:cmd-zoom → proved
+PASS zoom 125 in the layout (125)
+PASS the canvas really is 1020×1320 px (1020,1320)
+DONE View:cmd-zoom-in → proved
+PASS zoom 75 in the layout (75)
+PASS the canvas really is 612×792 px (612,792)
+DONE View:cmd-zoom-out → proved
+PASS boot lands on page 1
+PASS the engine current page is 2 (1)
+PASS the edge refuses honestly ("goToNextPage — goToNextPage — page 2 is already the last (2 ")
+PASS still page 2
+DONE View:cmd-next-page → proved
+PASS the setup put us on page 2
+PASS the engine current page is 1 again (0)
+PASS the edge refuses honestly ("goToPrevPage — goToPrevPage — page 1 is already the first (2")
+PASS still page 1
+DONE View:cmd-prev-page → proved
+PASS thumbnails start off
+PASS no thumbnails in the DOM
+PASS the engine flag is on
+PASS one thumbnail per page in the DOM
+PASS off again
+PASS the thumbnails are gone
+DONE View:cmd-toggle-thumbnails → proved
+PASS the empty history refuses honestly ("undo — undo — nothing to undo (no annotation changed yet)")
+PASS the seed placement is in the model
+PASS the placement is undone (1 annot)
+PASS the fixture annotation is back exactly
+PASS undo exhausted (0)
+PASS the undone state waits in redo (1)
+DONE Edit:cmd-undo → proved
+PASS the undo landed (1 annot)
+PASS the placement is back (2 annots)
+PASS the SAME annotation returned (Highlight)
+PASS with the same geometry
+PASS redo is exhausted
+PASS the drained redo refuses ("redo — redo — nothing to redo (undo first)")
+DONE Edit:cmd-redo → proved
+PASS setup: page 2 is current
+PASS the answer names the page ("goToFirstPage ok — page 1 of 2 is current")
+PASS the engine current page is 1 again
+PASS the doc arm agrees
+PASS repeatable from page 1 — no fake edge
+PASS still page 1
+DONE Home:cmd-first-page → proved
+PASS boot lands on page 1
+PASS the answer names the last page ("goToLastPage ok — page 2 of 2 is current")
+PASS the engine current page is 2
+PASS the doc arm agrees
+PASS at the last page the click still answers truthfully
+DONE Home:cmd-last-page → proved
+PASS the layout starts at zoom 100 / 1.333 px/pt
+PASS zoom 150 in the layout (150)
+PASS the transform moved to 2.0 px/pt (2)
+PASS the canvas really is 1224×1584 px (1224,1584)
+DONE Home:cmd-zoom-level → proved
+PASS the layout starts at zoom 100
+PASS the fit is honestly computed ("toggleFitToPage ok — fit to page on — zoom 80% (the page fits the 1600×1000 px v")
+PASS the engine zoom is the computed fit (80)
+PASS the transform moved to 80/75 px/pt (1.067)
+PASS off is honest ("toggleFitToPage ok — fit to page off — zoom back to 100%")
+PASS off returns zoom 100 / 1.333 px/pt
+DONE Home:cmd-fit-page → proved
+PASS the width fit is honestly computed ("toggleFitToWidth ok — fit to width on — zoom 188% (the page fits the 1600×1000 p")
+PASS the engine zoom is the computed fit (188)
+PASS the transform moved to 188/75 px/pt (2.507)
+PASS off is honest ("toggleFitToWidth ok — fit to width off — zoom back to 100%")
+PASS off returns zoom 100 / 1.333 px/pt
+DONE Home:cmd-fit-width → proved
+PASS edit mode starts off
+PASS the gated tabs are not live at boot
+PASS the switch answers ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS the engine edit-mode state is on
+PASS the insert tab is live in the bar probe
+PASS the redact tab is live in the bar probe
+PASS the forms tab is live in the bar probe
+PASS the Insert tab is in the DOM
+PASS off answers ("toggleEditMode ok — edit mode off — the Insert/Redact/Forms ")
+PASS the engine edit-mode state is off
+PASS the gated tabs are gone again
+DONE Home:cmd-toggle-edit-mode → proved
+PASS setup: the highlight tool is armed
+PASS the tool answers ("toggleSelect ok — select tool active — clicks select annotations again")
+PASS the answer names the tool it disarmed
+PASS the engine holds no armed tool
+PASS the page click placed nothing (only the fixture annotation)
+PASS still no armed tool after the click
+DONE Home:cmd-select-tool → proved
+PASS the empty selection refuses honestly ("copy — copy — select an annotation first (click it on the page)")
+PASS the copy names its annotation ("copy ok — copied "wo-annot-1" from page 1 — paste re-places it on the current pa")
+PASS copy moves nothing (2 annotations)
+PASS the selection is untouched by the copy
+DONE Home:cmd-copy → proved
+PASS setup: the copy sits in the clipboard, the model untouched
+PASS the paste names the fresh name ("paste ok — pasted "wo-annot-2" onto page 1 — 3 annotation(s) total")
+PASS the paste is in the model (3 annotations)
+PASS the pasted annotation (Highlight wo-annot-2)
+PASS the 12 pt down-right nudge (312,375,424.5,405)
+PASS the paste selects the new annotation (like a click)
+DONE Home:cmd-paste → proved
+PASS the cut copies first ("cut ok — copied "wo-annot-1" from page 1 — paste re-places it on the current pag")
+PASS the cut then really deletes
+PASS the placed annotation is gone (1 left)
+PASS the SURVIVOR is the fixture Text annotation
+PASS the empty selection refuses honestly ("cut — cut — the selected annotation is gone (the document changed)")
+DONE Home:cmd-cut → proved
+PASS the search answers ok ("find ok — "searchable" found: page 1 (1 match), page 2 (1 match) — 2 matches in ")
+PASS both pages report their match
+PASS the ENGINE holds the query
+PASS the empty term refuses honestly ("find — type something into the search box first")
+DONE Home:cmd-find → proved
+PASS the empty selection refuses honestly ("replace — replace — select an annotation first (click it on the page)")
+PASS the replace answers ok ("replace ok — "Text" on page 1 now reads "replaced through the bar"")
+PASS the ENGINE note text really changed
+PASS the model carries no new annotation
+DONE Home:cmd-replace → proved
+PASS no tool is active at boot
+PASS the engine holds the armed tool ("shape")
+PASS the toggle shows pressed
+PASS the click placed honestly ("addshape ok — shape 112.5×30 pt at (300.0, 417.1) on page 1 — "wo-anno")
+PASS the fixture annot + the placed one (2)
+PASS the engine holds the Square annotation (Square)
+PASS the 112.5×30 pt footprint (112.5×30)
+PASS anchored at the click, y up (300, 417.14)
+PASS the tool's color (#a854f7)
+PASS the shape carries empty editable text (a comment)
+PASS no markup quad points (not a text-markup tool)
+PASS the overlay paints the marker
+PASS the second click disarms the tool
+DONE Comment:cmd-shape-comment → proved
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("insertTable — insertTable — no insert plane — page content is immutable in this ")
+PASS the refusal names the unwired insert plane ("insertTable — insertTable — no insert plane — page content is immutable in this editor (an")
+PASS the model is untouched by the refused command
+DONE Insert:cmd-insert-table → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("insertImage — insertImage — no insert plane — page content is immutable in this ")
+PASS the refusal names the unwired insert plane ("insertImage — insertImage — no insert plane — page content is immutable in this editor (an")
+PASS the model is untouched by the refused command
+DONE Insert:cmd-insert-image → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("insertShape — insertShape — no insert plane — page content is immutable in this ")
+PASS the refusal names the unwired insert plane ("insertShape — insertShape — no insert plane — page content is immutable in this editor (an")
+PASS the model is untouched by the refused command
+DONE Insert:cmd-insert-shape → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("insertText — insertText — no insert plane — page content is immutable in this ed")
+PASS the refusal names the unwired insert plane ("insertText — insertText — no insert plane — page content is immutable in this editor (anno")
+PASS the model is untouched by the refused command
+DONE Insert:cmd-insert-text → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("insertEquation — insertEquation — no insert plane — page content is immutable in")
+PASS the refusal names the unwired insert plane ("insertEquation — insertEquation — no insert plane — page content is immutable in this edit")
+PASS the model is untouched by the refused command
+DONE Insert:cmd-insert-equation → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("insertChart — insertChart — no insert plane — page content is immutable in this ")
+PASS the refusal names the unwired insert plane ("insertChart — insertChart — no insert plane — page content is immutable in this editor (an")
+PASS the model is untouched by the refused command
+DONE Insert:cmd-insert-chart → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("insertSmartArt — insertSmartArt — no insert plane — page content is immutable in")
+PASS the refusal names the unwired insert plane ("insertSmartArt — insertSmartArt — no insert plane — page content is immutable in this edit")
+PASS the model is untouched by the refused command
+DONE Insert:cmd-insert-smartart → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("insertTextArt — insertTextArt — no insert plane — page content is immutable in t")
+PASS the refusal names the unwired insert plane ("insertTextArt — insertTextArt — no insert plane — page content is immutable in this editor")
+PASS the model is untouched by the refused command
+DONE Insert:cmd-insert-textart → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("insertSymbol — insertSymbol — no insert plane — page content is immutable in thi")
+PASS the refusal names the unwired insert plane ("insertSymbol — insertSymbol — no insert plane — page content is immutable in this editor (")
+PASS the model is untouched by the refused command
+DONE Insert:cmd-insert-symbol → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("insertHyperlink — insertHyperlink — no insert plane — page content is immutable ")
+PASS the refusal names the unwired insert plane ("insertHyperlink — insertHyperlink — no insert plane — page content is immutable in this ed")
+PASS the model is untouched by the refused command
+DONE Insert:cmd-insert-hyperlink → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("markRedaction — markRedaction — no redaction plane — marking and applying redact")
+PASS the refusal names the unwired redact plane ("markRedaction — markRedaction — no redaction plane — marking and applying redaction burn c")
+PASS the model is untouched by the refused command
+DONE Redact:cmd-mark-redaction → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("redactPages — redactPages — no redaction plane — marking and applying redaction ")
+PASS the refusal names the unwired redact plane ("redactPages — redactPages — no redaction plane — marking and applying redaction burn conte")
+PASS the model is untouched by the refused command
+DONE Redact:cmd-redact-pages-btn → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("applyRedactions — applyRedactions — no redaction plane — marking and applying re")
+PASS the refusal names the unwired redact plane ("applyRedactions — applyRedactions — no redaction plane — marking and applying redaction bu")
+PASS the model is untouched by the refused command
+DONE Redact:cmd-apply-redactions → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("findRedact — findRedact — no redaction plane — marking and applying redaction bu")
+PASS the refusal names the unwired redact plane ("findRedact — findRedact — no redaction plane — marking and applying redaction burn content")
+PASS the model is untouched by the refused command
+DONE Redact:cmd-find-redact → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("addFormField — addFormField — no form-field plane — the engine parses no AcroFor")
+PASS the refusal names the unwired forms plane ("addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets ")
+PASS the model is untouched by the refused command
+DONE Forms:cmd-form-text → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("addFormField — addFormField — no form-field plane — the engine parses no AcroFor")
+PASS the refusal names the unwired forms plane ("addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets ")
+PASS the model is untouched by the refused command
+DONE Forms:cmd-form-combobox → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("addFormField — addFormField — no form-field plane — the engine parses no AcroFor")
+PASS the refusal names the unwired forms plane ("addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets ")
+PASS the model is untouched by the refused command
+DONE Forms:cmd-form-dropdown → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("addFormField — addFormField — no form-field plane — the engine parses no AcroFor")
+PASS the refusal names the unwired forms plane ("addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets ")
+PASS the model is untouched by the refused command
+DONE Forms:cmd-form-checkbox → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("addFormField — addFormField — no form-field plane — the engine parses no AcroFor")
+PASS the refusal names the unwired forms plane ("addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets ")
+PASS the model is untouched by the refused command
+DONE Forms:cmd-form-radio → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("addFormField — addFormField — no form-field plane — the engine parses no AcroFor")
+PASS the refusal names the unwired forms plane ("addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets ")
+PASS the model is untouched by the refused command
+DONE Forms:cmd-form-picture → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("addFormField — addFormField — no form-field plane — the engine parses no AcroFor")
+PASS the refusal names the unwired forms plane ("addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets ")
+PASS the model is untouched by the refused command
+DONE Forms:cmd-form-email → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("addFormField — addFormField — no form-field plane — the engine parses no AcroFor")
+PASS the refusal names the unwired forms plane ("addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets ")
+PASS the model is untouched by the refused command
+DONE Forms:cmd-form-phone → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("addFormField — addFormField — no form-field plane — the engine parses no AcroFor")
+PASS the refusal names the unwired forms plane ("addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets ")
+PASS the model is untouched by the refused command
+DONE Forms:cmd-form-datetime → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("addFormField — addFormField — no form-field plane — the engine parses no AcroFor")
+PASS the refusal names the unwired forms plane ("addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets ")
+PASS the model is untouched by the refused command
+DONE Forms:cmd-form-zipcode → gap
+PASS setup: the spec's own switch is on ("toggleEditMode ok — edit mode on — the Insert, Redact and Fo")
+PASS setup: the edit-mode state is on (bar probe)
+PASS setup: the insert tab is live
+PASS setup: the redact tab is live
+PASS setup: the forms tab is live
+PASS the refusal names its command ("addFormField — addFormField — no form-field plane — the engine parses no AcroFor")
+PASS the refusal names the unwired forms plane ("addFormField — addFormField — no form-field plane — the engine parses no AcroForm widgets ")
+PASS the model is untouched by the refused command
+DONE Forms:cmd-form-credit → gap
+PASS the fit is honestly computed ("toggleFitToPage ok — fit to page on — zoom 80% (the page fits the 1600×1000 px v")
+PASS the engine holds the fit (80 / 1.067)
+PASS off is honest ("toggleFitToPage ok — fit to page off — zoom back to 100%")
+PASS off returns zoom 100 / 1.333 px/pt
+DONE View:cmd-view-fit-page → proved
+PASS the width fit is honestly computed ("toggleFitToWidth ok — fit to width on — zoom 188% (the page fits the 1600×1000 p")
+PASS the engine holds the fit (188 / 2.507)
+PASS off is honest ("toggleFitToWidth ok — fit to width off — zoom back to 100%")
+PASS off returns zoom 100 / 1.333 px/pt
+DONE View:cmd-view-fit-width → proved
+PASS the theme starts light
+PASS no data-theme on <html> at boot
+PASS the theme answers ("toggleTheme ok — interface theme — dark (data-theme=dark on <html>)")
+PASS the engine flag is dark
+PASS <html> carries data-theme=dark
+PASS light answers ("toggleTheme ok — interface theme — light")
+PASS the engine flag is light again
+PASS the attribute is gone again
+DONE View:cmd-interface-theme → proved
+PASS the toolbar starts shown
+PASS the hide answers ("toggleCompactToolbar ok — toolbar hidden — click View > Always show to")
+PASS the engine flag is hidden
+PASS the .app carries no-toolbar
+PASS the second click brings the bar back
+PASS the no-toolbar class is gone
+DONE View:cmd-show-toolbar → proved
+PASS the status bar starts shown
+PASS the hide answers ("toggleStatusbar ok — status bar hidden — commands still report; the se")
+PASS the engine flag is hidden
+PASS the .app carries no-statusbar
+PASS the second click brings it back
+PASS the no-statusbar class is gone
+DONE View:cmd-show-statusbar → proved
+PASS the panel starts closed
+PASS no thumbnails in the DOM
+PASS the answer names the panel ("toggleLeftPanel ok — left panel (the thumbnails rail) shown — click one to make ")
+PASS the engine flag is on
+PASS one thumbnail per page in the DOM
+PASS off again
+PASS the thumbnails are gone
+DONE View:cmd-show-left-panel → proved
+PASS the rail starts hidden
+PASS the answer names the mapping ("toggleMinimap ok — minimap (the thumbnails rail — the React mapping) shown — click one to ")
+PASS the engine flag is on
+PASS the rail really mounted
+PASS off again
+PASS the rail is gone
+DONE View:cmd-toggle-minimap → proved
+effect-results: 40 proved, 25 gap of 65
+effect cohort: 473 asserts passed, 0 failed, 65 control(s)
+effect pdf rc=0
+== effects done ==

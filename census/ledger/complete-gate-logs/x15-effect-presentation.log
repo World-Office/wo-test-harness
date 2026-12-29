@@ -1,0 +1,596 @@
+== effect cohort presentation (WO_DOCSERVER_URL=:8082) ==
+effect: docserver http://192.168.42.42:8082 health ok — the file-path controls drive the live server
+effect: wasm 1211363 B
+effects: docserver http://192.168.42.42:8082 health ok — the file-path controls drive the live server
+PASS the app booted from the live docserver document (session set)
+PASS the edit is live in the engine (4 slides, got 4)
+PASS one click saved through the live docserver (saveDocument ok — 3946 bytes → docserver document new-1798530862566)
+PASS the persisted bytes on the docserver are a pptx zip (PK)
+PASS the persisted bytes differ from the boot snapshot (the edit was saved)
+PASS the reload re-opened the SAVED bytes off the docserver and the edit came back (4 slides)
+DONE File:cmd-save → proved
+PASS the setup deck is live (3 slides)
+PASS the live docserver converted the deck (exportHtml ok — docserver converted 3602 → 1095 bytes (downloaded as presentatio)
+PASS the download is presentation.html (presentation.html)
+PASS the bytes are real html (<!DOCTYPE html>)
+PASS the html carries the deck's 3 slides (3 .slide divs)
+PASS the html carries the deck's own text (QUARTERLY REVIEW)
+PASS the html carries the deck's own text (Q1 Results)
+PASS the html carries the deck's own text (THANKS!)
+PASS the engine is untouched by the export (3 slides)
+DONE File:cmd-export-html → proved
+PASS the setup deck is live (3 slides)
+PASS the live docserver converted the deck (exportOdp ok — docserver converted 3602 → 1815 bytes (downloaded as presentation)
+PASS the download is presentation.odp (presentation.odp)
+PASS the bytes are a zip container (PK)
+PASS the status sentence names the SAME byte count the download holds (1815)
+PASS the bytes carry the stored ODF mimetype entry (a real presentation container)
+PASS the bytes carry a content.xml entry
+PASS content.xml is a deflated entry with 676 bytes
+PASS content.xml carries the deck's 3 draw:pages (3)
+PASS content.xml carries the deck's own text (QUARTERLY REVIEW)
+PASS content.xml carries the deck's own text (Q1 Results)
+PASS content.xml carries the deck's own text (THANKS!)
+PASS the engine is untouched by the export (3 slides)
+DONE File:cmd-export-odp → proved
+PASS the slide starts with no background record
+PASS the engine holds the Solid background (Solid)
+PASS with the expected color (#ffffff)
+DONE Design:cmd-bg-solid → proved
+PASS the slide starts with no background record
+PASS the engine holds the Gradient background (Gradient)
+PASS with the expected color (#e0e8ff)
+DONE Design:cmd-bg-gradient → proved
+PASS the anchor background landed
+PASS the background record is gone from the engine (paints white)
+DONE Design:cmd-bg-none → proved
+PASS the deck starts widescreen (12192000)
+PASS the engine holds the 4:3 size (9144000x6858000 EMU)
+PASS 10×7.5 in exactly
+PASS the canvas followed (960 px wide, got 960)
+DONE Design:cmd-slide-size-standard → proved
+PASS the anchor 4:3 size landed
+PASS the engine holds widescreen (12192000x6858000 EMU)
+DONE Design:cmd-slide-size-widescreen → proved
+PASS the slide starts with no transition
+PASS the engine holds a Fade transition (Fade)
+PASS 1.0 s duration (1)
+PASS advance on click (Manual)
+DONE Transitions:cmd-effect-fade → proved
+PASS zoom 150 in the layout (150)
+PASS the canvas is 1920 px wide (1920)
+PASS a canvas exists to paint on
+DONE Home:cmd-zoom-level → proved
+PASS the layout starts at zoom 100 (100)
+PASS zoom 125 in the layout (125)
+PASS the canvas really is 1600 px wide (1600)
+DONE View:cmd-zoom-in → proved
+PASS the layout starts at zoom 100 (100)
+PASS zoom 75 in the layout (75)
+PASS the canvas really is 960 px wide (960)
+DONE View:cmd-zoom-out → proved
+PASS the engine zoom is the viewport fit (113 vs computed 113)
+PASS the canvas fits the window (1446 px ≤ 1600)
+DONE Home:cmd-fit-to-page → proved
+PASS the slide list starts shown
+PASS 3 thumbnails in the DOM
+PASS slide_list is false in the engine
+PASS the thumbnails are gone from the DOM
+PASS slide_list is true again
+PASS the thumbnails are back
+DONE View:cmd-slide-list → proved
+PASS the setup deck is non-blank (3 slides, 3 shapes on slide 1)
+PASS the engine holds a fresh blank deck (1 slide(s))
+PASS the fresh deck has no shapes (0)
+PASS the status names the real local fallback (newDocument — docserver unreachable (http://127.0.0.1:8705/api/documen)
+PASS history restarts with the new deck (undo depth 0)
+DONE File:cmd-new → proved
+PASS the deck has 3 slides (3)
+PASS the download is presentation.pptx (presentation.pptx)
+PASS the bytes are a zip container (PK)
+PASS the pptx carries ppt/slides/slide1.xml (the deck, byte-faithful)
+PASS the pptx carries ppt/slides/slide2.xml (the deck, byte-faithful)
+PASS the pptx carries ppt/slides/slide3.xml (the deck, byte-faithful)
+PASS the pptx carries no slide the deck does not have
+DONE File:cmd-export-pptx → proved
+PASS the deck starts with 1 slide (1)
+PASS the engine holds 2 slides (2)
+PASS the new slide is the current one (1)
+PASS the added slide is empty (0 shapes)
+PASS the add is undoable (undo depth 1)
+PASS the slide list shows a thumbnail for the new slide
+DONE Home:cmd-new-slide → proved
+PASS slide 1 has 2 shapes (2)
+PASS the engine holds 4 slides (4)
+PASS the copy is the current slide (1)
+PASS the copy carries the 2 shapes (2)
+PASS the old slide 2 follows the copy (4)
+PASS the original shape 2 is still on slide 1
+DONE Home:cmd-duplicate-slide → proved
+PASS the engine holds 2 slides (2)
+PASS the old slide 3 closed the gap at index 1 (2 shapes)
+PASS the view moved back to slide 1 (0)
+PASS the last slide survives (1 slide(s))
+PASS the refusal names the rule (deleteSlide — the last slide cannot be deleted — a presentation needs )
+DONE Home:cmd-delete-slide → proved
+PASS the 4-shape slide is now first (4)
+PASS the old first slide is now second (2)
+PASS the view follows the moved slide (0)
+PASS slide 1 refuses to move above itself (moveSlideUp — slide 1 is already first — nothing to move it )
+PASS the refused move left the order untouched
+DONE Home:cmd-move-slide-up → proved
+PASS the setup views slide 3 (2)
+PASS the setup has a selection
+PASS deck.current is 0 in the engine (0)
+PASS navigation cleared the selection
+DONE Home:cmd-first-slide → proved
+PASS deck.current is 1 in the engine (1)
+DONE Home:cmd-prev-slide → proved
+PASS the deck starts on slide 1 (0)
+PASS deck.current is 1 in the engine (1)
+DONE Home:cmd-next-slide → proved
+PASS deck.current is the last index (2 of 3)
+PASS the last slide row is marked current
+DONE Home:cmd-last-slide → proved
+PASS shape 2 exists in the engine
+PASS shape 2 moved +0.5 in in x (0.8 -> 1.3)
+PASS y is untouched by the nudge
+PASS the shape stays selected
+DONE Home:cmd-move-shape → proved
+PASS shape 3 is gone from the engine
+PASS slide 1 holds 1 shape (1)
+PASS the selection cleared with the delete
+PASS the delete is undoable
+PASS the refusal names the rule (deleteShape — select a shape first — nothing is selected)
+PASS the refused delete left the deck untouched
+DONE Home:cmd-delete-shape → proved
+PASS nothing is selected before the click
+PASS the engine selection holds 2 shapes (2)
+PASS the ids are the slide's own (["2","3"])
+PASS the records carry the shapes
+DONE Home:cmd-select-all → proved
+PASS the setup selection is live
+PASS the engine selection is empty
+PASS the deck itself is untouched
+PASS a selection change is not a document mutation (no undo entry)
+DONE Home:cmd-clear-selection → proved
+PASS the seed deck has 2 slides
+PASS the added slide is gone again (1 slide(s))
+PASS history is exhausted (undo depth 0)
+PASS the undone state is redoable (redo depth 1)
+DONE Home:cmd-undo → proved
+PASS the undo landed (1 slide)
+PASS the slide is back (2 slide(s))
+PASS the redone slide keeps its id (257)
+PASS redo is exhausted (redo depth 0)
+PASS and the state is undoable again (undo depth 1)
+DONE Home:cmd-redo → proved
+PASS the slide starts empty (0)
+PASS the engine holds 1 shape (1)
+PASS the shape is a textbox (textbox)
+PASS it carries the default text (Text Box)
+PASS it has real bounds (3x0.8 in)
+PASS it lands on the slide center (5.166666666666667 + 1.5)
+PASS the new shape is selected (["2"])
+DONE Insert:cmd-insert-text-box → proved
+PASS the engine holds 1 shape (1)
+PASS the shape is a textbox (textbox)
+PASS it carries the palette fill (#4f81bd)
+PASS it carries the default label (Shape)
+PASS it has real bounds (2x1.5 in)
+DONE Insert:cmd-insert-shapes → proved
+PASS the engine holds 1 shape (1)
+PASS the shape is a connector (connector)
+PASS straight geometry (straightConnector1)
+PASS arrow on the end only (start=false, end=true)
+PASS the default stroke fill (#333333)
+PASS the new connector is selected
+DONE Insert:cmd-insert-connector-straight → proved
+PASS the engine holds 1 shape (1)
+PASS the shape is a chart (chart)
+PASS the palette default type (bar)
+PASS it has real bounds (3.2x2.4 in)
+PASS the new chart is selected
+DONE Insert:cmd-insert-chart → proved
+PASS the inserted text box is selected (2)
+PASS the cut shape left the slide (0 shapes)
+PASS the selection is cleared
+PASS the shape-clipboard depth is 1
+DONE Home:cmd-cut → proved
+PASS the deck is untouched by the copy
+PASS the shape-clipboard depth is 1
+PASS the selection survives the copy
+DONE Home:cmd-copy → proved
+PASS the anchor copy landed
+PASS the clone landed on the slide (2 shapes)
+PASS the clone carries a fresh id and the same text
+PASS the clone is selected
+PASS the clipboard still holds the copy
+DONE Home:cmd-paste → proved
+PASS the honest refusal names the plane (formatPainter — formatPainter — a paint needs a source, then a target click (a mode the on)
+PASS the refusal's reason is the named one (a paint needs a source, then a target cl…)
+PASS the engine is untouched by the refused command
+DONE Home:cmd-format-painter → gap
+PASS the armed text box run is live (Text Box, 18 pt)
+PASS bold starts off on the run
+PASS bold lands on the run in the engine (true)
+PASS the run is still the shape's own text
+DONE Home:cmd-bold → proved
+PASS the armed text box run is live (Text Box, 18 pt)
+PASS italic starts off on the run
+PASS italic lands on the run in the engine (true)
+PASS the run is still the shape's own text
+DONE Home:cmd-italic → proved
+PASS the armed text box run is live (Text Box, 18 pt)
+PASS underline starts off on the run
+PASS underline lands on the run in the engine (true)
+PASS the run is still the shape's own text
+DONE Home:cmd-underline → proved
+PASS the armed text box run is live (Text Box, 18 pt)
+PASS strikethrough starts off on the run
+PASS strikethrough lands on the run in the engine (true)
+PASS the run is still the shape's own text
+DONE Home:cmd-strikethrough → proved
+PASS the armed text box run is live (Text Box, 18 pt)
+PASS the run starts at 18 pt (18)
+PASS the run grew to 20 pt (20)
+DONE Home:cmd-font-size-increase → proved
+PASS the armed text box run is live (Text Box, 18 pt)
+PASS the run starts at 18 pt (18)
+PASS the run shrank to 16 pt (16)
+DONE Home:cmd-font-size-decrease → proved
+PASS the armed text box run is live (Text Box, 18 pt)
+PASS the run starts ink #1F1F1F (#1F1F1F)
+PASS the run color landed (#C00000)
+DONE Home:cmd-text-color → proved
+PASS the armed text box run is live (Text Box, 18 pt)
+PASS the run starts unhighlighted
+PASS the highlight landed (#FFFF00)
+DONE Home:cmd-highlight → proved
+PASS the paragraph starts unaligned
+PASS alignment left landed on the paragraph
+DONE Home:cmd-align-left → proved
+PASS the paragraph starts unaligned
+PASS alignment center landed on the paragraph
+DONE Home:cmd-align-center → proved
+PASS the paragraph starts unaligned
+PASS alignment right landed on the paragraph
+DONE Home:cmd-align-right → proved
+PASS the paragraph starts at indent 0
+PASS indent_left 360 twips landed
+DONE Home:cmd-indent-increase → proved
+PASS the anchor indent landed (360 twips)
+PASS indent_left back to 0 after the outdent
+DONE Home:cmd-indent-decrease → proved
+PASS the paragraph starts at default spacing
+PASS spacing_line 360 (1.5 lines) landed
+PASS the cycle reaches 480 (double)
+DONE Home:cmd-line-spacing → proved
+PASS the paragraph starts left-to-right
+PASS bidi true (right-to-left) landed
+DONE Home:cmd-text-direction → proved
+PASS the honest refusal names the plane (bulletList — bullets live in the typed slide text body (a:buChar / a:buAutoNum on SlidePar)
+PASS the refusal's reason is the named one (bullets live in the typed slide text bod…)
+PASS the engine is untouched by the refused command
+DONE Home:cmd-bullets → gap
+PASS the honest refusal names the plane (orderedList — bullets live in the typed slide text body (a:buChar / a:buAutoNum on SlidePa)
+PASS the refusal's reason is the named one (bullets live in the typed slide text bod…)
+PASS the engine is untouched by the refused command
+DONE Home:cmd-numbering → gap
+PASS the honest refusal names the plane (alignTop — vertical alignment is the text frame's bodyPr anchor (a:bodyPr anchor=), carrie)
+PASS the refusal's reason is the named one (vertical alignment is the text frame's b…)
+PASS the engine is untouched by the refused command
+DONE Home:cmd-align-top → gap
+PASS the honest refusal names the plane (alignMiddle — vertical alignment is the text frame's bodyPr anchor (a:bodyPr anchor=), car)
+PASS the refusal's reason is the named one (vertical alignment is the text frame's b…)
+PASS the engine is untouched by the refused command
+DONE Home:cmd-align-middle → gap
+PASS the honest refusal names the plane (alignBottom — vertical alignment is the text frame's bodyPr anchor (a:bodyPr anchor=), car)
+PASS the refusal's reason is the named one (vertical alignment is the text frame's b…)
+PASS the engine is untouched by the refused command
+DONE Home:cmd-align-bottom → gap
+PASS the honest refusal names the plane (distributeHorizontally — distribution needs a paragraph box to spread runs across (a:pPr w)
+PASS the refusal's reason is the named one (distribution needs a paragraph box to sp…)
+PASS the engine is untouched by the refused command
+DONE Home:cmd-distribute-h → gap
+PASS the honest refusal names the plane (distributeVertically — distribution needs a paragraph box to spread runs across (a:pPr wit)
+PASS the refusal's reason is the named one (distribution needs a paragraph box to sp…)
+PASS the engine is untouched by the refused command
+DONE Home:cmd-distribute-v → gap
+PASS the slide starts empty
+PASS a shape landed (textbox)
+PASS the palette fill landed (#4f81bd)
+PASS the shape has real bounds
+PASS the insert selects the new shape
+DONE Home:cmd-shapes → proved
+PASS the honest refusal names the plane (quickStyles — quickStyles — the quick-style gallery presets shape effect/outline sets the )
+PASS the refusal's reason is the named one (the quick-style gallery presets shape ef…)
+PASS the engine is untouched by the refused command
+DONE Home:cmd-quick-styles → gap
+PASS shape 2 is the bottom of the z-order (2,3)
+PASS the z-order swapped (3,2)
+DONE Home:cmd-arrange → proved
+PASS the honest refusal names the plane (startPresentation — startPresentation — the slideshow player (a full-screen staged advance)
+PASS the refusal's reason is the named one (the slideshow player (a full-screen stag…)
+PASS the engine is untouched by the refused command
+DONE Home:cmd-start-slideshow → gap
+PASS the honest refusal names the plane (find — no value= — what should I find?)
+PASS the refusal's reason is the named one (no value=…)
+PASS the engine is untouched by the refused command
+DONE Home:cmd-find → gap
+PASS the honest refusal names the plane (replace — no value= — what should I replace?)
+PASS the refusal's reason is the named one (no value=…)
+PASS the engine is untouched by the refused command
+DONE Home:cmd-replace → gap
+PASS the engine zoom is the width fit (113 vs computed 113)
+PASS the canvas fits the window width (1446 px ≤ 1601)
+DONE Home:cmd-fit-to-width → proved
+PASS the deck holds 2 slides (2)
+PASS the new slide is current
+PASS the new slide is empty
+DONE Insert:cmd-insert-new-slide → proved
+PASS a table landed (table)
+PASS the table is 3.0×1.6 in (3×1.6)
+PASS the insert selects the table
+DONE Insert:cmd-insert-table → proved
+PASS a connector landed (connector)
+PASS the bent geometry (bentConnector3)
+PASS end arrow only
+PASS the 2.25 pt stroke (28575 EMU)
+DONE Insert:cmd-insert-connector-bent → proved
+PASS a connector landed (connector)
+PASS the curved geometry (curvedConnector3)
+PASS end arrow only
+DONE Insert:cmd-insert-connector-curved → proved
+PASS a picture landed (picture)
+PASS the picture is 2.4×1.8 in (2.4×1.8)
+PASS the insert selects the picture
+DONE Insert:cmd-insert-picture → proved
+PASS a text box landed (textbox)
+PASS the run carries the WordArt text (WordArt)
+PASS at 40 pt (40)
+PASS in #1f3864 (#1f3864)
+DONE Insert:cmd-insert-wordart → proved
+PASS the run carries an ISO date (2026-12-29)
+PASS the date is today's UTC day (2026-12-29)
+PASS at 14 pt in #595959 (14, #595959)
+DONE Insert:cmd-insert-date-time → proved
+PASS the run carries the slide number (1)
+PASS at 14 pt in #595959 (14, #595959)
+DONE Insert:cmd-insert-slide-number → proved
+PASS the run carries the glyph (Ω)
+PASS at 28 pt in #1f1f1f (28, #1f1f1f)
+DONE Insert:cmd-insert-symbol → proved
+PASS the honest refusal names the plane (insertIcon — insertIcon — the icon library is an external service plane (a stocked icon ca)
+PASS the refusal's reason is the named one (the icon library is an external service …)
+PASS the engine is untouched by the refused command
+DONE Insert:cmd-insert-icons → gap
+PASS the honest refusal names the plane (insert3dModel — insert3dModel — 3D models are an external service plane (a stocked model c)
+PASS the refusal's reason is the named one (3D models are an external service plane…)
+PASS the engine is untouched by the refused command
+DONE Insert:cmd-insert-3d → gap
+PASS the honest refusal names the plane (insertOnlinePicture — insertOnlinePicture — online pictures are an external service plane )
+PASS the refusal's reason is the named one (online pictures are an external service …)
+PASS the engine is untouched by the refused command
+DONE Insert:cmd-insert-online-picture → gap
+PASS the honest refusal names the plane (insertPhotoAlbum — insertPhotoAlbum — a photo album composes pictures from the local disk )
+PASS the refusal's reason is the named one (a photo album composes pictures from the…)
+PASS the engine is untouched by the refused command
+DONE Insert:cmd-insert-photo-album → gap
+PASS the honest refusal names the plane (insertLink — insertLink — hyperlinks need a slide relationship part (r:id on the run) and )
+PASS the refusal's reason is the named one (hyperlinks need a slide relationship par…)
+PASS the engine is untouched by the refused command
+DONE Insert:cmd-insert-link → gap
+PASS the honest refusal names the plane (insertHeaderFooter — insertHeaderFooter — decks keep headers/footers in the slide-master/l)
+PASS the refusal's reason is the named one (headers/footers in the slide-master/layo…)
+PASS the engine is untouched by the refused command
+DONE Insert:cmd-insert-header-footer → gap
+PASS the honest refusal names the plane (insertVideo — insertVideo — video needs a media file picker (or a stocked library) plus a )
+PASS the refusal's reason is the named one (video needs a media file picker…)
+PASS the engine is untouched by the refused command
+DONE Insert:cmd-insert-video → gap
+PASS the honest refusal names the plane (insertAudio — insertAudio — audio needs a media file picker (or a stocked library) plus a )
+PASS the refusal's reason is the named one (audio needs a media file picker…)
+PASS the engine is untouched by the refused command
+DONE Insert:cmd-insert-audio → gap
+PASS the honest refusal names the plane (insertEquation — insertEquation — equations are OMML math runs, and the slide text model c)
+PASS the refusal's reason is the named one (equations are OMML math runs…)
+PASS the engine is untouched by the refused command
+DONE Insert:cmd-insert-equation → gap
+PASS the blank deck carries no theme
+PASS the deck theme is Office Standard (Office Standard)
+PASS accent1 carries the identity (#4472C4)
+DONE Design:cmd-theme-standard → proved
+PASS the blank deck carries no theme
+PASS the deck theme is Office Dark (Office Dark)
+PASS accent1 carries the identity (#2F2F2F)
+DONE Design:cmd-theme-dark → proved
+PASS the blank deck carries no theme
+PASS the deck theme is Office Gradient (Office Gradient)
+PASS accent1 carries the identity (#70AD47)
+DONE Design:cmd-theme-gradient → proved
+PASS the blank deck carries no theme
+PASS the deck theme is Office Modern (Office Modern)
+PASS accent1 carries the identity (#ED7D31)
+DONE Design:cmd-theme-modern → proved
+PASS the anchor background landed
+PASS the background record is gone (the inherited default)
+DONE Design:cmd-bg-reset → proved
+PASS the slide starts with no background record
+PASS a solid background landed (Solid)
+PASS in the picked color (#70AD47)
+DONE Design:cmd-bg-color → proved
+PASS a gradient background landed (Gradient)
+PASS the start stop carries the picked color (#2F5496)
+PASS the end stop auto-filled white
+DONE Design:cmd-bg-color-start → proved
+PASS a gradient background landed (Gradient)
+PASS the end stop carries the picked color (#ED7D31)
+PASS the start stop auto-filled white
+DONE Design:cmd-bg-color-end → proved
+PASS the slide starts with no transition
+PASS the engine holds the Push transition (Push)
+PASS 1.0 s duration (1)
+PASS advance on click (Manual)
+DONE Transitions:cmd-effect-push → proved
+PASS the slide starts with no transition
+PASS the engine holds the Wipe transition (Wipe)
+PASS 1.0 s duration (1)
+PASS advance on click (Manual)
+DONE Transitions:cmd-effect-wipe → proved
+PASS the slide starts with no transition
+PASS the engine holds the Split transition (Split)
+PASS 1.0 s duration (1)
+PASS advance on click (Manual)
+DONE Transitions:cmd-effect-split → proved
+PASS the slide starts with no transition
+PASS the engine holds the Reveal transition (Reveal)
+PASS 1.0 s duration (1)
+PASS advance on click (Manual)
+DONE Transitions:cmd-effect-reveal → proved
+PASS the slide starts with no transition
+PASS the engine holds the Checker transition (Checker)
+PASS 1.0 s duration (1)
+PASS advance on click (Manual)
+DONE Transitions:cmd-effect-checker → proved
+PASS the slide starts with no transition
+PASS the engine holds the Zoom transition (Zoom)
+PASS 1.0 s duration (1)
+PASS advance on click (Manual)
+DONE Transitions:cmd-effect-zoom → proved
+PASS the slide starts with no transition
+PASS the engine holds the Morph transition (Morph)
+PASS 1.0 s duration (1)
+PASS advance on click (Manual)
+DONE Transitions:cmd-effect-morph → proved
+PASS the slide starts with no transition
+PASS the engine holds the Circle transition (Circle)
+PASS 1.0 s duration (1)
+PASS advance on click (Manual)
+DONE Transitions:cmd-effect-circle → proved
+PASS the slide starts with no transition
+PASS the engine holds the Uncover transition (Uncover)
+PASS 1.0 s duration (1)
+PASS advance on click (Manual)
+DONE Transitions:cmd-effect-uncover → proved
+PASS the slide starts with no transition
+PASS the engine holds the Cover transition (Cover)
+PASS 1.0 s duration (1)
+PASS advance on click (Manual)
+DONE Transitions:cmd-effect-cover → proved
+PASS the anchor Fade transition is live
+PASS the transition record is gone from the engine
+DONE Transitions:cmd-effect-none → proved
+PASS the anchor Fade transition is live
+PASS the anchor starts at the 1.0 s default
+PASS the duration is 0.25 s (0.25)
+PASS the effect survives the re-time
+DONE Transitions:cmd-duration-very-fast → proved
+PASS the anchor Fade transition is live
+PASS the anchor starts at the 1.0 s default
+PASS the duration is 0.5 s (0.5)
+PASS the effect survives the re-time
+DONE Transitions:cmd-duration-fast → proved
+PASS the anchor Fade transition is live
+PASS the anchor starts at the 1.0 s default
+PASS the duration is 1.5 s (1.5)
+PASS the effect survives the re-time
+DONE Transitions:cmd-duration-slow → proved
+PASS the anchor Fade transition is live
+PASS the anchor starts at the 1.0 s default
+PASS the duration is 3 s (3)
+PASS the effect survives the re-time
+DONE Transitions:cmd-duration-very-slow → proved
+PASS the anchor Fade transition is live
+PASS the anchor re-time landed (0.25 s)
+PASS the duration is 1.0 s (normal)
+DONE Transitions:cmd-duration-normal → proved
+PASS the anchor Fade transition is live
+PASS the honest refusal names the plane (setTransitionSoundNone — transition sounds have no model field to carry (the engine's Slid)
+PASS the live transition is untouched by the refused command
+DONE Transitions:cmd-sound-none → gap
+PASS the anchor Fade transition is live
+PASS the honest refusal names the plane (setTransitionSound — transition sounds have no model field to carry (the engine's SlideTra)
+PASS the live transition is untouched by the refused command
+DONE Transitions:cmd-sound-select → gap
+PASS the anchor Fade transition is live
+PASS the anchor timed advance landed
+PASS advance on click again (Manual)
+DONE Transitions:cmd-advance-click → proved
+PASS the anchor Fade transition is live
+PASS the anchor starts advance-on-click
+PASS the advance mode is Timed (Timed)
+PASS after 5 s (5)
+DONE Transitions:cmd-advance-after → proved
+PASS the anchor Fade is on slide 1
+PASS the deck still holds 2 slides (2)
+PASS slide 1 carries the Fade transition
+PASS slide 2 carries the Fade transition
+DONE Transitions:cmd-apply-transition-all → proved
+PASS the slide starts with no animation records
+PASS the record's category is entrance (entrance)
+PASS with the appear effect (appear)
+PASS the record targets the selected shape (2)
+PASS the model defaults ride along (onClick, 1.0 s, 0 s)
+DONE Animation:cmd-anim-entrance → proved
+PASS the slide starts with no animation records
+PASS the record's category is emphasis (emphasis)
+PASS with the pulse effect (pulse)
+PASS the record targets the selected shape (2)
+PASS the model defaults ride along (onClick, 1.0 s, 0 s)
+DONE Animation:cmd-anim-emphasis → proved
+PASS the slide starts with no animation records
+PASS the record's category is exit (exit)
+PASS with the disappear effect (disappear)
+PASS the record targets the selected shape (2)
+PASS the model defaults ride along (onClick, 1.0 s, 0 s)
+DONE Animation:cmd-anim-exit → proved
+PASS the slide starts with no animation records
+PASS the record's category is path (path)
+PASS with the lines effect (lines)
+PASS the record targets the selected shape (2)
+PASS the model defaults ride along (onClick, 1.0 s, 0 s)
+DONE Animation:cmd-anim-motion-path → proved
+PASS the anchor entrance animation is live
+PASS the record is gone (0 records)
+PASS the animations_detail list is empty
+DONE Animation:cmd-anim-none → proved
+PASS the honest refusal names the plane (openAnimationPane — openAnimationPane — there is no animation pane in this editor (the sli)
+PASS the refusal's reason is the named one (there is no animation pane in this edito…)
+PASS the engine is untouched by the refused command
+DONE Animation:cmd-anim-pane → gap
+PASS the anchor entrance animation is live
+PASS the anchor starts on click
+PASS the record starts withPrevious
+DONE Animation:cmd-timing-with-previous → proved
+PASS the anchor entrance animation is live
+PASS the anchor starts on click
+PASS the record starts afterPrevious
+DONE Animation:cmd-timing-after-previous → proved
+PASS the anchor entrance animation is live
+PASS the anchor re-arm landed (withPrevious)
+PASS the record starts onClick again
+DONE Animation:cmd-timing-onclick → proved
+PASS the anchor entrance animation is live
+PASS the anchor starts at the 1.0 s default
+PASS the record's duration is 0.5 s
+DONE Animation:cmd-duration-fast → proved
+PASS the anchor entrance animation is live
+PASS the anchor starts at the 1.0 s default
+PASS the record's duration is 1.5 s
+DONE Animation:cmd-duration-slow → proved
+PASS the anchor entrance animation is live
+PASS the anchor starts at the 1.0 s default
+PASS the record's duration is 2.5 s
+DONE Animation:cmd-duration-very-slow → proved
+PASS the anchor entrance animation is live
+PASS the anchor re-time landed (0.5 s)
+PASS the record's duration is 1.0 s (normal)
+DONE Animation:cmd-duration-normal → proved
+PASS the anchor entrance animation is live
+PASS the anchor starts undelayed
+PASS the record's delay is 0.25 s
+DONE Animation:cmd-delay-select → proved
+effect-results: 104 proved, 24 gap of 128
+effect cohort: 461 asserts passed, 0 failed, 128 control(s)
+effect presentation rc=0

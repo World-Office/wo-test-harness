@@ -1,0 +1,465 @@
+2026-12-29T08:05:04.475833Z  INFO Starting trunk 0.22.2
+2026-12-29T08:05:04.476346Z  INFO Found an update of trunk: 0.22.2 -> 0.22.3
+2026-12-29T08:05:04.612945Z  INFO starting build
+2026-12-29T08:05:04.613049Z  INFO node packages []
+warning: unused imports: `CoEdit`, `Incoming`, and `self`
+  --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/converge.rs:20:21
+   |
+20 | use crate::coedit::{self, CoEdit, Incoming};
+   |                     ^^^^  ^^^^^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated method `web_sys::RequestInit::headers`: Use `set_headers()` instead.
+   --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/docclient.rs:175:14
+    |
+175 |         init.headers(&headers.into());
+    |              ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: function `epoch_to_parts` is never used
+   --> /home/weiss/git/World-Office/server/core/crates/wo-renderer-wasm/src/ops/fields.rs:286:4
+    |
+286 | fn epoch_to_parts(secs: i64) -> DateTimeParts {
+    |    ^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `wo-editor-shell` (lib) generated 2 warnings (run `cargo fix --lib -p wo-editor-shell` to apply 1 suggestion)
+warning: `wo-renderer-wasm` (lib) generated 1 warning
+warning: unused doc comment
+  --> src/ribbon/ops/clipboard.rs:78:1
+   |
+78 | / /// The honest `Err` text (lib.rs prefixes `"<command> failed — "`: it must not start with the
+79 | | /// command name itself).
+   | |_------------------------^
+   |   |
+   |   rustdoc does not generate documentation for macro invocations
+   |
+   = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+   = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Doc`
+  --> src/ribbon/ops/find_replace.rs:22:29
+   |
+22 | use crate::ribbon::engine::{Doc, SearchMatch};
+   |                             ^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused doc comment
+  --> src/ribbon/sidebar.rs:59:1
+   |
+59 | / /// The panel's open state, shared with the rail's active highlight and the host page
+60 | | /// (`window.woToggleSidebar`, so the host / a gate can open it). One global — a single
+61 | | /// document editor has one left panel.
+   | |_--------------------------------------^
+   |   |
+   |   rustdoc does not generate documentation for macro invocations
+   |
+   = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: unused doc comment
+   --> src/ribbon/sidebar.rs:289:1
+    |
+289 | / /// A tick counter every DOM zoom write bumps (`ops::view::write_dom_zoom`). The rulers redraw
+290 | | /// off it and the status bar's % reads it — a plain signal, so neither depends on the view
+291 | | /// panel's mount order. Created on first use from inside the reactive tree.
+    | |_---------------------------------------------------------------------------^
+    |   |
+    |   rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: use of deprecated method `web_sys::CanvasRenderingContext2d::set_stroke_style`
+   --> src/ribbon/sidebar.rs:126:21
+    |
+126 |         let _ = ctx.set_stroke_style(&"#8c8c8c".into());
+    |                     ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: unused variable: `command`
+   --> src/ribbon/ops/shapes.rs:390:24
+    |
+390 | fn distribute(ui: &Ui, command: &str) -> Result<String, String> {
+    |                        ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_command`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> src/ribbon/ops/coedit.rs:246:17
+    |
+246 |         let mut st = state.borrow_mut();
+    |             ----^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `on_pos`
+   --> src/ribbon/ops/paragraph.rs:546:9
+    |
+546 |     let on_pos = move |e: web_sys::Event| pos.set(event_target_value(&e));
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_on_pos`
+
+warning: unused variable: `ui`
+   --> src/ribbon/ops/find_replace.rs:400:14
+    |
+400 | pub fn Panel(ui: Ui) -> impl IntoView {
+    |              ^^ help: if this is intentional, prefix it with an underscore: `_ui`
+
+warning: unused variable: `ui`
+   --> src/ribbon/ops/hyphenation.rs:156:14
+    |
+156 | pub fn Panel(ui: Ui) -> impl IntoView {
+    |              ^^ help: if this is intentional, prefix it with an underscore: `_ui`
+
+warning: constant `FIXTURE_DOCX` is never used
+  --> src/lib.rs:31:18
+   |
+31 | pub(crate) const FIXTURE_DOCX: &[u8] = include_bytes!("../tests/fixture/rich-fixture.docx");
+   |                  ^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `set_app_handle` is never used
+  --> src/lib.rs:74:15
+   |
+74 | pub(crate) fn set_app_handle(h: u32) {
+   |               ^^^^^^^^^^^^^^
+
+warning: function `menu_height` is never used
+   --> src/ribbon/context_menu.rs:446:8
+    |
+446 | pub fn menu_height() -> f64 {
+    |        ^^^^^^^^^^^
+
+warning: function `is_open` is never used
+   --> src/ribbon/dialog.rs:117:8
+    |
+117 | pub fn is_open(id: &str) -> bool {
+    |        ^^^^^^^
+
+warning: function `owns` is never used
+  --> src/ribbon/ops/ai.rs:64:4
+   |
+64 | fn owns(command: &str) -> bool {
+   |    ^^^^
+
+warning: function `test_ui` is never used
+   --> src/ribbon/ops/ai.rs:403:8
+    |
+403 |     fn test_ui() -> Ui {
+    |        ^^^^^^^
+
+warning: field `version` is never read
+   --> src/ribbon/ops/tools.rs:210:5
+    |
+204 | struct PluginPanel {
+    |        ----------- field in this struct
+...
+210 |     version: RwSignal<u64>,
+    |     ^^^^^^^
+
+warning: function `panel_open` is never used
+  --> src/ribbon/sidebar.rs:67:8
+   |
+67 | pub fn panel_open() -> bool {
+   |        ^^^^^^^^^^
+
+warning: `wo-ribbon-leptos` (lib) generated 18 warnings (run `cargo fix --lib -p wo-ribbon-leptos` to apply 6 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.10s
+2026-12-29T08:05:14.875364Z  INFO applying new distribution
+2026-12-29T08:05:14.875770Z  INFO success
+build-editor-wasm: staged wasm ribbon-leptos in /tmp/tmp.dTcpjfdUJE/word (14 files)
+2026-12-29T08:05:34.591028Z  INFO Starting trunk 0.22.2
+2026-12-29T08:05:34.591636Z  INFO Found an update of trunk: 0.22.2 -> 0.22.3
+2026-12-29T08:05:34.687434Z  INFO starting build
+2026-12-29T08:05:34.687554Z  INFO node packages []
+warning: unused imports: `CoEdit`, `Incoming`, and `self`
+  --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/converge.rs:20:21
+   |
+20 | use crate::coedit::{self, CoEdit, Incoming};
+   |                     ^^^^  ^^^^^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated method `web_sys::RequestInit::headers`: Use `set_headers()` instead.
+   --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/docclient.rs:175:14
+    |
+175 |         init.headers(&headers.into());
+    |              ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: `wo-editor-shell` (lib) generated 2 warnings (run `cargo fix --lib -p wo-editor-shell` to apply 1 suggestion)
+warning: unused doc comment
+   --> src/ops.rs:727:5
+    |
+727 |       /// The anchor cell's current flag (toggles read the REAL state, then flip it).
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+728 | /     let is_on = |field: &str| -> bool {
+729 | |         let (r, c) = ctx.active.get_untracked();
+730 | |         ctx.doc.with_untracked(|d| {
+731 | |             d.sheets
+...   |
+742 | |         })
+743 | |     };
+    | |______- rustdoc does not generate documentation for statements
+    |
+    = help: use `//` for a plain comment
+    = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused doc comment
+   --> src/ops.rs:744:5
+    |
+744 | /     /// Apply ONE style field across the selection: the engine's `SetStyle` merges per-field
+745 | |     /// but only touches EXISTING cells, so this first creates the empty cells the selection
+746 | |     /// names — a style command on an empty cell is a real change, never a silent no-op.
+    | |________________________________________________________________________________________^
+747 | /     let style_field = |name: &str, set: &dyn Fn(&mut CellStyle)| -> Result<String, String> {
+748 | |         let mut st = CellStyle::default();
+749 | |         set(&mut st);
+750 | |         let range = ctx.target_range();
+...   |
+770 | |         Ok(format!("{name} on {label}"))
+771 | |     };
+    | |______- rustdoc does not generate documentation for statements
+    |
+    = help: use `//` for a plain comment
+
+warning: unused import: `wo_editor_shell::command_bus::Command`
+  --> src/probe.rs:23:5
+   |
+23 | use wo_editor_shell::command_bus::Command;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `wo_formula::ast::CellValue`
+  --> src/raster.rs:14:5
+   |
+14 | use wo_formula::ast::CellValue;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `paint`
+  --> src/lib.rs:41:31
+   |
+41 | use wo_editor_shell::canvas::{paint, CanvasPageView, PagePixels};
+   |                               ^^^^^
+
+warning: unused variable: `count`
+   --> src/lib.rs:604:10
+    |
+604 |       let (count, names) = ctx.doc.with_untracked(|d| {
+    |            ^^^^^
+...
+614 | /     view! {
+615 | |         <div class="sheettabs">
+616 | |             <span class="sheettabs-label">Sheets ({count}):</span>
+617 | |             <For
+...   |
+666 | |         </div>
+667 | |     }
+    | |_____- you might have meant to use string interpolation in this string literal
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+help: string interpolation only works in `format!` invocations
+    |
+614 ~     format!(view! {
+615 |         <div class="sheettabs">
+...
+666 |         </div>
+667 ~     })
+    |
+help: if this is intentional, prefix it with an underscore
+    |
+604 |     let (_count, names) = ctx.doc.with_untracked(|d| {
+    |          +
+
+warning: unused variable: `replaced`
+   --> src/charts.rs:226:9
+    |
+226 |     let replaced = ctx
+    |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_replaced`
+
+warning: unused variable: `i`
+   --> src/xlsx.rs:217:10
+    |
+217 |     for (i, xs) in xw.sheets.iter().enumerate() {
+    |          ^ help: if this is intentional, prefix it with an underscore: `_i`
+
+warning: unused variable: `shared`
+   --> src/xlsx.rs:289:31
+    |
+289 | fn engine_value(x: &XlsxCell, shared: &[String]) -> Result<CellValue, String> {
+    |                               ^^^^^^ help: if this is intentional, prefix it with an underscore: `_shared`
+
+warning: unused variable: `x0`
+   --> src/raster.rs:702:17
+    |
+702 |             let x0 = head_w + (c as f64 * COL_W * sx).round() as i64;
+    |                 ^^ help: if this is intentional, prefix it with an underscore: `_x0`
+
+warning: value assigned to `rest` is never read
+  --> src/xlsx.rs:34:20
+   |
+34 |     let mut rest = r;
+   |                    ^ this value is reassigned later and never used
+...
+52 |     rest = &r[letters..];
+   |     -------------------- `rest` is overwritten here before the previous value is read
+   |
+   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `bar_control_id` is never used
+    --> src/ops.rs:2505:8
+     |
+2505 | pub fn bar_control_id(spec_id: &str) -> String {
+     |        ^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `CONTEXTUAL_TAB` is never used
+    --> src/ops.rs:2518:11
+     |
+2518 | pub const CONTEXTUAL_TAB: &str = "datatable";
+     |           ^^^^^^^^^^^^^^
+
+warning: function `all_modules` is never used
+    --> src/ops.rs:2764:8
+     |
+2764 | pub fn all_modules() -> Vec<OpModule<'static, AppCtx>> {
+     |        ^^^^^^^^^^^
+
+warning: `wo-sheet-leptos` (lib) generated 14 warnings (run `cargo fix --lib -p wo-sheet-leptos` to apply 8 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.08s
+2026-12-29T08:05:38.428690Z  INFO applying new distribution
+2026-12-29T08:05:38.428803Z  INFO success
+build-editor-wasm: staged wasm sheet-leptos in /tmp/tmp.dTcpjfdUJE/sheet (5 files)
+2026-12-29T08:05:42.909267Z  INFO Starting trunk 0.22.2
+2026-12-29T08:05:42.909784Z  INFO Found an update of trunk: 0.22.2 -> 0.22.3
+2026-12-29T08:05:42.992335Z  INFO starting build
+2026-12-29T08:05:42.992433Z  INFO node packages []
+warning: unused imports: `CoEdit`, `Incoming`, and `self`
+  --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/converge.rs:20:21
+   |
+20 | use crate::coedit::{self, CoEdit, Incoming};
+   |                     ^^^^  ^^^^^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated method `web_sys::RequestInit::headers`: Use `set_headers()` instead.
+   --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/docclient.rs:175:14
+    |
+175 |         init.headers(&headers.into());
+    |              ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: `wo-editor-shell` (lib) generated 2 warnings (run `cargo fix --lib -p wo-editor-shell` to apply 1 suggestion)
+warning: function `bar_control_id` is never used
+    --> src/ops.rs:2694:8
+     |
+2694 | pub fn bar_control_id(spec_id: &str) -> String {
+     |        ^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `wo-presentation-leptos` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 0.07s
+2026-12-29T08:05:44.662509Z  INFO applying new distribution
+2026-12-29T08:05:44.662612Z  INFO success
+build-editor-wasm: staged wasm presentation-leptos in /tmp/tmp.dTcpjfdUJE/slide (5 files)
+2026-12-29T08:05:46.867650Z  INFO Starting trunk 0.22.2
+2026-12-29T08:05:46.868147Z  INFO Found an update of trunk: 0.22.2 -> 0.22.3
+2026-12-29T08:05:46.966754Z  INFO starting build
+2026-12-29T08:05:46.966827Z  INFO node packages []
+warning: unused imports: `CoEdit`, `Incoming`, and `self`
+  --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/converge.rs:20:21
+   |
+20 | use crate::coedit::{self, CoEdit, Incoming};
+   |                     ^^^^  ^^^^^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated method `web_sys::RequestInit::headers`: Use `set_headers()` instead.
+   --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/docclient.rs:175:14
+    |
+175 |         init.headers(&headers.into());
+    |              ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: `wo-editor-shell` (lib) generated 2 warnings (run `cargo fix --lib -p wo-editor-shell` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.07s
+2026-12-29T08:05:48.081903Z  INFO applying new distribution
+2026-12-29T08:05:48.082166Z  INFO success
+build-editor-wasm: staged wasm visio-leptos in /tmp/tmp.dTcpjfdUJE/diagram (5 files)
+2026-12-29T08:05:50.448952Z  INFO Starting trunk 0.22.2
+2026-12-29T08:05:50.453581Z  INFO Found an update of trunk: 0.22.2 -> 0.22.3
+2026-12-29T08:05:50.549006Z  INFO starting build
+2026-12-29T08:05:50.549118Z  INFO node packages []
+warning: unused imports: `CoEdit`, `Incoming`, and `self`
+  --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/converge.rs:20:21
+   |
+20 | use crate::coedit::{self, CoEdit, Incoming};
+   |                     ^^^^  ^^^^^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated method `web_sys::RequestInit::headers`: Use `set_headers()` instead.
+   --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/docclient.rs:175:14
+    |
+175 |         init.headers(&headers.into());
+    |              ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: `wo-editor-shell` (lib) generated 2 warnings (run `cargo fix --lib -p wo-editor-shell` to apply 1 suggestion)
+warning: function `bar_control_id` is never used
+    --> src/ops.rs:1415:8
+     |
+1415 | pub fn bar_control_id(spec_id: &str) -> String {
+     |        ^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `BAR_COMMANDS_BEFORE_SPEC` is never used
+    --> src/ops.rs:1610:11
+     |
+1610 | pub const BAR_COMMANDS_BEFORE_SPEC: usize = 20;
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `wo-pdf-leptos` (lib) generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 0.09s
+2026-12-29T08:05:52.313735Z  INFO applying new distribution
+2026-12-29T08:05:52.313909Z  INFO success
+build-editor-wasm: staged wasm pdf-leptos in /tmp/tmp.dTcpjfdUJE/pdf (6 files)
+2026-12-29T08:05:53.882193Z  INFO Starting trunk 0.22.2
+2026-12-29T08:05:53.882726Z  INFO Found an update of trunk: 0.22.2 -> 0.22.3
+2026-12-29T08:05:53.980160Z  INFO starting build
+2026-12-29T08:05:53.980281Z  INFO node packages []
+    Finished `release` profile [optimized] target(s) in 0.08s
+2026-12-29T08:05:56.607833Z  INFO applying new distribution
+2026-12-29T08:05:56.607950Z  INFO success
+build-editor-wasm: staged wasm word-dom in /tmp/tmp.dTcpjfdUJE/word-dom (5 files)
+  ribbon-leptos: sweep rc=1 (probe/consistency problem — not a parity gap)
+  sheet-leptos: sweep rc=1 (probe/consistency problem — not a parity gap)
+  visio-leptos: sweep rc=1 (probe/consistency problem — not a parity gap)
+  pdf-leptos: sweep rc=1 (probe/consistency problem — not a parity gap)
+FLOW gui: OK
+FLOW table: OK
+PARITY ribbon-leptos controls=207 ok=160 err=1 dead=0 nodispatch=0 gaps=0
+PARITY sheet-leptos controls=99 ok=67 err=0 dead=0 nodispatch=0 gaps=1
+GAPS sheet-leptos: Insert:cmd-insert-table («insertTable — not wired yet — the worksheet-table object lay»)
+PARITY presentation-leptos controls=128 ok=65 err=0 dead=0 nodispatch=0 gaps=2
+GAPS presentation-leptos: Home:cmd-format-painter («formatPainter — formatPainter — a paint needs a source, then»); Insert:cmd-insert-icons («insertIcon — insertIcon — the icon library is an external se»)
+PARITY visio-leptos controls=29 ok=18 err=0 dead=0 nodispatch=1 gaps=1
+GAPS visio-leptos: View:cmd-toggle-editor-mode («toggleEditorMode — editor mode — this port has no flowchart »)
+PARITY pdf-leptos controls=40 ok=18 err=0 dead=0 nodispatch=14 gaps=0
+PARITY word-dom controls=35 ok=35 err=0 dead=0 nodispatch=0 gaps=0
+TOTAL gaps=4 across 6 editors (0 = full parity)
+parity rc=1

@@ -1,7 +1,7 @@
 # LEDGER2-ROUNDTRIP: persistence gaps
 
-Generated: 2026-12-28T22:14:07.746Z (leptos roundtrip 2026-12-28)
-Conversion endpoint: `http://127.0.0.1:8137/api/conversion/convert` (odt -> html -> docx)
+Generated: 2026-12-29T07:45:09.389Z (leptos roundtrip 2026-12-29)
+Conversion endpoint: `http://127.0.0.1:8983/api/conversion/convert` (odt -> html -> docx)
 Editor: `/home/weiss/git/World-Office/server/apps/web/apps/ribbon-leptos/dist` — the LEPTOS/wasm editor (trunk dist, served statically,
 booted with `?doc_id=` and the docclient fetch stubbed; mutations applied by
 clicking the REAL ribbon controls; serialization = `woProbe("model")`; the save =

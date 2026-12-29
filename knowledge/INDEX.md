@@ -392,3 +392,22 @@ matters at loopback (compile dominates the boot). The committed budget
 per app) is CHECKED on every harness re-run: byte growth fails with zero
 headroom, boot regressions fail beyond 1.5x/+75 ms with one documented
 re-measure per timing violation. Full note: `knowledge/COLD-PAINT.md`.
+
+### Complete-gate re-emit (X15-REEMIT, 2026-12-29)
+
+The terminal audit re-measured on the merged HEAD, after BOTH tracks: ledger
+544 rows (L0 0 / L1 0 / L2 171 / L3 151 / L4 222, guards 0/0/0/0) — L1=0
+HOLDS; ODT keep-rate 57/94 fresh (X11's base reproduced, the still-lost stay
+named L4 deferrals); effects proved sheet 89 / presentation 104 / visio 31 /
+pdf 40, 0 verdict-less, >= committed; word-dom **22/22** + `PARITY word-dom
+controls=35 ok=35 err=0 dead=0 gaps=0`; ribbon `GAPS 0 of 207 controls (ok 160) — full report: /tmp/x15-gaps.md`, spec --check clean,
+fullframe 97.2% (tolerance 40), ai-roundtrip ALL PASS; oosurface 10/10 fresh — X11's +26px
+ribbon-height finding CLOSED by X12 and re-proven on every tab; roundtrip
+fresh 28/28 survived (commands 27/27), level3=28 on the local merged-HEAD docserver (the X13 re-bake reproduced; the
+stale staging :8086 converter still loses legs — carried); deploy-appset rc 0,
+parity TOTAL gaps=4 all NAMED; depth walkers word/sheet/slide/pdf all ok
+fresh (X11's word 0/4 and slide+pdf TIMEOUT findings stay closed); PROD
+:8082/word/ PROD-ODT-OK + PROD-FLIP ×3 STALE fa1d3a44 (prod not redeployed — X11's
+freshness finding carried). Registers:
+`census/ledger/COMPLETE-GATE.md` + `census/ledger/complete-gate-results.json`;
+walk logs `census/ledger/complete-gate-logs/x15-*.log`.

@@ -1,8 +1,22 @@
 {
  "campaign": "wo-complete-gate",
- "task": "X11-AUDIT",
- "measuredAt": "2026-12-28T18:56:32+00:00",
- "basis": "merged HEAD 0dc617cb9 (harness) / server c188d4d47",
+ "task": "X15-REEMIT",
+ "measuredAt": "2026-12-29T08:13:24+00:00",
+ "basis": "merged HEAD 72f9795b0 (harness) / server ccf402df8",
+ "reemit": {
+  "of": "X11-AUDIT",
+  "x11MeasuredAt": "2026-12-28T18:56:32+00:00",
+  "regressions": [],
+  "closures": [
+   {
+    "gate": "oosurface.tenOfTen",
+    "x11": false,
+    "fresh": true,
+    "note": "X12 ribbon-height closure expected to flip this red gate green — recorded as a closure"
+   }
+  ],
+  "rule": "a gate that regressed vs X11 is a FINDING, recorded, never hidden; a gate X11 recorded red that the merged HEAD now passes is a closure, credited"
+ },
  "ledger": {
   "rows": 544,
   "l0": 0,
@@ -62,9 +76,33 @@
    "holds": true
   }
  },
+ "censusDepth": {
+  "word": {
+   "ok": true,
+   "passed": 4,
+   "failed": 0,
+   "capturedAt": "2026-12-29T07:42:06.868Z"
+  },
+  "sheet": {
+   "ok": true,
+   "capturedAt": "2026-12-29T07:45:32.614Z"
+  },
+  "slide": {
+   "ok": true,
+   "capturedAt": "2026-12-29T07:48:18.006Z"
+  },
+  "visio": {
+   "ok": true,
+   "capturedAt": "2026-12-29T07:52:03.605Z"
+  },
+  "pdf": {
+   "ok": true,
+   "capturedAt": "2026-12-29T07:49:26.891Z"
+  }
+ },
  "gates": {
   "ribbonGaps": {
-   "line": "GAPS 0 of 207 controls (ok 160) — full report: /tmp/x11-gaps.md",
+   "line": "GAPS 0 of 207 controls (ok 160) — full report: /tmp/x15-gaps.md",
    "rc": 0
   },
   "ribbonSpec": {
@@ -73,134 +111,134 @@
   },
   "oosurface": {
    "captureRc": 0,
-   "passTabs": 0,
+   "passTabs": 10,
    "of": 10,
    "tabs": [
     {
      "tab": "home",
-     "ok": false,
+     "ok": true,
      "coverage": 100.0,
      "height": [
       116,
-      142
+      116
      ],
      "missing": 0,
      "extra": 6,
-     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+     "finding": ""
     },
     {
      "tab": "ins",
-     "ok": false,
+     "ok": true,
      "coverage": 92.86,
      "height": [
       116,
-      142
+      116
      ],
      "missing": 1,
      "extra": 6,
-     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+     "finding": ""
     },
     {
      "tab": "draw",
-     "ok": false,
+     "ok": true,
      "coverage": 100.0,
      "height": [
       116,
-      142
+      116
      ],
      "missing": 0,
      "extra": 12,
-     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+     "finding": ""
     },
     {
      "tab": "layout",
-     "ok": false,
+     "ok": true,
      "coverage": 100.0,
      "height": [
       116,
-      142
+      116
      ],
      "missing": 0,
      "extra": 9,
-     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+     "finding": ""
     },
     {
      "tab": "links",
-     "ok": false,
+     "ok": true,
      "coverage": 100.0,
      "height": [
       116,
-      142
+      116
      ],
      "missing": 0,
      "extra": 7,
-     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+     "finding": ""
     },
     {
      "tab": "review",
-     "ok": false,
+     "ok": true,
      "coverage": 92.86,
      "height": [
       116,
-      142
+      116
      ],
      "missing": 1,
      "extra": 3,
-     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+     "finding": ""
     },
     {
      "tab": "protect",
-     "ok": false,
+     "ok": true,
      "coverage": 100.0,
      "height": [
       116,
-      142
+      116
      ],
      "missing": 0,
      "extra": 0,
-     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+     "finding": ""
     },
     {
      "tab": "view",
-     "ok": false,
+     "ok": true,
      "coverage": 100.0,
      "height": [
       116,
-      142
+      116
      ],
      "missing": 0,
      "extra": 7,
-     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+     "finding": ""
     },
     {
      "tab": "plugins",
-     "ok": false,
+     "ok": true,
      "coverage": 100.0,
      "height": [
       116,
-      142
+      116
      ],
      "missing": 0,
      "extra": 12,
-     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+     "finding": ""
     },
     {
      "tab": "ai",
-     "ok": false,
+     "ok": true,
      "coverage": 100.0,
      "height": [
       116,
-      142
+      116
      ],
      "missing": 0,
      "extra": 0,
-     "finding": "height: WO ribbon ends at 142px, OO toolbar at 116px (+26px of document space)"
+     "finding": ""
     }
    ],
-   "floor": "10/10 — MEASURED FAIL (height finding), recorded"
+   "floor": "10/10 — measured fresh on the merged dist (X12's box-model fix landed)"
   },
   "fullframe": {
-   "line": "fullframe-diff: OO 827x1064 == WO 827x1064 · sampled 1553 px (masked 2 region(s)) · match 97.0% (tolerance 40)",
+   "line": "fullframe-diff: OO 827x1064 == WO 827x1064 · sampled 1553 px (masked 2 region(s)) · match 97.2% (tolerance 40)",
    "rc": 0
   },
   "aiRoundtrip": {
@@ -248,14 +286,12 @@
    ]
   },
   "roundtrip": {
-   "committed": "28/29",
-   "freshWalk1": "roundtrip: 25/28 survived (commands 24/27), level3=25",
-   "freshWalk2": "roundtrip: 25/28 survived (commands 24/27), level3=25",
-   "freshRegressions": [
-    "indent",
-    "insertPageNumber",
-    "outdent"
-   ]
+   "committed": "28/28",
+   "freshWalk1": "roundtrip: 28/28 survived (commands 27/27), level3=28",
+   "freshWalk2": "roundtrip: 28/28 survived (commands 27/27), level3=28",
+   "freshConvertUrl": "http://127.0.0.1:8983/api/conversion/convert",
+   "freshRegressions": [],
+   "defaultConverterWalk": "roundtrip: 26/28 survived (commands 25/27), level3=26"
   }
  },
  "prod": {

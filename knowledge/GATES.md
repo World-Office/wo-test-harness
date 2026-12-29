@@ -2955,3 +2955,44 @@ merge — every disposition diffs against that pin, none re-tiered by hand).
   only — no row re-tiered by hand. X16's "paint bench missing" floor finding
   is CLOSED (X16-BENCH built `core/crates/wo-editor-shell/benches/paint_bench.rs`,
   the tree's second bench; measured in §6a).
+
+## Complete-gate re-emit (X15-REEMIT, 2026-12-29)
+
+The terminal audit re-emitted on the merged HEAD, after BOTH tracks (owner
+X12/X13/X14; review X16/X17/X18) — every gate re-measured fresh, every number
+from an artifact. Machine register:
+`census/ledger/complete-gate-results.json`; human register:
+`census/ledger/COMPLETE-GATE.md`; walk logs:
+`census/ledger/complete-gate-logs/x15-*.log`.
+
+- Ledger: 544 rows, L0 0 / L1 0 / L2 171 / L3 151 / L4 222 — the L1=0 terminal
+  condition HOLDS; guards build/coverage/no-parked/stale rc
+  0/0/0/0 (re-run at emit time).
+- ODT lane: keep-rate 57/94 (57 survives / 37 lost / 0 session-state) — X11's
+  base (57/94) reproduced; the still-lost stay the named structural register
+  (ODT-PLANE.md §4). census/census/census-odt-acts.json (fresh walk).
+- Effect cohorts (proved/committed): sheet 89/89 · presentation 104/104 ·
+  visio 31/31 · pdf 40/40 — 0 verdict-less, floors held, fresh runs through
+  the LIVE docserver :8082 (census/ledger/complete-gate-logs/x15-effect-*.log).
+- Ribbon: `GAPS 0 of 207 controls (ok 160) — full report: /tmp/x15-gaps.md` (rc 0); `gen-ribbon-spec: up to date (12 tabs, 56 groups, 217 controls)` (rc 0); fullframe match 97.2% (tolerance 40) (rc 0); ai-roundtrip ALL
+  PASS (rc 0). CLOSURE: oosurface 10/10 fresh — X11's uniform +26px
+  ribbon-height finding is closed by X12's box-model fix and re-proven on
+  every tab (fresh pairs [116, 116]).
+- word-dom: accept.sh --all ACCEPT --all: OK (22 flows) — **22/22** held;
+  `PARITY word-dom controls=35 ok=35 err=0 dead=0 gaps=0`.
+- Deploy: DEPLOY-APPSET OK (rc 0); parity-report TOTAL gaps=4 across 6
+  editors, every gap NAMED (sheet-leptos Insert:cmd-insert-table (; presentation-leptos Home:cmd-format-painter (; visio-leptos View:cmd-toggle-editor-mode () — FINDING carried, word-dom's enforced
+  line is gaps=0.
+- Roundtrip: the X13 re-bake (28/28 committed) REPRODUCED on merged server
+  main — fresh walks 28/28 survived (commands 27/27), level3=28 / 28/28 survived (commands 27/27), level3=28 on the LOCAL merged-HEAD docserver, no regressions; the
+  default staging converter :8086 still loses legs on the same bytes (26/28 survived (commands 25/27), level3=26,
+  X13-REGRESS-FINDINGS #1 reproduced) — ops follow-up recorded, never
+  loosened.
+- Depth walkers on merged HEAD: word PASS / sheet PASS / slide PASS / pdf PASS (the
+  X14 bounded walkers) — X11's 0/4 word finding and slide+pdf TIMEOUT finding
+  stay closed, re-measured fresh.
+- PROD :8082/word/: PROD-ODT-OK; PROD-FLIP page.a3 / page.custom-margins /
+  page.us-letter each PROD-FLIP-STALE fa1d3a44 — the deployed dist predates the
+  X6 flip carriers (d2c517538, e5a7261a3) and prod has NOT been redeployed;
+  X11's DEPLOY-FRESHNESS FINDING carried with the sha, never a faked OK.
+- Re-emission ledger: no regressions vs X11; closures: oosurface.tenOfTen False→True.
