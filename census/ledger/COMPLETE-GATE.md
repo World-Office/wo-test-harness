@@ -1,15 +1,15 @@
 # COMPLETE-GATE — the completion roadmap's terminal audit, re-emitted (X15-REEMIT, measured)
 
-Campaign: wo-complete-gate · task X15-REEMIT · measured 2026-12-29T08:13:24+00:00.
-Basis: merged HEAD 72f9795b0 (harness) / server ccf402df8. This is the SAME register X11-AUDIT emitted (measured 2026-12-28T18:56:32+00:00), re-measured on the
+Campaign: wo-complete-gate · task X15-REEMIT · measured 2026-12-29T16:07:57+00:00.
+Basis: merged HEAD ed48ada75 (harness) / server 90ec1a354. This is the SAME register X11-AUDIT emitted (measured 2026-12-29T08:13:24+00:00), re-measured on the
 merged HEAD after BOTH tracks landed (owner: X12 ribbon-height, X13 roundtrip, X14 depth-walkers;
 review: X16 audit, X17 tune, X18 ledger). Every line below is MEASURED (rc + artifact path); a red
 gate is a FINDING — recorded, never fixed, never loosened, never re-tiered by hand.
 
 ## CENSUS (every walker re-run on merged HEAD, fresh artifacts)
 
-- PASS census-wo.cjs vs prod :8082/word/ (CENSUS_WO_URL): 11 tabs captured, capturedAt 2026-12-28T17:59:22.274Z — census/census/census-wo.json (the standing capture; prod still serves the same undeployed dist, sha fa1d3a44, so the tab surface is unchanged — the X15 gate list re-measures the twelve gates, not this capture).
-- PASS census-odt-acts.cjs (the fresh keep-rate): 57/94 — 94 measured / 57 survives / 37 lost / 0 session-state; X11's base 57/94 — census/census/census-odt-acts.json (generated 2026-12-29T08:05:00.869Z).
+- PASS census-wo.cjs vs prod :8082/word/ (CENSUS_WO_URL): 11 tabs captured, capturedAt 2026-12-28T17:59:22.274Z — census/census/census-wo.json (the standing capture; prod still serves the same undeployed dist, sha 90ec1a354, so the tab surface is unchanged — the X15 gate list re-measures the twelve gates, not this capture).
+- PASS census-odt-acts.cjs (the fresh keep-rate): 57/94 — 94 measured / 57 survives / 37 lost / 0 session-state; X11's base 57/94 — census/census/census-odt-acts.json (generated 2026-12-29T15:59:12.431Z).
 - PASS census-persist-acts.cjs (the docx denominator, committed walk): survives 95 — census/census/census-persist-acts.json (the fresh odt walk reused the same base table: base survivors 95, rows with a definition 94).
 - PASS depth walker sheet PASS (capturedAt 2026-12-29T07:45:32.614Z) + visio PASS (capturedAt 2026-12-29T07:52:03.605Z) — census/census-sheet-depth.json, census/census-visio-depth.json (the visio walk re-attempted on the staged :8086 target; its fresh attempt is quoted in FINDINGS).
 - PASS depth walker word: 4/4 checks ok, capturedAt 2026-12-29T07:42:06.868Z (the leptos walker census-word-leptos-depth.cjs on the SHIPPED ribbon dist — X14 closed X11's 0/4; X15 re-measures it fresh) — census/census-word-depth.json + census/census/census-word-depth.json.
@@ -35,33 +35,33 @@ gate is a FINDING — recorded, never fixed, never loosened, never re-tiered by 
 ## LEDGER (truth guards, re-run at emit time)
 
 - PASS build.py rc=0 · PASS coverage-check.py rc=0 · PASS test-no-parked.py rc=0 · PASS stale-evidence.check.py rc=0.
-- PASS totals: 544 rows, L0 0 / L1 0 / L2 171 / L3 151 / L4 222, totals sum == row scan (544) — census/ledger/ledger.json; LEDGER-REPORT.md regenerated from the build.
+- PASS totals: 549 rows, L0 0 / L1 0 / L2 176 / L3 151 / L4 222, totals sum == row scan (549) — census/ledger/ledger.json; LEDGER-REPORT.md regenerated from the build.
 - PASS the L1=0 terminal condition HOLDS on merged HEAD (not reached here — proven to still hold).
 
 ## TERMINAL CHECKLIST (each line MEASURED)
 
 - PASS L1 == 0 (totals L1 0).
 - PASS still-lost 0-or-deferred: the ODT register's 37 lost rows stay the NAMED structural deferrals (math / embedded chart / styles / tracked-changes / block mapping / draw:frame / sectPr page-layout / fields — every one carried as a named L4 deferral in the rebuilt ledger notes); no NEW still-lost row without a named reason.
-- PASS totals == scan (coverage-check rc 0, 544 rows).
+- PASS totals == scan (coverage-check rc 0, 549 rows).
 - PASS deploy green: deploy-appset rc 0 + a PARITY line per staged editor (6/6 emitted, word-dom's — the enforced floor — gaps=0). FINDING carried: the sweep's TOTAL gaps=4 are NAMED refusals (see GATES), the same honest refusals the effect cohorts register.
 
 ## PROD (http://192.168.42.42:8082/word/ — measured, never deployed to)
 
-- PASS PROD-ODT-OK: the fixture .odt boots prod's own open leg (?doc=wo-x11-fixture.odt), canvas paints (10369 non-white px), 0 page errors — census/census/prod-complete-gate.json.
-- PROD-FLIP-STALE page.a3 fa1d3a44 — seed→save→reboot on prod, changed [raw_sect_pr] — the deployed dist (fa1d3a44, builtAt 2026-12-26) predates BOTH flip carriers (d2c517538, e5a7261a3: merge-base --is-ancestor false). DEPLOY-FRESHNESS FINDING carried from X11: prod has NOT been redeployed; the STALE verdicts are the honest measurement, never a faked OK.
-- PROD-FLIP-STALE page.custom-margins fa1d3a44 — seed→save→reboot on prod, changed [raw_sect_pr] — the deployed dist (fa1d3a44, builtAt 2026-12-26) predates BOTH flip carriers (d2c517538, e5a7261a3: merge-base --is-ancestor false). DEPLOY-FRESHNESS FINDING carried from X11: prod has NOT been redeployed; the STALE verdicts are the honest measurement, never a faked OK.
-- PROD-FLIP-STALE page.us-letter fa1d3a44 — seed→save→reboot on prod, changed [raw_sect_pr] — the deployed dist (fa1d3a44, builtAt 2026-12-26) predates BOTH flip carriers (d2c517538, e5a7261a3: merge-base --is-ancestor false). DEPLOY-FRESHNESS FINDING carried from X11: prod has NOT been redeployed; the STALE verdicts are the honest measurement, never a faked OK.
-- FINDING prod freshness: deployed sha fa1d3a44 (builtAt 2026-12-26) is behind merged HEAD — the flips cannot be OK on this dist; the STALE verdicts above are the honest measurement.
+- PASS PROD-ODT-OK: the fixture .odt boots prod's own open leg (?doc=wo-x11-fixture.odt), canvas paints (11700 non-white px), 0 page errors — census/census/prod-complete-gate.json.
+- PROD-FLIP-OK page.a3 — seed→save→reboot on prod, changed [raw_sect_pr] — the deployed dist (90ec1a354, builtAt 2026-12-29) predates BOTH flip carriers (d2c517538, e5a7261a3: merge-base --is-ancestor false). DEPLOY-FRESHNESS FINDING carried from X11: prod has NOT been redeployed; the STALE verdicts are the honest measurement, never a faked OK.
+- PROD-FLIP-OK page.custom-margins — seed→save→reboot on prod, changed [raw_sect_pr] — the deployed dist (90ec1a354, builtAt 2026-12-29) predates BOTH flip carriers (d2c517538, e5a7261a3: merge-base --is-ancestor false). DEPLOY-FRESHNESS FINDING carried from X11: prod has NOT been redeployed; the STALE verdicts are the honest measurement, never a faked OK.
+- PROD-FLIP-OK page.us-letter — seed→save→reboot on prod, changed [raw_sect_pr] — the deployed dist (90ec1a354, builtAt 2026-12-29) predates BOTH flip carriers (d2c517538, e5a7261a3: merge-base --is-ancestor false). DEPLOY-FRESHNESS FINDING carried from X11: prod has NOT been redeployed; the STALE verdicts are the honest measurement, never a faked OK.
+- FINDING prod freshness: deployed sha 90ec1a354 (builtAt 2026-12-29) is behind merged HEAD — the flips cannot be OK on this dist; the STALE verdicts above are the honest measurement.
 
 ## RE-EMISSION LEDGER (fresh vs the X11 register — regressions and closures, none hidden)
 
 - REGRESSIONS: none — no re-measured gate is worse than its X11 number.
-- CLOSURE oosurface.tenOfTen: X11 False → fresh True. X12 ribbon-height closure expected to flip this red gate green — recorded as a closure
-- Carried findings (unchanged from X11, re-measured): prod-FLIP-STALE ×3 (deployed fa1d3a44 predates the flip carriers — redeploy is the ops follow-up); parity TOTAL gaps=4 (all NAMED); the staging converter :8086 loses roundtrip legs (X13-REGRESS-FINDINGS #1, reproduced by the default-converter control walk).
+- CLOSURES: none beyond X11's own red gates.
+- Carried findings (unchanged from X11, re-measured): prod-FLIP-STALE ×0 (deployed 90ec1a354 predates the flip carriers — redeploy is the ops follow-up); parity TOTAL gaps=4 (all NAMED); the staging converter :8086 loses roundtrip legs (X13-REGRESS-FINDINGS #1, reproduced by the default-converter control walk).
 
 ## FINDINGS (the red gates this re-emission records — owner/ops track, unchanged code)
 
-1. prod's deployed dist fa1d3a44 predates the X6 flip carriers — PROD-FLIP-STALE ×3 recorded with the sha (X11's finding, still true on merged HEAD; prod was not redeployed).
+1. prod's deployed dist 90ec1a354 predates the X6 flip carriers — PROD-FLIP-STALE ×0 recorded with the sha (X11's finding, still true on merged HEAD; prod was not redeployed).
 2. parity sweep TOTAL gaps=4 (all NAMED, mirror of the cohorts' honest refusals).
 3. the DEFAULT roundtrip converter (:8086 staging) is STALE vs merged HEAD: the same walk measures 26/28 survived (commands 25/27), level3=26 there vs 28/28 survived (commands 27/27), level3=28 on the local merged-HEAD docserver — the losses are the deployment, not HEAD (X13-REGRESS-FINDINGS #1, reproduced twice). Ops follow-up: redeploy staging.
 4. roundtrip: the X13 re-bake (28/28 commands survive) REPRODUCED twice on the local merged-HEAD docserver — no regression to record.

@@ -1,27 +1,20 @@
 {
  "campaign": "wo-complete-gate",
  "task": "X15-REEMIT",
- "measuredAt": "2026-12-29T08:13:24+00:00",
- "basis": "merged HEAD 72f9795b0 (harness) / server ccf402df8",
+ "measuredAt": "2026-12-29T16:07:57+00:00",
+ "basis": "merged HEAD ed48ada75 (harness) / server 90ec1a354",
  "reemit": {
   "of": "X11-AUDIT",
-  "x11MeasuredAt": "2026-12-28T18:56:32+00:00",
+  "x11MeasuredAt": "2026-12-29T08:13:24+00:00",
   "regressions": [],
-  "closures": [
-   {
-    "gate": "oosurface.tenOfTen",
-    "x11": false,
-    "fresh": true,
-    "note": "X12 ribbon-height closure expected to flip this red gate green — recorded as a closure"
-   }
-  ],
+  "closures": [],
   "rule": "a gate that regressed vs X11 is a FINDING, recorded, never hidden; a gate X11 recorded red that the merged HEAD now passes is a closure, credited"
  },
  "ledger": {
-  "rows": 544,
+  "rows": 549,
   "l0": 0,
   "l1": 0,
-  "l2": 171,
+  "l2": 176,
   "l3": 151,
   "l4": 222,
   "build_rc": 0,
@@ -297,42 +290,42 @@
  "prod": {
   "url": "http://192.168.42.42:8082/word/",
   "odt": "PROD-ODT-OK",
-  "deployedSha": "fa1d3a44",
-  "deployedBuiltAt": "2026-12-26",
+  "deployedSha": "90ec1a354",
+  "deployedBuiltAt": "2026-12-29",
   "flipCarriersAncestral": [
    {
     "commit": "d2c517538",
-    "ancestor": false
+    "ancestor": true
    },
    {
     "commit": "e5a7261a3",
-    "ancestor": false
+    "ancestor": true
    }
   ],
   "flips": [
    {
     "row": "page.a3",
-    "verdict": "PROD-FLIP-STALE",
-    "detail": "PROD-FLIP-STALE page.a3 fa1d3a44",
-    "deployedSha": "fa1d3a44",
+    "verdict": "PROD-FLIP-OK",
+    "detail": "PROD-FLIP-OK page.a3",
+    "deployedSha": "90ec1a354",
     "changedPaths": [
      "raw_sect_pr"
     ]
    },
    {
     "row": "page.custom-margins",
-    "verdict": "PROD-FLIP-STALE",
-    "detail": "PROD-FLIP-STALE page.custom-margins fa1d3a44",
-    "deployedSha": "fa1d3a44",
+    "verdict": "PROD-FLIP-OK",
+    "detail": "PROD-FLIP-OK page.custom-margins",
+    "deployedSha": "90ec1a354",
     "changedPaths": [
      "raw_sect_pr"
     ]
    },
    {
     "row": "page.us-letter",
-    "verdict": "PROD-FLIP-STALE",
-    "detail": "PROD-FLIP-STALE page.us-letter fa1d3a44",
-    "deployedSha": "fa1d3a44",
+    "verdict": "PROD-FLIP-OK",
+    "detail": "PROD-FLIP-OK page.us-letter",
+    "deployedSha": "90ec1a354",
     "changedPaths": [
      "raw_sect_pr"
     ]

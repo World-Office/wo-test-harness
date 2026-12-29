@@ -1,16 +1,16 @@
 {
  "probe": "wo-complete-gate X11-AUDIT prod legs",
  "prodUrl": "http://192.168.42.42:8082/word/",
- "startedAt": "2026-12-29T08:07:07.748Z",
+ "startedAt": "2026-12-29T16:00:58.610Z",
  "results": {
   "prodOdt": {
    "verdict": "PROD-ODT-OK",
    "status": "ready",
-   "modelBytes": 15626,
+   "modelBytes": 16225,
    "typedTextCarried": true,
    "canvas": {
     "ok": true,
-    "nonWhitePx": 10369,
+    "nonWhitePx": 11700,
     "w": 793,
     "h": 1123
    },
@@ -18,7 +18,7 @@
    "pageErrorsAll": [],
    "fixture": {
     "name": "wo-x11-fixture.odt",
-    "bytes": 2295,
+    "bytes": 2292,
     "source": "wo-odt-saved-control-pure-reload.odt"
    }
   }
@@ -33,22 +33,20 @@
    ],
    "mutated": true,
    "savedName": "wo-x11-flip-page.a3.odt",
-   "savedBytes": 1708,
+   "savedBytes": 2222,
    "changedPaths": [
     "raw_sect_pr"
    ],
-   "lostPaths": [
-    "raw_sect_pr: pre-save \"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6 → reloaded null"
-   ],
+   "lostPaths": [],
    "reloadedParse": false,
-   "reloadedBytes": 9955,
+   "reloadedBytes": 16176,
    "status": {
     "post": "pageSize ok (A3)",
     "reload": "ready"
    },
-   "deployedSha": "fa1d3a44",
-   "deployedBuiltAt": "2026-12-26",
-   "verdict": "PROD-FLIP-STALE page.a3 fa1d3a44"
+   "deployedSha": "90ec1a354",
+   "deployedBuiltAt": "2026-12-29",
+   "verdict": "PROD-FLIP-OK page.a3"
   },
   {
    "row": "page.custom-margins",
@@ -63,22 +61,20 @@
    ],
    "mutated": true,
    "savedName": "wo-x11-flip-page.custom-margins.odt",
-   "savedBytes": 1708,
+   "savedBytes": 2220,
    "changedPaths": [
     "raw_sect_pr"
    ],
-   "lostPaths": [
-    "raw_sect_pr: pre-save \"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6 → reloaded null"
-   ],
+   "lostPaths": [],
    "reloadedParse": false,
-   "reloadedBytes": 9955,
+   "reloadedBytes": 16176,
    "status": {
     "post": "marginsDialog ok (595 × 842 pt, margins 3 1.27 4 1.27 cm, gutter 0.00 cm)",
     "reload": "ready"
    },
-   "deployedSha": "fa1d3a44",
-   "deployedBuiltAt": "2026-12-26",
-   "verdict": "PROD-FLIP-STALE page.custom-margins fa1d3a44"
+   "deployedSha": "90ec1a354",
+   "deployedBuiltAt": "2026-12-29",
+   "verdict": "PROD-FLIP-OK page.custom-margins"
   },
   {
    "row": "page.us-letter",
@@ -89,42 +85,40 @@
    ],
    "mutated": true,
    "savedName": "wo-x11-flip-page.us-letter.odt",
-   "savedBytes": 1708,
+   "savedBytes": 2220,
    "changedPaths": [
     "raw_sect_pr"
    ],
-   "lostPaths": [
-    "raw_sect_pr: pre-save \"<w:sectPr><w:footerReference w:type=\\\"default\\\" r:id=\\\"rId6 → reloaded null"
-   ],
+   "lostPaths": [],
    "reloadedParse": false,
-   "reloadedBytes": 9955,
+   "reloadedBytes": 16176,
    "status": {
     "post": "pageSize ok (Letter)",
     "reload": "ready"
    },
-   "deployedSha": "fa1d3a44",
-   "deployedBuiltAt": "2026-12-26",
-   "verdict": "PROD-FLIP-STALE page.us-letter fa1d3a44"
+   "deployedSha": "90ec1a354",
+   "deployedBuiltAt": "2026-12-29",
+   "verdict": "PROD-FLIP-OK page.us-letter"
   }
  ],
  "deployed": {
   "buildInfoStatus": 200,
-  "sha": "fa1d3a44",
-  "builtAt": "2026-12-26",
-  "wasm": "wo-ribbon-leptos-1c20bbbdb12d360_bg.wasm",
+  "sha": "90ec1a354",
+  "builtAt": "2026-12-29",
+  "wasm": "wo-ribbon-leptos-4cc37450252f77bd_bg.wasm",
   "indexStatus": 200,
   "flipsCarriedByDeployed": [
    {
     "commit": "d2c517538",
-    "ancestor": false
+    "ancestor": true
    },
    {
     "commit": "e5a7261a3",
-    "ancestor": false
+    "ancestor": true
    }
   ]
  },
- "finishedAt": "2026-12-29T08:07:21.456Z",
- "ms": 13708,
+ "finishedAt": "2026-12-29T16:01:12.401Z",
+ "ms": 13791,
  "pageErrorsTotal": 0
 }
