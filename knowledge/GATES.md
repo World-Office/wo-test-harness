@@ -2996,3 +2996,55 @@ from an artifact. Machine register:
   X6 flip carriers (d2c517538, e5a7261a3) and prod has NOT been redeployed;
   X11's DEPLOY-FRESHNESS FINDING carried with the sha, never a faked OK.
 - Re-emission ledger: no regressions vs X11; closures: oosurface.tenOfTen False→True.
+
+## The security findings become ledger rows (X27-SECLEDGER, 2026-12-29)
+
+THE GAP: the five X24 security findings had NO ledger row — measured
+`jq '[.features[] | select(.feature|test("X24-F"))] | length'
+census/ledger/ledger.json` = **0** over the 544-row ledger (and no
+auth/wopi/security feature row at all). They were documented in the server
+repo's `docs/auth-wopi-security-properties.md` (the X24-AUDIT artifact, 248
+lines, sha256 2ec13678…) and pinned by 31 tests, but the ledger is the
+artifact every audit re-emits and every verdict quotes — a finding that is
+not in it disappears at the next re-tier.
+
+Landed (the CM-PDF-VISIO/X7 house pattern — build.py merge + coverage-check
+reconcile over a committed artifact):
+
+- `census/ledger/security-properties.json` — the committed transcription of
+  the source doc's five property classes: claim, verdict, pins (every
+  pinning test name), findings with their closures, the level rule. The
+  build refuses to write the tier without it, so a silent drop (the exact
+  gap) fails loudly.
+- build.py security-tier merge: **one row per PROPERTY CLASS** —
+  `security.auth.required` (P1), `security.token.validation` (P2),
+  `security.wopi.locks` (P3), `security.path.traversal` (P4),
+  `security.identity.sessions` (P5). Verdicts: P1/P2/P4 **FINDING-closed**
+  (F1/F2 closed by X26-AUTHGAPS server f29e9c33f/cbb39f1e2, F4/F5 by
+  X25-TRAVERSAL), P3/P5 **HOLDS**, and X24-F3 named in P1's evidence as the
+  recorded deliberate-public decision with its state-growth vector bounded
+  (`MAX_WOPI_DOC_SESSIONS = 1024`, server cd75feb91) — recorded, never
+  dropped. Floors: all five findings F1..F5 quotable from the rows'
+  evidence, rows == 549 (544 + exactly the 5 security rows, no other row
+  touched), L0/L1 still 0.
+- The level rules, applied HONESTLY: every class lands **L2 security-acts**
+  (the pins fail the crate if the property regresses — the security
+  analogue of "acts"). NOT L3/L4: the ledger's L3 is the document
+  round-trip and L4 the OO-output fidelity — neither applies to the auth
+  surface; a CLOSED hole is a security property WITH its proof, not an L3
+  feature. An OPEN hole (verdict `FINDING-open`) makes build.py AND
+  coverage-check.py refuse — an open hole is not a feature at all; it must
+  be closed with its pin flipped (the X25/X26 pattern) or recorded as a
+  decision.
+- coverage-check.py security reconcile: security-properties.json must carry
+  exactly 5 classes; each class's row must exist, sit in the `security`
+  cluster at L2, and quote the verdict, the doc section, EVERY pin and
+  EVERY finding id — 9 new --self-test reconcile cases (row missing /
+  open hole / lost finding / L3 drift / malformed / artifact missing /
+  wrong class count), so a class that loses its row (it would DISAPPEAR
+  from the artifact every audit re-emits) fails by name.
+
+Measured on the landed state: ledger **549 rows** (L0 0 / L1 0 / L2 176 /
+L3 151 / L4 222, totals == scan), x27-check green (5 security rows, 549
+total), guards build / coverage-check / test-no-parked / stale-evidence all
+rc 0.

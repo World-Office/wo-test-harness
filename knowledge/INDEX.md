@@ -14,7 +14,7 @@ GATES.md "A gate that CANNOT START must fail loudly")
 | Register | Path | Contents |
 |---|---|---|
 | Feature register | `harness-graph/features.yaml` (+ `graph.json` via `seed.py`) | Every parity feature F-###, `parity: full\|partial\|missing`, `fidelity: L0–L4`, COVERS edges to tests; `select-tests.py` maps a diff → affected e2e tests (CI) |
-| Ledger (census) | `census/ledger/` (+ `census/ledger/build.py`) | 544 rows, fidelity scores L0–L4 per control; the "is anything missing" oracle (word-dom since W-RESCORE: `word-dom.flows.gate`, scored by `ledger/word-dom-flows.py`) |
+| Ledger (census) | `census/ledger/` (+ `census/ledger/build.py`) | 549 rows, fidelity scores L0–L4 per control; the "is anything missing" oracle (word-dom since W-RESCORE: `word-dom.flows.gate`, scored by `ledger/word-dom-flows.py`; since X27-SECLEDGER also the 5 X24 security property-class rows `security.*`, reconciled by `coverage-check.py` against `ledger/security-properties.json`) |
 | Behavioral inventory | `census/behavioral-inventory.md` | BEH-01..16+ behavioral test types (live-editor input → asserted state); status flips are obvious PRs |
 | Gap triage | `census/ledger-gap.py`, `census/visual-triage.py` | Advisory AI/vision-LLM escalations; flip deliberately WITH the register row |
 | Architecture | `server/docs/arc42/` (13 docs) + `docs/arc42/` (harness) | The drawn architecture, decisions (09), risks (11), glossary (12) |
@@ -427,3 +427,30 @@ deferrals carried or reopened · staging converter currency · mirror sync ·
 Phase 4 stays deferred · the post-v1.0.0 cut line). §6 of that file is the
 paste-ready server ROADMAP.md status-section replacement — the roadmap file
 lives in the server repo, outside the harness scope.
+
+### The security findings become ledger rows (X27-SECLEDGER, 2026-12-29)
+
+THE GAP the 2026-12-29 audit found, closed: the five X24 security findings had
+**no ledger row** — measured `jq '[.features[] | select(.feature|test("X24-F"))]
+| length' census/ledger/ledger.json` = **0** over the 544-row ledger, no
+auth/wopi/security feature row at all. The findings were documented in the
+server repo's `docs/auth-wopi-security-properties.md` (248 lines,
+sha256 2ec13678…) and pinned by 31 tests — but the ledger is the artifact
+every audit re-emits and every verdict quotes, so a finding that is not in it
+disappears at the next re-tier. Landed: **one row per security PROPERTY CLASS**
+(not per test, not per route) — `security.auth.required` (P1),
+`security.token.validation` (P2), `security.wopi.locks` (P3),
+`security.path.traversal` (P4), `security.identity.sessions` (P5) — each with
+its verdict (P1/P2/P4 **FINDING-closed** — F1/F2 closed by X26-AUTHGAPS,
+F4/F5 by X25-TRAVERSAL; P3/P5 **HOLDS**; X24-F3 recorded as a deliberate-public
+decision with its state-growth vector bounded, named in P1's evidence), its
+evidence (every pinning test name + the doc section + the F1..F5 closure
+register) and the level applied honestly: **L2 security-acts** — a CLOSED hole
+is a security property WITH its proof, NOT an L3 feature; an OPEN hole makes
+both build.py and coverage-check.py refuse (it is not a feature at all).
+Ledger 544 → **549 rows** (exactly the 5 security rows; L2 171 → 176, L1 stays
+0, totals == scan; guards build/coverage/no-parked/stale rc 0). Registers:
+`census/ledger/security-properties.json` (the committed transcription of the
+source doc) + the build.py security-tier merge + the coverage-check security
+reconcile — a class that loses its row, a lost pin, a lost finding id or an
+L3/L4 drift now fails the guards by name.
