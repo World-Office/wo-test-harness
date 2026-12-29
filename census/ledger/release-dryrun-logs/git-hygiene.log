@@ -1,0 +1,28 @@
+# X32 git-hygiene probes (server tree, 2026-12-29T11:44:05Z)
+$ git rev-parse --abbrev-ref HEAD && git log -1 --format='%h %s'
+main
+211d11920 af: X30-DEPLOY — make the deploy path safe — dry-run, explicit flag, post-deploy verification
+$ git status --porcelain | wc -l
+0
+$ git status --porcelain -- CHANGELOG.md release-checklist.md
+(empty above = neither locally modified)
+$ git log -1 --format='%h %s' -- CHANGELOG.md release-checklist.md
+47bd6e688 feat(X31-ROLLBACK): the way back — a rollback path and the checklist section that is missing
+$ git ls-files --error-unmatch Cargo.lock
+Cargo.lock
+Cargo.lock tracked rc=0
+$ git tag -l 'v*' | wc -l
+0
+$ git rev-parse --short origin/leptos-port && git merge-base --is-ancestor origin/leptos-port HEAD; echo $?
+20a439d55
+ancestor rc=0
+$ grep -ic 'deb|appimage' .github/workflows/release.yml
+0
+$ grep -n 'jobs:' -A3 .github/workflows/release.yml | head -8
+4:  push:
+9:  build-core:
+27:  build-web:
+60:  create-release:
+$ ls .github/workflows/release.yml .github/workflows/release-metadata.yml
+-rw-r--r-- 1 weiss weiss 1321 Nov 26 05:40 .github/workflows/release-metadata.yml
+-rw-r--r-- 1 weiss weiss 2554 Dec 11 07:31 .github/workflows/release.yml

@@ -1,0 +1,180 @@
+
+> word-office@0.1.0 typecheck /home/weiss/git/World-Office/server
+> turbo run typecheck
+
+• turbo 2.9.6
+
+   • Packages in scope: @world-office/collaboration-client, @world-office/design-system, @world-office/editor-common, @world-office/editor-stores, @world-office/eslint-config, @world-office/i18n, @world-office/plugin-sdk, @world-office/sdk-bridge, @world-office/spellchecker, @world-office/tsconfig, @world-office/wo-renderer-wasm, @world-office/wopi-client, worldoffice, worldoffice-opencloud
+   • Running typecheck in 14 packages
+   • Remote caching disabled
+
+@world-office/sdk-bridge:typecheck: cache hit, replaying logs 67a5d30d7a3da419
+@world-office/wo-renderer-wasm:build: cache miss, executing c4460dbd0a683c7f
+@world-office/sdk-bridge:typecheck: 
+@world-office/sdk-bridge:typecheck: > @world-office/sdk-bridge@0.1.0 typecheck /home/weiss/git/World-Office/server-remove-react/packages/sdk-bridge
+@world-office/sdk-bridge:typecheck: > tsc --noEmit
+@world-office/sdk-bridge:typecheck: 
+@world-office/wopi-client:typecheck: cache hit, replaying logs 78c3835628a53094
+@world-office/wopi-client:typecheck: 
+@world-office/wopi-client:typecheck: > @world-office/wopi-client@0.1.0 typecheck /home/weiss/git/World-Office/server-remove-react/packages/wopi-client
+@world-office/wopi-client:typecheck: > tsc --noEmit
+@world-office/wopi-client:typecheck: 
+@world-office/collaboration-client:typecheck: cache hit, replaying logs c2570a7136434450
+@world-office/collaboration-client:typecheck: 
+@world-office/collaboration-client:typecheck: > @world-office/collaboration-client@0.1.0 typecheck /home/weiss/git/World-Office/server-remove-react/packages/collaboration-client
+@world-office/collaboration-client:typecheck: > tsc --noEmit
+@world-office/collaboration-client:typecheck: 
+@world-office/i18n:typecheck: cache hit, replaying logs f983495209784573
+@world-office/spellchecker:typecheck: cache hit, replaying logs bcd07e0fb892aaf4
+@world-office/i18n:typecheck: 
+@world-office/i18n:typecheck: > @world-office/i18n@0.1.0 typecheck /home/weiss/git/World-Office/server-remove-react/packages/i18n
+@world-office/i18n:typecheck: > tsc --noEmit
+@world-office/i18n:typecheck: 
+@world-office/spellchecker:typecheck: 
+@world-office/spellchecker:typecheck: > @world-office/spellchecker@0.1.0 typecheck /home/weiss/git/World-Office/server-remove-react/packages/spellchecker
+@world-office/spellchecker:typecheck: > tsc --noEmit
+@world-office/spellchecker:typecheck: 
+@world-office/editor-stores:typecheck: cache hit, replaying logs e07b269493c30b4d
+@world-office/editor-stores:typecheck: 
+@world-office/editor-stores:typecheck: > @world-office/editor-stores@0.1.0 typecheck /home/weiss/git/World-Office/server-remove-react/packages/editor-stores
+@world-office/design-system:typecheck: cache hit, replaying logs 2ccdbb6ab352870a
+@world-office/editor-stores:typecheck: > tsc --noEmit
+@world-office/editor-stores:typecheck: 
+@world-office/design-system:build: cache hit, replaying logs 28cc557e2022158b
+@world-office/design-system:typecheck: 
+@world-office/design-system:typecheck: > @world-office/design-system@0.1.0 typecheck /home/weiss/git/World-Office/server-remove-react/packages/design-system
+@world-office/design-system:typecheck: > tsc --noEmit
+@world-office/design-system:typecheck: 
+@world-office/design-system:build: 
+@world-office/design-system:build: > @world-office/design-system@0.1.0 build /home/weiss/git/World-Office/server-remove-react/packages/design-system
+@world-office/design-system:build: > tsup
+@world-office/design-system:build: 
+@world-office/design-system:build: CLI Building entry: src/index.ts
+@world-office/design-system:build: CLI Using tsconfig: tsconfig.json
+@world-office/design-system:build: CLI tsup v8.5.1
+@world-office/design-system:build: CLI Using tsup config: /home/weiss/git/World-Office/server-remove-react/packages/design-system/tsup.config.ts
+@world-office/design-system:build: CLI Target: es2022
+@world-office/design-system:build: CLI Cleaning output folder
+@world-office/design-system:build: ESM Build start
+@world-office/design-system:build: CJS Build start
+@world-office/design-system:build: ESM dist/index.js     2.53 KB
+@world-office/design-system:build: ESM dist/index.js.map 5.06 KB
+@world-office/design-system:build: ESM ⚡️ Build success in 68ms
+@world-office/design-system:build: CJS dist/index.cjs     2.69 KB
+@world-office/design-system:build: CJS dist/index.cjs.map 6.22 KB
+@world-office/design-system:build: CJS ⚡️ Build success in 69ms
+@world-office/design-system:build: DTS Build start
+@world-office/design-system:build: DTS ⚡️ Build success in 568ms
+@world-office/design-system:build: DTS dist/index.d.ts  6.86 KB
+@world-office/design-system:build: DTS dist/index.d.cts 6.86 KB
+@world-office/wo-renderer-wasm:build: 
+@world-office/wo-renderer-wasm:build: > @world-office/wo-renderer-wasm@0.1.0 build /home/weiss/git/World-Office/server/core/crates/wo-renderer-wasm
+@world-office/wo-renderer-wasm:build: > wasm-pack build --target web --out-dir pkg
+@world-office/wo-renderer-wasm:build: 
+@world-office/wo-renderer-wasm:build: [INFO]: Checking for the Wasm target...
+@world-office/wo-renderer-wasm:build: [INFO]: Compiling to Wasm...
+@world-office/wo-renderer-wasm:build:    Compiling serde_derive v1.0.228
+@world-office/wo-renderer-wasm:build:    Compiling wasm-bindgen-macro v0.2.126
+@world-office/wo-renderer-wasm:build:    Compiling zerocopy v0.8.52
+@world-office/wo-renderer-wasm:build:    Compiling zip v2.4.2
+@world-office/wo-renderer-wasm:build:    Compiling read-fonts v0.39.2
+@world-office/wo-renderer-wasm:build:    Compiling ttf-parser v0.25.1
+@world-office/wo-renderer-wasm:build:    Compiling pxfm v0.1.29
+@world-office/wo-renderer-wasm:build:    Compiling image-webp v0.2.4
+@world-office/wo-renderer-wasm:build:    Compiling png v0.18.1
+@world-office/wo-renderer-wasm:build:    Compiling gif v0.14.2
+@world-office/wo-renderer-wasm:build:    Compiling roxmltree v0.20.0
+@world-office/wo-renderer-wasm:build:    Compiling yazi v0.2.1
+@world-office/wo-renderer-wasm:build:    Compiling wasm-bindgen v0.2.126
+@world-office/wo-renderer-wasm:build:    Compiling unicode-properties v0.1.4
+@world-office/wo-renderer-wasm:build:    Compiling unicode-bidi-mirroring v0.4.0
+@world-office/wo-renderer-wasm:build:    Compiling v_frame v0.3.9
+@world-office/wo-renderer-wasm:build:    Compiling pin-project-lite v0.2.17
+@world-office/wo-renderer-wasm:build:    Compiling futures-core v0.3.32
+@world-office/wo-renderer-wasm:build:    Compiling av1-grain v0.2.5
+@world-office/wo-renderer-wasm:build:    Compiling av-scenechange v0.14.1
+@world-office/wo-renderer-wasm:build:    Compiling moxcms v0.8.1
+@world-office/wo-renderer-wasm:build:    Compiling ttf-parser v0.20.0
+@world-office/wo-renderer-wasm:build:    Compiling zeno v0.3.3
+@world-office/wo-renderer-wasm:build:    Compiling rav1e v0.8.1
+@world-office/wo-renderer-wasm:build:    Compiling unicode-script v0.5.8
+@world-office/wo-renderer-wasm:build:    Compiling serde v1.0.228
+@world-office/wo-renderer-wasm:build:    Compiling unicode-ccc v0.4.0
+@world-office/wo-renderer-wasm:build:    Compiling slab v0.4.12
+@world-office/wo-renderer-wasm:build:    Compiling futures-task v0.3.32
+@world-office/wo-renderer-wasm:build:    Compiling futures-util v0.3.32
+@world-office/wo-renderer-wasm:build:    Compiling rustybuzz v0.20.1
+@world-office/wo-renderer-wasm:build:    Compiling console_error_panic_hook v0.1.7
+@world-office/wo-renderer-wasm:build:    Compiling wo-common v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-common)
+@world-office/wo-renderer-wasm:build:    Compiling wo-fonts v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-fonts)
+@world-office/wo-renderer-wasm:build:    Compiling fontdb v0.16.2
+@world-office/wo-renderer-wasm:build:    Compiling half v2.7.1
+@world-office/wo-renderer-wasm:build:    Compiling exr v1.74.0
+@world-office/wo-renderer-wasm:build:    Compiling tiff v0.11.3
+@world-office/wo-renderer-wasm:build:    Compiling wo-ooxml v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-ooxml)
+@world-office/wo-renderer-wasm:build:    Compiling wo-office-utils v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-office-utils)
+@world-office/wo-renderer-wasm:build:    Compiling js-sys v0.3.103
+@world-office/wo-renderer-wasm:build:    Compiling wo-odf v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-odf)
+@world-office/wo-renderer-wasm:build:    Compiling wo-spell v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-spell)
+@world-office/wo-renderer-wasm:build:    Compiling ravif v0.13.0
+@world-office/wo-renderer-wasm:build:    Compiling skrifa v0.42.1
+@world-office/wo-renderer-wasm:build:    Compiling image v0.25.10
+@world-office/wo-renderer-wasm:build:    Compiling swash v0.2.9
+@world-office/wo-renderer-wasm:build:    Compiling web-sys v0.3.103
+@world-office/wo-renderer-wasm:build:    Compiling wo-renderer v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-renderer)
+@world-office/wo-renderer-wasm:build:    Compiling wo-ooxml-ops v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-ooxml-ops)
+@world-office/wo-renderer-wasm:build:    Compiling wo-chart v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-chart)
+@world-office/wo-renderer-wasm:build:    Compiling wo-renderer-wasm v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-renderer-wasm)
+@world-office/wo-renderer-wasm:build: warning: function `epoch_to_parts` is never used
+@world-office/wo-renderer-wasm:build:    --> crates/wo-renderer-wasm/src/ops/fields.rs:286:4
+@world-office/wo-renderer-wasm:build:     |
+@world-office/wo-renderer-wasm:build: 286 | fn epoch_to_parts(secs: i64) -> DateTimeParts {
+@world-office/wo-renderer-wasm:build:     |    ^^^^^^^^^^^^^^
+@world-office/wo-renderer-wasm:build:     |
+@world-office/wo-renderer-wasm:build:     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+@world-office/wo-renderer-wasm:build: 
+@world-office/wo-renderer-wasm:build: 
+@world-office/wo-renderer-wasm:build:     Finished `release` profile [optimized] target(s) in 53.74s
+@world-office/wo-renderer-wasm:build: [INFO]: License key is set in Cargo.toml but no LICENSE file(s) were found; Please add the LICENSE file(s) to your project directory
+@world-office/wo-renderer-wasm:build: [INFO]: :-) Done in 54.54s
+@world-office/wo-renderer-wasm:build: [INFO]: :-) Your wasm pkg is ready to publish at /home/weiss/git/World-Office/server/core/crates/wo-renderer-wasm/pkg.
+@world-office/wo-renderer-wasm:build: [WARN]: :-) There's a newer version of wasm-pack available, the new version is: 0.15.2, you are using: 0.15.0. To update, navigate to: https://wasm-bindgen.github.io/wasm-pack/installer/
+@world-office/editor-common:build: cache miss, executing 7efd9611bc1caf27
+@world-office/editor-common:typecheck: cache miss, executing 4499d46fff18d245
+@world-office/editor-common:typecheck: 
+@world-office/editor-common:typecheck: > @world-office/editor-common@0.1.0 typecheck /home/weiss/git/World-Office/server/packages/editor-common
+@world-office/editor-common:typecheck: > tsc --noEmit
+@world-office/editor-common:typecheck: 
+@world-office/editor-common:build: 
+@world-office/editor-common:build: > @world-office/editor-common@0.1.0 build /home/weiss/git/World-Office/server/packages/editor-common
+@world-office/editor-common:build: > tsup
+@world-office/editor-common:build: 
+@world-office/editor-common:build: CLI Building entry: src/index.ts
+@world-office/editor-common:build: CLI Using tsconfig: tsconfig.json
+@world-office/editor-common:build: CLI tsup v8.5.1
+@world-office/editor-common:build: CLI Using tsup config: /home/weiss/git/World-Office/server/packages/editor-common/tsup.config.ts
+@world-office/editor-common:build: CLI Target: es2022
+@world-office/editor-common:build: CLI Cleaning output folder
+@world-office/editor-common:build: ESM Build start
+@world-office/editor-common:build: CJS Build start
+@world-office/editor-common:build: CJS dist/index.cjs     308.96 KB
+@world-office/editor-common:build: CJS dist/index.cjs.map 522.65 KB
+@world-office/editor-common:build: CJS ⚡️ Build success in 56ms
+@world-office/editor-common:build: ESM dist/index.js     290.48 KB
+@world-office/editor-common:build: ESM dist/index.js.map 518.49 KB
+@world-office/editor-common:build: ESM ⚡️ Build success in 57ms
+@world-office/editor-common:build: DTS Build start
+@world-office/editor-common:build: DTS ⚡️ Build success in 2047ms
+@world-office/editor-common:build: DTS dist/index.d.ts  115.20 KB
+@world-office/editor-common:build: DTS dist/index.d.cts 115.20 KB
+@world-office/plugin-sdk:typecheck: cache miss, executing d7c74e6ce988e45f
+@world-office/plugin-sdk:typecheck: 
+@world-office/plugin-sdk:typecheck: > @world-office/plugin-sdk@0.1.0 typecheck /home/weiss/git/World-Office/server/packages/plugin-sdk
+@world-office/plugin-sdk:typecheck: > tsc --noEmit
+@world-office/plugin-sdk:typecheck: 
+
+ Tasks:    12 successful, 12 total
+Cached:    8 cached, 12 total
+  Time:    1m0.568s 
+
+ WARNING  no output files found for task @world-office/wo-renderer-wasm#build. Please check your `outputs` key in `turbo.json`
