@@ -347,6 +347,35 @@ WHOLE tree (4,469 test attributes vs the core-only 2,831 figure; zero-test
 crates: none); the roundtrip/parity map. X17 tunes only what these numbers
 justify.
 
+### The review lands (X18-LEDGER, 2026-12-29)
+
+The X16 lists are now CLOSED, honestly: `census/ledger/REVIEW.md` regenerated
+(X18 edition of `review-audit.py`) at server base 7a8858b35 (post
+X17/X19/X23/X24), diffed against the pinned pre-tuning lists in
+`census/ledger/review-audit-x16-baseline.json`. Every X16-named dead-code name
+carries REMOVED / ACCEPTED / DEFERRED with its reason: 307 dead `pub fn`s (all
+307 DEFERRED — still dead by the same pinned scan; removal is per-name source
+surgery no task in this track owns), 13 unused-dependency notices (12 REMOVED,
+each verified against the CURRENT manifest — ABSENT / DEV-DEPS / TARGET-GATED
+to wasm32; 1 ACCEPTED, the measured webhook-service `tokio`
+`cargo::unused_dependencies` false positive whose removal breaks the build),
+6 unreachable core crates DEFERRED with the cargo-tree evidence. Clippy delta
+**33 -> 4** warning blocks from a FRESH `cargo clippy --workspace
+--all-targets` run (log `census/ledger/review-audit-logs/clippy-workspace.txt`):
+0 code lints, 1 unused-dep notice, 1 summary line, 2 pdfium build-script stderr
+lines — every one ACCEPTed with its reason. Before/after measured from X17's
+committed artifacts (evidence copies in `census/ledger/review-audit-logs/`):
+wire 3,142,638 B = 38.4% of raw (floor 45%), median to ready 100 ms (floor
+450); paint bench before/after = same within machine noise, NO paint code
+touched (the recorded no-op finding). The v1.0.0 note names what the track
+deliberately did NOT do, each with its measurement: wasm-opt (best case 1.9% —
+REJECTED), runtime gzip (2.5x regression — FORBIDDEN), hand-refactors (no
+profile evidence), "for later" abstractions (each measured and REJECTED, none
+parked). Ledger guards green on the regenerated state: build.py / coverage-check
+/ test-no-parked / stale-evidence rc 0, invariants held (544 rows, L1 0,
+totals == scan), no row re-tiered by hand. Full detail: knowledge/GATES.md
+§"The review lands".
+
 ### The cold-cache first paint + the bundle budget (X20-COLDPAINT, 2026-12-29)
 
 X17's first-paint figures (raw 648 / runtime-gzip 1635 / precompressed 246 ms)
