@@ -20,7 +20,13 @@
 //   plus word-dom (W-RESCORE): its gate-flow artifact (ledger/word-dom-flows-
 //      results.json) is a real run — every parity flow STARTED — and the
 //      word-dom.flows.gate row carries the artifact's parity numbers at the
-//      level the artifact dictates (parity_roles).
+//      level the artifact dictates (parity_roles);
+//   plus the X24 security tier (X27-SECLEDGER): the committed transcription
+//      (ledger/security-properties.json) carries exactly the five property
+//      classes P1..P5, and each class's ledger row exists at L2 with its
+//      verdict, its doc section, every pinning test name and every finding
+//      id quotable from the evidence — a class that loses its row would
+//      DISAPPEAR from the artifact every audit re-emits.
 // Prints one coverage line per app plus a final "coverage: ok" line; exits 1
 // listing the reasons if a census is blind/missing or the ledger disagrees.
 // --self-test exercises the reconcile logic on synthetic artifacts (offline).
@@ -57,6 +63,11 @@ APPS = [
     ("pdf", "pdf-ribbon-leptos.json", "pdf.ribbon.leptos"),
     ("visio", "visio-ribbon-leptos.json", "visio.ribbon.leptos"),
 ]
+# the X24 security property classes (X27-SECLEDGER): one ledger row per
+# PROPERTY CLASS, verdict + evidence + level reconciled against the
+# committed transcription (security-properties.json).
+SECURITY_ARTIFACT = "security-properties.json"
+VERDICTS = ("HOLDS", "FINDING-closed", "FINDING-open")
 EVIDENCE_RE = re.compile(r"presence (\d+)/(\d+) \(([\d.]+)%\)")
 # word-dom's own gate flows (W-RESCORE): artifact, ledger feature id, and the
 # evidence phrase build.py writes for the row.
@@ -207,6 +218,83 @@ def check_totals(doc):
     return errors
 
 
+def check_security_class(cls, artifact_name, ledger_rows):
+    """Pure reconcile of one X24 security property class (X27-SECLEDGER):
+    returns a list of error strings (empty = ok)."""
+    errors = []
+    key = cls.get("class") or "?"
+    fid = cls.get("feature")
+    verdict = cls.get("verdict")
+    pins = [str(p) for p in (cls.get("pins") or [])]
+    docsec = str(cls.get("doc_section") or "")
+    if not fid or verdict not in VERDICTS or not pins or not docsec:
+        return ["security: %s malformed in %s (feature/verdict/pins/"
+                "doc_section) — fix the artifact" % (key, artifact_name)]
+    if verdict == "FINDING-open":
+        return ["security: class %s (%s) is FINDING-open — an open hole is "
+                "not a feature at all: the ledger must not score it; close "
+                "it and flip the pin (X25/X26 pattern) or record the "
+                "decision" % (key, fid)]
+    row = ledger_rows.get(fid)
+    if row is None:
+        errors.append("security: ledger row %s missing — the X24 property "
+                      "class would DISAPPEAR from the artifact every audit "
+                      "re-emits; rebuild via census/ledger/build.py" % fid)
+        return errors
+    if row.get("cluster") != "security":
+        errors.append("security: row %s carries cluster %r (want 'security')"
+                      % (fid, row.get("cluster")))
+    lvl = row.get("level")
+    if lvl != 2:
+        errors.append("security: row %s at L%s — a security property class "
+                      "lands at L2 security-acts (a CLOSED hole is the "
+                      "property with its proof, NOT an L3 feature; L1 = 0 "
+                      "is terminal)" % (fid, lvl))
+    ev = " ".join(str(e) for e in (row.get("evidence") or []))
+    if verdict not in ev:
+        errors.append("security: row %s evidence never states its verdict "
+                      "%s" % (fid, verdict))
+    if docsec not in ev:
+        errors.append("security: row %s evidence lost the doc section %r"
+                      % (fid, docsec))
+    for p in pins:
+        if p not in ev:
+            errors.append("security: row %s evidence lost the pin %s — the "
+                          "test name IS the proof" % (fid, p))
+    for f in (cls.get("findings") or []):
+        f_id = str(f.get("id") or "")
+        if f_id and f_id not in ev:
+            errors.append("security: row %s evidence lost finding %s — a "
+                          "finding not quotable from the ledger disappears"
+                          % (fid, f_id))
+    if not errors:
+        print("  security class %s coverage: %s verdict %s, %d pin(s), "
+              "%d finding(s) named — ledger row %s at L%s"
+              % (key, docsec.split(" — ")[0], verdict, len(pins),
+                 len(cls.get("findings") or []), fid, row.get("level")))
+    return errors
+
+
+def check_security(artifact, artifact_name, ledger_rows):
+    """The whole security tier reconcile: every X24 property class has its
+    row, verdict + evidence + level agree with the artifact."""
+    errors = []
+    if artifact is None:
+        return ["security: %s missing — the X24 audit's property classes "
+                "are a committed measurement; restore it (a silent drop is "
+                "the exact gap X27 closes)" % artifact_name]
+    classes = artifact.get("classes") or []
+    if len(classes) != 5:
+        errors.append("security: %s carries %d classes (need 5 — P1..P5, "
+                      "zero skipped)" % (artifact_name, len(classes)))
+    for cls in classes:
+        errors.extend(check_security_class(cls, artifact_name, ledger_rows))
+    if not errors:
+        print("  security tier coverage: %d property classes P1..P5 — every "
+              "X24 finding quotable from the ledger" % len(classes))
+    return errors
+
+
 def main(argv):
     if "--self-test" in argv:
         ok_rows = {"sheet.ribbon.leptos": {"level": 2, "evidence": [
@@ -271,7 +359,42 @@ def main(argv):
         t8 = check_totals(b_doc)
         assert t7 == [], t7
         assert len(t8) == 2 and "L1=1 != row scan 2" in t8[0] and "sums to 2" in t8[1], t8
-        print("coverage-check --self-test: ok (5 ribbon reconcile cases + 6 gate-flow reconcile cases + the totals-field case)")
+        # security-tier reconcile (X27-SECLEDGER)
+        s_cls = {"class": "P3", "feature": "security.wopi.locks",
+                 "verdict": "HOLDS", "doc_section": "P3 — WOPI CORRECTNESS",
+                 "pins": ["auth_audit::p3_conflicting_holder_cannot_lock_unlock_or_refresh"],
+                 "findings": []}
+        s_row = {"feature": "security.wopi.locks", "cluster": "security",
+                 "level": 2, "evidence": [
+                     "L2 security-acts [X24] property class P3 — verdict HOLDS: "
+                     "lock lifecycle pinned by "
+                     "auth_audit::p3_conflicting_holder_cannot_lock_unlock_or_refresh "
+                     "— doc: docs/auth-wopi-security-properties.md "
+                     "P3 — WOPI CORRECTNESS"]}
+        sec_rows = {"security.wopi.locks": s_row}
+        s1 = check_security_class(s_cls, "a.json", sec_rows)            # good
+        s2 = check_security_class(s_cls, "a.json", {})                   # row missing
+        s3 = check_security_class(dict(s_cls, verdict="FINDING-open",
+                                       findings=[{"id": "X24-F9"}]),
+                                  "a.json", sec_rows)                    # open hole
+        s4 = check_security_class(dict(s_cls, verdict="HOLDS",
+                                       findings=[{"id": "X24-F9"}]),
+                                  "a.json", sec_rows)                    # finding lost
+        s5 = check_security_class(s_cls, "a.json",
+                                  {"security.wopi.locks": dict(s_row, level=3)})
+        s6 = check_security_class(dict(s_cls, pins=[]), "a.json", sec_rows)
+        assert s1 == [], s1
+        assert len(s2) == 1 and "DISAPPEAR" in s2[0], s2
+        assert len(s3) == 1 and "not a feature" in s3[0], s3
+        assert len(s4) == 1 and "X24-F9" in s4[0], s4
+        assert len(s5) == 1 and "L3" in s5[0], s5
+        assert len(s6) == 1 and "malformed" in s6[0], s6
+        s7 = check_security(None, "a.json", sec_rows)
+        s8 = check_security({"classes": [s_cls]}, "a.json", sec_rows)
+        assert len(s7) == 1 and "restore" in s7[0], s7
+        assert len(s8) == 1 and "need 5" in s8[0], s8
+        print("coverage-check --self-test: ok (5 ribbon reconcile cases + 6 gate-flow reconcile "
+              "cases + the totals-field case + 9 security-tier reconcile cases)")
         return 0
     artifact_paths = {
         name: (os.path.join(HERE, name) if os.path.exists(os.path.join(HERE, name)) else None)
@@ -302,6 +425,19 @@ def main(argv):
         except ValueError as e:
             errors.append("%s: %s is not valid JSON (%s)" % (_fk, _fname, e))
     errors.extend(check_flows_app(_fk, _fname, _ffid, _fart, ledger_rows))
+    # X27-SECLEDGER: the security tier reconcile — every X24 property class
+    # keeps its ledger row with verdict + evidence (a class that loses its
+    # row would DISAPPEAR from the artifact every audit re-emits).
+    _sec_art = None
+    _sec_path = os.path.join(HERE, SECURITY_ARTIFACT)
+    if os.path.exists(_sec_path):
+        try:
+            with open(_sec_path, encoding="utf-8") as f:
+                _sec_art = json.load(f)
+        except ValueError as e:
+            errors.append("security: %s is not valid JSON (%s)"
+                          % (SECURITY_ARTIFACT, e))
+    errors.extend(check_security(_sec_art, SECURITY_ARTIFACT, ledger_rows))
     # X-CTX2-LEDGER: the ledger's totals field must equal the row scan (the
     # committed artifact side of the totals-truth fix).
     _ledger_doc = None
@@ -317,9 +453,11 @@ def main(argv):
         for e in errors:
             print("  - " + e)
         return 1
-    print("coverage: ok — %d app-ribbon censuses (%s) + the %s gate-flow run reconcile with "
-          "their ledger rows; totals field == row scan"
-          % (len(APPS), " + ".join(k + "-leptos" for k, _, _ in APPS), FLOWS[0]))
+    print("coverage: ok — %d app-ribbon censuses (%s) + the %s gate-flow run "
+          "+ the X24 security tier (%s) reconcile with their ledger rows; "
+          "totals field == row scan"
+          % (len(APPS), " + ".join(k + "-leptos" for k, _, _ in APPS),
+             FLOWS[0], SECURITY_ARTIFACT))
     return 0
 
 
