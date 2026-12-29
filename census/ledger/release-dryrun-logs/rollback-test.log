@@ -1,0 +1,14 @@
+== self-test sandbox: /tmp/rollback-selftest.qK5jTm (stub docker + stub curl; the live symlink, compose project and containers are untouched)
+== PROOF 1: refuses when there is nothing to roll back to
+   PROVEN: exit=1, message 'refusing — no previous staged bundle to roll back to.'; no docker call, symlink untouched
+== PROOF 2: history-driven rollback flips to the previous bundle and restarts the docserver
+   PROVEN: sandbox /home/weiss/editor-ui-latest flipped to editor-ui-bbb (readlink: editor-ui-bbb); docker compose issued: compose -p opencloud-compose --project-directory /home/weiss/opencloud-compose -f /home/weiss/opencloud-compose/docker-compose.yml restart docserver
+   PROVEN: full rollback (flip + restart + verify) took 199ms against the stubbed sandbox
+== PROOF 3: --to names a bundle when no history records the previous one
+   PROVEN: --to bbb flipped editor-ui-aaa -> editor-ui-bbb without any history file
+== PROOF 4: a --to target that does not exist is refused
+   PROVEN: exit=1 — 'rollback: no staged bundle editor-ui-deadbee under /tmp/rollback-selftest.qK5jTm — nothing to roll back to'
+== PROOF 5: a failed live verification auto-restores the previous state
+   PROVEN: exit=1; serving restored to editor-ui-bbb (editor-ui-bbb) after the bad verification
+== self-test PASS: refusal, flip, restart command, --to, missing-target refusal, auto-restore
+== sandbox left for inspection: /tmp/rollback-selftest.qK5jTm

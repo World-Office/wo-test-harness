@@ -1,0 +1,58 @@
+== leg p-renderer-wasm: cargo test -p wo-renderer-wasm --locked ==
+== leg pnpm-install: corepack pnpm install --frozen-lockfile ==
+== done p-renderer-wasm rc=0 (96s) ==
+== leg p-ooxml: cargo test -p wo-ooxml --locked ==
+== done p-ooxml rc=0 (67s) ==
+== leg p-ooxml-ops: cargo test -p wo-ooxml-ops --locked ==
+== done p-ooxml-ops rc=0 (14s) ==
+== leg p-x2t: cargo test -p wo-x2t --locked ==
+== done p-x2t rc=0 (36s) ==
+== leg ws-test: cargo test --workspace --locked ==
+== leg wasm-word: bash scripts/build-editor-wasm.sh ribbon-leptos /tmp/rel-check/word ==
+== done wasm-word rc=1 (1s) ==
+== leg wasm-sheet: bash scripts/build-editor-wasm.sh sheet-leptos /tmp/rel-check/sheet ==
+== done wasm-sheet rc=1 (1s) ==
+== leg wasm-presentation: bash scripts/build-editor-wasm.sh presentation-leptos /tmp/rel-check/presentation ==
+== done wasm-presentation rc=1 (1s) ==
+== leg wasm-visio: bash scripts/build-editor-wasm.sh visio-leptos /tmp/rel-check/visio ==
+== done wasm-visio rc=1 (0s) ==
+== leg wasm-pdf: bash scripts/build-editor-wasm.sh pdf-leptos /tmp/rel-check/pdf ==
+== done wasm-pdf rc=1 (1s) ==
+== leg parity: bash tests/parity/parity-report.sh ==
+== done parity rc=2 (1s) ==
+== leg docroundtrip: bash apps/web/apps/ribbon-leptos/gate/docroundtrip.sh ==
+== done docroundtrip rc=141 (0s) ==
+== leg finish: bash tests/parity/roadmap-finish-report.sh ==
+== done finish rc=1 (82s) ==
+== done ws-test rc=0 (240s) ==
+== leg release-build: cargo build --workspace --release --locked ==
+== leg wasm-word: bash scripts/build-editor-wasm.sh ribbon-leptos /tmp/rel-check/word ==
+== leg pnpm-install: corepack pnpm install --frozen-lockfile --reporter=append-only ==
+== done pnpm-install rc=0 (11s) ==
+== leg pnpm-typecheck: corepack pnpm typecheck ==
+== done pnpm-typecheck rc=1 (13s) ==
+== done release-build rc=0 (301s) ==
+== leg docserver-build: cargo build -p wo-docserver --release --locked ==
+== done docserver-build rc=0 (122s) ==
+== done wasm-word rc=0 (320s) ==
+== leg wasm-sheet: bash scripts/build-editor-wasm.sh sheet-leptos /tmp/rel-check/sheet ==
+== leg pnpm-typecheck: pnpm typecheck ==
+== done pnpm-typecheck rc=127 (0s) ==
+== leg pnpm-typecheck: pnpm typecheck ==
+== done wasm-sheet rc=0 (78s) ==
+== leg wasm-presentation: bash scripts/build-editor-wasm.sh presentation-leptos /tmp/rel-check/presentation ==
+== leg pnpm-typecheck: pnpm typecheck ==
+== done pnpm-typecheck rc=0 (61s) ==
+== done wasm-presentation rc=0 (104s) ==
+== leg wasm-visio: bash scripts/build-editor-wasm.sh visio-leptos /tmp/rel-check/visio ==
+== done wasm-visio rc=0 (52s) ==
+== leg wasm-pdf: bash scripts/build-editor-wasm.sh pdf-leptos /tmp/rel-check/pdf ==
+== done wasm-pdf rc=0 (53s) ==
+== leg parity: bash tests/parity/parity-report.sh ==
+== done parity rc=1 (187s) ==
+== leg docroundtrip: bash apps/web/apps/ribbon-leptos/gate/docroundtrip.sh ==
+== done docroundtrip rc=1 (54s) ==
+== leg finish: bash tests/parity/roadmap-finish-report.sh ==
+== done finish rc=0 (345s) ==
+== leg docroundtrip: bash apps/web/apps/ribbon-leptos/gate/docroundtrip.sh ==
+== done docroundtrip rc=0 (16s) ==

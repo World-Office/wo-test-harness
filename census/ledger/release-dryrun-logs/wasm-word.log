@@ -1,0 +1,458 @@
+2026-12-29T11:42:09.260390Z  INFO Starting trunk 0.22.2
+2026-12-29T11:42:09.261102Z  INFO Found an update of trunk: 0.22.2 -> 0.22.3
+2026-12-29T11:42:09.505515Z  INFO starting build
+2026-12-29T11:42:09.505616Z  INFO node packages []
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling memchr v2.8.3
+   Compiling cfg-if v1.0.5
+   Compiling thiserror v2.0.21
+   Compiling version_check v0.9.5
+   Compiling wasm-bindgen-shared v0.2.130
+   Compiling serde_core v1.0.229
+   Compiling rustversion v1.0.23
+   Compiling serde v1.0.229
+   Compiling bumpalo v3.20.4
+   Compiling stable_deref_trait v1.2.1
+   Compiling pin-project-lite v0.2.18
+   Compiling semver v1.0.28
+   Compiling futures-core v0.3.34
+   Compiling futures-sink v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling futures-channel v0.3.34
+   Compiling slab v0.4.12
+   Compiling rustc_version v0.4.1
+   Compiling anyhow v1.0.105
+   Compiling futures-io v0.3.34
+   Compiling simd-adler32 v0.3.10
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.154
+   Compiling autocfg v1.5.1
+   Compiling either v1.19.0
+   Compiling itoa v1.0.19
+   Compiling log v0.4.35
+   Compiling paste v1.0.15
+   Compiling crc32fast v1.5.6
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.2
+   Compiling wasm-bindgen v0.2.130
+   Compiling crossbeam-utils v0.8.23
+   Compiling adler2 v2.0.1
+   Compiling smallvec v1.16.6
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling num-traits v0.2.19
+   Compiling crossbeam-epoch v0.9.21
+   Compiling slotmap v1.1.1
+   Compiling crossbeam-deque v0.8.8
+   Compiling unicode-segmentation v1.13.3
+   Compiling miniz_oxide v0.9.1
+   Compiling itertools v0.14.0
+   Compiling rayon-core v1.13.0
+   Compiling proc-macro2-diagnostics v0.11.0
+   Compiling utf_types v1.0.0
+   Compiling indexmap v2.14.2
+   Compiling convert_case v0.11.0
+   Compiling flate2 v1.1.11
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling num-integer v0.1.47
+   Compiling utf8_iter v1.1.0
+   Compiling generic-array v0.14.7
+   Compiling icu_properties_data v2.4.0
+   Compiling or_poisoned v0.1.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling unicode-xid v0.2.6
+   Compiling proc-macro-utils v0.10.0
+   Compiling num-bigint v0.4.8
+   Compiling const_format_proc_macros v0.2.37
+   Compiling event-listener v5.4.2
+   Compiling throw_error v0.3.1
+   Compiling konst_macro_rules v0.2.19
+   Compiling zerocopy v0.8.66
+   Compiling typenum v1.20.1
+   Compiling arrayvec v0.7.8
+   Compiling libm v0.2.16
+   Compiling rstml v0.13.1
+   Compiling camino v1.2.6
+   Compiling event-listener-strategy v0.5.4
+   Compiling rayon v1.12.0
+   Compiling konst v0.2.20
+   Compiling server_fn_macro v0.8.12
+   Compiling reactive_graph v0.2.16
+   Compiling send_wrapper v0.6.0
+   Compiling as-slice v0.2.1
+   Compiling built v0.8.1
+   Compiling av-scenechange v0.14.1
+   Compiling libc v0.2.191
+   Compiling aligned v0.4.3
+   Compiling const_format v0.2.37
+   Compiling async-lock v3.5.0
+   Compiling wasm-bindgen-macro-support v0.2.130
+   Compiling synstructure v0.14.0
+   Compiling num-rational v0.4.2
+   Compiling rav1e v0.8.1
+   Compiling nom v8.0.0
+   Compiling no_std_io2 v0.9.4
+   Compiling pastey v0.1.1
+   Compiling quick-error v2.0.1
+   Compiling equator-macro v0.4.2
+   Compiling zerocopy-derive v0.8.66
+   Compiling profiling-procmacros v1.0.18
+   Compiling arg_enum_proc_macro v0.3.4
+   Compiling rustc-hash v2.1.3
+   Compiling percent-encoding v2.3.2
+   Compiling xxhash-rust v0.8.21
+   Compiling thiserror v1.0.69
+   Compiling zip v2.6.1
+   Compiling equator v0.4.2
+   Compiling y4m v0.8.0
+   Compiling guardian v1.3.0
+   Compiling zopfli v0.8.4
+   Compiling aligned-vec v0.6.4
+   Compiling profiling v1.0.18
+   Compiling num-derive v0.4.2
+   Compiling reactive_stores_macro v0.4.4
+   Compiling thiserror-impl v1.0.69
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling futures-macro v0.3.34
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling futures-util v0.3.34
+   Compiling bytemuck_derive v1.12.1
+   Compiling derive-where v1.7.0
+   Compiling maybe-rayon v0.1.1
+   Compiling pin-project-internal v1.2.0
+   Compiling quote-use-macros v0.9.0
+   Compiling zerofrom v0.1.8
+   Compiling bitstream-io v4.10.0
+   Compiling bytemuck v1.25.2
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling font-types v0.12.7
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling core_maths v0.1.1
+   Compiling manyhow-macros v0.14.1
+   Compiling miniz_oxide v0.8.9
+   Compiling tachys v0.2.19
+   Compiling noop_proc_macro v0.3.0
+   Compiling simd_helpers v0.1.1
+   Compiling bytes v1.12.2
+   Compiling zune-core v0.5.3
+   Compiling bitflags v2.13.2
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling once_cell v1.21.4
+   Compiling icu_locale_core v2.4.0
+   Compiling winnow v1.0.5
+   Compiling imgref v1.12.3
+   Compiling prettyplease v0.3.0
+   Compiling weezl v0.1.12
+   Compiling getrandom v0.4.3
+   Compiling new_debug_unreachable v1.0.6
+   Compiling futures-executor v0.3.34
+   Compiling loop9 v0.1.5
+   Compiling wo-common v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-common)
+   Compiling oco_ref v0.2.1
+   Compiling http v1.5.0
+   Compiling read-fonts v0.41.0
+   Compiling futures v0.3.34
+   Compiling hydration_context v0.3.2
+   Compiling zune-jpeg v0.5.15
+   Compiling icu_provider v2.4.0
+   Compiling wasm-bindgen-macro v0.2.130
+   Compiling manyhow v0.14.1
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling ttf-parser v0.25.1
+   Compiling pin-project v1.2.0
+   Compiling digest v0.10.7
+   Compiling quote-use v0.9.0
+   Compiling async-trait v0.1.92
+   Compiling half v2.7.1
+   Compiling form_urlencoded v1.2.3
+   Compiling idna_adapter v1.2.2
+   Compiling js-sys v0.3.107
+   Compiling v_frame v0.3.9
+   Compiling av1-grain v0.2.5
+   Compiling idna v1.1.0
+   Compiling avif-serialize v0.8.9
+   Compiling either_of v0.1.9
+   Compiling server_fn v0.8.13
+   Compiling zune-inflate v0.2.54
+   Compiling fdeflate v0.3.7
+   Compiling aho-corasick v1.1.5
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling lebe v0.5.3
+   Compiling rgb v0.8.53
+   Compiling cpufeatures v0.2.17
+   Compiling regex-syntax v0.8.12
+   Compiling same-file v1.0.6
+   Compiling erased v0.1.2
+   Compiling interpolator v0.5.0
+   Compiling next_tuple v0.1.0
+   Compiling html-escape v0.2.15
+   Compiling byteorder-lite v0.1.0
+   Compiling const_str_slice_concat v0.1.0
+   Compiling pxfm v0.1.30
+   Compiling fax v0.2.7
+   Compiling bit_field v0.10.4
+   Compiling color_quant v1.1.0
+   Compiling collection_literals v1.0.3
+   Compiling serde_spanned v1.1.3
+   Compiling drain_filter_polyfill v0.1.3
+   Compiling gif v0.14.2
+   Compiling attribute-derive-macro v0.11.0
+   Compiling regex-automata v0.4.19
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling tiff v0.11.3
+   Compiling exr v1.74.3
+   Compiling skrifa v0.44.0
+   Compiling moxcms v0.8.1
+   Compiling image-webp v0.2.4
+   Compiling ravif v0.13.0
+   Compiling walkdir v2.5.1
+   Compiling sha2 v0.10.9
+   Compiling convert_case v0.6.0
+   Compiling web-sys v0.3.107
+   Compiling wasm-bindgen-futures v0.4.80
+   Compiling any_spawner v0.3.0
+   Compiling png v0.18.1
+   Compiling url v2.5.9
+   Compiling serde_qs v0.15.0
+   Compiling qoi v0.4.1
+   Compiling server_fn_macro_default v0.8.6
+   Compiling typed-builder-macro v0.23.2
+   Compiling leptos_macro v0.8.20
+   Compiling zeno v0.3.3
+   Compiling base16 v0.2.1
+   Compiling unicode-properties v0.1.5
+   Compiling const-str v1.1.0
+   Compiling tinyvec v1.13.3
+   Compiling roxmltree v0.20.0
+   Compiling unicode-bidi-mirroring v0.4.0
+   Compiling unicode-script v0.5.9
+   Compiling pathdiff v0.2.3
+   Compiling base64 v0.22.1
+   Compiling yazi v0.2.2
+   Compiling unicode-ccc v0.4.0
+   Compiling ttf-parser v0.20.0
+   Compiling rustybuzz v0.20.1
+   Compiling swash v0.2.10
+   Compiling typed-builder v0.23.2
+   Compiling config v0.15.27
+   Compiling leptos_hot_reload v0.8.7
+   Compiling wasm_split_macros v0.2.2
+   Compiling image v0.25.10
+   Compiling uuid v1.29.3
+   Compiling regex v1.13.2
+   Compiling attribute-derive v0.11.0
+   Compiling fontdb v0.16.2
+   Compiling wo-fonts v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-fonts)
+   Compiling codee v0.3.5
+   Compiling convert_case_extras v0.2.0
+   Compiling leptos v0.8.23
+   Compiling async-once-cell v0.5.4
+   Compiling wasm_split_helpers v0.2.3
+   Compiling leptos_config v0.8.10
+   Compiling wo-ooxml v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-ooxml)
+   Compiling wo-office-utils v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-office-utils)
+   Compiling console_error_panic_hook v0.1.7
+   Compiling wo-odf v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-odf)
+   Compiling wo-spell v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-spell)
+   Compiling wo-renderer v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-renderer)
+   Compiling wo-chart v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-chart)
+   Compiling gloo-utils v0.2.0
+   Compiling gloo-net v0.6.0
+   Compiling wo-ooxml-ops v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-ooxml-ops)
+   Compiling reactive_stores v0.4.4
+   Compiling wasm-streams v0.5.0
+   Compiling leptos_server v0.8.8
+   Compiling leptos_dom v0.8.8
+   Compiling wo-editor-shell v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-editor-shell)
+warning: unused imports: `CoEdit`, `Incoming`, and `self`
+  --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/converge.rs:20:21
+   |
+20 | use crate::coedit::{self, CoEdit, Incoming};
+   |                     ^^^^  ^^^^^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated method `web_sys::RequestInit::headers`: Use `set_headers()` instead.
+   --> /home/weiss/git/World-Office/server/core/crates/wo-editor-shell/src/docclient.rs:175:14
+    |
+175 |         init.headers(&headers.into());
+    |              ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+   Compiling wo-renderer-wasm v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-renderer-wasm)
+warning: `wo-editor-shell` (lib) generated 2 warnings (run `cargo fix --lib -p wo-editor-shell` to apply 1 suggestion)
+warning: function `epoch_to_parts` is never used
+   --> /home/weiss/git/World-Office/server/core/crates/wo-renderer-wasm/src/ops/fields.rs:286:4
+    |
+286 | fn epoch_to_parts(secs: i64) -> DateTimeParts {
+    |    ^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `wo-renderer-wasm` (lib) generated 1 warning
+   Compiling wo-ribbon-leptos v0.1.0 (/home/weiss/git/World-Office/server/apps/web/apps/ribbon-leptos)
+warning: unused doc comment
+  --> src/ribbon/ops/clipboard.rs:78:1
+   |
+78 | / /// The honest `Err` text (lib.rs prefixes `"<command> failed — "`: it must not start with the
+79 | | /// command name itself).
+   | |_------------------------^
+   |   |
+   |   rustdoc does not generate documentation for macro invocations
+   |
+   = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+   = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Doc`
+  --> src/ribbon/ops/find_replace.rs:22:29
+   |
+22 | use crate::ribbon::engine::{Doc, SearchMatch};
+   |                             ^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused doc comment
+  --> src/ribbon/sidebar.rs:59:1
+   |
+59 | / /// The panel's open state, shared with the rail's active highlight and the host page
+60 | | /// (`window.woToggleSidebar`, so the host / a gate can open it). One global — a single
+61 | | /// document editor has one left panel.
+   | |_--------------------------------------^
+   |   |
+   |   rustdoc does not generate documentation for macro invocations
+   |
+   = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: unused doc comment
+   --> src/ribbon/sidebar.rs:289:1
+    |
+289 | / /// A tick counter every DOM zoom write bumps (`ops::view::write_dom_zoom`). The rulers redraw
+290 | | /// off it and the status bar's % reads it — a plain signal, so neither depends on the view
+291 | | /// panel's mount order. Created on first use from inside the reactive tree.
+    | |_---------------------------------------------------------------------------^
+    |   |
+    |   rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: use of deprecated method `web_sys::CanvasRenderingContext2d::set_stroke_style`
+   --> src/ribbon/sidebar.rs:126:21
+    |
+126 |         let _ = ctx.set_stroke_style(&"#8c8c8c".into());
+    |                     ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: unused variable: `command`
+   --> src/ribbon/ops/shapes.rs:390:24
+    |
+390 | fn distribute(ui: &Ui, command: &str) -> Result<String, String> {
+    |                        ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_command`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> src/ribbon/ops/coedit.rs:246:17
+    |
+246 |         let mut st = state.borrow_mut();
+    |             ----^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `on_pos`
+   --> src/ribbon/ops/paragraph.rs:546:9
+    |
+546 |     let on_pos = move |e: web_sys::Event| pos.set(event_target_value(&e));
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_on_pos`
+
+warning: unused variable: `ui`
+   --> src/ribbon/ops/find_replace.rs:400:14
+    |
+400 | pub fn Panel(ui: Ui) -> impl IntoView {
+    |              ^^ help: if this is intentional, prefix it with an underscore: `_ui`
+
+warning: unused variable: `ui`
+   --> src/ribbon/ops/hyphenation.rs:156:14
+    |
+156 | pub fn Panel(ui: Ui) -> impl IntoView {
+    |              ^^ help: if this is intentional, prefix it with an underscore: `_ui`
+
+warning: constant `FIXTURE_DOCX` is never used
+  --> src/lib.rs:31:18
+   |
+31 | pub(crate) const FIXTURE_DOCX: &[u8] = include_bytes!("../tests/fixture/rich-fixture.docx");
+   |                  ^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `set_app_handle` is never used
+  --> src/lib.rs:74:15
+   |
+74 | pub(crate) fn set_app_handle(h: u32) {
+   |               ^^^^^^^^^^^^^^
+
+warning: function `menu_height` is never used
+   --> src/ribbon/context_menu.rs:446:8
+    |
+446 | pub fn menu_height() -> f64 {
+    |        ^^^^^^^^^^^
+
+warning: function `is_open` is never used
+   --> src/ribbon/dialog.rs:117:8
+    |
+117 | pub fn is_open(id: &str) -> bool {
+    |        ^^^^^^^
+
+warning: function `owns` is never used
+  --> src/ribbon/ops/ai.rs:64:4
+   |
+64 | fn owns(command: &str) -> bool {
+   |    ^^^^
+
+warning: function `test_ui` is never used
+   --> src/ribbon/ops/ai.rs:403:8
+    |
+403 |     fn test_ui() -> Ui {
+    |        ^^^^^^^
+
+warning: field `version` is never read
+   --> src/ribbon/ops/tools.rs:210:5
+    |
+204 | struct PluginPanel {
+    |        ----------- field in this struct
+...
+210 |     version: RwSignal<u64>,
+    |     ^^^^^^^
+
+warning: function `panel_open` is never used
+  --> src/ribbon/sidebar.rs:67:8
+   |
+67 | pub fn panel_open() -> bool {
+   |        ^^^^^^^^^^
+
+warning: `wo-ribbon-leptos` (lib) generated 18 warnings (run `cargo fix --lib -p wo-ribbon-leptos` to apply 6 suggestions)
+    Finished `release` profile [optimized] target(s) in 4m 26s
+2026-12-29T11:46:36.381535Z  INFO downloading wasm-bindgen version="0.2.130"
+2026-12-29T11:46:37.123835Z  INFO installing wasm-bindgen
+2026-12-29T11:46:37.188393Z  INFO downloading wasm-opt version="version_131"
+2026-12-29T11:46:41.332675Z  INFO installing wasm-opt
+2026-12-29T11:47:08.814234Z  INFO applying new distribution
+2026-12-29T11:47:08.826681Z  INFO success
+build-editor-wasm: staged wasm ribbon-leptos in /tmp/rel-check/word (14 files)

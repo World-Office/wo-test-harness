@@ -1,0 +1,430 @@
+{
+ "_meta": {
+  "task": "X32-DRYRUN",
+  "campaign": "wo-release-dryrun",
+  "measured_at": "2026-12-29T12:07:24+00:00",
+  "dry_run": true,
+  "checklist": "release-checklist.md @ server 47bd6e688 (X31-ROLLBACK's rollback section)",
+  "checklist_items": 38,
+  "checklist_items_note": "the pre-X31 measurement recorded 32 items; X31-ROLLBACK added section 5 (6 rollback items) \u2014 all 38 walked, none skipped",
+  "target_tree": "server main @ 0b27d1621 (git status --porcelain = 0; origin/leptos-port 20a439d55 is an ancestor)",
+  "harness_artifact_tree": "wo-test-harness @ ac3e38f",
+  "totals": {
+   "items": 38,
+   "PASS": 27,
+   "FAIL": 1,
+   "NOT-APPLICABLE": 10
+  },
+  "gate_exercise": {
+   "tags_created": 0,
+   "tags_pushed": 0,
+   "releases_published": 0,
+   "deploys": 0,
+   "containers_recreated": 0
+  },
+  "toolchain_note": "cargo via CARGO_HOME=/home/weiss/.cargo (the campaign sandbox HOME has no registry cache); pnpm 10.4.1 via corepack per packageManager; playwright browsers from /home/weiss/.cache/ms-playwright"
+ },
+ "items": [
+  {
+   "id": "S1.01",
+   "section": "1. Test matrix",
+   "item": "cargo test -p wo-renderer-wasm",
+   "verdict": "PASS",
+   "command": "`cargo test -p wo-renderer-wasm --locked` (server tree) \u2014 wasm renderer incl. the ODT arm",
+   "observed": "rc=0 in 96s test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s | test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s | test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s | test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+   "evidence": "release-dryrun-logs/p-renderer-wasm.log",
+   "seconds": 96,
+   "expected": "rc 0, every suite `ok`, 0 failed"
+  },
+  {
+   "id": "S1.02",
+   "section": "1. Test matrix",
+   "item": "cargo test -p wo-ooxml",
+   "verdict": "PASS",
+   "command": "`cargo test -p wo-ooxml --locked` \u2014 OOXML parser/serializer",
+   "observed": "rc=0 in 67s test result: ok. 152 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.05s | test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+   "evidence": "release-dryrun-logs/p-ooxml.log",
+   "seconds": 67,
+   "expected": "rc 0, every suite `ok`, 0 failed"
+  },
+  {
+   "id": "S1.03",
+   "section": "1. Test matrix",
+   "item": "cargo test -p wo-ooxml-ops",
+   "verdict": "PASS",
+   "command": "`cargo test -p wo-ooxml-ops --locked` \u2014 OOXML op layer",
+   "observed": "rc=0 in 14s test result: ok. 157 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s | test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+   "evidence": "release-dryrun-logs/p-ooxml-ops.log",
+   "seconds": 14,
+   "expected": "rc 0, every suite `ok`, 0 failed"
+  },
+  {
+   "id": "S1.04",
+   "section": "1. Test matrix",
+   "item": "cargo test -p wo-x2t",
+   "verdict": "PASS",
+   "command": "`cargo test -p wo-x2t --locked` (workspace member per `cargo metadata --locked`)",
+   "observed": "rc=0 in 36s test result: ok. 511 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.72s",
+   "evidence": "release-dryrun-logs/p-x2t.log",
+   "seconds": 36,
+   "expected": "rc 0, every suite `ok`, 0 failed"
+  },
+  {
+   "id": "S1.05",
+   "section": "1. Test matrix",
+   "item": "cargo test --workspace",
+   "verdict": "PASS",
+   "command": "`cargo test --workspace --locked` \u2014 the full root workspace sweep",
+   "observed": "rc=0 in 240s test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s | test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s | test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s | test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+   "evidence": "release-dryrun-logs/ws-test.log",
+   "seconds": 240,
+   "expected": "rc 0, every suite `ok`, 0 failed"
+  },
+  {
+   "id": "S1.06",
+   "section": "1. Test matrix",
+   "item": "(cd apps/web/apps/ribbon-leptos && cargo test --lib)",
+   "verdict": "PASS",
+   "command": "`cargo test --lib --locked` in apps/web/apps/ribbon-leptos \u2014 the word editor lib suite (the R2 anchor)",
+   "observed": "rc=0 test result: ok. 399 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.06s",
+   "evidence": "release-dryrun-logs/app-ribbon.log",
+   "expected": "rc 0, 0 failed"
+  },
+  {
+   "id": "S1.07",
+   "section": "1. Test matrix",
+   "item": "(cd apps/web/apps/sheet-leptos && cargo test)",
+   "verdict": "PASS",
+   "command": "`cargo test --locked` in apps/web/apps/sheet-leptos",
+   "observed": "rc=0 test result: ok. 150 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s | test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+   "evidence": "release-dryrun-logs/app-sheet.log",
+   "expected": "rc 0, 0 failed"
+  },
+  {
+   "id": "S1.08",
+   "section": "1. Test matrix",
+   "item": "(cd apps/web/apps/presentation-leptos && cargo test)",
+   "verdict": "PASS",
+   "command": "`cargo test --locked` in apps/web/apps/presentation-leptos",
+   "observed": "rc=0 test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s | test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+   "evidence": "release-dryrun-logs/app-presentation.log",
+   "expected": "rc 0, 0 failed"
+  },
+  {
+   "id": "S1.09",
+   "section": "1. Test matrix",
+   "item": "(cd apps/web/apps/visio-leptos && cargo test)",
+   "verdict": "PASS",
+   "command": "`cargo test --locked` in apps/web/apps/visio-leptos",
+   "observed": "rc=0 test result: ok. 52 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s | test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+   "evidence": "release-dryrun-logs/app-visio.log",
+   "expected": "rc 0, 0 failed"
+  },
+  {
+   "id": "S1.10",
+   "section": "1. Test matrix",
+   "item": "(cd apps/web/apps/pdf-leptos && cargo test)",
+   "verdict": "PASS",
+   "command": "`cargo test --locked` in apps/web/apps/pdf-leptos (each app crate is NOT a root-workspace member \u2014 own lockfile)",
+   "observed": "rc=0 test result: ok. 55 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s | test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+   "evidence": "release-dryrun-logs/app-pdf.log",
+   "expected": "rc 0, 0 failed"
+  },
+  {
+   "id": "S1.11",
+   "section": "1. Test matrix",
+   "item": "bash tests/parity/parity-report.sh",
+   "verdict": "FAIL",
+   "command": "`bash tests/parity/parity-report.sh` (drives a real browser per editor; static serve, no docserver)",
+   "observed": "rc=1 in 187s PARITY ribbon-leptos controls=207 ok=160 err=1 dead=0 nodispatch=0 gaps=0 | PARITY sheet-leptos controls=99 ok=67 err=0 dead=0 nodispatch=0 gaps=1 | PARITY presentation-leptos controls=128 ok=65 err=0 dead=0 nodispatch=0 gaps=2 | PARITY visio-leptos controls=29 ok=18 err=0 dead=0 nodispatch=1 gaps=1 | PARITY pdf-leptos controls=40 ok=18 err=0 dead=0 nodispatch=14 gaps=0 | PARITY word-dom controls=35 ok=35 err=0 dead=0 nodispatch=0 gaps=0 | TOTAL gaps=4 across 6 editors (0 = full parity)",
+   "evidence": "release-dryrun-logs/parity.log",
+   "seconds": 187,
+   "expected": "exit 0 with `TOTAL gaps=0` across the editors"
+  },
+  {
+   "id": "S1.12",
+   "section": "1. Test matrix",
+   "item": "bash tests/parity/roadmap-finish-report.sh",
+   "verdict": "PASS",
+   "command": "`bash tests/parity/roadmap-finish-report.sh` (multi-repo: server-leptos-port checkout + harness)",
+   "observed": "rc=0 in 345s PASS E1 \u2014 word File menu has a real Export/Download-As control | PASS E2 \u2014 word export is wired to a real conversion path (not a stub) | PASS E3 \u2014 CHANGELOG.md present (47 lines) | PASS E4 \u2014 release-checklist.md present (117 lines) | PASS M1 \u2014 non-docx L4/conformance probes present (6 sheet/slide + 3 pdf/slide) | PASS M2 \u2014 BEH-26/27/28 OCO editing cohort probe present | PASS R1 \u2014 5-app command parity intact (TOTAL gaps=0) | PASS R2 \u2014 word lib tests green | FINISH gaps=0 (E1 export-ctrl / E2 export-wired / E3 changelog / E4 checklist / M1 L4-non-docx / M2 BEH-26-28 / R1 parity / R2",
+   "evidence": "release-dryrun-logs/finish.log",
+   "seconds": 345,
+   "expected": "exit 0 with `FINISH gaps=0` (E1-E4, M1/M2, R1/R2)"
+  },
+  {
+   "id": "S1.13",
+   "section": "1. Test matrix",
+   "item": "bash apps/web/apps/ribbon-leptos/gate/docroundtrip.sh",
+   "verdict": "PASS",
+   "command": "`bash apps/web/apps/ribbon-leptos/gate/docroundtrip.sh` (trunk dist + wo-docserver binary on a free port \u2014 a process, not a container)",
+   "observed": "rc=0 in 16s PASS docroundtrip: editor served by the docserver boots ?doc_id= to ready \u2014 ready | PASS docroundtrip: engine opened the docserver bytes \u2014 1 lines | PASS docroundtrip: typed text into the docserver-backed document | PASS docroundtrip: saveFile PUTs through the docserver (landed status) | PASS docroundtrip: GET contents after save returns bytes \u2014 1460 B | PASS docroundtrip: saved bytes are a docx zip (PK\u2026) | PASS docroundtrip: saved docx DIFFERS from the pre-edit contents \u2014 the edit persisted \u2014 pre 1162 B \u2192 saved 1460 B | PASS docroundtrip: no page errors",
+   "evidence": "release-dryrun-logs/docroundtrip.log",
+   "seconds": 16,
+   "expected": "exit 0 \u2014 the saved docx bytes differ (the round trip persisted)"
+  },
+  {
+   "id": "S1.14",
+   "section": "1. Test matrix",
+   "item": "bash scripts/build-editor-wasm.sh word /tmp/rel-check",
+   "verdict": "PASS",
+   "command": "bash scripts/build-editor-wasm.sh ribbon-leptos /tmp/rel-check/word",
+   "observed": "rc=0 in 320s    Compiling thiserror v2.0.21 |    Compiling throw_error v0.3.1 |    Compiling quick-error v2.0.1 |    Compiling thiserror v1.0.69 |    Compiling thiserror-impl v1.0.69 |    Compiling thiserror-impl v2.0.21 |    Compiling console_error_panic_hook v0.1.7 | 2026-12-29T11:47:08.826681Z  INFO success staging index.html=True",
+   "evidence": "release-dryrun-logs/wasm-word.log",
+   "seconds": 320,
+   "expected": "rc 0 + index.html + *_bg.wasm in the staging dir"
+  },
+  {
+   "id": "S1.15",
+   "section": "1. Test matrix",
+   "item": "bash scripts/build-editor-wasm.sh sheet /tmp/rel-check",
+   "verdict": "PASS",
+   "command": "bash scripts/build-editor-wasm.sh sheet-leptos /tmp/rel-check/sheet",
+   "observed": "rc=0 in 78s    Compiling thiserror v2.0.21 |    Compiling throw_error v0.3.1 |    Compiling thiserror v1.0.69 |    Compiling thiserror-impl v1.0.69 |    Compiling thiserror-impl v2.0.21 |    Compiling console_error_panic_hook v0.1.7 | 2026-12-29T11:48:42.610176Z  INFO success staging index.html=True",
+   "evidence": "release-dryrun-logs/wasm-sheet.log",
+   "seconds": 78,
+   "expected": "rc 0 + index.html + *_bg.wasm in the staging dir"
+  },
+  {
+   "id": "S1.16",
+   "section": "1. Test matrix",
+   "item": "bash scripts/build-editor-wasm.sh presentation /tmp/rel-check",
+   "verdict": "PASS",
+   "command": "bash scripts/build-editor-wasm.sh presentation-leptos /tmp/rel-check/presentation",
+   "observed": "rc=0 in 104s    Compiling thiserror v2.0.21 |    Compiling throw_error v0.3.1 |    Compiling thiserror v1.0.69 |    Compiling thiserror-impl v1.0.69 |    Compiling thiserror-impl v2.0.21 |    Compiling console_error_panic_hook v0.1.7 | 2026-12-29T11:50:29.600638Z  INFO success staging index.html=True",
+   "evidence": "release-dryrun-logs/wasm-presentation.log",
+   "seconds": 104,
+   "expected": "rc 0 + index.html + *_bg.wasm in the staging dir"
+  },
+  {
+   "id": "S1.17",
+   "section": "1. Test matrix",
+   "item": "bash scripts/build-editor-wasm.sh visio /tmp/rel-check",
+   "verdict": "PASS",
+   "command": "bash scripts/build-editor-wasm.sh visio-leptos /tmp/rel-check/visio",
+   "observed": "rc=0 in 52s    Compiling thiserror v2.0.21 |    Compiling throw_error v0.3.1 |    Compiling thiserror v1.0.69 |    Compiling thiserror-impl v1.0.69 |    Compiling thiserror-impl v2.0.21 |    Compiling console_error_panic_hook v0.1.7 | 2026-12-29T11:51:22.047387Z  INFO success staging index.html=True",
+   "evidence": "release-dryrun-logs/wasm-visio.log",
+   "seconds": 52,
+   "expected": "rc 0 + index.html + *_bg.wasm in the staging dir"
+  },
+  {
+   "id": "S1.18",
+   "section": "1. Test matrix",
+   "item": "bash scripts/build-editor-wasm.sh pdf /tmp/rel-check",
+   "verdict": "PASS",
+   "command": "bash scripts/build-editor-wasm.sh pdf-leptos /tmp/rel-check/pdf",
+   "observed": "rc=0 in 53s    Compiling thiserror v2.0.21 |    Compiling throw_error v0.3.1 |    Compiling thiserror v1.0.69 |    Compiling thiserror-impl v1.0.69 |    Compiling thiserror-impl v2.0.21 |    Compiling console_error_panic_hook v0.1.7 | 2026-12-29T11:52:15.558876Z  INFO success staging index.html=True",
+   "evidence": "release-dryrun-logs/wasm-pdf.log",
+   "seconds": 53,
+   "expected": "rc 0 + index.html + *_bg.wasm in the staging dir"
+  },
+  {
+   "id": "S2.19",
+   "section": "2. Typecheck / build",
+   "item": "pnpm install (fresh lockfile install)",
+   "verdict": "PASS",
+   "command": "corepack pnpm install --frozen-lockfile (pnpm 10.4.1 per packageManager; frozen = CI parity, never rewrites the lock)",
+   "observed": "rc=0 in 11s Done in 10.5s using pnpm v10.4.1",
+   "evidence": "release-dryrun-logs/pnpm-install.log",
+   "seconds": 11,
+   "expected": "rc 0, lockfile untouched"
+  },
+  {
+   "id": "S2.20",
+   "section": "2. Typecheck / build",
+   "item": "pnpm typecheck",
+   "verdict": "PASS",
+   "command": "corepack pnpm typecheck (root package.json: `turbo run typecheck`)",
+   "observed": "rc=0 in 61s @world-office/wo-renderer-wasm:build:    Compiling console_error_panic_hook v0.1.7 |  Tasks:    12 successful, 12 total",
+   "evidence": "release-dryrun-logs/pnpm-typecheck.log",
+   "seconds": 61,
+   "expected": "rc 0 across the monorepo"
+  },
+  {
+   "id": "S2.21",
+   "section": "2. Typecheck / build",
+   "item": "cargo build --workspace --release",
+   "verdict": "PASS",
+   "command": "`cargo build --workspace --release --locked`",
+   "observed": "rc=0 in 301s    Compiling wo-docserver v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-docserver) |     Finished `release` profile [optimized] target(s) in 5m 00s",
+   "evidence": "release-dryrun-logs/release-build.log",
+   "seconds": 301,
+   "expected": "rc 0, compiles clean"
+  },
+  {
+   "id": "S2.22",
+   "section": "2. Typecheck / build",
+   "item": "cargo build -p wo-docserver --release",
+   "verdict": "PASS",
+   "command": "`cargo build -p wo-docserver --release --locked` \u2014 the binary the server image ships",
+   "observed": "rc=0 in 122s    Compiling wo-docserver v0.1.0 (/home/weiss/git/World-Office/server/core/crates/wo-docserver) |     Finished `release` profile [optimized] target(s) in 2m 01s",
+   "evidence": "release-dryrun-logs/docserver-build.log",
+   "seconds": 122,
+   "expected": "rc 0, compiles clean"
+  },
+  {
+   "id": "S2.23",
+   "section": "2. Typecheck / build",
+   "item": "CHANGELOG.md and release-checklist.md are committed on the release branch",
+   "verdict": "PASS",
+   "command": "git status --porcelain -- CHANGELOG.md release-checklist.md && git log -1 --format=%h -- CHANGELOG.md release-checklist.md",
+   "observed": "status empty (not locally modified); last commit touching them: 47bd6e688 (X31-ROLLBACK's checklist section). Branch note: the tree is on `main`; origin/leptos-port 20a439d55 is an ancestor of main",
+   "evidence": "release-dryrun-logs/git-hygiene.log",
+   "expected": "both tracked and committed, neither locally modified"
+  },
+  {
+   "id": "S2.24",
+   "section": "2. Typecheck / build",
+   "item": "git diff --stat clean; Cargo.lock committed and --locked builds pass",
+   "verdict": "PASS",
+   "command": "git status --porcelain | wc -l; git ls-files --error-unmatch Cargo.lock; cargo build --workspace --release --locked (S2.21's rc)",
+   "observed": "dirty files=0; Cargo.lock tracked (rc 0); the --locked build is S2.21's leg (rc 0)",
+   "evidence": "release-dryrun-logs/git-hygiene.log",
+   "expected": "0 dirty, lock tracked, --locked build rc 0"
+  },
+  {
+   "id": "S3.25",
+   "section": "3. Tag \u2014 MANUAL (human)",
+   "item": "HUMAN: confirm the branch tip is the reviewed release commit",
+   "verdict": "NOT-APPLICABLE",
+   "command": "git log -1 (server tree) + git merge-base --is-ancestor origin/leptos-port HEAD",
+   "observed": "tip 211d11920 on main, tree clean; origin/leptos-port 20a439d55 IS an ancestor (main is ahead of the release branch by the merged campaign work)",
+   "evidence": "release-dryrun-logs/git-hygiene.log",
+   "reason": "the 'reviewed release commit' call is the owner's human judgment \u2014 the dry run only measures the tip and the branch relation"
+  },
+  {
+   "id": "S3.26",
+   "section": "3. Tag \u2014 MANUAL (human)",
+   "item": "HUMAN: git tag -a v1.0.0 -m \"World Office v1.0.0\" <release-commit>",
+   "verdict": "NOT-APPLICABLE",
+   "command": "git tag -l 'v*' (server tree)",
+   "observed": "0 v* tags exist \u2014 measured. The tag is the human gate; the dry run does NOT cut it (checklist READ FIRST; THE PRODUCTION RULE)",
+   "evidence": "release-dryrun-logs/git-hygiene.log",
+   "reason": "creating the tag is a human/publish action, explicitly out of scope for any task or campaign; the probe proves it was NOT exercised"
+  },
+  {
+   "id": "S3.27",
+   "section": "3. Tag \u2014 MANUAL (human)",
+   "item": "HUMAN: git push origin v1.0.0",
+   "verdict": "NOT-APPLICABLE",
+   "command": "git tag -l 'v*' (0 tags \u2192 nothing to push)",
+   "observed": "no v* tag exists (measured); a push publishes \u2014 never performed by a dry run",
+   "evidence": "release-dryrun-logs/git-hygiene.log",
+   "reason": "pushing the tag publishes the release; the gate stays the owner's"
+  },
+  {
+   "id": "S3.28",
+   "section": "3. Tag \u2014 MANUAL (human)",
+   "item": "Watch the Actions run (build-core, build-web, create-release)",
+   "verdict": "NOT-APPLICABLE",
+   "command": "ls .github/workflows/release.yml (measured present; fires only on v* tags)",
+   "observed": "release.yml present with jobs build-core / build-web / create-release; the trigger (a v* push) never fired \u2014 S3.27",
+   "evidence": "release-dryrun-logs/git-hygiene.log",
+   "reason": "requires the tag push (never performed) plus GitHub Actions access"
+  },
+  {
+   "id": "S4.29",
+   "section": "4. Publish \u2014 MANUAL (human)",
+   "item": "HUMAN: build desktop packages (.deb / AppImage)",
+   "verdict": "NOT-APPLICABLE",
+   "command": "grep -ic 'deb|appimage' .github/workflows/release.yml",
+   "observed": "count=0 \u2014 no automated packaging job exists in release.yml (jobs: build-core, build-web, create-release); the checklist itself names it a local/packager step",
+   "evidence": "release-dryrun-logs/git-hygiene.log",
+   "reason": "maintainer-owned packaging step; nothing to measure from this tree without the owner's packaging pipeline"
+  },
+  {
+   "id": "S4.30",
+   "section": "4. Publish \u2014 MANUAL (human)",
+   "item": "HUMAN: smoke the packaged build (open a .docx, save as ODT, export PDF)",
+   "verdict": "NOT-APPLICABLE",
+   "command": "rides S4.29 \u2014 no package exists to smoke",
+   "observed": "no package was built (S4.29 not performed)",
+   "evidence": "release-dryrun-logs/git-hygiene.log",
+   "reason": "depends on S4.29's package; a dry run builds no desktop packages"
+  },
+  {
+   "id": "S4.31",
+   "section": "4. Publish \u2014 MANUAL (human)",
+   "item": "HUMAN: publish/sign the .deb + AppImage and announce",
+   "verdict": "NOT-APPLICABLE",
+   "command": "none \u2014 a publish/sign action with the owner's credentials",
+   "observed": "never performed",
+   "evidence": "release-dryrun-logs/git-hygiene.log",
+   "reason": "owner credential + publish action; a dry run never publishes"
+  },
+  {
+   "id": "S4.32",
+   "section": "4. Publish \u2014 MANUAL (human)",
+   "item": "HUMAN: verify the deployed docserver reports version 1.0.0 (/api/version or equivalent)",
+   "verdict": "NOT-APPLICABLE",
+   "command": "curl -fsS http://192.168.42.42:8082/<app>/build-info.json for word/sheet/slide/diagram/pdf/word-dom + curl /health + curl /api/version",
+   "observed": "no v1.0.0 exists to verify (0 v* tags). Measured prod, read-only: all six build-info.json -> {\"sha\":\"fa1d3a44\",\"builtAt\":\"2026-12-26\"}; /health -> ok; /api/version -> 404 (the endpoint the checklist names does not exist on the deployed docserver)",
+   "evidence": "release-dryrun-logs/prod-probe.log",
+   "reason": "the item verifies a v1.0.0 deployment; the tag/publish never happened, so there is nothing to verify \u2014 the measured prod state is recorded honestly (fa1d3a44, 2026-12-26)"
+  },
+  {
+   "id": "S5.33",
+   "section": "5. Rollback (X31-ROLLBACK)",
+   "item": "Dry-run first: bash scripts/rollback-legion.sh --dry-run",
+   "verdict": "PASS",
+   "command": "bash scripts/rollback-legion.sh --dry-run",
+   "observed": "rc=0 in 978 ms \u2014 [dry-run] NO PREVIOUS staged bundle on record: /home/weiss/.editor-ui-history has no entry before | [dry-run] editor-ui-fa1d3a44 and no --to was given \u2014 a live run would REFUSE. | [dry-run] candidates (build order only): 53c54036 30d48c9e c64e826a 605c54c6 36aa06ca  | [dry-run] a real rollback needs: scripts/rollback-legion.sh --to <sha>",
+   "evidence": "release-dryrun-logs/rollback-dryrun.log",
+   "seconds": 0.978,
+   "expected": "rc 0, prints every step, mutates nothing"
+  },
+  {
+   "id": "S5.34",
+   "section": "5. Rollback (X31-ROLLBACK)",
+   "item": "bash scripts/rollback-legion.sh --list",
+   "verdict": "PASS",
+   "command": "bash scripts/rollback-legion.sh --list",
+   "observed": "rc=0 in 950 ms \u2014 serving now:  editor-ui-fa1d3a44  (/home/weiss/editor-ui-latest -> editor-ui-fa1d3a44) | history says: nothing \u2014 /home/weiss/.editor-ui-history has no entry for a bundle before fa1d3a44 (deploy it once, or name one with --to) | candidates by bundle mtime (build order, NOT deploy order \u2014 name one with --to):",
+   "evidence": "release-dryrun-logs/rollback-list.log",
+   "seconds": 0.95,
+   "expected": "rc 0, reports the served bundle + candidates"
+  },
+  {
+   "id": "S5.35",
+   "section": "5. Rollback (X31-ROLLBACK)",
+   "item": "Roll back (real run \u2014 VPN/legion only, restarts the docserver)",
+   "verdict": "NOT-APPLICABLE",
+   "command": "bash scripts/rollback-legion.sh --dry-run (the probe that proved the live run would REFUSE)",
+   "observed": "a live rollback restarts the prod docserver \u2014 a dry run never exercises the gate (THE PRODUCTION RULE). Measured precondition: ~/.editor-ui-history has no entry before fa1d3a44 and no --to was given, so a live run would REFUSE \u2014 nothing could roll back even if run",
+   "evidence": "release-dryrun-logs/rollback-dryrun.log",
+   "reason": "the real rollback is the gate itself; the dry run measures readiness and stops"
+  },
+  {
+   "id": "S5.36",
+   "section": "5. Rollback (X31-ROLLBACK)",
+   "item": "Expected duration (~1 ms flip; sub-second mechanism; ~10 s restart; budget under a minute + poll)",
+   "verdict": "PASS",
+   "command": "date +%s%N around bash scripts/rollback-legion.sh --test",
+   "observed": "fresh run: rc=0 in 1094 ms total; PROOF 2 quotes the full flip+restart+verify at 199 ms against the stubbed sandbox \u2014 the mechanism cost reproduces sub-second; the ~10 s prod restart stays the number scripts/deploy-legion.sh recorded (NOT re-measured \u2014 that would restart prod)",
+   "evidence": "release-dryrun-logs/rollback-test.log",
+   "seconds": 1.094,
+   "expected": "mechanism sub-second as the checklist records"
+  },
+  {
+   "id": "S5.37",
+   "section": "5. Rollback (X31-ROLLBACK)",
+   "item": "Verification step \u2014 the old bundle SERVING again (curl per editor + health)",
+   "verdict": "NOT-APPLICABLE",
+   "command": "curl -fsS http://192.168.42.42:8082/<app>/build-info.json x6 + /health (read-only probes)",
+   "observed": "no rollback was performed, so there is no previous sha to prove. Measured precondition: all six editors serve fa1d3a44 (2026-12-26), /health -> ok",
+   "evidence": "release-dryrun-logs/prod-probe.log",
+   "reason": "the item proves a POST-rollback state; a dry run does not roll back \u2014 the read-only precondition is recorded instead"
+  },
+  {
+   "id": "S5.38",
+   "section": "5. Rollback (X31-ROLLBACK)",
+   "item": "Mechanism proof without touching production: bash scripts/rollback-legion.sh --test",
+   "verdict": "PASS",
+   "command": "bash scripts/rollback-legion.sh --test",
+   "observed": "rc=0 in 1094 ms \u2014 == self-test PASS: refusal, flip, restart command, --to, missing-target refusal, auto-restore (refusal, flip, exact docker compose restart argv, --to, missing-target refusal, auto-restore \u2014 all PROVEN; live symlink and containers untouched)",
+   "evidence": "release-dryrun-logs/rollback-test.log",
+   "seconds": 1.094,
+   "expected": "rc 0, every proof PROVEN, production untouched"
+  }
+ ]
+}

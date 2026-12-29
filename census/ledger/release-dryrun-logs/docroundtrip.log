@@ -1,0 +1,12 @@
+2026-12-29T12:03:04.152444Z  INFO success
+gate: docserver up on http://127.0.0.1:8804 (pid 1714867, ui /tmp/wo-docroundtrip.3vTlTf/editor-ui)
+gate: docserver doc new-1798545784806 created (pre-edit 1162 B)
+PASS docroundtrip: editor served by the docserver boots ?doc_id= to ready — ready
+PASS docroundtrip: engine opened the docserver bytes — 1 lines
+PASS docroundtrip: typed text into the docserver-backed document
+PASS docroundtrip: saveFile PUTs through the docserver (landed status)
+PASS docroundtrip: GET contents after save returns bytes — 1460 B
+PASS docroundtrip: saved bytes are a docx zip (PK…)
+PASS docroundtrip: saved docx DIFFERS from the pre-edit contents — the edit persisted — pre 1162 B → saved 1460 B
+PASS docroundtrip: no page errors
+docroundtrip: ROUND-TRIP PERSISTED
