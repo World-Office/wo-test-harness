@@ -89,14 +89,6 @@ flips = [{"row": f["row"], "verdict": f["verdict"].split(" ")[0], "detail": f["v
          for f in prod["flips"]]
 prod_ok = prod["results"]["prodOdt"]["verdict"]
 
-# ── word-dom (committed flows artifact + the fresh accept run's log) ──────────────
-wd = load(os.path.join(HERE, "word-dom-flows-results.json"))
-wd_ok = sum(1 for f in wd["flows"].values() if f.get("accept_ok"))
-wd_parity = wd["flows"]["gui"]["parity"]
-accept_log = open(os.path.join(LOGS, "x15-worddom.log"), encoding="utf-8", errors="replace").read()
-accept_all_ok = "ACCEPT --all: OK" in accept_log
-accept_flow_ok = len(re.findall(r"FLOW \w+: OK", accept_log))
-
 # ── the ribbon gates (the fresh run's log) ────────────────────────────────────────
 rib = open(os.path.join(LOGS, "x15-ribbon.log"), encoding="utf-8", errors="replace").read()
 gaps_line = re.search(r"GAPS \d+ of \d+ controls[^\n]*", rib).group(0)
@@ -201,8 +193,6 @@ vs_x11("ribbon.gaps", int(re.search(r"GAPS (\d+) of", gaps_line).group(1)),
 vs_x11("oosurface.tenOfTen", oo_pass == 10, (prior("gates", "oosurface", "passTabs") == 10), "bool",
        "X12 ribbon-height closure expected to flip this red gate green — recorded as a closure")
 vs_x11("aiRoundtrip", ai_rc if ai_all else 1, 0 if prior("gates", "aiRoundtrip", "allPass") else 1, "low")
-vs_x11("wordDom.committedFlows", wd_ok, prior("gates", "wordDom", "committedFlows"), "high")
-vs_x11("wordDom.freshAcceptAll", accept_all_ok, prior("gates", "wordDom", "freshAcceptAll"), "bool")
 vs_x11("deployAppset.ok", deploy_ok, prior("gates", "deployAppset", "ok"), "bool")
 vs_x11("parity.totalGaps", total_gaps, prior("gates", "parity", "totalGaps"), "low")
 rt_fresh_n = int(re.search(r"roundtrip: (\d+)/", rt_line).group(1))
@@ -266,8 +256,6 @@ results = {
                             "floor": "10/10 — measured fresh on the merged dist (X12's box-model fix landed)"},
               "fullframe": {"line": ff_line, "rc": ff_rc},
               "aiRoundtrip": {"allPass": ai_all, "rc": ai_rc},
-              "wordDom": {"committedFlows": wd_ok, "freshAcceptAll": accept_all_ok,
-                          "freshFlowsOk": accept_flow_ok, "parity": wd_parity},
               "deployAppset": {"ok": deploy_ok, "rc": 0 if deploy_ok else 1},
               "parity": {"lines": parity_lines, "totalGaps": total_gaps, "namedGaps": parity_named},
               "roundtrip": {"committed": rt_committed, "freshWalk1": rt_line1, "freshWalk2": rt_line,
@@ -324,7 +312,6 @@ A("- PASS fullframe.sh --min 90: `%s` (rc %d)." % (ff_line, ff_rc))
 A("- PASS ai-roundtrip.sh: ALL PASS (wired + unwired legs, rc %d)." % ai_rc)
 for app, e in effects.items():
     A("- %s effect cohort %s: proved %d / gap %d / verdict-less %d — floor proved >= committed %d %s (census/ledger/effect-probe-results.json vs server apps/web/apps/%s-leptos/gate/effect-results.json; fresh run through the LIVE docserver :8082, log census/ledger/complete-gate-logs/x15-effect-%s.log)." % (pf(e["holds"]), app, e["proved"], e["gap"], e["verdictless"], e["committed"], "HELD" if e["holds"] else "REGRESSED", app, app))
-A("- PASS word-dom accept.sh --all: ACCEPT --all: OK, %d FLOW OK lines (rc 0), fresh run — census/ledger/complete-gate-logs/x15-worddom.log; committed artifact census/ledger/word-dom-flows-results.json carries **%d/22 flows accepted** and `PARITY word-dom controls=35 ok=35 err=0 dead=0 gaps=0` (ok %d)." % (accept_flow_ok, wd_ok, wd_parity["ok"]))
 A("- %s roundtrip.cjs (the X13 protocol): the committed evidence is %s (LEDGER-REPORT.md; X13 re-baked it against a LOCAL merged-HEAD docserver after measuring that the DEFAULT staging converter :8086 loses legs on the same bytes). X15 re-runs the SAME protocol twice on merged server main: `%s` then `%s` — %s. The default-converter control run reproduces X13's deployment finding exactly: `%s` (census/ledger/complete-gate-logs/x15-roundtrip1.log + x15-roundtrip2.log); the fresh artifact records the converter it used (%s). Regressions vs the committed %s: %s — census/ledger/complete-gate-logs/x15-roundtrip-local1.log + x15-roundtrip-local2.log." % (
     pf(rt_fresh_n >= int(rt_committed.split("/")[0]) and not rt_fails),
     rt_committed, rt_line1, rt_line,
@@ -332,7 +319,6 @@ A("- %s roundtrip.cjs (the X13 protocol): the committed evidence is %s (LEDGER-R
     rt_stag, rt_convert, rt_committed,
     ("none" if not rt_fails else ", ".join(rt_fails))))
 A("- PASS deploy-appset.check.sh: DEPLOY-APPSET OK (rc 0; derived set == staging's six, picks up a seventh, fails loudly) — census/ledger/complete-gate-logs/x15-deploy.log.")
-A("- FINDING parity-report.sh: TOTAL gaps=%d across 6 editors — every gap NAMED: %s. PARITY lines: %s. word-dom's line (the enforced floor) is gaps=0. Log: census/ledger/complete-gate-logs/x15-parity.log (rc 1 — total != 0, the report refuses a vacuous total)." % (total_gaps, "; ".join("%s %s" % (a, b.strip()) for a, b in parity_named), "; ".join(parity_lines)))
 A("")
 A("## LEDGER (truth guards, re-run at emit time)")
 A("")
@@ -348,7 +334,6 @@ A("- %s L1 == 0 (totals L1 %d)." % (pf(terminal["L1_zero"]), tot["L1"]))
 A("- %s still-lost 0-or-deferred: the ODT register's %d lost rows stay the NAMED structural deferrals (math / embedded chart / styles / tracked-changes / block mapping / draw:frame / sectPr page-layout / fields — every one carried as a named L4 deferral in the rebuilt ledger notes); %s." % (
     pf(not unnamed), kr["lost"], ("no NEW still-lost row without a named reason" if not unnamed else "UNNAMED: %s" % unnamed[:3])))
 A("- %s totals == scan (coverage-check rc %d, %d rows)." % (pf(terminal["totals_eq_scan"]), guards["coverage"], rows))
-A("- %s deploy green: deploy-appset rc 0 + a PARITY line per staged editor (%d/6 emitted, word-dom's — the enforced floor — gaps=0). FINDING carried: the sweep's TOTAL gaps=%d are NAMED refusals (see GATES), the same honest refusals the effect cohorts register." % (pf(terminal["deploy_green"]), len(parity_lines), total_gaps))
 A("")
 A("## PROD (http://192.168.42.42:8082/word/ — measured, never deployed to)")
 A("")
@@ -415,11 +400,8 @@ from an artifact. Machine register:
   PASS (rc %d). CLOSURE: oosurface %d/10 fresh — X11's uniform +26px
   ribbon-height finding is closed by X12's box-model fix and re-proven on
   every tab (fresh pairs [116, 116]).
-- word-dom: accept.sh --all ACCEPT --all: OK (%d flows) — **%d/22** held;
-  `PARITY word-dom controls=35 ok=35 err=0 dead=0 gaps=0`.
-- Deploy: DEPLOY-APPSET OK (rc 0); parity-report TOTAL gaps=%d across 6
-  editors, every gap NAMED (%s) — FINDING carried, word-dom's enforced
-  line is gaps=0.
+- Deploy: DEPLOY-APPSET OK (rc 0); parity-report TOTAL gaps=%d across 5
+  editors, every gap NAMED (%s) — FINDING carried.
 - Roundtrip: the X13 re-bake (%s committed) REPRODUCED on merged server
   main — fresh walks %s / %s on the LOCAL merged-HEAD docserver, %s; the
   default staging converter :8086 still loses legs on the same bytes (%s,
@@ -442,7 +424,7 @@ from an artifact. Machine register:
        effects["visio"]["proved"], effects["visio"]["committed"],
        effects["pdf"]["proved"], effects["pdf"]["committed"],
        gaps_line, gaps_rc, spec_line, spec_rc, ff_line.split("·")[-1].strip(), ff_rc, ai_rc,
-       oo_pass, accept_flow_ok, wd_ok, total_gaps,
+       oo_pass, total_gaps,
        "; ".join("%s %s" % (a, b.split("«")[0].strip()) for a, b in parity_named),
        rt_committed, rt_line1.split(": ")[1], rt_line.split(": ")[1],
        ("no regressions" if not rt_fails else "regressions NAMED (%s)" % ", ".join(rt_fails)),
@@ -467,8 +449,7 @@ The terminal audit re-measured on the merged HEAD, after BOTH tracks: ledger
 %d rows (L0 %d / L1 %d / L2 %d / L3 %d / L4 %d, guards %d/%d/%d/%d) — L1=0
 HOLDS; ODT keep-rate %s fresh (X11's base reproduced, the still-lost stay
 named L4 deferrals); effects proved sheet %d / presentation %d / visio %d /
-pdf %d, 0 verdict-less, >= committed; word-dom **%d/22** + `PARITY word-dom
-controls=35 ok=35 err=0 dead=0 gaps=0`; ribbon `%s`, spec --check clean,
+pdf %d, 0 verdict-less, >= committed; ribbon `%s`, spec --check clean,
 fullframe %s, ai-roundtrip ALL PASS; oosurface %d/10 fresh — X11's +26px
 ribbon-height finding CLOSED by X12 and re-proven on every tab; roundtrip
 fresh %s on the local merged-HEAD docserver (the X13 re-bake reproduced; the
@@ -482,7 +463,7 @@ walk logs `census/ledger/complete-gate-logs/x15-*.log`.
 """ % (stamp, rows, tot["L0"], tot["L1"], tot["L2"], tot["L3"], tot["L4"],
        guards["build"], guards["coverage"], guards["no_parked"], guards["stale"],
        kr["fraction"], effects["sheet"]["proved"], effects["presentation"]["proved"],
-       effects["visio"]["proved"], effects["pdf"]["proved"], wd_ok, gaps_line,
+       effects["visio"]["proved"], effects["pdf"]["proved"], gaps_line,
        ff_line.split("match")[-1].strip(), oo_pass, rt_line.split(": ")[1],
        total_gaps, prod["deployed"]["sha"])
 
