@@ -23,26 +23,6 @@
 
 [advisories]
 ignore = [
-    # RUSTSEC-2026-0369 — ZipArchive::extract() applies Unix permissions
-    # through symlinks without confining the target (fixed >= 9.0.0).
-    # Premise (re-run): the harness never calls any zip extract path —
-    #   grep -rnE 'ZipArchive::extract|ZipStreamReader::extract|zip::read' conformance/src conformance/tests conformance-docx/src sheet-oracle --include='*.rs'
-    # returns nothing (measured 2026-12-29). Probe: scripts/audit-premises.sh P1.
-    # TIME-LIMITED (FINDING F1): vulnerable zip@2.6.1 is vendored from the
-    # server pin — drop this allow when the server moves past zip = "2".
-    "RUSTSEC-2026-0369",
-    # RUSTSEC-2026-0367 — insecure preservation of SUID/SGID bits during ZIP
-    # extraction (fixed >= 9.0.0). Same extract-family premise and probe P1.
-    # TIME-LIMITED (FINDING F1), as above.
-    "RUSTSEC-2026-0367",
-    # RUSTSEC-2026-0368 — ZipArchive::extract creates symlinks whose
-    # attacker-controlled targets escape the destination dir (fixed >= 9.0.0).
-    # Extract-family premise, probe P1. TIME-LIMITED (FINDING F1).
-    "RUSTSEC-2026-0368",
-    # RUSTSEC-2026-0429 — ZipArchive::extract aborts the process on a symlink
-    # entry with a large declared size (fixed >= 9.0.0). Extract-family
-    # premise, probe P1. TIME-LIMITED (FINDING F1).
-    "RUSTSEC-2026-0429",
     # RUSTSEC-2026-0548 — ZipStreamReader extracts entries under local-header
     # names that can differ from the central directory (fixed >= 9.0.5).
     # Extract-family premise, probe P1. TIME-LIMITED (FINDING F1).
