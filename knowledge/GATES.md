@@ -38,7 +38,59 @@ bash apps/web/apps/ribbon-leptos/gate/ai-roundtrip.sh   # expect: ALL PASS
 # 6. Rust unit/integration tests
 cargo test --workspace 2>&1 | tail          # plus, ribbon crate is NOT a root
 ( cd apps/web/apps/ribbon-leptos && cargo test --lib )   # workspace member — cd in!
+
+# 7. The shared CI gate — fmt + CI-exact clippy + the CI conclusion (X21)
+bash census/ledger/ci-gate.sh /home/weiss/git/World-Office/server
+#    expect: CI-GATE: PASS fmt=clean clippy=clean ci=success(run=<id>) repo=...
+#    (see "The shared CI gate" below — the red-CI incident is the reason)
 ```
+
+## The shared CI gate — census/ledger/ci-gate.sh (X21)
+
+**The incident it exists for:** GitHub CI was RED for the entire X1–X11
+completion block (2026-12-28). The root cause: NO af gate ran
+`cargo fmt --all --check` or the clippy with `-D warnings` — every gate ran
+`cargo test --lib`, which passes on unformatted, lint-broken code. The hand
+fix rewrote 242 files with fmt alone, and CI only went green at run
+52382879184, after a human spent an afternoon on what a 2-second local leg
+would have caught. Meanwhile the README pointed at a red CI badge — a false
+green locally and a red badge remotely, both unread. The rule (owner
+directive 2026-12-28): every task that touches Rust keeps
+`cargo fmt --all --check` and
+`cargo clippy --workspace --all-targets -- -D warnings` clean. DO NOT REGRESS
+IT.
+
+Command: `bash census/ledger/ci-gate.sh [/path/to/server-repo]` — path also
+via `$SERVER_REPO` (default `/home/weiss/git/World-Office/server`), wait
+window via `$CI_GATE_WAIT_SECS` (default 180). Three legs, in order, each
+failing NAMED (`CI-GATE: FAIL leg=FMT|CLIPPY|CI — …`) with one summary line
+on green:
+
+1. **FMT** — `cargo fmt --all --check` in the server repo. Measured: clean in
+   ~1.9 s on merged HEAD (2026-12-28). This is the leg the incident skipped:
+   242 files of formatting debt passed every `cargo test --lib` gate.
+2. **CLIPPY** — `cargo clippy --workspace --all-targets -- -D warnings`, the
+   CI-EXACT command, verbatim from `server/.github/workflows/ci.yml` (the
+   Clippy step). CI-exact matters: CI pins `dtolnay/rust-toolchain@nightly`
+   (floating, NEWEST nightly) while the local toolchain is pinned older
+   (measured: cargo/rustc 1.102.0-nightly, 2026-11-11/16), so locally-clean
+   does NOT prove CI-clean — `clippy::get_first` fired only in CI. Measured:
+   clean in ~56 s against a warm 16 GB `target/`.
+3. **CI** — `gh run list --workflow ci.yml --limit 1`; the conclusion must be
+   `success`. Green only since run 52382879184 (post-hand-fix). A run that is
+   still `in_progress` is NOT a conclusion, so the gate waits up to
+   `CI_GATE_WAIT_SECS` for the head run to conclude and, if it still hasn't,
+   judges the newest COMPLETED run instead (printed). It never treats
+   "still running" as green and any `failure` conclusion is a named FAIL.
+   CI durations measured 7m40s–23m33s (run list 2026-12-28), which is why the
+   wait window is bounded instead of unbounded.
+
+Proof it can fail (a gate that cannot fail is not a gate): the harness
+negative test (`~/.local/share/agentflow/campaigns/wo-ci-gate/gates/
+x21-negative-test.sh`) drops a deliberately unformatted scratch crate and the
+gate exits non-zero at leg FMT; a repo with no GitHub CI fails named at leg
+CI. Measured on merged HEAD 2026-12-28: newest completed run 52412095101
+success, head run 52423750782 in flight at write time, gate PASS.
 
 ## Truths a worker must not re-derive
 
