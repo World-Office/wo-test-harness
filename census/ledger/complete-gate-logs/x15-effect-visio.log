@@ -1,0 +1,251 @@
+== effect cohort visio (WO_DOCSERVER_URL=:8082) ==
+effect: docserver http://192.168.42.42:8082 health ok — the file-path controls drive the live server
+effect: wasm 917172 B
+effects: docserver http://192.168.42.42:8082 health ok — the file-path controls drive the live server
+PASS the app booted from the live docserver document (session set)
+PASS the edit is live in the engine (5 shapes, got 5)
+PASS one click saved through the live docserver (saveDocument ok — 2798 bytes → docserver document new-1798530916690)
+PASS the persisted bytes on the docserver are a vsdx zip (PK)
+PASS the persisted bytes differ from the boot snapshot (the edit was saved)
+PASS the reload re-opened the SAVED bytes off the docserver and the edit came back (5 shapes)
+DONE File:cmd-save → proved
+PASS the sample diagram is live (4 shapes)
+PASS the live docserver refuses the export honestly (exportSvg — convert: status UnsupportedFormat — Conversion from vsdx to svg is not supported)
+PASS the refusal quotes the server's actual answer (no vsdx→svg pair)
+PASS the engine is untouched by the refused export
+DONE View:cmd-export-svg → gap
+PASS the sample diagram is live (4 shapes)
+PASS the live docserver refuses the export honestly (exportPng — convert: status UnsupportedFormat — Conversion from vsdx to png is not supported)
+PASS the refusal quotes the server's actual answer (no vsdx→png pair)
+PASS the engine is untouched by the refused export
+DONE File:cmd-export-png → gap
+PASS the sample diagram is live (4 shapes)
+PASS nothing selected before the find
+PASS the plain click found the first label (find ok — found 1 match(es) for "Start" in 4 shape(s) across 1 page(s) — selecte)
+PASS the match selected (["1"])
+PASS no undo entry — selection is not a mutation
+PASS the search stays document-wide with a selection live (find ok — found 1 match(es) for "Start" in 4 shape(s) across 1 page(s))
+PASS the found shape is selected, not the pre-selected one
+PASS the engine is untouched by find
+DONE Edit:cmd-find → proved
+PASS the fixture carries four distinct fills (#34A853,#4285F4,#FBBC04,#EA4335)
+PASS the document-wide run reports its scope (formatDocument ok — formatted 4 shape(s) across 1 page(s): fill #4472c4 stroke #1f1f1f wid)
+PASS shape 1 carries the standard (fill #4472c4, stroke #1f1f1f)
+PASS shape 2 carries the standard (fill #4472c4, stroke #1f1f1f)
+PASS shape 3 carries the standard (fill #4472c4, stroke #1f1f1f)
+PASS shape 4 carries the standard (fill #4472c4, stroke #1f1f1f)
+PASS the format is undoable (one snapshot)
+PASS undo restores shape 1's own fill (#34A853)
+PASS undo restores shape 2's own fill (#4285F4)
+PASS undo restores shape 3's own fill (#FBBC04)
+PASS undo restores shape 4's own fill (#EA4335)
+PASS the document shape count is untouched
+DONE Edit:cmd-format → proved
+PASS the command bar starts shown
+PASS no no-toolbar class on the frame
+PASS the command bar computes visible
+PASS the ack names the hide (showToolbar ok — command bar hidden — click Always show toolbar again to bring i)
+PASS the chrome toolbar flag flipped false
+PASS the frame carries no-toolbar
+PASS the command bar computes display:none
+PASS the re-show ack names it (showToolbar ok — command bar shown — the toolbar is back)
+PASS the chrome toolbar flag is back true
+PASS no-toolbar is gone from the frame
+PASS the command bar computes visible again
+DONE View:cmd-show-toolbar → proved
+PASS the status line starts shown
+PASS no no-statusbar class on the frame
+PASS the status line computes visible
+PASS the ack names the hide (showStatusbar ok — status bar hidden — commands still report; the sentence is ju)
+PASS the chrome statusbar flag flipped false
+PASS the frame carries no-statusbar
+PASS the status line computes display:none
+PASS the hidden line still reported and the re-show ack names it (showStatusbar ok — status bar shown)
+PASS the chrome statusbar flag is back true
+PASS no-statusbar is gone from the frame
+PASS the status line computes visible again
+DONE View:cmd-show-statusbar → proved
+PASS the store starts wrapped (the React store default wordWrap = true)
+PASS the ack names the flip (toggleWordWrap ok — word wrap off — the Monaco code-editor surface is not mounte)
+PASS the ack names the unmounted surface the flag would wrap
+PASS the store wordWrap flag flipped false
+PASS the second click flips it back (toggleWordWrap ok — word wrap on — the Monaco code-editor surface is n)
+PASS the store wordWrap flag is back true
+PASS the document is untouched by the store flip
+PASS no undo entry — a store flip is not a document mutation
+DONE View:cmd-toggle-word-wrap → proved
+PASS the honest refusal names the unshipped plane (toggleEditorMode — editor mode — this port has no flowchart code-editor surface to toggle (the React)
+PASS the refusal names what IS here (the canvas editor is the only mode)
+PASS the engine is untouched by the refused command
+PASS no mode plane moved — the layout is untouched
+PASS no undo entry — the refusal is not a mutation
+DONE View:cmd-toggle-editor-mode → gap
+PASS the honest refusal names the absent surface (showLeftPanel — left panel — no left-panel surface exists in this port to show (the shapes palette l)
+PASS the refusal names where the surfaces actually live
+PASS the engine is untouched by the refused command
+PASS no undo entry — the refusal is not a mutation
+DONE View:cmd-show-left-panel → gap
+PASS the sample is live (4 shapes)
+PASS the fallback is honest ("newDocument — docserver unreachable (http://127.0.0.1:8709/api/documents/new: st")
+PASS one page (1)
+PASS the engine holds NO shapes (0)
+PASS the fresh document has no history
+PASS the blank diagram is unsaved (no docserver session)
+DONE File:cmd-new → proved
+PASS the blank diagram starts with 0 shapes
+PASS the engine holds 1 shape (1)
+PASS kind-named like the palette (Rectangle.1)
+PASS the palette footprint 2.5×1.2 in (2.5×1.2)
+PASS the page-center drop (4.25, 5.5)
+PASS the label travels with the shape ("Rectangle")
+PASS the palette fill (#4472c4)
+PASS the new shape is selected
+PASS the insert is undoable
+DONE Home:cmd-insert-rectangle → proved
+PASS the blank diagram starts with 0 shapes
+PASS the engine holds 1 shape (1)
+PASS kind-named like the palette (Process.1)
+PASS the palette footprint (2.5×1.2 in)
+PASS the label is the kind ("Process")
+PASS the palette fill (#4472c4)
+PASS the new shape is selected
+DONE Home:cmd-insert-process → proved
+PASS the blank diagram starts with 0 shapes
+PASS the engine holds 1 shape (1)
+PASS kind-named like the palette (Decision.1)
+PASS the palette footprint (2.5×1.2 in)
+PASS the label is the kind ("Decision")
+PASS the palette fill (#4472c4)
+PASS the new shape is selected
+DONE Home:cmd-insert-decision → proved
+PASS the blank diagram starts with 0 shapes
+PASS the engine holds 1 shape (1)
+PASS kind-named like the palette (Ellipse.1)
+PASS the palette footprint (2.5×1.2 in)
+PASS the label is the kind ("Ellipse")
+PASS the palette fill (#4472c4)
+PASS the new shape is selected
+DONE Home:cmd-insert-ellipse → proved
+PASS the empty selection is refused honestly ("duplicateShape — select exactly 1 shape to duplicate (0 sele")
+PASS the refused duplicate left the engine untouched
+PASS two inserts + the duplicate (3 shapes)
+PASS the copy name ("Rectangle.2 (copy)")
+PASS offset half a footprint right (5.5)
+PASS and half a footprint up (6.1)
+PASS the geometry and fill travel with the copy
+PASS the COPY is selected (like every insert)
+DONE Home:cmd-duplicate → proved
+PASS the empty selection is refused honestly ("moveShape — select a shape first — nothing is selected")
+PASS x moved +0.5 in (4.25 → 4.75)
+PASS y untouched (5.5)
+PASS nothing else moved
+PASS insert + move are both undoable
+DONE Home:cmd-move → proved
+PASS the empty selection is refused honestly ("deleteShape — select a shape first — nothing is selected")
+PASS the refused delete left the engine untouched
+PASS the anchor connector landed
+PASS one shape left (1)
+PASS shape 1 is missing from the engine
+PASS the glued connector went with its shape
+PASS the selection cleared
+DONE Home:cmd-delete → proved
+PASS the empty selection is refused honestly ("connectShapes — select exactly 2 shapes to connect (0 selected)")
+PASS one shape still refuses ("connectShapes — select exactly 2 shapes to connect (1 select")
+PASS nothing glued yet
+PASS the engine holds 1 connector (1)
+PASS the glue is 1→2 (1→2)
+PASS the edge lives on page 1
+PASS the doc arm counts it too
+DONE Home:cmd-connect → proved
+PASS nothing selected at boot
+PASS the engine selection holds 3 shapes (3)
+PASS the model-order ids (1,2,3)
+PASS each carries its full record
+PASS the document itself is untouched (3 shapes)
+DONE Home:cmd-select-all → proved
+PASS the setup selection is live
+PASS the engine selection is empty
+PASS the document is untouched (2 shapes)
+PASS clearing is not a mutation (no extra undo step)
+DONE Home:cmd-clear-selection → proved
+PASS the empty history refuses honestly ("undo — nothing to undo — the document has no earlier state")
+PASS the seed ellipse is in the engine
+PASS the shape is gone again (0 shapes)
+PASS undo is exhausted (0)
+PASS the undone state waits in redo (1)
+DONE Home:cmd-undo → proved
+PASS the undo landed (0 shapes)
+PASS the shape is back (1 shape(s))
+PASS the SAME shape returned (Ellipse.1)
+PASS redo is exhausted (0)
+PASS and the state is undoable again (1)
+DONE Home:cmd-redo → proved
+PASS the layout starts at zoom 100
+PASS the canvas starts at 816 px wide
+PASS zoom 150 in the layout (150)
+PASS the canvas really is 1224×1584 px (1224,1584)
+DONE View:cmd-zoom → proved
+PASS the layout starts at zoom 100
+PASS zoom 125 in the layout (125)
+PASS the canvas really is 1020×1320 px (1020,1320)
+DONE View:cmd-zoom-in → proved
+PASS zoom 75 in the layout (75)
+PASS the canvas really is 612×792 px (612,792)
+DONE View:cmd-zoom-out → proved
+PASS the engine zoom is the viewport fit (85 vs computed 85)
+PASS the canvas fits the window (694 px ≤ 1600)
+DONE View:cmd-fit-page → proved
+PASS the engine zoom is the width fit (176 vs computed 176)
+PASS the width fit is WIDER than the height fit on a portrait page (the height may overflow)
+PASS the canvas width followed (1436 px)
+DONE View:cmd-fit-width → proved
+PASS the minimap starts hidden
+PASS no minimap canvas in the DOM
+PASS the engine flag is shown
+PASS the minimap canvas is in the DOM
+PASS hidden again
+PASS the canvas is gone from the DOM
+DONE View:cmd-minimap → proved
+PASS snap starts off
+PASS the seed nudge leaves the shape OFF the grid (x 4.56)
+PASS the engine snap flag is on
+PASS the nudge landed ON the grid (x 5, not 5.06)
+PASS 5 is a multiple of 0.25 in
+DONE View:cmd-snap → proved
+PASS the theme starts light
+PASS no dark-canvas class on the body
+PASS the engine dark flag is true
+PASS the body carries dark-canvas
+PASS light again
+PASS the class is gone
+DONE View:cmd-theme → proved
+PASS the no-op cut is honest ("cut ok — nothing selected — the clipboard is unchanged")
+PASS the seed shape is in the engine
+PASS the shape is gone from the engine
+PASS the clipboard holds the cut shape (1)
+PASS the cut is undoable (insert + cut: 2)
+PASS the selection cleared
+DONE Edit:cmd-cut → proved
+PASS the clipboard holds the copy (1)
+PASS the document is untouched (still 1 shape)
+PASS copy pushed no undo step (insert only: 1)
+PASS the selection survives the copy
+DONE Edit:cmd-copy → proved
+PASS the clipboard holds the capture
+PASS the first paste re-inserted (2 shapes)
+PASS the copy name ("Rectangle.1 (copy)")
+PASS paste #1 walks +0.25 in down-right (4.5, 5.75)
+PASS the pasted copy is selected
+PASS the second paste adds another (3 shapes)
+PASS paste #2 walks +0.5 in (4.75, 6)
+PASS the offset walk advanced to 2
+DONE Edit:cmd-paste → proved
+PASS the seed label ("Rectangle") differs from the model name ("Rectangle.1")
+PASS the engine label now carries the model name ("Rectangle.1")
+PASS the relabel is undoable (insert + replace)
+PASS the second click relabels nothing (already named)
+PASS the document shape count is untouched
+DONE Edit:cmd-replace → proved
+effect-results: 31 proved, 4 gap of 35
+effect cohort: 209 asserts passed, 0 failed, 35 control(s)
+effect visio rc=0

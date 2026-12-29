@@ -1,0 +1,135 @@
+== word (leptos dist) ==
+word-leptos-depth: serving /home/weiss/git/World-Office/server/apps/web/apps/ribbon-leptos/dist at http://127.0.0.1:33201/
+PASS word-leptos-depth: mounted — #status "ready" + #toolbar, 11 ribbon tabs / 52 groups / 207 controls censused
+word-leptos-depth: 40/200 controls clicked, opened={"panel":6,"dialog":2}
+word-leptos-depth: 80/200 controls clicked, opened={"panel":15,"dialog":7}
+word-leptos-depth: 120/200 controls clicked, opened={"panel":29,"dialog":12}
+word-leptos-depth: 160/200 controls clicked, opened={"panel":53,"dialog":16}
+word-leptos-depth: 200/200 controls clicked, opened={"panel":73,"dialog":16}
+PASS word-leptos-depth: overlay-opened — 89 controls opened an overlay ({"panel":73,"dialog":16})
+PASS word-leptos-depth: file-menu-open — file panel=visible via real .wo-burger click (active tab after: tab-file); entries 3; React-era #file-menu span = display:none (compat stub, measured)
+PASS word-leptos-depth: dialogs-exercised>=5 — 14/16 distinct dialogs exercised via real ribbon clicks (min 5): dialog-paragraph, dialog-list, dialog-search, dialog-text-to-table, dialog-link, dialog-datetime, dialog-margins, dialog-size, dialog-columns, dialog-hyphenation, dialog-toc, dialog-bookmarks, dialog-caption, dialog-cros
+word-leptos-depth: artifact written to /home/weiss/.local/state/agentflow/campaigns/wo-v1-readiness/worktrees/X15-REEMIT/census/census-word-depth.json + /home/weiss/.local/state/agentflow/campaigns/wo-v1-readiness/worktrees/X15-REEMIT/census/census/census-word-depth.json — 4/4 checks ok, capturedAt 2026-12-29T07:42:06.868Z
+word rc=0
+== sheet (staged :8086/sheet/) ==
+[t=189.0s] toolbar + surface census (59 controls, 6 opened)
+[t=191.3s] file-menu open check (opened=true)
+  + file-menu/Download as...: pane dialogDepth=0 surface=pane:Download as controls=12 drill=[XLSX:real]
+  + file-menu/Export Wizard...: dialog dialogDepth=1 surface=dialog:Download as controls=5 drill=[✕:real]
+  + file-menu/Save Copy as...: pane dialogDepth=0 surface=pane:Save Copy as controls=11 drill=[XLSX:dom]
+  + file-menu/Save as...: pane dialogDepth=0 surface=pane:Download as controls=12 drill=[XLSX:real]
+  - file-menu/Export to PDF: none dialogDepth=0 (file-menu-panel:none)
+  + file-menu/Print with Preview: pane dialogDepth=0 surface=pane:Print Preview controls=4 drill=[Print:real]
+  + file-menu/Rename...: pane dialogDepth=0 surface=pane:Rename controls=3 drill=[Save:real]
+  + file-menu/Document Info...: pane dialogDepth=0 surface=pane:Document Info controls=0
+  + file-menu/Access Rights...: pane dialogDepth=0 surface=pane:Access Rights controls=2 drill=[Owner:real]
+  + file-menu/Version History...: pane dialogDepth=0 surface=pane:Version History controls=1 drill=[Close:dom]
+  + file-menu/Advanced Settings...: pane dialogDepth=0 surface=pane:Advanced Settings controls=5 drill=[EnglishDeutschFrançaisEs:miss]
+  + file-menu/Help...: pane dialogDepth=0 surface=pane:Help controls=0
+  - file-menu/External Help: none dialogDepth=0 (file-menu-panel:none)
+  + file-menu/Suggest Feature: pane dialogDepth=0 surface=pane:Suggest a Feature controls=3 drill=[Submit Feedback:real]
+  + file-menu/Create New: pane dialogDepth=0 surface=pane:Create New controls=4 drill=[📊Blank WorkbookEmpty sp:real]
+  + file-menu/Open Recent: pane dialogDepth=0 surface=pane:Recent Files controls=4 drill=[File1.xlsx:real]
+  + file-menu/Protect Document: pane dialogDepth=0 surface=pane:Protect Workbook controls=4 drill=[Apply:real]
+[t=203.3s] file-menu dialogs (15/17 exercised)
+census-react-sheet: mounted=true tabs=[File,Home,Formula] controls=59 opened=6 toggledOnly=4 kinds={"none":53,"menu":2,"widget":2,"panel":2} maxDialogDepth=1 maxOverlayDepth=1
+file-menu: opened=true trigger=file-tab-click:ok > rerender:keystroke#1 items=20 dialogsExercised=15/17 dialogsPainted=15 domDrilled=0 (gate >=5 exercised) maxDialogDepth=1
+  + toolbar:Home/Text Color: menu depth=1 dialog=0
+  + toolbar:Home/Fill Color: menu depth=1 dialog=0
+  + toolbar:Home/Find: widget depth=1 dialog=0
+  + toolbar:Home/Replace: widget depth=1 dialog=0
+  + left-menu/Search: panel depth=1 dialog=0
+  + left-menu/About: panel depth=1 dialog=0
+FINDING file-menu-render-bug: the File-tab click alone paints NOTHING (.se-file-menu-panel stayed display:none); the panel only renders on the next root re-render, which this census triggers with a real keystroke into the sheet (isModified flips). Viewport reads spreadsheetStore.isFileMenuOpen/activeFileMenuPanel without a mobx observer — the sheet twin of the documented word-editor File-menu bug. Every dialog pane below is censused through that side channel, one fresh page per entry, because no second re-render exists to paint a pane switch
+FINDING toggle-without-overlay: 4 controls flip their own active/pressed state but open nothing (left-menu/Comments, left-menu/Chat, left-menu/Spell Check, left-menu/Support) — the left-menu rail has no panels in this build (.se-about-menu-panel is bound in the same non-observer Viewport as the file menu)
+FINDING 49/59 controls open no overlay and expose no toggle state (direct-action or no-op — not decidable from the DOM): toolbar:Home/Cut, toolbar:Home/Copy, toolbar:Home/Paste, toolbar:Home/Format Painter, toolbar:Home/Bold, toolbar:Home/Italic, toolbar:Home/Underline, toolbar:Home/Strike, toolbar:Home/Increase Size, toolbar:Home/Decrease Size, toolbar:Home/Left, toolbar:Home/Center …
+!!! BROWSER DISCONNECTED
+artifact: /home/weiss/.local/state/agentflow/campaigns/wo-v1-readiness/worktrees/X15-REEMIT/census/census-sheet-depth.json ok=true (4/4 gate checks)
+sheet rc=0
+== slide (staged :8086/slide/) ==
+[t=4.2s] file-menu open check (opened=true)
+  + file-menu/Download as...: pane dialogDepth=0 surface=pane:Download as controls=12 drill=[PPTX:real]
+  + file-menu/Export Wizard...: dialog dialogDepth=1 surface=dialog:Download as controls=4 drill=[✕:real]
+  + file-menu/Save Copy as...: pane dialogDepth=0 surface=pane:Save Copy as controls=0
+  + file-menu/Save as...: pane dialogDepth=0 surface=pane:Download as controls=12 drill=[PPTX:real]
+  + file-menu/Print: pane dialogDepth=0 surface=pane:Print Preview controls=1 drill=[Close:dom]
+  + file-menu/Print with Preview: pane dialogDepth=0 surface=pane:Print Preview controls=1 drill=[Close:dom]
+  + file-menu/Rename...: pane dialogDepth=0 surface=pane:Rename controls=3 drill=[Save:real]
+  + file-menu/Document Info...: pane dialogDepth=0 surface=pane:Document Info controls=1 drill=[Close:real]
+  + file-menu/Access Rights...: pane dialogDepth=0 surface=pane:Access Rights controls=1 drill=[Close:dom]
+  + file-menu/Version History...: pane dialogDepth=0 surface=pane:Version History controls=1 drill=[Close:dom]
+  + file-menu/Advanced Settings...: pane dialogDepth=0 surface=pane:Advanced Settings controls=7 drill=[EnglishDeutschFrançaisEs:miss]
+  + file-menu/Help...: pane dialogDepth=0 surface=pane:Help controls=0
+  - file-menu/External Help: none dialogDepth=0 (file-menu-panel:none)
+  + file-menu/Suggest Feature: pane dialogDepth=0 surface=pane:Suggest a Feature controls=3 drill=[Submit Feedback:real]
+  + file-menu/Create New: pane dialogDepth=0 surface=pane:Create New controls=0
+  + file-menu/Open Recent: pane dialogDepth=0 surface=pane:Recent Files controls=4 drill=[Cancel:dom]
+[t=17.4s] file-menu dialogs (15/16 exercised)
+[t=165.1s] toolbar + surface census (63 controls, 8 opened)
+census-react-slide: mounted=true tabs=[File,Home,Transitions,Animation] controls=63 opened=8 toggledOnly=0 kinds={"panel":7,"none":55,"menu":1} maxDialogDepth=1 maxOverlayDepth=2
+file-menu: opened=true trigger=file-tab-click:ok > rerender:none items=19 dialogsExercised=15/16 dialogsPainted=15 domDrilled=0 (gate >=5 exercised) maxDialogDepth=1
+  + left-menu/Search: panel depth=1 dialog=0
+  + left-menu/Slides: panel depth=1 dialog=0
+  + left-menu/Comments: panel depth=1 dialog=0
+  + left-menu/Chat: panel depth=1 dialog=0
+  + left-menu/Support: panel depth=1 dialog=0
+  + left-menu/About: panel depth=1 dialog=0
+  + toolbar:Home/Color: menu depth=2 dialog=0
+  + toolbar:Home/Find: panel depth=1 dialog=0
+FINDING 55/63 controls open no overlay and expose no toggle state (direct-action or no-op — not decidable from the DOM): statusbar/Previous slide, statusbar/Next slide, statusbar/Slideshow, statusbar/Language, statusbar/Fit to page, statusbar/Fit to width, statusbar/Zoom Out, statusbar/Zoom In, toolbar:Home/Cut, toolbar:Home/Copy, toolbar:Home/Paste, toolbar:Home/Painter …
+FINDING bounded-walk: toolbar census stopped at 63 controls, tab Transitions, next control Morph — global budget
+PARTIAL toolbar census stopped at 63 controls, tab Transitions, next control Morph — global budget
+NOTE: the census completed its gate 4/4 but was bounded: 1 surface(s) not censused (named in budget.stoppedEarly)
+artifact: /home/weiss/.local/state/agentflow/campaigns/wo-v1-readiness/worktrees/X15-REEMIT/census/census-slide-depth.json + /home/weiss/.local/state/agentflow/campaigns/wo-v1-readiness/worktrees/X15-REEMIT/census/census/census-slide-depth.json ok=true (4/4 gate checks)
+slide rc=0
+== pdf (staged :8086/pdf/) ==
+[t=4.4s] file-menu open check (opened=true)
+  + file-menu/New...: pane dialogDepth=0 surface=pane:Create New controls=3 drill=[📄Blank PDFEmpty PDF doc:dom]
+  + file-menu/Download as...: pane dialogDepth=0 surface=pane:Download as controls=7 drill=[PDF:dom]
+  + file-menu/Export Wizard...: dialog dialogDepth=1 surface=dialog:Download as controls=2 drill=[✕:real]
+  + file-menu/Save Copy as...: pane dialogDepth=0 surface=pane:Save Copy as controls=3 drill=[Save Copy:dom]
+  + file-menu/Print: pane dialogDepth=0 surface=pane:Print Preview controls=0
+  + file-menu/Rename...: pane dialogDepth=0 surface=pane:Rename controls=3 drill=[Save:dom]
+  + file-menu/Document Info...: pane dialogDepth=0 surface=pane:Document Info controls=0
+  + file-menu/Advanced Settings...: pane dialogDepth=0 surface=pane:Advanced Settings controls=3 drill=[EnglishDeutschFrançaisEs:miss]
+  + file-menu/Help...: pane dialogDepth=0 surface=pane:Help controls=0
+[t=13.0s] file-menu dialogs (9/9 exercised)
+[t=58.6s] toolbar + surface census (43 controls, 9 opened)
+census-react-pdf: mounted=true tabs=[File,Home,Comment,View] controls=43 opened=9 toggledOnly=1 kinds={"panel":8,"none":34,"widget":1} maxDialogDepth=1 maxOverlayDepth=2
+file-menu: opened=true trigger=file-tab-click:ok > rerender:none items=11 dialogsExercised=9/9 dialogsPainted=9 domDrilled=0 (gate >=5 exercised) maxDialogDepth=1
+  + left-menu/Search: panel depth=1 dialog=0
+  + left-menu/Comments: panel depth=1 dialog=0
+  + left-menu/Chat: panel depth=1 dialog=0
+  + left-menu/Navigation: panel depth=1 dialog=0
+  + left-menu/Thumbnails: panel depth=1 dialog=0
+  + left-menu/Support: panel depth=1 dialog=0
+  + left-menu/About: panel depth=1 dialog=0
+  + toolbar:Home/Find: panel depth=2 dialog=0
+  + toolbar:Home/Replace: widget depth=1 dialog=0
+FINDING toggle-without-overlay: 1 controls flip their own active/pressed state but open nothing (statusbar/Hand Tool)
+FINDING 33/43 controls open no overlay and expose no toggle state (direct-action or no-op — not decidable from the DOM): statusbar/Previous page, statusbar/Next page, statusbar/Select Tool, statusbar/Fit to page, statusbar/Fit to width, statusbar/Zoom Out, statusbar/Zoom In, toolbar:Home/Go to first page, toolbar:Home/Go to previous page, toolbar:Home/Go to next page, toolbar:Home/Go to last page, toolbar:Home/Zoom level …
+artifact: /home/weiss/.local/state/agentflow/campaigns/wo-v1-readiness/worktrees/X15-REEMIT/census/census-pdf-depth.json + /home/weiss/.local/state/agentflow/campaigns/wo-v1-readiness/worktrees/X15-REEMIT/census/census/census-pdf-depth.json ok=true (4/4 gate checks)
+pdf rc=0
+== visio (staged :8086/diagram/index.html attempt) ==
+[t=132.1s] toolbar + surface census (19 controls, 3 opened)
+[t=134.7s] file-menu open check (opened=true)
+  + file-menu/New: pane dialogDepth=0 surface=pane:Create New controls=4 drill=[📄Blank DiagramEmpty dia:dom]
+  + file-menu/Download as...: pane dialogDepth=0 surface=pane:Download as controls=7 drill=[WO Flowchart:dom]
+  + file-menu/Export Wizard...: dialog dialogDepth=1 surface=dialog:Download as controls=4 drill=[✕:real]
+  + file-menu/Save Copy as...: pane dialogDepth=0 surface=pane:Save Copy as controls=3 drill=[Save Copy:dom]
+  + file-menu/Print: pane dialogDepth=0 surface=pane:Print Preview controls=0
+  + file-menu/Rename...: pane dialogDepth=0 surface=pane:Rename controls=3 drill=[Save:dom]
+  + file-menu/Document Info...: pane dialogDepth=0 surface=pane:Document Info controls=0
+  + file-menu/Advanced Settings...: pane dialogDepth=0 surface=pane:Advanced Settings controls=3 drill=[EnglishDeutschFrançaisEs:miss]
+  + file-menu/Help...: pane dialogDepth=0 surface=pane:Help controls=0
+[t=143.1s] file-menu dialogs (9/9 exercised)
+census-react-visio: mounted=true tabs=[File,View] controls=19 opened=3 toggledOnly=4 kinds={"none":16,"panel":3} maxDialogDepth=1 maxOverlayDepth=1
+file-menu: opened=true trigger=file-tab-click:ok > rerender:none items=11 dialogsExercised=9/9 dialogsPainted=9 domDrilled=0 (gate >=5 exercised) maxDialogDepth=1
+  + left-menu/Shapes: panel depth=1 dialog=0
+  + left-menu/Chat: panel depth=1 dialog=0
+  + left-menu/About: panel depth=1 dialog=0
+FINDING toggle-without-overlay: 4 controls flip their own active/pressed state but open nothing (left-menu/Pages, left-menu/Support, statusbar/Fit to page, statusbar/Fit to width)
+FINDING 12/19 controls open no overlay and expose no toggle state (direct-action or no-op — not decidable from the DOM): toolbar:View/Zoom, toolbar:View/Fit to Page, toolbar:View/Fit to Width, toolbar:View/Toggle Mode, toolbar:View/Interface Theme, toolbar:View/Toggle Minimap, toolbar:View/Toggle Word Wrap, statusbar/Previous page, statusbar/Next page, statusbar/List of pages, statusbar/Zoom Out, statusbar/Zoom In
+artifact: /home/weiss/.local/state/agentflow/campaigns/wo-v1-readiness/worktrees/X15-REEMIT/census/census-visio-depth.json ok=true (4/4 gate checks)
+visio rc=0
+== depth done ==

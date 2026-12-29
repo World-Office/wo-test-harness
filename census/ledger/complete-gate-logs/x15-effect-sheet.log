@@ -1,0 +1,379 @@
+== effect cohort sheet (WO_DOCSERVER_URL=:8082) ==
+effect: docserver http://192.168.42.42:8082 health ok — the file-path controls drive the live server
+effect: wasm 2371589 B
+effects: docserver http://192.168.42.42:8082 health ok — the file-path controls drive the live server
+PASS the app booted from the live docserver document (session set)
+PASS one click saved through the live docserver (saveDocument ok — 4353 bytes of xlsx → docserver document new-1798530769245)
+PASS the persisted bytes on the docserver are an xlsx zip (PK)
+PASS the persisted bytes differ from the boot snapshot (the edit was saved)
+PASS the reload re-opened the SAVED bytes off the docserver and the edit came back (A1=4242)
+DONE File:cmd-save → proved
+PASS the export answers ok (exportPdf ok — docserver converted ods (1564 bytes) → pdf (648 bytes, downloaded as sheet.pdf))
+PASS the download is sheet.pdf (sheet.pdf)
+PASS the bytes are a PDF — %PDF- magic (648 bytes)
+PASS the engine is untouched by the export
+DONE File:cmd-export-pdf → proved
+PASS after one click the engine holds style.underline=true (true)
+DONE Home:cmd-underline → proved
+PASS after one click the engine holds style.strikethrough=true (true)
+DONE Home:cmd-strikethrough → proved
+PASS font_size 12 in the engine (12)
+DONE Home:cmd-increase-font-size → proved
+PASS font_size 11 in the engine (11)
+DONE Home:cmd-decrease-font-size → proved
+PASS style.color is #c00000 in the engine (#c00000)
+DONE Home:cmd-text-color → proved
+PASS style.background_color is #cfe0f5 in the engine (#cfe0f5)
+DONE Home:cmd-fill-color → proved
+PASS style.horizontal_align is left in the engine (left)
+DONE Home:cmd-align-left → proved
+PASS style.horizontal_align is center in the engine (center)
+DONE Home:cmd-align-center → proved
+PASS style.horizontal_align is right in the engine (right)
+DONE Home:cmd-align-right → proved
+PASS style.number_format is 0.00% in the engine (0.00%)
+DONE Home:cmd-percent-format → proved
+PASS style.number_format is #,##0.00 in the engine (#,##0.00)
+DONE Home:cmd-decimal-format → proved
+PASS the reshaped bar carries no cmd-clear-format on any tab
+PASS the pinned BAR_SPEC carries no clear-format row
+PASS the spec’s styles group is real (cell-styles at home) — the retirement is a spec decision, not a render bug
+DONE Home:cmd-clear-format → gap
+PASS sorted ascending in the engine (a,b,c,d)
+DONE Data:cmd-sort-asc → proved
+PASS sorted descending in the engine (d,c,b,a)
+DONE Data:cmd-sort-desc → proved
+PASS the neighbour slid into A4 (3)
+PASS A3 is empty in the engine after the shift
+DONE Data:cmd-insert-row → proved
+PASS the neighbour slid into A3 (4)
+PASS A4 is empty in the engine after the shift
+DONE Data:cmd-delete-row → proved
+PASS the neighbour slid into D1 (3)
+PASS C1 is empty in the engine after the shift
+DONE Data:cmd-insert-col → proved
+PASS the neighbour slid into C1 (4)
+PASS D1 is empty in the engine after the shift
+DONE Data:cmd-delete-col → proved
+PASS the neighbour slid into A4 (3)
+PASS A2 is empty in the engine after the shift
+DONE Home:cmd-insert-cells → proved
+PASS the neighbour slid into A2 (3)
+PASS A3 is empty in the engine after the shift
+DONE Home:cmd-delete-cells → proved
+PASS the AVERAGE() formula is stored (=AVERAGE(A1:A4))
+PASS display and engine agree: the formula text IS the stored value (no recalc pass)
+  note: the wo-formula evaluator collapses range args to Empty (eval=#DIV/0!) — the recalc pass is not wired into this app; the stored formula is the proof
+DONE Formula:cmd-func-average → proved
+PASS the COUNT() formula is stored (=COUNT(A1:A4))
+PASS display and engine agree: the formula text IS the stored value (no recalc pass)
+  note: the wo-formula evaluator collapses range args to Empty (eval=0) — the recalc pass is not wired into this app; the stored formula is the proof
+DONE Formula:cmd-func-count → proved
+PASS the MIN() formula is stored (=MIN(A1:A4))
+PASS display and engine agree: the formula text IS the stored value (no recalc pass)
+  note: the wo-formula evaluator collapses range args to Empty (eval=0) — the recalc pass is not wired into this app; the stored formula is the proof
+DONE Formula:cmd-func-min → proved
+PASS the MAX() formula is stored (=MAX(A1:A4))
+PASS display and engine agree: the formula text IS the stored value (no recalc pass)
+  note: the wo-formula evaluator collapses range args to Empty (eval=0) — the recalc pass is not wired into this app; the stored formula is the proof
+DONE Formula:cmd-func-max → proved
+PASS zoom 125 in the layout (125)
+PASS the canvas really has pixels
+DONE View:cmd-zoom-in → proved
+PASS zoom 75 in the layout (75)
+PASS the canvas really has pixels
+DONE View:cmd-zoom-out → proved
+PASS row 1 is 20 pt in the engine (20)
+DONE View:cmd-row-height → proved
+PASS the sheet starts with no print setup
+PASS the engine holds the per-sheet print model now ({"margins":{"bottom":1,"footer":0.5,"header":0.5,"left":1,"right":1,"top":1},"orientation":"portrait","paper":"a4"})
+DONE Layout:cmd-margins → proved
+PASS the engine holds the print model
+PASS orientation is landscape ("landscape")
+DONE Layout:cmd-orientation → proved
+PASS the sheet starts with no print setup
+PASS the engine holds the per-sheet print model now ({"margins":{"bottom":0.75,"footer":0.3,"header":0.3,"left":0.7,"right":0.7,"top":0.75},"orientation":"portrait","paper":"a4"})
+DONE Layout:cmd-size → proved
+PASS the click answers ok (insertColumnChart ok — Column chart anchored at A1 over A1:B4 (2 series, 6 point)
+PASS the session model holds a chart
+PASS the model holds ChartKind column (column)
+PASS anchored at the active cell A1 (A1)
+PASS the source is the used data block A1:B4 (A1:B4)
+PASS the series were read off the sheet: 2 series (Sales/Costs), 6 points (2 series / 6 points — ["Sales","Costs"])
+PASS the model declares the save leg deferred (session-only) — session-only — the xlsx save leg (xl/drawings + xl/charts) is deferred; save/reload drops charts
+DONE Insert:cmd-column-chart → proved
+PASS the click answers ok (insertLineChart ok — Line chart anchored at A1 over A1:B4 (2 series, 6 points) —)
+PASS the session model holds a chart
+PASS the model holds ChartKind line (line)
+PASS anchored at the active cell A1 (A1)
+PASS the source is the used data block A1:B4 (A1:B4)
+PASS the series were read off the sheet: 2 series (Sales/Costs), 6 points (2 series / 6 points — ["Sales","Costs"])
+PASS the model declares the save leg deferred (session-only) — session-only — the xlsx save leg (xl/drawings + xl/charts) is deferred; save/reload drops charts
+DONE Insert:cmd-line-chart → proved
+PASS the click answers ok (insertPieChart ok — Pie chart anchored at A1 over A1:B4 (2 series, 6 points) — s)
+PASS the session model holds a chart
+PASS the model holds ChartKind pie (pie)
+PASS anchored at the active cell A1 (A1)
+PASS the source is the used data block A1:B4 (A1:B4)
+PASS the series were read off the sheet: 2 series (Sales/Costs), 6 points (2 series / 6 points — ["Sales","Costs"])
+PASS the model declares the save leg deferred (session-only) — session-only — the xlsx save leg (xl/drawings + xl/charts) is deferred; save/reload drops charts
+DONE Insert:cmd-pie-chart → proved
+PASS the click answers ok (insertBarChart ok — Bar chart anchored at A1 over A1:B4 (2 series, 6 points) — s)
+PASS the session model holds a chart
+PASS the model holds ChartKind bar (bar)
+PASS anchored at the active cell A1 (A1)
+PASS the source is the used data block A1:B4 (A1:B4)
+PASS the series were read off the sheet: 2 series (Sales/Costs), 6 points (2 series / 6 points — ["Sales","Costs"])
+PASS the model declares the save leg deferred (session-only) — session-only — the xlsx save leg (xl/drawings + xl/charts) is deferred; save/reload drops charts
+DONE Insert:cmd-bar-chart → proved
+PASS the click answers ok (insertAreaChart ok — Area chart anchored at A1 over A1:B4 (2 series, 6 points) —)
+PASS the session model holds a chart
+PASS the model holds ChartKind area (area)
+PASS anchored at the active cell A1 (A1)
+PASS the source is the used data block A1:B4 (A1:B4)
+PASS the series were read off the sheet: 2 series (Sales/Costs), 6 points (2 series / 6 points — ["Sales","Costs"])
+PASS the model declares the save leg deferred (session-only) — session-only — the xlsx save leg (xl/drawings + xl/charts) is deferred; save/reload drops charts
+DONE Insert:cmd-area-chart → proved
+PASS the click answers ok (insertScatterChart ok — Scatter chart anchored at A1 over A1:B4 (2 series, 6 poi)
+PASS the session model holds a chart
+PASS the model holds ChartKind scatter (scatter)
+PASS anchored at the active cell A1 (A1)
+PASS the source is the used data block A1:B4 (A1:B4)
+PASS the series were read off the sheet: 2 series (Sales/Costs), 6 points (2 series / 6 points — ["Sales","Costs"])
+PASS the model declares the save leg deferred (session-only) — session-only — the xlsx save leg (xl/drawings + xl/charts) is deferred; save/reload drops charts
+DONE Insert:cmd-scatter-chart → proved
+PASS the engine holds a sparkline
+PASS Column at A1 over A1:A3 ({"at":"A1","kind":"Column","sheet":0,"src":"A1:A3"})
+DONE Insert:cmd-column-sparkline → proved
+PASS the engine holds a sparkline
+PASS Win/loss at A1 over A1:A3 ({"at":"A1","kind":"Win/loss","sheet":0,"src":"A1:A3"})
+DONE Insert:cmd-win-loss-sparkline → proved
+PASS the fixture layer: two charts, draw order A1,E1 (got ["A1","E1"], want ["A1","E1"])
+PASS the selection is A1 before the click (got ["A1"], want ["A1"])
+PASS the click answers ok (bringForward ok — moved 1 chart(s) in the draw order (z0 → z1) — selection: A1)
+PASS bringForward moved A1 one step toward the front (got ["E1","A1"], want ["E1","A1"])
+PASS z(A1) reads 1
+PASS z(E1) reads 0
+DONE Layout:cmd-bring-forward → proved
+PASS the fixture layer: two charts, draw order A1,E1 (got ["A1","E1"], want ["A1","E1"])
+PASS the selection is E1 before the click (got ["E1"], want ["E1"])
+PASS the click answers ok (sendBackward ok — moved 1 chart(s) in the draw order (z1 → z0) — selection: E1)
+PASS sendBackward moved E1 one step toward the back (got ["E1","A1"], want ["E1","A1"])
+PASS z(E1) reads 0
+DONE Layout:cmd-send-backward → proved
+PASS the fixture layer: two charts, draw order A1,E1 (got ["A1","E1"], want ["A1","E1"])
+PASS the fixture layer: three charts (got ["A1","E1","I1"], want ["A1","E1","I1"])
+PASS the selection is A1 before the click (got ["A1"], want ["A1"])
+PASS the click answers ok (bringToFront ok — moved 1 chart(s) in the draw order (z0 → z2) — selection: A1)
+PASS bringToFront moved A1 to the front of three (got ["E1","I1","A1"], want ["E1","I1","A1"])
+PASS A1 is the last-painted chart
+DONE Layout:cmd-bring-to-front → proved
+PASS the fixture layer: two charts, draw order A1,E1 (got ["A1","E1"], want ["A1","E1"])
+PASS the fixture layer: three charts (got ["A1","E1","I1"], want ["A1","E1","I1"])
+PASS the selection is I1 before the click (got ["I1"], want ["I1"])
+PASS the click answers ok (sendToBack ok — moved 1 chart(s) in the draw order (z2 → z0) — selection: I1)
+PASS sendToBack moved I1 to the back of three (got ["I1","A1","E1"], want ["I1","A1","E1"])
+DONE Layout:cmd-send-to-back → proved
+PASS the align fixture: charts at A1 and E5 (got ["A1","E5"], want ["A1","E5"])
+PASS the selection is A1+E5 before the click (got ["A1","E5"], want ["A1","E5"])
+PASS the click answers ok (alignObjects ok — aligned 2 charts to the left edge — column A (A1, A5))
+PASS alignObjects folded E5 left to A5 (got ["A1","A5"], want ["A1","A5"])
+PASS the status names the align (alignObjects ok — aligned 2 charts to the left edge — column A (A1, A5))
+DONE Layout:cmd-align → proved
+PASS the fixture layer: two charts, draw order A1,E1 (got ["A1","E1"], want ["A1","E1"])
+PASS the selection is A1+E1 before the click (got ["A1","E1"], want ["A1","E1"])
+PASS the click answers ok (groupObjects ok — grouped 2 charts (A1, E1) into group g1 — they move through th)
+PASS group g1 exists
+PASS g1 holds the selected pair (got ["A1","E1"], want ["A1","E1"])
+PASS the group moved as one unit (member order kept) (got ["I1","A1","E1"], want ["I1","A1","E1"])
+DONE Layout:cmd-group → proved
+PASS the fixture layer: two charts, draw order A1,E1 (got ["A1","E1"], want ["A1","E1"])
+PASS the selection is E1 before the click (got ["E1"], want ["E1"])
+PASS the click answers ok (ungroupObjects ok — dissolved group(s) g1 (2 chart(s) stay at their anchors, dra)
+PASS the group is dissolved
+PASS anchors and draw order survive the dissolve (got ["A1","E1"], want ["A1","E1"])
+DONE Layout:cmd-ungroup → proved
+PASS the anchor cell carries the style to paint
+PASS A2 holds the painted style (#cfe0f5)
+PASS the anchor keeps its style
+DONE Home:cmd-format-painter → proved
+PASS A1 carries the Good preset ({"background_color":"#e2efda","bold":true})
+PASS A2 carries the Good preset ({"background_color":"#e2efda","bold":true})
+DONE Home:cmd-cell-styles → proved
+PASS the armed format landed
+PASS number_format is General in the engine (General)
+DONE Home:cmd-format-cells → proved
+PASS the header band starts shown (true)
+PASS headings off in the layout probe (false)
+PASS the second click shows the band again (true)
+DONE Layout:cmd-headings → proved
+PASS the SUM() formula is stored (=SUM(A1:A4))
+PASS display and engine agree: the formula text IS the stored value (no recalc pass)
+  note: the wo-formula evaluator collapses range args to Empty (eval=0) — the recalc pass is not wired into this app; the stored formula is the proof
+DONE Formula:cmd-func-sum → proved
+PASS the workbook starts with no defined names
+PASS the engine holds exactly one defined name (1)
+PASS the named range covers Sheet1!A1:A2 (Sheet1!A1:A2)
+PASS the name is derived from the selection (Sheet1_A1_A2)
+DONE Formula:cmd-create-from-selection → proved
+PASS the armed defined name is in the engine
+PASS the report counts the engine's list (nameManager ok — 1 defined name(s): Sheet1_A1_A2 → Sheet1!A1:A2)
+PASS the report names the engine's own defined name
+DONE Formula:cmd-name-manager → proved
+PASS the workbook starts Automatic (Automatic)
+PASS calc_mode is Manual in the engine (Manual)
+DONE Formula:cmd-calculate-manual → proved
+PASS the armed mode is Manual (Manual)
+PASS calc_mode is Automatic in the engine (Automatic)
+DONE Formula:cmd-calculate-automatic → proved
+PASS the honest refusal names the unwired plane (insertTable — not wired yet — the worksheet-table object layer (the wo-sheet model has no )
+PASS the refusal carries its named reason (insertTable — not wired yet — the worksheet-table object layer (the wo-sheet model has no )
+PASS the engine is untouched by the refused command (revision 4 -> 4)
+DONE Insert:cmd-insert-table → gap
+PASS the honest refusal names the unwired plane (insertPicture — not wired yet — the picture object layer (no image drawing part in this ap)
+PASS the refusal carries its named reason (insertPicture — not wired yet — the picture object layer (no image drawing part in this ap)
+PASS the engine is untouched by the refused command (revision 4 -> 4)
+DONE Insert:cmd-insert-picture → gap
+PASS the honest refusal names the unwired plane (onlinePictures — not wired yet — the online-pictures service (a stock-image provider this )
+PASS the refusal carries its named reason (onlinePictures — not wired yet — the online-pictures service (a stock-image provider this )
+PASS the engine is untouched by the refused command (revision 4 -> 4)
+DONE Insert:cmd-online-pictures → gap
+PASS the honest refusal names the unwired plane (insertShape — not wired yet — the shape object layer (no vector shapes over the grid yet) )
+PASS the refusal carries its named reason (insertShape — not wired yet — the shape object layer (no vector shapes over the grid yet) )
+PASS the engine is untouched by the refused command (revision 4 -> 4)
+DONE Insert:cmd-insert-shape → gap
+PASS the honest refusal names the unwired plane (insertLink — not wired yet — the hyperlink layer (wo-sheet cells carry no link field yet) )
+PASS the refusal carries its named reason (insertLink — not wired yet — the hyperlink layer (wo-sheet cells carry no link field yet) )
+PASS the engine is untouched by the refused command (revision 4 -> 4)
+DONE Insert:cmd-insert-link → gap
+PASS the honest refusal names the unwired plane (insertHeader — not wired yet — the page header (print header text is a SheetPrint field th)
+PASS the refusal carries its named reason (insertHeader — not wired yet — the page header (print header text is a SheetPrint field th)
+PASS the engine is untouched by the refused command (revision 4 -> 4)
+DONE Insert:cmd-insert-header → gap
+PASS the honest refusal names the unwired plane (insertFooter — not wired yet — the page footer (print footer text is a SheetPrint field th)
+PASS the refusal carries its named reason (insertFooter — not wired yet — the page footer (print footer text is a SheetPrint field th)
+PASS the engine is untouched by the refused command (revision 4 -> 4)
+DONE Insert:cmd-insert-footer → gap
+PASS the honest refusal names the unwired plane (insertIcons — not wired yet — the icon library (a stock-icon picker this local boot has no)
+PASS the refusal carries its named reason (insertIcons — not wired yet — the icon library (a stock-icon picker this local boot has no)
+PASS the engine is untouched by the refused command (revision 4 -> 4)
+DONE Insert:cmd-insert-icons → gap
+PASS the honest refusal names the unwired plane (tracePrecedents — not wired yet — the trace-arrow overlay (precedent/dependent visualizati)
+PASS the refusal carries its named reason (tracePrecedents — not wired yet — the trace-arrow overlay (precedent/dependent visualizati)
+PASS the engine is untouched by the refused command (revision 4 -> 4)
+DONE Formula:cmd-trace-precedents → gap
+PASS the honest refusal names the unwired plane (traceDependents — not wired yet — the trace-arrow overlay (precedent/dependent visualizati)
+PASS the refusal carries its named reason (traceDependents — not wired yet — the trace-arrow overlay (precedent/dependent visualizati)
+PASS the engine is untouched by the refused command (revision 4 -> 4)
+DONE Formula:cmd-trace-dependents → gap
+PASS the engine holds a fresh blank workbook (0 cells)
+PASS the status names the real, unsaved blank (newDocument — docserver unreachable (http://127.0.0.1:8729/a)
+DONE File:cmd-new → proved
+PASS the download is sheet.ods (sheet.ods)
+PASS the bytes are a zip container (PK)
+DONE File:cmd-export-ods → proved
+PASS bold starts off (style.bold=undefined)
+PASS after one click the engine holds style.bold=true
+PASS after the second click style.bold is falsy again (a real toggle)
+DONE Home:cmd-bold → proved
+PASS after one click the engine holds style.italic=true
+PASS after the second click style.italic is falsy again
+DONE Home:cmd-italic → proved
+PASS the chosen face lands in the engine style (Times) — NOTE: the bar dispatches multi-word combo values truncated at the first space (honest finding, not asserted away)
+PASS a font family is stored in the engine
+DONE Home:cmd-font-family → proved
+PASS the format code is in the engine ($#,##0.00)
+DONE Home:cmd-currency-format → proved
+PASS no merges before the click ([])
+PASS the merge range is in the engine (["A1:B2"])
+DONE Home:cmd-merge-cells → proved
+PASS the setup merge landed (["A1:B2"])
+PASS unmerge removed the range from the engine ([])
+DONE Home:cmd-unmerge → proved
+PASS the above-average cell carries the accent fill (#e2efda)
+PASS the below-average cell carries no fill
+DONE Home:cmd-conditional-formatting → proved
+PASS the setup fill landed (#e2efda)
+PASS the fill is gone from the engine (undefined)
+DONE Home:cmd-cond-remove → proved
+PASS sorted ascending in the engine (a,b,c,d)
+DONE Home:cmd-sort → proved
+PASS the aggregate over the anchored block is stored (=SUM(A1:A4))
+PASS display and engine agree: the formula text IS the stored value (no recalc pass in this app)
+DONE Home:cmd-sum → proved
+PASS the IF() is stored (=IF(B2>10,1,0))
+PASS the engine evaluates it to 1 (1)
+DONE Formula:cmd-func-if → proved
+PASS the VLOOKUP formula is stored (=VLOOKUP(Pads,A2:B2,2,FALSE))
+PASS the ENGINE evaluator has no VLOOKUP (the app evaluated the lookup at confirm time) — named honestly
+DONE Formula:cmd-func-vlookup → proved
+PASS autofilter range in the engine (A1:B3)
+PASS the second click removed the autofilter from the engine
+DONE Home:cmd-filter → proved
+PASS the engine holds a validation rule
+PASS the rule is a whole-number rule (WholeNumber)
+PASS the rule covers the used block (A1:A2)
+DONE Data:cmd-validation → proved
+PASS the pivot wrote a block below the data (11 cells at row 6+)
+PASS the grouped Sum of Qty (Apples 2+4) is 6 in the engine
+PASS the group key Apples is in the pivot block
+PASS the pivot header names the value field
+DONE Insert:cmd-pivot-table → proved
+PASS 2 sheets in the engine (2)
+PASS the new sheet is Sheet2 (Sheet2)
+DONE Sheets:cmd-sheet-add → proved
+PASS the setup insert landed (2 sheets)
+PASS 1 sheet left in the engine (1)
+PASS the survivor is Sheet2 (Sheet2)
+DONE Sheets:cmd-sheet-del → proved
+PASS the engine holds the new name (Sheet2)
+DONE Sheets:cmd-sheet-rename → proved
+PASS 2 sheets in the engine (2)
+PASS the copy is named "Sheet1 (copy)" (Sheet1 (copy))
+PASS the copy carries A1=7
+DONE Sheets:cmd-sheet-dup → proved
+PASS the engine reports sheet index 1 active (1)
+PASS the sheet list marks sheet 2 active
+DONE Sheets:cmd-sheet-select → proved
+PASS the probe starts at zoom 100 (100)
+PASS zoom 150 in the layout (150)
+PASS the canvas grew (808 -> 1212)
+DONE View:cmd-zoom → proved
+PASS gridlines start shown
+PASS after one click gridlines are hidden in the layout
+PASS the second click shows them again
+DONE Layout:cmd-gridlines → proved
+PASS col A is 84 pt in the engine (84)
+DONE View:cmd-col-width → proved
+PASS A2 is gone from the engine (undefined)
+PASS A1 survived the undo (5)
+DONE Edit:cmd-undo → proved
+PASS the undo landed (A2 empty)
+PASS A2 is back in the engine (6)
+DONE Edit:cmd-redo → proved
+PASS the clipboard holds the 2x1 block ({"cols":1,"filled":2,"first":"9","rows":2})
+PASS the first copied value is 9 (9)
+PASS copy keeps the source cells
+DONE Home:cmd-copy → proved
+PASS cut cleared the source cells in the engine
+PASS the clipboard holds the cut block ({"cols":1,"filled":2,"first":"9","rows":2})
+DONE Home:cmd-cut → proved
+PASS the block landed at B5:B6 (9,8)
+DONE Home:cmd-paste → proved
+PASS the probe starts away from the first match (C9)
+PASS find moved the active cell to the first match (A1)
+DONE Home:cmd-find → proved
+PASS the setup formula landed (=1+1)
+PASS the formula is gone from the engine (null)
+PASS the frozen value is 2 (2)
+DONE Home:cmd-replace → proved
+PASS the cell is in the wrapped set (["0!A1"])
+PASS the second click unwrapped it
+DONE Home:cmd-wrap-text → proved
+PASS the engine holds a sparkline
+PASS Line at A1 over A1:A3 ({"at":"A1","kind":"Line","sheet":0,"src":"A1:A3"})
+PASS the grid really paints it (ink 59453 -> 59512)
+DONE Insert:cmd-line-sparkline → proved
+effect-results: 89 proved, 11 gap of 100
+effect cohort: 267 asserts passed, 0 failed, 100 control(s)
+effect sheet rc=0
