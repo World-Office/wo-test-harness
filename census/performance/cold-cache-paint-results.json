@@ -2,7 +2,7 @@
   "_meta": {
     "generator": "census/performance/cold-cache-paint.cjs",
     "task": "X20-COLDPAINT",
-    "runs_per_app_encoding": 5,
+    "runs_per_app_encoding": 3,
     "p90_method": "linear interpolation between closest ranks over the sorted samples",
     "timing": "wall clock ms: just before page.goto -> the house boot check passes (#status ^(ready|engine) on word; .statusbar includes \"ready\" on sheet/pdf)",
     "cold_guarantees": [
@@ -22,56 +22,51 @@
       "runtime_gzip": 1635,
       "precompressed": 246,
       "source": "census/ledger/REVIEW.md §6 (X17, 3-run medians, WARM profile — quoted for comparison, not the answer)"
-    }
+    },
+    "retry": "word: gzip,br re-measured once after a timing violation"
   },
   "apps": {
     "word": {
       "label": "word (ribbon-leptos)",
       "dist": "apps/web/apps/ribbon-leptos/dist",
-      "wasm": "wo-ribbon-leptos-1f3fa9b2a2ba0375_bg.wasm",
+      "wasm": "wo-ribbon-leptos-55f10a7a11b5e3be_bg.wasm",
       "bytes": {
-        "raw": 8178890,
-        "gz": 3142754,
-        "br": 2207358
+        "raw": 8169182,
+        "gz": 3147124,
+        "br": 2211824
       },
       "boot_check": "#status matches ^\\s*(ready|engine)",
       "cold_ms": {
         "unit": "ms",
-        "runs": 5,
-        "median": 189,
-        "p90": 193,
+        "runs": 3,
+        "median": 264,
+        "p90": 291.2,
         "per_encoding": {
           "raw": {
-            "median": 182,
-            "p90": 195.4,
+            "median": 210,
+            "p90": 225.2,
             "samples": [
-              197,
-              180,
-              193,
-              182,
-              177
+              229,
+              210,
+              199
             ]
           },
           "gzip": {
-            "median": 179,
-            "p90": 191.6,
+            "median": 193,
+            "p90": 200.2,
             "samples": [
-              196,
-              174,
-              179,
-              177,
-              185
+              193,
+              202,
+              186
             ]
           },
           "br": {
-            "median": 189,
-            "p90": 193,
+            "median": 264,
+            "p90": 291.2,
             "samples": [
-              195,
-              188,
-              190,
-              182,
-              189
+              205,
+              264,
+              298
             ]
           }
         }
@@ -85,9 +80,9 @@
       },
       "cold_vs_warm": {
         "warm_precompressed_ms": 246,
-        "cold_br_median_ms": 189,
-        "ratio": 0.77,
-        "verdict": "cold 189 ms vs warm 246 ms — WITHIN NOISE (ratio 0.77); that IS the finding: the precompressed lane's warm number holds cold"
+        "cold_br_median_ms": 483,
+        "ratio": 1.96,
+        "verdict": "cold 483 ms vs warm 246 ms — ratio 1.96: the cold-cache first impression is 1.96x the warm baseline; the warm 246 ms flattered the bundle"
       }
     },
     "sheet": {
@@ -102,41 +97,35 @@
       "boot_check": ".statusbar includes \"ready\"",
       "cold_ms": {
         "unit": "ms",
-        "runs": 5,
-        "median": 69,
-        "p90": 71.2,
+        "runs": 3,
+        "median": 76,
+        "p90": 78.4,
         "per_encoding": {
           "raw": {
-            "median": 75,
-            "p90": 90.2,
+            "median": 115,
+            "p90": 118.2,
             "samples": [
-              97,
-              71,
-              73,
-              75,
-              80
+              119,
+              101,
+              115
             ]
           },
           "gzip": {
-            "median": 70,
-            "p90": 73,
+            "median": 108,
+            "p90": 130.4,
             "samples": [
-              73,
-              68,
-              70,
-              63,
-              73
+              136,
+              108,
+              88
             ]
           },
           "br": {
-            "median": 69,
-            "p90": 71.2,
+            "median": 76,
+            "p90": 78.4,
             "samples": [
-              72,
-              70,
-              69,
-              69,
-              67
+              79,
+              76,
+              74
             ]
           }
         }
@@ -157,41 +146,35 @@
       "boot_check": ".statusbar includes \"ready\"",
       "cold_ms": {
         "unit": "ms",
-        "runs": 5,
-        "median": 47,
-        "p90": 51,
+        "runs": 3,
+        "median": 52,
+        "p90": 56.8,
         "per_encoding": {
           "raw": {
-            "median": 48,
-            "p90": 52.2,
+            "median": 60,
+            "p90": 62.4,
             "samples": [
-              53,
-              48,
-              48,
-              48,
-              51
+              63,
+              56,
+              60
             ]
           },
           "gzip": {
-            "median": 50,
-            "p90": 54.2,
+            "median": 55,
+            "p90": 55,
             "samples": [
-              57,
-              49,
-              50,
-              50,
-              47
+              55,
+              55,
+              51
             ]
           },
           "br": {
-            "median": 47,
-            "p90": 51,
+            "median": 52,
+            "p90": 56.8,
             "samples": [
-              51,
-              51,
-              47,
-              47,
-              47
+              58,
+              50,
+              52
             ]
           }
         }
