@@ -454,3 +454,18 @@ Ledger 544 → **549 rows** (exactly the 5 security rows; L2 171 → 176, L1 sta
 source doc) + the build.py security-tier merge + the coverage-check security
 reconcile — a class that loses its row, a lost pin, a lost finding id or an
 L3/L4 drift now fails the guards by name.
+
+### Every allow-list entry gets a probe — the time-limited-waiver rule (X29-PREMISE, 2026-12-29)
+
+An allow entry in any `.cargo/audit.toml` is a **CONTROL, not a conclusion**:
+advisory ID + reason + a premise a reviewer can RE-RUN as a command + a probe
+that fails when the premise breaks. An allow without a re-runnable premise is
+a **TIME-LIMITED waiver** and must say so — it may not expire silently.
+Probe: `census/audit-allow-probes.sh` (A1 harness extract-family, A2 harness
+read-path, S1 server extract-family; built-in NEGATIVE tests on scratch copies
+with a deliberately added `extract()` call — 3/3 caught on the landing run;
+rc 0 / 1 broke / 2 cannot-start named). FINDING X29-F1: no server checkout in
+this workspace, so S1 stays a recorded finding until run where the server is
+checked out — the server's five extract-family allows stay time-limited
+waivers meanwhile. Full statement + measured run: GATES.md
+"Every allow-list entry gets a probe (X29-PREMISE)".

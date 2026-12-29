@@ -3048,3 +3048,62 @@ Measured on the landed state: ledger **549 rows** (L0 0 / L1 0 / L2 176 /
 L3 151 / L4 222, totals == scan), x27-check green (5 security rows, 549
 total), guards build / coverage-check / test-no-parked / stale-evidence all
 rc 0.
+
+## Every allow-list entry gets a probe — the time-limited-waiver rule (X29-PREMISE, 2026-12-29)
+
+THE RULE (the allow-list rule, restated as a standing gate): an entry in ANY
+`.cargo/audit.toml` `ignore` list is a **CONTROL, not a conclusion**. Every
+waiver carries the advisory ID, the reason, a premise a future reader can
+RE-RUN as a command, and — where a probe exists — a probe that FAILS when the
+premise breaks. An allow **without** a re-runnable premise is a **TIME-LIMITED
+waiver**: it must say so in its own comment, and it must not be able to expire
+silently. The day someone adds the call an allow premised away, the waiver is
+VOID — the probe below is what notices; nothing else in the tree does.
+
+The probe: **`census/audit-allow-probes.sh`** (bash, self-contained, no deps).
+It re-runs, verbatim, the grep each allow cites (probe rc: 0 holds / 1 broke /
+2 cannot-start, named):
+
+- **A1** — the harness extract-family allows (`RUSTSEC-2026-0369` / `-0367` /
+  `-0368` / `-0429` / `-0548` in the harness `.cargo/audit.toml`, measured 6
+  allow entries total via `grep -cE '^ +"RUSTSEC' .cargo/audit.toml`):
+  `grep -rnE 'ZipArchive::extract|ZipStreamReader::extract|zip::read'
+  conformance/src conformance/tests conformance-docx/src sheet-oracle
+  --include='*.rs'` must return nothing.
+- **A2** — the harness read-path allow (`RUSTSEC-2026-0545`, AES-auth; the
+  fixtures are write-only `zip::ZipWriter`): `grep -rnE 'ZipArchive|
+  by_name\(|by_index\('` over the same dirs must return nothing.
+- **S1** — the **server's** `.cargo/audit.toml` extract-family allows (the
+  X23 audit: `RUSTSEC-2026-0367/-0368/-0369/-0429/-0548`, the same family the
+  X28 disposition calls "grep-verified, no-extract premise"): the
+  `ZipArchive::extract|ZipStreamReader::extract` grep against the server tree
+  (`$WO_SERVER_DIR`, `../server`, or CI's `$GITHUB_WORKSPACE/server`,
+  conformance.yml:97) must return nothing.
+
+**Every probe carries a NEGATIVE test** (`NEG-A1` / `NEG-A2` / `NEG-S1`): the
+probe is re-run against a **scratch copy** of the scanned tree with a
+deliberately added `extract()`/read call and **must fail there** — a probe
+that cannot fail is not a probe. Measured on the landed state (the run log):
+`bash census/audit-allow-probes.sh` → rc 0, `A1 pass` (grep clean, 0 hits),
+`A2 pass` (grep clean, 0 hits), `S1: FINDING-recorded` (see below), **3/3
+negative tests caught the injected call** (scratch trees under mktemp,
+deleted on exit). Strict mode `X29_REQUIRE_SERVER=1` without a server checkout
+exits 2, named (the cannot-start rule).
+
+**FINDING X29-F1 (recorded, never skipped):** at landing time the server
+checkout is NOT present in this workspace (measured: `ls ../server` → "No such
+file or directory"; CI materializes it at `$GITHUB_WORKSPACE/server`) — so S1
+cannot be re-run in THIS checkout. The probe reports the named finding on
+stderr and stays green on the premises it CAN see (A1/A2 + the negatives);
+where the server tree exists it runs S1 for real. Until an S1 run on a server
+checkout re-verifies the premise, the server's five extract-family allows
+remain **TIME-LIMITED waivers** by the rule above — the premise was
+hand-verified 2026-12-29 across wo-docx-renderer, wo-epub and wo-docserver,
+but a hand verification is not a probe.
+
+Wiring: the probe is census-resident, so any audit leg re-runs it with
+`bash census/audit-allow-probes.sh`. The X28 probe
+`scripts/audit-premises.sh` (P1/P2/P3) stays wired into
+`scripts/dev-check.sh` [4/4] for the harness tree. Follow-up (outside this
+task's `census/` + `knowledge/` scope): add the census probe to dev-check's
+audit leg too, and to the CI job that checks out the server.
