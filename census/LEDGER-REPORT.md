@@ -629,3 +629,10 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 
 ## word-dom — 1 features (L0:0 L1:0 L3:0)
 - ✅ L2 **word-dom.flows.gate** [conformance] → WO: word-dom live gate flows (gate/common.sh → gate/<flow>.cjs, judged like gate/accept.sh)
+
+## security — 5 features (L0:0 L1:0 L3:0)
+- ✅ L2 **security.auth.required** [security-property] → WO: server auth/WOPI test pins (wo-docserver::auth_audit::p1_every_mutating_route_rejects_unauthenticated_request, wo-docserver::auth_audit::p1_login_rejects_invalid_credentials… +4 more; 28 lib tests in core/crates/wo-docserver/src/auth_audit.rs + 3 identity-service bin tests)
+- ✅ L2 **security.token.validation** [security-property] → WO: server auth/WOPI test pins (wo-docserver::auth_audit::p2_session_token_wrong_signature_is_rejected, wo-docserver::auth_audit::p2_session_token_tampered_payload_is_rejected… +10 more; 28 lib tests in core/crates/wo-docserver/src/auth_audit.rs + 3 identity-service bin tests)
+- ✅ L2 **security.wopi.locks** [security-property] → WO: server auth/WOPI test pins (wo-docserver::auth_audit::p3_conflicting_holder_cannot_lock_unlock_or_refresh, wo-docserver::auth_audit::p3_release_requires_the_holder_and_frees_the_file… +4 more; 28 lib tests in core/crates/wo-docserver/src/auth_audit.rs + 3 identity-service bin tests)
+- ✅ L2 **security.path.traversal** [security-property] → WO: server auth/WOPI test pins (wo-docserver::auth_audit::p4_dictionary_rejects_dotdot_traversal, wo-docserver::auth_audit::p4_dictionary_absolute_targets_are_contained_in_the_root… +2 more; 28 lib tests in core/crates/wo-docserver/src/auth_audit.rs + 3 identity-service bin tests)
+- ✅ L2 **security.identity.sessions** [security-property] → WO: server auth/WOPI test pins (oidc_mod::audit_session_tests::p5_login_registers_a_session_and_unknown_state_is_rejected, oidc_mod::audit_session_tests::p5_session_state_is_single_use… +1 more; 28 lib tests in core/crates/wo-docserver/src/auth_audit.rs + 3 identity-service bin tests)
