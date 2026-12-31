@@ -291,8 +291,8 @@
      "verdict": "proved"
     },
     "Animation:cmd-anim-pane": {
-     "effect": "GAP: anim-pane — no animation pane exists in this editor; the slide probe's animations_detail is the honest view of what the deck carries (the named refusal) — armed with a selected, animated shape, the probe asserts the honest refusal",
-     "verdict": "gap"
+     "effect": "armed with a selected shape carrying an entrance animation — one Pane click opens the side panel (.anim-pane in the DOM) titled with the slide it views, and the panel really lists the slide's animation record (the record's category and target shape are in the pane's text); a second click closes it; the engine's animation list is untouched throughout — the pane is a view, not a mutation",
+     "verdict": "proved"
     },
     "Animation:cmd-delay-select": {
      "effect": "entrance anchor — select value=0.25 — the animation record's delay is 0.25 s in the engine (was 0)",
@@ -399,8 +399,8 @@
      "verdict": "proved"
     },
     "Home:cmd-align-bottom": {
-     "effect": "GAP: alignBottom — same unwired bodyPr anchor plane (anchor=b) — the probe asserts the honest refusal and an untouched paragraph",
-     "verdict": "gap"
+     "effect": "text frame unanchored — one align-bottom click — the shape's bodyPr anchor is b in the engine, the canvas paints the text at the frame's bottom edge, and the anchor survives save/reload (anchor=\"b\" in the reloaded bytes)",
+     "verdict": "proved"
     },
     "Home:cmd-align-center": {
      "effect": "text box paragraph unaligned — one align-center click — the paragraph's alignment is Center in the engine",
@@ -411,16 +411,16 @@
      "verdict": "proved"
     },
     "Home:cmd-align-middle": {
-     "effect": "GAP: alignMiddle — same unwired bodyPr anchor plane (anchor=ctr lives on the typed body) — the probe asserts the honest refusal and an untouched paragraph",
-     "verdict": "gap"
+     "effect": "top-anchored frame — one align-middle click — the shape's bodyPr anchor is ctr in the engine (the canvas recenters) and the anchor survives save/reload (anchor=\"ctr\" in the reloaded bytes)",
+     "verdict": "proved"
     },
     "Home:cmd-align-right": {
      "effect": "text box paragraph unaligned — one align-right click — the paragraph's alignment is Right in the engine",
      "verdict": "proved"
     },
     "Home:cmd-align-top": {
-     "effect": "GAP: alignTop — vertical alignment is the bodyPr anchor on the typed slide text body this editor does not install (the named refusal) — the probe asserts the honest refusal and an untouched paragraph",
-     "verdict": "gap"
+     "effect": "text frame unanchored — one align-top click — the shape's bodyPr anchor is t in the engine, the canvas paints the text at the frame's top edge, and the anchor survives save/reload (the reloaded bytes carry anchor=\"t\")",
+     "verdict": "proved"
     },
     "Home:cmd-arrange": {
      "effect": "two shapes, the FIRST selected — one arrange click — the engine's shape Vec order swaps (the selection is brought forward one z-index)",
@@ -431,8 +431,8 @@
      "verdict": "proved"
     },
     "Home:cmd-bullets": {
-     "effect": "GAP: bulletList — bullets are a:buChar/buAutoNum on the typed slide text body, which this editor's flat TextBody does not install (the named refusal) — armed with a selected text box, the probe asserts the honest refusal and an untouched paragraph",
-     "verdict": "gap"
+     "effect": "text frame paragraphs bullet-less — one Bullets click — every paragraph carries a:buChar \"•\" in the engine, the canvas paints the bullet glyph in the frame's left gutter, the glyph survives save/reload (the reloaded bytes parse back buChar \"•\"), and one more click toggles it off",
+     "verdict": "proved"
     },
     "Home:cmd-clear-selection": {
      "effect": "shape 2 selected — one click — the engine selection is empty and the deck is untouched",
@@ -455,20 +455,20 @@
      "verdict": "proved"
     },
     "Home:cmd-distribute-h": {
-     "effect": "GAP: distributeHorizontally — distribution is a:pPr algn=\"dist\" on a paragraph box the flat slide text model does not carry (the named refusal) — the probe asserts the honest refusal and an untouched deck",
-     "verdict": "gap"
+     "effect": "three shapes placed unevenly (x 1/2.5/7 in) and multi-selected — one distribute-h click — the shapes' x positions sit at 1/4/7 in the engine (even gaps across the selection bounding box); a one-shape selection refuses honestly",
+     "verdict": "proved"
     },
     "Home:cmd-distribute-v": {
-     "effect": "GAP: distributeVertically — same unwired distribution plane (algn=\"dist\") — the probe asserts the honest refusal and an untouched deck",
-     "verdict": "gap"
+     "effect": "three shapes placed unevenly (y 1/2/5.6 in) and multi-selected — one distribute-v click — the shapes' y positions sit at 1/3.3/5.6 in the engine (even gaps across the selection bounding box)",
+     "verdict": "proved"
     },
     "Home:cmd-duplicate-slide": {
      "effect": "slide 1 (2 shapes) — one click — the engine holds 4 slides, the copy at index 1 with the same 2 shapes and current",
      "verdict": "proved"
     },
     "Home:cmd-find": {
-     "effect": "GAP: find — the bar's Find button is a one-shot dispatch and carries no term, and the bus refuses a value-less find (the named refusal); the deck-wide search itself is wired for a real value= — the probe asserts the honest refusal",
-     "verdict": "gap"
+     "effect": "two text frames carrying \"Text Box\", the term typed in the app's find bar — one Find click SELECTS the first hit (shape 2, the cursor probe names hit 1 of 2), the next click advances the cursor to shape 3 (hit 2 of 2) — the hits are really selected in the engine, never a silent no-op",
+     "verdict": "proved"
     },
     "Home:cmd-first-slide": {
      "effect": "viewing slide 3 with a selection — one click — deck.current is 0 and the selection is cleared",
@@ -491,8 +491,8 @@
      "verdict": "proved"
     },
     "Home:cmd-format-painter": {
-     "effect": "GAP: formatPainter — a paint needs a source-then-target two-click mode the one-shot bar dispatch has no lane for (the named refusal) — the probe asserts the honest refusal and an untouched deck",
-     "verdict": "gap"
+     "effect": "two-click paint — the painter click arms from the selected source (fill #4f81bd + ink #C00000 captured, the button visually armed), the canvas click on the target lands the bundle (fill + ink on shape 2, the mode disarms, one undo entry), one undo reverts the painted fill, and the second-click/Esc/empty-canvas lanes disarm untouched",
+     "verdict": "proved"
     },
     "Home:cmd-highlight": {
      "effect": "select value=#ffff00 on the armed run — the run's highlight is #FFFF00 in the engine (was null)",
@@ -535,8 +535,8 @@
      "verdict": "proved"
     },
     "Home:cmd-numbering": {
-     "effect": "GAP: orderedList — same unwired bullet/numbering plane as bullets (a:buAutoNum on the typed body this editor does not install) — the probe asserts the honest refusal and an untouched paragraph",
-     "verdict": "gap"
+     "effect": "text frame paragraphs un-numbered — one Numbering click — every paragraph carries a:buAutoNum arabicPeriod startAt 1 in the engine, the canvas paints the \"1.\" ordinal in the frame's left gutter, and the numbering survives save/reload (the reloaded bytes parse back buAutoNum)",
+     "verdict": "proved"
     },
     "Home:cmd-paste": {
      "effect": "copy anchor — one paste click — the engine slide holds 2 shapes, the fresh-id clone (#3) is the selection, and the clipboard still holds 1",
@@ -547,16 +547,16 @@
      "verdict": "proved"
     },
     "Home:cmd-quick-styles": {
-     "effect": "GAP: quickStyles — the style gallery presets effect/outline fields the shape model does not carry (fill only; the named refusal) — armed with a selected shape, the probe asserts the honest refusal and an untouched deck",
-     "verdict": "gap"
+     "effect": "plain shape selected — one Quick Styles click — the engine holds the gallery's subtle preset (a:effectLst outerShdw dx 38100 / dy 25400 / #7F7F7F in the shape's own effect field), the canvas paints the offset shadow strip, the cycle walks glow → reflection, the preset survives save/reload, and the cycle closes on none (the effect record cleared)",
+     "verdict": "proved"
     },
     "Home:cmd-redo": {
      "effect": "add-slide then undo — one redo click — the deck holds 2 slides again with the same added-slide id",
      "verdict": "proved"
     },
     "Home:cmd-replace": {
-     "effect": "GAP: replace — the bar's Replace button carries no term/with pair, and the bus refuses a value-less replace (the named refusal); the deck-wide rewrite itself is wired for a real value= — the probe asserts the honest refusal",
-     "verdict": "gap"
+     "effect": "two text frames carrying \"Text Box\", term \"text\" / with \"prose\" in the app's find bar — one Replace click rewrites every hit in the engine (both runs become \"prose Box\"), the find cursor drops with the text it pointed at, and the rewrite persists through save/reload (the reloaded bytes carry \"prose Box\")",
+     "verdict": "proved"
     },
     "Home:cmd-select-all": {
      "effect": "slide 1 (2 shapes) — one click — the engine selection holds both ids with their full records",
@@ -567,8 +567,8 @@
      "verdict": "proved"
     },
     "Home:cmd-start-slideshow": {
-     "effect": "GAP: start-slideshow — the player plane (full-screen staged advance driving transitions/animations) is not built in this editor (the named refusal) — the probe asserts the honest refusal and an untouched deck",
-     "verdict": "gap"
+     "effect": "the 3-slide fixture deck — one Start Slideshow click raises the full-screen player (.player, fixed inset-0 over the editor): the player probe reads active=true staged on slide 1 of 3 and the player canvas really painted the slide (non-black ink), one click on the surface stages slide 2 (probe: slide 2, still active), and Esc exits (active=false, the surface is gone, the editor lands on the slide the show stopped on)",
+     "verdict": "proved"
     },
     "Home:cmd-strikethrough": {
      "effect": "text box run selected — one strike click — the run's strikethrough flag is true in the engine",
@@ -631,8 +631,8 @@
      "verdict": "gap"
     },
     "Insert:cmd-insert-icons": {
-     "effect": "GAP: insert-icons — the icon library is a stocked external-service catalog this editor has no local copy of (the named refusal) — the probe asserts the honest refusal and an untouched empty slide",
-     "verdict": "gap"
+     "effect": "blank deck — one Icons click — the built-in catalog serves the insert: the engine holds a picture shape carrying the default icon's geometry (name \"Icon: star\", prst star5, a real code-native PNG, its catalog paths riding the shape) and it is selected with one undo entry; the catalog exposes >= 12 named icons",
+     "verdict": "proved"
     },
     "Insert:cmd-insert-link": {
      "effect": "GAP: insert-link — hyperlinks ride a slide relationship part (r:id on the run) and the presentation writer emits no relationship parts yet (the named refusal) — the probe asserts the honest refusal and an untouched empty slide",
@@ -763,12 +763,12 @@
      "verdict": "proved"
     },
     "Transitions:cmd-sound-none": {
-     "effect": "GAP: sound-none — the engine's SlideTransition is {effect, duration, advance_mode, advance_timing}: no sound field exists to clear (the named refusal) — armed with a live Fade transition the probe asserts the honest refusal and an untouched transition",
-     "verdict": "gap"
+     "effect": "armed with a live Fade transition carrying applause.wav (landed through the chooser's own Apply leg) — one No Sound click clears it (the slide probe's transition.sound reads null, the status names what it cleared); a second click on the now-silent slide honestly reports nothing to clear with the Fade untouched; the cleared state survives the app's save/reload round-trip — the next deck bytes carry no sound",
+     "verdict": "proved"
     },
     "Transitions:cmd-sound-select": {
-     "effect": "GAP: sound-select — same unwired sound plane (the transition model has no field to carry a sound; the named refusal) — armed with a live Fade transition the probe asserts the honest refusal and an untouched transition",
-     "verdict": "gap"
+     "effect": "armed with a live Fade transition — one Sound click opens the app's sound chooser panel (stocked-sound select + file-path box + Apply/Cancel in the DOM); picking a stocked sound (chime.wav) and Apply lands it on the slide's transition (the slide probe's transition.sound reads it back) and closes the chooser; reopening and typing a file path lands that too; both survive the app's save/reload round-trip — the sound is persisted in the deck bytes, not just view state",
+     "verdict": "proved"
     },
     "View:cmd-slide-list": {
      "effect": "one click hides the slide list (engine slide_list false, 0 thumbnails in the DOM), the second brings it back",
@@ -783,8 +783,8 @@
      "verdict": "proved"
     }
    },
-   "gap": 24,
-   "proved": 104
+   "gap": 8,
+   "proved": 120
   },
   "sheet": {
    "controls": 100,
@@ -886,12 +886,12 @@
      "verdict": "proved"
     },
     "Formula:cmd-trace-dependents": {
-     "effect": "GAP: not wired yet — the trace-arrow overlay (precedent/dependent visualization over the grid). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, asserts the honest refusal names the unwired plane, and asserts the engine is untouched (revision unchanged)",
-     "verdict": "gap"
+     "effect": "A1 read by A2 (=A1*2) and B1 (=A1+A2), active A1 — one click — the overlay holds 2 arrows from the dependent cells A2,B1 into A1 (render.trace kind dependents); a second click clears it",
+     "verdict": "proved"
     },
     "Formula:cmd-trace-precedents": {
-     "effect": "GAP: not wired yet — the trace-arrow overlay (precedent/dependent visualization over the grid). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, asserts the honest refusal names the unwired plane, and asserts the engine is untouched (revision unchanged)",
-     "verdict": "gap"
+     "effect": "A3 holds =A1+A2, active A3 — one click — the overlay holds 2 arrows from the precedent cells A1,A2 into A3 (render.trace kind precedents); a second click clears it (render.trace null)",
+     "verdict": "proved"
     },
     "Home:cmd-align-center": {
      "effect": "one click — cell A1 style.horizontal_align is center in the engine",
@@ -914,8 +914,8 @@
      "verdict": "proved"
     },
     "Home:cmd-clear-format": {
-     "effect": "GAP: the pinned-spec reshape (spreadsheet-ribbon.ts sha256 526c2823…) retired the clear-formatting control — the probe reads woProbe(\"bar\") and asserts no tab carries cmd-clear-format and BAR_SPEC has no clear-format row, i.e. no live command clears a cell’s style; the honest answer is the named absence",
-     "verdict": "gap"
+     "effect": "A1 armed 41.5 + bold + fill #cfe0f5 + 0.00% by three real clicks — one clear-format click — the value 41.5 SURVIVES and bold/fill/number_format are all back to the default look in the engine",
+     "verdict": "proved"
     },
     "Home:cmd-cond-remove": {
      "effect": "cond-format click then remove click — cell A4 background #e2efda is gone from the engine",
@@ -1046,12 +1046,12 @@
      "verdict": "proved"
     },
     "Insert:cmd-insert-footer": {
-     "effect": "GAP: not wired yet — the page footer (print footer text is a SheetPrint field this dialog-plane writes elsewhere). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, asserts the honest refusal names the unwired plane, and asserts the engine is untouched (revision unchanged)",
-     "verdict": "gap"
+     "effect": "one click opens the page-footer editor — \"Page 1 · Confidential\" typed and #hf-confirm applied — the sheet print model holds footer \"Page 1 · Confidential\" (woProbe(\"sheet\").footer) and it SURVIVES a save/reload round-trip through the app’s own xlsx bytes (<headerFooter>)",
+     "verdict": "proved"
     },
     "Insert:cmd-insert-header": {
-     "effect": "GAP: not wired yet — the page header (print header text is a SheetPrint field this dialog-plane writes elsewhere). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, asserts the honest refusal names the unwired plane, and asserts the engine is untouched (revision unchanged)",
-     "verdict": "gap"
+     "effect": "one click opens the page-header editor — \"Q3 Review\" typed and #hf-confirm applied — the sheet print model holds header \"Q3 Review\" (woProbe(\"sheet\").header) and it SURVIVES a save/reload round-trip through the app’s own xlsx bytes (<headerFooter>)",
+     "verdict": "proved"
     },
     "Insert:cmd-insert-icons": {
      "effect": "GAP: not wired yet — the icon library (a stock-icon picker this local boot has none of). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, asserts the honest refusal names the unwired plane, and asserts the engine is untouched (revision unchanged)",
@@ -1070,8 +1070,8 @@
      "verdict": "gap"
     },
     "Insert:cmd-insert-table": {
-     "effect": "GAP: not wired yet — the worksheet-table object layer (the wo-sheet model has no table object yet). The control renders at its spec tab per the ribbon contract; the probe drives it with a real data block armed, asserts the honest refusal names the unwired plane, and asserts the engine is untouched (revision unchanged)",
-     "verdict": "gap"
+     "effect": "A1:B3 = Item/Qty, Pads 4, Keys 2 — one click — woProbe(\"sheet\").tables holds exactly one worksheet table (Table1, id table1, range A1:B3, header row) and the covered cells report the table styling off the engine: A1/B1 bold on the #4472c4 header fill with #ffffff ink, the first body row plain, the second body row carrying the #eef3fb band; the data under the styling is untouched and the click is exactly one undo entry (the byte-snapshot undo path)",
+     "verdict": "proved"
     },
     "Insert:cmd-line-chart": {
      "effect": "A1:B4 = Sales 2,3,4 / Costs 1,5,2 — one click — the session model holds a Line chart (ChartKind \"line\", wo-chart serde) anchored at A1 over A1:B4: 2 series, 6 points; session-only, the xlsx drawing leg is declared deferred (the save/reload loss is host-test-pinned)",
@@ -1190,8 +1190,8 @@
      "verdict": "proved"
     }
    },
-   "gap": 11,
-   "proved": 89
+   "gap": 5,
+   "proved": 95
   },
   "visio": {
    "controls": 35,
@@ -1221,8 +1221,8 @@
      "verdict": "proved"
     },
     "File:cmd-export-png": {
-     "effect": "GAP (the server's own answer): the LIVE docserver has no vsdx→png conversion — POST /api/conversion/convert answers \"status UnsupportedFormat — Conversion from vsdx to png is not supported\", and no diagram render pipeline exists anywhere in the fleet to build one (the only vsdx targets the matrix has are identity flips — the x2t vsdm converter returns the bytes unchanged — and a JSON bridge dump, neither a real conversion); the probe drives the export through the live server, asserts that refusal and an untouched 4-shape sample",
-     "verdict": "gap"
+     "effect": "docserver-backed png export (CZ-5): one click on the File tab POSTs the app's canonical vsdx to the LIVE conversion endpoint — the matrix now carries a real vsdx→png pair, the server rasterizes the parsed shape tree and encodes a real PNG — and the app downloads the converted bytes; the probe asserts the browser's real download event (suggested name diagram.png), reads the downloaded file back (PNG signature + IHDR, the letter page raster at 96 dpi = 816×1056), and an untouched 4-shape engine",
+     "verdict": "proved"
     },
     "File:cmd-new": {
      "effect": "the 4-shape sample loaded — one click — the engine holds a fresh blank one-page diagram (0 shapes), honestly reported as a LOCAL unsaved blank",
@@ -1281,8 +1281,8 @@
      "verdict": "proved"
     },
     "View:cmd-export-svg": {
-     "effect": "GAP (the server's own answer): the LIVE docserver has no vsdx→svg conversion — POST /api/conversion/convert answers \"status UnsupportedFormat — Conversion from vsdx to svg is not supported\", and no diagram render pipeline exists anywhere in the fleet to build one (the only vsdx targets the matrix has are identity flips — the x2t vsdm converter returns the bytes unchanged — and a JSON bridge dump, neither a real conversion); the probe drives the export through the live server from the View tab (the X10-RIBBON re-home), asserts that refusal and an untouched 4-shape sample",
-     "verdict": "gap"
+     "effect": "docserver-backed svg export (CZ-5): one click on the View tab (the X10-RIBBON re-home) POSTs the app's canonical vsdx to the LIVE conversion endpoint — the matrix now carries a real vsdx→svg pair, the server renders the parsed shape tree to a standalone SVG — and the app downloads the converted bytes; the probe asserts the browser's real download event (suggested name diagram.svg), reads the downloaded file back (<svg with the xmlns, the silhouettes <rect, the connector ink <line, the fixture's \"Start\" label), and an untouched 4-shape engine",
+     "verdict": "proved"
     },
     "View:cmd-fit-page": {
      "effect": "zoom moved off the default first — one click — the layout zoom equals the min-of-fits the command computes and the canvas fits the window",
@@ -1317,8 +1317,8 @@
      "verdict": "proved"
     },
     "View:cmd-toggle-editor-mode": {
-     "effect": "GAP (the honest refusal): this port has no flowchart code-editor surface to toggle — the click answers \"toggleEditorMode — editor mode — this port has no flowchart code-editor surface to toggle (the React app's editor mode reveals a Monaco-based code editor over the flowchart; the canvas diagram editor is the only mode here)\", and the engine is untouched (no mode plane exists to flip)",
-     "verdict": "gap"
+     "effect": "one click — the canvas swaps for the generated OUTLINE surface: a read-only mono textarea (PZ-EDITOR-MODE's dependency-free v1 of the React app's editor-mode code surface — no Monaco, no new dependency) whose text is re-rendered from the LIVE document, one line per node (id/name + silhouette kind) and one per edge (from -> to): the seeded 2 nodes + 1 glued edge all appear by name, an edit made while the outline is up lands in it in place (never a stale snapshot), the second click restores the canvas, and the flips themselves move no document byte, push no undo entry and move no zoom (the probe's one undo entry is its own mid-edit insert)",
+     "verdict": "proved"
     },
     "View:cmd-toggle-word-wrap": {
      "effect": "one click — the store wordWrap flag flips true→false and back (read off woProbe bar chrome — the store flip is the whole effect, parity with the React app's own store-only setWordWrap), the ack names the unmounted Monaco code-editor surface the flag would wrap, and the document plus the undo stack are untouched (a store flip is not a document mutation)",
@@ -1337,8 +1337,8 @@
      "verdict": "proved"
     }
    },
-   "gap": 4,
-   "proved": 31
+   "gap": 1,
+   "proved": 34
   }
  },
  "ledger_features": {
@@ -1361,19 +1361,19 @@
    "file": "apps/web/apps/presentation-leptos/gate/effect-results.json",
    "generated_by": "gate/effect.sh — the presentation-leptos effect cohort (gate/effects.cjs)",
    "note": "presentation-leptos EFFECT results — one probe per command-bar control (the FULL command set the reshaped bar carries: the five scored spec tabs' 111 visible rows, the file/view survivor verbs, and home's arrange sibling). Each probe sets the state the control needs through window.woSetup (the app's own op paths), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (deck / slide / selection / shape:<id> / layout / render — theme, runs, paragraphs, animation records included). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist in this app (an external-service catalog, an unwired model plane, a docserver round-trip on the static gate) and the probe asserts the HONEST refusal instead, with its named reason in the effect text. With WO_DOCSERVER_URL set the file-path controls drive the LIVE docserver and are proved through the real round-trip.",
-   "sha256": "a7326fe8595b2467a9bca3eda2924dacbef210c51de8642fa69bfcd4fff9a155"
+   "sha256": "d2b7327748cc8aee7e3ec839793772800c3de55f04c58205965f1abc7d6de81d"
   },
   "sheet": {
    "file": "apps/web/apps/sheet-leptos/gate/effect-results.json",
    "generated_by": "gate/effect.sh — the sheet-leptos effect cohort (gate/effects.cjs)",
-   "note": "sheet-leptos EFFECT results — one probe per command-bar control of the reshaped bar's FULL command set (X8-RIBBON's pinned 78-control spec plus the survivor tabs). Each probe sets the state the control needs through window.woSetup (the app's own op path), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (model / sheet / selected / cell:<ref> / render / layout / charts / bar). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist in this app and the probe asserts the honest refusal instead (the six chart inserts are real session-held wo-chart models with the xlsx drawing leg DECLARED deferred — the save/reload loss is host-test-pinned; the seven arrange verbs are REAL since G-SHEET-ARRANGE: they move the sheet's chart-object layer (draw order = list order, read back through woProbe(\"charts\")); save/pdf need the docserver; the ten insert-plane/trace-arrow commands are UNWIRED — the bus refuses them by name and the probes assert that refusal over a real data block with the revision unchanged; Home:cmd-clear-format is the control the pinned-spec reshape RETIRED — its honest record is the asserted absence in woProbe(\"bar\") and BAR_SPEC). With WO_DOCSERVER_URL set the file-path controls drive the LIVE docserver — save is proved through the real save/reload round-trip, and the pdf export is proved by its RESULT: the app serialises the workbook to ODS (wo-sheet's own writer) and sends source_format=ods (xlsx→pdf has no chain), the server's chain finder (ods → wo-spreadsheet → pdf) answers, and the sheet.pdf download's bytes carry the %PDF- magic; without the URL they assert the honest refusal.",
-   "sha256": "0928cf06f00c3b93ee1421b4ea16432e20e0eb43302c01ec4e43f9e01c88c562"
+   "note": "sheet-leptos EFFECT results — one probe per command-bar control of the reshaped bar's FULL command set (X8-RIBBON's pinned 78-control spec plus the survivor tabs). Each probe sets the state the control needs through window.woSetup (the app's own op path), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (model / sheet / selected / cell:<ref> / render / layout / charts / bar). verdict \"proved\" = the effect was asserted in the engine; verdict \"gap\" = the control's effect does not exist in this app and the probe asserts the honest refusal instead (the six chart inserts are real session-held wo-chart models with the xlsx drawing leg DECLARED deferred — the save/reload loss is host-test-pinned; the seven arrange verbs are REAL since G-SHEET-ARRANGE: they move the sheet's chart-object layer (draw order = list order, read back through woProbe(\"charts\")); save/pdf need the docserver; Insert ▸ Table is REAL since PZ-SHEET-TABLE — the probe proves the worksheet-table object (woProbe(\"sheet\").tables) AND its painted header/band styling off the engine cells; the audit/meta plane (CZ-3) is REAL: the two trace commands read the engine's formula dependency graph and paint the arrows as a render overlay (woProbe(\"render\").trace, a second toggle clears it), clear-format resets the selection's style fields with the values untouched, and insert-header/footer land the page-print text in the sheet's print model, carried by the save bytes (<headerFooter>) — the probes prove a save/reload keeps it; the five remaining insert-plane commands are UNWIRED — the bus refuses them by name and the probes assert that refusal over a real data block with the revision unchanged). With WO_DOCSERVER_URL set the file-path controls drive the LIVE docserver (the gate boots the tree’s own wo-docserver when the environment names none — CZ-1’s local-server pattern) — save is proved through the real save/reload round-trip, and the pdf export is proved by its RESULT: the app serialises the workbook to ODS (wo-sheet's own writer) and sends source_format=ods (xlsx→pdf has no chain), the server's chain finder (ods → wo-spreadsheet → pdf) answers, and the sheet.pdf download's bytes carry the %PDF- magic; without the URL they assert the honest refusal.",
+   "sha256": "b10a03d1233cf3ecef3f9b88ad5e1bcb3f3ae14c2d2d02c7263c18bc0d00515a"
   },
   "visio": {
    "file": "apps/web/apps/visio-leptos/gate/effect-results.json",
    "generated_by": "gate/effect.sh — the visio-leptos effect cohort (gate/effects.cjs)",
-   "note": "visio-leptos EFFECT results — one probe per command-bar control (35 — the X10-RIBBON reshaped bar: the 30 measured controls plus the 5 new spec commands toggle-editor-mode / toggle-word-wrap / show-toolbar / show-statusbar / show-left-panel, and cmd-export-svg re-homed File → View with its honest UnsupportedFormat gap intact). Each probe sets the state the control needs through window.woSetup (the app's own op paths), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (doc / page / shape:<id> / selection / connectors / layout / render / bar). verdict \"proved\" = the effect was asserted in the engine (for the chrome Show toggles: in the DOM as well — the command bar / status line really hide and show); verdict \"gap\" = the control's effect does not exist in this app — the unshipped flowchart code-editor surface (editor mode), the absent left-panel surface, or the docserver's own UnsupportedFormat answer for the svg/png export round-trips — and the probe asserts the honest refusal and an untouched engine instead, with the named reason. With WO_DOCSERVER_URL set the save control drives the LIVE docserver (proved through the real save/reload round-trip) and the svg/png exports quote the server's own UnsupportedFormat answer (its /api/conversion/formats has no vsdx→svg or vsdx→png pair — E-SLIDE-VISIO re-measured live; the only vsdx targets the matrix has are identity flips, the x2t vsdm converter returns the bytes unchanged, and a JSON bridge dump, neither a real conversion, and no diagram render pipeline exists to build one); without the URL they assert the honest refusal.",
-   "sha256": "37e4a24ec7876588b78f9db548dc6241c513a79d2df483f85847d96e72e33ed2"
+   "note": "visio-leptos EFFECT results — one probe per command-bar control (35 — the X10-RIBBON reshaped bar: the 30 measured controls plus the 5 new spec commands toggle-editor-mode / toggle-word-wrap / show-toolbar / show-statusbar / show-left-panel, and cmd-export-svg re-homed File → View). Each probe sets the state the control needs through window.woSetup (the app's own op paths), drives the control through the REAL bus (a click / selectOption), and reads the RESULT out of the engine with window.woProbe (doc / page / shape:<id> / selection / connectors / layout / render / bar / editor). verdict \"proved\" = the effect was asserted in the engine (for the chrome Show toggles: in the DOM as well — the command bar / status line really hide and show; for editor mode: the generated outline textarea really replaces and restores the canvas, re-rendered from the live document on each flip); verdict \"gap\" = the control's effect does not exist in this app — the absent left-panel surface, or the docserver's own answer when a file verb needs one and none is wired — and the probe asserts the honest refusal and an untouched engine instead, with the named reason. With WO_DOCSERVER_URL set the save control drives the LIVE docserver (proved through the real save/reload round-trip) and the svg/png exports drive its LIVE vsdx→svg and vsdx→png conversion pairs (CZ-5 closed the export plane: the x2t diagram renderer turns the parsed shape tree into a standalone SVG / a real PNG server-side, the app downloads the converted bytes, and the probe asserts the browser's real download event and reads the file back — the SVG's own markup, the PNG's own container); without the URL they assert the honest refusal.",
+   "sha256": "6b016f42f428f2fb9b3a227e44b159d6bc386fa84db72b8147da35b76873e81d"
   }
  },
  "version": 1
