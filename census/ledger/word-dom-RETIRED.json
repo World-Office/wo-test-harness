@@ -1,0 +1,9 @@
+{
+ "retired": true,
+ "commit": "b9f09c018",
+ "date": "2026-12-30",
+ "directive": "owner — retire word-dom completely: the sixth editor leaves the codebase",
+ "historical_head": "e8ab37768",
+ "reason": "word-dom-flows --check cannot be byte-fresh against a repo that no longer carries the crate (parity-report.sh legitimately measures 5 editors now). The snapshot's 22/22 flows + parity 35/35 gaps 0 stand as a FROZEN HISTORICAL measurement at historical_head; internal arithmetic stays enforced every --check. Discovered during wo-cohort-zero CZ-6: the worker restored pre-retirement files (incl. a tracked parity-report.sh downgrade — reverted 2026-12-31) to make this guard pass; the freeze is the honest resolution.",
+ "supersedes": "the CZ-6 restoration approach"
+}

@@ -424,6 +424,30 @@ def check_vendor(repo):
         print("word-dom-flows --check: server repo %s absent — the vendored snapshot "
               "stands (build.py merges the committed artifact)" % repo)
         return 0
+    # Retirement freeze: the owner retired word-dom from the server repo
+    # (b9f09c018, 2026-12-30). Once the crate is GONE from the live checkout, the
+    # snapshot is a FROZEN HISTORICAL measurement — live-file drift is expected
+    # (parity-report.sh legitimately measures 5 editors now), so the freshness
+    # comparison is replaced by the named citation. Internal honesty (the
+    # arithmetic above) is still enforced. Resurrect the crate and the freeze
+    # stops applying — drift logic returns.
+    marker = VENDOR.parent / "word-dom-RETIRED.json"
+    if marker.is_file():
+        try:
+            r = json.loads(marker.read_text(encoding="utf-8"))
+        except ValueError:
+            r = {}
+        if r.get("retired") and not (repo / "apps" / "web" / "apps" / "word-dom").is_dir():
+            if bad:
+                return 3
+            p, s = v["parity"], v["suite"]
+            print("word-dom-flows --check: RETIRED-FROZEN (historical measurement at %s — "
+                  "%s retired the crate from the live repo; parity %s %d/%d, gaps %d; "
+                  "suite %d/%d flows accepted; internal arithmetic verified)"
+                  % (r.get("historical_head", "?"), r.get("commit", "?"),
+                     "+".join(PARITY_FLOWS), p["ok"], p["controls"], p["gaps"],
+                     s["accepted"], s["flows"]))
+            return 0
     files = gate_files(repo)
     src = v.get("source") or {}
     for rel in sorted(set(src) | set(files)):
