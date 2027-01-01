@@ -399,6 +399,206 @@ const PROBES = [
     survive: '(?=[\\s\\S]*"outline_level"\\s*:\\s*2)(?=[\\s\\S]*"italic"\\s*:\\s*true)',
     savedXml: 'text:outline-level',
   },
+
+  // ==== P4-L2-SWEEP (wo-parity-100 P4): the L2 tier's persistence, measured
+  // through THIS lane's full chain (editor model -> canonical ODT save ->
+  // odt->html -> html->docx -> fresh editor). Each probe names its ledger
+  // rows explicitly (`covers`) and drives the row's own affordance (or the
+  // same engine op the row dispatches — named per probe). A row lifts to L3
+  // ONLY where its marker survives; a probe that loses records the exact
+  // lost stage in ROUNDTRIP-GAPS.md and the row keeps L2 honestly.
+  {
+    // Ctrl+K — shortcuts.rs BINDINGS dispatches InsertHyperlink (the P2 wire):
+    // the combo opens the SAME link dialog the #insert-link button opens, the
+    // dialog fill + OK run the insert-hyperlink structure op.
+    key: 'ctrl-k-hyperlink',
+    covers: ['shortcut.inserthyperlink'],
+    tab: 'home',
+    // the re-select refocuses the canvas after the tab click — the binding
+    // lives on the editor's keydown, not the tab button's
+    clicks: [{ select: 'all' }, { press: 'Control+k' }, { fill: '#link-address', value: 'https://example.com/wo-rt-k' }, { click: '#dialog-ok' }],
+    ack: '^link ok \\(linked',
+    expect: '"hyperlink_rid"\\s*:\\s*"rId',
+    htmlExpect: '<a\\b|example\\.com',
+    survive: '"hyperlink_rid"\\s*:\\s*"rId|example\\.com',
+    savedXml: 'xlink:href',
+  },
+  {
+    // ctx.cut — the SHAPE/TEXT menu's Cut row: the engine cut op deletes the
+    // selection FIRST (the P1 wire; the clipboard write is the best-effort
+    // tail — its secure-context refusal is named in the ack). The persistence
+    // contract is the DELETION: the sentinel must be gone from the applied
+    // model AND still gone in the fresh editor's model.
+    key: 'ctx-cut',
+    covers: ['ctx.cut'],
+    tab: 'home',
+    clicks: [{ ctxOpen: true }, { ctxClick: 'cut' }],
+    ack: '^cut ok',
+    midExpect: 'sentinel',
+    notExpect: 'sentinel',
+    htmlNotExpect: 'sentinel',
+    notSurvive: 'sentinel',
+  },
+  {
+    // page.a4 + page.size — the Layout > Size menu: the two-step drive proves
+    // the STATE CHANGE (the A3 geometry written at the intermediate step, then
+    // the A4 geometry replaces it — notExpect the A3 numbers at the end). The
+    // editor model carries the size in raw_sect_pr; the canonical ODT save
+    // keeps it in styles.xml's page-layout (the odt->html decoder drops page
+    // geometry — the persisted-save-xml record is the honest twin, same as
+    // the odt lane's page.* survivors).
+    key: 'page-size-a4',
+    covers: ['page.a4', 'page.size'],
+    tab: 'layout',
+    clicks: [{ click: '#page-size' }, { click: '[data-size="A3"]' }, { click: '#page-size' }, { click: '[data-size="A4"]' }],
+    ack: '^pageSize ok \\(A4\\)',
+    midExpect: '16840',
+    midExpectStep: 1,
+    expect: 'w:w=.{0,2}11906',
+    notExpect: 'w:w=.{0,2}(16840|23820)',
+    survive: 'w:w=.{0,2}11906',
+    savedXml: 'fo:page-width="20\\.9903cm"',
+  },
+  {
+    // page.normal — OO Margins > Normal is the 1-inch all-around preset; the
+    // Layout > Margins panel drives the same engine op by value ("1 in").
+    // Two-step (0.5 in written at the intermediate step, then 1 in replaces
+    // it); the save keeps the margins in styles.xml's page-layout
+    // (persisted-save-xml twin).
+    key: 'margins-normal-1in',
+    covers: ['page.normal'],
+    tab: 'layout',
+    clicks: [{ click: '#page-margins' }, { click: '[data-margin="0.5 in"]' }, { click: '#page-margins' }, { click: '[data-margin="1 in"]' }],
+    midExpect: 'w:top=.{0,2}720',
+    midExpectStep: 1,
+    expect: 'w:top=.{0,2}1440',
+    notExpect: 'w:top=.{0,2}720',
+    survive: 'w:top=.{0,2}1440',
+    savedXml: 'fo:margin-top="2\\.5400cm"',
+  },
+  {
+    // insert.field + headerfooter.field — the Layout > Field control (the
+    // header/footer editing surface carries the same #insert-field): the
+    // typed instruction runs the insertField structure op. The model carries
+    // the field map; the marker contract is the field's instruction text
+    // (the same degradation-tolerant contract the insertPageNumber probe
+    // pins: the field's cached text must survive).
+    key: 'insert-field-date',
+    covers: ['insert.field', 'headerfooter.field'],
+    tab: 'layout',
+    clicks: [{ click: '#insert-field' }, { fill: '#field-value', value: 'DATE' }, { click: '#field-apply' }],
+    ack: '^insertField ok',
+    expect: '"Instruction"\\s*:\\s*"\\s*DATE|"cached_result"\\s*:\\s*"DATE',
+    htmlExpect: 'DATE|\\d{1,2}/\\d{1,2}/\\d{4}',
+    survive: 'DATE',
+    savedXml: ' DATE |DATE',
+  },
+  {
+    // shortcut.editredo + ctx.redo — the redo op (ENGINE_CTRL y; the ctx
+    // menu's Redo row dispatches the same engine op). The drive makes redo
+    // OBSERVABLE: bold applied, undone, REDONE (bold back), then strike +
+    // undo — the final state carries bold ONLY IF the redo actually
+    // re-applied it (a noop redo leaves bold absent). Marker: bold present,
+    // strikethrough absent — in the applied model AND the fresh model.
+    key: 'undo-redo-redo',
+    covers: ['shortcut.editredo', 'ctx.redo'],
+    tab: 'home',
+    // each key press is preceded by the canvas re-select: the preceding click
+    // leaves focus on the ribbon button, and the engine's keydown never sees
+    // the combo from there (measured — the final z must run in the editor)
+    clicks: [{ click: '#bold' }, { select: 'all' }, { press: 'Control+z' }, { press: 'Control+y' }, { click: '#strikethrough' }, { select: 'all' }, { press: 'Control+z' }],
+    midExpect: '"bold"\\s*:\\s*true',
+    expect: '(?=[\\s\\S]*"bold"\\s*:\\s*true)',
+    notExpect: '"strikethrough"\\s*:\\s*true',
+    survive: '(?=[\\s\\S]*"bold"\\s*:\\s*true)',
+    notSurvive: '"strikethrough"\\s*:\\s*true',
+    savedXml: 'fo:font-weight="bold"',
+  },
+  {
+    // references.bookmark — the References > Bookmark flow: #insert-bookmark
+    // opens the bookmarks panel, the name + Apply run the insert-bookmark
+    // structure op. The model carries bookmarks[]; the marker is the NAME.
+    key: 'bookmark-wortmark',
+    covers: ['references.bookmark'],
+    tab: 'references',
+    clicks: [{ click: '#insert-bookmark' }, { fill: '#link-value', value: 'wortmark' }, { click: '#link-apply' }],
+    ack: '^insertBookmark ok \\(bookmark',
+    expect: '"wortmark"',
+    htmlExpect: 'wortmark',
+    survive: 'wortmark',
+    savedXml: 'wortmark',
+  },
+  {
+    // references.add-text — References > Add text: seed a TOC (the panel's
+    // level picks + Apply), then the addTocText op appends the typed text as
+    // a TOC entry. The marker is the entry text in the TOC's cached result.
+    key: 'toc-add-text',
+    covers: ['references.add-text'],
+    tab: 'references',
+    clicks: [{ click: '#insert-toc' }, { click: '#toc-apply' }, { click: '#add-toc-text' }, { fill: '#toc-value', value: 'Appendix' }, { click: '#toc-apply' }],
+    ack: '^addTocText ok \\(added',
+    expect: '"Appendix"',
+    htmlExpect: 'Appendix',
+    survive: 'Appendix',
+    savedXml: 'Appendix',
+  },
+  {
+    // ctx.update-entire-table + ctx.update-table-of-contents — the updateToc
+    // engine op (the ctx menu's "Update table of contents" row dispatches the
+    // op the References > update-toc button runs). Seed: heading + a fresh
+    // TOC, then update; the marker is the TOC field's cached entry content
+    // (cached_result) the update writes.
+    key: 'update-toc-ribbon',
+    covers: ['ctx.update-entire-table', 'ctx.update-table-of-contents'],
+    tab: 'home',
+    clicks: [{ click: '#heading1' }, { click: '#tab-references' }, { click: '#insert-toc' }, { click: '#toc-apply' }, { click: '#update-toc' }],
+    ack: '^updateToc ok',
+    expect: '"cached_result"\\s*:\\s*"[^"]*sentinel',
+    htmlExpect: 'sentinel',
+    survive: '"cached_result"\\s*:\\s*"[^"]*sentinel',
+    savedXml: ' TOC ',
+  },
+  {
+    // formatting.multilevel-list — the Home > multilevel picker: the panel's
+    // level rows drive the engine list op (num_id + ilvl on the block — the
+    // list family the odt lane proves survives).
+    key: 'multilevel-level2',
+    covers: ['formatting.multilevel-list'],
+    tab: 'home',
+    clicks: [{ click: '#multilevel-list' }, { click: '.pt-btn.pt-level:has-text("Level 2")' }],
+    expect: '(?=[\\s\\S]*"num_id"\\s*:\\s*[1-9])(?=[\\s\\S]*"ilvl"\\s*:\\s*1)',
+    htmlExpect: 'text:list|<ol\\b|<ul\\b',
+    survive: '(?=[\\s\\S]*"num_id"\\s*:\\s*[1-9])(?=[\\s\\S]*"ilvl"\\s*:\\s*1)',
+    savedXml: 'text:list',
+  },
+  {
+    // ctx.text-direction — the TEXT menu's "Text direction" row (rtl): the
+    // model marker is the paragraph's bidi property. Where the canonical ODT
+    // save keeps the direction (styles/content) but the odt->html decoder
+    // drops it, the persisted-save-xml record is the honest twin.
+    key: 'ctx-text-direction-rtl',
+    covers: ['ctx.text-direction'],
+    tab: 'home',
+    clicks: [{ ctxOpen: true }, { ctxClick: 'setTextDirection:rtl' }],
+    expect: '"bidi"\\s*:\\s*true',
+    survive: '"bidi"\\s*:\\s*true',
+    savedXml: 'fo:text-direction="rtl"',
+  },
+  {
+    // ctx.horizontal — the TEXT menu's "Horizontal" row (ltr back): seeded
+    // with the rtl state, the ltr row clears bidi. The rtl state after the
+    // seed step is the midExpect; the honest end state is bidi absent (the
+    // default), carried through the chain.
+    key: 'ctx-horizontal-ltr',
+    covers: ['ctx.horizontal'],
+    tab: 'home',
+    clicks: [{ ctxOpen: true }, { ctxClick: 'setTextDirection:rtl' }, { ctxClick: 'setTextDirection:ltr' }],
+    midExpect: '"bidi"\\s*:\\s*true',
+    midExpectStep: 1,
+    notExpect: '"bidi"\\s*:\\s*true',
+    notSurvive: '"bidi"\\s*:\\s*true',
+    savedXml: 'fo:text-direction',
+  },
 ];
 
 /* Probes the retired React editor had that the Leptos editor CANNOT drive
@@ -416,9 +616,22 @@ function coverageMap() {
   const cov = new Map(); // probe key -> [feature ids]
   for (const p of PROBES) {
     const ids = [];
+    // P4-L2-SWEEP: a probe may name the ledger rows it measures EXPLICITLY
+    // (covers: ['ctx.cut', ...]) — the persistence-sweep rows whose act is
+    // proven by the acts lanes (wo-l2-term / wo-ctx2-wire) but whose
+    // save→reload survival is THIS lane's question. The covers list is the
+    // honest join: the probe drives the row's own affordance (or the same
+    // engine op the row dispatches — named in the probe's comment), and the
+    // L3 merge applies only where the probe SURVIVED.
+    for (const cid of p.covers || []) {
+      const f = ledger.features.find((f) => f.feature === cid);
+      if (f && !ids.includes(f.feature)) ids.push(f.feature);
+    }
     for (const f of ledger.features) {
       const m = (f.wo || {}).match;
-      if (m && (m === p.key || (p.also || []).includes(m))) ids.push(f.feature);
+      if (m && (m === p.key || (p.also || []).includes(m))) {
+        if (!ids.includes(f.feature)) ids.push(f.feature);
+      }
     }
     cov.set(p.key, ids);
   }
@@ -493,16 +706,67 @@ async function bootEditor(browser, base, seedB64, docId) {
   return { ctx, page, errors };
 }
 
-/* One probe step: click a real control / fill a dialog field / press a key. */
+/* One probe step: click a real control / fill a dialog field / press a key /
+ * drive a #ctx-menu row. The ctx steps are the P4-L2-SWEEP lane: the opener
+ * is the selection-preserving contextmenu EVENT dispatch (no mousedown — the
+ * wo-ctx-menus finding: a real right-click's mousedown collapses the
+ * selection before the menu opens), the row click is the menu's own button. */
 async function step(page, spec) {
   if (spec.select === 'all') {
     await selectAll(page);
   } else if (spec.click) {
-    await page.locator(spec.click).first().click({ timeout: 5000 });
+    // The ribbon ships hidden twins of some controls (panel + dialog DOM);
+    // the honest click is the twin the user can actually press — the first
+    // VISIBLE match (the walkers' clickId rule). Bounded: a control with no
+    // visible twin is a probe failure, never a silent skip.
+    const loc = page.locator(spec.click);
+    const n = Math.min(await loc.count(), 6);
+    let clicked = false;
+    let lastErr = null;
+    for (let i = 0; i < n; i++) {
+      const el = loc.nth(i);
+      if (!(await el.isVisible().catch(() => false))) continue;
+      try { await el.click({ timeout: 3500 }); clicked = true; break; }
+      catch (e) { lastErr = e; }
+    }
+    if (!clicked) throw new Error(`no visible twin for ${spec.click}` + (lastErr ? ` (${String(lastErr).split('\n')[0]})` : ''));
   } else if (spec.fill) {
     await page.locator(spec.fill).first().fill(spec.value, { timeout: 5000 });
   } else if (spec.press) {
     await page.keyboard.press(spec.press);
+  } else if (spec.ctxOpen || spec.ctxClick) {
+    const open = async () => {
+      await page.locator('.page canvas').first().evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        el.dispatchEvent(new MouseEvent('contextmenu', {
+          bubbles: true, cancelable: true,
+          clientX: r.left + 150, clientY: r.top + 230, button: 2,
+        }));
+      });
+      await page.waitForFunction(
+        () => !!document.getElementById('ctx-menu')?.classList.contains('open'),
+        null, { timeout: 5000 },
+      ).catch(() => {});
+    };
+    if (!(await page.evaluate(() => !!document.getElementById('ctx-menu')?.classList.contains('open')))) {
+      await open();
+    }
+    if (spec.ctxClick) {
+      const i = String(spec.ctxClick).indexOf(':');
+      const cmd = i < 0 ? spec.ctxClick : spec.ctxClick.slice(0, i);
+      const value = i < 0 ? null : spec.ctxClick.slice(i + 1);
+      const sel = '#ctx-menu button.ctx-item[data-ctx="' + cmd + '"]'
+        + (value ? '[data-value="' + value + '"]' : '');
+      const loc = page.locator(sel);
+      if (!(await loc.count())) throw new Error('ctx row missing: ' + spec.ctxClick);
+      await loc.first().click({ timeout: 5000 });
+      // the menu closes on dispatch; wait it out so the next step re-opens clean
+      await page.waitForFunction(
+        () => !document.getElementById('ctx-menu')?.classList.contains('open'),
+        null, { timeout: 5000 },
+      ).catch(() => {});
+      await page.waitForTimeout(350);
+    }
   } else if (!spec.select) {
     throw new Error(`unusable step ${JSON.stringify(spec)}`);
   }
@@ -628,8 +892,34 @@ async function runProbe(browser, base, seedB64, probe, runTag) {
       // the preparation step's marker is checked on the model RIGHT AFTER the
       // first click — before the second step legitimately removes it. Bounded
       // poll on the engine's own serialization (the dispatch is async under
-      // the parallel pool; a fixed sleep raced it, measured).
-      if (i === 0 && probe.midExpect) {
+      // the parallel pool; a fixed sleep raced it, measured). P4-L2-SWEEP:
+      // `midExpectStep` pins the poll to an explicit step index (the two-step
+      // preset probes check the INTERMEDIATE state — the A3 write between the
+      // A3 pick and the A4 pick — so a double noop can never pose as a state
+      // change), and `midChecks` polls several steps (the redo probe must see
+      // the intermediate states bold -> undone -> REDONE, which is the only
+      // honest proof a redo re-applied the mutation).
+      const midCheck = (probe.midChecks || []).find((c) => c.step === i);
+      if (probe.midChecks && midCheck) {
+        const midOk = await page.waitForFunction(
+          (re, nre, scope) => {
+            const m = window.woProbe ? window.woProbe('model') : '';
+            const j = scope === 'blocks' ? m.indexOf('"numbering"') : -1;
+            const s = j >= 0 ? m.slice(0, j) : m;
+            return (!re || new RegExp(re).test(s)) && (!nre || !new RegExp(nre).test(s));
+          },
+          midCheck.expect || null, midCheck.notExpect || null, probe.scope, { timeout: 6000 },
+        ).then(() => true).catch(() => false);
+        if (!midOk) {
+          const st = await page.textContent('#status');
+          out.phase = 'apply';
+          out.detail = `preparation step did not apply (${RUN_TAG}): midChecks step ${i} (expect /${midCheck.expect || '-'}/ notExpect /${midCheck.notExpect || '-'}/) never matched the model (status: "${String(st).trim()}")`;
+          out.ms = Date.now() - t0;
+          await a.ctx.close();
+          return out;
+        }
+      }
+      if (probe.midExpect && i === (probe.midExpectStep || 0)) {
         const midOk = await page.waitForFunction(
           (re, scope) => {
             const m = window.woProbe ? window.woProbe('model') : '';
@@ -642,7 +932,7 @@ async function runProbe(browser, base, seedB64, probe, runTag) {
         if (!midOk) {
           const st = await page.textContent('#status');
           out.phase = 'apply';
-          out.detail = `preparation step did not apply (${RUN_TAG}): midExpect /${probe.midExpect}/ never matched the model after the first click (status: "${String(st).trim()}")`;
+          out.detail = `preparation step did not apply (${RUN_TAG}): midExpect /${probe.midExpect}/ never matched the model after click ${i + 1} (status: "${String(st).trim()}")`;
           out.ms = Date.now() - t0;
           await a.ctx.close();
           return out;
@@ -665,7 +955,7 @@ async function runProbe(browser, base, seedB64, probe, runTag) {
     // the final model legitimately LACKS the mid marker for outdent/clear/relevel.)
     if (probe.expect && !(new RegExp(probe.expect)).test(model1)) {
       out.phase = 'apply';
-      out.detail = `mutation did not take effect (${RUN_TAG}): expect /${probe.expect}/ missing from the applied model JSON`;
+      out.detail = `mutation did not take effect (${RUN_TAG}): expect /${probe.expect}/ missing from the applied model JSON (status: "${String(status).trim()}")`;
       out.ms = Date.now() - t0;
       await a.ctx.close();
       return out;

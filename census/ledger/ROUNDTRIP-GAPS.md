@@ -1,14 +1,14 @@
 # LEDGER2-ROUNDTRIP: persistence gaps
 
-Generated: 2027-01-01T11:19:18.216Z (leptos roundtrip 2027-01-01)
-Conversion endpoint: `http://127.0.0.1:8983/api/conversion/convert` (odt -> html -> docx)
-Editor: `/home/weiss/.local/state/agentflow/campaigns/wo-parity-100/worktrees/P2/apps/web/apps/ribbon-leptos/dist` — the LEPTOS/wasm editor (trunk dist, served statically,
+Generated: 2027-01-01T11:45:43.955Z (leptos roundtrip 2027-01-01)
+Conversion endpoint: `http://192.168.42.42:8086/api/conversion/convert` (odt -> html -> docx)
+Editor: `/home/weiss/git/World-Office/server/apps/web/apps/ribbon-leptos/dist` — the LEPTOS/wasm editor (trunk dist, served statically,
 booted with `?doc_id=` and the docclient fetch stubbed; mutations applied by
 clicking the REAL ribbon controls; serialization = `woProbe("model")`; the save =
 `#file-save` (saveFile -> ODT bytes captured from the stubbed PUT). This probe was
 PORTED from the retired React editor (contentEditable + flat-HTML serialization),
 which no longer exists — see the header of roundtrip.cjs.
-Probed: 28 document-level commands (27 command probes + 1 direct converter case) — survived: 28, lost: 0
+Probed: 40 document-level commands (39 command probes + 1 direct converter case) — survived: 35, lost: 5
 
 A feature reaches **L3 (persists)** only when its mutation marker is present
 in the editor serialization *and* still present after booting a fresh editor
@@ -19,6 +19,42 @@ in the saved package, the probe records `persisted-save-xml` and names the gap.
 ## Known endpoint deviations
 
 Payloads are converted verbatim — any converter regression fails loudly.
+
+## Non-surviving commands (exact lost stage + attribute)
+
+### bookmark-wortmark — ledger features: references.bookmark
+
+- **Lost at stage:** `survive`
+- **Lost attribute:** leptos roundtrip 2027-01-01: lost on editor->ODT save->odt->html->docx->fresh editor: htmlExpect /wortmark/ missing from the converter html; survive /wortmark/ missing from the fresh model
+- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
+- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"alternate_content":null,"bold":false,"bookmark":{"Start":{"id":"1","name":"wortmark"}},"color":null,"comment_anchor":null,"double_`
+- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"alternate_content":null,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":nul`
+
+### ctx-text-direction-rtl — ledger features: ctx.text-direction
+
+- **Lost at stage:** `survive`
+- **Lost attribute:** leptos roundtrip 2027-01-01: lost on editor->ODT save->odt->html->docx->fresh editor: survive /"bidi"\s*:\s*true/ missing from the fresh model
+- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
+- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"alternate_content":null,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":nul`
+- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"alternate_content":null,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":nul`
+
+### multilevel-level2 — ledger features: formatting.multilevel-list
+
+- **Lost at stage:** `apply`
+- **Lost attribute:** mutation did not take effect (leptos roundtrip 2027-01-01): expect /(?=[\s\S]*"num_id"\s*:\s*[1-9])(?=[\s\S]*"ilvl"\s*:\s*1)/ missing from the applied model JSON (status: "multilevelList failed — the paragraph is not a list")
+- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"alternate_content":null,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":nul`
+
+### page-size-a4 — ledger features: page.a4, page.size
+
+- **Lost at stage:** `apply`
+- **Lost attribute:** mutation did not take effect (leptos roundtrip 2027-01-01): expect /w:w=.{0,2}11906/ missing from the applied model JSON (status: "pageSize ok (A4)")
+- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"alternate_content":null,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":nul`
+
+### undo-redo-redo — ledger features: shortcut.editredo, ctx.redo
+
+- **Lost at stage:** `apply`
+- **Lost attribute:** expected absence violated (leptos roundtrip 2027-01-01): notExpect /"strikethrough"\s*:\s*true/ still present in the applied model
+- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"alternate_content":null,"bold":true,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null`
 
 ## Probes not re-measured on the Leptos editor (stale pre-Leptos evidence)
 
@@ -56,7 +92,6 @@ dialog-only, or state toggles with no serialized marker).
 - `formatting.decrement-font-size-ctrl` (wo.match `font-size`) — lost attribute: none serialized (no marker contract)
 - `formatting.highlight-color` (wo.match `highlight-color`) — lost attribute: none serialized (no marker contract)
 - `formatting.font-color` (wo.match `text-color`) — lost attribute: none serialized (no marker contract)
-- `formatting.multilevel-list` (wo.match `multilevel`) — lost attribute: none serialized (no marker contract)
 - `formatting.paragraph-line-spacing` (wo.match `line-spacing`) — lost attribute: none serialized (no marker contract)
 - `formatting.text-direction` (wo.match `directionRtl`) — lost attribute: none serialized (no marker contract)
 - `formatting.nonprinting-characters-ctrl-shift-8` (wo.match `nonprinting`) — lost attribute: none serialized (no marker contract)
@@ -75,14 +110,12 @@ dialog-only, or state toggles with no serialized marker).
 - `insert.text-art` (wo.match `insertTextart`) — lost attribute: none serialized (no marker contract)
 - `insert.drop-cap` (wo.match `toggleDropcap`) — lost attribute: none serialized (no marker contract)
 - `insert.text-from-file` (wo.match `text-from-file`) — lost attribute: none serialized (no marker contract)
-- `insert.field` (wo.match `insert-field`) — lost attribute: none serialized (no marker contract)
 - `insert.equation` (wo.match `insert-equation`) — lost attribute: none serialized (no marker contract)
 - `insert.content-controls` (wo.match `insert-content-control`) — lost attribute: none serialized (no marker contract)
 - `insert.select` (wo.match `inkSelect`) — lost attribute: none serialized (no marker contract)
 - `insert.eraser` (wo.match `draw-eraser`) — lost attribute: none serialized (no marker contract)
 - `page.margins` (wo.match `Margins`) — lost attribute: none serialized (no marker contract)
 - `page.orientation` (wo.match `Orientation`) — lost attribute: none serialized (no marker contract)
-- `page.size` (wo.match `Size`) — lost attribute: none serialized (no marker contract)
 - `page.columns` (wo.match `Columns`) — lost attribute: none serialized (no marker contract)
 - `page.breaks` (wo.match `Breaks`) — lost attribute: none serialized (no marker contract)
 - `page.line-numbers` (wo.match `toggleLineNumbers`) — lost attribute: none serialized (no marker contract)
@@ -97,10 +130,8 @@ dialog-only, or state toggles with no serialized marker).
 - `page.page-color` (wo.match `page-color`) — lost attribute: none serialized (no marker contract)
 - `page.colors` (wo.match `themecolors`) — lost attribute: none serialized (no marker contract)
 - `table.table-of-contents` (wo.match `updatetoc-dialog`) — lost attribute: none serialized (no marker contract)
-- `references.add-text` (wo.match `add-toc-text`) — lost attribute: none serialized (no marker contract)
 - `table.update-table` (wo.match `updateToc`) — lost attribute: none serialized (no marker contract)
 - `references.footnote` (wo.match `insertFootnote`) — lost attribute: none serialized (no marker contract)
-- `references.bookmark` (wo.match `bookmark-dialog`) — lost attribute: none serialized (no marker contract)
 - `references.caption` (wo.match `insertCaption`) — lost attribute: none serialized (no marker contract)
 - `references.cross-reference` (wo.match `crossref-dialog`) — lost attribute: none serialized (no marker contract)
 - `table.table-of-figures` (wo.match `tableoffigures-dialog`) — lost attribute: none serialized (no marker contract)
@@ -142,7 +173,6 @@ dialog-only, or state toggles with no serialized marker).
 - `plugins.zotero` (wo.match `pluginUnavailable`) — lost attribute: none serialized (no marker contract)
 - `plugins.speech` (wo.match `speech`) — lost attribute: none serialized (no marker contract)
 - `plugins.speech-input` (wo.match `dictate`) — lost attribute: none serialized (no marker contract)
-- `headerfooter.field` (wo.match `insert-field`) — lost attribute: none serialized (no marker contract)
 - `headerfooter.close` (wo.match `close-header-footer`) — lost attribute: none serialized (no marker contract)
 - `other.settings` (wo.match `aiSettings`) — lost attribute: none serialized (no marker contract)
 - `other.chatbot` (wo.match `ai-chatbot`) — lost attribute: none serialized (no marker contract)
@@ -178,14 +208,12 @@ dialog-only, or state toggles with no serialized marker).
 - `insert.operators` (wo.match `Operators`) — lost attribute: none serialized (no marker contract)
 - `insert.matrices` (wo.match `Matrices`) — lost attribute: none serialized (no marker contract)
 - `page.last-custom` (wo.match `Last Custom`) — lost attribute: none serialized (no marker contract)
-- `page.normal` (wo.match `Normal`) — lost attribute: none serialized (no marker contract)
 - `page.narrow` (wo.match `Narrow`) — lost attribute: none serialized (no marker contract)
 - `page.moderate` (wo.match `Moderate`) — lost attribute: none serialized (no marker contract)
 - `page.wide` (wo.match `Wide`) — lost attribute: none serialized (no marker contract)
 - `page.custom-margins` (wo.match `Custom margins`) — lost attribute: none serialized (no marker contract)
 - `page.us-letter` (wo.match `Letter`) — lost attribute: none serialized (no marker contract)
 - `page.us-legal` (wo.match `Legal`) — lost attribute: none serialized (no marker contract)
-- `page.a4` (wo.match `A4`) — lost attribute: none serialized (no marker contract)
 - `page.a5` (wo.match `A5`) — lost attribute: none serialized (no marker contract)
 - `page.b5` (wo.match `B5`) — lost attribute: none serialized (no marker contract)
 - `page.envelope-10` (wo.match `Envelope #10`) — lost attribute: none serialized (no marker contract)
@@ -286,14 +314,12 @@ dialog-only, or state toggles with no serialized marker).
 - `shortcut.nonbreakingspace` (wo.match `Ctrl+Shift+Space`) — lost attribute: none serialized (no marker contract)
 - `shortcut.nonbreakinghyphen` (wo.match `Ctrl+Shift+Minus`) — lost attribute: none serialized (no marker contract)
 - `shortcut.editundo` (wo.match `Ctrl+Z`) — lost attribute: none serialized (no marker contract)
-- `shortcut.editredo` (wo.match `Ctrl+Y / Ctrl+Shift+Z`) — lost attribute: none serialized (no marker contract)
 - `shortcut.copyformat` (wo.match `Ctrl+Alt+C (format painter — captures inline + semantic char formatting)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.pasteformat` (wo.match `Ctrl+Alt+V (format painter — applies to next selection as style span)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.specialoptionskeepsourceformat` (wo.match `Ctrl+V default rich paste; Ctrl+K = hyperlink (OO collision)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.specialoptionskeeptextonly` (wo.match `Ctrl+T plain-text paste (clipboard.readText -> insertText)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.specialoptionsoverwritecells` (wo.match `Ctrl+O consumed by browser (open file); spreadsheet cell semantics n/a`) — lost attribute: none serialized (no marker contract)
 - `shortcut.specialoptionsnesttable` (wo.match `Ctrl+N consumed by browser (new window)`) — lost attribute: none serialized (no marker contract)
-- `shortcut.inserthyperlink` (wo.match `Ctrl+K`) — lost attribute: none serialized (no marker contract)
 - `shortcut.visithyperlink` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.editselectall` (wo.match `Ctrl+A`) — lost attribute: none serialized (no marker contract)
 - `shortcut.selecttostartline` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
@@ -428,7 +454,6 @@ dialog-only, or state toggles with no serialized marker).
 - `ctx.replace-image` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ReplaceImage -> objectOp replace-image (image-dialog)`) — lost attribute: none serialized (no marker contract)
 - `ctx.copy` (wo.match `ctx data-ctx=copy (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:copy)`) — lost attribute: none serialized (no marker contract)
 - `ctx.paste` (wo.match `ctx data-ctx=paste (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:paste)`) — lost attribute: none serialized (no marker contract)
-- `ctx.cut` (wo.match `ctx data-ctx=cut (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:cut)`) — lost attribute: none serialized (no marker contract)
 - `ctx.accept-change` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=AcceptChange`) — lost attribute: none serialized (no marker contract)
 - `ctx.reject-change` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=RejectChange`) — lost attribute: none serialized (no marker contract)
 - `ctx.print-selection` (wo.match `ctx data-ctx=printSelection (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:printSelection)`) — lost attribute: none serialized (no marker contract)
@@ -459,7 +484,6 @@ dialog-only, or state toggles with no serialized marker).
 - `ctx.formatting-as-style` (wo.match `ctx data-ctx=formattingAsStyle (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:formattingAsStyle)`) — lost attribute: none serialized (no marker contract)
 - `ctx.create-new-style` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=FormattingAsStyle -> wo:style-from-format host channel (style-save owned by h`) — lost attribute: none serialized (no marker contract)
 - `ctx.update-1-style` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=FormattingAsStyle -> wo:style-from-format host channel (style-update owned by`) — lost attribute: none serialized (no marker contract)
-- `ctx.update-entire-table` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=UpdateTOC / openUpdateTocDialog (whole-TOC update)`) — lost attribute: none serialized (no marker contract)
 - `ctx.update-page-numbers-only` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: UpdateTOC dialog — toc-update select has 'Update page numbers only' option (refreshToc rel`) — lost attribute: none serialized (no marker contract)
 - `ctx.add-comment` (wo.match `ctx data-ctx=addComment (leptos #ctx-menu item; acts — opens a surface — census-ctx-acts.json ctx:addComment)`) — lost attribute: none serialized (no marker contract)
 - `ctx.follow-move` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=FollowMove`) — lost attribute: none serialized (no marker contract)
@@ -470,8 +494,6 @@ dialog-only, or state toggles with no serialized marker).
 - `ctx.spellcheck` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Review ribbon spellcheck / F7 (not in ctx)`) — lost attribute: none serialized (no marker contract)
 - `ctx.distribute-rows` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=DistributeRows -> distributeTableRows (equalize row heights)`) — lost attribute: none serialized (no marker contract)
 - `ctx.distribute-columns` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=DistributeColumns -> distributeTableColumns (equalize column widths)`) — lost attribute: none serialized (no marker contract)
-- `ctx.text-direction` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextDirection`) — lost attribute: none serialized (no marker contract)
-- `ctx.horizontal` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextDirHorizontal`) — lost attribute: none serialized (no marker contract)
 - `ctx.rotate-text-down` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextDirRotateDown`) — lost attribute: none serialized (no marker contract)
 - `ctx.rotate-text-up` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextDirRotateUp`) — lost attribute: none serialized (no marker contract)
 - `ctx.start-new-list` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=StartNewList`) — lost attribute: none serialized (no marker contract)
@@ -498,10 +520,8 @@ dialog-only, or state toggles with no serialized marker).
 - `ctx.frame-advanced-settings` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=FrameSettings`) — lost attribute: none serialized (no marker contract)
 - `ctx.drop-cap-settings` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: dropcap-dialog (btn/ctx)`) — lost attribute: none serialized (no marker contract)
 - `ctx.table-of-contents-settings` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TocSettings`) — lost attribute: none serialized (no marker contract)
-- `ctx.update-table-of-contents` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=UpdateTOC`) — lost attribute: none serialized (no marker contract)
 - `ctx.edit-header` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Insert ribbon header/footer + headerfooter-dialog (not in ctx)`) — lost attribute: none serialized (no marker contract)
 - `ctx.undo` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Undo`) — lost attribute: none serialized (no marker contract)
-- `ctx.redo` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Redo`) — lost attribute: none serialized (no marker contract)
 - `ctx.clear-field` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=ClearField (empties page-number/[data-field])`) — lost attribute: none serialized (no marker contract)
 - `ctx.group` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp group (groupSelectedObjects)`) — lost attribute: none serialized (no marker contract)
 - `ctx.ungroup` (wo.match `leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp ungroup (ungroupSelectedObjects)`) — lost attribute: none serialized (no marker contract)
