@@ -8,13 +8,15 @@
  * never save/print/navigate); census-chart2-acts.cjs supplies the env
  * interface and the LOCAL-build boot.
  *
- * THE SURFACE (ribbon-leptos @ the X-CTX2-WIRE merge, measured from source
- * and re-enumerated LIVE at every run):
- *   TEXT menu  (#ctx-menu, 22 rows): cut copy paste printSelection |
- *     pageBreak keepLines paragraphSettings | alignLeft alignCenter
- *     alignRight alignJustify | bringForward sendBackward mergeShapes |
- *     acceptChange rejectChange | addComment | link | insertCaption |
- *     editHeader | formattingAsStyle | ai-assistant
+ * THE SURFACE (ribbon-leptos @ the X-CTX3-WIRE merge (wo-parity-100 P1),
+ * measured from source and re-enumerated LIVE at every run):
+ *   TEXT menu  (#ctx-menu, 33 rows): undo redo | cut copy paste
+ *     printSelection | pageBreak keepLines paragraphSettings | alignLeft
+ *     alignCenter alignRight alignJustify | bringForward sendBackward
+ *     mergeShapes | acceptChange rejectChange | addComment | link |
+ *     insertCaption | updateToc updateToc tocDialog | listSettings |
+ *     setTextDirection:rtl setTextDirection:ltr | spellCheck ignoreAll
+ *     addToDictionary | editHeader | formattingAsStyle | ai-assistant
  *   OBJECT menu (#ctx-menu[data-menu=object], 20 rows, shown while the
  *     ENGINE's selection is a chart): distributeHorizontally/Vertically/
  *     Rows/Columns | bringToForeground sendToBackground | editChartData
@@ -23,11 +25,21 @@
  *     up-down-bars, role=menuitemcheckbox, aria-checked = the model) |
  *     4 CtxItem::Valued wrap rows (chartWrapping: inline square tight
  *     top-and-bottom, data-value = the token).
+ *   SHAPE menu (#ctx-menu[data-menu=shape], X-CTX3-WIRE, shown while the
+ *     ENGINE's selection is a drawn SHAPE — `shapes[].selected`): the
+ *     distribute pair | Group (groupObjects) | bringForward sendBackward |
+ *     the align trio (alignObjects top/middle/bottom) | the wrap set
+ *     (wrapping inline square tight through top-and-bottom none).
  *   Every unshipped ledger row is measured in the honest register: the live
  *   menus are enumerated this run (the row is absent from the enumerated
  *   data-ctx set), the ops registry is grepped AT RUN TIME over the server
  *   repo source (the command token's hit count + first file named), and the
- *   X-CTX2-WIRE deferral category is quoted. No fake pass, no invented op.
+ *   wire's deferral category is quoted. No fake pass, no invented op.
+ *   SHAPE rows seed a REAL two-shape multi-select (#insert-shape x2 + the
+ *   Draw select tool's shift-pick — the model's shapes[].selected verified)
+ *   and open through the SELECTION-PRESERVING opener (a real right-click's
+ *   mousedown runs the select tool's own hit-test and collapses the
+ *   multi-select — the dispatched contextmenu event keeps it).
  *
  * THE TWO MENU-OPEN PATHS (the wo-ctx-menus finding, both used):
  *   1. a REAL right-click (page.mouse.click button:'right') — the canvas
@@ -105,12 +117,12 @@ const ROWS = [
   { key: "ctx.align-left", kind: "textItem", cmd: "alignLeft" },
   { key: "ctx.align-center", kind: "textItem", cmd: "alignCenter" },
   { key: "ctx.align-right", kind: "textItem", cmd: "alignRight" },
-  { key: "ctx.align-top", kind: "unshipped", tokens: ["alignTop", "align-top", "alignShapes", "align-shapes"], why: "vertical align: align-shapes is a value of the Layout select, no vertical op for a caret (module doc)" },
-  { key: "ctx.align-middle", kind: "unshipped", tokens: ["alignMiddle", "align-middle", "alignShapes", "align-shapes"], why: "vertical align: align-shapes is a value of the Layout select, no vertical op for a caret (module doc)" },
-  { key: "ctx.align-bottom", kind: "unshipped", tokens: ["alignBottom", "align-bottom", "alignShapes", "align-shapes"], why: "vertical align: align-shapes is a value of the Layout select, no vertical op for a caret (module doc)" },
-  { key: "ctx.distribute-horizontally", kind: "objectRow", cmd: "distributeHorizontally", charts: 1 },
-  { key: "ctx.distribute-vertically", kind: "objectRow", cmd: "distributeVertically", charts: 1 },
-  { key: "ctx.merge-shapes", kind: "textItem", cmd: "mergeShapes" },
+  { key: "ctx.align-top", kind: "shapeRow", cmd: "alignObjects", value: "top" },
+  { key: "ctx.align-middle", kind: "shapeRow", cmd: "alignObjects", value: "middle" },
+  { key: "ctx.align-bottom", kind: "shapeRow", cmd: "alignObjects", value: "bottom" },
+  { key: "ctx.distribute-horizontally", kind: "shapeRow", cmd: "distributeHorizontally" },
+  { key: "ctx.distribute-vertically", kind: "shapeRow", cmd: "distributeVertically" },
+  { key: "ctx.merge-shapes", kind: "shapeRow", cmd: "mergeShapes" },
   { key: "ctx.axis-titles", kind: "objectRow", cmd: "chartElements", value: "axis-titles", charts: 1 },
   { key: "ctx.chart-title", kind: "objectRow", cmd: "chartElements", value: "title", charts: 1 },
   { key: "ctx.data-labels", kind: "objectRow", cmd: "chartElements", value: "data-labels", charts: 1 },
@@ -126,13 +138,13 @@ const ROWS = [
   { key: "ctx.bring-forward", kind: "textItem", cmd: "bringForward" },
   { key: "ctx.send-backward", kind: "textItem", cmd: "sendBackward" },
   { key: "ctx.edit-wrap-boundary", kind: "unshipped", tokens: ["editWrapBoundary", "edit-wrap-boundary"], why: "no point/contour model — Phase 5 / WO-22 (module doc deferral)" },
-  { key: "ctx.in-line-with-text", kind: "objectRow", cmd: "chartWrapping", value: "inline", charts: 1 },
-  { key: "ctx.square", kind: "objectRow", cmd: "chartWrapping", value: "square", charts: 1 },
-  { key: "ctx.tight", kind: "objectRow", cmd: "chartWrapping", value: "tight", charts: 1 },
-  { key: "ctx.through", kind: "unshipped", tokens: ["wrapThrough", "\"through\"", "in-front-of-text"], why: "wrap row with no engine token (module doc: no engine token for Through)" },
-  { key: "ctx.top-and-bottom", kind: "objectRow", cmd: "chartWrapping", value: "top-and-bottom", charts: 1 },
-  { key: "ctx.in-front-of-text", kind: "unshipped", tokens: ["inFrontOfText", "in-front-of-text"], why: "wrap row with no engine token (module doc)" },
-  { key: "ctx.behind-text", kind: "unshipped", tokens: ["behindText", "behind-text"], why: "wrap row not shipped: behind-text parses as the no-wrap float the inline row already lands (module doc)" },
+  { key: "ctx.in-line-with-text", kind: "shapeRow", cmd: "wrapping", value: "inline" },
+  { key: "ctx.square", kind: "shapeRow", cmd: "wrapping", value: "square", prep: { cmd: "wrapping", value: "tight" } },
+  { key: "ctx.tight", kind: "shapeRow", cmd: "wrapping", value: "tight" },
+  { key: "ctx.through", kind: "shapeRow", cmd: "wrapping", value: "through" },
+  { key: "ctx.top-and-bottom", kind: "shapeRow", cmd: "wrapping", value: "top-and-bottom" },
+  { key: "ctx.in-front-of-text", kind: "shapeRow", cmd: "wrapping", value: "none" },
+  { key: "ctx.behind-text", kind: "unshipped", tokens: ["behindText", "behind-text"], why: "wrap row not shipped: the model has no behind-text flag (set-wrap carries inline/square/tight/through/top-and-bottom/none) — a caption whose model field does not exist is never a disguised toggle (X-CTX3-WIRE module doc)" },
   { key: "ctx.edit-data", kind: "objectRow", cmd: "editChartData", charts: 1 },
   { key: "ctx.actual-size", kind: "unshipped", tokens: ["actualSize", "actual-size"], why: "no image-editing ops (module doc deferral)" },
   { key: "ctx.convert-to-shape", kind: "unshipped", tokens: ["convertToShape", "convert-to-shape"], why: "no image-editing ops (module doc deferral)" },
@@ -170,26 +182,26 @@ const ROWS = [
   { key: "ctx.formatting-as-style", kind: "textItem", cmd: "formattingAsStyle", sel: true },
   { key: "ctx.create-new-style", kind: "unshipped", tokens: ["createNewStyle", "create-new-style"], why: "the style-menu family — no ctx target (module doc deferral family)" },
   { key: "ctx.update-1-style", kind: "unshipped", tokens: ["updateStyle", "update-1-style"], why: "the style-menu family — no ctx target (module doc deferral family)" },
-  { key: "ctx.update-entire-table", kind: "unshipped", tokens: ["updateEntireTable", "update-entire-table", "updateToc"], why: "the TOC family — the bus carries it, the menu row stays for a later wire (module doc)" },
-  { key: "ctx.update-page-numbers-only", kind: "unshipped", tokens: ["updatePageNumbersOnly", "update-page-numbers-only", "updateToc"], why: "the TOC family — the bus carries it, the menu row stays for a later wire (module doc)" },
+  { key: "ctx.update-entire-table", kind: "textItem", cmd: "updateToc" },
+  { key: "ctx.update-page-numbers-only", kind: "unshipped", tokens: ["updatePageNumbersOnly", "update-page-numbers-only", "updateToc"], why: "the engine's update-toc is ONE rebuild path — no page-numbers-only mode exists to dispatch; the menu ships the full Update pair (X-CTX3-WIRE module doc)" },
   { key: "ctx.add-comment", kind: "textItem", cmd: "addComment", sel: true },
   { key: "ctx.follow-move", kind: "unshipped", tokens: ["followMove", "follow-move"], why: "the op exists as an emitted event (field ops follow-move), no ctx row — deferral (module doc: rows for a later wire)" },
   { key: "ctx.select-language", kind: "unshipped", tokens: ["selectLanguage", "select-language", "docLang"], why: "the ribbon's language control owns it (the #doc-lang dialog); ctx row deferred (module doc: rows for a later wire)" },
   { key: "ctx.ignore", kind: "unshipped", tokens: ["ignoreSpell", "\"ignore\""], why: "the spell-check family — no per-word ignore op (module doc deferral)" },
-  { key: "ctx.ignore-all", kind: "unshipped", tokens: ["ignoreAll", "ignore-all"], why: "the spell-check family — no per-word ignore op (module doc deferral)" },
-  { key: "ctx.add-to-dictionary", kind: "unshipped", tokens: ["addToDictionary", "add-to-dictionary"], why: "the spell-check family — no dictionary op (module doc deferral)" },
-  { key: "ctx.spellcheck", kind: "unshipped", tokens: ["spellcheck", "spellCheck"], why: "the spell-check family — the checker runs ambiently, no ctx toggle row (module doc deferral)" },
+  { key: "ctx.ignore-all", kind: "textItem", cmd: "ignoreAll", sel: true },
+  { key: "ctx.add-to-dictionary", kind: "textItem", cmd: "addToDictionary", sel: true },
+  { key: "ctx.spellcheck", kind: "textItem", cmd: "spellCheck" },
   { key: "ctx.distribute-rows", kind: "objectRow", cmd: "distributeRows", charts: 1 },
   { key: "ctx.distribute-columns", kind: "objectRow", cmd: "distributeColumns", charts: 1 },
-  { key: "ctx.text-direction", kind: "unshipped", tokens: ["textDirection", "text-direction"], why: "value selects of the table menu, no caret target (module doc deferral)" },
-  { key: "ctx.horizontal", kind: "unshipped", tokens: ["textDirectionHorizontal", "\"horizontal\""], why: "text-direction value — value selects of the table menu, no caret target (module doc deferral)" },
-  { key: "ctx.rotate-text-down", kind: "unshipped", tokens: ["rotateTextDown", "rotate-text-down"], why: "text-direction value — value selects of the table menu, no caret target (module doc deferral)" },
-  { key: "ctx.rotate-text-up", kind: "unshipped", tokens: ["rotateTextUp", "rotate-text-up"], why: "text-direction value — value selects of the table menu, no caret target (module doc deferral)" },
+  { key: "ctx.text-direction", kind: "textItem", cmd: "setTextDirection", value: "rtl" },
+  { key: "ctx.horizontal", kind: "textItem", cmd: "setTextDirection", value: "ltr", prep: { cmd: "setTextDirection", value: "rtl" } },
+  { key: "ctx.rotate-text-down", kind: "unshipped", tokens: ["rotateTextDown", "rotate-text-down"], why: "vertical text — the model has no rotated-text field (the direction pair ships the one flag it has, paragraph bidi); Rotate down/up stay deferred (X-CTX3-WIRE module doc)" },
+  { key: "ctx.rotate-text-up", kind: "unshipped", tokens: ["rotateTextUp", "rotate-text-up"], why: "vertical text — the model has no rotated-text field (the direction pair ships the one flag it has, paragraph bidi); Rotate down/up stay deferred (X-CTX3-WIRE module doc)" },
   { key: "ctx.start-new-list", kind: "unshipped", tokens: ["startNewList", "start-new-list"], why: "the list-menu family — the menu has no list/table context yet (module doc deferral)" },
   { key: "ctx.set-numbering-value", kind: "unshipped", tokens: ["setNumberingValue", "set-numbering-value"], why: "the list-menu family — the menu has no list/table context yet (module doc deferral)" },
   { key: "ctx.continue-numbering", kind: "unshipped", tokens: ["continueNumbering", "continue-numbering"], why: "the list-menu family — the menu has no list/table context yet (module doc deferral)" },
   { key: "ctx.adjust-list-indents", kind: "unshipped", tokens: ["adjustListIndents", "adjust-list-indents"], why: "the list-menu family — the menu has no list/table context yet (module doc deferral)" },
-  { key: "ctx.bullets-and-numbering", kind: "unshipped", tokens: ["bulletsAndNumbering", "bullets-and-numbering"], why: "the list-menu family — the bus carries it, the menu row stays for a later wire (module doc)" },
+  { key: "ctx.bullets-and-numbering", kind: "textItem", cmd: "listSettings" },
   { key: "ctx.update-field", kind: "unshipped", tokens: ["updateField", "update-field"], why: "ops::fields owns the field family through its panel; the ctx row stays for a later wire (module doc)" },
   { key: "ctx.edit-field", kind: "unshipped", tokens: ["editField", "edit-field"], why: "ops::fields owns the field family through its panel; the ctx row stays for a later wire (module doc)" },
   { key: "ctx.toggle-field-codes", kind: "unshipped", tokens: ["toggleFieldCodes", "toggle-field-codes"], why: "ops::fields owns the field family through its panel; the ctx row stays for a later wire (module doc)" },
@@ -208,13 +220,13 @@ const ROWS = [
   { key: "ctx.keep-lines-together", kind: "textItem", cmd: "keepLines" },
   { key: "ctx.frame-advanced-settings", kind: "unshipped", tokens: ["frameAdvancedSettings", "frame-advanced-settings"], why: "no frame op in the registry (module doc deferral family)" },
   { key: "ctx.drop-cap-settings", kind: "unshipped", tokens: ["dropCap", "drop-cap"], why: "value selects of the table menu, no caret target (module doc deferral)" },
-  { key: "ctx.table-of-contents-settings", kind: "unshipped", tokens: ["tocDialog", "tableOfContentsSettings", "toc-settings"], why: "the TOC family — the ribbon owns the TOC dialog; the ctx row stays for a later wire (module doc)" },
-  { key: "ctx.update-table-of-contents", kind: "unshipped", tokens: ["updateTableOfContents", "update-table-of-contents", "updateToc"], why: "the TOC family — the bus carries it, the menu row stays for a later wire (module doc)" },
+  { key: "ctx.table-of-contents-settings", kind: "textItem", cmd: "tocDialog" },
+  { key: "ctx.update-table-of-contents", kind: "textItem", cmd: "updateToc" },
   { key: "ctx.edit-header", kind: "textItem", cmd: "editHeader" },
-  { key: "ctx.undo", kind: "unshipped", tokens: ["\"undo\"", "ops::undo"], why: "the bus carries undo/redo — the menu row stays for a later wire (module doc names them)" },
-  { key: "ctx.redo", kind: "unshipped", tokens: ["\"redo\"", "ops::redo"], why: "the bus carries undo/redo — the menu row stays for a later wire (module doc names them)" },
+  { key: "ctx.undo", kind: "textItem", cmd: "undo" },
+  { key: "ctx.redo", kind: "textItem", cmd: "redo", prep: { cmd: "undo" } },
   { key: "ctx.clear-field", kind: "unshipped", tokens: ["clearField", "clear-field"], why: "ops::fields owns the field family through its panel; the ctx row stays for a later wire (module doc)" },
-  { key: "ctx.group", kind: "unshipped", tokens: ["groupShapes", "group-shapes"], why: "group-shapes groups only and the menu row is not shipped (module doc deferral)" },
+  { key: "ctx.group", kind: "shapeRow", cmd: "groupObjects" },
   { key: "ctx.ungroup", kind: "unshipped", tokens: ["ungroupShapes", "ungroup", "ungroup-shapes"], why: "no ungroup op exists (module doc: group-shapes groups only, no ungroup op)" },
 ];
 
@@ -503,6 +515,34 @@ const freshChart = async (n) => {
   return { ins: ins[ins.length - 1], n: charts ? charts.length : 0,
     selected: !!sel, clicked, charts: (charts || []).map((c) => c.selected ? "*" : "-").join("") };
 };
+// freshShapes: the SHAPE seed (X-CTX3-WIRE) — reload, boot, edit mode, #tab-insert,
+// #insert-shape (n times — each insert STACKS the next below, so the two shapes sit at
+// different float offsets), then the Draw tab's select tool picks the first two (the
+// shift-click `add`) — the multi-select the align trio / Group / Merge / wrap rows act
+// on. Selection is verified from the MODEL (`shapes[].selected`), not assumed.
+const freshShapes = async (n) => {
+  await reseed();
+  await ensureTab("insert");
+  for (let i = 0; i < (n || 2); i++) { await clickId("insert-shape"); await sleep(700); }
+  await ensureTab("draw");
+  await clickId("draw-select");
+  await sleep(300);
+  let ms = await modelShapes();
+  const picked = [];
+  for (const sh of ms.shapes.slice(0, 2)) {
+    const pt = await shapePoint(sh);
+    if (!pt) continue;
+    if (picked.length) await page.keyboard.down("Shift");
+    await page.mouse.click(pt.x, pt.y);
+    if (picked.length) await page.keyboard.up("Shift");
+    picked.push(pt.px);
+    await sleep(450);
+  }
+  ms = await modelShapes();
+  const sel = ms.shapes.filter((s) => s.selected).length;
+  return { n: ms.shapes.length, sel, picked };
+};
+
 const chartFlags = (m) => {
   try {
     const v = JSON.parse(m);
@@ -514,6 +554,50 @@ const chartFlags = (m) => {
       selected: c.selected, charts: (v.charts || []).length };
   } catch (e) { return { parseError: String(m).slice(0, 80) }; }
 };
+
+// ── the SHAPE carrier (X-CTX3-WIRE, wo-parity-100 P1) ─────────────────────
+// The model JSON carries the shape tree verbatim (DocxBody::shapes): float
+// offsets in EMU plus the selected flags the Draw select tool's `draw-select`
+// op sets. The layout places an `align: left` shape at content_x + offset
+// (`layout::shape_rect` — the same margins the layout JSON's `marginPx`
+// carries), and the engine's hit-test (`layout::hit_test_shape`) reads the
+// SAME rects — so the seed computes each shape's page-px centre from the
+// model and clicks exactly where the engine looks. No invented coordinates.
+const modelShapes = () => page.evaluate(() => {
+  try {
+    const m = JSON.parse(window.woProbe("model"));
+    const lay = JSON.parse(window.woProbe("layout"));
+    const margin = ((lay || [])[0] || {}).marginPx || 96;
+    return { margin,
+      shapes: (m.shapes || []).map((s, i) => ({
+        i,
+        x: margin + (s.float ? s.float.offset_x : 0) / 9525,
+        y: margin + (s.float ? s.float.offset_y : 0) / 9525,
+        w: s.width_emu / 9525, h: s.height_emu / 9525,
+        selected: !!s.selected, wrap: s.wrap_mode })) };
+  } catch (e) { return { margin: 0, shapes: [] }; }
+});
+const shapeFlags = (m) => {
+  try {
+    const v = JSON.parse(m);
+    const shapes = (v.shapes || []).map((s) => ({
+      sel: !!s.selected, wrap: s.wrap_mode,
+      y: s.float ? s.float.offset_y : 0, grouped: !!(s.members || []).length }));
+    return { shapes: shapes.length, selected: shapes.filter((s) => s.sel).length,
+      wraps: shapes.map((s) => s.wrap).join(","), groups: shapes.filter((s) => s.grouped).length };
+  } catch (e) { return { parseError: String(m).slice(0, 80) }; }
+};
+const shapePoint = (sh) => page.evaluate((s) => {
+  const c = document.querySelectorAll(".page canvas")[0];
+  if (!c) return null;
+  const r = c.getBoundingClientRect();
+  // the rect's CENTRE — `layout::hit_test_shape` reads the same rects the
+  // layout painted, and a corner click can sit on the raster's transparent
+  // edge; the centre is the point a user aims at too.
+  const cx = s.x + s.w / 2, cy = s.y + s.h / 2;
+  return { x: r.left + cx * r.width / c.width, y: r.top + cy * r.height / c.height,
+    px: [Math.round(cx), Math.round(cy)] };
+}, sh);
 
 (async () => {
   // ── 1. the LOCAL build (never prod) ──────────────────────────────────────
@@ -629,10 +713,25 @@ const chartFlags = (m) => {
     await sleep(450);
     const objMenu = await readMenu();
     await closeCtx();
+    // the SHAPE menu (X-CTX3-WIRE): enumerated live on a real two-shape
+    // multi-select through the selection-preserving opener, exactly the path
+    // the shape rows are dispatched through.
+    await freshShapes(2);
+    const sp0 = await shapePoint((await modelShapes()).shapes.find((s) => s.selected)
+      || (await modelShapes()).shapes[0]);
+    await page.locator(".page canvas").first().evaluate((el, xy) => {
+      el.dispatchEvent(new MouseEvent("contextmenu", {
+        bubbles: true, cancelable: true, clientX: xy[0], clientY: xy[1], button: 2 }));
+    }, [Math.round(sp0.x), Math.round(sp0.y)]);
+    await sleep(450);
+    const shapeMenu = await readMenu();
+    await closeCtx();
     const liveTextItems = textMenu.items.map((i) => i.ctx).join(",");
     const liveObjectItems = objMenu.items.map((i) => i.ctx + (i.value ? ":" + i.value : "")).join(",");
+    const liveShapeItems = shapeMenu.items.map((i) => i.ctx + (i.value ? ":" + i.value : "")).join(",");
     console.log("ctx2-acts: text menu (" + textMenu.items.length + "): " + liveTextItems);
     console.log("ctx2-acts: object menu (" + objMenu.items.length + "): " + liveObjectItems);
+    console.log("ctx2-acts: shape menu (" + shapeMenu.items.length + "): " + liveShapeItems);
 
     // ── 5. the 115 rows ─────────────────────────────────────────────────────
     const results = {};
@@ -692,6 +791,19 @@ const chartFlags = (m) => {
 
     const probeTextItem = async (row) => {
       if (row.track) await seedTrack(); else await seedText();
+      // X-CTX3-WIRE prep (redo's undo, Horizontal's rtl): the row's OWN menu is
+      // the prep path — the prep dispatch is a real menu action on the shipped
+      // rows, and the baseline below is taken on the prepared state, so the
+      // row under test acts on a state it can really move.
+      if (row.prep) {
+        const pOpen = await openMenuAt(TX, TY);
+        if (pOpen.opened) {
+          await ctxClick(row.prep.cmd, row.prep.value);
+          await sleep(700);
+          await statusSettled();
+          await closeCtx();
+        }
+      }
       const clip = row.cmd === "cut" || row.cmd === "copy" || row.cmd === "paste"
         ? await clipApi() : null;
       const { m1, c1 } = await settle();
@@ -711,8 +823,8 @@ const chartFlags = (m) => {
           evidence: PROBE_TAG + ": could not open #ctx-menu for " + row.cmd +
             " (real right-click and contextmenu event both failed) — precondition not seeded, nothing dispatched" });
       }
-      const item = menu.items.find((i) => i.ctx === row.cmd);
-      const { ok: clicked, matches } = await ctxClick(row.cmd);
+      const item = menu.items.find((i) => i.ctx === row.cmd && (!row.value || i.value === row.value));
+      const { ok: clicked, matches } = await ctxClick(row.cmd, row.value);
       if (!clicked) {
         await closeCtx(); await reseed();
         return entry({ verdict: "unshipped", mutated: false, dialog: false,
@@ -726,28 +838,29 @@ const chartFlags = (m) => {
       const dialog = !mutated && c2 !== c1;
       const errDelta = pageErrors.length - Math.max(errBefore, 0);
       const errTxt = errDelta > 0 ? pageErrors.slice(pageErrors.length - errDelta).join(" || ") : "";
+      const rowName = "[data-ctx=" + row.cmd + (row.value ? ":" + row.value : "") + "]";
       let verdict, evidence;
       if (mutated) {
         verdict = "mutated";
-        evidence = PROBE_TAG + ": [data-ctx=" + row.cmd + "] (" + (item ? item.label : "?") +
+        evidence = PROBE_TAG + ": " + rowName + " (" + (item ? item.label : "?") +
           ") MUTATED the model — " + firstDiff(m1, m2) + " — status '" + s2 + "'";
       } else if (dialog) {
         verdict = "dialog";
-        evidence = PROBE_TAG + ": [data-ctx=" + row.cmd + "] (" + (item ? item.label : "?") +
+        evidence = PROBE_TAG + ": " + rowName + " (" + (item ? item.label : "?") +
           ") opened a surface (model byte-unchanged): " + (await surfaces(c1)) + " — status '" + s2 + "'";
       } else if (errDelta > 0 && clip) {
         verdict = "noop";
-        evidence = PROBE_TAG + ": [data-ctx=" + row.cmd + "] honest noop — the clipboard secure-context blocker: " +
+        evidence = PROBE_TAG + ": " + rowName + " honest noop — the clipboard secure-context blocker: " +
           "navigator.clipboard " + (clip.hasClipboard ? "DEFINED" : "UNDEFINED") + " on " + clip.origin +
           " (measured this run); the dispatch THREW before any engine call, status stayed '" + s2 +
           "', model byte-unchanged: " + errTxt;
       } else if (errDelta > 0) {
         verdict = "noop";
-        evidence = PROBE_TAG + ": [data-ctx=" + row.cmd + "] honest noop — dispatch THREW, no status change (stayed '" +
+        evidence = PROBE_TAG + ": " + rowName + " honest noop — dispatch THREW, no status change (stayed '" +
           s2 + "'), model byte-unchanged: " + errTxt;
       } else {
         verdict = "noop";
-        evidence = PROBE_TAG + ": [data-ctx=" + row.cmd + "] (" + (item ? item.label : "?") +
+        evidence = PROBE_TAG + ": " + rowName + " (" + (item ? item.label : "?") +
           ") honest noop — status '" + s2 + "', model byte-unchanged, chrome unchanged (measured)";
       }
       if (row.sel) {
@@ -961,10 +1074,122 @@ const chartFlags = (m) => {
       return entry({ verdict, mutated, dialog, status: s2, evidence: evidence.slice(0, 900) });
     };
 
+    const probeShapeRow = async (row) => {
+      const seed = await freshShapes(2);
+      const m0 = await model(); // the fresh baseline the prep's inverse must restore
+      let prep = null;
+      if (row.prep) {
+        // the inverse-seed pattern the object rows use: dispatch the row's own
+        // command with the OPPOSITE value first (through the SAME real menu
+        // row, the selection-preserving opener), so the row under test has a
+        // move to make (square on a tight carrier, Horizontal on an rtl one).
+        const ms0 = await modelShapes();
+        const a0 = ms0.shapes.find((s) => s.selected) || ms0.shapes[0];
+        const pt0 = await shapePoint(a0);
+        if (pt0) {
+          await page.locator(".page canvas").first().evaluate((el, xy) => {
+            el.dispatchEvent(new MouseEvent("contextmenu", {
+              bubbles: true, cancelable: true, clientX: xy[0], clientY: xy[1], button: 2 }));
+          }, [Math.round(pt0.x), Math.round(pt0.y)]);
+          await sleep(400);
+          const pc = await ctxClick(row.prep.cmd, row.prep.value);
+          await sleep(750);
+          await statusSettled();
+          prep = { cmd: row.prep.cmd + (row.prep.value ? ":" + row.prep.value : ""), clicked: pc.ok };
+          await closeCtx();
+        }
+      }
+      const { m1, c1 } = await settle();
+      const ms1 = await modelShapes();
+      const selShapes = ms1.shapes.filter((s) => s.selected);
+      const anchor = selShapes[0] || ms1.shapes[ms1.shapes.length - 1];
+      const pt = await shapePoint(anchor);
+      if (!pt || !anchor) {
+        await reseed();
+        return entry({ verdict: "noop", mutated: false, dialog: false,
+          evidence: PROBE_TAG + ": no shape in the model to open the menu on (seed ins=" +
+            JSON.stringify(seed) + ") — precondition not seeded, nothing dispatched" });
+      }
+      // the SELECTION-PRESERVING opener (the clipboard family's measured
+      // variant): a real right-click's mousedown runs the select tool's own
+      // hit-test too and collapses the multi-select to the one shape under the
+      // point — the dispatched contextmenu event opens the SHAPE menu with the
+      // selection the rows act on KEPT (measured, not assumed: the selection
+      // count is read from the model below).
+      const errBefore = pageErrors.length;
+      await page.locator(".page canvas").first().evaluate((el, xy) => {
+        el.dispatchEvent(new MouseEvent("contextmenu", {
+          bubbles: true, cancelable: true, clientX: xy[0], clientY: xy[1], button: 2 }));
+      }, [Math.round(pt.x), Math.round(pt.y)]);
+      await sleep(400);
+      const opened = await menuOpen();
+      const menu = opened ? await readMenu() : { items: [] };
+      const menuKind = await page.evaluate(() => {
+        const m = document.getElementById("ctx-menu");
+        return m ? m.getAttribute("data-menu") : null;
+      });
+      if (!opened || menuKind !== "shape") {
+        await closeCtx(); await reseed();
+        return entry({ verdict: "noop", mutated: false, dialog: false,
+          evidence: PROBE_TAG + ": the SHAPE menu would not open at the selected shape's rect " +
+            "(page px " + JSON.stringify(pt.px) + ", selected " + selShapes.length + "/" + ms1.shapes.length +
+            ", data-menu=" + JSON.stringify(menuKind) + ") — opener dispatched, nothing else; seed " + JSON.stringify(seed) });
+      }
+      const item = menu.items.find((i) => i.ctx === row.cmd && (!row.value || i.value === row.value));
+      const rowSel = '#ctx-menu button.ctx-item[data-ctx="' + row.cmd + '"]' +
+        (row.value ? '[data-value="' + row.value + '"]' : "");
+      const rowName = "[data-ctx=" + row.cmd + (row.value ? ":" + row.value : "") + "] (" +
+        (item ? item.label : "?") + ")";
+      const { ok: clicked, matches } = await ctxClick(row.cmd, row.value);
+      if (!clicked) {
+        await closeCtx(); await reseed();
+        if (matches === 0) {
+          return entry({ verdict: "unshipped", mutated: false, dialog: false,
+            evidence: PROBE_TAG + ": the live SHAPE menu (enumerated this run: " + liveShapeItems +
+              ") ships no " + rowSel + " row (matches=0) — nothing dispatched" });
+        }
+        return entry({ verdict: "noop", mutated: false, dialog: false,
+          evidence: PROBE_TAG + ": " + rowName + " is shipped (matches=" + matches +
+            ") but the checked click did NOT complete — recorded as such, nothing dispatched, model untouched" });
+      }
+      await sleep(750);
+      const s2 = await statusSettled();
+      const m2 = await model(); const c2 = await chrome();
+      const mutated = m2 !== m1;
+      const dialog = !mutated && c2 !== c1;
+      const errDelta = pageErrors.length - Math.max(errBefore, 0);
+      const errTxt = errDelta > 0 ? pageErrors.slice(pageErrors.length - errDelta).join(" || ") : "";
+      const flags1 = shapeFlags(m1); const flags2 = shapeFlags(m2);
+      let verdict, evidence;
+      if (mutated) {
+        verdict = "mutated";
+        evidence = PROBE_TAG + ": " + rowName + " MUTATED the model — " + firstDiff(m1, m2) +
+          " — status '" + s2 + "' — shapes " + JSON.stringify(flags1) + " -> " + JSON.stringify(flags2) +
+          " (opener: the selection-preserving contextmenu dispatch; " + selShapes.length + " shape(s) selected across it" +
+          (prep ? "; prep " + prep.cmd + " recorded (" + JSON.stringify(prep) + "), the inverse restored the fresh-seed bytes: " + (m2 === m0) : "") + ")";
+      } else if (dialog) {
+        verdict = "dialog";
+        evidence = PROBE_TAG + ": " + rowName + " opened a surface (model byte-unchanged): " +
+          (await surfaces(c1)) + " — status '" + s2 + "'";
+      } else if (errDelta > 0) {
+        verdict = "noop";
+        evidence = PROBE_TAG + ": " + rowName + " honest noop — dispatch THREW (status stayed '" + s2 +
+          "'), model byte-unchanged — shapes " + JSON.stringify(flags1) + ": " + errTxt;
+      } else {
+        verdict = "noop";
+        evidence = PROBE_TAG + ": " + rowName + " honest noop — status '" + s2 + "', model byte-unchanged — shapes " +
+          JSON.stringify(flags1) + " (seed " + JSON.stringify(seed) + "), measured, not assumed";
+      }
+      await closeCtx(); await reseed();
+      return entry({ verdict, mutated, dialog, status: s2, evidence: evidence.slice(0, 900) });
+    };
+
     const probeUnshipped = (row) => {
-      const menuName = /wrap|chart|distribute|foreground|background|datatable|edit-data|axis|legend|trendline|bars|title|data-labels|error|through|behind|in-front|in-line|square|tight|top-and-bottom/.test(row.key)
+      const menuName = /behind|ungroup/.test(row.key) ? "SHAPE"
+        : /wrap|chart|distribute|foreground|background|datatable|edit-data|axis|legend|trendline|bars|title|data-labels|error|through|in-front|in-line|square|tight|top-and-bottom/.test(row.key)
         ? "OBJECT" : "TEXT";
-      const live = menuName === "OBJECT" ? liveObjectItems : liveTextItems;
+      const live = menuName === "OBJECT" ? liveObjectItems
+        : menuName === "SHAPE" ? liveShapeItems : liveTextItems;
       const hits = row.tokens.map(grepToken);
       const any = hits.find((h) => h.files > 0);
       return entry({
@@ -989,6 +1214,7 @@ const chartFlags = (m) => {
       try {
         if (row.kind === "textItem") e = await probeTextItem(row);
         else if (row.kind === "objectRow") e = await probeObjectRow(row);
+        else if (row.kind === "shapeRow") e = await probeShapeRow(row);
         else e = await probeUnshipped(row);
       } catch (err) {
         e = entry({ verdict: "noop", mutated: false, dialog: false,
