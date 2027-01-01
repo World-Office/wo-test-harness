@@ -1,6 +1,6 @@
 # LEDGER2-ROUNDTRIP: persistence gaps
 
-Generated: 2027-01-01T11:45:43.955Z (leptos roundtrip 2027-01-01)
+Generated: 2027-01-01T13:57:02.250Z (leptos roundtrip 2027-01-01)
 Conversion endpoint: `http://192.168.42.42:8086/api/conversion/convert` (odt -> html -> docx)
 Editor: `/home/weiss/git/World-Office/server/apps/web/apps/ribbon-leptos/dist` — the LEPTOS/wasm editor (trunk dist, served statically,
 booted with `?doc_id=` and the docclient fetch stubbed; mutations applied by
@@ -8,7 +8,7 @@ clicking the REAL ribbon controls; serialization = `woProbe("model")`; the save 
 `#file-save` (saveFile -> ODT bytes captured from the stubbed PUT). This probe was
 PORTED from the retired React editor (contentEditable + flat-HTML serialization),
 which no longer exists — see the header of roundtrip.cjs.
-Probed: 40 document-level commands (39 command probes + 1 direct converter case) — survived: 35, lost: 5
+Probed: 46 document-level commands (45 command probes + 1 direct converter case) — survived: 43, lost: 3
 
 A feature reaches **L3 (persists)** only when its mutation marker is present
 in the editor serialization *and* still present after booting a fresh editor
@@ -38,23 +38,13 @@ Payloads are converted verbatim — any converter regression fails loudly.
 - Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"alternate_content":null,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":nul`
 - Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"alternate_content":null,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":nul`
 
-### multilevel-level2 — ledger features: formatting.multilevel-list
+### footnote-odt — ledger features: shortcut.insertfootnotenow
 
-- **Lost at stage:** `apply`
-- **Lost attribute:** mutation did not take effect (leptos roundtrip 2027-01-01): expect /(?=[\s\S]*"num_id"\s*:\s*[1-9])(?=[\s\S]*"ilvl"\s*:\s*1)/ missing from the applied model JSON (status: "multilevelList failed — the paragraph is not a list")
+- **Lost at stage:** `survive`
+- **Lost attribute:** leptos roundtrip 2027-01-01: lost on editor->ODT save->odt->html->docx->fresh editor: survive /"footnote_rid"\s*:\s*"[^"]+"/ missing from the fresh model
+- Engine DOCX save/reopen kept the marker: **true** (woProbe("list-roundtrip"))
 - Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"alternate_content":null,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":nul`
-
-### page-size-a4 — ledger features: page.a4, page.size
-
-- **Lost at stage:** `apply`
-- **Lost attribute:** mutation did not take effect (leptos roundtrip 2027-01-01): expect /w:w=.{0,2}11906/ missing from the applied model JSON (status: "pageSize ok (A4)")
-- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"alternate_content":null,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":nul`
-
-### undo-redo-redo — ledger features: shortcut.editredo, ctx.redo
-
-- **Lost at stage:** `apply`
-- **Lost attribute:** expected absence violated (leptos roundtrip 2027-01-01): notExpect /"strikethrough"\s*:\s*true/ still present in the applied model
-- Applied model (woProbe("model")): `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"alternate_content":null,"bold":true,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":null`
+- Fresh model after roundtrip: `{"blocks":[{"fields":[],"kind":"paragraph","properties":{"alignment":null,"bidi":false,"contextual_spacing":false,"ilvl":null,"indent_first_line":null,"indent_hanging":null,"indent_left":null,"indent_right":null,"keep_lines":false,"keep_next":false,"num_id":null,"outline_level":null,"page_break_before":false,"spacing_after":null,"spacing_before":null,"spacing_line":null,"spacing_line_rule":null,"tab_stops":[]},"raw_flds":[],"raw_ppr":null,"runs":[{"all_caps":false,"alternate_content":null,"bold":false,"bookmark":null,"color":null,"comment_anchor":null,"double_strikethrough":false,"drawing":nul`
 
 ## Probes not re-measured on the Leptos editor (stale pre-Leptos evidence)
 
@@ -101,7 +91,6 @@ dialog-only, or state toggles with no serialized marker).
 - `formatting.select-all-ctrl-a` (wo.match `selectAll`) — lost attribute: none serialized (no marker contract)
 - `insert.blank-page` (wo.match `blank-page`) — lost attribute: none serialized (no marker contract)
 - `insert.breaks` (wo.match `Breaks`) — lost attribute: none serialized (no marker contract)
-- `image.image` (wo.match `insert-image`) — lost attribute: none serialized (no marker contract)
 - `insert.shape` (wo.match `insert-shape`) — lost attribute: none serialized (no marker contract)
 - `insert.smartart` (wo.match `insert-smart-art`) — lost attribute: none serialized (no marker contract)
 - `chart.chart` (wo.match `insert-chart`) — lost attribute: none serialized (no marker contract)
@@ -338,19 +327,10 @@ dialog-only, or state toggles with no serialized marker).
 - `shortcut.italic` (wo.match `Ctrl+I`) — lost attribute: none serialized (no marker contract)
 - `shortcut.underline` (wo.match `Ctrl+U`) — lost attribute: none serialized (no marker contract)
 - `shortcut.smallcaps` (wo.match `Ctrl+Shift+K`) — lost attribute: none serialized (no marker contract)
-- `shortcut.subscript` (wo.match `Ctrl+.`) — lost attribute: none serialized (no marker contract)
-- `shortcut.superscript` (wo.match `Ctrl+,`) — lost attribute: none serialized (no marker contract)
-- `shortcut.applylistbullet` (wo.match `Ctrl+Shift+L (realigned 2026-11-03 to OO combo)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.resetchar` (wo.match `Ctrl+Space (remove formatting)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.increasefontsize` (wo.match `Ctrl+]`) — lost attribute: none serialized (no marker contract)
 - `shortcut.decreasefontsize` (wo.match `Ctrl+[`) — lost attribute: none serialized (no marker contract)
-- `shortcut.centerpara` (wo.match `Ctrl+E`) — lost attribute: none serialized (no marker contract)
-- `shortcut.justifypara` (wo.match `Ctrl+J`) — lost attribute: none serialized (no marker contract)
-- `shortcut.rightpara` (wo.match `Ctrl+R`) — lost attribute: none serialized (no marker contract)
-- `shortcut.leftpara` (wo.match `Ctrl+L`) — lost attribute: none serialized (no marker contract)
 - `shortcut.insertpagebreak` (wo.match `Ctrl+Enter`) — lost attribute: none serialized (no marker contract)
-- `shortcut.indent` (wo.match `Ctrl+M`) — lost attribute: none serialized (no marker contract)
-- `shortcut.unindent` (wo.match `Ctrl+Shift+M`) — lost attribute: none serialized (no marker contract)
 - `shortcut.insertpagenumber` (wo.match `Ctrl+Shift+P (realigned 2026-11-03 to OO combo; inserts PAGE-field span)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.showall` (wo.match `Ctrl+Shift+8 (realigned 2026-11-03 to OO combo; marks overlay toggle)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.startindent` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
@@ -379,10 +359,6 @@ dialog-only, or state toggles with no serialized marker).
 - `shortcut.choosenextcomboboxoption` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.choosepreviouscomboboxoption` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.insertlinebreakmultilineform` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
-- `shortcut.copyrightsign` (wo.match `Ctrl+Alt+G`) — lost attribute: none serialized (no marker contract)
-- `shortcut.eurosign` (wo.match `Ctrl+Alt+E`) — lost attribute: none serialized (no marker contract)
-- `shortcut.registeredsign` (wo.match `Ctrl+Alt+R`) — lost attribute: none serialized (no marker contract)
-- `shortcut.trademarksign` (wo.match `Ctrl+Alt+T`) — lost attribute: none serialized (no marker contract)
 - `shortcut.speechworker` (wo.match `Ctrl+Alt+Z read-aloud (OO SpeechWorker panel; WO maps to TTS)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.openfilepanel` (wo.match `Ctrl+Alt+F (openBackstage("open") + focus recent-files rail)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.opencommentfield` (wo.match `Opt+Cmd+A (Mac; openCommentDialog at caret)`) — lost attribute: none serialized (no marker contract)
@@ -397,21 +373,16 @@ dialog-only, or state toggles with no serialized marker).
 - `shortcut.copy` (wo.match `Ctrl+C / Cmd+C`) — lost attribute: none serialized (no marker contract)
 - `shortcut.paste` (wo.match `Ctrl+V / Cmd+V`) — lost attribute: none serialized (no marker contract)
 - `shortcut.pastetextwithoutformat` (wo.match `Ctrl+Shift+V`) — lost attribute: none serialized (no marker contract)
-- `shortcut.strikeout` (wo.match `Shift+Cmd+X / Ctrl+Shift+X (strikeThrough toggle)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.selectrightword` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.selectleftword` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.littlemoveobjectleft` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.littlemoveobjectright` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.littlemoveobjectup` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.littlemoveobjectdown` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
-- `shortcut.insertequation` (wo.match `Ctrl+Alt+=`) — lost attribute: none serialized (no marker contract)
 - `shortcut.horizontalellipsis` (wo.match `Alt+;`) — lost attribute: none serialized (no marker contract)
 - `shortcut.replaceunicodetosymbol` (wo.match `Opt+Cmd+X / Ctrl+Alt+X (convert \uXXXX / \u{...} under caret)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.movetonextpage` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.movetopreviouspage` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
-- `shortcut.insertfootnotenow` (wo.match `Ctrl+Alt+F`) — lost attribute: none serialized (no marker contract)
-- `shortcut.emdash` (wo.match `Ctrl+Alt+Minus (OO uses Ctrl+Alt+NumpadMinus; numpad-less web adaptation)`) — lost attribute: none serialized (no marker contract)
-- `shortcut.endash` (wo.match `Ctrl+Minus (OO true combo; preventDefault blocks browser zoom-out)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.nextfiletab` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.previousfiletab` (wo.match `browser caret/scroll (n/a for web editor)`) — lost attribute: none serialized (no marker contract)
 - `shortcut.openexistingfile` (wo.match `Cmd+O / Ctrl+O (openBackstage("open"))`) — lost attribute: none serialized (no marker contract)

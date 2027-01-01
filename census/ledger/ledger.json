@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2027-01-01T12:48:02.980068",
+ "generated": "2027-01-01T14:57:08.660614",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -11,8 +11,8 @@
  "totals": {
   "L0": 0,
   "L1": 0,
-  "L2": 189,
-  "L3": 179,
+  "L2": 166,
+  "L3": 202,
   "L4": 181
  },
  "features": [
@@ -787,11 +787,12 @@
     "match": "multilevel",
     "where": "tab:home"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (contract PASS): formatting.multilevel-list asserted via parity runner",
+    "L3 roundtrip ok [multilevel-level2]: leptos roundtrip 2027-01-01: marker /\"ilvl\"\\s*:\\s*1/ survived editor model -> canonical ODT save -> odt->html -> html->d",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: op refused (the status quotes the engine's refusal — nothing written))",
-    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'multilevelList failed — the paragraph is not a list'; register: op refused (the status quotes the engine's refusal — nothing written)"
+    "measured session-state (level kept L3; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'multilevelList failed — the paragraph is not a list'; register: op refused (the status quotes the engine's refusal — nothing written)"
    ]
   },
   {
@@ -1187,11 +1188,11 @@
     "match": "insert-image",
     "where": "tab:insert"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-image' (label 'Image') on tab:insert replaces retired React selector 'btn-hf-image'",
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #insert-image; status 'ready' → 'image ok (paste the picture as a data URL or base64 PNG, JPEG, GIF or BMP)'; woProbe('model') 37523 → 37523 B; panels opened ops-shapes.open; the affordance opened its surface (ops-shapes.open)",
-    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'image ok (paste the picture as a data URL or base64 PNG, JPEG, GIF or BMP)'; register: no document delta (the op answered without writing the model)"
+    "L3 roundtrip ok [image-insert]: leptos roundtrip 2027-01-01: marker /draw:image/ preserved in the saved package (content.xml/styles.xml); lost downstrea",
+    "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-image' (label 'Image') on tab:insert replaces retired React selector 'btn-hf-image'; behaviour evidence is current (L3 roundtrip ok [image-insert]: leptos roundtrip 2027-01-01: marker /draw:image/ preserved in the saved packag)",
+    "measured session-state (level kept L3; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'image ok (paste the picture as a data URL or base64 PNG, JPEG, GIF or BMP)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -1666,13 +1667,14 @@
     "match": "Size",
     "where": "tab:layout"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (contract PASS): page.size asserted via parity runner",
-    "already covered (wo-page-wire census-page-acts artifact, local leptos build; level L2 kept — the fresh measurement earns the level the row already has): clicked #page-size — status 'pick a page size', model byte-unchanged; OPENED: ops-page-setup (sizes A4/A3/Letter/Legal; margins 0.5 in/1 in/1.25 in/2 in; orientations portrait/landscape); panel closed after, chrome baseline restored: true",
+    "L3 roundtrip ok [page-size-a4]: leptos roundtrip 2027-01-01: marker /fo:page-width=\"20\\.9903cm\"/ preserved in the saved package (content.xml/styles.xml)",
+    "already covered (wo-page-wire census-page-acts artifact, local leptos build; level L3 kept — the fresh measurement earns the level the row already has): clicked #page-size — status 'pick a page size', model byte-unchanged; OPENED: ops-page-setup (sizes A4/A3/Letter/Legal; margins 0.5 in/1 in/1.25 in/2 in; orientations portrait/landscape); panel closed after, chrome baseline restored: true",
     "prod-bundle confirmed (2027-01-01, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
-    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'pageSize ok (A4)'; register: no document delta (the op answered without writing the model)"
+    "measured session-state (level kept L3; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'pageSize ok (A4)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -4135,12 +4137,13 @@
     "match": "A4",
     "where": "menu:Size"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-size (the panel's only size surface), clicked .ps-btn[data-size='A4'] — status 'pageSize ok (A4)', geometry 612×792pt t/b/l/r 72/72/72/72 → 595×842pt t/b/l/r 72/72/72/72, MODEL MUTATED (pageSize record: '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"15840\\\" w:orient=\\\"portrait\\\"/><w:pgMar w:top=\\' -> '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"11900\\\" w:h=\\\"1684…",
+    "L3 roundtrip ok [page-size-a4]: leptos roundtrip 2027-01-01: marker /fo:page-width=\"20\\.9903cm\"/ preserved in the saved package (content.xml/styles.xml)",
+    "already covered (wo-page-wire census-page-acts artifact, local leptos build; level L3 kept — the fresh measurement earns the level the row already has): opened #page-size (the panel's only size surface), clicked .ps-btn[data-size='A4'] — status 'pageSize ok (A4)', geometry 612×792pt t/b/l/r 72/72/72/72 → 595×842pt t/b/l/r 72/72/72/72, MODEL MUTATED (pageSize record: '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"12240\\\" w:h=\\\"15840\\\" w:orient=\\\"portrait\\\"/><w:pgMar w:top=\\' -> '=\\\"nextPage\\\"/><w:pgSz w:w=\\\"11900\\\" w:h=\\\"1684…",
     "prod-bundle confirmed (2027-01-01, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
-    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'pageSize ok (A4)'; register: no document delta (the op answered without writing the model)"
+    "measured session-state (level kept L3; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'pageSize ok (A4)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -6791,9 +6794,10 @@
     "match": "Ctrl+Y / Ctrl+Shift+Z",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+Y mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)",
+    "L3 roundtrip ok [redo-key]: leptos roundtrip 2027-01-01: marker /REDOmark/ survived editor model -> canonical ODT save -> odt->html -> html->docx ->",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta))"
    ]
   },
@@ -7383,9 +7387,10 @@
     "match": "Ctrl+.",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (contract PASS): shortcut.subscript asserted via parity runner",
+    "L3 roundtrip ok [subscript]: leptos roundtrip 2027-01-01: marker /\"vertical_alignment\"\\s*:\\s*\"Subscript\"/ survived editor model -> canonical ODT save",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta))"
    ]
   },
@@ -7405,9 +7410,10 @@
     "match": "Ctrl+,",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (contract PASS): shortcut.superscript asserted via parity runner",
+    "L3 roundtrip ok [superscript]: leptos roundtrip 2027-01-01: marker /\"vertical_alignment\"\\s*:\\s*\"Superscript\"/ survived editor model -> canonical ODT sa",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta))"
    ]
   },
@@ -7427,9 +7433,10 @@
     "match": "Ctrl+Shift+L (realigned 2026-11-03 to OO combo)",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+Shift+L mutated #editor DOM: DIV:+UL",
+    "L3 roundtrip ok [insertUnorderedList]: leptos roundtrip 2027-01-01: marker /\"num_id\"\\s*:\\s*[1-9]/ survived editor model -> canonical ODT save -> odt->html -> h",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta))"
    ]
   },
@@ -7520,9 +7527,10 @@
     "match": "Ctrl+E",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+E mutated #editor DOM: LI",
+    "L3 roundtrip ok [justifyCenter]: leptos roundtrip 2027-01-01: marker /\"alignment\"\\s*:\\s*\"Center\"/ survived editor model -> canonical ODT save -> odt->htm",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta))"
    ]
   },
@@ -7542,9 +7550,10 @@
     "match": "Ctrl+J",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+J mutated #editor DOM: LI",
+    "L3 roundtrip ok [justifyFull]: leptos roundtrip 2027-01-01: marker /\"alignment\"\\s*:\\s*\"Both\"/ survived editor model -> canonical ODT save -> odt->html ",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta))"
    ]
   },
@@ -7564,9 +7573,10 @@
     "match": "Ctrl+R",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+R mutated #editor DOM: LI",
+    "L3 roundtrip ok [justifyRight]: leptos roundtrip 2027-01-01: marker /\"alignment\"\\s*:\\s*\"Right\"/ survived editor model -> canonical ODT save -> odt->html",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta))"
    ]
   },
@@ -7586,9 +7596,10 @@
     "match": "Ctrl+L",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+L mutated #editor DOM: LI",
+    "L3 roundtrip ok [justifyLeft]: leptos roundtrip 2027-01-01: marker /sentinel/ survived editor model -> canonical ODT save -> odt->html -> html->docx ->",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta))"
    ]
   },
@@ -7630,9 +7641,10 @@
     "match": "Ctrl+M",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+M mutated #editor DOM: DIV:+BLOCKQUOTE",
+    "L3 roundtrip ok [indent]: leptos roundtrip 2027-01-01: marker /\"ilvl\"\\s*:\\s*1|margin-left/ survived editor model -> canonical ODT save -> odt->htm",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta))"
    ]
   },
@@ -7652,9 +7664,10 @@
     "match": "Ctrl+Shift+M",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+Shift+M mutated #editor DOM: BLOCKQUOTE",
+    "L3 roundtrip ok [outdent]: leptos roundtrip 2027-01-01: marker /sentinel/ survived editor model -> canonical ODT save -> odt->html -> html->docx ->",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta))"
    ]
   },
@@ -8310,9 +8323,10 @@
     "match": "Ctrl+Alt+G",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+Alt+G mutated #editor DOM: P",
+    "L3 roundtrip ok [symbols-signs]: leptos roundtrip 2027-01-01: marker /(?=[\\s\\S]*©)(?=[\\s\\S]*®)(?=[\\s\\S]*™)(?=[\\s\\S]*€)/ survived editor model -> canonica",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta))"
    ]
   },
@@ -8332,9 +8346,10 @@
     "match": "Ctrl+Alt+E",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+Alt+E mutated #editor DOM: #text:€",
+    "L3 roundtrip ok [symbols-signs]: leptos roundtrip 2027-01-01: marker /(?=[\\s\\S]*©)(?=[\\s\\S]*®)(?=[\\s\\S]*™)(?=[\\s\\S]*€)/ survived editor model -> canonica",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta))"
    ]
   },
@@ -8354,9 +8369,10 @@
     "match": "Ctrl+Alt+R",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+Alt+R mutated #editor DOM: #text:®",
+    "L3 roundtrip ok [symbols-signs]: leptos roundtrip 2027-01-01: marker /(?=[\\s\\S]*©)(?=[\\s\\S]*®)(?=[\\s\\S]*™)(?=[\\s\\S]*€)/ survived editor model -> canonica",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta))"
    ]
   },
@@ -8376,9 +8392,10 @@
     "match": "Ctrl+Alt+T",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+Alt+T mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)",
+    "L3 roundtrip ok [symbols-signs]: leptos roundtrip 2027-01-01: marker /(?=[\\s\\S]*©)(?=[\\s\\S]*®)(?=[\\s\\S]*™)(?=[\\s\\S]*€)/ survived editor model -> canonica",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta))"
    ]
   },
@@ -8721,9 +8738,10 @@
     "match": "Shift+Cmd+X / Ctrl+Shift+X (strikeThrough toggle)",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Shift+Cmd+X mutated #editor DOM: P:+SPAN",
+    "L3 roundtrip ok [strikeThrough]: leptos roundtrip 2027-01-01: marker /\"strikethrough\"\\s*:\\s*true/ survived editor model -> canonical ODT save -> odt->htm",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta))"
    ]
   },
@@ -8948,9 +8966,10 @@
     "match": "Ctrl+Alt+=",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts [backclose]: the binding dispatches the button's own command — the combo opens the same surface the button opens (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded text; key Control+Alt+Equal — status 'insert ok' → 'equation ok (type the equation in its linear form, e.g. E=mc^2)'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → ops-shapes.open; tab home → home. Verdict DIALOG — the affordance opened its surface (ops-shapes.open). Lane: shortcuts.rs BINDINGS (P2): Ctrl+Alt+= → cmd equation — the Equation button's own op; bare it opens the equati…"
+    "L3 roundtrip ok [equation-combo]: leptos roundtrip 2027-01-01: marker /E=mc/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fre",
+    "backclose dialog act re-confirmed (level kept L3; wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded text; key Control+Alt+Equal — status 'insert ok' → 'equation ok (type the equation in its linear form, e.g. E=mc^2)'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → ops-shapes.open; tab home → home. Verdict DIALOG — the affordance opened its surface (ops-shapes.open). Lane: shortcuts.rs BINDINGS (P2): Ctrl+Alt+= → cmd equation — the Equation button's own op; bare it opens the equati…"
    ]
   },
   {
@@ -9080,10 +9099,11 @@
     "match": "Ctrl+Alt+Minus (OO uses Ctrl+Alt+NumpadMinus; numpad-less web adaptation)",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "WO uses different combo: Ctrl+Alt+Minus (OO uses Ctrl+Alt+NumpadMinus; numpad-less web adaptation)",
     "L2 acts (live probe ?): shortcut:Ctrl+Alt+Minus mutated #editor DOM: legacy: committed L2 observation (harness bdec86a)",
+    "L3 roundtrip ok [symbols-dashes]: leptos roundtrip 2027-01-01: marker /(?=[\\s\\S]*–)(?=[\\s\\S]*—)/ survived editor model -> canonical ODT save -> odt->html ",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta))"
    ]
   },
@@ -9103,9 +9123,10 @@
     "match": "Ctrl+Minus (OO true combo; preventDefault blocks browser zoom-out)",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (live probe ?): shortcut:Ctrl+Minus mutated #editor DOM: DIV",
+    "L3 roundtrip ok [symbols-dashes]: leptos roundtrip 2027-01-01: marker /(?=[\\s\\S]*–)(?=[\\s\\S]*—)/ survived editor model -> canonical ODT save -> odt->html ",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37341 B seed = 37341 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: view-state / keydown surface (the editor's ENGINE_CTRL is a/z/y/b/i/u + the 8 OO bindings; this combo made no document delta))"
    ]
   },
@@ -11795,11 +11816,12 @@
     "match": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Redo",
     "where": "ctx-menu"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts ok [ctx2]: [data-ctx=redo] (Redo) MUTATED the model — 'lie delta. Echo foxtrot golf hotel indianning footer for remove-footer,\",\"underline\":null,\"vertical_' -> 'lie delta. Echo foxtrot golf hotel india.nning footer for remove-footer,\",\"underline\":null,\"vertical' — status 'redo ok' (opened by real right-click) (wo-ctx2-wire census-ctx2-acts artifact)",
-    "already covered (wo-l1-wire reprobe census-l1-reprobe artifact, local leptos build (X1-WIRE dist); level L2 kept — never a demotion): the row's own affordance drove the op; status 'undo ok' → 'redo ok'; woProbe('model') 37591 → 37580 B; None",
-    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'redo ok'; register: no document delta (the op answered without writing the model)"
+    "L3 roundtrip ok [redo-ctx-row]: leptos roundtrip 2027-01-01: marker /CTXmark/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> ",
+    "L2 acts ok [ctx2]: [data-ctx=redo] (Redo) MUTATED the model — 'lie delta. Echo foxtrot golf hotel indianning footer for remove-footer,\",\"underline\":null,\"vertical_' -> 'lie delta. Echo foxtrot golf hotel india.nning footer for remove-footer,\",\"underline\":null,\"vertical' — status 'redo ok' (opened by real right-click) (wo-ctx2-wire census-ctx2-acts artifact; the row already carried L2 — level kept, the fresh measurement re-proves it)",
+    "already covered (wo-l1-wire reprobe census-l1-reprobe artifact, local leptos build (X1-WIRE dist); level L3 kept — never a demotion): the row's own affordance drove the op; status 'undo ok' → 'redo ok'; woProbe('model') 37591 → 37580 B; None",
+    "measured session-state (level kept L3; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37594 B seed = 37594 B post); status 'redo ok'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {

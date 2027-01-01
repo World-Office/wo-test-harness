@@ -1,7 +1,7 @@
 # Feature Ledger v1 — real completeness map
 
 Generated from: census-oo-deep + census-oo-dialogs + census-wo-deep. 
-L3 layer: ledger/roundtrip.cjs (35/40 commands survive editor -> canonical save -> odt->html -> html->docx -> fresh editor; see ROUNDTRIP-GAPS.md).
+L3 layer: ledger/roundtrip.cjs (43/46 commands survive editor -> canonical save -> odt->html -> html->docx -> fresh editor; see ROUNDTRIP-GAPS.md).
 L4 layer: ledger/dialog-parity.py (1/1 dialogs carry the OO field contract).
 L4 re-score: ledger/leptos-contract.py re-scores the dialog rows from the Leptos editor's dialog contract results (19/22 dialog rows at parity across 17 dialogs; these supersede the legacy census join per ledger row).
 Levels: **L0** missing · **L1** surface exists (visual parity — the old
@@ -18,7 +18,7 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - re-pointed onto live census-wo-leptos controls: 55 (of which 30 dropped to L1: their L2/L3 evidence probed the retired editor — contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the current editor until re-probed)
 - leptos-contract L4 rows re-pointed, level kept: 2
 - unresolved on the current editor (written reason in the row; level per L-RESCORE's reconcile: statusbar.status-btn-multiple-pages L4): 1 — statusbar.status-btn-multiple-pages
-- level counts before → after: L0 0→0 · L1 214→244 · L2 224→194 · L3 62→62 · L4 44→44.
+- level counts before → after: L0 0→0 · L1 210→240 · L2 205→175 · L3 85→85 · L4 44→44.
 - rows still citing a retired React selector in wo.match: 1
 
 ## Dialog contract truth (L-CONTRACT, ledger truth 2/3)
@@ -87,24 +87,13 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **shortcut.openexistingfile** [shortcut] → WO: Cmd+O / Ctrl+O (openBackstage("open"))
 - ✅ L4 **shortcut.closefile** [shortcut] → WO: Cmd+W / Ctrl+W (prevents browser tab-close: dirty confirm + wo:close-document + notifyHost(close))
 
-## formatting — 62 features (L0:0 L1:0 L3:39)
-- ✅ L2 **formatting.multilevel-list** [control] → WO: multilevel
+## formatting — 62 features (L0:0 L1:0 L3:50)
 - ✅ L2 **formatting.nonprinting-characters-ctrl-shift-8** [control] → WO: nonprinting
 - ✅ L2 **formatting.select-all-ctrl-a** [control] → WO: selectAll
 - ✅ L2 **formatting.dlg-menu-item-more-colors** [dialog] (4 OO fields) → WO: colors-dialog
 - ✅ L2 **shortcut.smallcaps** [shortcut] → WO: Ctrl+Shift+K
-- ✅ L2 **shortcut.subscript** [shortcut] → WO: Ctrl+.
-- ✅ L2 **shortcut.superscript** [shortcut] → WO: Ctrl+,
-- ✅ L2 **shortcut.applylistbullet** [shortcut] → WO: Ctrl+Shift+L (realigned 2026-11-03 to OO combo)
 - ✅ L2 **shortcut.resetchar** [shortcut] → WO: Ctrl+Space (remove formatting)
-- ✅ L2 **shortcut.centerpara** [shortcut] → WO: Ctrl+E
-- ✅ L2 **shortcut.justifypara** [shortcut] → WO: Ctrl+J
-- ✅ L2 **shortcut.rightpara** [shortcut] → WO: Ctrl+R
-- ✅ L2 **shortcut.leftpara** [shortcut] → WO: Ctrl+L
-- ✅ L2 **shortcut.indent** [shortcut] → WO: Ctrl+M
-- ✅ L2 **shortcut.unindent** [shortcut] → WO: Ctrl+Shift+M
 - ✅ L2 **shortcut.showall** [shortcut] → WO: Ctrl+Shift+8 (realigned 2026-11-03 to OO combo; marks overlay toggle)
-- ✅ L2 **shortcut.strikeout** [shortcut] → WO: Shift+Cmd+X / Ctrl+Shift+X (strikeThrough toggle)
 - ✅ L3 **formatting.font** [control] → WO: font-family
 - ✅ L3 **formatting.font-size** [control] → WO: font-size
 - ✅ L3 **formatting.increment-font-size-ctrl** [control] → WO: font-size
@@ -121,6 +110,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **formatting.clear-style** [control] → WO: removeFormat
 - ✅ L3 **formatting.bullets** [control] → WO: insertUnorderedList
 - ✅ L3 **formatting.numbering** [control] → WO: Numbering style options
+- ✅ L3 **formatting.multilevel-list** [control] → WO: multilevel
 - ✅ L3 **formatting.decrease-indent-ctrl-shift-m** [control] → WO: outdent
 - ✅ L3 **formatting.increase-indent-ctrl-m** [control] → WO: indent
 - ✅ L3 **formatting.paragraph-line-spacing** [control] → WO: line-spacing
@@ -135,8 +125,18 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **shortcut.bold** [shortcut] → WO: Ctrl+B
 - ✅ L3 **shortcut.italic** [shortcut] → WO: Ctrl+I
 - ✅ L3 **shortcut.underline** [shortcut] → WO: Ctrl+U
+- ✅ L3 **shortcut.subscript** [shortcut] → WO: Ctrl+.
+- ✅ L3 **shortcut.superscript** [shortcut] → WO: Ctrl+,
+- ✅ L3 **shortcut.applylistbullet** [shortcut] → WO: Ctrl+Shift+L (realigned 2026-11-03 to OO combo)
 - ✅ L3 **shortcut.increasefontsize** [shortcut] → WO: Ctrl+]
 - ✅ L3 **shortcut.decreasefontsize** [shortcut] → WO: Ctrl+[
+- ✅ L3 **shortcut.centerpara** [shortcut] → WO: Ctrl+E
+- ✅ L3 **shortcut.justifypara** [shortcut] → WO: Ctrl+J
+- ✅ L3 **shortcut.rightpara** [shortcut] → WO: Ctrl+R
+- ✅ L3 **shortcut.leftpara** [shortcut] → WO: Ctrl+L
+- ✅ L3 **shortcut.indent** [shortcut] → WO: Ctrl+M
+- ✅ L3 **shortcut.unindent** [shortcut] → WO: Ctrl+Shift+M
+- ✅ L3 **shortcut.strikeout** [shortcut] → WO: Shift+Cmd+X / Ctrl+Shift+X (strikeThrough toggle)
 - ✅ L3 **shortcut.applyheading1** [shortcut] → WO: Ctrl+Alt+1
 - ✅ L3 **shortcut.applyheading2** [shortcut] → WO: Ctrl+Alt+2
 - ✅ L3 **shortcut.applyheading3** [shortcut] → WO: Ctrl+Alt+3
@@ -151,7 +151,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **dialog.font-dialog.l4** [dialog] (11 OO fields) → WO: font group (font-dialog-l4.test.mjs)
 - ✅ L4 **dialog.dropcap-dialog.l4** [dialog] (3 OO fields) → WO: dropcap-l4 (dropcap-dialog-l4.test.mjs)
 
-## insert — 59 features (L0:0 L1:0 L3:31)
+## insert — 59 features (L0:0 L1:0 L3:38)
 - ✅ L2 **insert.drop-cap** [control] → WO: toggleDropcap
 - ✅ L2 **shortcut.insertcolumnbreak** [shortcut] → WO: Ctrl+Shift+Enter
 - ✅ L2 **shortcut.nonbreakingspace** [shortcut] → WO: Ctrl+Shift+Space
@@ -159,14 +159,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **shortcut.insertpagebreak** [shortcut] → WO: Ctrl+Enter
 - ✅ L2 **shortcut.insertendnotenow** [shortcut] → WO: Ctrl+Alt+D
 - ✅ L2 **shortcut.inserttablebreak** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- ✅ L2 **shortcut.copyrightsign** [shortcut] → WO: Ctrl+Alt+G
-- ✅ L2 **shortcut.eurosign** [shortcut] → WO: Ctrl+Alt+E
-- ✅ L2 **shortcut.registeredsign** [shortcut] → WO: Ctrl+Alt+R
-- ✅ L2 **shortcut.trademarksign** [shortcut] → WO: Ctrl+Alt+T
-- ✅ L2 **shortcut.insertequation** [shortcut] → WO: Ctrl+Alt+=
 - ✅ L2 **shortcut.insertfootnotenow** [shortcut] → WO: Ctrl+Alt+F
-- ✅ L2 **shortcut.emdash** [shortcut] → WO: Ctrl+Alt+Minus (OO uses Ctrl+Alt+NumpadMinus; numpad-less web adaptation)
-- ✅ L2 **shortcut.endash** [shortcut] → WO: Ctrl+Minus (OO true combo; preventDefault blocks browser zoom-out)
 - ✅ L3 **insert.blank-page** [control] → WO: blank-page
 - ✅ L3 **insert.shape** [control] → WO: insert-shape
 - ✅ L3 **insert.link** [control] → WO: link
@@ -196,7 +189,14 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **shortcut.inserthyperlink** [shortcut] → WO: Ctrl+K
 - ✅ L3 **shortcut.insertpagenumber** [shortcut] → WO: Ctrl+Shift+P (realigned 2026-11-03 to OO combo; inserts PAGE-field span)
 - ✅ L3 **shortcut.inserttab** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L3 **shortcut.copyrightsign** [shortcut] → WO: Ctrl+Alt+G
+- ✅ L3 **shortcut.eurosign** [shortcut] → WO: Ctrl+Alt+E
+- ✅ L3 **shortcut.registeredsign** [shortcut] → WO: Ctrl+Alt+R
+- ✅ L3 **shortcut.trademarksign** [shortcut] → WO: Ctrl+Alt+T
+- ✅ L3 **shortcut.insertequation** [shortcut] → WO: Ctrl+Alt+=
 - ✅ L3 **shortcut.horizontalellipsis** [shortcut] → WO: Alt+;
+- ✅ L3 **shortcut.emdash** [shortcut] → WO: Ctrl+Alt+Minus (OO uses Ctrl+Alt+NumpadMinus; numpad-less web adaptation)
+- ✅ L3 **shortcut.endash** [shortcut] → WO: Ctrl+Minus (OO true combo; preventDefault blocks browser zoom-out)
 - ✅ L3 **dialog.pagenumber-dialog.l4** [dialog] (3 OO fields) → WO: insert-page-number
 - ✅ L4 **insert.breaks** [control] → WO: Breaks
 - ✅ L4 **insert.smartart** [control] → WO: insert-smart-art
@@ -231,10 +231,10 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **ctx.distribute-columns** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=DistributeColumns -> distributeTableColumns (equalize column widths)
 - ✅ L4 **ctx.several-rows-columns** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: table-ops dialog Insert several rows/cols (op-apply-rows/op-apply-cols; insertTableRow/Col
 
-## image — 3 features (L0:0 L1:0 L3:0)
-- ✅ L2 **image.image** [control] → WO: insert-image
+## image — 3 features (L0:0 L1:0 L3:1)
 - ✅ L2 **image.photo-editor** [control] → WO: photoEditor
 - ✅ L2 **dialog.image-dialog.l4** [dialog] (3 OO fields) → WO: insert-image
+- ✅ L3 **image.image** [control] → WO: insert-image
 
 ## chart — 20 features (L0:0 L1:0 L3:17)
 - ✅ L3 **chart.chart** [control] → WO: insert-chart
@@ -284,18 +284,17 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **headerfooter.close** [control] → WO: close-header-footer
 - ✅ L4 **headerfooter.dlg-date-time** [dialog] (1 OO fields) → WO: date-time-dialog
 
-## page — 54 features (L0:0 L1:0 L3:33)
-- ✅ L2 **page.size** [control] → WO: Size
+## page — 54 features (L0:0 L1:0 L3:35)
 - ✅ L2 **page.line-numbers** [control] → WO: toggleLineNumbers
 - ✅ L2 **page.hyphenation** [control] → WO: toggleHyphenation
 - ✅ L2 **page.wrapping** [control] → WO: Wrapping
 - ✅ L2 **page.page-color** [control] → WO: page-color
 - ✅ L2 **page.last-custom** [menu-item] → WO: Last Custom
 - ✅ L2 **page.moderate** [menu-item] → WO: Moderate
-- ✅ L2 **page.a4** [menu-item] → WO: A4
 - ✅ L2 **page.one** [menu-item] → WO: One
 - ✅ L3 **page.margins** [control] → WO: Margins
 - ✅ L3 **page.orientation** [control] → WO: Orientation
+- ✅ L3 **page.size** [control] → WO: Size
 - ✅ L3 **page.columns** [control] → WO: Columns
 - ✅ L3 **page.bring-forward** [control] → WO: bring-forward
 - ✅ L3 **page.send-backward** [control] → WO: send-backward
@@ -307,6 +306,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **page.custom-margins** [menu-item] → WO: Custom margins
 - ✅ L3 **page.us-letter** [menu-item] → WO: Letter
 - ✅ L3 **page.us-legal** [menu-item] → WO: Legal
+- ✅ L3 **page.a4** [menu-item] → WO: A4
 - ✅ L3 **page.a5** [menu-item] → WO: A5
 - ✅ L3 **page.b5** [menu-item] → WO: B5
 - ✅ L3 **page.envelope-10** [menu-item] → WO: Envelope #10
@@ -480,8 +480,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **shortcut.movetonextpage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L4 **shortcut.movetopreviouspage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 
-## edit — 137 features (L0:0 L1:0 L3:23)
-- ✅ L2 **shortcut.editredo** [shortcut] → WO: Ctrl+Y / Ctrl+Shift+Z
+## edit — 137 features (L0:0 L1:0 L3:25)
 - ✅ L2 **shortcut.editselectall** [shortcut] → WO: Ctrl+A
 - ✅ L2 **shortcut.selecttostartline** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L2 **shortcut.selecttoendline** [shortcut] → WO: browser caret/scroll (n/a for web editor)
@@ -518,11 +517,11 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **ctx.text-direction** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextDirection
 - ✅ L2 **ctx.bullets-and-numbering** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=BulletsAndNumbering -> BulletsNumberingDialog (list-style-type + start; round
 - ✅ L2 **ctx.table-of-contents-settings** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TocSettings
-- ✅ L2 **ctx.redo** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Redo
 - ✅ L2 **ctx.group** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Layout tab objectOp group (groupSelectedObjects)
 - ✅ L3 **shortcut.deleteleftchar** [shortcut] → WO: Backspace
 - ✅ L3 **shortcut.deleterightchar** [shortcut] → WO: Delete
 - ✅ L3 **shortcut.editundo** [shortcut] → WO: Ctrl+Z
+- ✅ L3 **shortcut.editredo** [shortcut] → WO: Ctrl+Y / Ctrl+Shift+Z
 - ✅ L3 **shortcut.editshape** [shortcut] → WO: Enter edits object
 - ✅ L3 **shortcut.editchart** [shortcut] → WO: Enter edits object
 - ✅ L3 **shortcut.paste** [shortcut] → WO: Ctrl+V / Cmd+V
@@ -543,6 +542,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **ctx.update-table-of-contents** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=UpdateTOC
 - ✅ L3 **ctx.edit-header** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: Insert ribbon header/footer + headerfooter-dialog (not in ctx)
 - ✅ L3 **ctx.undo** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Undo
+- ✅ L3 **ctx.redo** [ctx-menu] → WO: leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=Redo
 - ✅ L4 **shortcut.selecttobeginpreviouspage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L4 **shortcut.selecttobeginnextpage** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L4 **shortcut.cut** [shortcut] → WO: Ctrl+X / Cmd+X

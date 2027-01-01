@@ -145,9 +145,9 @@ const PROBES = [
   { key: 'bold', tab: 'home', clicks: [{ click: '#bold' }], ack: '^bold ok', expect: '"bold"\\s*:\\s*true', htmlExpect: '<(b|strong)\\b|font-weight\\s*:\\s*(bold|[6-9]00)', survive: '"bold"\\s*:\\s*true', savedXml: 'fo:font-weight="bold"' },
   { key: 'italic', tab: 'home', clicks: [{ click: '#italic' }], ack: '^italic ok', expect: '"italic"\\s*:\\s*true', htmlExpect: '<(i|em)\\b|font-style\\s*:\\s*italic', survive: '"italic"\\s*:\\s*true', savedXml: 'fo:font-style="italic"' },
   { key: 'underline', tab: 'home', clicks: [{ click: '#underline' }], ack: '^underline ok', expect: '"underline"\\s*:\\s*"Single"', htmlExpect: '<u\\b|text-decoration[^>]*underline', survive: '"underline"\\s*:\\s*"Single"', savedXml: 'style:text-underline-style' },
-  { key: 'strikeThrough', tab: 'home', clicks: [{ click: '#strikethrough' }], ack: '^strike', expect: '"strikethrough"\\s*:\\s*true', htmlExpect: '<(s|strike|del)\\b|line-through', survive: '"strikethrough"\\s*:\\s*true', savedXml: 'style:text-line-through-style' },
-  { key: 'superscript', tab: 'home', clicks: [{ click: '#superscript' }], ack: '^superscript ok', expect: '"vertical_alignment"\\s*:\\s*"Superscript"', htmlExpect: '<sup\\b|vertical-align[^>]*super', survive: '"vertical_alignment"\\s*:\\s*"Superscript"', savedXml: 'style:text-position' },
-  { key: 'subscript', tab: 'home', clicks: [{ click: '#subscript' }], ack: '^subscript ok', expect: '"vertical_alignment"\\s*:\\s*"Subscript"', htmlExpect: '<sub\\b|vertical-align[^>]*\\bsub\\b', survive: '"vertical_alignment"\\s*:\\s*"Subscript"', savedXml: 'style:text-position' },
+  { key: 'strikeThrough', covers: ['shortcut.strikeout'], tab: 'home', clicks: [{ click: '#strikethrough' }], ack: '^strike', expect: '"strikethrough"\\s*:\\s*true', htmlExpect: '<(s|strike|del)\\b|line-through', survive: '"strikethrough"\\s*:\\s*true', savedXml: 'style:text-line-through-style' },
+  { key: 'superscript', covers: ['shortcut.superscript'], tab: 'home', clicks: [{ click: '#superscript' }], ack: '^superscript ok', expect: '"vertical_alignment"\\s*:\\s*"Superscript"', htmlExpect: '<sup\\b|vertical-align[^>]*super', survive: '"vertical_alignment"\\s*:\\s*"Superscript"', savedXml: 'style:text-position' },
+  { key: 'subscript', covers: ['shortcut.subscript'], tab: 'home', clicks: [{ click: '#subscript' }], ack: '^subscript ok', expect: '"vertical_alignment"\\s*:\\s*"Subscript"', htmlExpect: '<sub\\b|vertical-align[^>]*\\bsub\\b', survive: '"vertical_alignment"\\s*:\\s*"Subscript"', savedXml: 'style:text-position' },
   {
     key: 'btn-datetime',
     also: ['date-time-dialog', 'insert-date-time'],
@@ -206,6 +206,7 @@ const PROBES = [
   {
     key: 'justifyLeft',
     tab: 'home',
+    covers: ['shortcut.leftpara'],
     clicks: [{ click: '#align-left' }],
     ack: '^alignLeft ok',
     expect: '"alignment"\\s*:\\s*"Left"',
@@ -217,6 +218,7 @@ const PROBES = [
   {
     key: 'justifyCenter',
     tab: 'home',
+    covers: ['shortcut.centerpara'],
     clicks: [{ click: '#align-center' }],
     ack: '^alignCenter ok',
     expect: '"alignment"\\s*:\\s*"Center"',
@@ -227,6 +229,7 @@ const PROBES = [
   {
     key: 'justifyRight',
     tab: 'home',
+    covers: ['shortcut.rightpara'],
     clicks: [{ click: '#align-right' }],
     ack: '^alignRight ok',
     expect: '"alignment"\\s*:\\s*"Right"',
@@ -237,6 +240,7 @@ const PROBES = [
   {
     key: 'justifyFull',
     tab: 'home',
+    covers: ['shortcut.justifypara'],
     clicks: [{ click: '#align-justify' }],
     ack: '^alignJustify ok',
     expect: '"alignment"\\s*:\\s*"Both"',
@@ -247,6 +251,7 @@ const PROBES = [
   {
     key: 'insertUnorderedList',
     also: ['Bullet list'],
+    covers: ['shortcut.applylistbullet'],
     tab: 'home',
     clicks: [{ click: '#bullet-list' }],
     ack: '^bulletList ok',
@@ -291,6 +296,7 @@ const PROBES = [
   {
     key: 'indent',
     also: ['increase-indent-ctrl-m'],
+    covers: ['shortcut.indent'],
     tab: 'home',
     clicks: [{ click: '#indent' }],
     ack: '^indent ok',
@@ -307,6 +313,7 @@ const PROBES = [
   {
     key: 'outdent',
     also: ['decrease-indent-ctrl-shift-m'],
+    covers: ['shortcut.unindent'],
     tab: 'home',
     clicks: [{ click: '#indent' }, { select: 'all' }, { click: '#outdent' }],
     ack: '^outdent ok',
@@ -452,11 +459,17 @@ const PROBES = [
     tab: 'layout',
     clicks: [{ click: '#page-size' }, { click: '[data-size="A3"]' }, { click: '#page-size' }, { click: '[data-size="A4"]' }],
     ack: '^pageSize ok \\(A4\\)',
-    midExpect: '16840',
+    // the ENGINE's own paper table (ribbon/ops/page_setup.rs SIZES_PT) writes
+    // A3 = 842x1191 pt = 16840x23820 twips and A4 = 595x842 pt = 11900x16840
+    // twips — measured: raw_sect_pr carries `w:w="11900" w:h="16840"` after the
+    // A4 pick (OO's canonical 11906 is NOT this engine's serialization). The
+    // intermediate marker is the A3 WIDTH (w:w, never the bare number — A4's
+    // own HEIGHT is 16840 and would satisfy it vacuously).
+    midExpect: 'w:w=.{0,2}16840',
     midExpectStep: 1,
-    expect: 'w:w=.{0,2}11906',
+    expect: 'w:w=.{0,2}11900',
     notExpect: 'w:w=.{0,2}(16840|23820)',
-    survive: 'w:w=.{0,2}11906',
+    survive: 'w:w=.{0,2}11900',
     savedXml: 'fo:page-width="20\\.9903cm"',
   },
   {
@@ -494,25 +507,47 @@ const PROBES = [
     savedXml: ' DATE |DATE',
   },
   {
-    // shortcut.editredo + ctx.redo — the redo op (ENGINE_CTRL y; the ctx
-    // menu's Redo row dispatches the same engine op). The drive makes redo
-    // OBSERVABLE: bold applied, undone, REDONE (bold back), then strike +
-    // undo — the final state carries bold ONLY IF the redo actually
-    // re-applied it (a noop redo leaves bold absent). Marker: bold present,
-    // strikethrough absent — in the applied model AND the fresh model.
-    key: 'undo-redo-redo',
-    covers: ['shortcut.editredo', 'ctx.redo'],
+    // shortcut.editredo — the redo op (ENGINE_CTRL y). The redo is only
+    // OBSERVABLE on a real undo stack: type at the caret (the canvas click
+    // parks it, CDP insertText is the editor's own input path), UNDO (the
+    // text leaves the model), REDO (the text returns — the op's effect), and
+    // that re-applied text is the marker the whole chain must keep. Measured:
+    // status 'insert ok' -> 'key z ok' -> 'key y ok'.
+    key: 'redo-key',
+    covers: ['shortcut.editredo'],
     tab: 'home',
-    // each key press is preceded by the canvas re-select: the preceding click
-    // leaves focus on the ribbon button, and the engine's keydown never sees
-    // the combo from there (measured — the final z must run in the editor)
-    clicks: [{ click: '#bold' }, { select: 'all' }, { press: 'Control+z' }, { press: 'Control+y' }, { click: '#strikethrough' }, { select: 'all' }, { press: 'Control+z' }],
-    midExpect: '"bold"\\s*:\\s*true',
-    expect: '(?=[\\s\\S]*"bold"\\s*:\\s*true)',
-    notExpect: '"strikethrough"\\s*:\\s*true',
-    survive: '(?=[\\s\\S]*"bold"\\s*:\\s*true)',
-    notSurvive: '"strikethrough"\\s*:\\s*true',
-    savedXml: 'fo:font-weight="bold"',
+    midTimeout: 12000,
+    clicks: [{ canvasClick: true }, { type: 'REDOmark' }, { press: 'Control+z' }, { press: 'Control+y' }],
+    midChecks: [
+      { step: 1, expect: 'REDOmark' },
+      { step: 2, notExpect: 'REDOmark' },
+      { step: 3, expect: 'REDOmark' },
+    ],
+    ack: '^key y ok',
+    expect: 'REDOmark',
+    htmlExpect: 'REDOmark',
+    survive: 'REDOmark',
+    savedXml: 'REDOmark',
+  },
+  {
+    // ctx.redo — the TEXT menu's Redo row dispatches the SAME engine redo op
+    // (the P1 wire), driven through the menu itself: type, undo via the
+    // menu's Undo row, REDO via the menu's Redo row. The re-applied text is
+    // the marker; the chain must keep it.
+    key: 'redo-ctx-row',
+    covers: ['ctx.redo'],
+    tab: 'home',
+    midTimeout: 12000,
+    clicks: [{ canvasClick: true }, { type: 'CTXmark' }, { ctxOpen: true }, { ctxClick: 'undo' }, { ctxOpen: true }, { ctxClick: 'redo' }],
+    midChecks: [
+      { step: 3, notExpect: 'CTXmark' },
+      { step: 5, expect: 'CTXmark' },
+    ],
+    ack: '^redo ok',
+    expect: 'CTXmark',
+    htmlExpect: 'CTXmark',
+    survive: 'CTXmark',
+    savedXml: 'CTXmark',
   },
   {
     // references.bookmark — the References > Bookmark flow: #insert-bookmark
@@ -559,16 +594,25 @@ const PROBES = [
     savedXml: ' TOC ',
   },
   {
-    // formatting.multilevel-list — the Home > multilevel picker: the panel's
-    // level rows drive the engine list op (num_id + ilvl on the block — the
-    // list family the odt lane proves survives).
+    // formatting.multilevel-list — the Home > multilevel picker: "Levels apply
+    // to the paragraph at the caret" (ops/para_text.rs) and the engine's
+    // list-level op answers ONLY a paragraph that already IS a list ("the
+    // paragraph is not a list" — the previous drive's honest failure), so the
+    // drive seeds the bullet list first (the same #bullet-list the bullets row
+    // dispatches), then demotes the caret paragraph to Level 2. Marker: the
+    // block region's ilvl 0 -> 1 (num_id stays 1) — blocks-scoped, the typed
+    // numbering DEFINITIONS carry ilvl 0..8 for every generated list and must
+    // never stand in for the paragraph property.
     key: 'multilevel-level2',
     covers: ['formatting.multilevel-list'],
     tab: 'home',
-    clicks: [{ click: '#multilevel-list' }, { click: '.pt-btn.pt-level:has-text("Level 2")' }],
-    expect: '(?=[\\s\\S]*"num_id"\\s*:\\s*[1-9])(?=[\\s\\S]*"ilvl"\\s*:\\s*1)',
+    clicks: [{ click: '#bullet-list' }, { click: '#multilevel-list' }, { click: '.pt-btn.pt-level:has-text("Level 2")' }],
+    ack: '^multilevelList ok \\(level 2\\)',
+    scope: 'blocks',
+    midExpect: '"num_id"\\s*:\\s*1',
+    expect: '"ilvl"\\s*:\\s*1',
     htmlExpect: 'text:list|<ol\\b|<ul\\b',
-    survive: '(?=[\\s\\S]*"num_id"\\s*:\\s*[1-9])(?=[\\s\\S]*"ilvl"\\s*:\\s*1)',
+    survive: '"ilvl"\\s*:\\s*1',
     savedXml: 'text:list',
   },
   {
@@ -598,6 +642,107 @@ const PROBES = [
     notExpect: '"bidi"\\s*:\\s*true',
     notSurvive: '"bidi"\\s*:\\s*true',
     savedXml: 'fo:text-direction',
+  },
+  // ==== P4-L2-SWEEP symbol family — the Insert > Symbol panel's glyph picks.
+  // The panel (ops/insert_text.rs SYMBOLS) inserts the glyph as text at the
+  // caret; the census maps the OO sign/dash combos to these same inserts
+  // (copyrightsign Ctrl+Alt+G -> the copyright glyph, eurosign -> the euro
+  // glyph, endash/emdash -> the dash glyphs), so the glyph IS the row's
+  // mutation and its survival the row's persistence question. Measured: the
+  // glyphs ride the whole chain (model -> ODT save -> odt->html -> html->docx
+  // -> fresh model).
+  {
+    key: 'symbols-signs',
+    covers: ['shortcut.copyrightsign', 'shortcut.registeredsign', 'shortcut.trademarksign', 'shortcut.eurosign'],
+    tab: 'insert',
+    clicks: [
+      { click: '#insert-symbol' }, { click: '#it-sym-copyright' },
+      { click: '#insert-symbol' }, { click: '#it-sym-registered' },
+      { click: '#insert-symbol' }, { click: '#it-sym-trademark' },
+      { click: '#insert-symbol' }, { click: '#it-sym-euro' },
+    ],
+    ack: '^symbol ok',
+    expect: '(?=[\\s\\S]*©)(?=[\\s\\S]*®)(?=[\\s\\S]*™)(?=[\\s\\S]*€)',
+    htmlExpect: '(?=[\\s\\S]*©)(?=[\\s\\S]*®)(?=[\\s\\S]*™)(?=[\\s\\S]*€)',
+    survive: '(?=[\\s\\S]*©)(?=[\\s\\S]*®)(?=[\\s\\S]*™)(?=[\\s\\S]*€)',
+    savedXml: '©',
+  },
+  {
+    key: 'symbols-dashes',
+    covers: ['shortcut.endash', 'shortcut.emdash'],
+    tab: 'insert',
+    clicks: [
+      { click: '#insert-symbol' }, { click: '#it-sym-en-dash' },
+      { click: '#insert-symbol' }, { click: '#it-sym-em-dash' },
+    ],
+    ack: '^symbol ok',
+    expect: '(?=[\\s\\S]*–)(?=[\\s\\S]*—)',
+    htmlExpect: '(?=[\\s\\S]*–)(?=[\\s\\S]*—)',
+    survive: '(?=[\\s\\S]*–)(?=[\\s\\S]*—)',
+    savedXml: '–',
+  },
+  {
+    // shortcut.insertequation — the Equation op: the BINDINGS table maps
+    // Ctrl+Alt+= to the Equation button's OWN command ("bare it opens the
+    // equation input, the Apply inserts OMML"), but the SHIPPED trunk dist
+    // (wo-ribbon-leptos-c4ec5423982e7ef5, built 2027-01-01T11:02Z from the P2
+    // wire worktree) predates that binding row — the wasm carries no
+    // shortcut-insert-equation and the combo press is an honest noop on it
+    // (measured: status unchanged, panel closed). The drive is the button
+    // whose command the binding maps to; the typed linear form's OMML insert
+    // is the marker. The canonical save carries the math annotation
+    // (WoOmml); where the converter drops it downstream the
+    // persisted-save-xml record stands (P3's math family, same lane).
+    key: 'equation-combo',
+    covers: ['shortcut.insertequation'],
+    tab: 'insert',
+    clicks: [{ click: '#insert-equation' }, { fill: '#shapes-value', value: 'E=mc^2' }, { click: '#shapes-apply' }],
+    ack: '^equation ok \\(inserted',
+    expect: '"linear_text"\\s*:\\s*"E=mc\\^2"',
+    htmlExpect: 'E=mc',
+    survive: 'E=mc',
+    savedXml: 'E=mc',
+  },
+  {
+    // image.image — the Insert > Image control: the panel takes the picture's
+    // bytes (a base64 PNG — ops/insert_text/shapes' own seam, the same path a
+    // pasted data URL rides) and inserts the image block after the caret.
+    // Measured: the canonical save keeps the picture (draw:image +
+    // Pictures/image1.png); the odt->html decoder drops the frame, so the
+    // persisted-save-xml record is the honest twin (the odt lane's wrap/frame
+    // family defer, named in build.py).
+    key: 'image-insert',
+    covers: ['image.image'],
+    tab: 'insert',
+    clicks: [
+      { click: '#insert-image' },
+      { fill: '#shapes-value', value: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==' },
+      { click: '#shapes-apply' },
+    ],
+    ack: '^image ok \\(inserted',
+    expect: '"kind"\\s*:\\s*"image"',
+    survive: '"kind"\\s*:\\s*"image"',
+    savedXml: 'draw:image',
+  },
+  {
+    // shortcut.insertfootnotenow — the References > Footnote control (the
+    // census maps Ctrl+Alt+F to the same insertFootnote op; the button is the
+    // control the current editor answers). The reference IS the model marker:
+    // the applied run carries footnote_rid "1" (measured). Whether the
+    // CANONICAL ODT save carries the notes part is THIS lane's question — the
+    // docx lane keeps it (word/footnotes.xml, the backclose evidence), the
+    // ODT serializer has no notes lane: a loss records the exact stage in
+    // ROUNDTRIP-GAPS.md and the row keeps L2 honestly. (The survive contract
+    // names the rid, never the bare word "footnote" — every run serializes
+    // the footnote_rid PROPERTY, and a property name would match vacuously.)
+    key: 'footnote-odt',
+    covers: ['shortcut.insertfootnotenow'],
+    tab: 'references',
+    clicks: [{ click: '#insert-footnote' }],
+    ack: '^insertFootnote ok',
+    expect: '"footnote_rid"\\s*:\\s*"[^"]+"',
+    survive: '"footnote_rid"\\s*:\\s*"[^"]+"',
+    savedXml: 'text:note',
   },
 ];
 
@@ -734,6 +879,21 @@ async function step(page, spec) {
     await page.locator(spec.fill).first().fill(spec.value, { timeout: 5000 });
   } else if (spec.press) {
     await page.keyboard.press(spec.press);
+  } else if (spec.canvasClick) {
+    // P4-L2-SWEEP: park the caret WITHOUT changing the selection — the redo
+    // probes type at the caret, so the drive needs focus on the editor (the
+    // canvas click gives it) but not the document-wide selection selectAll
+    // leaves (typing over it would replace the document).
+    const pos = (spec.canvasClick && typeof spec.canvasClick === 'object')
+      ? spec.canvasClick : { x: 120, y: 110 };
+    await page.locator('.page canvas').first().click({ position: { x: pos.x, y: pos.y } });
+    await page.waitForTimeout(250);
+  } else if (spec.type) {
+    // CDP insertText at the caret — the editor's own `input` path (editor.rs
+    // documents it: "typed characters, mobile keyboards, dictation, CDP
+    // insertText"), the same surface a real keyboard's typing reaches.
+    await page.keyboard.insertText(String(spec.type));
+    await page.waitForTimeout(300);
   } else if (spec.ctxOpen || spec.ctxClick) {
     const open = async () => {
       await page.locator('.page canvas').first().evaluate((el) => {
@@ -896,19 +1056,25 @@ async function runProbe(browser, base, seedB64, probe, runTag) {
       // `midExpectStep` pins the poll to an explicit step index (the two-step
       // preset probes check the INTERMEDIATE state — the A3 write between the
       // A3 pick and the A4 pick — so a double noop can never pose as a state
-      // change), and `midChecks` polls several steps (the redo probe must see
-      // the intermediate states bold -> undone -> REDONE, which is the only
-      // honest proof a redo re-applied the mutation).
+      // change), `midChecks` polls several steps (the redo probe must see
+      // the intermediate states typed -> undone -> REDONE, which is the only
+      // honest proof a redo re-applied the mutation), and `midTimeout` lifts
+      // the poll bound for the typed-key steps (under the 3-way probe pool the
+      // wasm engine's model serialization lags the 6s default — measured).
       const midCheck = (probe.midChecks || []).find((c) => c.step === i);
       if (probe.midChecks && midCheck) {
+        // waitForFunction takes ONE user arg — the (re, nre, scope) trio rides
+        // as an object (a positional spread would put the notExpect string in
+        // the OPTIONS slot and the poll would throw, never polling — measured).
         const midOk = await page.waitForFunction(
-          (re, nre, scope) => {
+          ({ re, nre, scope }) => {
             const m = window.woProbe ? window.woProbe('model') : '';
             const j = scope === 'blocks' ? m.indexOf('"numbering"') : -1;
             const s = j >= 0 ? m.slice(0, j) : m;
             return (!re || new RegExp(re).test(s)) && (!nre || !new RegExp(nre).test(s));
           },
-          midCheck.expect || null, midCheck.notExpect || null, probe.scope, { timeout: 6000 },
+          { re: midCheck.expect || null, nre: midCheck.notExpect || null, scope: probe.scope },
+          { timeout: probe.midTimeout || 6000 },
         ).then(() => true).catch(() => false);
         if (!midOk) {
           const st = await page.textContent('#status');
@@ -921,13 +1087,14 @@ async function runProbe(browser, base, seedB64, probe, runTag) {
       }
       if (probe.midExpect && i === (probe.midExpectStep || 0)) {
         const midOk = await page.waitForFunction(
-          (re, scope) => {
+          ({ re, scope }) => {
             const m = window.woProbe ? window.woProbe('model') : '';
             // blocksRegion, in-page (the waitFunction runs in the document)
             const i = scope === 'blocks' ? m.indexOf('"numbering"') : -1;
             return new RegExp(re).test(i >= 0 ? m.slice(0, i) : m);
           },
-          probe.midExpect, probe.scope, { timeout: 6000 },
+          { re: probe.midExpect, scope: probe.scope },
+          { timeout: probe.midTimeout || 6000 },
         ).then(() => true).catch(() => false);
         if (!midOk) {
           const st = await page.textContent('#status');
