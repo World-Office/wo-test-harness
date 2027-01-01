@@ -1,8 +1,8 @@
 # LEDGER2-ROUNDTRIP: persistence gaps
 
-Generated: 2026-12-29T07:45:09.389Z (leptos roundtrip 2026-12-29)
+Generated: 2027-01-01T11:19:18.216Z (leptos roundtrip 2027-01-01)
 Conversion endpoint: `http://127.0.0.1:8983/api/conversion/convert` (odt -> html -> docx)
-Editor: `/home/weiss/git/World-Office/server/apps/web/apps/ribbon-leptos/dist` — the LEPTOS/wasm editor (trunk dist, served statically,
+Editor: `/home/weiss/.local/state/agentflow/campaigns/wo-parity-100/worktrees/P2/apps/web/apps/ribbon-leptos/dist` — the LEPTOS/wasm editor (trunk dist, served statically,
 booted with `?doc_id=` and the docclient fetch stubbed; mutations applied by
 clicking the REAL ribbon controls; serialization = `woProbe("model")`; the save =
 `#file-save` (saveFile -> ODT bytes captured from the stubbed PUT). This probe was
@@ -540,4 +540,9 @@ dialog-only, or state toggles with no serialized marker).
 - `pdf.ribbon.leptos` (wo.match `pdf-leptos live ribbon census (pdf-ribbon-leptos.test.mjs)`) — lost attribute: none serialized (no marker contract)
 - `visio.ribbon.leptos` (wo.match `visio-leptos live ribbon census (visio-ribbon-leptos.test.mjs)`) — lost attribute: none serialized (no marker contract)
 - `word-dom.flows.gate` (wo.match `word-dom live gate flows (gate/common.sh → gate/<flow>.cjs, judged like gate/accept.sh)`) — lost attribute: none serialized (no marker contract)
+- `security.auth.required` (wo.match `server auth/WOPI test pins (wo-docserver::auth_audit::p1_every_mutating_route_rejects_unauthenticated_request, wo-docserver::auth_audit::p1_login_rejects_invalid_credentials… +4 more; 28 lib tests in core/crates/wo-docserver/src/auth_audit.rs + 3 identity-service bin tests)`) — lost attribute: none serialized (no marker contract)
+- `security.token.validation` (wo.match `server auth/WOPI test pins (wo-docserver::auth_audit::p2_session_token_wrong_signature_is_rejected, wo-docserver::auth_audit::p2_session_token_tampered_payload_is_rejected… +10 more; 28 lib tests in core/crates/wo-docserver/src/auth_audit.rs + 3 identity-service bin tests)`) — lost attribute: none serialized (no marker contract)
+- `security.wopi.locks` (wo.match `server auth/WOPI test pins (wo-docserver::auth_audit::p3_conflicting_holder_cannot_lock_unlock_or_refresh, wo-docserver::auth_audit::p3_release_requires_the_holder_and_frees_the_file… +4 more; 28 lib tests in core/crates/wo-docserver/src/auth_audit.rs + 3 identity-service bin tests)`) — lost attribute: none serialized (no marker contract)
+- `security.path.traversal` (wo.match `server auth/WOPI test pins (wo-docserver::auth_audit::p4_dictionary_rejects_dotdot_traversal, wo-docserver::auth_audit::p4_dictionary_absolute_targets_are_contained_in_the_root… +2 more; 28 lib tests in core/crates/wo-docserver/src/auth_audit.rs + 3 identity-service bin tests)`) — lost attribute: none serialized (no marker contract)
+- `security.identity.sessions` (wo.match `server auth/WOPI test pins (oidc_mod::audit_session_tests::p5_login_registers_a_session_and_unknown_state_is_rejected, oidc_mod::audit_session_tests::p5_session_state_is_single_use… +1 more; 28 lib tests in core/crates/wo-docserver/src/auth_audit.rs + 3 identity-service bin tests)`) — lost attribute: none serialized (no marker contract)
 

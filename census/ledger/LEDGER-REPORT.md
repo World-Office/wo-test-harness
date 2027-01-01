@@ -46,7 +46,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - 22/22 flows accepted in the run (0 could not run, 0 rejected); 183 manifest checks required, 242 PASS lines, 0 FAIL lines, 0 ~-tolerated → row word-dom.flows.gate at L2; bundle wasm 2,056,619 B (805,671 B gzip), js 64,410 B.
 - word-dom was an orphan of the quality net until W-SERVER/W-CI/W-PARITY: its gate suite had never run (bare `python3` on legion is a broken shim), no CI file referenced it, parity/deploy/budget listed five apps. A gate that cannot START must fail loudly — see knowledge/GATES.md.
 
-## file — 39 features (L0:0 L1:0 L3:0)
+## file — 39 features (L0:0 L1:0 L3:1)
 - ✅ L2 **file.file** [control] → WO: tab-file
 - ✅ L2 **file.home** [control] → WO: tab-home
 - ✅ L2 **file.draw** [control] → WO: tab-draw
@@ -67,8 +67,11 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **shortcut.save** [shortcut] → WO: Ctrl+S
 - ✅ L2 **shortcut.printpreviewandprint** [shortcut] → WO: Ctrl+P opens native print dialog (WO window.print)
 - ✅ L2 **shortcut.saveas** [shortcut] → WO: Ctrl+Shift+S (export backstage pane)
+- ✅ L2 **shortcut.opencontextmenu** [shortcut] → WO: Shift+F10 fires the contextmenu DOM event; WO handler shows the custom menu
 - ✅ L2 **shortcut.openfilepanel** [shortcut] → WO: Ctrl+Alt+F (openBackstage("open") + focus recent-files rail)
+- ✅ L2 **shortcut.opencommentfield** [shortcut] → WO: Opt+Cmd+A (Mac; openCommentDialog at caret)
 - ✅ L2 **shortcut.openchatpanel** [shortcut] → WO: Ctrl+Alt+Q
+- ✅ L3 **shortcut.updatefields** [shortcut] → WO: F9 (fieldOpAtSelection update)
 - ✅ L4 **file.insert** [control] → WO: insertBlankPage
 - ✅ L4 **file.ai** [control] → WO: AI changes
 - ✅ L4 **file.editing** [control] → WO: coedit-mode
@@ -80,14 +83,11 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **file.protect** [backstage-item] → WO: Protect
 - ✅ L4 **file.suggest-a-feature** [backstage-item] → WO: Suggest a feature
 - ✅ L4 **shortcut.openhelpmenu** [shortcut] → WO: F1 opens Help dialog
-- ✅ L4 **shortcut.opencontextmenu** [shortcut] → WO: Shift+F10 fires the contextmenu DOM event; WO handler shows the custom menu
 - ✅ L4 **shortcut.closemenu** [shortcut] → WO: Escape
-- ✅ L4 **shortcut.updatefields** [shortcut] → WO: F9 (fieldOpAtSelection update)
-- ✅ L4 **shortcut.opencommentfield** [shortcut] → WO: Opt+Cmd+A (Mac; openCommentDialog at caret)
 - ✅ L4 **shortcut.openexistingfile** [shortcut] → WO: Cmd+O / Ctrl+O (openBackstage("open"))
 - ✅ L4 **shortcut.closefile** [shortcut] → WO: Cmd+W / Ctrl+W (prevents browser tab-close: dirty confirm + wo:close-document + notifyHost(close))
 
-## formatting — 62 features (L0:0 L1:0 L3:37)
+## formatting — 62 features (L0:0 L1:0 L3:39)
 - ✅ L2 **formatting.multilevel-list** [control] → WO: multilevel
 - ✅ L2 **formatting.nonprinting-characters-ctrl-shift-8** [control] → WO: nonprinting
 - ✅ L2 **formatting.select-all-ctrl-a** [control] → WO: selectAll
@@ -130,6 +130,8 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **formatting.justified-ctrl-j** [control] → WO: justifyFull
 - ✅ L3 **formatting.shading** [control] → WO: Shading
 - ✅ L3 **formatting.borders** [control] → WO: openBorders
+- ✅ L3 **shortcut.copyformat** [shortcut] → WO: Ctrl+Alt+C (format painter — captures inline + semantic char formatting)
+- ✅ L3 **shortcut.pasteformat** [shortcut] → WO: Ctrl+Alt+V (format painter — applies to next selection as style span)
 - ✅ L3 **shortcut.bold** [shortcut] → WO: Ctrl+B
 - ✅ L3 **shortcut.italic** [shortcut] → WO: Ctrl+I
 - ✅ L3 **shortcut.underline** [shortcut] → WO: Ctrl+U
@@ -146,12 +148,10 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **formatting.replace-ctrl-h** [control] → WO: replace
 - ✅ L4 **formatting.dlg-list-settings** [dialog] (9 OO fields) → WO: bullets-numbering-dialog
 - ✅ L4 **formatting.dlg-paragraph-advanced-settings** [dialog] (29 OO fields) → WO: paragraph-settings-dialog
-- ✅ L4 **shortcut.copyformat** [shortcut] → WO: Ctrl+Alt+C (format painter — captures inline + semantic char formatting)
-- ✅ L4 **shortcut.pasteformat** [shortcut] → WO: Ctrl+Alt+V (format painter — applies to next selection as style span)
 - ✅ L4 **dialog.font-dialog.l4** [dialog] (11 OO fields) → WO: font group (font-dialog-l4.test.mjs)
 - ✅ L4 **dialog.dropcap-dialog.l4** [dialog] (3 OO fields) → WO: dropcap-l4 (dropcap-dialog-l4.test.mjs)
 
-## insert — 59 features (L0:0 L1:0 L3:28)
+## insert — 59 features (L0:0 L1:0 L3:29)
 - ✅ L2 **insert.drop-cap** [control] → WO: toggleDropcap
 - ✅ L2 **insert.field** [control] → WO: insert-field
 - ✅ L2 **shortcut.insertcolumnbreak** [shortcut] → WO: Ctrl+Shift+Enter
@@ -165,6 +165,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **shortcut.eurosign** [shortcut] → WO: Ctrl+Alt+E
 - ✅ L2 **shortcut.registeredsign** [shortcut] → WO: Ctrl+Alt+R
 - ✅ L2 **shortcut.trademarksign** [shortcut] → WO: Ctrl+Alt+T
+- ✅ L2 **shortcut.insertequation** [shortcut] → WO: Ctrl+Alt+=
 - ✅ L2 **shortcut.insertfootnotenow** [shortcut] → WO: Ctrl+Alt+F
 - ✅ L2 **shortcut.emdash** [shortcut] → WO: Ctrl+Alt+Minus (OO uses Ctrl+Alt+NumpadMinus; numpad-less web adaptation)
 - ✅ L2 **shortcut.endash** [shortcut] → WO: Ctrl+Minus (OO true combo; preventDefault blocks browser zoom-out)
@@ -194,6 +195,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **insert.operators** [menu-item] → WO: Operators
 - ✅ L3 **insert.matrices** [menu-item] → WO: Matrices
 - ✅ L3 **shortcut.insertpagenumber** [shortcut] → WO: Ctrl+Shift+P (realigned 2026-11-03 to OO combo; inserts PAGE-field span)
+- ✅ L3 **shortcut.inserttab** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L3 **shortcut.horizontalellipsis** [shortcut] → WO: Alt+;
 - ✅ L3 **dialog.pagenumber-dialog.l4** [dialog] (3 OO fields) → WO: insert-page-number
 - ✅ L4 **insert.breaks** [control] → WO: Breaks
@@ -206,9 +208,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **insert.dlg-date-time** [dialog] (1 OO fields) → WO: insert.dlg-date-time (datetime-dialog-l4.test.mjs)
 - ✅ L4 **insert.dlg-symbol** [dialog] (2 OO fields) → WO: symbol-dialog
 - ✅ L4 **shortcut.insertlinebreak** [shortcut] → WO: Shift+Enter inserts <br> natively in contentEditable
-- ✅ L4 **shortcut.inserttab** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L4 **shortcut.insertlinebreakmultilineform** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- ✅ L4 **shortcut.insertequation** [shortcut] → WO: Ctrl+Alt+=
 - ✅ L4 **dialog.symbol-dialog.l4** [dialog] (5 OO fields) → WO: symbol-dialog (symbol-dialog-l4.test.mjs)
 - ✅ L4 **dialog.hr-settings-dialog.l4** [dialog] (4 OO fields) → WO: hr-settings-l4 (hr-settings-dialog-l4.test.mjs)
 
@@ -416,7 +416,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **statusbar.btn-doc-review** [statusbar-item] → WO: track-changes
 - ✅ L4 **statusbar.status-btn-multiple-pages** [statusbar-item] → WO: btn-multipage
 
-## shortcuts — 62 features (L0:0 L1:0 L3:3)
+## shortcuts — 62 features (L0:0 L1:0 L3:7)
 - ✅ L2 **shortcut.zoom100** [shortcut] → WO: Ctrl+0
 - ✅ L2 **shortcut.movetostartline** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L2 **shortcut.movetostartdocument** [shortcut] → WO: browser caret/scroll (n/a for web editor)
@@ -456,15 +456,15 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L2 **shortcut.previousfiletab** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L3 **shortcut.equationaddplaceholder** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L3 **shortcut.visithyperlink** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L3 **shortcut.startindent** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L3 **shortcut.startunindent** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L3 **shortcut.mixedindent** [shortcut] → WO: browser caret/scroll (n/a for web editor)
+- ✅ L3 **shortcut.mixedunindent** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L3 **shortcut.endparagraphcell** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L4 **shortcut.endparagraph** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L4 **shortcut.equationchangealignmentleft** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L4 **shortcut.equationchangealignmentright** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L4 **shortcut.specialoptionskeeptextonly** [shortcut] → WO: Ctrl+T plain-text paste (clipboard.readText -> insertText)
-- ✅ L4 **shortcut.startindent** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- ✅ L4 **shortcut.startunindent** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- ✅ L4 **shortcut.mixedindent** [shortcut] → WO: browser caret/scroll (n/a for web editor)
-- ✅ L4 **shortcut.mixedunindent** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L4 **shortcut.movetonextcell** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L4 **shortcut.movetopreviouscell** [shortcut] → WO: browser caret/scroll (n/a for web editor)
 - ✅ L4 **shortcut.movetonextrow** [shortcut] → WO: browser caret/scroll (n/a for web editor)

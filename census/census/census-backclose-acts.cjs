@@ -437,26 +437,37 @@ const BACKCLOSE_SHORTCUTS = [
   // (editselectall seeds TEXT — the seed's own Ctrl+A must not pre-answer the row's combo)
   ["shortcut.editselectall", "text", "wired", "shortcuts.rs BINDINGS: Ctrl+A → cmd selectAll (the engine's own select-all)"],
   ["shortcut.inserthyperlink", "textsel", "wired", "shortcuts.rs BINDINGS: Ctrl+K → cmd link (the insert-link dialog op)"],
-  ["shortcut.pasteformat", "textsel", "wired", "shortcuts.rs BINDINGS: Ctrl+Alt+V → cmd pasteStyle (the format painter's apply)"],
+  ["shortcut.pasteformat", "textsel", "wired",
+    "shortcuts.rs BINDINGS: Ctrl+Alt+V → cmd pasteStyle (the format painter's apply)",
+    // P2 walk: the painter's round trip — the bare combo honestly answers "nothing to
+    // paint", then the armed painter (Ctrl+Alt+C at the bold run) paints onto the
+    // re-selection after clear-formatting + a plain typed tail: the painted bold is the
+    // measurable act and the post model (bold everywhere + the tail) differs from the seed.
+    { prep: [C("bold")],
+      after: [C("clear-formatting"), CV(140, 250), TY(" tail"), P("Control+Alt+c"), P("Control+a"), P("Control+Alt+v")] }],
   ["shortcut.zoom100", "text", "wired", "shortcuts.rs BINDINGS: Ctrl+0 → cmd zoomTo100 (the View > Zoom to 100% op)"],
   ["shortcut.opencommentspanel", "text", "wired", "shortcuts.rs BINDINGS: Ctrl+Shift+H → cmd toggleComment (the comments rail)"],
   ["shortcut.openchatpanel", "text", "wired", "shortcuts.rs BINDINGS: Ctrl+Alt+Q → cmd chat (the chat panel)"],
   ["shortcut.horizontalellipsis", "text", "wired", "shortcuts.rs BINDINGS: Alt+Semicolon → cmd symbol '…' (the IME-committed glyph)"],
-  ["shortcut.opencontextmenu", "text", "engine", "the census: Shift+F10 fires the contextmenu DOM event — the canvas's own event path shows the custom menu (not a bus command)"],
+  ["shortcut.opencontextmenu", "text", "wired", "editor.rs key lane (P2): Shift+F10 opens the SAME #ctx-menu the right-click opens (context_menu.rs open_keyboard_at at the caret's point — one menu, two openers, the row set re-derived from the selection)"],
   // mac records (pressed honestly on the Linux probe surface; the census keeps them as mac rows)
   ["shortcut.closefile", "text", "mac", "the census combo is Meta+W (mac record) — OO File > Close; no Linux binding in BINDINGS"],
   ["shortcut.openexistingfile", "text", "mac", "the census combo is Meta+O (mac record) — the backstage Open is #file-open, not a combo"],
-  ["shortcut.opencommentfield", "text", "mac", "the census combo is Alt+Meta+A (mac record) — OO openCommentDialog at caret"],
+  ["shortcut.opencommentfield", "text", "wired", "shortcuts.rs BINDINGS (P2): Alt+Meta+A → cmd addComment — the lookup folds ⌘ into Ctrl, so the same row answers on the Linux probe surface; the Add Comment panel opens at the caret (OO's openCommentDialog)"],
   ["shortcut.littlemoveobjectleft", "chart", "mac", "the census combo is Meta+ArrowLeft (mac record); the ENGINE answers the plain arrows (bigmoveobject*)"],
   ["shortcut.littlemoveobjectright", "chart", "mac", "the census combo is Meta+ArrowRight (mac record); the ENGINE answers the plain arrows"],
   ["shortcut.littlemoveobjectup", "chart", "mac", "the census combo is Meta+ArrowUp (mac record); the ENGINE answers the plain arrows"],
   ["shortcut.littlemoveobjectdown", "chart", "mac", "the census combo is Meta+ArrowDown (mac record); the ENGINE answers the plain arrows"],
   // the contextual engine lanes (the combo's MEANING is contextual — a global binding would hijack them)
-  ["shortcut.inserttab", "text", "engine", "shortcuts.rs module docs: the Tab family is contextual (table cell / list indent) — the engine's own key lanes own it"],
-  ["shortcut.startindent", "text", "engine", "shortcuts.rs module docs: the Tab family is contextual — the engine's own key lanes own it"],
-  ["shortcut.startunindent", "text", "engine", "shortcuts.rs module docs: the Shift+Tab family is contextual — the engine's own key lanes own it"],
-  ["shortcut.mixedindent", "text", "engine", "shortcuts.rs module docs: the Tab family is contextual — the engine's own key lanes own it"],
-  ["shortcut.mixedunindent", "text", "engine", "shortcuts.rs module docs: the Shift+Tab family is contextual — the engine's own key lanes own it"],
+  ["shortcut.inserttab", "text", "wired", "shortcuts.rs BINDINGS (P2): Tab → cmd indent — on the plain paragraph OO's own Tab IS StartIndent (the literal tab char stays the form/table lane the engine owns); the pressed combo answers the paragraph indent"],
+  ["shortcut.startindent", "text", "wired", "shortcuts.rs BINDINGS (P2): Tab → cmd indent (StartIndent — the SAME increase-indent op the Home > Paragraph button dispatches)"],
+  ["shortcut.startunindent", "text", "wired",
+    "shortcuts.rs BINDINGS (P2): Shift+Tab → cmd outdent (StartUnIndent)",
+    { prep: [C("indent")] }], // the setup is the indent the combo undoes (baseline carries ilvl 1)
+  ["shortcut.mixedindent", "text", "wired", "shortcuts.rs BINDINGS (P2): the Tab press answers the paragraph indent — MixedIndent shares the combo on this document state (the same measured press)"],
+  ["shortcut.mixedunindent", "text", "wired",
+    "shortcuts.rs BINDINGS (P2): the Shift+Tab press answers the paragraph outdent — MixedUnIndent shares the combo (the same measured press)",
+    { prep: [C("indent")] }],
   ["shortcut.movetonextcell", "text", "engine", "shortcuts.rs module docs: MoveToNextCell is a table-contextual lane — the engine owns Tab in a table"],
   ["shortcut.movetopreviouscell", "text", "engine", "shortcuts.rs module docs: MoveToPreviousCell is a table-contextual lane — the engine owns Shift+Tab in a table"],
   ["shortcut.movetonextrow", "text", "engine", "shortcuts.rs module docs: the Arrow rows are table-contextual — the engine owns the caret lanes"],
@@ -478,18 +489,36 @@ const BACKCLOSE_SHORTCUTS = [
   // deferred BY NAME in the BINDINGS module docs — no op answers them yet
   ["shortcut.closemenu", "text", "deferred", "shortcuts.rs module docs: Ctrl+Escape (CloseMenu) — deliberately NOT in the table: no op answers it yet"],
   ["shortcut.openhelpmenu", "text", "deferred", "shortcuts.rs module docs: F1 (OpenHelpMenu) — deliberately NOT in the table: no op answers it yet"],
-  ["shortcut.updatefields", "text", "deferred", "shortcuts.rs module docs: F9 (UpdateFields) — deliberately NOT in the table: no update-fields op"],
-  ["shortcut.insertequation", "text", "deferred", "shortcuts.rs module docs: Ctrl+Alt+= (InsertEquation) — deliberately NOT in the table: no op answers it yet"],
+  ["shortcut.updatefields", "textsel", "wired",
+    "shortcuts.rs BINDINGS (P2): F9 → cmd updateToc (the TOC field IS the document's field; F9 is Word's update-the-field)",
+    { prep: [C("heading1")] }], // the fresh heading is what the update GAINS (the fixture's TOC carries the entries)
+  ["shortcut.insertequation", "text", "wired", "shortcuts.rs BINDINGS (P2): Ctrl+Alt+= → cmd equation — the Equation button's own op; bare it opens the equation input panel (the Apply inserts OMML)"],
   ["shortcut.specialoptionskeeptextonly", "textsel", "deferred", "shortcuts.rs module docs: Ctrl+T (SpecialOptionsKeepTextOnly) — the browser owns the paste-only clipboard"],
-  ["shortcut.copyformat", "textsel", "deferred", "shortcuts.rs module docs: Ctrl+Alt+C (CopyFormat) — a correct binding changes only the body class + cursor, invisible to the keyboard verdict classes"],
+  ["shortcut.copyformat", "textsel", "wired",
+    "shortcuts.rs BINDINGS (P2): Ctrl+Alt+C → cmd copyStyle (the Format Painter's ARM)",
+    // P2 walk: the arm is proven through its paint — armed at the caret's bold run (the
+    // canvas click parks the caret INSIDE the bolded text — after the ranged bold the
+    // engine's caret sits on a zero-width marker run, the measured "nothing to copy"),
+    // the selection cleared, a plain tail typed, everything re-selected, the armed bold
+    // painted (Ctrl+Alt+V): the painted tail is the measurable act and the post model
+    // (bold everywhere + the tail) differs from the seed.
+    { prep: [C("bold"), CV(140, 250)],
+      after: [C("clear-formatting"), CV(140, 250), TY(" tail"), P("Control+a"), P("Control+Alt+v")] }],
   ["shortcut.speechworker", "text", "deferred", "shortcuts.rs module docs: Ctrl+Alt+Z (SpeechWorker) — deliberately NOT in the table: no op answers it yet"],
 ];
-for (const [key, seed, lane, why] of BACKCLOSE_SHORTCUTS) {
+// P2 (wo-parity-100): an optional 5th slot carries the row's SETUP — `prep` steps (the
+// setup of the op under test, run BEFORE the baseline — the outdent family indents first,
+// the painter rows arm from a formatted run, F9 seeds a fresh heading for the TOC to gain)
+// and `after` steps (continuing the affordance after the combo: the painter's paint lands
+// on a re-selection). Every step is a REAL gesture from the step DSL; the combo press
+// itself stays the row's own affordance.
+for (const [key, seed, lane, why, extra] of BACKCLOSE_SHORTCUTS) {
   const combo = CENSUS_COMBO[key];
   if (!combo) { console.error("backclose-acts: no census combo for " + key); process.exit(1); }
   // the census spells the combo the OO way (Ctrl+ / Cmd+) — Playwright wants Control+ / Meta+
   const pw = combo.replace(/\bCmd\+/g, "Meta+").replace(/\bCtrl\+/g, "Control+");
-  ROWS.push({ key, seed, steps: [P(KEYS(pw))], shortcut: pw, censusCombo: combo, backclose: true, lane, laneWhy: why });
+  ROWS.push({ key, seed, steps: [P(KEYS(pw)), ...((extra || {}).after || [])],
+    prep: (extra || {}).prep, shortcut: pw, censusCombo: combo, backclose: true, lane, laneWhy: why });
 }
 
 // the nondocx conformance rows: other editors' L4 artifacts, not word-document ops
