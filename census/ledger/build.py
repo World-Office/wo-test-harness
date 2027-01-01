@@ -5008,7 +5008,38 @@ for _fid in ("page.margins", "formatting.font"):
                          "survival — the walk measured it survives; STOP "
                          "and report the divergence, never demote a row the "
                          "lane carries" % _fid)
-for _fid in ("insert.fractions", "ctx.gridlines", "review.accept",
+# P3 (wo-parity-100, 2027-01-01) — THE DELIBERATE CONTRACT FLIP, WITH THE ROW:
+# the math deferral was pinned here when the ODT lane had no math surface
+# ("no OdfTextContent::Math variant in the bridge; OO's math data model is a
+# product of its own — documented, never faked"). P3 landed the OMML crate
+# (wo-omml: linear parser + OMML writer/reader + MathML renderer, zero deps)
+# and the ODT lane's math carry: wo-odf's TextSpan::math (the serializer
+# emits math:math with the OMML verbatim in a WoOmml CDATA annotation, the
+# linear form as WoLinear; the parser reads it back byte-exact) and both odf
+# bridges mapping-for-mapping identical. The FRESH walk measures the whole
+# math family SURVIVES the canonical ODT save->reboot — the rows re-earn L3
+# exactly as the defer's own evidence promised ("this row re-earns L3 when
+# the ODT round-trip re-reads every changed path equal"). The guard below now
+# pins the NEW contract: the math rows must land L3 on the fresh walk, the
+# remaining structural defers (chart / tracked-changes / block mapping /
+# draw:frame) stay pinned at L4 by name.
+_ODT_MATH_FAMILY = ("insert.fractions", "insert.scripts", "insert.radicals",
+                    "insert.integrals", "insert.large-operators",
+                    "insert.brackets", "insert.functions", "insert.accents",
+                    "insert.limits-and-logarithms", "insert.operators",
+                    "insert.matrices")
+for _fid in _ODT_MATH_FAMILY:
+    _prow = ledger.get(_fid)
+    if _prow is None or _prow.get("level") != 3 or not any(
+            "L3 persists [odt]" in str(e)
+            for e in (_prow.get("evidence") or [])):
+        raise SystemExit("ledger: %s did not land at L3 on its fresh ODT "
+                         "survival — P3's OMML crate + ODT math lane carry "
+                         "the equation family through the canonical save; a "
+                         "regression here is a real lane break, fix the "
+                         "bridge and re-run census-odt-acts.cjs, never "
+                         "re-pin the defer" % _fid)
+for _fid in ("ctx.gridlines", "review.accept",
              "ctx.link", "page.breaks"):
     _prow = ledger.get(_fid)
     if _prow is None or _prow.get("level") != 4 or not any(

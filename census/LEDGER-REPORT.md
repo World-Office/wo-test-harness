@@ -151,7 +151,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **dialog.font-dialog.l4** [dialog] (11 OO fields) → WO: font group (font-dialog-l4.test.mjs)
 - ✅ L4 **dialog.dropcap-dialog.l4** [dialog] (3 OO fields) → WO: dropcap-l4 (dropcap-dialog-l4.test.mjs)
 
-## insert — 59 features (L0:0 L1:0 L3:17)
+## insert — 59 features (L0:0 L1:0 L3:28)
 - ✅ L2 **insert.drop-cap** [control] → WO: toggleDropcap
 - ✅ L2 **insert.field** [control] → WO: insert-field
 - ✅ L2 **shortcut.insertcolumnbreak** [shortcut] → WO: Ctrl+Shift+Enter
@@ -182,6 +182,17 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **insert.insert-section-break** [menu-item] → WO: Insert section break
 - ✅ L3 **insert.more-symbols** [menu-item] → WO: Symbols ▾
 - ✅ L3 **insert.symbols** [menu-item] → WO: Symbols ▾
+- ✅ L3 **insert.fractions** [menu-item] → WO: Fractions
+- ✅ L3 **insert.scripts** [menu-item] → WO: Scripts
+- ✅ L3 **insert.radicals** [menu-item] → WO: Radicals
+- ✅ L3 **insert.integrals** [menu-item] → WO: Integrals
+- ✅ L3 **insert.large-operators** [menu-item] → WO: Large operators
+- ✅ L3 **insert.brackets** [menu-item] → WO: Brackets
+- ✅ L3 **insert.functions** [menu-item] → WO: Functions
+- ✅ L3 **insert.accents** [menu-item] → WO: Accents
+- ✅ L3 **insert.limits-and-logarithms** [menu-item] → WO: Limits and logarithms
+- ✅ L3 **insert.operators** [menu-item] → WO: Operators
+- ✅ L3 **insert.matrices** [menu-item] → WO: Matrices
 - ✅ L3 **shortcut.insertpagenumber** [shortcut] → WO: Ctrl+Shift+P (realigned 2026-11-03 to OO combo; inserts PAGE-field span)
 - ✅ L3 **shortcut.horizontalellipsis** [shortcut] → WO: Alt+;
 - ✅ L3 **dialog.pagenumber-dialog.l4** [dialog] (3 OO fields) → WO: insert-page-number
@@ -192,17 +203,6 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **insert.eraser** [control] → WO: draw-eraser
 - ✅ L4 **insert.insert-column-break** [menu-item] → WO: Insert column break
 - ✅ L4 **insert.insert-spreadsheet** [menu-item] → WO: Spreadsheet
-- ✅ L4 **insert.fractions** [menu-item] → WO: Fractions
-- ✅ L4 **insert.scripts** [menu-item] → WO: Scripts
-- ✅ L4 **insert.radicals** [menu-item] → WO: Radicals
-- ✅ L4 **insert.integrals** [menu-item] → WO: Integrals
-- ✅ L4 **insert.large-operators** [menu-item] → WO: Large operators
-- ✅ L4 **insert.brackets** [menu-item] → WO: Brackets
-- ✅ L4 **insert.functions** [menu-item] → WO: Functions
-- ✅ L4 **insert.accents** [menu-item] → WO: Accents
-- ✅ L4 **insert.limits-and-logarithms** [menu-item] → WO: Limits and logarithms
-- ✅ L4 **insert.operators** [menu-item] → WO: Operators
-- ✅ L4 **insert.matrices** [menu-item] → WO: Matrices
 - ✅ L4 **insert.dlg-date-time** [dialog] (1 OO fields) → WO: insert.dlg-date-time (datetime-dialog-l4.test.mjs)
 - ✅ L4 **insert.dlg-symbol** [dialog] (2 OO fields) → WO: symbol-dialog
 - ✅ L4 **shortcut.insertlinebreak** [shortcut] → WO: Shift+Enter inserts <br> natively in contentEditable
