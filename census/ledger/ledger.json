@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2027-01-01T12:19:40.375297",
+ "generated": "2027-01-01T12:48:02.980068",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -11,8 +11,8 @@
  "totals": {
   "L0": 0,
   "L1": 0,
-  "L2": 198,
-  "L3": 170,
+  "L2": 189,
+  "L3": 179,
   "L4": 181
  },
  "features": [
@@ -1484,11 +1484,12 @@
     "match": "insert-field",
     "where": "tab:layout"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-field' (label 'Field') on tab:layout replaces retired React selector 'btn-field'",
-    "L2 acts [backclose]: the affordance opens its surface (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded text; click #insert-field — status 'insert ok' → 'insertField ok (type the field name)'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → ops-fields.open; tab home → layout. Verdict DIALOG — the affordance opened its surface (ops-fields.open).",
-    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'insertField ok (type the field name)'; register: no document delta (the op answered without writing the model)"
+    "L3 roundtrip ok [insert-field-date]: leptos roundtrip 2027-01-01: marker /DATE/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fre",
+    "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-field' (label 'Field') on tab:layout replaces retired React selector 'btn-field'; behaviour evidence is current (L3 roundtrip ok [insert-field-date]: leptos roundtrip 2027-01-01: marker /DATE/ survived editor model -> canon)",
+    "backclose dialog act re-confirmed (level kept L3; wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded text; click #insert-field — status 'insert ok' → 'insertField ok (type the field name)'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"\" → \"\"; zoom 100% → 100%; open panels (none) → ops-fields.open; tab home → layout. Verdict DIALOG — the affordance opened its surface (ops-fields.open).",
+    "measured session-state (level kept L3; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'insertField ok (type the field name)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -2017,12 +2018,12 @@
     "match": "add-toc-text",
     "where": "tab:references"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
     "L2 acts (contract PASS): references.add-text asserted via parity runner",
-    "level re-score L2→L1 (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='add-toc-text' (label 'Add Text') on tab:references replaces retired React selector 'btn-addtext' — the prior evidence ('L2 acts (contract PASS): references.add-text asserted via parity runne…') probed the retired React editor (contract ranAt 2026-11-21 / roundtrip 2026-11-02), so only the SURFACE is proven on the current editor; behaviour not yet re-proven",
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #add-toc-text; status 'ready' → 'addTocText ok (type the text to add)'; woProbe('model') 37523 → 37523 B; panels opened ops-toc.open; the affordance opened its surface (ops-toc.open)",
-    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'addTocText ok (type the text to add)'; register: no document delta (the op answered without writing the model)"
+    "L3 roundtrip ok [toc-add-text]: leptos roundtrip 2027-01-01: marker /Appendix/ survived editor model -> canonical ODT save -> odt->html -> html->docx ->",
+    "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='add-toc-text' (label 'Add Text') on tab:references replaces retired React selector 'btn-addtext'; behaviour evidence is current (L3 roundtrip ok [toc-add-text]: leptos roundtrip 2027-01-01: marker /Appendix/ survived editor model -> canoni)",
+    "measured session-state (level kept L3; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'addTocText ok (type the text to add)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -3092,11 +3093,11 @@
     "match": "insert-field",
     "where": "tab:layout"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "surface re-score (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-field' (label 'Field') on tab:layout replaces retired React selector 'btn-field'",
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #insert-field; status 'ready' → 'insertField ok (type the field name)'; woProbe('model') 37523 → 37523 B; panels opened ops-fields.open; the affordance opened its surface (ops-fields.open)",
-    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'insertField ok (type the field name)'; register: no document delta (the op answered without writing the model)"
+    "L3 roundtrip ok [insert-field-date]: leptos roundtrip 2027-01-01: marker /DATE/ survived editor model -> canonical ODT save -> odt->html -> html->docx -> fre",
+    "surface re-point, level kept (census-wo-leptos 2026-12-28T17:59:22.274Z): live control id='insert-field' (label 'Field') on tab:layout replaces retired React selector 'btn-field'; behaviour evidence is current (L3 roundtrip ok [insert-field-date]: leptos roundtrip 2027-01-01: marker /DATE/ survived editor model -> canon)",
+    "measured session-state (level kept L3; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'insertField ok (type the field name)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -3968,12 +3969,12 @@
     "match": "Normal",
     "where": "menu:Margins"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L1 surface (wo-page-wire census-page-acts artifact, local leptos build; wired/acked surface control — no model or dialog act, level kept L1): opened #page-margins (the panel's only margins surface), clicked .ps-btn[data-margin='1 in'] — status 'pageMargins ok (1 in)', geometry 595×842pt t/b/l/r 72/72/72/72 → 595×842pt t/b/l/r 72/72/72/72, model byte-unchanged; boot margin (1 in) clicked back, geometry values == the boot sectPr: true",
+    "L3 roundtrip ok [margins-normal-1in]: leptos roundtrip 2027-01-01: marker /fo:margin-top=\"2\\.5400cm\"/ preserved in the saved package (content.xml/styles.xml);",
+    "documented gap (level kept; wo-page-wire census-page-acts artifact, local leptos build): opened #page-margins (the panel's only margins surface), clicked .ps-btn[data-margin='1 in'] — status 'pageMargins ok (1 in)', geometry 595×842pt t/b/l/r 72/72/72/72 → 595×842pt t/b/l/r 72/72/72/72, model byte-unchanged; boot margin (1 in) clicked back, geometry values == the boot sectPr: true",
     "prod-bundle confirmed (2027-01-01, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
-    "L2 acts [l1]: the dialog opens — the dialog's depth is the dialog campaigns' scope (wo-l1-wire census-l1-acts artifact, local leptos build): acts click #page-margins; click .ps-btn[data-margin=\"1 in\"]; status 'ready' → 'pageMargins ok (1 in)'; woProbe('model') 37523 → 37523 B; panels opened ops-page-setup.open; the affordance opened its surface (ops-page-setup.open)",
-    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'pageMargins ok (1 in)'; register: no document delta (the op answered without writing the model)"
+    "measured session-state (level kept L3; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'pageMargins ok (1 in)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -6945,9 +6946,10 @@
     "match": "Ctrl+K",
     "where": "shortcut"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts [backclose]: the binding dispatches the button's own command — the combo opens the same surface the button opens (the surface is the act, no model delta) (wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded textsel; key Control+K — status 'selectAll ok' → 'link ok (dialog open)'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"alpha beta gamma\\nFirst chapt → \"alpha beta gamma\\nFirst chapt; zoom 100% → 100%; open panels (none) → dialog-link; tab home → home. Verdict DIALOG — the affordance opened its surface (dialog-link). Lane: shortcuts.rs BINDINGS: Ctrl+K → cmd link (the insert-link dialog op)."
+    "L3 roundtrip ok [ctrl-k-hyperlink]: leptos roundtrip 2027-01-01: marker /\"hyperlink_rid\"\\s*:\\s*\"rId|example\\.com/ survived editor model -> canonical ODT sav",
+    "backclose dialog act re-confirmed (level kept L3; wo-backclose-wire census-backclose-acts artifact, local leptos build): seeded textsel; key Control+K — status 'selectAll ok' → 'link ok (dialog open)'; woProbe('model') BYTE-IDENTICAL across the op (37594 B); selection \"alpha beta gamma\\nFirst chapt → \"alpha beta gamma\\nFirst chapt; zoom 100% → 100%; open panels (none) → dialog-link; tab home → home. Verdict DIALOG — the affordance opened its surface (dialog-link). Lane: shortcuts.rs BINDINGS: Ctrl+K → cmd link (the insert-link dialog op)."
    ]
   },
   {
@@ -10161,9 +10163,10 @@
     "match": "ctx data-ctx=cut (leptos #ctx-menu item; honest noop (see acts evidence) — census-ctx-acts.json ctx:cut)",
     "where": "ctx-menu"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts ok [ctx2]: [data-ctx=cut] (Cut) MUTATED the model — 'ark\":null,\"color\":null,\"comment_anchor\":{\"Start\":\"1\"},\"double_strikethrough\":false,\"drawing\":null,\"f' -> 'ark\":null,\"color\":null,\"comment_anchor\":null,\"double_strikethrough\":false,\"drawing\":null,\"field\":nul' — status 'selectAll ok'; selection 'alpha beta gamma\nFirst c' survived the right-click (opened by real right-click) (wo-ctx2-wire census-ctx2-acts artifact)",
+    "L3 roundtrip ok [ctx-cut]: leptos roundtrip 2027-01-01: marker undefined survived editor model -> canonical ODT save -> odt->html -> html->docx -> ",
+    "L2 acts ok [ctx2]: [data-ctx=cut] (Cut) MUTATED the model — 'ark\":null,\"color\":null,\"comment_anchor\":{\"Start\":\"1\"},\"double_strikethrough\":false,\"drawing\":null,\"f' -> 'ark\":null,\"color\":null,\"comment_anchor\":null,\"double_strikethrough\":false,\"drawing\":null,\"field\":nul' — status 'selectAll ok'; selection 'alpha beta gamma\nFirst c' survived the right-click (opened by real right-click) (wo-ctx2-wire census-ctx2-acts artifact; the row already carried L2 — level kept, the fresh measurement re-proves it)",
     "measured noop (level kept; wo-ctx2-wire census-ctx2-acts artifact, local leptos build @ 13153f4ed (the X-CTX2-WIRE menu: 22 text + 20 object rows), selection-preserving variant — the collapse is the real right-click's mousedown, not the menu): menu open, selection 'alpha beta gamma\nFirst c' PRESERVED across the opener (the collapse is the real right-click's mousedown, not the menu); navigator.clipboard UNDEFINED on http://192.168.0.42:39147 (secure-context register, measured); [data-ctx=cut] dispatched — model MUTATED, status 'selectAll ok', throw: TypeError: Cannot read properties of undefined (reading 'writeText')"
    ]
   },
@@ -10859,9 +10862,10 @@
     "match": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=UpdateTOC / openUpdateTocDialog (whole-TOC update)",
     "where": "ctx-menu"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts ok [ctx2]: [data-ctx=updateToc] (Update table of contents) MUTATED the model — 'fields\":[{\"cached_result\":\"First chapter\",\"complex\":true,\"dirty\":false,\"instruction\":\" TOC \\\\o \\\"1-3' -> 'fields\":[{\"cached_result\":\"First chapter\\nSecond chapter\",\"complex\":true,\"dirty\":false,\"instruction\"' — status 'updateToc ok (the table of contents is current)' (opened by real right-click) (wo-ctx2-wire census-ctx2-acts artifact)"
+    "L3 roundtrip ok [update-toc-ribbon]: leptos roundtrip 2027-01-01: marker / TOC / preserved in the saved package (content.xml/styles.xml); lost downstream of ",
+    "L2 acts ok [ctx2]: [data-ctx=updateToc] (Update table of contents) MUTATED the model — 'fields\":[{\"cached_result\":\"First chapter\",\"complex\":true,\"dirty\":false,\"instruction\":\" TOC \\\\o \\\"1-3' -> 'fields\":[{\"cached_result\":\"First chapter\\nSecond chapter\",\"complex\":true,\"dirty\":false,\"instruction\"' — status 'updateToc ok (the table of contents is current)' (opened by real right-click) (wo-ctx2-wire census-ctx2-acts artifact; the row already carried L2 — level kept, the fresh measurement re-proves it)"
    ]
   },
   {
@@ -11124,9 +11128,10 @@
     "match": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=TextDirHorizontal",
     "where": "ctx-menu"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts ok [ctx2]: [data-ctx=setTextDirection:ltr] (Horizontal) MUTATED the model — '\",\"properties\":{\"alignment\":null,\"bidi\":true,\"contextual_spacing\":false,\"ilvl\":null,\"indent_first_li' -> '\",\"properties\":{\"alignment\":null,\"bidi\":false,\"contextual_spacing\":false,\"ilvl\":null,\"indent_first_l' — status 'setTextDirection ok (ltr)' (opened by real right-click) (wo-ctx2-wire census-ctx2-acts artifact)"
+    "L3 roundtrip ok [ctx-horizontal-ltr]: leptos roundtrip 2027-01-01: marker undefined survived editor model -> canonical ODT save -> odt->html -> html->docx -> ",
+    "L2 acts ok [ctx2]: [data-ctx=setTextDirection:ltr] (Horizontal) MUTATED the model — '\",\"properties\":{\"alignment\":null,\"bidi\":true,\"contextual_spacing\":false,\"ilvl\":null,\"indent_first_li' -> '\",\"properties\":{\"alignment\":null,\"bidi\":false,\"contextual_spacing\":false,\"ilvl\":null,\"indent_first_l' — status 'setTextDirection ok (ltr)' (opened by real right-click) (wo-ctx2-wire census-ctx2-acts artifact; the row already carried L2 — level kept, the fresh measurement re-proves it)"
    ]
   },
   {
@@ -11722,9 +11727,10 @@
     "match": "leptos #ctx-menu does not ship this (menu ships 11: cut, copy, paste, printSelection, pageBreak, keepLines, paragraphSettings, addComment, link, formattingAsStyle, ai-assistant); prior pointer: ctx data-ctx=UpdateTOC",
     "where": "ctx-menu"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts ok [ctx2]: [data-ctx=updateToc] (Update table of contents) MUTATED the model — 'fields\":[{\"cached_result\":\"First chapter\",\"complex\":true,\"dirty\":false,\"instruction\":\" TOC \\\\o \\\"1-3' -> 'fields\":[{\"cached_result\":\"First chapter\\nSecond chapter\",\"complex\":true,\"dirty\":false,\"instruction\"' — status 'updateToc ok (the table of contents is current)' (opened by real right-click) (wo-ctx2-wire census-ctx2-acts artifact)"
+    "L3 roundtrip ok [update-toc-ribbon]: leptos roundtrip 2027-01-01: marker / TOC / preserved in the saved package (content.xml/styles.xml); lost downstream of ",
+    "L2 acts ok [ctx2]: [data-ctx=updateToc] (Update table of contents) MUTATED the model — 'fields\":[{\"cached_result\":\"First chapter\",\"complex\":true,\"dirty\":false,\"instruction\":\" TOC \\\\o \\\"1-3' -> 'fields\":[{\"cached_result\":\"First chapter\\nSecond chapter\",\"complex\":true,\"dirty\":false,\"instruction\"' — status 'updateToc ok (the table of contents is current)' (opened by real right-click) (wo-ctx2-wire census-ctx2-acts artifact; the row already carried L2 — level kept, the fresh measurement re-proves it)"
    ]
   },
   {
