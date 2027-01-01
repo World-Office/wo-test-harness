@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2027-01-01T14:57:08.660614",
+ "generated": "2027-01-01T15:11:18.109136",
  "levels": [
   "L0 missing",
   "L1 surface",
@@ -11,8 +11,8 @@
  "totals": {
   "L0": 0,
   "L1": 0,
-  "L2": 166,
-  "L3": 202,
+  "L2": 164,
+  "L3": 204,
   "L4": 181
  },
  "features": [
@@ -4018,12 +4018,13 @@
     "match": "Moderate",
     "where": "menu:Margins"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #page-margins (the panel's only margins surface), clicked .ps-btn[data-margin='1.25 in'] — status 'pageMargins ok (1.25 in)', geometry 595×842pt t/b/l/r 72/72/72/72 → 595×842pt t/b/l/r 90/90/90/90, MODEL MUTATED (pageMargins record: 'portrait\\\"/><w:pgMar w:top=\\\"1440\\\" w:right=\\\"1440\\\" w",
+    "L3 roundtrip ok [margins-moderate]: leptos roundtrip 2027-01-01: marker /fo:margin-top=\"3\\.1750cm\"/ preserved in the saved package (content.xml/styles.xml);",
+    "already covered (wo-page-wire census-page-acts artifact, local leptos build; level L3 kept — the fresh measurement earns the level the row already has): opened #page-margins (the panel's only margins surface), clicked .ps-btn[data-margin='1.25 in'] — status 'pageMargins ok (1.25 in)', geometry 595×842pt t/b/l/r 72/72/72/72 → 595×842pt t/b/l/r 90/90/90/90, MODEL MUTATED (pageMargins record: 'portrait\\\"/><w:pgMar w:top=\\\"1440\\\" w:right=\\\"1440\\\" w",
     "prod-bundle confirmed (2027-01-01, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
-    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'pageMargins ok (1 in)'; register: no document delta (the op answered without writing the model)"
+    "measured session-state (level kept L3; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'pageMargins ok (1 in)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {
@@ -4427,12 +4428,13 @@
     "match": "One",
     "where": "menu:Columns"
    },
-   "level": 2,
+   "level": 3,
    "evidence": [
-    "L2 acts (wo-page-wire census-page-acts artifact, local leptos build): opened #columns (the dialog is the menu:Columns surface), selected '1' in #columns-count (options 1/2/3), clicked #dialog-ok — status 'columnsDialog ok (1 columns)', geometry no page geometry for document handle 100 → no page geometry for document handle 100, MODEL MUTATED ('tter=\\\"0\\\"/><w:cols w:space=\\\"851\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sectPr>\",\"s…",
+    "L3 roundtrip ok [columns-one]: leptos roundtrip 2027-01-01: marker /w:cols w:space=.{0,2}720/ preserved in the saved package (content.xml/styles.xml); ",
+    "already covered (wo-page-wire census-page-acts artifact, local leptos build; level L3 kept — the fresh measurement earns the level the row already has): opened #columns (the dialog is the menu:Columns surface), selected '1' in #columns-count (options 1/2/3), clicked #dialog-ok — status 'columnsDialog ok (1 columns)', geometry no page geometry for document handle 100 → no page geometry for document handle 100, MODEL MUTATED ('tter=\\\"0\\\"/><w:cols w:space=\\\"851\\\"/><w:docGrid w:linePitch=\\\"360\\\"/></w:sectPr>\",\"s…",
     "prod-bundle confirmed (2027-01-01, deploy-freshness green at 6c03babc; size presets A4..Super B/A3, margins/size dialogs, columns dialog exercised on editor.cloud.graphwiz.ai)",
     "measured session-state (level kept; wo-persist-wire census-persist-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37270 B seed = 37270 B post); the save→reload reboot reads the same document back — the op lives in the session, not the file (register: no document delta (the op answered without writing the model))",
-    "measured session-state (level kept L2; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'columnsDialog ok (1 columns)'; register: no document delta (the op answered without writing the model)"
+    "measured session-state (level kept L3; wo-l2-term census-l2-acts artifact, local leptos build): the op never writes the document model — woProbe('model') byte-identical across the op (37523 B seed = 37523 B post); status 'columnsDialog ok (1 columns)'; register: no document delta (the op answered without writing the model)"
    ]
   },
   {

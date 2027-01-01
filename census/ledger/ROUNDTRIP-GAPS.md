@@ -1,6 +1,6 @@
 # LEDGER2-ROUNDTRIP: persistence gaps
 
-Generated: 2027-01-01T13:57:02.250Z (leptos roundtrip 2027-01-01)
+Generated: 2027-01-01T14:11:07.521Z (leptos roundtrip 2027-01-01)
 Conversion endpoint: `http://192.168.42.42:8086/api/conversion/convert` (odt -> html -> docx)
 Editor: `/home/weiss/git/World-Office/server/apps/web/apps/ribbon-leptos/dist` — the LEPTOS/wasm editor (trunk dist, served statically,
 booted with `?doc_id=` and the docclient fetch stubbed; mutations applied by
@@ -8,7 +8,7 @@ clicking the REAL ribbon controls; serialization = `woProbe("model")`; the save 
 `#file-save` (saveFile -> ODT bytes captured from the stubbed PUT). This probe was
 PORTED from the retired React editor (contentEditable + flat-HTML serialization),
 which no longer exists — see the header of roundtrip.cjs.
-Probed: 46 document-level commands (45 command probes + 1 direct converter case) — survived: 43, lost: 3
+Probed: 48 document-level commands (47 command probes + 1 direct converter case) — survived: 45, lost: 3
 
 A feature reaches **L3 (persists)** only when its mutation marker is present
 in the editor serialization *and* still present after booting a fresh editor
@@ -198,7 +198,6 @@ dialog-only, or state toggles with no serialized marker).
 - `insert.matrices` (wo.match `Matrices`) — lost attribute: none serialized (no marker contract)
 - `page.last-custom` (wo.match `Last Custom`) — lost attribute: none serialized (no marker contract)
 - `page.narrow` (wo.match `Narrow`) — lost attribute: none serialized (no marker contract)
-- `page.moderate` (wo.match `Moderate`) — lost attribute: none serialized (no marker contract)
 - `page.wide` (wo.match `Wide`) — lost attribute: none serialized (no marker contract)
 - `page.custom-margins` (wo.match `Custom margins`) — lost attribute: none serialized (no marker contract)
 - `page.us-letter` (wo.match `Letter`) — lost attribute: none serialized (no marker contract)
@@ -214,7 +213,6 @@ dialog-only, or state toggles with no serialized marker).
 - `page.envelope-choukei-3` (wo.match `Envelope Choukei 3`) — lost attribute: none serialized (no marker contract)
 - `page.super-b-a3` (wo.match `Super B/A3`) — lost attribute: none serialized (no marker contract)
 - `page.custom-page-size` (wo.match `page-size`) — lost attribute: none serialized (no marker contract)
-- `page.one` (wo.match `One`) — lost attribute: none serialized (no marker contract)
 - `page.two` (wo.match `Two`) — lost attribute: none serialized (no marker contract)
 - `page.three` (wo.match `Three`) — lost attribute: none serialized (no marker contract)
 - `page.left` (wo.match `Left`) — lost attribute: none serialized (no marker contract)

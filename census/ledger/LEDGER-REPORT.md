@@ -1,7 +1,7 @@
 # Feature Ledger v1 — real completeness map
 
 Generated from: census-oo-deep + census-oo-dialogs + census-wo-deep. 
-L3 layer: ledger/roundtrip.cjs (43/46 commands survive editor -> canonical save -> odt->html -> html->docx -> fresh editor; see ROUNDTRIP-GAPS.md).
+L3 layer: ledger/roundtrip.cjs (45/48 commands survive editor -> canonical save -> odt->html -> html->docx -> fresh editor; see ROUNDTRIP-GAPS.md).
 L4 layer: ledger/dialog-parity.py (1/1 dialogs carry the OO field contract).
 L4 re-score: ledger/leptos-contract.py re-scores the dialog rows from the Leptos editor's dialog contract results (19/22 dialog rows at parity across 17 dialogs; these supersede the legacy census join per ledger row).
 Levels: **L0** missing · **L1** surface exists (visual parity — the old
@@ -18,7 +18,7 @@ Re-scored against the CURRENT editor: census/census/census-wo-leptos.json (censu
 - re-pointed onto live census-wo-leptos controls: 55 (of which 30 dropped to L1: their L2/L3 evidence probed the retired editor — contract runner ranAt 2026-11-21, roundtrip 2026-11-02; behaviour is NOT proven on the current editor until re-probed)
 - leptos-contract L4 rows re-pointed, level kept: 2
 - unresolved on the current editor (written reason in the row; level per L-RESCORE's reconcile: statusbar.status-btn-multiple-pages L4): 1 — statusbar.status-btn-multiple-pages
-- level counts before → after: L0 0→0 · L1 210→240 · L2 205→175 · L3 85→85 · L4 44→44.
+- level counts before → after: L0 0→0 · L1 208→238 · L2 205→175 · L3 87→87 · L4 44→44.
 - rows still citing a retired React selector in wo.match: 1
 
 ## Dialog contract truth (L-CONTRACT, ledger truth 2/3)
@@ -284,14 +284,12 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L4 **headerfooter.close** [control] → WO: close-header-footer
 - ✅ L4 **headerfooter.dlg-date-time** [dialog] (1 OO fields) → WO: date-time-dialog
 
-## page — 54 features (L0:0 L1:0 L3:35)
+## page — 54 features (L0:0 L1:0 L3:37)
 - ✅ L2 **page.line-numbers** [control] → WO: toggleLineNumbers
 - ✅ L2 **page.hyphenation** [control] → WO: toggleHyphenation
 - ✅ L2 **page.wrapping** [control] → WO: Wrapping
 - ✅ L2 **page.page-color** [control] → WO: page-color
 - ✅ L2 **page.last-custom** [menu-item] → WO: Last Custom
-- ✅ L2 **page.moderate** [menu-item] → WO: Moderate
-- ✅ L2 **page.one** [menu-item] → WO: One
 - ✅ L3 **page.margins** [control] → WO: Margins
 - ✅ L3 **page.orientation** [control] → WO: Orientation
 - ✅ L3 **page.size** [control] → WO: Size
@@ -302,6 +300,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **page.colors** [control] → WO: themecolors
 - ✅ L3 **page.normal** [menu-item] → WO: Normal
 - ✅ L3 **page.narrow** [menu-item] → WO: Narrow
+- ✅ L3 **page.moderate** [menu-item] → WO: Moderate
 - ✅ L3 **page.wide** [menu-item] → WO: Wide
 - ✅ L3 **page.custom-margins** [menu-item] → WO: Custom margins
 - ✅ L3 **page.us-letter** [menu-item] → WO: Letter
@@ -318,6 +317,7 @@ Re-scored from word-dom's OWN gate flows: ledger/word-dom-flows.py runs the 22 c
 - ✅ L3 **page.envelope-choukei-3** [menu-item] → WO: Envelope Choukei 3
 - ✅ L3 **page.super-b-a3** [menu-item] → WO: Super B/A3
 - ✅ L3 **page.custom-page-size** [menu-item] → WO: page-size
+- ✅ L3 **page.one** [menu-item] → WO: One
 - ✅ L3 **page.two** [menu-item] → WO: Two
 - ✅ L3 **page.three** [menu-item] → WO: Three
 - ✅ L3 **page.custom-columns** [menu-item] → WO: Custom columns

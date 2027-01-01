@@ -490,6 +490,51 @@ const PROBES = [
     savedXml: 'fo:margin-top="2\\.5400cm"',
   },
   {
+    // page.moderate — OO Margins > Moderate. The engine's four-preset margin
+    // table (ribbon/ops/page_setup.rs MARGINS) carries no OO-labeled rows: the
+    // presets ARE the semantic carriers, and "1.25 in" (90 pt = 1800 twips all
+    // around) is the carrier the acts census measured for this row
+    // (wo-page-wire: ".ps-btn[data-margin='1.25 …']"). The sectPr margin
+    // marker is the same lane margins-normal-1in pins (the odt->html leg keeps
+    // the page geometry; the save keeps it in styles.xml's page-layout as the
+    // persisted-save-xml twin).
+    key: 'margins-moderate',
+    covers: ['page.moderate'],
+    tab: 'layout',
+    clicks: [{ click: '#page-margins' }, { click: '[data-margin="1.25 in"]' }],
+    ack: '^pageMargins ok \\(1\\.25 in\\)',
+    expect: 'w:top=.{0,2}1800',
+    notExpect: 'w:top=.{0,2}1440',
+    survive: 'w:top=.{0,2}1800',
+    savedXml: 'fo:margin-top="3\\.1750cm"',
+  },
+  {
+    // page.one — OO Columns > One. The Leptos editor's only columns surface is
+    // the dialog (#columns -> select#columns-count), and the engine's
+    // set-columns op writes the sectPr w:cols verbatim (wo-ooxml set_cols_tw:
+    // num=1 is Word's PLAIN spelling — `<w:cols w:space>` with NO w:num — so
+    // the One marker is the two-state contract: the Two pick writes
+    // `w:num="2"` (midExpect), the One pick removes it and leaves the bare
+    // `w:cols w:space="720"` (expect + notExpect). The ODT save carries the
+    // sectPr children verbatim as foreign w: elements on the page layout
+    // (wo-odf serializer.rs sect_children); whether the odt->html decoder
+    // walks them back is THIS probe's question — a decode loss falls to the
+    // saved package (persisted-save-xml), the P3 math family's lane.
+    key: 'columns-one',
+    covers: ['page.one'],
+    tab: 'layout',
+    clicks: [
+      { click: '#columns' }, { pick: '#columns-count', value: '2' }, { click: '#dialog-ok' },
+      { click: '#columns' }, { pick: '#columns-count', value: '1' }, { click: '#dialog-ok' },
+    ],
+    ack: '^columnsDialog ok \\(1 columns\\)',
+    midChecks: [{ step: 2, expect: 'w:cols w:num=.{0,2}2' }],
+    expect: 'w:cols w:space=.{0,2}720',
+    notExpect: 'w:cols w:num',
+    survive: 'w:cols w:space=.{0,2}720',
+    savedXml: 'w:cols w:space=.{0,2}720',
+  },
+  {
     // insert.field + headerfooter.field — the Layout > Field control (the
     // header/footer editing surface carries the same #insert-field): the
     // typed instruction runs the insertField structure op. The model carries
@@ -877,6 +922,10 @@ async function step(page, spec) {
     if (!clicked) throw new Error(`no visible twin for ${spec.click}` + (lastErr ? ` (${String(lastErr).split('\n')[0]})` : ''));
   } else if (spec.fill) {
     await page.locator(spec.fill).first().fill(spec.value, { timeout: 5000 });
+  } else if (spec.pick) {
+    // A <select> dialog field (the Columns count): playwright's fill() does
+    // not apply to selects — selectOption IS the field's own pick.
+    await page.locator(spec.pick).first().selectOption(String(spec.value), { timeout: 5000 });
   } else if (spec.press) {
     await page.keyboard.press(spec.press);
   } else if (spec.canvasClick) {
