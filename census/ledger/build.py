@@ -5043,7 +5043,10 @@ for _fid in _ODT_MATH_FAMILY:
 # P7 (wo-parity-100, 2027-01-02) — THE DELIBERATE CONTRACT FLIP, WITH THE FRESH
 # WALK AS ITS WITNESS: the P6a wire build (the 94/94 walk, the first perfect
 # walk) CARRIES these four rows through the canonical ODT save→reboot — the
-# fresh verdict is survives, not lost. The prior guard pinned the OLD walk's
+# fresh verdict is survives, not lost. Re-proven on the P6b wire build too: the
+# 2027-01-02 merged-main re-run (server head 1368b6b60) came back
+# verdict-for-verdict identical — 94/94, 0 lost, reload identity
+# model=true pixels=true, pageErrors=0. The prior guard pinned the OLD walk's
 # named defers (the @8a274ee2d walk lost them); a reprobe that survives
 # supersedes a stale lost verdict (the persist merge's own rule), and the
 # merge policy keeps a docx-lane L3 at L3 (never demoted by a lane it
