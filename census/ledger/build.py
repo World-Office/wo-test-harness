@@ -26,6 +26,7 @@ still emits ledger.json + the report.
 Usage: /usr/bin/python3 ledger/build.py   (from the census dir)
 """
 import json
+import os
 import re
 import unicodedata
 from collections import defaultdict
@@ -5039,16 +5040,28 @@ for _fid in _ODT_MATH_FAMILY:
                          "regression here is a real lane break, fix the "
                          "bridge and re-run census-odt-acts.cjs, never "
                          "re-pin the defer" % _fid)
+# P7 (wo-parity-100, 2027-01-02) — THE DELIBERATE CONTRACT FLIP, WITH THE FRESH
+# WALK AS ITS WITNESS: the P6a wire build (the 94/94 walk, the first perfect
+# walk) CARRIES these four rows through the canonical ODT save→reboot — the
+# fresh verdict is survives, not lost. The prior guard pinned the OLD walk's
+# named defers (the @8a274ee2d walk lost them); a reprobe that survives
+# supersedes a stale lost verdict (the persist merge's own rule), and the
+# merge policy keeps a docx-lane L3 at L3 (never demoted by a lane it
+# survives, never parked at a defer the lane no longer owes). The guard now
+# pins the NEW contract: the four rows must land L3 on the fresh "L3 persists
+# [odt]" survival — a regression here is a real lane break, fix the bridge and
+# re-run census-odt-acts.cjs, never re-pin the defer.
 for _fid in ("ctx.gridlines", "review.accept",
              "ctx.link", "page.breaks"):
     _prow = ledger.get(_fid)
-    if _prow is None or _prow.get("level") != 4 or not any(
-            "L4 deferred [odt]" in str(e)
+    if _prow is None or _prow.get("level") != 3 or not any(
+            "L3 persists [odt]" in str(e)
             for e in (_prow.get("evidence") or [])):
-        raise SystemExit("ledger: %s did not land at L4 on its FRESH named "
-                         "defer — the walk measured it lost through the "
-                         "canonical ODT save; document, never fake: STOP"
-                         % _fid)
+        raise SystemExit("ledger: %s did not land at L3 on its fresh ODT "
+                         "survival — the 94/94 walk measured it survives "
+                         "through the canonical ODT save; a regression here "
+                         "is a real lane break, fix the bridge and re-run "
+                         "census-odt-acts.cjs, never re-pin the defer" % _fid)
 _odt_chart_l3 = sum(1 for r in ledger.values()
                     if r["feature"].startswith("chart.") and r.get("level") == 3)
 if _odt_chart_l3 != 17:
@@ -5403,7 +5416,12 @@ for cl in sorted(by_cluster, key=lambda c: by_cluster[c]["L0"], reverse=True):
 # — the X13 re-bake gate's floor read `(\d+)/(\d+) commands survive`), not the
 # ledger/ copy. Emit BOTH paths from the same regenerated md — never a hand
 # copy: a gate that greps a stale report is worse than none.
-(HERE.parent / "LEDGER-REPORT.md").write_text("\n".join(md))
+# WO_LEDGER_REPORT_CENSUS_COPY=0 skips the census-root copy for a
+# scope-restricted re-emission run (P7): that path is outside the run's
+# allowed set, and the merged-main gate rebuilds it from the same committed
+# artifacts — the ledger/ copy is the artifact the re-emission commits.
+if os.environ.get("WO_LEDGER_REPORT_CENSUS_COPY") != "0":
+    (HERE.parent / "LEDGER-REPORT.md").write_text("\n".join(md))
+    print("wrote", HERE.parent / "LEDGER-REPORT.md")
 print("wrote", out)
 print("wrote", HERE / "LEDGER-REPORT.md")
-print("wrote", HERE.parent / "LEDGER-REPORT.md")
